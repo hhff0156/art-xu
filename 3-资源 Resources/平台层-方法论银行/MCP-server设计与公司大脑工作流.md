@@ -229,7 +229,7 @@ git push -u origin main
 
 **风险**:
 - 8 人同时写同一份文件会冲突 — 缓解:每人主写自己负责的 IP / 故事
-- `.claudian/sessions/` 不该提交(已包含个人 prompt) — `.gitignore` 排除
+- `.claudian/sessions/` 是团队共享的会话索引(只含 metadata,不含对话正文) — 提交
 - 私密笔记(财务 / HR) — 单独 vault,不放进 company-brain
 
 ---

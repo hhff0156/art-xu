@@ -171,7 +171,7 @@ git push
 ## 5. 不要做这些(会出事)
 
 - ❌ **不要**改 `.obsidian/workspace.json`(per-user,会污染别人布局)—— `.gitignore` 已排除
-- ❌ **不要**提交 `.claudian/sessions/`(个人对话历史,隐私)—— 已排除
+- ⚠️ **`.claudian/sessions/` 是团队共享的会话索引**(只含 metadata:标题 / 时间 / token 用量,**不含对话正文**)—— 它会被 commit。所以你跟 Claudian 起过哪些会话(标题层),团队成员能看到;但具体对话内容只有你本机能拉到
 - ❌ **不要**提交 API key / token 到任何文件(包括 markdown)
 - ❌ **不要**用 yolo 模式让 AI 改 `_canon/` / `_admin/` —— 这些是公共契约,要 @marx 拍板
 - ❌ **不要**改 `CLAUDE.md`(vault 工作约定,改之前 @marx 同意)

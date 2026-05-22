@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779343004941-0f54apm6p",
+  "providerId": "claude",
+  "title": "将HTML文档导入Obsidian Vault的方法",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779343004941,
+  "updatedAt": 1779345464738,
+  "lastResponseAt": 1779345322648,
+  "sessionId": "694bdbc3-3144-4953-8ac7-0c0b5c74289f",
+  "providerState": {
+    "providerSessionId": "694bdbc3-3144-4953-8ac7-0c0b5c74289f"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 593,
+    "cacheReadInputTokens": 132900,
+    "contextWindow": 1000000,
+    "contextTokens": 133494,
+    "percentage": 13,
+    "contextWindowIsAuthoritative": true
+  }
+}

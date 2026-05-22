@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779257364164-lj0zjw0iv",
+  "providerId": "claude",
+  "title": "介绍 Claude AI 身份",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779257364166,
+  "updatedAt": 1779447285742,
+  "lastResponseAt": 1779447285742,
+  "sessionId": "c1c44ecd-b29b-44ab-9341-b7794f1ea966",
+  "providerState": {
+    "providerSessionId": "c1c44ecd-b29b-44ab-9341-b7794f1ea966"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 4511,
+    "cacheReadInputTokens": 262068,
+    "contextWindow": 1000000,
+    "contextTokens": 266580,
+    "percentage": 27,
+    "contextWindowIsAuthoritative": true
+  }
+}

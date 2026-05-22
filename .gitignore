@@ -13,9 +13,9 @@
 .obsidian/hotkeys.json
 .obsidian/plugins/*/data.json
 
-# --- Claudian 本机配置(含 cliPath / 个人对话历史) ---
-.claudian/sessions/
+# --- Claudian 本机配置(含 cliPath,因机器而异) ---
 .claudian/claudian-settings.json
+# 注:.claudian/sessions/ 是团队共享的会话索引(只含 metadata,不含对话正文),不 ignore
 
 # --- Claude Code 本机配置 ---
 .claude/settings.local.json

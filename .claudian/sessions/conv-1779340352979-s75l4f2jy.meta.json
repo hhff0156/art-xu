@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779340352979-s75l4f2jy",
+  "providerId": "claude",
+  "title": "规划Obsidian Vault多人协作分发方案",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779340352983,
+  "updatedAt": 1779435299058,
+  "lastResponseAt": 1779435299058,
+  "sessionId": "76d48fac-edcf-48a8-8976-4122c58da750",
+  "providerState": {
+    "providerSessionId": "76d48fac-edcf-48a8-8976-4122c58da750"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 4250,
+    "cacheReadInputTokens": 58766,
+    "contextWindow": 1000000,
+    "contextTokens": 63017,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

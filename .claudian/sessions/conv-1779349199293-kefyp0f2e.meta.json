@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779349199293-kefyp0f2e",
+  "providerId": "claude",
+  "title": "Create IDB Phase 2 B1+B2 spec files in Obsidian...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779349199294,
+  "updatedAt": 1779359799152,
+  "lastResponseAt": 1779359799152,
+  "sessionId": "bc40d41b-abed-407b-889f-0a03e2b9808a",
+  "providerState": {
+    "providerSessionId": "bc40d41b-abed-407b-889f-0a03e2b9808a"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 579,
+    "cacheReadInputTokens": 512289,
+    "contextWindow": 1000000,
+    "contextTokens": 512869,
+    "percentage": 51,
+    "contextWindowIsAuthoritative": true
+  }
+}

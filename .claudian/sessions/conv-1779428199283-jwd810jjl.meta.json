@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779428199283-jwd810jjl",
+  "providerId": "claude",
+  "title": "Summarize Obsidian relay card and run delta report",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779428199283,
+  "updatedAt": 1779447517997,
+  "lastResponseAt": 1779447517997,
+  "sessionId": "ebccf12a-e86f-4519-9bd3-d0620e5d26d0",
+  "providerState": {
+    "providerSessionId": "ebccf12a-e86f-4519-9bd3-d0620e5d26d0"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 3335,
+    "cacheReadInputTokens": 216689,
+    "contextWindow": 1000000,
+    "contextTokens": 220025,
+    "percentage": 22,
+    "contextWindowIsAuthoritative": true
+  }
+}
