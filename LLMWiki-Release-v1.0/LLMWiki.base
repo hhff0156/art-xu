@@ -1,0 +1,114 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.path.startsWith("LLMWiki-Release-v1.0/wiki/")
+    - file.basename != "index"
+    - file.basename != "log"
+formulas:
+  link_out: file.links.length
+  link_in: file.backlinks.length
+  days_since_update: (now() - file.mtime).days
+  type_icon: if(type == "source", "📄", if(type == "entity", "👤", if(type == "concept", "💡", if(type == "comparison", "⚖️", if(type == "overview", "🧭", "📝")))))
+  entity_subtype: if(file.basename.startsWith("产品_"), "🎬 产品", if(file.basename.startsWith("模型_"), "🤖 模型", if(file.basename.startsWith("人物_"), "👥 人物", if(file.basename.startsWith("公司_"), "🏢 公司", ""))))
+properties:
+  type:
+    displayName: 类型
+  summary:
+    displayName: 一句话摘要
+  updated:
+    displayName: 更新于
+  file.mtime:
+    displayName: 最后修改
+  formula.link_out:
+    displayName: 出链
+  formula.link_in:
+    displayName: 反链
+  formula.days_since_update:
+    displayName: 天数
+  formula.entity_subtype:
+    displayName: 子类
+views:
+  - type: table
+    name: 📚 全部（按类型分组）
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - formula.type_icon
+      - file.name
+      - summary
+      - formula.link_in
+      - formula.link_out
+  - type: table
+    name: 📄 Sources
+    filters:
+      and:
+        - type == "source"
+    order:
+      - file.name
+      - summary
+      - updated
+      - formula.link_in
+  - type: table
+    name: 👥 Entities（按子类分组）
+    filters:
+      and:
+        - type == "entity"
+    groupBy:
+      property: formula.entity_subtype
+      direction: ASC
+    order:
+      - formula.entity_subtype
+      - file.name
+      - summary
+      - formula.link_in
+  - type: table
+    name: 💡 Concepts
+    filters:
+      and:
+        - type == "concept"
+    order:
+      - file.name
+      - summary
+      - formula.link_in
+      - formula.link_out
+  - type: list
+    name: ⚖️ 比较与综述
+    filters:
+      or:
+        - type == "comparison"
+        - type == "overview"
+    order:
+      - formula.type_icon
+      - file.name
+      - summary
+  - type: table
+    name: ⏰ 最近更新
+    order:
+      - file.name
+      - type
+      - file.mtime
+      - formula.days_since_update
+    limit: 30
+  - type: table
+    name: 🔍 健康检查（按反链升序）
+    order:
+      - formula.type_icon
+      - file.name
+      - type
+      - formula.link_in
+      - formula.link_out
+      - summary
+    summaries:
+      formula.link_in: Average
+      formula.link_out: Average
+  - type: cards
+    name: 🎬 产品卡片
+    filters:
+      and:
+        - type == "entity"
+        - file.basename.startsWith("产品_")
+    order:
+      - file.name
+      - summary
+      - formula.link_in

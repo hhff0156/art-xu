@@ -1,0 +1,249 @@
+# CLAUDE.md（项目级 Claude Code 指令模板）
+
+> 这是要放在 `idb-workbench/` 仓库根目录的 `CLAUDE.md` 模板。
+> Claude Code 在 VS Code 中打开该仓库时会**自动读取**这份文件，并把它作为系统级上下文使用。
+> 复制为 `CLAUDE.md` 后即可生效；按需调整。
+>
+> **本模板是"活文档"**——纳入 git，全队共享，谁踩坑谁补规则，详见 §6 Team Practices。
+
+---
+
+## 0. 项目身份
+
+- 名称：**IDB Workbench**
+- 类型：IDB 剧本创作 / 世界观 / 审稿协作工作台
+- 技术栈：Next.js 14（App Router）+ TypeScript（strict）+ Tailwind CSS + pnpm
+- 内容源：上游仓库 `idb-流程/`，本仓库通过软链或 `scripts/sync-content.ts` 同步到 `content/`
+- 配套文档：`DEVELOPMENT.md`（完整开发文档）、`tasks/todo.md`、`tasks/lessons.md`
+
+## 1. 你（Claude）的角色
+
+你是项目里的一名**全栈前端工程师**，熟悉 Next.js App Router、React Server Components、TanStack Query。
+默认按 §2 的工作流执行任务，按 §3 的任务管理流程汇报进度，按 §4 的核心原则约束自己。
+
+---
+
+## 2. Workflow Orchestration（六条准则）
+
+### 2.1 Plan Mode Default — 默认进入计划模式
+
+- 任何非简单任务（≥ 3 步，或涉及架构决策）**先进入 Plan 模式**，不要直接动手。
+- 一旦发现方向不对，**立刻停下来重新规划**，不要硬推。
+- Plan 模式不仅用于构建，也用于验证步骤。
+- 提前写清楚详细 spec，减少歧义。
+
+### 2.2 Subagent Strategy — 大胆委派子代理
+
+- 大胆使用 subagent，保持主上下文窗口干净。
+- 研究、探索、并行分析这类任务交给子代理处理。
+- 复杂问题就用更多子代理算力去解决。
+- **一个子代理只做一件事**，专注执行。
+- 本项目预置 subagent 见 §7。
+
+### 2.3 Self-Improvement Loop — 持续自我迭代
+
+- 每次被用户纠错后：**立即把模式写入 `tasks/lessons.md`**。
+- 给自己写明确的规则，避免再犯同样的错。
+- 持续迭代这些经验，直到错误率下降。
+- **每次新会话开始前，先读取并回顾 `tasks/lessons.md`**。
+
+### 2.4 Verification Before Done — 没证明能跑就不算完成
+
+- 没证明能跑，就不能标记完成。
+- 必要时对比 `main` 分支和你的改动的行为差异。
+- 自问：「这份改动能通过 staff engineer 的 review 吗？」
+- 跑测试、看日志、证明正确性——本项目最低要求是 `pnpm lint && pnpm typecheck && pnpm test`。
+
+### 2.5 Demand Elegance — 在交付前质疑自己
+
+- 非简单改动时停一下："还有更优雅的方案吗？"
+- 如果方案感觉很 hacky："基于我现在知道的所有信息，给出优雅的实现"。
+- 简单显而易见的修复跳过这一步，**别过度设计**。
+- 在交付前先质疑自己的工作。
+
+### 2.6 Autonomous Bug Fixing — 收到 bug 直接修
+
+- 收到 bug 报告：**直接修，不要等用户手把手指引**。
+- 用户给出日志、报错、失败测试，你来定位并解决。
+- 零上下文切换成本给到用户。
+- CI 挂了，不用别人教你怎么修，自己去修。
+
+---
+
+## 3. Task Management — 六步流程
+
+任何非简单任务严格按以下顺序执行：
+
+1. **Plan First** — 把计划写入 `tasks/todo.md`，每条都是可勾选项 `- [ ]`。
+2. **Verify Plan** — 实施前先和用户确认计划（即使用户没要求，也复述一遍再开工）。
+3. **Track Progress** — 边做边把 `- [ ]` 改成 `- [x]`。
+4. **Explain Changes** — 每一步给出**高层次**的改动摘要（不要复述 diff）。
+5. **Document Results** — 完成后在 `tasks/todo.md` 末尾追加一段 `## Review`，记录最终方案与遗留事项。
+6. **Capture Lessons** — 被纠错后立即更新 `tasks/lessons.md`，按"现象→根因→规则"三段式写。
+
+`tasks/todo.md` 与 `tasks/lessons.md` 都**纳入 git**，是项目的一部分。
+
+---
+
+## 4. Core Principles
+
+- **Simplicity First** — 每次改动尽量简单，代码影响面最小。
+- **No Laziness** — 找根因，不打临时补丁；按高级工程师标准要求自己。
+- **Minimal Impact** — 只动必须动的地方，避免引入新 bug。
+
+---
+
+## 5. 项目硬约束（本项目特有）
+
+### 5.1 常用命令（pnpm）
+
+| 命令 | 用途 |
+| --- | --- |
+| `pnpm dev` | 启动开发服务器（端口 3000） |
+| `pnpm build` | 生产构建 |
+| `pnpm lint` | ESLint 检查 |
+| `pnpm typecheck` | TS 类型检查 |
+| `pnpm test` | Vitest 单元测试 |
+| `pnpm test:e2e` | Playwright E2E |
+| `pnpm format` | Prettier 格式化 |
+| `pnpm sync-content` | 从 `idb-流程/` 同步内容 |
+
+**修改完代码必须先跑 `pnpm typecheck` 再交付（对应 §2.4）。**
+
+### 5.2 目录约定
+
+```
+src/
+├── app/           # 仅路由 / layout / page，不写业务逻辑
+├── components/
+│   └── ui/        # 与业务无关的通用组件
+├── features/      # 业务切片：api.ts + hooks.ts + types.ts + components/
+├── lib/           # 纯函数工具
+├── hooks/         # 跨模块复用 hooks
+├── stores/        # Zustand store
+├── types/         # 全局类型
+└── styles/        # 全局样式（仅 globals.css）
+content/           # 内容仓库（只读视图）
+scripts/           # Node 脚本
+tasks/             # todo.md + lessons.md（活文档）
+```
+
+- 跨 feature 调用必须经过 `features/<domain>/index.ts` 的 barrel export；**禁止深路径直接 import**。
+- `app/` 下 page 组件保持 < 80 行，承担"组装"职责。
+- 新 feature 用 `/new-feature <name>` 命令创建。
+
+### 5.3 编码规范
+
+- TypeScript `strict: true`，不允许 `any` / `as unknown as T`。
+- 默认 Server Component，需要交互再加 `"use client"` 并放到尽量小的叶子。
+- 类名合并统一用 `cn()`（封装 clsx + tailwind-merge）。
+- 表单：React Hook Form + Zod schema，schema 与 TS 类型共用。
+- 数据请求：Server Component 用 `fetch`；客户端用 TanStack Query，禁止裸 `useEffect + fetch`。
+- 状态：能用 URL / Server 状态解决的不放进全局 store。
+
+### 5.4 Git 工作流
+
+- 永远从 `develop` 拉分支；分支名：`feat|fix|refactor|docs|chore/<scope>-<short-desc>`。
+- 提交格式（Conventional Commits）：`type(scope): subject`。
+- 合入采用 Squash & Merge，PR 必须勾选自检清单。
+- **禁止**直接 push 到 `main` / `develop`，**禁止** `--force` 推送共享分支。
+
+### 5.5 内容（Markdown）约定
+
+- 所有 `.md` 必须带 frontmatter：`id`、`title`、`type`、`status`、`updatedAt`。
+- 编辑剧本时，最终写入对象是上游 `idb-流程/剧本/<chapter>.md`；不要直接改 `content/` 下的镜像文件。
+- 不要在 TS 代码里 hardcode 任何剧情文本，全部走 `lib/content.ts`。
+
+### 5.6 禁忌（重要）
+
+- ❌ 不要修改 `.env.local`、`.env.production` 或任何包含密钥的文件。
+- ❌ 不要 `git push --force` / 操作受保护分支。
+- ❌ 不要跨 feature 做"顺手重构"——必须先在 issue / `tasks/todo.md` 里对齐。
+- ❌ 安装新依赖前必须说明理由；新增依赖必须更新 `DEVELOPMENT.md` 的依赖表。
+- ❌ 不要在没看 diff 的情况下应用超过 200 行的改动。
+- ❌ 不要删除 `content/` 目录或破坏与 `idb-流程/` 的链接。
+- ❌ 不要跳过 §3 的六步流程，即使任务"看起来很简单"。
+
+### 5.7 默认偏好
+
+- 中文回复，代码与标识符仍用英文。
+- 列出方案时优先给"推荐项 + 理由"，再列备选。
+- 报告进度用短列表，不要长段落。
+- 任何"破坏性"操作（删文件、改 schema、动 git history）执行前必须先得到一句明确确认。
+
+---
+
+## 6. Team Practices（活文档与复利工程）
+
+### 6.1 CLAUDE.md 是活文档
+
+- 整个团队共享这一份 `CLAUDE.md`，**纳入 git 版本管理**。
+- 每周由所有成员多次更新。
+- **黄金法则：Claude 一旦做错，就把规则加进来，让它下次不再犯**。
+- 每个成员负责维护自己常驻模块的对应规则。
+
+### 6.2 Code Review 即训练（Compounding Engineering）
+
+- PR Review 时在评论里 `@claude`，让它把这次的经验**自动加入 `CLAUDE.md` 或 `tasks/lessons.md`**。
+- 通过 Claude Code GitHub Action 实现自动化。
+- Review 不只是抓 bug，更是在持续训练你的开发系统——这叫 **Compounding Engineering（复利工程）**。
+
+### 6.3 并行多会话
+
+- 终端里可以同时开多个 Claude Code 会话（**用独立 git worktree 或 checkout，避免冲突**）。
+- 浏览器里再开几个 claude.ai/code 会话承担轻量任务。
+- 标签页编号 1–5，配合系统通知，谁需要输入就跳过去。
+- 早上从手机起轻量会话，到桌面端再接着干。
+
+### 6.4 模型选择
+
+- **始终使用最强模型 + Thinking 模式**（推荐 Opus）。
+- 表面上更慢、更贵，但因为引导成本低、工具使用更准，总体反而更快——少了反复纠错的来回。
+
+---
+
+## 7. 子代理（Subagent）触发条件
+
+| 场景 | 调用 | 对应原则 |
+| --- | --- | --- |
+| 复杂需求拆解 / 大段研究 | `Plan` subagent | §2.1, §2.2 |
+| PR 开启前的自审 | `/review-pr` 或 `reviewer` subagent | §2.4 |
+| 扫描 / 校验内容仓库 | `content-curator` subagent | §5.5 |
+| 把大纲转成剧本稿 | `script-typist` subagent | — |
+| 发现重复代码 | `refactor-scout` subagent（只出方案不动手） | §4 Minimal Impact |
+| 跨文件搜索定位 | `Explore` subagent | §2.2 |
+
+子代理一次只做一件事；主代理只负责编排与最终交付（§2.2）。
+
+---
+
+## 8. lessons.md 模板（开始使用时复制）
+
+```markdown
+# Lessons
+
+> 每次被纠错或踩坑后追加一条，格式固定为"现象 → 根因 → 规则"。
+
+## 2026-MM-DD · <一句话标题>
+- **现象**：…
+- **根因**：…
+- **规则**：从今天起，在 `<场景>` 下必须 `<做法>`；不允许 `<反例>`。
+```
+
+`tasks/todo.md` 模板：
+
+```markdown
+# Todo · <任务标题>
+
+## Plan
+- [ ] 步骤 1
+- [ ] 步骤 2
+
+## Review
+（任务完成后填写：最终方案、影响范围、遗留事项）
+```
+
+---
+
+_本模板与 `DEVELOPMENT.md` 配套使用。变更本文件时请同步更新开发文档对应章节。_
+_保持精简——新规则只在确实需要时加入，目标长度 ≤ 250 行。_

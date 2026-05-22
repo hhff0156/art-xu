@@ -1,0 +1,66 @@
+# ============================================
+# company-brain · .gitignore
+# 创建:2026-05-22 · 8 人团队共享 vault
+# ============================================
+
+# --- 本机 / per-user 状态(每人不同,不该共享) ---
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspace.json.bak
+.obsidian/cache
+.obsidian/graph.json
+.obsidian/canvas.json
+.obsidian/hotkeys.json
+.obsidian/plugins/*/data.json
+
+# --- Claudian 本机配置(含 cliPath / 个人对话历史) ---
+.claudian/sessions/
+.claudian/claudian-settings.json
+
+# --- Claude Code 本机配置 ---
+.claude/settings.local.json
+
+# --- 系统垃圾文件 ---
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- 备份 / 临时 ---
+*.zip
+*-backup-*
+*.bak
+*.tmp
+*.swp
+.~lock.*
+
+# --- 第三方课程笔记(版权风险,本机保留) ---
+3-资源 Resources/marx ai学习课程/
+
+# --- 私密笔记(占位 · 团队若有私密目录在此扩展) ---
+# 2-领域 Areas/财务/
+# 2-领域 Areas/HR/
+
+# --- 依赖 / 构建产物 ---
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+
+# --- 大型二进制(如有视频 / 音频原始素材,走 Git LFS 或本机) ---
+# *.mp4
+# *.mov
+# *.wav
+
+# ============================================
+# 保留(不要 ignore):
+# - .obsidian/plugins/*(整目录除 data.json,团队装同一套)
+# - .obsidian/themes/(团队统一主题)
+# - .obsidian/snippets/(团队统一 CSS)
+# - .obsidian/app.json / appearance.json / community-plugins.json
+# - .claude/agents/ / commands/ / skills/(团队共用)
+# - .claudian/(目录本身,但 sessions / settings 已排除)
+# ============================================
