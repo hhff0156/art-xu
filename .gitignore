@@ -56,6 +56,35 @@ node_modules/
 .env.*
 !.env.example
 
+# --- 凭据 / 密钥(2026-05-24 加强) ---
+# 详细治理见 [[平台-档-2026-SEC 敏感内容治理]]
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+.pat
+*.token
+*.secret
+secrets.json
+credentials.json
+.npmrc
+.pypirc
+.aws/
+.gnupg/
+
+# --- IDE / 编辑器 状态 ---
+.idea/
+.vscode/
+*.code-workspace
+*.sublime-workspace
+.fleet/
+
 # --- 大型二进制(如有视频 / 音频原始素材,走 Git LFS 或本机) ---
 # *.mp4
 # *.mov

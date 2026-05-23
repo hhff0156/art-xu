@@ -2,10 +2,17 @@
 tags: [vault治理, SOP, 团队协作, Obsidian-Git]
 type: SOP
 created: 2026-05-23
+last_updated: 2026-05-24
 audience: 团队全员(尤其是新 members)
 maintainer: ["@marx"]
 预计耗时: 15 分钟
 ---
+
+> [!important] 2026-05-24 更新
+> 配合 main 分支保护 + CODEOWNERS 上线,做了以下调整:
+> 1. 仓库 URL 改为新的 org 路径 `swgn100k/company-brain`
+> 2. §4 Obsidian Git 配置改为 team-member 专用模板(关闭自动 push)
+> 3. 完整的 PR 工作流改为引用 [[平台-档-2026-GIT 团队 Git 协作流程]] 作为权威源
 
 # 🔧 团队 Obsidian + Git 接入 SOP
 
@@ -57,8 +64,8 @@ Obsidian Git 通过 PAT 而不是密码做认证。**5 分钟搞定**。
 # 选一个你喜欢的目录,例如 ~/Documents
 cd ~/Documents
 
-# Clone(用户名替换成你自己的 GitHub 用户名)
-git clone https://github.com/nbswgn100k-boop/company-brain.git
+# Clone(注意:仓库已迁到 org,URL 是 swgn100k/company-brain)
+git clone https://github.com/swgn100k/company-brain.git
 
 cd company-brain
 ```
@@ -81,25 +88,31 @@ cd company-brain
 
 ---
 
-## 4. 配置 Obsidian Git 插件
+## 4. 配置 Obsidian Git 插件(team-member 专用配置)
 
-> 多数情况下插件已经从 vault 里继承了配置,你只需要确认开关。
+> [!warning] 2026-05-24 后必读
+> main 分支已启用服务端保护,**自动 push 一定会被拒**。所以 team member 的 obsidian-git 必须关掉自动 push,只保留自动 pull。
+> 详细解释见 [[平台-档-2026-GIT 团队 Git 协作流程#5.3 团队成员的 obsidian-git 配置 data.json 模板|GIT §5.3]]。
 
-打开 **Settings → Community plugins → Obsidian Git → Options**,确认以下设置:
+打开 **Settings → Community plugins → Obsidian Git → Options**,**严格**按下表设置:
 
-| 设置项 | 推荐值 | 含义 |
+| 设置项 | 团队成员必须 | 含义 |
 |--------|-------|------|
-| **Vault backup interval (minutes)** | `10` | 每 10 分钟自动 commit + push |
-| **Auto pull interval (minutes)** | `10` | 每 10 分钟自动从 GitHub 拉取最新 |
+| **Vault backup interval (minutes)** | `0`(关闭) | 关掉自动 commit。改完手动 commit 才入库 |
+| **Auto pull interval (minutes)** | `5` | 每 5 分钟从 main 拉最新,跟上团队 |
 | **Pull updates on startup** | ✅ 开 | 开 Obsidian 时先 pull |
-| **Commit message template** | `vault: {{date}} from {你名}` | 区分提交人 |
+| **Commit message template** | `auto: {{date}}` | 简洁即可 |
 | **Disable notifications** | ❌ 不开 | 让你看到同步状态 |
-| **Disable push** | ❌ 不开 | (除非你只想看不想改) |
+| **Disable push** | ✅ **必须开** | 关键!避免反复被 ruleset 拒绝 |
+| **Pull before push** | ✅ 开 | 手动 push 前先 pull,降低冲突 |
+| **Sync method** | `merge` | 比 rebase 安全,默认就行 |
 
-> [!tip] 同步频率怎么定
-> - 你边写边要让别人看到 → 缩到 5 分钟
-> - 你写大段长文不想被自动 commit 打扰 → 拉到 30 分钟,自己手动 commit
-> - 默认 10 分钟是平衡值
+> [!important] 为啥关自动 commit?
+> 自动 commit 会让你「不知道自己在哪个分支上」就把改动提交了。
+> 强制手动 commit = 强制你每次都意识到「我要切到自己的分支」,避免误 commit 到 main 后再补救。
+
+> [!tip] 也可以直接写 data.json
+> 如果你嫌 GUI 麻烦,直接编辑 `.obsidian/plugins/obsidian-git/data.json`,完整模板见 [[平台-档-2026-GIT 团队 Git 协作流程#5.3 团队成员的 obsidian-git 配置 data.json 模板|GIT §5.3]]。
 
 ---
 
@@ -131,7 +144,7 @@ Obsidian 右下角状态栏点 Git 图标(或 Cmd+P 搜 "Obsidian Git: Create ne
 
 写完后:
 - Obsidian Git 插件 10 分钟内会自动 push,**或者**手动:Cmd+P → "Obsidian Git: Push"
-- 去 GitHub web 端 `nbswgn100k-boop/company-brain`
+- 去 GitHub web 端 `swgn100k/company-brain`
 - 顶部会自动弹 banner:"Your branch had recent pushes. Compare & pull request"
 - 点 **Compare & pull request**
 - 填 PR 描述(模板会自动加载),勾选 "📚 提交新的 team lesson"
@@ -223,9 +236,12 @@ marx 会:
 
 ## 🔗 关联
 
+- **完整 Git 工作流(权威源)**:[[平台-档-2026-GIT 团队 Git 协作流程|GIT]]
 - 团队 lessons 体系:[[2-领域 Areas/团队 lessons/README|团队 lessons README]]
 - lesson 模板:[[lesson-模板]]
 - 索引面板:[[_索引]]
 - 工作约定总章:[[CLAUDE]]
-- 平台流水线:[[平台-档-2026-13STAGE 13 阶段流水线|13STAGE]]
+- 平台流水线:[[平台-档-2026-13STAGE 13 阶段流水线|13STAGE]] / [[平台-档-2026-16STAGE 16 阶段流水线|16STAGE]]
 - vault 治理 lessons:[[lessons-vault治理]]
+- 敏感内容治理:[[平台-档-2026-SEC 敏感内容治理|SEC]]
+- 插件治理:[[平台-档-2026-OPLG Obsidian 插件与主题治理|OPLG]]

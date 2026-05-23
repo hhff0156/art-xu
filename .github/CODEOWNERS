@@ -1,7 +1,7 @@
 # ======================================
 # Code Owners · company-brain vault
 # 创建:2026-05-23
-# 最后更新:2026-05-23(加入 IDB / 银河遗纪 / IDB-IP 团队 owner)
+# 最后更新:2026-05-24(加入 scripts/ 与 .obsidian/ baseline 路径;待修 银河遗纪→Mnemosyne-银河遗迹)
 # ======================================
 # 语法:路径(空格用 \ 转义) + owner GitHub 用户名(@开头)
 # 当 PR 触碰对应路径时,owner 会被自动请求 review
@@ -37,6 +37,18 @@
 
 # --- 模板:必须 marx 审(改了影响全员) ---
 /_templates/ @nbswgn100k-boop
+
+# --- 脚本 / 自动化:必须 marx 审(可执行代码,影响 CI / 工作流) ---
+/scripts/ @nbswgn100k-boop
+
+# --- Obsidian baseline 配置:必须 marx 审(改 community-plugins 影响全员渲染) ---
+/.obsidian/community-plugins.json @nbswgn100k-boop
+/.obsidian/core-plugins.json      @nbswgn100k-boop
+/.obsidian/app.json               @nbswgn100k-boop
+/.obsidian/appearance.json        @nbswgn100k-boop
+/.obsidian/plugins/               @nbswgn100k-boop
+/.obsidian/themes/                @nbswgn100k-boop
+/.obsidian/snippets/              @nbswgn100k-boop
 
 # ======================================
 # 注:GitHub CODEOWNERS 中,空格用 \ 转义

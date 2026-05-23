@@ -1,3 +1,10 @@
+<!--
+完整 Git 工作流见:
+3-资源 Resources/平台层-流程规范/平台-档-2026-GIT 团队 Git 协作流程.md
+
+CODEOWNERS 会根据你改的路径自动 @ 对应 reviewer,不用手动指定。
+-->
+
 # PR 类型
 
 - [ ] 📚 提交新的 team lesson
@@ -35,3 +42,16 @@
 ## 给 reviewer 的话
 
 (可选:有什么特别想让 marx 看的?)
+
+---
+
+<!-- 给 reviewer 看的快速路由参考(GitHub 自动 @,但你心里可以有数)
+| 改的路径 | 自动 @ 谁 |
+|---|---|
+| 1-项目 Projects/IDB/、银河遗纪/、2-领域 Areas/IDB-IP/(非 _canon、_admin) | @dingan323424-dev @xingyuwu717 |
+| 2-领域 Areas/IDB-IP/_canon/、_admin/ | @nbswgn100k-boop |
+| CLAUDE.md、首页.md、.gitignore、.github/、_templates/ | @nbswgn100k-boop |
+| 团队 lessons/、平台层-* | @nbswgn100k-boop |
+| 其他 | @nbswgn100k-boop |
+-->
+

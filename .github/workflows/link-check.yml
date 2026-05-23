@@ -1,0 +1,123 @@
+name: link-check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - "scripts/check-links.py"
+      - ".github/workflows/link-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check-wikilinks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # 需要 main 做对比
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run link checker on PR branch
+        id: pr_check
+        run: |
+          python3 scripts/check-links.py --json > /tmp/pr-report.json
+          DANGLING=$(python3 -c "import json; print(json.load(open('/tmp/pr-report.json'))['summary']['dangling_count'])")
+          TOTAL=$(python3 -c "import json; print(json.load(open('/tmp/pr-report.json'))['summary']['total_wikilinks'])")
+          HEALTH=$(python3 -c "import json; print(json.load(open('/tmp/pr-report.json'))['summary']['health_pct'])")
+          echo "pr_dangling=$DANGLING" >> $GITHUB_OUTPUT
+          echo "pr_total=$TOTAL" >> $GITHUB_OUTPUT
+          echo "pr_health=$HEALTH" >> $GITHUB_OUTPUT
+
+      - name: Compare with main baseline
+        id: main_check
+        run: |
+          git stash --include-untracked || true
+          git checkout origin/main -- scripts/check-links.py 2>/dev/null || cp scripts/check-links.py /tmp/check-links-pr.py
+          # 切到 main 跑同一个脚本(用 PR 分支版本以保持脚本逻辑一致)
+          git checkout origin/main -- . 2>/dev/null || true
+          if [ -f /tmp/check-links-pr.py ]; then
+            cp /tmp/check-links-pr.py scripts/check-links.py
+          fi
+          python3 scripts/check-links.py --json > /tmp/main-report.json 2>/dev/null || echo '{"summary":{"dangling_count":0,"total_wikilinks":0,"health_pct":100}}' > /tmp/main-report.json
+          MAIN_DANGLING=$(python3 -c "import json; print(json.load(open('/tmp/main-report.json'))['summary']['dangling_count'])")
+          echo "main_dangling=$MAIN_DANGLING" >> $GITHUB_OUTPUT
+          git stash pop || true
+
+      - name: Comment on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr_dangling = parseInt('${{ steps.pr_check.outputs.pr_dangling }}');
+            const pr_total = parseInt('${{ steps.pr_check.outputs.pr_total }}');
+            const pr_health = '${{ steps.pr_check.outputs.pr_health }}';
+            const main_dangling = parseInt('${{ steps.main_check.outputs.main_dangling }}');
+            const delta = pr_dangling - main_dangling;
+
+            let verdict;
+            if (delta < 0) {
+              verdict = `✅ 改善了 ${-delta} 条 dangling link`;
+            } else if (delta === 0) {
+              verdict = `🟡 dangling link 数量未变(${pr_dangling})`;
+            } else {
+              verdict = `⚠️ **新增了 ${delta} 条 dangling link**`;
+            }
+
+            const body = `## 🔗 link-check 报告
+
+| 指标 | PR 分支 | main 基线 |
+|---|---|---|
+| dangling links | ${pr_dangling} | ${main_dangling} |
+| 总 wikilinks | ${pr_total} | - |
+| 健康度 | ${pr_health}% | - |
+
+${verdict}
+
+> 详细 dangling list 见 Actions 日志。
+> 完整链接治理见 [平台-档-2026-LINKS 链接完整性治理](../../blob/main/3-资源%20Resources/平台层-流程规范/平台-档-2026-LINKS%20链接完整性治理.md)。`;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.user.type === 'Bot' && c.body.includes('🔗 link-check 报告'));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body: body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: body,
+              });
+            }
+
+      - name: Print details to Actions log
+        run: |
+          echo "=== PR 分支详细报告 ==="
+          python3 scripts/check-links.py | head -100
+          echo ""
+          echo "=== 完整 dangling list 见 JSON artifact ==="
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-check-report
+          path: /tmp/pr-report.json
+          retention-days: 7
