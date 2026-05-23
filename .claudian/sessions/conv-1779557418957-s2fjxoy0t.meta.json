@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779557418957-s2fjxoy0t",
+  "providerId": "claude",
+  "title": "移动AI发展史文件到Vault合适位置",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779557418957,
+  "updatedAt": 1779557547256,
+  "lastResponseAt": 1779557547256,
+  "sessionId": "0c84b7b0-ec04-4332-8ed5-564f40eb4ed5",
+  "providerState": {
+    "providerSessionId": "0c84b7b0-ec04-4332-8ed5-564f40eb4ed5"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 703,
+    "cacheReadInputTokens": 31408,
+    "contextWindow": 1000000,
+    "contextTokens": 32112,
+    "percentage": 3,
+    "contextWindowIsAuthoritative": true
+  }
+}
