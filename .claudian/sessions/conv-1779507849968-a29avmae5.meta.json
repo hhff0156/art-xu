@@ -4,6 +4,20 @@
   "title": "审查并修复Obsidian笔记失效跳链问题",
   "titleGenerationStatus": "success",
   "createdAt": 1779507849968,
-  "updatedAt": 1779507857853,
-  "sessionId": null
+  "updatedAt": 1779509095168,
+  "lastResponseAt": 1779509051526,
+  "sessionId": "3c3eb03a-1e2e-49d7-aae7-b7ddc7927876",
+  "providerState": {
+    "providerSessionId": "3c3eb03a-1e2e-49d7-aae7-b7ddc7927876"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1368,
+    "cacheReadInputTokens": 94159,
+    "contextWindow": 1000000,
+    "contextTokens": 95528,
+    "percentage": 10,
+    "contextWindowIsAuthoritative": true
+  }
 }

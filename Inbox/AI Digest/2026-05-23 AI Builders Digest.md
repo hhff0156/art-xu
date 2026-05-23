@@ -88,21 +88,21 @@ https://x.com/garrytan/status/2057639198782521837
 
 ### [[人物_Ryo_Lu]] on building software together at [[产品_Cursor]]
 
-[[产品_Cursor]] designer [[人物_Ryo_Lu]] (early [[公司_Notion]], [[公司_Stripe]]) teased a coordinated drop: a new model, interface, SDK, and automations designed for teams to build software collaboratively rather than as solo IC sessions. The framing, "building software is more fun together," reads as Cursor pushing past the single-developer plus AI loop toward multi-player workflows.
+[[产品_Cursor]] designer [[人物_Ryo_Lu]] (early [[产品_Notion|Notion]], [[公司_Stripe]]) teased a coordinated drop: a new model, interface, SDK, and automations designed for teams to build software collaboratively rather than as solo IC sessions. The framing, "building software is more fun together," reads as Cursor pushing past the single-developer plus AI loop toward multi-player workflows.
 
 https://x.com/ryolu_/status/2057500107235557675
 
-[[产品_Cursor]] 设计师 [[人物_Ryo_Lu]]（早期 [[公司_Notion]]、[[公司_Stripe]]）放出一组协同更新：新的 model、interface、SDK 和 automations，主打"团队一起 build"，而不是单人闭门写代码。一句"building software is more fun together"，看得出 Cursor 想把剧本从"单人开发者 + AI"往多人协作 workflow 上推一步。
+[[产品_Cursor]] 设计师 [[人物_Ryo_Lu]]（早期 [[产品_Notion|Notion]]、[[公司_Stripe]]）放出一组协同更新：新的 model、interface、SDK 和 automations，主打"团队一起 build"，而不是单人闭门写代码。一句"building software is more fun together"，看得出 Cursor 想把剧本从"单人开发者 + AI"往多人协作 workflow 上推一步。
 
 https://x.com/ryolu_/status/2057500107235557675
 
-### [[人物_swyx]] on the local-first stack winning
+### [[人物_Swyx|swyx]] on the local-first stack winning
 
-[[人物_swyx]] (Cognition, host of [[产品_Latent_Space]] podcast) called it: "i think this stack has won the localfirst battle btw. maybe more chapters to this story but i think this is it if you are building fast apps fast." A strong call from someone who tracks application-layer tooling closely.
+[[人物_Swyx|swyx]] (Cognition, host of [[产品_Latent_Space]] podcast) called it: "i think this stack has won the localfirst battle btw. maybe more chapters to this story but i think this is it if you are building fast apps fast." A strong call from someone who tracks application-layer tooling closely.
 
 https://x.com/swyx/status/2057576893621150020
 
-[[人物_swyx]]（Cognition、[[产品_Latent_Space]] 播客主理人）下了一个定调式判断："我觉得这套 stack 已经赢下了 local-first 这场战役，也许还会有后续章节，但你要快速 build app，就是这一套了。" 从一个长期紧盯应用层工具链的人嘴里说出来，分量不小。
+[[人物_Swyx|swyx]]（Cognition、[[产品_Latent_Space]] 播客主理人）下了一个定调式判断："我觉得这套 stack 已经赢下了 local-first 这场战役，也许还会有后续章节，但你要快速 build app，就是这一套了。" 从一个长期紧盯应用层工具链的人嘴里说出来，分量不小。
 
 https://x.com/swyx/status/2057576893621150020
 

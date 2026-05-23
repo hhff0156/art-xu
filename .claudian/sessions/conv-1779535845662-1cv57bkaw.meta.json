@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779535845662-1cv57bkaw",
+  "providerId": "claude",
+  "title": "搭建 Obsidian AI 学习法 v3.2 完整系统",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779535845662,
+  "updatedAt": 1779536366122,
+  "lastResponseAt": 1779536366122,
+  "sessionId": "121862d5-2509-4923-8303-ca78379b806f",
+  "providerState": {
+    "providerSessionId": "121862d5-2509-4923-8303-ca78379b806f"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 789,
+    "cacheReadInputTokens": 57052,
+    "contextWindow": 1000000,
+    "contextTokens": 57842,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

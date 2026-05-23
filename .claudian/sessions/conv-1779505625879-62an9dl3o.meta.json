@@ -4,8 +4,8 @@
   "title": "Install obsidian-git plugin v2.38.3 for vault",
   "titleGenerationStatus": "success",
   "createdAt": 1779505625882,
-  "updatedAt": 1779506798973,
-  "lastResponseAt": 1779506798973,
+  "updatedAt": 1779509625937,
+  "lastResponseAt": 1779509625937,
   "sessionId": "57245a9b-2d0b-446b-8e3f-4f97acc966d0",
   "providerState": {
     "providerSessionId": "57245a9b-2d0b-446b-8e3f-4f97acc966d0"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 1302,
-    "cacheReadInputTokens": 85948,
+    "cacheCreationInputTokens": 3139,
+    "cacheReadInputTokens": 134622,
     "contextWindow": 1000000,
-    "contextTokens": 87251,
-    "percentage": 9,
+    "contextTokens": 137762,
+    "percentage": 14,
     "contextWindowIsAuthoritative": true
   }
 }
