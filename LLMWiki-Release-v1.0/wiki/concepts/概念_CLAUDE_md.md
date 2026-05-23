@@ -58,6 +58,69 @@ updated: 2026-05-20
 ./src/api/CLAUDE.md       ← 更深层
 ```
 
+## 分层叠加机制与场景图
+
+> **核心机制**:Claude 移动到子目录时,**自动叠加沿途所有 CLAUDE.md 的上下文**。
+> 你不用手动 `@` 引用,也不用 prompt 提醒它"还有一个 src/CLAUDE.md" —— **它会沿目录树向上查找,把所有 CLAUDE.md 按"从根到当前"的顺序拼进上下文**。
+
+### 项目目录结构(示例)
+
+```
+项目根/
+├── CLAUDE.md              ← 全局架构 + 陷阱
+├── src/
+│   ├── CLAUDE.md          ← src 约定
+│   ├── api/
+│   │   └── CLAUDE.md      ← API 规范
+│   └── payments/
+│       └── CLAUDE.md      ← 支付规则
+└── tests/
+    └── CLAUDE.md          ← 测试命令
+```
+
+### Claude 上下文叠加过程(4 个场景)
+
+| 场景 | Claude 工作目录 | 自动读取的 CLAUDE.md | 上下文层数 | Claude 同时掌握 |
+|---|---|---|---|---|
+| **A** · 根目录启动 | `项目根/` | 根目录 CLAUDE.md | **1 层** | 全局架构 + 陷阱 |
+| **B** · 移动到 src/ | `项目根/src/` | 根 + src/CLAUDE.md | **2 层叠加** | 全局架构 + **src 约定** |
+| **C** · 移动到 src/api/ | `项目根/src/api/` | 根 + src/ + api/ 三个 CLAUDE.md | **3 层叠加** | 全局架构 + 源码约定 + **API 规范** |
+| **D** · 移动到 src/payments/ | `项目根/src/payments/` | 根 + src/ + payments/ 三个 CLAUDE.md | **3 层叠加** | 全局架构 + 源码约定 + **支付规则**;[[概念_Skills\|Skills]] 可**绑定到此路径**,仅在此处加载 |
+
+> 注:场景 D 的最后一句是关键 —— [[概念_Skills|Skills]] 可以通过路径触发,**只在 `src/payments/` 工作时挂载**,不污染其他目录的上下文。配合分层 CLAUDE.md,你能做到**"按目录定制 Claude 的行为"**。
+
+### 关键设计原则
+
+> 1️⃣ **根目录只放最重要的指针和陷阱,保持精炼**
+> —— 根目录 CLAUDE.md 会**每次会话加载**,塞太多会挤压干活空间(参见 [[#核心心法:护栏,不是手册(Guardrails, Not Manuals)]]、Boris 团队的 2500 token 上限)。
+>
+> 2️⃣ **子目录版本地化,Claude 会自动向上查找**
+> —— `src/api/CLAUDE.md` 只写 API 规范,不重复 src 约定;**Claude 自己会把上层 CLAUDE.md 一起拼进来**,无需冗余。
+
+### 这等价于一种"作用域系统"
+
+把整个分层机制类比成编程语言的作用域,会更直观:
+
+| 编程语言 | CLAUDE.md 体系 |
+|---|---|
+| 全局变量 | `~/.claude/CLAUDE.md`(用户级) |
+| 模块作用域 | 项目根 `./CLAUDE.md` |
+| 函数作用域 | `src/CLAUDE.md`、`tests/CLAUDE.md` |
+| 块作用域 | `src/api/CLAUDE.md`、`src/payments/CLAUDE.md` |
+| 变量查找 | **沿目录树向上查找,内层覆盖/补充外层** |
+
+> 写 CLAUDE.md 时心里有这个心智模型,**自然就知道每条规则该放哪一层** —— 全局陷阱写根目录,模块规范写中层,接口契约写最深层。
+
+### 与 [[人物_花叔]] 的 9 个 CLAUDE.md 路由系统的呼应
+
+下文 [[#人物_花叔 的 9 个 CLAUDE.md 路由系统]] 章节展示了**极致实践**:
+
+- 根目录 CLAUDE.md 是**路由系统**(按关键词分发任务)
+- 每个子目录的 CLAUDE.md 定义具体规则
+- Claude 进入任何目录,**沿用本节图示的"自动向上查找+叠加"机制**,瞬间知道该怎么干活
+
+**本节讲的是"机制",花叔展示的是"机制 + 半年迭代后能长成什么样"。**
+
 ## 与 Auto Memory 的区别
 
 | 手写 CLAUDE.md | Auto Memory（`~/.claude/projects/<项目>/memory/`） |

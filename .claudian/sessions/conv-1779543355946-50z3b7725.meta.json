@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779543355946-50z3b7725",
+  "providerId": "claude",
+  "title": "Search emails about code map and LSP builder me...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779543355946,
+  "updatedAt": 1779546657229,
+  "lastResponseAt": 1779546441651,
+  "sessionId": "6026f87e-89ec-49cf-a419-2142b8f25cc8",
+  "providerState": {
+    "providerSessionId": "6026f87e-89ec-49cf-a419-2142b8f25cc8"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 111,
+    "cacheReadInputTokens": 152190,
+    "contextWindow": 1000000,
+    "contextTokens": 152302,
+    "percentage": 15,
+    "contextWindowIsAuthoritative": true
+  }
+}

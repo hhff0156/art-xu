@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779537362537-8y9j9vwdn",
+  "providerId": "claude",
+  "title": "Summarize Claude docs on large codebase best pr...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779537362538,
+  "updatedAt": 1779543967883,
+  "lastResponseAt": 1779540425327,
+  "sessionId": "1e8f328f-31db-47dc-a999-4daaf1d37c8b",
+  "providerState": {
+    "providerSessionId": "1e8f328f-31db-47dc-a999-4daaf1d37c8b"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2539,
+    "cacheReadInputTokens": 91405,
+    "contextWindow": 1000000,
+    "contextTokens": 93945,
+    "percentage": 9,
+    "contextWindowIsAuthoritative": true
+  }
+}

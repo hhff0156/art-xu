@@ -98,6 +98,18 @@ echo "✅ 全局工具就绪。下一步:进入你的项目目录,按需注册 M
 
 ## 四、项目级注册(每个项目一次)
 
+> [!tip] 推荐方式:用 shell 函数,免去手敲长命令
+> 全局工具链装好后,本机已有一组复用函数(见[[#附录 B · 项目级注册 shell 函数]]),日常用法只需:
+> ```bash
+> cd /path/to/your/project
+> lsp-add-auto     # 自动识别 Python/TS/Go/Rust 并批量注册
+> # 或单语言:lsp-add-py / lsp-add-ts / lsp-add-go / lsp-add-rust
+> lsp-list         # 查看
+> lsp-clean        # 一键清理
+> ```
+
+### 4.1 底层命令(等价于函数内部所做)
+
 进入目标项目根目录,挑用得到的 language 注册:
 
 ```bash
@@ -189,3 +201,133 @@ which pyright-langserver typescript-language-server
 - [mcp-language-server (isaacphi)](https://github.com/isaacphi/mcp-language-server)
 - [Claude Code MCP 文档](https://code.claude.com/docs/en/mcp)
 - 上游理论:[[Claude Code 在大型代码库中的最佳实践]]
+
+---
+
+## 附录 A · 国内网络备选方案(2026-05-23 实战踩坑)
+
+按第三节脚本默认走 Homebrew + npm 官方源,在国内可能踩两个坑。**已实测可绕过**。
+
+### A.1 `brew install go` 卡在 ghcr.io
+
+**现象**:输出停在 `==> Fetching downloads for: go` 后无新进展,brew 进程长时间不退出。
+
+**原因**:Homebrew bottle 实际数据走 GitHub Container Registry,国内访问 ghcr.io 经常被限速或断流。
+
+**绕过(已实测)** —— 改用 Go 官方国内镜像直接下 tarball,跳过 brew:
+
+```bash
+# 1) 杀掉卡死的 brew 进程
+pkill -f "brew install go"
+
+# 2) 下载 Go(国内镜像 golang.google.cn)
+GO_VERSION="1.26.3"     # 按需替换最新版,可在 https://golang.google.cn/dl/ 查
+ARCH="$(uname -m)"
+case "$ARCH" in
+  arm64)  GO_ARCH="darwin-arm64" ;;
+  x86_64) GO_ARCH="darwin-amd64" ;;
+esac
+TARBALL="go${GO_VERSION}.${GO_ARCH}.tar.gz"
+curl -fSL "https://golang.google.cn/dl/${TARBALL}" -o "/tmp/${TARBALL}"
+
+# 3) 解压到 ~/.local/go(无需 sudo)
+mkdir -p "$HOME/.local"
+rm -rf "$HOME/.local/go"
+tar -C "$HOME/.local" -xzf "/tmp/${TARBALL}"
+
+# 4) 加入 PATH(当前会话 + 持久化)
+export PATH="$HOME/.local/go/bin:$HOME/go/bin:$PATH"
+if ! grep -q ".local/go/bin" ~/.zshrc 2>/dev/null; then
+  cat >> ~/.zshrc <<'EOF'
+
+# Go (manual install at ~/.local/go) + GOPATH binaries
+export PATH="$HOME/.local/go/bin:$HOME/go/bin:$PATH"
+EOF
+fi
+
+# 5) 验证
+go version    # 期望:go version go1.26.3 darwin/arm64
+```
+
+### A.2 `go install mcp-language-server` 拉模块超时
+
+**绕过** —— 永久配置 `goproxy.cn`:
+
+```bash
+go env -w GOPROXY=https://goproxy.cn,direct
+# 验证
+go env GOPROXY   # 期望:https://goproxy.cn,direct
+
+# 然后正常安装
+go install github.com/isaacphi/mcp-language-server@latest
+```
+
+### A.3 `npm install -g <pkg>` 出现 `ECONNRESET`
+
+**绕过** —— 单次安装临时换源(不污染全局 npm 配置):
+
+```bash
+npm install -g pyright typescript typescript-language-server \
+  --registry=https://registry.npmmirror.com
+```
+
+> [!warning] 半装残留清理
+> 若上次失败留下半装目录(`npm warn cleanup ... ENOTEMPTY`),先手动清:
+> ```bash
+> rm -rf /opt/homebrew/lib/node_modules/<pkg-name>
+> ```
+
+### A.4 完整国内版一键脚本
+
+把第三节脚本中的 `brew install go` 段换成 A.1 的 tarball 段,其余保留,并加上 A.2 的 `go env -w GOPROXY`、A.3 的 `--registry` 即可。
+
+---
+
+## 附录 B · 项目级注册 shell 函数
+
+### B.1 文件位置
+
+- 函数定义文件:`~/.local/share/zsh/claude-lsp.zsh`
+- 由 `~/.zshrc` 末尾一行自动加载:
+  ```bash
+  [ -f "$HOME/.local/share/zsh/claude-lsp.zsh" ] && source "$HOME/.local/share/zsh/claude-lsp.zsh"
+  ```
+
+### B.2 提供的函数
+
+| 函数 | 作用 |
+|---|---|
+| `lsp-add-auto` | 自动检测 `pyproject.toml` / `package.json` / `go.mod` / `Cargo.toml` 等,**一键注册所有适配的 LSP** |
+| `lsp-add-py` | 手动注册 Python(pyright) |
+| `lsp-add-ts` | 手动注册 TypeScript / JavaScript |
+| `lsp-add-go` | 手动注册 Go(gopls) |
+| `lsp-add-rust` | 手动注册 Rust(rust-analyzer) |
+| `lsp-list` | 列出当前 MCP servers |
+| `lsp-clean` | 移除当前作用域所有 `lsp-*` 注册 |
+
+### B.3 典型工作流
+
+```bash
+# 进入任意项目根
+cd ~/Workspace/my-fastapi-app
+
+# 一键注册(会识别 pyproject.toml 自动跑 lsp-add-py)
+lsp-add-auto
+
+# 之后 cd 同目录开 claude code 即可用 LSP 工具
+claude
+
+# 不用了:清理
+lsp-clean
+```
+
+### B.4 安全保护
+
+每个函数都做了前置检查:
+- `mcp-language-server` 不在 PATH → 报错并提示先跑全局安装
+- 对应 language server 二进制不存在 → 报错并给出具体安装命令(带国内镜像参数)
+- 非 git 仓库根 → 警告(不阻断,允许特殊场景使用)
+
+### B.5 修改与扩展
+
+如需添加新语言(如 Java / C++),编辑 `~/.local/share/zsh/claude-lsp.zsh` 增加新函数即可,新开终端或 `source ~/.zshrc` 后生效。
