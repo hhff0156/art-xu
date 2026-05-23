@@ -4,19 +4,19 @@
   "title": "Manage Obsidian Vault member write permissions",
   "titleGenerationStatus": "success",
   "createdAt": 1779546880023,
-  "updatedAt": 1779550626268,
-  "lastResponseAt": 1779550626268,
+  "updatedAt": 1779550762056,
+  "lastResponseAt": 1779550762056,
   "sessionId": "d6a64453-3bbb-4a6e-a915-54d01b58b89b",
   "providerState": {
     "providerSessionId": "d6a64453-3bbb-4a6e-a915-54d01b58b89b"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 1,
-    "cacheCreationInputTokens": 856,
-    "cacheReadInputTokens": 110634,
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 1234,
+    "cacheReadInputTokens": 111490,
     "contextWindow": 1000000,
-    "contextTokens": 111491,
+    "contextTokens": 112730,
     "percentage": 11,
     "contextWindowIsAuthoritative": true
   }
