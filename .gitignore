@@ -22,6 +22,10 @@
 # --- Claude Code 本机配置 ---
 .claude/settings.local.json
 
+# --- Obsidian 默认新建空笔记(易误生 · 防 vault backup 收编) ---
+未命名.md
+Untitled.md
+
 # --- 系统垃圾文件 ---
 .DS_Store
 .DS_Store?
