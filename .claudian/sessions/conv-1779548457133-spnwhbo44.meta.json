@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779548457133-spnwhbo44",
+  "providerId": "claude",
+  "title": "Restructure Obsidian creative workflow notes",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779548457133,
+  "updatedAt": 1779549765196,
+  "lastResponseAt": 1779549765196,
+  "sessionId": "8585db33-0829-46ba-a8af-3701c937b15f",
+  "providerState": {
+    "providerSessionId": "8585db33-0829-46ba-a8af-3701c937b15f"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 4958,
+    "cacheReadInputTokens": 87119,
+    "contextWindow": 1000000,
+    "contextTokens": 92083,
+    "percentage": 9,
+    "contextWindowIsAuthoritative": true
+  }
+}
