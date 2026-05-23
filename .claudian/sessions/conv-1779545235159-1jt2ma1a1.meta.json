@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779545235159-1jt2ma1a1",
+  "providerId": "claude",
+  "title": "整理人类AI发展历程与关键节点笔记",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779545235159,
+  "updatedAt": 1779545722117,
+  "lastResponseAt": 1779545722117,
+  "sessionId": "eddb91b1-f0a0-4e76-85b5-19f5302ab3c8",
+  "providerState": {
+    "providerSessionId": "eddb91b1-f0a0-4e76-85b5-19f5302ab3c8"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 1220,
+    "cacheReadInputTokens": 92343,
+    "contextWindow": 1000000,
+    "contextTokens": 93569,
+    "percentage": 9,
+    "contextWindowIsAuthoritative": true
+  }
+}
