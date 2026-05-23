@@ -4,6 +4,20 @@
   "title": "Obsidian Vault 多任务整理与归档更新",
   "titleGenerationStatus": "success",
   "createdAt": 1779554026174,
-  "updatedAt": 1779554030857,
-  "sessionId": null
+  "updatedAt": 1779554912252,
+  "lastResponseAt": 1779554912252,
+  "sessionId": "cbd9aa18-c6aa-4a16-b67f-92742792a798",
+  "providerState": {
+    "providerSessionId": "cbd9aa18-c6aa-4a16-b67f-92742792a798"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2318,
+    "cacheReadInputTokens": 149443,
+    "contextWindow": 1000000,
+    "contextTokens": 151762,
+    "percentage": 15,
+    "contextWindowIsAuthoritative": true
+  }
 }
