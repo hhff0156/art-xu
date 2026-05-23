@@ -4,8 +4,8 @@
   "title": "介绍 Claude AI 身份",
   "titleGenerationStatus": "success",
   "createdAt": 1779257364166,
-  "updatedAt": 1779447285742,
-  "lastResponseAt": 1779447285742,
+  "updatedAt": 1779447708339,
+  "lastResponseAt": 1779447708339,
   "sessionId": "c1c44ecd-b29b-44ab-9341-b7794f1ea966",
   "providerState": {
     "providerSessionId": "c1c44ecd-b29b-44ab-9341-b7794f1ea966"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 4511,
-    "cacheReadInputTokens": 262068,
+    "cacheCreationInputTokens": 1021,
+    "cacheReadInputTokens": 276380,
     "contextWindow": 1000000,
-    "contextTokens": 266580,
-    "percentage": 27,
+    "contextTokens": 277402,
+    "percentage": 28,
     "contextWindowIsAuthoritative": true
   }
 }
