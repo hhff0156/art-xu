@@ -248,6 +248,7 @@ sources:
 | 2025 | **Agent / 深度研究 / 推理模型** 成为新主战场 | AI 从「回答问题」走向「替人完成任务」 |
 | 2026.02 | xAI 并入 SpaceX;World Labs 完成 10 亿美元融资 | Musk 整合 AI + 航天;Fei-Fei Li 空间智能获资本认可 |
 | 2026.05.18 | ⚖️ Musk vs Altman 审判:**Musk 败诉,宣布上诉** | 陪审团认定超过 3 年诉讼时效,审判不到 2 小时 |
+| 2026.05.19 | 🔥 **Karpathy 加入 Anthropic Claude pre-training 团队** | OpenAI 联创再失一员;主导用 Claude 加速 Claude 自身预训练研究——AI 自举训练新范式 |
 
 ### 2024 年的诺贝尔时刻
 
