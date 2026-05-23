@@ -19,7 +19,7 @@ aliases: [2GATE, 平台-档-2026-2GATE]
 > 升级原因:
 > - **Q1=C 决策** → 责编 5DIM 评分体系拆为「小说版 / 剧本版」两套,gate 数由 2 → 3
 > - **Q2=C 决策** → 新增「软 gate」概念(评论审稿可触发小说重写小循环)
-> - 来源:IDB lessons L-026 · 用户授权 2026-05-23
+> - 来源:IDB lessons L-038 · 用户授权 2026-05-23
 
 ---
 
@@ -59,7 +59,7 @@ aliases: [2GATE, 平台-档-2026-2GATE]
 ## Changelog
 
 - **v1.0** · 2026-05-21 · @marx + @claude · 初稿落地 · 双 gate 框架抽离自 [[剧本-README-IDB|剧本-README-IDB]] §1 + [[平台层-审稿系统]]
-- **v1.0 → 残留壳** · 2026-05-23 · @marx + @claude · 升级到 [[平台-档-2026-3GATE 三 PROJECT LAW gate 标准|3GATE v1.0]] · 双 gate → 三 gate + 1 软 gate · 用户授权 Q1=C / Q2=C · L-026
+- **v1.0 → 残留壳** · 2026-05-23 · @marx + @claude · 升级到 [[平台-档-2026-3GATE 三 PROJECT LAW gate 标准|3GATE v1.0]] · 双 gate → 三 gate + 1 软 gate · 用户授权 Q1=C / Q2=C · L-038
 
 ---
 
