@@ -1,10 +1,12 @@
-# =====================================
+# ======================================
 # Code Owners · company-brain vault
 # 创建:2026-05-23
-# =====================================
-# 语法:路径(空格分隔)+ owner GitHub 用户名(@开头)
+# 最后更新:2026-05-23(加入 IDB / 银河遗纪 / IDB-IP 团队 owner)
+# ======================================
+# 语法:路径(空格用 \ 转义) + owner GitHub 用户名(@开头)
 # 当 PR 触碰对应路径时,owner 会被自动请求 review
 # 配合 main 分支保护规则「require review from Code Owners」生效
+# 规则匹配:文件中**最后一条**匹配的规则生效(具体路径放后面)
 
 # --- 全 vault 默认 owner ---
 * @nbswgn100k-boop
@@ -13,25 +15,30 @@
 /2-领域\ Areas/团队\ lessons/ @nbswgn100k-boop
 
 # --- 平台层规范 / 方法论 / lessons:必须 marx 审 ---
-/3-资源\ Resources/平台层-lessons-全局/ @nbswgn100k-boop
-/3-资源\ Resources/平台层-流程规范/ @nbswgn100k-boop
-/3-资源\ Resources/平台层-方法论银行/ @nbswgn100k-boop
-/3-资源\ Resources/方法论/ @nbswgn100k-boop
+/3-资源\ Resources/平台层-lessons-全层/ @nbswgn100k-boop
+/3-资源\ Resources/平台层-流程规范/    @nbswgn100k-boop
+/3-资源\ Resources/平台层-方法论银行/  @nbswgn100k-boop
+/3-资源\ Resources/方法论/             @nbswgn100k-boop
 
-# --- IP 核心 _canon:必须 marx 审 ---
+# --- IDB 项目 / 银河遗纪项目 / IDB-IP 知识库:团队 member 可审 ---
+/1-项目\ Projects/IDB/         @dingan323424-dev @xingyuwu717
+/1-项目\ Projects/银河遗纪/    @dingan323424-dev @xingyuwu717
+/2-领域\ Areas/IDB-IP/         @dingan323424-dev @xingyuwu717
+
+# --- IP 核心 _canon / _admin:仍由 marx 把关(覆盖上一段的 IDB-IP/) ---
 /2-领域\ Areas/IDB-IP/_canon/ @nbswgn100k-boop
 /2-领域\ Areas/IDB-IP/_admin/ @nbswgn100k-boop
 
 # --- 治理与协议:必须 marx 审 ---
-/CLAUDE.md @nbswgn100k-boop
-/首页.md @nbswgn100k-boop
-/.gitignore @nbswgn100k-boop
-/.github/ @nbswgn100k-boop
+/CLAUDE.md   @nbswgn100k-boop
+/首页.md     @nbswgn100k-boop
+/.gitignore  @nbswgn100k-boop
+/.github/    @nbswgn100k-boop
 
 # --- 模板:必须 marx 审(改了影响全员) ---
 /_templates/ @nbswgn100k-boop
 
-# =====================================
+# ======================================
 # 注:GitHub CODEOWNERS 中,空格用 \ 转义
 # 最后一条匹配生效(具体路径覆盖通配)
-# =====================================
+# ======================================
