@@ -1,7 +1,7 @@
 # ======================================
 # Code Owners · company-brain vault
 # 创建:2026-05-23
-# 最后更新:2026-05-24(加入 scripts/ 与 .obsidian/ baseline 路径;待修 银河遗纪→Mnemosyne-银河遗迹)
+# 最后更新:2026-05-24(治理 pack v2 + Mnemosyne-银河遗纪 路径修正)
 # ======================================
 # 语法:路径(空格用 \ 转义) + owner GitHub 用户名(@开头)
 # 当 PR 触碰对应路径时,owner 会被自动请求 review
@@ -22,7 +22,7 @@
 
 # --- IDB 项目 / 银河遗纪项目 / IDB-IP 知识库:团队 member 可审 ---
 /1-项目\ Projects/IDB/         @dingan323424-dev @xingyuwu717
-/1-项目\ Projects/银河遗纪/    @dingan323424-dev @xingyuwu717
+/1-项目\ Projects/Mnemosyne-银河遗纪/    @dingan323424-dev @xingyuwu717
 /2-领域\ Areas/IDB-IP/         @dingan323424-dev @xingyuwu717
 
 # --- IP 核心 _canon / _admin:仍由 marx 把关(覆盖上一段的 IDB-IP/) ---

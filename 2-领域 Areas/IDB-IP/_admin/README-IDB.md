@@ -435,7 +435,7 @@ L-038 之前的 5 个故事(化妆镜 / 夹层 / 筹码 / 站台 / 充电宝)按
   - **关联改动**(本段 Phase 2 B1+B2 第一段一并):
     - [[剧本-README-IDB|剧本-README-IDB]] §1 改残留壳(保留 §1.5 5DIM)+ §2 加 pointer callout 指 [[平台-档-2026-TRIG 触发语驱动协议|TRIG]]
     - [[项目流程与关键节点-IDB|项目流程与关键节点-IDB]] §二(11 阶段)改残留壳指 [[平台-档-2026-13STAGE 13 阶段流水线|13STAGE]]
-    - [[Mnemosyne-银河遗迹/README|Mnemosyne README]] L47/L84/L149/L158 改 pipe syntax(5DIM 永久红链 by design + L84 加 callout)
+    - [[Mnemosyne-银河遗纪/README|Mnemosyne README]] L47/L84/L149/L158 改 pipe syntax(5DIM 永久红链 by design + L84 加 callout)
     - [[_canon-YAML-schema]] §10 补 L-002 caveat callout(接力卡 §3.1 A2 残留事项闭合)
 
 ---

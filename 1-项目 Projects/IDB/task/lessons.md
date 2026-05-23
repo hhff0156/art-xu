@@ -20,7 +20,7 @@ ACCESS LEVEL: CREATOR
 **事件**:IDB memory.md 从 v1.0 单文件结构(IDB-档-2026-MEM)三分拆为:
 - 跨 IP 作者品味 → [[作者品味-跨IP]](平台-档-2026-MEM)
 - IDB IP 衍生品味 → 本目录 memory.md v2.0
-- Mnemosyne IP 占位 → [[Mnemosyne-银河遗迹/task/memory]](MNM-档-2026-MEM v0.1)
+- Mnemosyne IP 占位 → [[Mnemosyne-银河遗纪/task/memory]](MNM-档-2026-MEM v0.1)
 
 **v1.0 永久备份位置**:[[4-归档 Archives/memory备份/IDB-memory-v1.0-pre三分拆-2026-05-21]]
 **v1.0 另一份归档拷贝**:[[4-归档 Archives/IDB-旧打包副本-2026-05/task-idb-marx根版/memory]](12 月内有效)

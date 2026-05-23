@@ -136,7 +136,7 @@ LLM 在自动生成 wikilink 时大小写不一致,加上 `follow-builders` 没�
 
 ### 问题
 
-写 `[[2-领域 Areas/AI 工作流治理/Lore Master 岗位手册]]` 或 `[[Mnemosyne-银河遗迹/README]]` —— Obsidian wikilink **是 filename-based 的**,带路径只会让目标变成"匹配整个字符串的笔记名",几乎肯定是死链。
+写 `[[2-领域 Areas/AI 工作流治理/Lore Master 岗位手册]]` 或 `[[Mnemosyne-银河遗纪/README]]` —— Obsidian wikilink **是 filename-based 的**,带路径只会让目标变成"匹配整个字符串的笔记名",几乎肯定是死链。
 
 ### 根因
 

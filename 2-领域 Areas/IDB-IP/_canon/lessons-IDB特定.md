@@ -238,8 +238,8 @@ ACCESS_LEVEL: CREATOR
     - [[项目流程与关键节点-IDB]] §二残留壳 + §三 节点 D / E / F / G
     - [[README-IDB]] §3.4 平台层依赖 + §3.5 微调清单 + §6.2 十五文件预读
     - [[CLAUDE-IDB]] Development Workflow + gate 表 + Project Lessons
-  - Mnemosyne 实例(1-项目 Projects/Mnemosyne-银河遗迹/):
-    - [[Mnemosyne-银河遗迹/README|Mnemosyne README]] §2 流水线 16 阶段 ASCII + §5.1 编号块 20 位
+  - Mnemosyne 实例(1-项目 Projects/Mnemosyne-银河遗纪/):
+    - [[Mnemosyne-银河遗纪/README|Mnemosyne README]] §2 流水线 16 阶段 ASCII + §5.1 编号块 20 位
 - **铁律级别**:⚡ **PROJECT LAW · 红线级别**(与 L-012 结构稿硬 gate / L-025 责编评分体系 同级 · L-012 + L-025 + L-038 三者构成"流水线 gate 铁律三角":L-012 管结构 / L-025 管单套责编评分(已被 L-038 拆 2 套替代)/ L-038 管 16 阶段 + 拆 2 套 5DIM + 软 gate)
 - **协同条目**:L-012(结构稿硬 gate · 沿用)/ L-025(5 维度评分体系 · 被 L-038 拆为小说版 / 剧本版)/ L-021(责编为新固定阶段 · 与 L-038 新增 gate 2/gate 3 同源)/ L-026(四人盲审委员会 · IDB IP 历史编号 · 与本 L-038 不重叠)
 - **来源**:用户原话(等价)「这里的结构有问题:1、写作执行后应该是小说创作,要把小说和分镜表分开;小说创作要在鱼骨图结构稿上完成;2、剧本环节后应该是责编评审评分,然后是分集、分场,再之后才是分镜表;请重塑 idb及 mnemosyne-银河遗纪的创作流程」(2026-05-23)+ Q1/Q2 二次拍板「q1:c;q2:c」
