@@ -12,6 +12,8 @@
 .obsidian/canvas.json
 .obsidian/hotkeys.json
 .obsidian/plugins/*/data.json
+# obsidian-git 运行时生成的凭据 askpass 中转脚本(SSH/HTTPS 密码)· exec 权限因系统而异
+.obsidian/plugins/obsidian-git/obsidian_askpass.sh
 
 # --- Claudian 本机配置(含 cliPath,因机器而异) ---
 .claudian/claudian-settings.json
