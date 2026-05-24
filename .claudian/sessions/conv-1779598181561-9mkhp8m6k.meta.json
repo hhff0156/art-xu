@@ -4,8 +4,8 @@
   "title": "Enrich Obsidian notes with tags and wikilinks",
   "titleGenerationStatus": "success",
   "createdAt": 1779598181561,
-  "updatedAt": 1779598307944,
-  "lastResponseAt": 1779598307944,
+  "updatedAt": 1779598532703,
+  "lastResponseAt": 1779598532703,
   "sessionId": "8e8a77d9-2ab4-46e2-b652-a01dda6a2ced",
   "providerState": {
     "providerSessionId": "8e8a77d9-2ab4-46e2-b652-a01dda6a2ced"
@@ -14,11 +14,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 6227,
-    "cacheReadInputTokens": 35914,
+    "cacheCreationInputTokens": 3246,
+    "cacheReadInputTokens": 64743,
     "contextWindow": 1000000,
-    "contextTokens": 42142,
-    "percentage": 4,
+    "contextTokens": 67990,
+    "percentage": 7,
     "contextWindowIsAuthoritative": true
   }
 }

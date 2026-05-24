@@ -14,7 +14,7 @@ generated_at: 2026-05-23T23:08:22.909Z
 # AI Builders Digest, May 24, 2026
 
 > [!tldr] Today's signal
-> [[人物_Aaron_Levie]]预判 security engineer 的招聘潮;[[人物_Garry_Tan]]开火 Geoffrey Moore 的 chasm 框架并开源 [[产品_GBrain]];[[人物_swyx]]给出 transformer 学习边界的判断,并发布 [[产品_Kakuna]] skills;[[公司_Anthropic]]给 [[产品_Claude_Managed_Agents]] 同时上线 dreaming / outcomes / multiagent;[[人物_Oriol_Vinyals]] 解释 [[公司_Google]] 为什么坚持押注 world model。
+> [[人物_Aaron_Levie]]预判 security engineer 的招聘潮;[[人物_Garry_Tan]]开火 Geoffrey Moore 的 chasm 框架并开源 [[产品_GBrain]];[[人物_swyx]]给出 transformer 学习边界的判断,并发布 [[产品_Kakuna]] skills;[[公司_Anthropic]]给 [[产品_Claude_Managed_Agents]] 同时上线 [[概念_Dreaming|dreaming]] / [[概念_Outcomes|outcomes]] / [[概念_Multiagent_Orchestration|multiagent]];[[人物_Oriol_Vinyals]] 解释 [[公司_Google]] 为什么坚持押注 world model。
 
 ## X / Twitter
 
@@ -96,25 +96,25 @@ https://x.com/steipete/status/2057946259709628781
 
 ### [[公司_Anthropic]], Claude Blog
 
-**New in Claude Managed Agents: dreaming, outcomes, and multiagent orchestration** (published May 06, 2026)
+**New in Claude Managed Agents: [[概念_Dreaming|dreaming]], [[概念_Outcomes|outcomes]], and [[概念_Multiagent_Orchestration|multiagent orchestration]]** (published May 06, 2026)
 
-[[公司_Anthropic]] shipped three updates to [[产品_Claude_Managed_Agents]]. The headline release is **dreaming**, a research preview where a scheduled process reviews past sessions and memory stores, extracts patterns, and curates memory so agents self-improve between runs, surfacing recurring mistakes, converged workflows, and team-wide preferences that a single agent can't see on its own. Second is **outcomes**: you write a rubric describing what success looks like, and a separate grader (with its own context window so it isn't tainted by the agent's reasoning) evaluates each output and pinpoints what to change. In internal benchmarks, outcomes improved task success by up to 10 points over a standard prompting loop, with +8.4% on docx and +10.1% on pptx generation. Third is **multiagent orchestration**: a lead agent breaks a job into pieces and fans subagents out across a shared filesystem, checking back mid-workflow because every event and agent memory is persistent, with full traces visible in the Claude Console. Early users include [[公司_Harvey]] (~6x completion rates with dreaming on long-form legal drafting), [[公司_Netflix]]'s platform team (parallel build-log analysis across thousands of apps), Spiral by Every (lead agent on [[模型_Claude_Haiku]] delegating drafts to subagents on [[模型_Claude_Opus]], gated by outcomes against their editorial rubric), and Wisedocs (50% faster document reviews with outcomes-graded QA).
+[[公司_Anthropic]] shipped three updates to [[产品_Claude_Managed_Agents]]. The headline release is **[[概念_Dreaming|dreaming]]**, a research preview where a scheduled process reviews past sessions and memory stores, extracts patterns, and curates memory so agents self-improve between runs, surfacing recurring mistakes, converged workflows, and team-wide preferences that a single agent can't see on its own. Second is **[[概念_Outcomes|outcomes]]**: you write a rubric describing what success looks like, and a separate grader (with its own context window so it isn't tainted by the agent's reasoning) evaluates each output and pinpoints what to change. In internal benchmarks, outcomes improved task success by up to 10 points over a standard prompting loop, with +8.4% on docx and +10.1% on pptx generation. Third is **[[概念_Multiagent_Orchestration|multiagent orchestration]]**: a lead agent breaks a job into pieces and fans subagents out across a shared filesystem, checking back mid-workflow because every event and agent memory is persistent, with full traces visible in the Claude Console. Early users include [[公司_Harvey]] (~6x completion rates with dreaming on long-form legal drafting), [[公司_Netflix]]'s platform team (parallel build-log analysis across thousands of apps), Spiral by Every (lead agent on [[模型_Claude_Haiku]] delegating drafts to subagents on [[模型_Claude_Opus]], gated by outcomes against their editorial rubric), and Wisedocs (50% faster document reviews with outcomes-graded QA).
 
 > [!quote] Anthropic
 > Together, memory and dreaming form a robust memory system for self-improving agents. Memory lets each agent capture what it learns as it works. Dreaming refines that memory between sessions, pulling shared learnings across agents and keeping it up-to-date.
 
 https://claude.com/blog/new-in-claude-managed-agents
 
-**Claude Managed Agents 上新:dreaming、outcomes、multiagent orchestration**(发布于 2026 年 5 月 6 日)
+**Claude Managed Agents 上新:[[概念_Dreaming|dreaming]]、[[概念_Outcomes|outcomes]]、[[概念_Multiagent_Orchestration|multiagent orchestration]]**(发布于 2026 年 5 月 6 日)
 
-[[公司_Anthropic]] 一次性给 [[产品_Claude_Managed_Agents]] 发了三个更新。最受关注的是 **dreaming** research preview:一个定时任务会回顾过去的 session 和 memory store,提取模式并整理记忆,让 agent 在两次运行之间自我改进,从而暴露单个 agent 自己看不到的反复犯错、共识工作流以及团队层面的偏好。第二个是 **outcomes**:你写一份描述 "什么算成功" 的 rubric,由一个独立的 grader(拥有自己的 context window,不会被 agent 自己的推理污染)来打分并指出该改什么。Anthropic 内部 benchmark 显示,outcomes 让任务成功率最多提升 10 个百分点,其中 docx 生成 +8.4%、pptx +10.1%。第三个是 **multiagent orchestration**:lead agent 把任务拆给若干 subagent,大家共享同一个文件系统并行执行,因为所有 event 和 agent 记忆都持久化,lead 可以在工作流中途回头查看进度,Claude Console 里能看到完整 trace。早期用户包括 [[公司_Harvey]](dreaming 让长篇法律起草任务的完成率提升约 6 倍)、[[公司_Netflix]] 平台团队(跨数千应用并行分析构建日志)、Spiral by Every(lead 跑在 [[模型_Claude_Haiku]] 上,把起草任务分发给跑 [[模型_Claude_Opus]] 的 subagent,再用 outcomes 按编辑 rubric 把关)、以及 Wisedocs(outcomes 评分让文档 review 速度提升 50%)。
+[[公司_Anthropic]] 一次性给 [[产品_Claude_Managed_Agents]] 发了三个更新。最受关注的是 **[[概念_Dreaming|dreaming]]** research preview:一个定时任务会回顾过去的 session 和 memory store,提取模式并整理记忆,让 agent 在两次运行之间自我改进,从而暴露单个 agent 自己看不到的反复犯错、共识工作流以及团队层面的偏好。第二个是 **[[概念_Outcomes|outcomes]]**:你写一份描述 "什么算成功" 的 rubric,由一个独立的 grader(拥有自己的 context window,不会被 agent 自己的推理污染)来打分并指出该改什么。Anthropic 内部 benchmark 显示,outcomes 让任务成功率最多提升 10 个百分点,其中 docx 生成 +8.4%、pptx +10.1%。第三个是 **[[概念_Multiagent_Orchestration|multiagent orchestration]]**:lead agent 把任务拆给若干 subagent,大家共享同一个文件系统并行执行,因为所有 event 和 agent 记忆都持久化,lead 可以在工作流中途回头查看进度,Claude Console 里能看到完整 trace。早期用户包括 [[公司_Harvey]](dreaming 让长篇法律起草任务的完成率提升约 6 倍)、[[公司_Netflix]] 平台团队(跨数千应用并行分析构建日志)、Spiral by Every(lead 跑在 [[模型_Claude_Haiku]] 上,把起草任务分发给跑 [[模型_Claude_Opus]] 的 subagent,再用 outcomes 按编辑 rubric 把关)、以及 Wisedocs(outcomes 评分让文档 review 速度提升 50%)。
 
 > [!quote] Anthropic
 > Memory 和 dreaming 一起构成了一套面向自我改进 agent 的记忆系统。Memory 让每个 agent 在工作中沉淀所学,dreaming 则在 session 之间打磨这份记忆,把多个 agent 的共同 learning 汇总并持续更新。
 
 https://claude.com/blog/new-in-claude-managed-agents
 
-#ai/agents #ai/anthropic #ai/products
+#ai/agents #ai/anthropic #ai/products #ai/dreaming #ai/outcomes #ai/multiagent
 
 ## Podcasts
 
@@ -130,7 +130,7 @@ His most striking framing is hedged confidence rather than conviction:
 > [!quote] Oriol Vinyals
 > Do we need world models? If we make it work, definitely we'll need it. If we don't, maybe it's okay. But it's good to have the bets as well placed rightfully.
 
-On velocity, he notes that [[模型_Gemini]] Flash is now outperforming the Pro of only a few months ago, and that keeps happening, a reminder that "frontier" is a floor that keeps rising rather than a static ceiling. On [[公司_Google]]'s structural advantage, Vinyals argues the company is unique because the rest of the org is fully bought into the LLM era, so the Gemini team can push more research risk knowing distribution will follow. The vertical integration with TPU compounds this: he recounts being in a room around 2013 to 2014 with [[人物_Jeff_Hinton]], [[人物_Jeff_Dean]] and [[人物_Ilya_Sutskever]] deciding what servers should look like, with the realization that you can predict where research is going and shape capex years ahead.
+On velocity, he notes that [[模型_Gemini]] Flash is now outperforming the Pro of only a few months ago, and that keeps happening, a reminder that "frontier" is a floor that keeps rising rather than a static ceiling. On [[公司_Google]]'s structural advantage, Vinyals argues the company is unique because the rest of the org is fully bought into the LLM era, so the Gemini team can push more research risk knowing distribution will follow. The vertical integration with TPU compounds this: he recounts being in a room around 2013 to 2014 with [[人物_Jeff_Hinton]], [[人物_Jeff_Dean]] and [[人物_Ilya_Sutskever]] deciding what servers should look like, with the realization that you can predict where research is going and shape [[概念_Capex|capex]] years ahead.
 
 Asked about selling compute to [[公司_Anthropic]], he frames it as portfolio thinking rather than abandoning conviction: compute that creates revenue today gets reinvested into longer-horizon research. His parting line to builders: use the models for anything you do, even if you think there is no remote connection to AI.
 
@@ -146,13 +146,13 @@ https://www.youtube.com/watch?v=NQczevdpxq0
 > [!quote] Oriol Vinyals
 > 我们需要 world model 吗?如果它能 work,那肯定需要;如果不 work,也许也 OK。但把赌注下在该下的地方,本来就是好事。
 
-谈到模型进步速度,他提到现在的 [[模型_Gemini]] Flash 已经超过几个月前的 Pro,而且这种现象在持续发生。"前沿" 不是静态的天花板,而是一直在抬升的地板。谈到 [[公司_Google]] 的结构性优势,他认为最大的不同是公司其他部分已经完全 buy in LLM 时代,所以 Gemini 团队可以承担更高的研究风险,因为知道分发渠道会跟上。和 TPU 硬件的纵向整合放大了这一点:他回忆 2013 到 2014 年左右和 [[人物_Jeff_Hinton]]、[[人物_Jeff_Dean]]、[[人物_Ilya_Sutskever]] 一起在房间里决定服务器配置,意识到你能预测研究方向,就能反过来影响多年后的 capex 走向。
+谈到模型进步速度,他提到现在的 [[模型_Gemini]] Flash 已经超过几个月前的 Pro,而且这种现象在持续发生。"前沿" 不是静态的天花板,而是一直在抬升的地板。谈到 [[公司_Google]] 的结构性优势,他认为最大的不同是公司其他部分已经完全 buy in LLM 时代,所以 Gemini 团队可以承担更高的研究风险,因为知道分发渠道会跟上。和 TPU 硬件的纵向整合放大了这一点:他回忆 2013 到 2014 年左右和 [[人物_Jeff_Hinton]]、[[人物_Jeff_Dean]]、[[人物_Ilya_Sutskever]] 一起在房间里决定服务器配置,意识到你能预测研究方向,就能反过来影响多年后的 [[概念_Capex|capex]] 走向。
 
 被问到把算力卖给 [[公司_Anthropic]],他用组合思维解释,而不是 "不再看好" 的让步:今天能产生现金流的算力,可以反哺更长周期的研究。给 builder 的临别赠言:就去用模型,哪怕你的事情看起来跟 AI 八竿子打不着。
 
 https://www.youtube.com/watch?v=NQczevdpxq0
 
-#ai/research #ai/gemini #ai/world-models
+#ai/research #ai/gemini #ai/world-models #ai/capex
 
 ---
 
