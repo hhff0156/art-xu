@@ -56,7 +56,7 @@ total_references: 2113
 | 3 | [[产品_Gemini_Spark]] |
 | 3 | [[产品_Gemini_App]] |
 | 3 | [[产品_ChatGPT]] |
-| 3 | [[产品_Hermes_Agent\]] |
+| 3 | [[产品_Hermes_Agent]] |
 | 2 | [[产品_HubSpot]] |
 | 2 | [[产品_WinFS]] |
 
@@ -154,7 +154,7 @@ _(共 35 个 · 已列前 30 · 完整见 `公司/` 目录)_
 | 18 | [[概念_学习循环]] |
 | 18 | [[概念_本地AI部署]] |
 | 17 | [[概念_Hooks]] |
-| 17 | [[概念_CLAUDE_md\]] |
+| 17 | [[概念_CLAUDE_md]] |
 | 16 | [[概念_PARA]] |
 | 16 | [[概念_预测市场]] |
 | 16 | [[概念_Claude宪法]] |
@@ -179,13 +179,13 @@ _(共 63 个 · 已列前 30 · 完整见 `概念/` 目录)_
 |---:|---|
 | 34 | [[模型_Gemma_4]] |
 | 24 | [[模型_Claude_Opus_4.7]] |
-| 7 | [[模型_Gemma_4\]] |
+| 7 | [[模型_Gemma_4]] |
 | 6 | [[模型_Gemini_3.5_Flash]] |
 | 4 | [[模型_Gemini]] |
 | 3 | [[模型_Composer_2.5]] |
 | 3 | [[模型_Claude_Sonnet_4.5]] |
 | 3 | [[模型_Claude_Opus_4.5]] |
-| 3 | [[模型_Claude_Opus_4.7\]] |
+| 3 | [[模型_Claude_Opus_4.7]] |
 | 2 | [[模型_Gemini_Live]] |
 | 2 | [[模型_Claude_Haiku]] |
 | 2 | [[模型_Claude_Opus]] |
