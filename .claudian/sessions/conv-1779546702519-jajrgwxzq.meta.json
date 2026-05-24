@@ -4,20 +4,20 @@
   "title": "同步今日工作到 GitHub 并通知成员",
   "titleGenerationStatus": "success",
   "createdAt": 1779546702520,
-  "updatedAt": 1779554233698,
-  "lastResponseAt": 1779554233698,
+  "updatedAt": 1779593429734,
+  "lastResponseAt": 1779593429734,
   "sessionId": "c217c54e-67e8-4b65-a563-795cc1c7b309",
   "providerState": {
     "providerSessionId": "c217c54e-67e8-4b65-a563-795cc1c7b309"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 6,
-    "cacheCreationInputTokens": 1252,
-    "cacheReadInputTokens": 94451,
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 343,
+    "cacheReadInputTokens": 108304,
     "contextWindow": 1000000,
-    "contextTokens": 95709,
-    "percentage": 10,
+    "contextTokens": 108648,
+    "percentage": 11,
     "contextWindowIsAuthoritative": true
   }
 }

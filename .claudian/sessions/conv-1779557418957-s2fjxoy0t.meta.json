@@ -4,8 +4,8 @@
   "title": "移动AI发展史文件到Vault合适位置",
   "titleGenerationStatus": "success",
   "createdAt": 1779557418957,
-  "updatedAt": 1779557694604,
-  "lastResponseAt": 1779557694604,
+  "updatedAt": 1779593499530,
+  "lastResponseAt": 1779592766064,
   "sessionId": "0c84b7b0-ec04-4332-8ed5-564f40eb4ed5",
   "providerState": {
     "providerSessionId": "0c84b7b0-ec04-4332-8ed5-564f40eb4ed5"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 482,
-    "cacheReadInputTokens": 39078,
+    "cacheCreationInputTokens": 530,
+    "cacheReadInputTokens": 47317,
     "contextWindow": 1000000,
-    "contextTokens": 39561,
-    "percentage": 4,
+    "contextTokens": 47848,
+    "percentage": 5,
     "contextWindowIsAuthoritative": true
   }
 }
