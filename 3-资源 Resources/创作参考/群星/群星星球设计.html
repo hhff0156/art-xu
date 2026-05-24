@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>群星星球环境类型参考库</title>
+<link rel="stylesheet" href="../../_reveal.css" />
+<style>
+/* ===== Apple Design Variables ===== */
+:root {
+  --apple-bg:        #F5F5F7;
+  --apple-white:     #FFFFFF;
+  --apple-off-white: #FBFBFD;
+  --apple-label-1:   #1D1D1F;
+  --apple-label-2:   #3D3D3F;
+  --apple-label-3:   #6E6E73;
+  --apple-label-4:   #86868B;
+  --apple-blue:      #0071E3;
+  --apple-green:     #34C759;
+  --apple-orange:    #FF9500;
+  --apple-red:       #FF3B30;
+  --apple-purple:    #5856D6;
+  --apple-separator: rgba(0,0,0,0.08);
+  --apple-fill:      rgba(120,120,128,0.12);
+}
+
+/* ===== Global Reset ===== */
+.reveal { font-family: -apple-system, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif; font-size: 18px; color: var(--apple-label-2); }
+.reveal * { box-sizing: border-box; }
+.reveal section { height: 100%; overflow: hidden; }
+.reveal h1, .reveal h2, .reveal h3 { font-family: -apple-system, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif; }
+.reveal ul, .reveal ol { margin: 0; padding-left: 1.2em; }
+.reveal p { margin: 0; }
+
+/* ===== Slide Wrappers ===== */
+.slide-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 4% 5%;
+  background: var(--apple-off-white);
+}
+.cover-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6% 7%;
+  background: #0A0A12;
+  position: relative;
+  overflow: hidden;
+}
+.cover-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, rgba(88,86,214,0.25) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(0,113,227,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ===== Section Cover (Chapter Slides) ===== */
+.section-cover {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5% 6.5%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== Slide Header ===== */
+.slide-header {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  margin-bottom: 2.5%;
+  padding-bottom: 2%;
+  border-bottom: 1px solid var(--apple-separator);
+  flex-shrink: 0;
+}
+.slide-header h2 {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--apple-label-1);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.slide-header .badge {
+  font-size: 0.65em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25em 0.8em;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+/* ===== Cards & Layout ===== */
+.card {
+  background: var(--apple-white);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  padding: 1.4% 2%;
+}
+.card-sm {
+  background: var(--apple-white);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 1% 1.4%;
+}
+.highlight-box {
+  border-left: 3px solid var(--apple-blue);
+  background: rgba(0,113,227,0.06);
+  border-radius: 0 10px 10px 0;
+  padding: 0.8% 1.2%;
+}
+.callout {
+  background: var(--apple-white);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8%;
+  padding: 1% 1.4%;
+}
+.callout-icon {
+  font-size: 1.1em;
+  flex-shrink: 0;
+  margin-top: 0.05em;
+}
+
+.two-col   { display: grid; grid-template-columns: 1fr 1fr;      gap: 1.4%; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr;  gap: 1.2%; }
+.four-col  { display: grid; grid-template-columns: repeat(4,1fr); gap: 1%; }
+
+/* ===== Typography ===== */
+.section-num { font-size: 0.65em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; }
+.dim-label { font-size: 0.62em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--apple-label-3); margin-bottom: 0.3em; }
+.dim-val { font-size: 0.72em; color: var(--apple-label-2); line-height: 1.5; }
+.tag-pill {
+  display: inline-block;
+  font-size: 0.6em;
+  font-weight: 600;
+  padding: 0.22em 0.75em;
+  border-radius: 20px;
+  margin: 0.15em 0.2em 0.15em 0;
+  white-space: nowrap;
+}
+.tags-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-top: auto; padding-top: 2%; }
+.slide-footer { font-size: 0.58em; color: var(--apple-label-4); margin-top: auto; padding-top: 1.5%; flex-shrink: 0; }
+
+/* ===== Planet Type Header Bar ===== */
+.planet-header {
+  border-radius: 14px;
+  padding: 2% 2.5%;
+  margin-bottom: 2%;
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.planet-header::after {
+  content: '';
+  position: absolute;
+  right: -3%;
+  top: -40%;
+  width: 45%;
+  height: 200%;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  pointer-events: none;
+}
+.planet-num {
+  font-size: 2em;
+  font-weight: 800;
+  opacity: 0.35;
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.planet-title-block { flex: 1; min-width: 0; }
+.planet-name { font-size: 1.35em; font-weight: 700; letter-spacing: -0.02em; color: #fff; line-height: 1.1; margin-bottom: 0.2em; }
+.planet-tagline { font-size: 0.68em; color: rgba(255,255,255,0.78); font-style: italic; }
+
+/* ===== Color-coded planet types ===== */
+.ph-inferno  { background: linear-gradient(120deg, #7B1A0F, #CC3A1E); }
+.ph-desert   { background: linear-gradient(120deg, #7A4510, #C97A28); }
+.ph-acid     { background: linear-gradient(120deg, #3A6020, #6AAD2E); }
+.ph-ice      { background: linear-gradient(120deg, #1A4A7A, #2A85CC); }
+.ph-split    { background: linear-gradient(120deg, #7A3010, #5856D6 100%); }
+.ph-em       { background: linear-gradient(120deg, #2E1A7A, #5856D6); }
+.ph-ocean    { background: linear-gradient(120deg, #0A3060, #0071E3); }
+.ph-heavy    { background: linear-gradient(120deg, #2A2A32, #636372); }
+.ph-vacuum   { background: linear-gradient(120deg, #0A0A10, #2A2A3A); }
+.ph-binary   { background: linear-gradient(120deg, #7A4510, #C97A28 45%, #7856D6 100%); }
+.ph-rad      { background: linear-gradient(120deg, #1A4A1A, #32A060); }
+.ph-under    { background: linear-gradient(120deg, #2A1A4A, #5A3090); }
+
+/* Tag colors for each planet type */
+.tag-inferno { background: rgba(204,58,30,0.15); color: #CC3A1E; }
+.tag-desert  { background: rgba(201,122,40,0.15); color: #A06020; }
+.tag-acid    { background: rgba(106,173,46,0.15); color: #4A8A10; }
+.tag-ice     { background: rgba(42,133,204,0.15); color: #1A6AAA; }
+.tag-split   { background: rgba(88,86,214,0.15); color: #3836B4; }
+.tag-em      { background: rgba(88,86,214,0.18); color: #3836B4; }
+.tag-ocean   { background: rgba(0,113,227,0.13); color: #005BB5; }
+.tag-heavy   { background: rgba(99,99,114,0.15); color: #3A3A50; }
+.tag-vacuum  { background: rgba(30,30,46,0.12); color: #2A2A40; }
+.tag-binary  { background: rgba(201,122,40,0.15); color: #7856A6; }
+.tag-rad     { background: rgba(50,160,96,0.15); color: #1A7040; }
+.tag-under   { background: rgba(90,48,144,0.15); color: #5A3090; }
+
+/* ===== 十维框架表 ===== */
+.dim-table { width: 100%; border-collapse: collapse; font-size: 0.72em; }
+.dim-table th { background: rgba(0,0,0,0.04); font-weight: 700; padding: 0.6em 0.8em; text-align: left; color: var(--apple-label-1); }
+.dim-table td { padding: 0.55em 0.8em; border-top: 1px solid var(--apple-separator); color: var(--apple-label-2); line-height: 1.4; vertical-align: top; }
+.dim-table tr:hover td { background: rgba(0,0,0,0.02); }
+.dim-table .td-name { font-weight: 700; color: var(--apple-label-1); white-space: nowrap; }
+.dim-table .td-sub  { color: var(--apple-label-3); }
+
+/* ===== Color dot ===== */
+.color-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; vertical-align: middle; margin-right: 0.3em; flex-shrink: 0; }
+
+/* ===== Type Grid (overview) ===== */
+.type-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1%; }
+.type-cell {
+  border-radius: 12px;
+  padding: 1.2% 1.4%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+.type-cell .tc-num { font-size: 0.6em; font-weight: 700; opacity: 0.6; color: #fff; }
+.type-cell .tc-name { font-size: 0.82em; font-weight: 700; color: #fff; }
+.type-cell .tc-core { font-size: 0.58em; color: rgba(255,255,255,0.75); line-height: 1.35; }
+
+/* ===== G-133 档案 ===== */
+.archive-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2%; }
+.archive-row { display: flex; gap: 0.8%; align-items: flex-start; padding: 0.6% 0; border-bottom: 1px solid var(--apple-separator); }
+.archive-row:last-child { border-bottom: none; }
+.ar-label { font-size: 0.62em; font-weight: 700; color: var(--apple-label-3); min-width: 5.5em; flex-shrink: 0; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 0.1em; }
+.ar-val { font-size: 0.68em; color: var(--apple-label-2); line-height: 1.45; }
+
+/* ===== Modifier Table ===== */
+.mod-table { width: 100%; border-collapse: collapse; font-size: 0.7em; }
+.mod-table th { background: rgba(0,0,0,0.04); font-weight: 700; padding: 0.5em 0.8em; text-align: left; color: var(--apple-label-1); }
+.mod-table td { padding: 0.5em 0.8em; border-top: 1px solid var(--apple-separator); vertical-align: top; line-height: 1.4; }
+.mod-table .mod-name { font-weight: 700; color: var(--apple-label-1); }
+.mod-table .mod-eff  { color: var(--apple-label-2); }
+.mod-table .mod-dim  { color: var(--apple-label-3); font-size: 0.9em; }
+
+/* ===== Tag Library ===== */
+.tag-cat-title { font-size: 0.68em; font-weight: 700; color: var(--apple-label-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6%; }
+.tag-cat-pill { display: inline-block; font-size: 0.65em; font-weight: 600; padding: 0.2em 0.7em; border-radius: 20px; margin: 0.15em 0.2em 0.15em 0; background: var(--apple-fill); color: var(--apple-label-2); }
+
+/* Stars animation on cover */
+.stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; opacity: 0; animation: twinkle 3s infinite; }
+@keyframes twinkle { 0%,100%{opacity:0} 50%{opacity:0.8} }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ -->
+<!-- SLIDE 1: COVER -->
+<!-- ============================================================ -->
+<section>
+<div class="cover-wrap">
+  <div class="stars">
+    <div class="star" style="top:8%;left:12%;animation-delay:0s"></div>
+    <div class="star" style="top:15%;left:55%;animation-delay:0.7s;width:3px;height:3px"></div>
+    <div class="star" style="top:22%;left:80%;animation-delay:1.2s"></div>
+    <div class="star" style="top:35%;left:30%;animation-delay:0.3s"></div>
+    <div class="star" style="top:55%;left:88%;animation-delay:1.8s;width:3px;height:3px"></div>
+    <div class="star" style="top:70%;left:45%;animation-delay:0.9s"></div>
+    <div class="star" style="top:80%;left:15%;animation-delay:2.1s"></div>
+    <div class="star" style="top:90%;left:70%;animation-delay:0.5s;width:3px;height:3px"></div>
+    <div class="star" style="top:5%;left:90%;animation-delay:1.5s"></div>
+    <div class="star" style="top:45%;left:65%;animation-delay:2.5s"></div>
+    <div class="star" style="top:62%;left:25%;animation-delay:1.1s;width:3px;height:3px"></div>
+  </div>
+  <div style="position:relative;z-index:1;">
+    <div style="font-size:0.72em;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.45);margin-bottom:1.2em;">大世界环境建构工具 · v1.2</div>
+    <h1 style="font-size:2.4em;font-weight:800;color:#FFFFFF;letter-spacing:-0.03em;line-height:1.1;margin:0 0 0.4em;">群星星球<br>环境类型参考库</h1>
+    <p style="font-size:0.85em;color:rgba(255,255,255,0.55);margin:0 0 2em;max-width:32em;line-height:1.6;">十二种基础星球类型 · 十维建构框架<br>修正项系统 · 叙事标签词库 · G-133 完整档案</p>
+    <div style="display:flex;gap:0.8em;flex-wrap:wrap;">
+      <span style="font-size:0.62em;font-weight:600;padding:0.3em 1em;border-radius:20px;background:rgba(88,86,214,0.3);color:rgba(255,255,255,0.85);border:1px solid rgba(88,86,214,0.5);">科幻世界构建</span>
+      <span style="font-size:0.62em;font-weight:600;padding:0.3em 1em;border-radius:20px;background:rgba(0,113,227,0.3);color:rgba(255,255,255,0.85);border:1px solid rgba(0,113,227,0.5);">叙事设计</span>
+      <span style="font-size:0.62em;font-weight:600;padding:0.3em 1em;border-radius:20px;background:rgba(255,149,0,0.25);color:rgba(255,255,255,0.85);border:1px solid rgba(255,149,0,0.4);">环境建构</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 2: 十维建构框架 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap">
+  <div class="slide-header">
+    <div class="badge" style="background:rgba(0,113,227,0.1);color:var(--apple-blue);">导读</div>
+    <h2>十维建构框架</h2>
+  </div>
+  <div style="font-size:0.72em;color:var(--apple-label-3);margin-bottom:1.5%;font-style:italic;flex-shrink:0;">
+    它更关心的是：这些环境特征如何被观众快速识别、如何影响决策、如何生成故事、如何承载文明价值观。
+  </div>
+  <div class="card" style="flex:1;overflow:hidden;">
+    <table class="dim-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">维度</th>
+          <th style="width:40%;">主要内容</th>
+          <th>作用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="td-name">物理特征</td><td class="td-sub">温度、水体、地貌、大气、星球规模</td><td>决定基础生态想象</td></tr>
+        <tr><td class="td-name">视觉色调</td><td class="td-sub">色彩倾向、光线质感、标志性画面</td><td>快速传达环境气质</td></tr>
+        <tr><td class="td-name">宜居性</td><td class="td-sub">物种偏好、适应成本、科技修正条件</td><td>决定居住成本与人口效率</td></tr>
+        <tr><td class="td-name">资源潜力</td><td class="td-sub">矿脉、能源、生物资源、特殊资源</td><td>决定经济定位</td></tr>
+        <tr><td class="td-name">地貌障碍</td><td class="td-sub">山脉、气候带、危险生态、废墟</td><td>表现开发阻力</td></tr>
+        <tr><td class="td-name">星球修正项</td><td class="td-sub">丰富矿物、恶劣天气、强磁场等变量</td><td>增加个体差异</td></tr>
+        <tr><td class="td-name">事件叙事</td><td class="td-sub">异常事件、考古发现、冲突引爆点</td><td>让星球拥有故事</td></tr>
+        <tr><td class="td-name">社会结构</td><td class="td-sub">人口构成、阶层、稳定性、文明形态</td><td>把星球变成社会空间</td></tr>
+        <tr><td class="td-name">战略位置</td><td class="td-sub">边境、咽喉、核心区、危机路径</td><td>决定军事与政治价值</td></tr>
+        <tr><td class="td-name">改造潜力</td><td class="td-sub">环境改造难度、都市化、盖亚化方向</td><td>体现文明对自然的重写</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">群星星球环境类型参考库 · 十维建构框架</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 3: 使用方法 + 12种类型概览 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap">
+  <div class="slide-header">
+    <div class="badge" style="background:rgba(0,113,227,0.1);color:var(--apple-blue);">使用方法</div>
+    <h2>三步建构流程 · 十二种基础类型</h2>
+  </div>
+  <div class="three-col" style="margin-bottom:2%;flex-shrink:0;">
+    <div class="highlight-box">
+      <div class="dim-label">第一步</div>
+      <div style="font-size:0.78em;font-weight:700;color:var(--apple-label-1);margin-bottom:0.3em;">选定基础类型</div>
+      <div class="dim-val">从 12 种基础类型中选一种作为核心底色</div>
+    </div>
+    <div class="highlight-box" style="border-color:var(--apple-purple);background:rgba(88,86,214,0.06);">
+      <div class="dim-label">第二步</div>
+      <div style="font-size:0.78em;font-weight:700;color:var(--apple-label-1);margin-bottom:0.3em;">叠加修正项</div>
+      <div class="dim-val">叠加 0–3 个修正项，产生独特变体</div>
+    </div>
+    <div class="highlight-box" style="border-color:var(--apple-green);background:rgba(52,199,89,0.06);">
+      <div class="dim-label">第三步</div>
+      <div style="font-size:0.78em;font-weight:700;color:var(--apple-label-1);margin-bottom:0.3em;">确认叙事标签</div>
+      <div class="dim-val">明确这颗星球适合什么故事类型</div>
+    </div>
+  </div>
+  <div class="callout" style="margin-bottom:2%;flex-shrink:0;">
+    <div class="callout-icon">💡</div>
+    <div><span style="font-size:0.72em;font-weight:700;color:var(--apple-label-1);">示例：</span><span style="font-size:0.72em;color:var(--apple-label-2);">荒漠型 ＋ 〔磁场异常〕＋〔特殊矿物富集〕→ <strong>G-133</strong>（跃迁晶矿争夺星球）</span></div>
+  </div>
+  <div class="type-grid" style="flex:1;align-content:start;">
+    <div class="type-cell ph-inferno"><div class="tc-num">01</div><div class="tc-name">炼狱型</div><div class="tc-core">岩浆·极高温·不可久留</div></div>
+    <div class="type-cell ph-desert"><div class="tc-num">02</div><div class="tc-name">荒漠型</div><div class="tc-core">干燥·昼夜极差·消耗战</div></div>
+    <div class="type-cell ph-acid"><div class="tc-num">03</div><div class="tc-name">腐蚀型</div><div class="tc-core">酸雨·有毒大气·装备倒计时</div></div>
+    <div class="type-cell ph-ice"><div class="tc-num">04</div><div class="tc-name">冰封型</div><div class="tc-core">冰层·冰下海洋·封存秘密</div></div>
+    <div class="type-cell ph-split"><div class="tc-num">05</div><div class="tc-name">分裂型</div><div class="tc-core">潮汐锁定·刀刃上的生存</div></div>
+    <div class="type-cell ph-em"><div class="tc-num">06</div><div class="tc-name">电磁型</div><div class="tc-core">强磁场·技术失效·回归本能</div></div>
+    <div class="type-cell ph-ocean"><div class="tc-num">07</div><div class="tc-name">海洋型</div><div class="tc-core">全覆盖液体·深处未知</div></div>
+    <div class="type-cell ph-heavy"><div class="tc-num">08</div><div class="tc-name">重压型</div><div class="tc-core">高重力·超密度矿物·慢慢压垮</div></div>
+    <div class="type-cell ph-vacuum"><div class="tc-num">09</div><div class="tc-name">真空型</div><div class="tc-core">无大气·低重力·装备就是生命</div></div>
+    <div class="type-cell ph-binary"><div class="tc-num">10</div><div class="tc-name">双星型</div><div class="tc-core">双恒星·节律混乱·时间感错乱</div></div>
+    <div class="type-cell ph-rad"><div class="tc-num">11</div><div class="tc-name">辐射型</div><div class="tc-core">强辐射·隐形倒计时·高价值禁地</div></div>
+    <div class="type-cell ph-under"><div class="tc-num">12</div><div class="tc-name">地下型</div><div class="tc-core">地下宜居·地表死寂·黑暗文明</div></div>
+  </div>
+  <div class="slide-footer">群星星球环境类型参考库 · 三步建构</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 4: 炼狱型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-inferno">
+    <div class="planet-num">01</div>
+    <div class="planet-title-block">
+      <div class="planet-name">🌋 炼狱型</div>
+      <div class="planet-tagline">"还未冷却的星球——每一分钟都是倒计时。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">极低宜居性</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">地壳薄且持续重塑，岩浆频繁从裂缝涌出；大气富含二氧化硫与火山灰；地质年龄年轻</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">地面暗红与橘红交织；天空深灰或橙红；夜晚地面熔岩是唯一光源</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#CC3A1E;">核心色：红黑 · 光来自地面而非天空</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">极低。无防护即时致命；完整防护下可短暂驻留，散热与能源消耗极大</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">高温稳定金属；地热能源（巨大但难稳定利用）；深层极端耐热稀有晶体；封存古老有机物</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">熔岩流随机切断路径；火山口随时塌陷；火山灰遮蔽地形；地面高温损毁载具底部</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔冷却区〕局部已固化但随时再活化 · 〔有毒大气〕增加腐蚀危险 · 〔深层遗迹〕封存更古老时代的残骸</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">火山喷发截断撤退路线；采矿队被困在熔岩流包围的孤岛地形；古代遗迹在火山活动中部分暴露</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">通常不在主要航线；稀有高温矿物可能成为单一资源争夺点；地热能源对能源匮乏区具有战略价值</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🌱 改造潜力</div>
+        <div class="dim-val">极低。改造成本远超收益；唯一路径是等待自然冷却（地质时间尺度）</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-inferno">绝境倒计时</span>
+    <span class="tag-pill tag-inferno">高风险高回报</span>
+    <span class="tag-pill tag-inferno">环境即死亡</span>
+    <span class="tag-pill tag-inferno">不可久留</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 5: 荒漠型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-desert">
+    <div class="planet-num">02</div>
+    <div class="planet-title-block">
+      <div class="planet-name">🏜 荒漠型</div>
+      <div class="planet-tagline">"慢慢耗尽你的星球——它不需要主动出击。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">低至中等宜居性</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">地表极度干燥，覆盖砂石与岩层；大气稀薄，热量无法保留；昼夜温差剧烈；风力强劲</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">天空黄褐、橙红或血红；白天光线刺眼但无温度感；夜晚骤黑，星空清晰刺目</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#A06020;">核心色：黄褐与深棕 · 光线有而无用</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">低至中等。短期作业可行；长期需密封基地与水资源补给；若有地下水层宜居性大幅提升</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">地下矿脉（砂岩封存，品质高）；化石能源；极端环境下形成的晶体矿物；稀少地下水层（战略价值极高）</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">沙丘与流沙掩埋设备；岩石台地与峡谷分割地形；夜间低温使材料脆化</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔磁场异常〕电磁风暴叠加·技术全失效 · 〔地下水系〕宜居性跃升 · 〔废弃设施〕半埋的前人前哨</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">沙尘暴封锁撤退路线；发现地下水层引发多方争夺；沙丘下挖出人类早期前哨遗骸；夜间极寒中装备失效</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">采矿营地或前哨站为核心；人口稀少，阶层简单；长期孤立产生极强内部凝聚力或极端冲突</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🌱 改造潜力</div>
+        <div class="dim-val">中等。若有地下水层，改造为可居住农业星球理论可行；需要大气层增厚与水循环工程</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-desert">消耗战</span>
+    <span class="tag-pill tag-desert">被困求生</span>
+    <span class="tag-pill tag-desert">沉默的对手</span>
+    <span class="tag-pill tag-desert">资源争夺</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 6: 腐蚀型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-acid">
+    <div class="planet-num">03</div>
+    <div class="planet-title-block">
+      <div class="planet-name">☠ 腐蚀型</div>
+      <div class="planet-tagline">"用化学方式消灭你——你的装备比你先死。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">极低宜居性</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">浓厚有毒大气（二氧化碳与硫酸云为主）；持续降酸雨；大气压远高于地球；地面高温</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">天空黄绿或灰白；光线被大气过滤后扭曲昏黄；酸雨半透明微绿；整个世界像泡在雾里</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#4A8A10;">核心色：病态黄绿 · 边界模糊</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">极低。装备腐蚀速率是核心限制；暴露设备与人员有持续损耗；密封基地可短期维持</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">大气层化学资源（硫磺、特定酸性化合物）；高压下形成的压缩矿物；深层未被腐蚀的完整矿脉</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">酸蚀地面坑洼不平；能见度极低（迷路风险）；腐蚀性大气渗入设备接缝；高气压使载具持续承压</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔地表稳定区〕局部高地腐蚀性较低 · 〔深层生命〕耐酸生命形态 · 〔废弃前哨〕被腐蚀的旧设施</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">装备腐蚀突破临界值，队伍在时限内找庇护所；发现深层耐酸生命形态；酸雨突增截断撤退路线</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">极难建立稳定社会；若有存在，必然是全密封聚落，内部以技术等级划分；心理健康问题极为突出</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🌱 改造潜力</div>
+        <div class="dim-val">极低至低。需从根本改变大气成分；工程量巨大；现实可行性极低</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-acid">装备倒计时</span>
+    <span class="tag-pill tag-acid">看不见的威胁</span>
+    <span class="tag-pill tag-acid">窒息感</span>
+    <span class="tag-pill tag-acid">无法久留</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 7: 冰封型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-ice">
+    <div class="planet-num">04</div>
+    <div class="planet-title-block">
+      <div class="planet-name">❄ 冰封型</div>
+      <div class="planet-tagline">"把秘密冻在里面——最可怕的东西在你脚下。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">低至中等宜居性</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">地表被数公里厚冰层覆盖；冰层下可能存在液态水海洋；大气层稀薄寒冷；风携带冰晶</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">蓝白色调为主；晴天冰面反光刺眼；极光频繁出现（绿色或蓝紫）；风声是唯一背景音</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#1A6AAA;">核心色：冷白蓝 · 极光是唯一的温度感</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">低至中等。密封保温装备可维持地表活动；冰层下液态水环境是潜在次级宜居区，进入成本极高</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">冰层封存的古老有机物与气体；冰下液态水海洋（如存在）；冰火交界的地热矿脉；极地磁场附近特殊矿物</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">冰层裂缝随时断裂塌陷；冰下暗流深度未知；冰面反光使深度判断失误；极地磁场使导航失准</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔冰下生命〕液态水层中存在生命 · 〔古代封存〕冰层中封存前文明或早期探索队 · 〔地热活跃区〕唯一补给点</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">冰层崩塌，队员坠入冰下液态水层；发现冰层中封存完好的前人遗骸；冰晶风暴封锁数天，物资告急</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">围绕地热出口建立极小规模聚落；生存第一，几乎无社会层级分化；与外界联系极稀少，高度封闭文化</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">冰下液态水海洋具有极高科学价值；封存特殊资源成为定向采掘目标；偏远冰封星球是逃亡者藏身地</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-ice">冰下的未知</span>
+    <span class="tag-pill tag-ice">封存与揭露</span>
+    <span class="tag-pill tag-ice">孤立压抑</span>
+    <span class="tag-pill tag-ice">秘密星球</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 8: 分裂型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-split">
+    <div class="planet-num">05</div>
+    <div class="planet-title-block">
+      <div class="planet-name">⚖ 分裂型</div>
+      <div class="planet-tagline">"没有中间地带——你必须永远站在刀锋上。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">潮汐锁定</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">自转与公转同步（潮汐锁定）；昼面永恒高温，夜面永恒极寒；暮色带是唯一气候相对可承受的狭长区域，但持续受强风冲击</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">昼面灼白无阴影；夜面纯黑只有星光；暮色带橙红与深蓝在地平线上撕裂交融</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#3836B4;">核心色：极端对比 · 中间是一条永恒黄昏线</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">昼面太阳能极充裕；暮色带温度梯度势能；特定矿物只在昼夜交界极端温度梯度下形成；夜面封存低温稳定物质</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">暮色带持续强风；昼面部分金属软化；夜面机械易冻结；昼夜交界处地质应力集中，裂缝与地震频发</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔暮色带聚居〕文明已在暮色带建立定居点 · 〔昼面资源富集〕高价值资源在昼面，取用窗口极短 · 〔大气层薄弱〕昼面辐射剥离</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">资源在昼面高温区，必须在温度峰值前完成采集并撤回；暮色带聚落遭遇风暴强化；两支队伍争夺最适宜基地位置</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">聚落结构紧凑，空间极度有限；靠近昼面的人更冒险，靠近夜面的人更保守；强烈的"我们vs极端环境"集体意识</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">昼面超充裕太阳能使其对能源需求方具有极高战略价值；控制暮色带即控制整颗星球</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-split">刀刃上的生存</span>
+    <span class="tag-pill tag-split">极端对立</span>
+    <span class="tag-pill tag-split">窗口期压力</span>
+    <span class="tag-pill tag-split">世界的边界</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 9: 电磁型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-em">
+    <div class="planet-num">06</div>
+    <div class="planet-title-block">
+      <div class="planet-name">⚡ 电磁型</div>
+      <div class="planet-tagline">"让你的工具失效——最后靠的是本能。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">技术优势归零</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">地质活动产生极强磁场，或富含强磁性矿物；持续的电磁风暴、极光与自发电弧；大气受磁场影响产生异常电离</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">蓝紫色极光覆盖天空；地面蓝白电弧随机放电；整体诡异而具有危险的美感</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#3836B4;">核心色：蓝紫诡异 · 美丽即危险</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">生理上中等可承受；实际为低。依赖电子设备的现代探索队几乎失去所有技术优势；原始手段反而更可靠</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">强磁性矿物（高度富集）；特殊晶体（如跃迁晶矿）；电磁能源（难以稳定转化但储量巨大）；深层电磁屏蔽区封存完整古代物质</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">通讯与导航失效区；地面随机电弧放电；金属装备被磁化影响机械功能；磁场强度不均导致设备时而失灵（最难应对）</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔特殊矿物富集〕矿物本身是目标资源 · 〔深层屏蔽区〕地下某深度以下磁场消失 · 〔周期性平静窗口〕磁暴有周期，间隙是唯一行动窗口</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">电磁脉冲摧毁所有设备，只能靠身体感知判断方向；磁暴平静窗口期内必须完成采集；发现深层屏蔽区内有前人完好设施</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">发展出反技术依赖的生存文化，推崇经验、直觉与手工技艺；设备工程师是社会最高阶层；是非法势力最偏爱的星球</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">若蕴含战略资源，具有极高战略价值；电磁屏蔽特性使其成为隐蔽基地与秘密会面点的理想选址</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-em">技术失效</span>
+    <span class="tag-pill tag-em">回归本能</span>
+    <span class="tag-pill tag-em">美丽的危险</span>
+    <span class="tag-pill tag-em">信息黑暗</span>
+    <span class="tag-pill tag-em">隐蔽之地</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 10: 海洋型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-ocean">
+    <div class="planet-num">07</div>
+    <div class="planet-title-block">
+      <div class="planet-name">🌊 海洋型</div>
+      <div class="planet-tagline">"没有地面——你永远悬在某个深度，上面是天，下面是黑暗。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">无立足点</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">地表几乎完全被液体覆盖，无陆地或极少；海洋深度可达数十公里；深处压力极大，光线无法穿透</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">轨道视角：纯净蓝色或绿色圆球；地表视角：无边际水平线；深处绝对黑暗，偶有生物发光</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#005BB5;">核心色：蓝绿深邃 · 深处是未知</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">地表极低（无立足点）；若有大气层且成分合适，漂浮平台可维持；长期漂浮对心理构成持续压力</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">海洋生物资源（若有生命）；溶解矿物质；深海地热矿脉；高压水环境下形成的特殊有机化合物；大量液态水本身即战略资源</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">无立足点（所有行动需水上或水下载具）；深度带来压力崩溃风险；洋流不可预测；极深处完全依赖人工照明与声呐</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔深层文明〕深海存在智慧生命 · 〔冰封表面〕液体被冰层覆盖，需穿透冰层进入 · 〔有毒液体〕非水液体（甲烷、液氨等）</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">深潜载具在海沟底部遭遇未知生命形态；深层水压突破载具设计上限，紧急上浮求生；两个势力争夺深海矿脉开采权</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">海上平台型聚落，极度依赖工程维护；深潜员是社会精英；强调纪律与服从；形成独特"海洋文化"——时间感与陆地完全不同</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">大量液态水在水资源匮乏宇宙中具有极高战略价值；若有深海生命，是科学研究最高优先目标</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-ocean">深处的未知</span>
+    <span class="tag-pill tag-ocean">无地可站</span>
+    <span class="tag-pill tag-ocean">第一接触</span>
+    <span class="tag-pill tag-ocean">孤立漂浮</span>
+    <span class="tag-pill tag-ocean">水下对峙</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 11: 重压型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-heavy">
+    <div class="planet-num">08</div>
+    <div class="planet-title-block">
+      <div class="planet-name">🏋 重压型</div>
+      <div class="planet-tagline">"把你压垮——它不需要杀你，只需要等你累垮。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">重力 2–5 倍</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">质量远超地球，重力 2–5 倍；大气层极厚，地表气压极高；地质稳定，地形被高重力"压扁"，山脉低矮</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">厚重大气层使天空更深更浓；地平线比地球更近；山脉低矮压迫；一切看起来都"更重"</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#3A3A50;">核心色：深沉厚重 · 没有轻盈感</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">低。2–3 倍重力下人体可短期活动；长期驻留导致心肺损伤与骨骼问题；超过 4 倍重力需外骨骼辅助</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">高重力下形成的超密度矿物（极高价值）；大气层高浓度气体资源；厚重地壳封存大量矿脉；若大气可呼吸，农业产能惊人</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">所有移动消耗数倍体力；装备重量成为严重负担；飞行器升力需求极大；地形平坦缺乏掩体</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔局部低重力区〕唯一可持续活动的基地选址 · 〔超密度矿物暴露〕地表直接出露 · 〔大气可呼吸〕暴露感增加</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">外骨骼装备在高重力下意外失效，队员无法站立；超密度矿物开采后重量超过运输载具设计上限；长期驻留人员骨骼损伤引发医疗危机</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">进化出适应高重力的体格文化（崇尚力量，蔑视外来的"轻人"）；医疗系统是社会最核心的基础设施；外骨骼维修工是最重要的职业</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">超密度矿物的战略价值使其成为重要争夺对象；大规模人口驻扎成本极高，使其难以被大国直接控制</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-heavy">体力极限</span>
+    <span class="tag-pill tag-heavy">慢慢压垮</span>
+    <span class="tag-pill tag-heavy">工程挑战</span>
+    <span class="tag-pill tag-heavy">高价值高代价</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 12: 真空型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-vacuum">
+    <div class="planet-num">09</div>
+    <div class="planet-title-block">
+      <div class="planet-name">🌑 真空型</div>
+      <div class="planet-tagline">"与宇宙直接接触——这里是宇宙本来的样子。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">无大气保护</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">质量极小，重力微弱；几乎无大气；地表充满陨石坑与粉尘；昼夜温差极端（可达 300°C 以上）；规模小，多为矮行星或大型小行星</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">天空纯黑，星星清晰刺目（无大气散射）；地面灰白或黑褐粉尘，脚步扬起的尘埃长时间漂浮；太阳更小更远</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#2A2A40;">核心色：黑白对比 · 宇宙的原始色</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">极低。完全依赖密封装备；无大气保护导致辐射直射；任何装备失效即致命；低重力导致行动控制困难</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">未受大气侵蚀的原始宇宙矿物（品质极高）；古老撞击坑封存的外来陨石特殊成分；低重力使矿物提取与运输能耗极低（优势）</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">低重力行动控制困难（跳起可能脱离表面）；粉尘层掩埋地形与设施；无大气无法传声，全依赖通讯设备</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔人类前哨遗址〕早期探索留下真空保存完好的设施 · 〔特殊轨道〕经过小行星带，碰撞风险增加 · 〔地下空洞〕唯一可建立基地的区域</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">装备泄压（真空中即时致命），紧急密封竞争时间；发现前人遗址完好保存，时间在这里几乎停止；地下空洞内发现无法解释的人工结构</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">几乎不可能有常住人口；若有人类存在，必然是极小规模的轮换作业队，极度依赖补给船定期到来</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">若位于重要航线附近，可作为中转补给站（低重力使停靠与补给能耗极低）；隐蔽性极强，是秘密前哨站的理想选址</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-vacuum">宇宙的原始感</span>
+    <span class="tag-pill tag-vacuum">孤寂真空</span>
+    <span class="tag-pill tag-vacuum">装备就是生命</span>
+    <span class="tag-pill tag-vacuum">时间冻结</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 13: 双星型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-binary">
+    <div class="planet-num">10</div>
+    <div class="planet-title-block">
+      <div class="planet-name">✨ 双星型</div>
+      <div class="planet-tagline">"连时间都不正常——规律在这里是奢侈品。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">双恒星系统</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">围绕两颗恒星运行；受双星引力影响，轨道复杂，昼夜与季节规律极度不稳定；地质活动因双重潮汐引力而频繁</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">双日同出时天空异常明亮，投下两个方向的阴影（视觉极度陌生）；双日落双重色彩壮观；深夜两星移动使光源持续变化</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#7856A6;">核心色：规律被打破 · 光影永远"不对"</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">中等（取决于轨道参数）。光照与温度的不规律是主要挑战；双星引力潮汐带来的地质活动是主要威胁</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">双重辐射下形成的特殊化合物；潮汐地热能源（强烈）；双重光照提供充裕能源；温度梯度矿物（独特矿化过程产生）</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">双星引力潮汐导致频繁地震；光照不规律使导航计算困难；温度周期异常影响设备性能预测</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔红矮星伴星〕色温对比产生独特双色光影 · 〔宜居带边缘〕罕见的友好双星行星 · 〔本土文明〕时间观与人类根本不同</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">双星引力潮汐峰值引发超级地震，基地受损；导航系统因双星位置混乱而失效；发现本土文明，其对"时间"的理解与人类产生根本性沟通障碍</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">必然发展出与地球完全不同的时间文化（没有稳定的昼夜规律，"一天"的概念被重新定义）；历法系统极其复杂；哲学倾向于混沌与变化</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">双星系统在宇宙地图上是显著地标，航线参考点价值极高；双重能源供给使其对能源依赖型殖民地具有吸引力</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-binary">时间感错乱</span>
+    <span class="tag-pill tag-binary">陌生的美</span>
+    <span class="tag-pill tag-binary">规律被打破</span>
+    <span class="tag-pill tag-binary">第一接触</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 14: 辐射型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-rad">
+    <div class="planet-num">11</div>
+    <div class="planet-title-block">
+      <div class="planet-name">☢ 辐射型</div>
+      <div class="planet-tagline">"隐形的死亡——你每待一分钟，就少活一点。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">累积辐射威胁</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">靠近中子星、脉冲星或强辐射源，或自身含大量放射性矿物；地表辐射强度远超人类承受极限；大气层被辐射持续剥离</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">大气粒子被辐射激发，天空呈异常荧光色（紫、绿、橙）；地面矿物发出微弱辐射光；整颗星球像缓慢燃烧的核心</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#1A7040;">核心色：病态荧光 · 美丽背后是死亡</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">极低。防辐射装备是唯一生存保障；长期驻留导致累积辐射损伤；设备电子元件持续退化；暴露时间需精确计算</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">放射性矿物（核燃料原料，价值极高）；辐射环境下形成的特殊同位素；极端耐辐射生命（如有）的生物活性物质</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">辐射热点区域随机分布；放射性尘埃随风飘散附着装备；辐射干扰导航与通讯；高辐射区地面可能存在特殊腐蚀</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔辐射屏蔽区〕特定地貌提供天然屏蔽 · 〔耐辐射生命〕极端环境演化的独特生命形态 · 〔辐射矿物可见〕发光的放射性矿物直接暴露地表</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">防辐射装备屏蔽层突然失效，必须最短时间内撤离辐射热点；辐射尘暴突至，设备与人员面临急速辐射累积；发现耐辐射生命形态正在靠近</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">高度依赖轮换制度（无人长期驻留）；辐射剂量管理成为社会管理的核心；存在明显的"辐射债"阶层（为高收入而透支健康的底层工人）</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">放射性矿物作为核燃料原料具有极高战略价值；辐射屏蔽特性使某些区域成为秘密基地的理想选址</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-rad">隐形倒计时</span>
+    <span class="tag-pill tag-rad">美丽是警告</span>
+    <span class="tag-pill tag-rad">高价值禁地</span>
+    <span class="tag-pill tag-rad">辐射债</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 15: 地下型 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="planet-header ph-under">
+    <div class="planet-num">12</div>
+    <div class="planet-title-block">
+      <div class="planet-name">🕳 地下型</div>
+      <div class="planet-tagline">"真正的世界在下面——你必须选择活在黑暗里。"</div>
+    </div>
+    <div style="font-size:0.6em;font-weight:700;padding:0.3em 0.9em;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;white-space:nowrap;">地下宜居</div>
+  </div>
+  <div class="three-col" style="flex:1;align-content:start;gap:1.2%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">🌡 物理特征</div>
+        <div class="dim-val">地表因极端环境完全不适合生存；地壳以下存在相对稳定环境（地热维温、岩层隔绝辐射、地下水循环）；可居住区域完全在地下</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🎨 视觉色调</div>
+        <div class="dim-val">地表荒芜压抑；地下空间以岩石灰与矿物色为主，地热出口橙红，地下水反射微光；昏暗但有生机感</div>
+        <div style="margin-top:0.4em;font-size:0.68em;font-weight:700;color:#5A3090;">核心色：地表死寂 · 地下昏暗中透出微光</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🏠 宜居性</div>
+        <div class="dim-val">地表极低；地下中等至高（取决于地热稳定性与气体成分）。地下是这颗星球的唯一宜居区域</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">⛏ 资源潜力</div>
+        <div class="dim-val">未被地表风化侵蚀的完整矿脉（品质极高）；地热能源；地下水资源；封存在岩层中的古老有机物；若有地下生态系统，生物资源不可预估</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">⚠ 地貌障碍</div>
+        <div class="dim-val">必须穿越危险地表才能进入地下；地下空间结构不稳（坍塌风险）；地下通道复杂（迷路）；地热气体喷发口；黑暗全依赖人工照明</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🔧 修正项</div>
+        <div class="dim-val">〔地下文明〕智慧生命长期生活于地下，发展出完全不同的文明形态 · 〔地下生态系统〕依赖地热的独立生态系统 · 〔地表遗址〕某次灾变迫使生命转入地下</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="dim-label">📖 代表性事件</div>
+        <div class="dim-val">地下通道坍塌，队伍被困，必须寻找另一条出路；发现地下文明（若有修正项），对方警惕或敌视地表来客；地表入口被封锁，困在地下</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">👥 社会结构</div>
+        <div class="dim-val">高度封闭的洞穴文明；"地表"形成神话化或禁忌化的认知；以地热出口为核心的环形社区；光是稀缺品，光源是社会权力象征</div>
+      </div>
+      <div class="card-sm">
+        <div class="dim-label">🗺 战略位置</div>
+        <div class="dim-val">地下空间提供天然防御优势，是防守方的理想要塞；地热能源的稳定性使其对能源需求方具有吸引力；外部势力进攻成本极高</div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-wrap">
+    <span class="tag-pill tag-under">两个世界的割裂</span>
+    <span class="tag-pill tag-under">地下的秘密</span>
+    <span class="tag-pill tag-under">黑暗中的生存</span>
+    <span class="tag-pill tag-under">要塞与迷宫</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 16: G-133 完整星球档案 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap" style="padding-top:3%;">
+  <div class="slide-header" style="margin-bottom:1.8%;">
+    <div class="badge" style="background:rgba(255,149,0,0.1);color:#C07800;">示例档案</div>
+    <h2>G-133 · 完整星球档案</h2>
+    <div style="margin-left:auto;font-size:0.65em;color:var(--apple-label-3);">荒漠型 ＋ 〔磁场异常〕＋〔特殊矿物富集〕</div>
+  </div>
+  <div class="archive-grid" style="flex:1;align-content:start;">
+    <div class="card-sm" style="display:flex;flex-direction:column;gap:0;">
+      <div class="archive-row"><div class="ar-label">物理特征</div><div class="ar-val">干燥岩石地表，大气稀薄，昼夜温差剧烈；强磁场（跃迁晶矿能量释放所致）；中等规模行星；中间地带边缘位置</div></div>
+      <div class="archive-row"><div class="ar-label">视觉色调</div><div class="ar-val">黄褐色天空，压抑昏沉；沙尘暴时能见度归零；地下跃迁晶矿发出深蓝微光，与地表色调形成强烈对比</div></div>
+      <div class="archive-row"><div class="ar-label">宜居性</div><div class="ar-val">低。防护装备可维持短期作业；电磁干扰使现代设备频繁失灵；极端温差与沙尘暴持续消耗体力；不适合任何长期定居</div></div>
+      <div class="archive-row"><div class="ar-label">资源潜力</div><div class="ar-val">跃迁晶矿（深层富集，战略级资源）；其他矿产潜力未充分勘探</div></div>
+      <div class="archive-row"><div class="ar-label">地貌障碍</div><div class="ar-val">沙尘暴（能见度归零）；电磁风暴（设备失灵）；岩石地形不平坦；夜间极寒</div></div>
+    </div>
+    <div class="card-sm" style="display:flex;flex-direction:column;gap:0;">
+      <div class="archive-row"><div class="ar-label">修正项</div><div class="ar-val">〔磁场异常〕跃迁晶矿引发持续电磁风暴 · 〔战略要地〕多方势力觊觎跃迁晶矿 · 〔官方采集设施〕OES 在地表建有标准化采集站点</div></div>
+      <div class="archive-row"><div class="ar-label">事件叙事</div><div class="ar-val">星盗困住官方登陆小队，迫使其以权限换取生路；电磁风暴切断与母舰通讯，救援无法到达；沙尘暴提供掩护但使撤退路线不可见</div></div>
+      <div class="archive-row"><div class="ar-label">社会结构</div><div class="ar-val">无常住人口；OES 轮换作业队；星盗短期行动单位；不存在任何定居社会结构</div></div>
+      <div class="archive-row"><div class="ar-label">战略位置</div><div class="ar-val">OES 标注 B 级战略资源点；中间地带边缘，官方响应慢；跃迁晶矿使其对所有深空势力具有战略价值；是星盗专项劫掠的高频目标</div></div>
+      <div class="archive-row"><div class="ar-label">改造潜力</div><div class="ar-val">极低。电磁风暴源自地下矿物，开采完毕后理论上会减弱；但届时开采价值已不存在；不具备殖民或改造意义</div></div>
+    </div>
+  </div>
+  <div class="tags-wrap" style="padding-top:1.5%;">
+    <span style="font-size:0.6em;font-weight:700;color:var(--apple-label-3);margin-right:0.5em;">叙事标签：</span>
+    <span class="tag-pill tag-desert">被困求生</span>
+    <span class="tag-pill tag-em">技术失效</span>
+    <span class="tag-pill tag-em">信息黑暗</span>
+    <span class="tag-pill tag-desert">资源争夺</span>
+    <span class="tag-pill tag-desert">消耗战</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 17: 修正项完整列表 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap">
+  <div class="slide-header">
+    <div class="badge" style="background:rgba(88,86,214,0.1);color:var(--apple-purple);">系统工具</div>
+    <h2>修正项完整列表</h2>
+    <div style="margin-left:auto;font-size:0.65em;color:var(--apple-label-3);">叠加 0–3 个修正项 · 产生独特星球变体</div>
+  </div>
+  <div class="card" style="flex:1;overflow:hidden;">
+    <table class="mod-table">
+      <thead>
+        <tr>
+          <th style="width:22%;">修正项</th>
+          <th style="width:50%;">主要效果</th>
+          <th>影响维度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mod-name">〔磁场异常〕</td><td class="mod-eff">设备频繁失灵，电磁风暴</td><td class="mod-dim">地貌障碍·事件叙事</td></tr>
+        <tr><td class="mod-name">〔特殊矿物富集〕</td><td class="mod-eff">高价值战略资源，多方争夺</td><td class="mod-dim">资源潜力·战略位置</td></tr>
+        <tr><td class="mod-name">〔废弃人类设施〕</td><td class="mod-eff">前人遗留的庇护所或陷阱</td><td class="mod-dim">事件叙事·社会结构</td></tr>
+        <tr><td class="mod-name">〔古代非人遗迹〕</td><td class="mod-eff">未知文明痕迹，未解之谜</td><td class="mod-dim">事件叙事</td></tr>
+        <tr><td class="mod-name">〔地下稳定区〕</td><td class="mod-eff">地表恶劣但地下相对安全</td><td class="mod-dim">宜居性·改造潜力</td></tr>
+        <tr><td class="mod-name">〔周期性平静窗口〕</td><td class="mod-eff">危险有周期，行动必须卡窗口</td><td class="mod-dim">事件叙事</td></tr>
+        <tr><td class="mod-name">〔生命存在〕</td><td class="mod-eff">某种生命形态存在，改变一切</td><td class="mod-dim">宜居性·事件叙事·社会结构</td></tr>
+        <tr><td class="mod-name">〔潮汐锁定〕</td><td class="mod-eff">昼夜永恒对立，暮色带求生</td><td class="mod-dim">物理特征·宜居性</td></tr>
+        <tr><td class="mod-name">〔双星系统〕</td><td class="mod-eff">节律混乱，双重光影</td><td class="mod-dim">物理特征·视觉色调</td></tr>
+        <tr><td class="mod-name">〔战略要地〕</td><td class="mod-eff">多方势力觊觎，政治压力</td><td class="mod-dim">战略位置·事件叙事</td></tr>
+        <tr><td class="mod-name">〔未完成殖民地〕</td><td class="mod-eff">人类失败的开拓遗存</td><td class="mod-dim">事件叙事·社会结构</td></tr>
+        <tr><td class="mod-name">〔大气层可呼吸〕</td><td class="mod-eff">不需全密封装备，暴露感增加</td><td class="mod-dim">宜居性</td></tr>
+        <tr><td class="mod-name">〔官方采集设施〕</td><td class="mod-eff">OES 标准化设施，权限争夺核心</td><td class="mod-dim">事件叙事·战略位置</td></tr>
+        <tr><td class="mod-name">〔地下水系〕</td><td class="mod-eff">液态水存在，宜居性大幅提升</td><td class="mod-dim">宜居性·改造潜力</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">群星星球环境类型参考库 · 修正项系统</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 18: 叙事标签词库 -->
+<!-- ============================================================ -->
+<section>
+<div class="slide-wrap">
+  <div class="slide-header">
+    <div class="badge" style="background:rgba(52,199,89,0.1);color:#1A8A3A;">叙事工具</div>
+    <h2>叙事标签词库</h2>
+    <div style="margin-left:auto;font-size:0.65em;color:var(--apple-label-3);">第三步：确认叙事标签 · 明确星球故事类型</div>
+  </div>
+  <div class="two-col" style="flex:1;align-content:start;gap:1.4%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="tag-cat-title">🆘 生存类</div>
+        <span class="tag-cat-pill" style="background:rgba(204,58,30,0.12);color:#AA2A0A;">被困求生</span>
+        <span class="tag-cat-pill" style="background:rgba(201,122,40,0.12);color:#905010;">消耗战</span>
+        <span class="tag-cat-pill" style="background:rgba(30,30,46,0.1);color:#2A2A40;">装备就是生命</span>
+        <span class="tag-cat-pill" style="background:rgba(99,99,114,0.12);color:#444450;">体力极限</span>
+        <span class="tag-cat-pill" style="background:rgba(204,58,30,0.1);color:#AA3020;">倒计时</span>
+        <span class="tag-cat-pill" style="background:rgba(88,86,214,0.12);color:#3836B4;">窗口期压力</span>
+      </div>
+      <div class="card-sm">
+        <div class="tag-cat-title">🔭 探索类</div>
+        <span class="tag-cat-pill">未知探索</span>
+        <span class="tag-cat-pill">遗址探索</span>
+        <span class="tag-cat-pill" style="background:rgba(0,113,227,0.1);color:#005BB5;">深处的未知</span>
+        <span class="tag-cat-pill" style="background:rgba(0,113,227,0.1);color:#005BB5;">第一接触</span>
+        <span class="tag-cat-pill" style="background:rgba(30,30,46,0.1);color:#2A2A40;">时间冻结</span>
+        <span class="tag-cat-pill" style="background:rgba(42,133,204,0.12);color:#1A6AAA;">封存与揭露</span>
+      </div>
+      <div class="card-sm">
+        <div class="tag-cat-title">⚔ 对抗类</div>
+        <span class="tag-cat-pill" style="background:rgba(201,122,40,0.12);color:#905010;">资源争夺</span>
+        <span class="tag-cat-pill">势力博弈</span>
+        <span class="tag-cat-pill" style="background:rgba(50,160,96,0.12);color:#1A7040;">高价值禁地</span>
+        <span class="tag-cat-pill" style="background:rgba(0,113,227,0.12);color:#005BB5;">水下对峙</span>
+        <span class="tag-cat-pill" style="background:rgba(90,48,144,0.12);color:#5A3090;">要塞与迷宫</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="card-sm">
+        <div class="tag-cat-title">🌌 氛围类</div>
+        <span class="tag-cat-pill" style="background:rgba(88,86,214,0.12);color:#3836B4;">技术失效</span>
+        <span class="tag-cat-pill" style="background:rgba(88,86,214,0.12);color:#3836B4;">信息黑暗</span>
+        <span class="tag-cat-pill" style="background:rgba(50,160,96,0.12);color:#1A7040;">美丽是警告</span>
+        <span class="tag-cat-pill" style="background:rgba(204,58,30,0.12);color:#AA2A0A;">环境即死亡</span>
+        <span class="tag-cat-pill" style="background:rgba(42,133,204,0.12);color:#1A6AAA;">孤立压抑</span>
+        <span class="tag-cat-pill" style="background:rgba(88,86,214,0.12);color:#3836B4;">隐蔽之地</span>
+      </div>
+      <div class="card-sm">
+        <div class="tag-cat-title">🏛 社会类</div>
+        <span class="tag-cat-pill" style="background:rgba(50,160,96,0.12);color:#1A7040;">辐射债</span>
+        <span class="tag-cat-pill">阶层对立</span>
+        <span class="tag-cat-pill" style="background:rgba(90,48,144,0.12);color:#5A3090;">封闭文化</span>
+        <span class="tag-cat-pill">失败的遗存</span>
+        <span class="tag-cat-pill" style="background:rgba(90,48,144,0.12);color:#5A3090;">黑暗中的生存</span>
+      </div>
+      <div class="card-sm">
+        <div class="tag-cat-title">💫 哲学类</div>
+        <span class="tag-cat-pill" style="background:rgba(201,122,40,0.12);color:#7856A6;">时间感错乱</span>
+        <span class="tag-cat-pill" style="background:rgba(90,48,144,0.12);color:#5A3090;">两个世界的割裂</span>
+        <span class="tag-cat-pill" style="background:rgba(201,122,40,0.12);color:#7856A6;">规律被打破</span>
+        <span class="tag-cat-pill" style="background:rgba(30,30,46,0.1);color:#2A2A40;">宇宙的原始感</span>
+      </div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:1.5%;flex-shrink:0;">
+    <div class="callout-icon">📌</div>
+    <div style="font-size:0.7em;color:var(--apple-label-2);">本设定集为活文档，随创作推进持续扩展与细化。<strong>当前版本 v1.2</strong> 服务于前传《G-133 困局》短片创作。</div>
+  </div>
+  <div class="slide-footer">群星星球环境类型参考库 · 叙事标签词库</div>
+</div>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="../../_reveal.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 720,
+  margin: 0.03,
+  minScale: 0.1,
+  maxScale: 3.0,
+  hash: true,
+  controls: true,
+  progress: true,
+  slideNumber: 'c/t',
+  transition: 'fade',
+  center: false,
+  touch: true,
+  keyboard: true,
+  overview: true,
+  disableLayout: false,
+});
+</script>
+</body>
+</html>
