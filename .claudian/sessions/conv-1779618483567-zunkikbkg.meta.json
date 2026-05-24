@@ -4,8 +4,8 @@
   "title": "Configure Obsidian graph view color scheme",
   "titleGenerationStatus": "success",
   "createdAt": 1779618483567,
-  "updatedAt": 1779626162861,
-  "lastResponseAt": 1779626162861,
+  "updatedAt": 1779626510736,
+  "lastResponseAt": 1779626510736,
   "sessionId": "ec5c8cd6-e684-4f42-8250-56765d6a21d0",
   "providerState": {
     "providerSessionId": "ec5c8cd6-e684-4f42-8250-56765d6a21d0"
@@ -13,10 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 7091,
-    "cacheReadInputTokens": 367350,
-    "contextWindow": 200000,
-    "contextTokens": 374442,
-    "percentage": 100
+    "cacheCreationInputTokens": 111,
+    "cacheReadInputTokens": 396819,
+    "contextWindow": 1000000,
+    "contextTokens": 396931,
+    "percentage": 40,
+    "contextWindowIsAuthoritative": true
   }
 }
