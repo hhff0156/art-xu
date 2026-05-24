@@ -23,7 +23,9 @@ aliases: ["RLHF vs DPO"]
 - [ ] 经典论文与权威资料
 - [ ] 代码示例 / 最小可运行 demo
 
-## 上下文
+## 相关概念(see-also)
 
-- 引用源:[[LLM学习路线]]
-- 同层 wiki:[[LLMWiki-Release-v1.0/README|LLMWiki]] · [[LLMWiki-Release-v1.0/TheSchema|TheSchema]]
+**跨簇关联**:[[概念_RLHF]] · [[概念_DPO]] · [[概念_SFT]]
+
+**学习路线**:[[LLM学习路线]] · **wiki schema**:[[LLMWiki-Release-v1.0/TheSchema|TheSchema]]
+

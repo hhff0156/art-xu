@@ -23,7 +23,11 @@ Query/Key/Value 三元组的点积注意力机制,Transformer 的核心组件
 - [ ] 经典论文与权威资料
 - [ ] 代码示例 / 最小可运行 demo
 
-## 上下文
+## 相关概念(see-also)
 
-- 引用源:[[LLM学习路线]]
-- 同层 wiki:[[LLMWiki-Release-v1.0/README|LLMWiki]] · [[LLMWiki-Release-v1.0/TheSchema|TheSchema]]
+**同簇 · 架构**:[[概念_Transformer]] · [[概念_Tokenization]] · [[概念_位置编码]]
+
+**跨簇关联**:[[概念_Transformer]] · [[概念_KV_Cache]] · [[概念_位置编码]]
+
+**学习路线**:[[LLM学习路线]] · **wiki schema**:[[LLMWiki-Release-v1.0/TheSchema|TheSchema]]
+

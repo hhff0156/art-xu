@@ -22,6 +22,17 @@ ACCESS LEVEL: PLATFORM
 | [[反链待办工作法]] | 反链 review 4 步流程 + Changelog 写法 |
 | [[归档移交包规范]] | 归档命名 / 移交包结构 / 保留策略 |
 
+## Lore Master 术语 micro 页(由本目录文档使用)
+
+下列 micro 页是 Lore Master 各规范文档中**反复引用的术语**(yaml 示例 / 设计概念 / 集合代号)。每页 1-2 段说明其引用语境,确保术语映射到实页:
+
+| 术语 | 引用源 | 性质 |
+|---|---|---|
+| [[回响会]] | [[三联枢纽规范]] §1.3 yaml 示例 | 示例术语(虚构) |
+| [[反链档案]] | [[反链待办工作法]] §2.4 | 归档目录的代称 |
+| [[_canon-IDB]] | [[_canon-YAML-schema]] | IDB IP 的 canon 集合标记 |
+| [[_canon-MNM]] | [[_canon-YAML-schema]] | Mnemosyne IP 的 canon 集合标记 |
+
 ## 目录内容(Dataview 自动列举)
 
 ```dataview

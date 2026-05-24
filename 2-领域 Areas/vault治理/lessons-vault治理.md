@@ -289,7 +289,7 @@ python3 ~/scripts/scan-dead-links.py "/Users/marx13738460375/Documents/Obsidian 
 
 **方法论 / 课程 / 规范类:**
 - [[平台-档-2026-5DIM 五维评估]]
-- [[第二课-大模型与生成式 AI 原理]]
+- [[第二课：大模型与生成式 AI 原理]]
 - [[知识资产分层 L0-L3]]
 
 **日记类(已删除):**
