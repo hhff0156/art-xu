@@ -63,7 +63,7 @@ read /src/auth and understand how we handle sessions and login.
 also look at how we manage environment variables for secrets.
 ```
 
-> 此时 Claude 心里那张"代码地图"开始有 [[src/auth]] 节点、[[环境变量管理]] 节点,以及它们之间的边。
+> 此时 Claude 心里那张"代码地图"开始有 [[src/auth]] 节点、[[概念_环境变量管理|环境变量管理]] 节点,以及它们之间的边。
 
 ### Step 2 · Plan(定路线)
 
@@ -90,7 +90,7 @@ also look at how we manage environment variables for secrets.
 | **Execution** | `Bash` / `git` | 验证、看 git history |
 | **Code intelligence** | LSP 系列 | 把"模糊的代码地图"升级为**精确符号图**(见 [[概念_LSP]]) |
 
-> 这 5 类内置工具来自 Anthropic 官方 [[how-claude-code-works]] —— 其中 **Code intelligence** 类别**默认不开**,需要装 [[概念_LSP|LSP 插件]]。
+> 这 5 类内置工具来自 Anthropic 官方 [[概念_how-claude-code-works|how-claude-code-works]] —— 其中 **Code intelligence** 类别**默认不开**,需要装 [[概念_LSP|LSP 插件]]。
 
 ## 大型项目的关键约束:**上下文是有限的**
 

@@ -84,7 +84,7 @@ Digest pipeline 假设 entity 页"应该存在"或"以后会有",但**没有同�
 
 ### 问题
 
-接力卡 / followup 文档里描述"将来要建的文件",经常写成 `[[Mnemosyne银河遗纪-IP/README|Mnemosyne README]]` / `[[平台-档-2026-5DIM]]` / `[[L-002]]` —— **写的那一刻就成死链**,Obsidian 反链面板红点。
+接力卡 / followup 文档里描述"将来要建的文件",经常写成 `[[Mnemosyne银河遗纪-IP/README|Mnemosyne README]]` / `[[平台-档-2026-5DIM 五维评估|平台-档-2026-5DIM]]` / `[[L-002]]` —— **写的那一刻就成死链**,Obsidian 反链面板红点。
 
 ### 根因
 

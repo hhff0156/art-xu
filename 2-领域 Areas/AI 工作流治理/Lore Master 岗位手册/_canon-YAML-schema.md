@@ -154,7 +154,7 @@ lock矩阵:
 每份 _canon **必须**有 `上游` 字段:
 
 - **顶层**(IP _canon、平台 _canon):`上游: 无 - 自身即枢纽`
-- **故事级**:`上游: [[IDB_canon]]`(必须引用所在 IP 的 canon)
+- **故事级**:`上游: [[_canon-IDB|IDB_canon]]`(必须引用所在 IP 的 canon)
 
 ### 4.2 下游引用(由反链管理)
 
@@ -166,7 +166,7 @@ _canon **不主动列下游**——下游引用由 Obsidian 反链系统自动�
 
 ```yaml
 跨IP_引用方:
-  - [[MNM_canon]]
+  - [[_canon-MNM|MNM_canon]]
 跨IP_引用要素:
   - "回响会"(被 MNM 时代III 引用)
 跨IP_引用_批准日期: 2026-XX-XX
