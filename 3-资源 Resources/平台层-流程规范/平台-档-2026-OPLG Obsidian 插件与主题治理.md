@@ -115,7 +115,7 @@ tags: [obsidian, 插件, 主题, 治理, 平台规范]
 
 **不要直接装**。先走以下流程:
 
-1. **提 Issue** · 用 [`✨ 功能 / 流程改进`](.github/ISSUE_TEMPLATE/feature.md) 模板
+1. **提 Issue** · 用 `✨ 功能 / 流程改进` 模板(GitHub 仓库 `.github/ISSUE_TEMPLATE/feature.md`)
    - 说明:插件名、官网链接、要解决什么问题、有无替代方案、license 是否兼容
 2. **marx 评估**:
    - ✅ 批准 → 跳到 3.2
