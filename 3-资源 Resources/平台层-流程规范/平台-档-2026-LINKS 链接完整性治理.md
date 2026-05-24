@@ -2,8 +2,8 @@
 文档编号: 平台-档-2026-LINKS
 文档类型: 平台层 · 流程规范 · 链接完整性治理
 上游: "[[平台-档-2026-GIT 团队 Git 协作流程]]"
-版本: v1.0
-状态: v1.0 · 2026-05-24 落地 · baseline 92.14% 健康度,340 dangling
+版本: v1.1
+状态: v1.1 · 2026-05-24 · baseline 90.32% 健康度,441 dangling · 同期对齐 16STAGE/3GATE 升级
 最后更新: 2026-05-24
 maintainer: ["@marx"]
 ACCESS LEVEL: PLATFORM
@@ -28,24 +28,31 @@ tags: [链接, dangling, 治理, ci, 平台规范]
 
 ---
 
-## 1. 当前基线(2026-05-24)
+## 1. 当前基线(2026-05-24 v1.1 刷新)
 
 ```
-已索引笔记:    438
-扫描 md 文件:  482
-总 wikilink:   4326
-dangling 数量: 340
-健康度:        92.14%
+已索引笔记:    449  (v1.0: 438)
+扫描 md 文件:  493  (v1.0: 482)
+总 wikilink:   4554 (v1.0: 4326)
+dangling 数量: 441  (v1.0: 340)
+健康度:        90.32%(v1.0: 92.14%)
 ```
+
+> [!warning] 一日间 dangling 上升 101 条
+> 主因:平台层 schema 升级密集发生 —— **13STAGE → 16STAGE** + **2GATE → 3GATE** + **TRIG v1.0 → v1.1**。
+> 新文档大量引用 16STAGE/3GATE 等新名称,旧文档来不及全量回写,产生过渡期断链。
+> 这是「**已知、可控、有时限**」的 dangling 涨幅,不视为治理失败。
 
 > [!note] dangling 数量为啥这么多
-> 主要原因:
-> 1. PARA 重构期间留下的旧引用(13STAGE → 16STAGE 等 schema 演进)
-> 2. 占位类 wikilink:`[[X]]`、`[[L-002]]`、`[[平台-档-2026-LES-XXX]]`
-> 3. 跨章节细粒度引用:`[[作者品味-跨IP §2]]`(章节符 § 不算标准 Obsidian 格式)
-> 4. 部分文件被归档但仍有外部引用
+> 主要原因(按贡献度排序):
+> 1. **PARA 重构 + schema 演进**:11→13→16 STAGE / 2→3 GATE / TRIG v1.0→v1.1 升级期间的过渡引用
+> 2. **占位类 wikilink**:`[[X]]`、`[[L-002]]`、`[[平台-档-2026-LES-XXX]]`、`[[待建笔记]]`
+> 3. **跨章节细粒度引用**:`[[作者品味-跨IP §2]]`(章节符 § 不算标准 Obsidian 格式)
+> 4. **归档与活跃文件断链**:部分文件归档到 `4-归档 Archives/` 后仍有外部引用
+> 5. **IDB / Mnemosyne 双 IP 实例化引用**:5DIM-小说版 / 5DIM-剧本版 等子文档很多尚未建,先行 anchor
 >
 > **不要求一次性清零**,治理目标是「**净增为零**」:不允许新 PR 让 dangling 数变大。
+> 见 §4 分阶段目标。
 
 ---
 
@@ -81,9 +88,9 @@ PR 评论内容(示例):
 🔗 link-check 报告
 | 指标 | PR 分支 | main 基线 |
 |---|---|---|
-| dangling links | 342 | 340 |
-| 总 wikilinks | 4332 | - |
-| 健康度 | 92.10% | - |
+| dangling links | 443 | 441 |
+| 总 wikilinks | 4560 | - |
+| 健康度 | 90.29% | - |
 
 ⚠️ 新增了 2 条 dangling link
 ```
@@ -152,10 +159,15 @@ Obsidian 在 Settings → Files & Links 里有 "Automatically update internal li
 
 | 阶段 | 目标 | 时间表 |
 |---|---|---|
-| **v1.0 当前** | 不增不减,baseline 92.14% | 已生效 |
-| v1.1 | 健康度 ≥ 95%,clean up 占位 | 2026-Q3 |
-| v1.2 | 健康度 ≥ 98%,strict 模式入 ruleset(dangling 增 ⇒ block PR)| 2026-Q4 |
-| v2.0 | 健康度 100%,加 heading-level 深查 | 2027 |
+| **v1.0** (已废) | baseline 92.14% / 340 dangling · 16STAGE 升级前快照 | 2026-05-24 上线 |
+| **v1.1 当前** | baseline 90.32% / 441 dangling · 16STAGE 升级后新基线 · **净增为零** | 2026-05-24 起 |
+| v1.2 | 健康度 ≥ 93%,clean up schema 演进的过渡引用(16STAGE / 3GATE 全 anchor) | 2026-Q3 |
+| v1.3 | 健康度 ≥ 96%,clean up 占位类 + 章节符 § 规范化 | 2026-Q4 |
+| v2.0 | 健康度 ≥ 98%,strict 模式入 ruleset(dangling 增 ⇒ block PR)+ 加 heading-level 深查 | 2027 |
+
+> [!note] 为啥 v1.0 一天就退役
+> v1.0 baseline 是 2026-05-24 凌晨快照,当天就发生 schema 升级密集事件(13→16 STAGE / 2→3 GATE / TRIG v1.1 / Mnemosyne-银河遗纪 重命名 + 多份新文档落地),
+> 旧 baseline 已无参考意义。**v1.1 重定 baseline 为升级后新现实**,后续 PR 以 441 为不许超越的红线。
 
 ---
 
@@ -164,10 +176,21 @@ Obsidian 在 Settings → Files & Links 里有 "Automatically update internal li
 ```
 平台-档-2026-LINKS(本文)        ← wikilink 健康度
         ↓ 谁触发巡检
-平台-档-2026-GIT                 ← PR 工作流(触发 Actions)
+平台-档-2026-GIT v1.1            ← PR 工作流(触发 Actions)+ 16STAGE/3GATE gate 与 PR 对应
         ↓ 改名 / 移动的反向链接规则
 [[CLAUDE]] §1.1 链接与引用       ← 双链优先 / 不破坏关系
 ```
+
+### 5.1 16STAGE / 3GATE 升级如何影响本规范
+
+平台层 schema 升级(13→16 STAGE / 2→3 GATE)对链接治理的直接影响:
+
+| 影响 | 现状 | 治理动作 |
+|---|---|---|
+| 旧名 `13STAGE` `2GATE` 引用变断链 | 已转为「残留壳指针」,未真断 | 不主动清理(残留壳本身是有意保留的过渡) |
+| 新名 `16STAGE` `3GATE` 反向被引用不完整 | 部分 IDB 子文档未回写 | v1.2 阶段清理 |
+| 5DIM-小说版 / 5DIM-剧本版 子文档 anchor 但未建 | 41+ 处占位引用 | 等 IDB / Mnemosyne 实例化时跟进 |
+| Mnemosyne-银河遗纪 路径修正 | 已完成 | ✅ 不再产生新断链 |
 
 ---
 
@@ -188,13 +211,17 @@ Obsidian 在 Settings → Files & Links 里有 "Automatically update internal li
 
 | 版本 | 日期 | 改动 | 维护人 |
 |---|---|---|---|
-| v1.0 | 2026-05-24 | 落地版,baseline 92.14%, 340 dangling | @marx |
+| v1.0 | 2026-05-24 | 落地版,baseline 92.14%, 340 dangling(当日即被升级覆盖) | @marx |
+| v1.1 | 2026-05-24 | 同期对齐 16STAGE/3GATE/TRIG v1.1 升级:baseline 重设 90.32% / 441 dangling;§4 分阶段目标重新排;§5.1 新增 schema 升级影响表 | @marx |
 
 ---
 
 ## 🔗 关联
 
-- [[平台-档-2026-GIT 团队 Git 协作流程]]
+- [[平台-档-2026-GIT 团队 Git 协作流程]](v1.1 同期对齐)
+- [[平台-档-2026-16STAGE 16 阶段流水线]](升级源头)
+- [[平台-档-2026-3GATE 三 PROJECT LAW gate 标准]](升级源头)
+- [[平台-档-2026-TRIG 触发语驱动协议]](v1.1)
 - [[平台-档-2026-SEC 敏感内容治理]]
 - [[平台-档-2026-OPLG Obsidian 插件与主题治理]]
 - `scripts/check-links.py` 脚本本体
