@@ -11,7 +11,6 @@ created: 2026-05-23
 sources:
   - "[[2026-05-23 AI Builders Digest]]"
 summary: Reinforcement Learning · 强化学习 · 当前 LLM post-training 阶段的核心技术,从 verifiable rewards(数学/代码竞赛)逐步泛化到 messy real-world 任务
-placeholder_links: true
 ---
 
 # 概念 · RL(Reinforcement Learning)

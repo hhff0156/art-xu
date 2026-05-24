@@ -4,6 +4,7 @@ method: [[AI学习法]]
 topic: 
 date: {{date}}
 status: 进行中
+placeholder_links: true
 ---
 
 # 📖 学习计划：{{topic}}

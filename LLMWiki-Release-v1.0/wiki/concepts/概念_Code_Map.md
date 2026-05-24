@@ -17,6 +17,7 @@ aliases:
   - Code Map
   - 代码地图
 updated: 2026-05-23
+placeholder_links: true
 ---
 
 # 概念 · Code Map(代码地图)

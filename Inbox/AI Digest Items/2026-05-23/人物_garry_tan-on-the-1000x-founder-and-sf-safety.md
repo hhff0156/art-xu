@@ -15,7 +15,6 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-23T03:07:06.997Z
-placeholder_links: true
 ---
 # [[人物_Garry_Tan]] on the 1000x founder and SF safety
 

@@ -11,7 +11,6 @@ sources:
   - raw/Claude-Code源码解析.pdf
   - raw/Claude-Opus4.7-System-Card中文版.pdf
 updated: 2026-05-20
-placeholder_links: true
 ---
 
 # 产品 · Claude Code
