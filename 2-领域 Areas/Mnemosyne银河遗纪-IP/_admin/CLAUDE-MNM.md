@@ -4,7 +4,7 @@
 子类型描述: Claude Code / Claudian Mnemosyne IP 主配置
 上游: "[[Mnemosyne-银河遗纪/README|MNM-档-2026-000 项目根 README]]"
 配套:
-  - "[[银河遗纪-跨纪元lessons]]"
+  - "[[跨纪元-创作lessons-v1.0]]"
   - "[[作者品味-跨IP]]"
 tags:
   - mnemosyne
@@ -128,14 +128,16 @@ Read 剧/[纪元]/[剧名]/[剧名][对应文档].md
 
 | 短路径(正文出现) | 现行 vault 实测路径 | 状态 |
 |---|---|---|
-| `银河遗纪-超世界观.md` | [[银河遗纪-超世界观\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-超世界观]] | ✅ 占位已就位(2026-05-24 TODO §2.1) |
-| `银河遗纪-纪元因果链.md` | [[银河遗纪-纪元因果链\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-纪元因果链]] | ✅ 占位已就位(同上) |
-| `永久不解释清单-超级版.md` | [[永久不解释清单-超级版\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/永久不解释清单-超级版]] | ✅ 占位已就位(同上) |
-| `银河遗纪-跨纪元名词索引.md` | [[银河遗纪-跨纪元名词索引\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-跨纪元名词索引]] | ✅ 占位已就位(同上) |
+| `银河遗纪-超世界观.md` | [[银河遗纪-超世界观\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-超世界观-v1.1]] | ✅ 占位已就位(2026-05-24 TODO §2.1) |
+| `银河遗纪-纪元因果链.md` | [[银河遗纪-纪元因果链\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/跨纪元-纪元因果链-v1.0]] | ✅ 占位已就位(同上) |
+| `永久不解释清单-超级版.md` | [[永久不解释清单-超级版\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/永久不解释清单-超级版-v1.1]] | ✅ 占位已就位(同上) |
+| `银河遗纪-跨纪元名词索引.md` | [[银河遗纪-跨纪元名词索引\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/跨纪元-名词索引-v1.0]] | ✅ 占位已就位(同上) |
 | `银河遗纪-命名学-v1.2.md` | [[银河遗纪-命名学-v1.2\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-命名学-v1.2]] | ✅ 占位已就位(同上 · 内容待 marx 迁入) |
-| `[纪元]世界观-切片.md` | `2-领域 Areas/银河-[纪元]/_canon-[纪元]特定/[纪元]世界观-切片.md` | ⏳ 待建 |
-| `银河遗纪-跨纪元lessons.md` | [[银河遗纪-跨纪元lessons\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-跨纪元lessons]] | ✅ 空壳已就位 |
-| `lessons-[纪元]特定.md` | `2-领域 Areas/银河-[纪元]/_canon-[纪元]特定/lessons-[纪元]特定.md` | ✅ 5 份空壳已就位 |
+| `[纪元]-世界观切片-v1.1.md` | `2-领域 Areas/Mnemosyne银河遗纪-IP/纪元-[纪元]纪/_canon-[纪元]纪特定/[纪元]纪-世界观切片-v1.1.md` | ✅ 5 份 v1.1 已就位(2026-05-24) |
+| `银河遗纪-跨纪元lessons.md` | [[跨纪元-创作lessons-v1.0\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/跨纪元-创作lessons-v1.0]] | ✅ v1.0 实质内容已就位 |
+| `跨纪元-史内训诫-v1.0.md` 🆕 | [[跨纪元-史内训诫-v1.0\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/跨纪元-史内训诫-v1.0]] | ✅ v1.0(in-world 层 · lessons 二分新增) |
+| `创作lessons-[纪元]纪特定-v1.0.md` | `2-领域 Areas/Mnemosyne银河遗纪-IP/纪元-[纪元]纪/_canon-[纪元]纪特定/创作lessons-[纪元]纪特定-v1.0.md` | ✅ 5 份已就位(meta 层) |
+| `史内训诫-[纪元]纪特定-v1.0.md` 🆕 | `2-领域 Areas/Mnemosyne银河遗纪-IP/纪元-[纪元]纪/_canon-[纪元]纪特定/史内训诫-[纪元]纪特定-v1.0.md` | ✅ 5 份已就位(in-world 层) |
 | `task/lessons.md` | `1-项目 Projects/Mnemosyne-银河遗纪/task/lessons.md` | ✅ 空壳已就位 |
 | `task/memory.md` | [[Mnemosyne-银河遗纪/task/memory\|1-项目 Projects/Mnemosyne-银河遗纪/task/memory]] | ✅ v0.1 占位 |
 | `作者品味-跨IP.md` | [[作者品味-跨IP\|2-领域 Areas/创作管线方法论/作者品味-跨IP]] | ✅ |
@@ -147,11 +149,12 @@ Read 剧/[纪元]/[剧名]/[剧名][对应文档].md
 | `平台层-审稿系统` | [[平台层-审稿系统]] | ✅ |
 | `16STAGE / 3GATE / TRIG` | [[平台-档-2026-16STAGE 16 阶段流水线\|16STAGE]] / [[平台-档-2026-3GATE 三 PROJECT LAW gate 标准\|3GATE]] / [[平台-档-2026-TRIG 触发语驱动协议\|TRIG]] | ✅ |
 
-> **gap 全清单**(2026-05-24 update):
-> - ~~**超 canon 5 份占位**~~ · ✅ **2026-05-24 已完成容器**(TODO §2.1 触发 · marx 主动判断"超 canon 应该独立成档")· 内容待 marx 填充实质 canon
-> - **5 个纪元 canon 切片各 3 份**(世界观/不解释清单/名词索引) · 等各纪元第一部副轨开发时建
+> **gap 全清单**(2026-05-24 update · 第 2 轮重组后):
+> - ~~**超 canon 5 份占位**~~ · ✅ **2026-05-24 已完成容器 + v1.x 实质 canon 落地**(详见 [[Mnemosyne银河遗纪-IP/超canon/README|超canon README]])
+> - ~~**5 个纪元 canon 切片各 3 份**~~ · ✅ **2026-05-24 已完成**(世界观切片-v1.1 + 创作lessons-v1.0 + 史内训诫-v1.0,各 5 份 = 15 份)
 > - **5 个纪元 admin** · 等各纪元首部副轨上线时按需建
 > - **CLAUDE-MNM 触发语剧本 `.claude/commands/*.md`** · 等 Mnemosyne 第一部启动时按 [[CLAUDE-IDB]] 同形建
+> - **2026-05-24 重组归档**:5 纪元 lessons 空壳 + 超canon 无版本号占位共 11 份 → [[4-归档 Archives/Mnemosyne-双轨清理-2026-05-24]];本次拆分 TODO → [[4-归档 Archives/平台改造-已完成/TODO-银河遗纪-超canon拆分-v1.0|平台改造-已完成]]
 
 ---
 
