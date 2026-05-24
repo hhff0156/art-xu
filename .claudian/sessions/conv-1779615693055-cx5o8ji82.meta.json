@@ -4,6 +4,20 @@
   "title": "整理银河遗纪IP文档至Obsidian Vault",
   "titleGenerationStatus": "success",
   "createdAt": 1779615693055,
-  "updatedAt": 1779615697659,
-  "sessionId": null
+  "updatedAt": 1779616123571,
+  "lastResponseAt": 1779616123571,
+  "sessionId": "238feca9-a9fc-4b55-b95c-2d03795b0e8e",
+  "providerState": {
+    "providerSessionId": "238feca9-a9fc-4b55-b95c-2d03795b0e8e"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1544,
+    "cacheReadInputTokens": 48336,
+    "contextWindow": 1000000,
+    "contextTokens": 49881,
+    "percentage": 5,
+    "contextWindowIsAuthoritative": true
+  }
 }
