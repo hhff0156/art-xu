@@ -4,8 +4,8 @@
   "title": "Commit Obsidian Vault IP reorganization changes",
   "titleGenerationStatus": "success",
   "createdAt": 1779617727020,
-  "updatedAt": 1779617769811,
-  "lastResponseAt": 1779617769810,
+  "updatedAt": 1779618092602,
+  "lastResponseAt": 1779618092602,
   "sessionId": "3afe3e18-a00b-45ce-9011-efef54e3e1f1",
   "providerState": {
     "providerSessionId": "3afe3e18-a00b-45ce-9011-efef54e3e1f1"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 159,
-    "cacheReadInputTokens": 27836,
+    "cacheCreationInputTokens": 460,
+    "cacheReadInputTokens": 54335,
     "contextWindow": 1000000,
-    "contextTokens": 27996,
-    "percentage": 3,
+    "contextTokens": 54796,
+    "percentage": 5,
     "contextWindowIsAuthoritative": true
   }
 }
