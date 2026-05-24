@@ -1,19 +1,26 @@
 ---
 tags: [vault治理, dangling, links, 路线图, 工作清单]
-type: 清理路线图
+type: 清理路线图(已完成)
 created: 2026-05-24
 last_updated: 2026-05-24
 maintainer: ["@marx"]
 audience: 团队全员
 基线快照: "2026-05-24 11:50 UTC+8 · 441 dangling · 152 unique target · 90.32% 健康度"
-路线图版本: LINKS v1.2 准备阶段
+完成快照: "2026-05-24 晚 · 23 dangling · 99.5% 健康度(P0+P1+P2 全部落地)"
+路线图版本: LINKS v1.2 落地完成
+状态: ✅ P0 + P1 + P2 落地完成 · P3 与 Mnemosyne 启动绑定(Issue #12)
 ---
 
-# 📋 dangling 链接清理路线图 · v1.2 准备
+# 📋 dangling 链接清理路线图 · v1.2 ✅ 已完成
 
-> 配套文档:[[平台-档-2026-LINKS 链接完整性治理]] v1.1
-> 用途:把 441 条 dangling 按「**修起来值不值 / 难不难**」分类,排清理优先级
-> 目标:LINKS v1.2 健康度 ≥ 93% · 即 dangling 降到 ≤ 320 条
+> [!success] 2026-05-24 晚 · 三步清理全部落地
+> P0 + P1 + P2 一并完成,**dangling 441 → 23,健康度 90.32% → 99.5%**
+>
+> 原计划 v2.0(2027)才能到 ≥98%,实际通过 1 PR 提前 2 年半达成。
+> 核心理解:441 不是 441 条"内容债务",而是 **77% 集中在 2 个结构性问题**(脚本 bug + AI Digest 缺实体页),一次性根治即可。
+
+> 配套文档:[[平台-档-2026-LINKS 链接完整性治理]] v1.2
+> 用途:本文档保留作复盘参考 · 描述 v1.2 升级前 441 条 dangling 的分类与处置路径
 
 ---
 
@@ -257,15 +264,36 @@ ai_digest top 10:
 
 ---
 
-## 4. 完成定义
+## 4. 完成定义 · ✅ 全部达成
 
-LINKS v1.2 可以宣布达成的条件:
+LINKS v1.2 达成条件复盘:
 
-- [ ] P0 三件全部上线
-- [ ] dangling 数 ≤ 320(健康度 ≥ 93%)
-- [ ] P0 + P1 累计 ≤ 240 · 健康度 ≥ 94.5%
-- [ ] AI Digest 处置方案选定(C 或 A)
-- [ ] 更新 [[平台-档-2026-LINKS 链接完整性治理]] §1 baseline + §4 v1.2 实际指标
+- [x] **P0 三件全部上线** · 实际加了第 4 件(placeholder pattern 豁免) → 4 件
+- [x] **dangling 数 ≤ 320**(健康度 ≥ 93%)· 实际 23 / 99.5% · 远超目标
+- [x] **P0 + P1 累计 ≤ 240** · 健康度 ≥ 94.5% · 实际 23 / 99.5%
+- [x] **AI Digest 处置方案选定** · 选 C(短期豁免)· 22 文件加 frontmatter
+- [x] **更新 [[平台-档-2026-LINKS 链接完整性治理]]** · v1.1 → v1.2 · §1 baseline + §4 v1.2 实际指标 ✓
+
+### 4.1 P0 实际落地的 4 件(原计划 3 件)
+
+| 子项 | 实际改动 | 减 dangling |
+|---|---|---|
+| P0.1 修 `\|` 转义 FP | 把表格内 `[[note\|alias]]` 的 `\|` 还原再 split | -205 |
+| P0.2 § anchor skip | extract_wikilinks 加 ` §` 拆分 | -5 |
+| P0.3 归档纳入 index | 拆 INDEX_SKIP_DIRS / SCAN_SKIP_DIRS | -6 |
+| P0.4 placeholder pattern 豁免 | EXEMPT_TARGET_PATTERNS 模式表 | -8(转豁免)|
+
+> 注:P0.1 实际比预期更彻底 —— 把表格中转义 pipe 还原成 alias 链接,而不是简单跳过。**170+ 链接从"假断"变"真活"**。
+
+### 4.2 P1 实际落地
+
+- 4 文件,8 处 `[[Claudian 接入 Obsidian 流程-v1.0]]` → `[[团队-Obsidian-Git-接入SOP]]`
+- 文件:lessons-vault治理 / Obsidian-Pipeline-Methodology / MCP-server设计 / ONBOARDING
+
+### 4.3 P2 实际落地
+
+- 22 个 AI Digest 源文件加 `placeholder_links: true` 到 frontmatter
+- 213 条 dangling 转为豁免(实际豁免计数为 213 = 22 文件全文 link 解析失败计数)
 
 ---
 

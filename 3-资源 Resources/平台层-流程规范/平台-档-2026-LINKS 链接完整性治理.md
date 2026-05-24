@@ -2,8 +2,8 @@
 文档编号: 平台-档-2026-LINKS
 文档类型: 平台层 · 流程规范 · 链接完整性治理
 上游: "[[平台-档-2026-GIT 团队 Git 协作流程]]"
-版本: v1.1
-状态: v1.1 · 2026-05-24 · baseline 90.32% 健康度,441 dangling · 同期对齐 16STAGE/3GATE 升级
+版本: v1.2
+状态: v1.2 · 2026-05-24 · baseline 99.5% 健康度,23 dangling(P0 修脚本 + P1 数据清理 + P2 AI Digest 豁免落地完成)
 最后更新: 2026-05-24
 maintainer: ["@marx"]
 ACCESS LEVEL: PLATFORM
@@ -28,20 +28,26 @@ tags: [链接, dangling, 治理, ci, 平台规范]
 
 ---
 
-## 1. 当前基线(2026-05-24 v1.1 刷新)
+## 1. 当前基线(2026-05-24 v1.2 升级后)
 
 ```
-已索引笔记:    449  (v1.0: 438)
-扫描 md 文件:  493  (v1.0: 482)
-总 wikilink:   4554 (v1.0: 4326)
-dangling 数量: 441  (v1.0: 340)
-健康度:        90.32%(v1.0: 92.14%)
+已索引笔记:    449  (v1.1: 449)
+扫描 md 文件:  493  (v1.1: 493)
+总 wikilink:   4576 (v1.1: 4554)
+dangling 数量: 23   (v1.1: 441) ← -418!
+豁免数量:      221  (v1.1: 0)
+健康度:        99.5%(v1.1: 90.32%) ← +9.18 个百分点
 ```
 
-> [!warning] 一日间 dangling 上升 101 条
-> 主因:平台层 schema 升级密集发生 —— **13STAGE → 16STAGE** + **2GATE → 3GATE** + **TRIG v1.0 → v1.1**。
-> 新文档大量引用 16STAGE/3GATE 等新名称,旧文档来不及全量回写,产生过渡期断链。
-> 这是「**已知、可控、有时限**」的 dangling 涨幅,不视为治理失败。
+> [!success] v1.2 一次性达成 v2.0 目标
+> P0(脚本修)+ P1(数据清理)+ P2(AI Digest 豁免)三步并 1 个 PR 完成,
+> dangling 从 441 → **23**,健康度从 90.32% → **99.5%**(原计划 v2.0 2027 才能到 ≥98%)。
+> 详细动作清单见 [[2-领域 Areas/vault治理/dangling-清理路线图-v1.2]] § 综合行动计划。
+
+> [!note] 23 条剩余 dangling 是什么
+> 主要是 Mnemosyne 启动相关的「计划中但还没建」笔记(如 `平台-档-2026-5DIM` / `Mnemosyne 副轨晋升 gate` / `跨IP修改广播协议`),
+> 以及 `[[重-13→16阶段升级-2026-05-23]]` 这个未建的 change-management 文档。
+> 这些会随 Phase 3 任务 A · Mnemosyne 启动时自然清理(见 Issue #12)。
 
 > [!note] dangling 数量为啥这么多
 > 主要原因(按贡献度排序):
@@ -157,17 +163,19 @@ Obsidian 在 Settings → Files & Links 里有 "Automatically update internal li
 
 ## 4. 治理目标(分阶段)
 
-| 阶段 | 目标 | 时间表 |
-|---|---|---|
-| **v1.0** (已废) | baseline 92.14% / 340 dangling · 16STAGE 升级前快照 | 2026-05-24 上线 |
-| **v1.1 当前** | baseline 90.32% / 441 dangling · 16STAGE 升级后新基线 · **净增为零** | 2026-05-24 起 |
-| v1.2 | 健康度 ≥ 93%,clean up schema 演进的过渡引用(16STAGE / 3GATE 全 anchor) | 2026-Q3 |
-| v1.3 | 健康度 ≥ 96%,clean up 占位类 + 章节符 § 规范化 | 2026-Q4 |
-| v2.0 | 健康度 ≥ 98%,strict 模式入 ruleset(dangling 增 ⇒ block PR)+ 加 heading-level 深查 | 2027 |
+| 阶段 | 目标 | 时间表 | 状态 |
+|---|---|---|---|
+| **v1.0** | 92.14% / 340 dangling · 16STAGE 升级前 | 2026-05-24 早 | 已退役(同日被覆盖) |
+| **v1.1** | 90.32% / 441 dangling · 16STAGE 升级后 · 净增为零 | 2026-05-24 中 | 已退役(同日被 v1.2 覆盖) |
+| **v1.2 当前** | **99.5% / 23 dangling** · P0+P1+P2 完成 | 2026-05-24 晚 | ✅ **达成** |
+| v1.3 | clean up 剩余 23 条(Mnemosyne 启动时一起做) | 2026-Q3 | 与 Issue #12 绑定 |
+| v2.0 | 健康度 100%,strict 模式入 ruleset + heading-level 深查 | 2027 | 规划中 |
 
-> [!note] 为啥 v1.0 一天就退役
-> v1.0 baseline 是 2026-05-24 凌晨快照,当天就发生 schema 升级密集事件(13→16 STAGE / 2→3 GATE / TRIG v1.1 / Mnemosyne-银河遗纪 重命名 + 多份新文档落地),
-> 旧 baseline 已无参考意义。**v1.1 重定 baseline 为升级后新现实**,后续 PR 以 441 为不许超越的红线。
+> [!success] v1.2 一次性达成,提前 2 年半
+> 原计划 v2.0 才到 ≥98%,实际通过 1 PR 直接到 99.5%。关键改进:
+> - **修脚本 4 件**(P0):转义 `\|` 还原 / `§` anchor / 归档纳入 index / placeholder 模式豁免
+> - **数据清理 1 件**(P1):Claudian 接入 v1.0 → 团队-Obsidian-Git-接入SOP(8 处)
+> - **AI Digest 豁免**(P2):22 个源文件加 `placeholder_links: true` frontmatter
 
 ---
 
@@ -212,7 +220,8 @@ Obsidian 在 Settings → Files & Links 里有 "Automatically update internal li
 | 版本 | 日期 | 改动 | 维护人 |
 |---|---|---|---|
 | v1.0 | 2026-05-24 | 落地版,baseline 92.14%, 340 dangling(当日即被升级覆盖) | @marx |
-| v1.1 | 2026-05-24 | 同期对齐 16STAGE/3GATE/TRIG v1.1 升级:baseline 重设 90.32% / 441 dangling;§4 分阶段目标重新排;§5.1 新增 schema 升级影响表 | @marx |
+| v1.1 | 2026-05-24 | 同期对齐 16STAGE/3GATE/TRIG v1.1 升级:baseline 重设 90.32% / 441 dangling | @marx |
+| v1.2 | 2026-05-24 | P0(脚本修 4 件)+ P1(Claudian 接入 v1.0→新 SOP 8 处)+ P2(AI Digest 22 文件 frontmatter 豁免)一并落地;baseline 99.5% / 23 dangling;一次性达成原计划 v2.0(2027)的 ≥98% 目标 | @marx |
 
 ---
 

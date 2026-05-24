@@ -11,7 +11,7 @@ related:
   - "[[概念_PARA]]"
   - "[[概念_Skills]]"
   - "[[概念_MCP]]"
-  - "[[Claudian 接入 Obsidian 流程-v1.0]]"
+  - "[[团队-Obsidian-Git-接入SOP]]"
 source_project: "[[follow-builders]]"
 ---
 
@@ -349,7 +349,7 @@ L1 跑通(单文件落地)之后再做 L2 升级。今天的顺序:
 
 ## 十、延伸阅读
 
-- **[[Claudian 接入 Obsidian 流程-v1.0]]** —— 本方法论用 Claude Code CLI 做底层;如果你想在 Obsidian 里直接用 GUI 跑同样的 AI 管道(不写脚本),这份是接入步骤手册。配合本方法论看,即可从"项目级管道(launchd 定时跑)"过渡到"日常笔记 AI 助手(随时唤起)"。
+- **[[团队-Obsidian-Git-接入SOP]]** —— 本方法论用 Claude Code CLI 做底层;如果你想在 Obsidian 里直接用 GUI 跑同样的 AI 管道(不写脚本),这份是接入步骤手册。配合本方法论看,即可从"项目级管道(launchd 定时跑)"过渡到"日常笔记 AI 助手(随时唤起)"。
 
 ---
 

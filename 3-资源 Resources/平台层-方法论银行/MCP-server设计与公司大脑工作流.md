@@ -247,7 +247,7 @@ git push -u origin main
 ### 3.2 相邻方法论
 
 - [[Obsidian-Pipeline-Methodology]] —— 端到端 AI 信息管道(本方法论是其"工具层"细化)
-- [[Claudian 接入 Obsidian 流程-v1.0]] —— 个人接入(本方法论扩到团队接入)
+- [[团队-Obsidian-Git-接入SOP]] —— 个人接入(本方法论扩到团队接入)
 - [[AI协作方法]] —— 与 Claude 协作的通用方法(本方法论是其"MCP / 工具设计"专题)
 
 ### 3.3 相关 entity
@@ -277,7 +277,7 @@ git push -u origin main
 ---
 
 ## 相关笔记
-- 上游:[[Obsidian-Pipeline-Methodology]] · [[Claudian 接入 Obsidian 流程-v1.0]]
+- 上游:[[Obsidian-Pipeline-Methodology]] · [[团队-Obsidian-Git-接入SOP]]
 - 同级:[[AI协作方法]] · [[平台层-方法论银行]]
 - 下游/衍生:(待补 · §4 待办落地后)
 - 引用术语:[[概念_MCP]] · [[产品_Claude_Code]]

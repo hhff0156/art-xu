@@ -193,7 +193,7 @@ git push
 | 问题 | 去哪里 |
 |---|---|
 | **Obsidian 死链 / wikilink 不对** | 看 [[lessons-vault治理]] · L-VLT 教训库 |
-| **Claudian 怎么用** | 看 [[Claudian 接入 Obsidian 流程-v1.0]] |
+| **Claudian 怎么用** | 看 [[团队-Obsidian-Git-接入SOP]] |
 | **怎么跟 AI 协作** | 看 [[AI协作方法]] |
 | **MCP / 工具设计** | 看 [[MCP-server设计与公司大脑工作流]] |
 | **IDB 世界观问题** | 看 [[IDB世界观-主-v2.1]] / 问 @marx |
@@ -239,7 +239,7 @@ git push
 ---
 
 ## 相关笔记
-- 上游:[[Claudian 接入 Obsidian 流程-v1.0]](个人接入)
+- 上游:[[团队-Obsidian-Git-接入SOP]](个人接入)
 - 同级:[[MCP-server设计与公司大脑工作流]](方法论来源)
 - 下游/衍生:`首页.md`(vault 总入口)、[[CLAUDE]](AI 工作约定)
 - 引用术语:[[lessons-vault治理]]

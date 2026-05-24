@@ -10,6 +10,7 @@ created: 2026-05-23
 sources:
   - "[[2026-05-23 AI Builders Digest]]"
 summary: OpenAI 旗舰对话产品 · 2022 年 11 月底上线 · 引爆当代 LLM 浪潮的标志性产品
+placeholder_links: true
 ---
 
 # 产品 · ChatGPT

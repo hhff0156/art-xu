@@ -17,6 +17,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-23T03:07:06.997Z
+placeholder_links: true
 ---
 # [[人物_Yann_Dubois]] on the MAD Podcast: Why AI Progress Suddenly Feels Real
 

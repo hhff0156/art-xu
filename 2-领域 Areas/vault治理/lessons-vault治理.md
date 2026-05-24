@@ -9,7 +9,7 @@ tags:
   - obsidian
 status: active
 related:
-  - "[[Claudian 接入 Obsidian 流程-v1.0]]"
+  - "[[团队-Obsidian-Git-接入SOP]]"
   - "[[Obsidian-Pipeline-Methodology]]"
 updated: 2026-05-22
 ---
@@ -253,7 +253,7 @@ python3 ~/scripts/scan-dead-links.py "/Users/marx13738460375/Documents/Obsidian 
 ---
 
 ## 相关笔记
-- 上游:[[Claudian 接入 Obsidian 流程-v1.0]] · 接入手册一并需要遵循的治理规则
+- 上游:[[团队-Obsidian-Git-接入SOP]] · 接入手册一并需要遵循的治理规则
 - 同级:(待补 vault 治理其他文档)
 - 下游/衍生:(暂无)
 - 引用术语:(无 IP 专属术语)

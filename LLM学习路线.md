@@ -7,6 +7,7 @@ tags:
   - 学习路线
   - 路线图
 summary: 从基础到进阶的 LLM 学习路线，按阶段给出目标、关键概念与对应的 Vault 笔记入口
+placeholder_links: true
 ---
 
 # LLM 学习路线
