@@ -12,13 +12,13 @@
 > [!success] 完成纪要(2026-05-24)
 > 本次拆分由 marx 主动判断触发,使用 `银河遗纪-IP-canon-v1.x` 文档包一次性落地。**实际产出 30 份文件**,分布如下:
 >
-> - 超 canon 层(8 份新增):见 [[3-资源 Resources/银河遗纪-超canon]](README + 7 份 v1.x canon)
+> - 超 canon 层(8 份新增):见 [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon]](README + 7 份 v1.x canon)
 > - 纪元特定层(15 份新增):5 纪元 × 3 份(世界观切片 v1.1 / 创作lessons / 史内训诫),见 `2-领域 Areas/银河-{摇篮/大探索/大繁荣/大衰退/熵烬}纪/_canon-X纪特定/`
 > - 历史版本归档(7 份):见 [[4-归档 Archives/银河遗纪-canon-历史版本-v1.0]]
 >
-> **保留的双轨说明**:超canon 目录下同时保留了原有「无版本号占位文件」与新「v1.x 正式版」,详见 [[3-资源 Resources/银河遗纪-超canon/README#vault 协作者必读双轨文件并存|超canon README §双轨说明]]。
+> **保留的双轨说明**:超canon 目录下同时保留了原有「无版本号占位文件」与新「v1.x 正式版」,详见 [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/README#vault 协作者必读双轨文件并存|超canon README §双轨说明]]。
 >
-> **关联文档**:[[Mnemosyne-IP/README|Mnemosyne IP 总导航]] · [[Mnemosyne-IP/_admin/CLAUDE-MNM|CLAUDE-MNM.md §路径对照表]](待回写更新)
+> **关联文档**:[[Mnemosyne银河遗纪-IP/README|Mnemosyne IP 总导航]] · [[Mnemosyne银河遗纪-IP/_admin/CLAUDE-MNM|CLAUDE-MNM.md §路径对照表]](待回写更新)
 
 ---
 
@@ -28,7 +28,7 @@
 
 把现有的银河遗纪 canon 资产**显式拆分为两层**:
 
-- **超 canon 层**(`3-资源 Resources/银河遗纪-超canon/`):跨 5 纪元共享的基础设定
+- **超 canon 层**(`2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/`):跨 5 纪元共享的基础设定
 - **纪元特定层**(`2-领域 Areas/银河-[纪元名]/_canon-[纪元名]特定/`):各纪元独有的世界观切片
 
 目前(银河只有 1 个半成品)这层拆分**还无必要**,所有内容暂混在一处。但出现下面触发条件后,**必须在开稿前完成拆分**,否则下游会立刻陷入"哪些算超 canon、哪些算纪元特定"的判断困扰。
@@ -99,7 +99,7 @@
 
 ### 2.1 创建超 canon 目录及文件
 
-在 `3-资源 Resources/银河遗纪-超canon/` 下创建:
+在 `2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/` 下创建:
 
 - [ ] `银河遗纪-超世界观.md` · 跨纪元基础设定
 - [ ] `银河遗纪-纪元因果链.md` · 5 纪元之间因果关系 · 跨纪元母题伏笔
@@ -121,7 +121,7 @@ ACCESS LEVEL: CREATOR
 
 按 v2.1 结构,为已有半成品故事所在纪元(假设是大探索纪)先做这一套:
 
-- [ ] `2-领域 Areas/银河-大探索纪/_canon-大探索纪特定/`
+- [ ] `2-领域 Areas/Mnemosyne银河遗纪-IP/纪元-大探索纪/_canon-大探索纪特定/`
   - [ ] `大探索纪世界观-切片.md` · 引用超世界观 + 本纪元独有部分
   - [ ] `永久不解释清单-大探索纪.md` · 本纪元专属留白
   - [ ] `名词索引-大探索纪.md` · 引用跨纪元索引 + 本纪元独有
@@ -152,8 +152,8 @@ ACCESS LEVEL: CREATOR
 - [ ] 把"上游约束"字段从单一 `世界观.md` 改为分层引用:
   ```
   上游约束:
-    - 超 canon:3-资源/银河遗纪-超canon/(全 5 份)
-    - 纪元 canon:2-领域/银河-大探索纪/_canon-大探索纪特定/(全套)
+    - 超 canon:2-领域/Mnemosyne银河遗纪-IP/超canon/(全 5 份)
+    - 纪元 canon:2-领域/Mnemosyne银河遗纪-IP/纪元-大探索纪/_canon-大探索纪特定/(全套)
   ```
 
 ### 3.2 纪元 canon 顶部加引用声明
@@ -162,7 +162,7 @@ ACCESS LEVEL: CREATOR
 
 ```markdown
 > ⬆️ 本文件是银河遗纪超 canon 的**纪元层切片**
-> 上游(永远以上游为准):3-资源/银河遗纪-超canon/
+> 上游(永远以上游为准):2-领域/Mnemosyne银河遗纪-IP/超canon/
 > 冲突处理:本文件任一条与超 canon 矛盾 → 一律以超 canon 为准 → 本条作废
 ```
 

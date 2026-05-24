@@ -128,19 +128,19 @@ Read 剧/[纪元]/[剧名]/[剧名][对应文档].md
 
 | 短路径(正文出现) | 现行 vault 实测路径 | 状态 |
 |---|---|---|
-| `银河遗纪-超世界观.md` | [[银河遗纪-超世界观\|3-资源 Resources/银河遗纪-超canon/银河遗纪-超世界观]] | ✅ 占位已就位(2026-05-24 TODO §2.1) |
-| `银河遗纪-纪元因果链.md` | [[银河遗纪-纪元因果链\|3-资源 Resources/银河遗纪-超canon/银河遗纪-纪元因果链]] | ✅ 占位已就位(同上) |
-| `永久不解释清单-超级版.md` | [[永久不解释清单-超级版\|3-资源 Resources/银河遗纪-超canon/永久不解释清单-超级版]] | ✅ 占位已就位(同上) |
-| `银河遗纪-跨纪元名词索引.md` | [[银河遗纪-跨纪元名词索引\|3-资源 Resources/银河遗纪-超canon/银河遗纪-跨纪元名词索引]] | ✅ 占位已就位(同上) |
-| `银河遗纪-命名学-v1.2.md` | [[银河遗纪-命名学-v1.2\|3-资源 Resources/银河遗纪-超canon/银河遗纪-命名学-v1.2]] | ✅ 占位已就位(同上 · 内容待 marx 迁入) |
+| `银河遗纪-超世界观.md` | [[银河遗纪-超世界观\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-超世界观]] | ✅ 占位已就位(2026-05-24 TODO §2.1) |
+| `银河遗纪-纪元因果链.md` | [[银河遗纪-纪元因果链\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-纪元因果链]] | ✅ 占位已就位(同上) |
+| `永久不解释清单-超级版.md` | [[永久不解释清单-超级版\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/永久不解释清单-超级版]] | ✅ 占位已就位(同上) |
+| `银河遗纪-跨纪元名词索引.md` | [[银河遗纪-跨纪元名词索引\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-跨纪元名词索引]] | ✅ 占位已就位(同上) |
+| `银河遗纪-命名学-v1.2.md` | [[银河遗纪-命名学-v1.2\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-命名学-v1.2]] | ✅ 占位已就位(同上 · 内容待 marx 迁入) |
 | `[纪元]世界观-切片.md` | `2-领域 Areas/银河-[纪元]/_canon-[纪元]特定/[纪元]世界观-切片.md` | ⏳ 待建 |
-| `银河遗纪-跨纪元lessons.md` | [[银河遗纪-跨纪元lessons\|3-资源 Resources/银河遗纪-超canon/银河遗纪-跨纪元lessons]] | ✅ 空壳已就位 |
+| `银河遗纪-跨纪元lessons.md` | [[银河遗纪-跨纪元lessons\|2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-跨纪元lessons]] | ✅ 空壳已就位 |
 | `lessons-[纪元]特定.md` | `2-领域 Areas/银河-[纪元]/_canon-[纪元]特定/lessons-[纪元]特定.md` | ✅ 5 份空壳已就位 |
 | `task/lessons.md` | `1-项目 Projects/Mnemosyne-银河遗纪/task/lessons.md` | ✅ 空壳已就位 |
 | `task/memory.md` | [[Mnemosyne-银河遗纪/task/memory\|1-项目 Projects/Mnemosyne-银河遗纪/task/memory]] | ✅ v0.1 占位 |
 | `作者品味-跨IP.md` | [[作者品味-跨IP\|2-领域 Areas/创作管线方法论/作者品味-跨IP]] | ✅ |
 | `Mnemosyne-银河遗纪/README.md` | [[Mnemosyne-银河遗纪/README\|1-项目 Projects/Mnemosyne-银河遗纪/README]] | ✅ v0.1 骨架 |
-| `CLAUDE-MNM.md` | `2-领域 Areas/Mnemosyne-IP/_admin/CLAUDE-MNM.md`(即本文件) | ✅ |
+| `CLAUDE-MNM.md` | `2-领域 Areas/Mnemosyne银河遗纪-IP/_admin/CLAUDE-MNM.md`(即本文件) | ✅ |
 | `mnemosyne-vault-结构方案-v2.1.md` | [[mnemosyne-vault-结构方案-v2.1\|2-领域 Areas/AI 工作流治理/mnemosyne-vault-结构方案-v2.1]] | ✅ |
 | `平台层-方法论银行` | [[平台层-方法论银行]] | ✅ |
 | `平台层-人才库` | [[平台层-人才库]] | ✅ |

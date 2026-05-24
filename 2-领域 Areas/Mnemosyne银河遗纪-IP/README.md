@@ -27,9 +27,9 @@ ACCESS_LEVEL: CREATOR
 | 层级 | 路径 | 作用 | 主入口文件 |
 |---|---|---|---|
 | **🟦 项目层(Projects)** | [[1-项目 Projects/Mnemosyne-银河遗纪]] | 具体作品落地:副轨 / 正片 / task | `README.md`、`task/lessons.md`、`task/memory.md` |
-| **🟩 领域层 admin** | [[2-领域 Areas/Mnemosyne-IP]](本目录) | IP 主配置 / 协作规则 | [[Mnemosyne-IP/_admin/CLAUDE-MNM\|CLAUDE-MNM.md]] |
+| **🟩 领域层 admin** | [[2-领域 Areas/Mnemosyne银河遗纪-IP]](本目录) | IP 主配置 / 协作规则 | [[Mnemosyne银河遗纪-IP/_admin/CLAUDE-MNM\|CLAUDE-MNM.md]] |
 | **🟩 领域层 纪元 canon** | `2-领域 Areas/银河-{摇篮/大探索/大繁荣/大衰退/熵烬}纪/_canon-X纪特定/` | 5 个纪元各自独有的 canon 切片 | 每纪元 4 份:世界观切片-v1.1 / 创作lessons / 史内训诫 / lessons-X纪特定 |
-| **🟨 资源层 超canon** | [[3-资源 Resources/银河遗纪-超canon]] | IP 顶层规范(跨 5 纪元共享) | [[3-资源 Resources/银河遗纪-超canon/README\|README]] · [[3-资源 Resources/银河遗纪-超canon/银河遗纪-超世界观-v1.1\|超世界观 v1.1]] · [[3-资源 Resources/银河遗纪-超canon/_银河遗纪-超canon-说明-v1.0\|超canon 说明]] |
+| **🟨 资源层 超canon** | [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon]] | IP 顶层规范(跨 5 纪元共享) | [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/README\|README]] · [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-超世界观-v1.1\|超世界观 v1.1]] · [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/_银河遗纪-超canon-说明-v1.0\|超canon 说明]] |
 | **🟥 归档层** | [[4-归档 Archives/银河遗纪-canon-历史版本-v1.0]] | 被 v1.1 超越的 v1.0 切片 | 7 份历史版本 |
 
 ---
@@ -37,13 +37,13 @@ ACCESS_LEVEL: CREATOR
 ## 🚀 新协作者建议阅读顺序
 
 1. **本页**(你正在看的)— 全局结构;
-2. [[Mnemosyne-IP/_admin/CLAUDE-MNM|CLAUDE-MNM.md]] — IP 主配置 + 路径对照表;
-3. [[3-资源 Resources/银河遗纪-超canon/_银河遗纪-超canon-说明-v1.0|_超canon 说明]] — 元约定 + 协作规则;
-4. [[3-资源 Resources/银河遗纪-超canon/银河遗纪-超世界观-v1.1|超世界观 v1.1]] — IP 顶层规范;
-5. [[3-资源 Resources/银河遗纪-超canon/永久不解释清单-超级版-v1.1|永久不解释清单 v1.1]] — 知道什么不能写;
+2. [[Mnemosyne银河遗纪-IP/_admin/CLAUDE-MNM|CLAUDE-MNM.md]] — IP 主配置 + 路径对照表;
+3. [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/_银河遗纪-超canon-说明-v1.0|_超canon 说明]] — 元约定 + 协作规则;
+4. [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-超世界观-v1.1|超世界观 v1.1]] — IP 顶层规范;
+5. [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/永久不解释清单-超级版-v1.1|永久不解释清单 v1.1]] — 知道什么不能写;
 6. **你负责的纪元切片**(在 `2-领域 Areas/银河-X纪/` 下);
-7. [[3-资源 Resources/银河遗纪-超canon/跨纪元-创作lessons-v1.0|跨纪元创作 lessons]] — 前人的坑;
-8. 写作期间随时查:[[3-资源 Resources/银河遗纪-超canon/跨纪元-名词索引-v1.0|跨纪元名词索引]]。
+7. [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/跨纪元-创作lessons-v1.0|跨纪元创作 lessons]] — 前人的坑;
+8. 写作期间随时查:[[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/跨纪元-名词索引-v1.0|跨纪元名词索引]]。
 
 ---
 
@@ -51,7 +51,7 @@ ACCESS_LEVEL: CREATOR
 
 | 项 | 现状 | 影响 |
 |---|---|---|
-| 双轨文件并存 | 超canon 目录下同时有 `XX-v1.x.md`(新)与 `XX.md`(旧占位) | 详见 [[3-资源 Resources/银河遗纪-超canon/README\|超canon README §双轨说明]] |
+| 双轨文件并存 | 超canon 目录下同时有 `XX-v1.x.md`(新)与 `XX.md`(旧占位) | 详见 [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/README\|超canon README §双轨说明]] |
 | 4 种目录命名 | `Mnemosyne-IP` / `Mnemosyne-银河遗纪` / `银河遗纪-超canon` / `银河-XX纪` | 反向链接未统一前不动 |
 | `CLAUDE-MNM.md §路径对照表` | 部分项标 ⏳ 待建,实际本次拆分已落地 | 待 marx 拍板后回写更新 |
 
@@ -59,7 +59,7 @@ ACCESS_LEVEL: CREATOR
 
 ---
 
-## 📌 关键约定速查(完整版见 [[Mnemosyne-IP/_admin/CLAUDE-MNM|CLAUDE-MNM]])
+## 📌 关键约定速查(完整版见 [[Mnemosyne银河遗纪-IP/_admin/CLAUDE-MNM|CLAUDE-MNM]])
 
 - **lessons 二分**:`创作lessons-X.md`(给创作者 · meta 层)≠ `史内训诫-X.md`(给读者 · in-world 层);
 - **纪元名只内部用**:摇篮纪 / 大探索 / 大繁荣 / 大衰退 / 熵烬纪 不出现在作品标题与对外宣推;
