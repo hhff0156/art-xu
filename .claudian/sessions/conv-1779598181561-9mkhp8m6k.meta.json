@@ -1,0 +1,24 @@
+{
+  "id": "conv-1779598181561-9mkhp8m6k",
+  "providerId": "claude",
+  "title": "Enrich Obsidian notes with tags and wikilinks",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779598181561,
+  "updatedAt": 1779598307944,
+  "lastResponseAt": 1779598307944,
+  "sessionId": "8e8a77d9-2ab4-46e2-b652-a01dda6a2ced",
+  "providerState": {
+    "providerSessionId": "8e8a77d9-2ab4-46e2-b652-a01dda6a2ced"
+  },
+  "currentNote": "Inbox/AI Digest/2026-05-24 AI Builders Digest.md",
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 6227,
+    "cacheReadInputTokens": 35914,
+    "contextWindow": 1000000,
+    "contextTokens": 42142,
+    "percentage": 4,
+    "contextWindowIsAuthoritative": true
+  }
+}
