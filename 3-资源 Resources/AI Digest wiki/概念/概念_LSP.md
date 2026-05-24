@@ -17,6 +17,10 @@ tags: [ai-digest, 概念, stub]
 ## TL;DR
 _(待补充)_
 
+## 关联笔记
+- [[Claude Code grep+LSP 双模式搜索配置]] — macOS 本机一键安装 `mcp-language-server` + pyright / typescript-language-server 的实操步骤
+- [[Claude Code 在大型代码库中的最佳实践]] — 原理:把"几千次 grep 命中"压成"该符号的真实引用",在 Claude 读文件前完成过滤
+
 ## 在 vault 内出现 9 次
 本页被以下笔记引用(详细列表见 Obsidian 反向链接面板):
 - Inbox/AI Digest 系列

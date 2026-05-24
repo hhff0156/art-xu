@@ -17,6 +17,9 @@ tags: [ai-digest, 概念, minimal-content]
 ## TL;DR
 「驾驭工程」 —— 围绕大模型构建工具调用、权限管理、上下文优化的系统工程实践。
 
+## 关联笔记(案例)
+- [[Claude Code 在大型代码库中的最佳实践]] — 把 harness 拆成 CLAUDE.md / Hooks / Skills / Plugins / LSP / MCP / Subagents 七个具体扩展点,论点:**harness 对表现的影响大于模型本身**
+
 ## 在 vault 内出现 25 次
 本页被以下笔记引用(详细列表见 Obsidian 反向链接面板):
 - Inbox/AI Digest 系列

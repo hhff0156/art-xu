@@ -17,6 +17,10 @@ tags: [ai-digest, 产品, minimal-content]
 ## TL;DR
 Anthropic 推出的官方 CLI AI 编程工具,在终端里运行,直接与代码仓库交互。强项:终端原生 + 多工具组合 + 工具调用细粒度可控。
 
+## 关联笔记(实操与最佳实践)
+- [[Claude Code 在大型代码库中的最佳实践]] — Anthropic 官方 harness 方法论(CLAUDE.md / Hooks / Skills / Plugins / LSP / MCP / Subagents 七大扩展点)
+- [[Claude Code grep+LSP 双模式搜索配置]] — 本机配置篇:`mcp-language-server` 桥接 LSP,补足符号级导航
+
 ## 在 vault 内出现 160 次
 本页被以下笔记引用(详细列表见 Obsidian 反向链接面板):
 - Inbox/AI Digest 系列
