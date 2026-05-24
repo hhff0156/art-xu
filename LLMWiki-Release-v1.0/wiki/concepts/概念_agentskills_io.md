@@ -133,3 +133,7 @@ updated: 2026-05-20
 
 - [[Hermes-Agent从入门到精通]] · §05 / §16
 - [[OpenClaw完全指南]] · §20（市场格局 + 数据）
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_agentskills_io|AI Digest · 概念_agentskills_io]](从 AI Digest items 自动提取的反链)

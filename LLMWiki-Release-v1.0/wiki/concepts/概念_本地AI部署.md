@@ -179,3 +179,7 @@ updated: 2026-05-20
 - [[OpenClaw完全指南]] · §30 成本控制中的本地选项
 - [[Obsidian-AI第二大脑]] · §09 本地 AI 方案章节
 - [[Polymarket完全指南]] · §07（本地 Agent 真实战场 + 风险）
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_本地AI部署|AI Digest · 概念_本地AI部署]](从 AI Digest items 自动提取的反链)

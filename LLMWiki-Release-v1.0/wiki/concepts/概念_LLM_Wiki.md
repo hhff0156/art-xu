@@ -161,3 +161,7 @@ vault/
 ## 关联来源
 
 - [[Obsidian-AI第二大脑]] · §06 整章
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_LLM_Wiki|AI Digest · 概念_LLM_Wiki]](从 AI Digest items 自动提取的反链)

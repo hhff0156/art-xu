@@ -142,3 +142,7 @@ ClawHavoc 是 [[产品_OpenClaw]] **9+ 起重大安全事件**中的一起：
 ## 关联来源
 
 - [[OpenClaw完全指南]] · §23 Skills 安全 + §29 已知安全事件
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_ClawHavoc|AI Digest · 概念_ClawHavoc]](从 AI Digest items 自动提取的反链)

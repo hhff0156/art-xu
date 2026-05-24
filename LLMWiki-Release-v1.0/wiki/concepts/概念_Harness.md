@@ -318,3 +318,7 @@ Harness 是 [[产品_Claude_Code]] 区别于 [[产品_Cursor]] 等 IDE Agent 的
 - [[Claude-Code从入门到精通]] · §01、§07、§08(用户侧)
 - [[Claude-Code源码解析]] · Ch01、Ch12(产品侧 + 60/40 法则)
 - [Anthropic · Discover plugins](https://code.claude.com/docs/en/discover-plugins) · 五层核心 + LSP 集成的官方分类
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_Harness|AI Digest · 概念_Harness]](从 AI Digest items 自动提取的反链)

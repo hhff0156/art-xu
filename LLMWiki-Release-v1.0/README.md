@@ -136,6 +136,19 @@
 | Comparison | `wiki/comparisons/` | 对比分析 |
 | Overview | `wiki/overview/` | 主题综述和总览 |
 
+## 🔗 跨 wiki 关联(2026-05-24 链接治理 B3 建立)
+
+本 wiki 与 vault 内的 **AI Digest wiki**(`3-资源 Resources/AI Digest wiki/`)有 **41 个同名概念页**(MCP / Skills / Harness / Hooks / CLAUDE_md 等)。性质区别:
+
+| 维度 | LLMWiki(本目录)| [[3-资源 Resources/AI Digest wiki/README\|AI Digest wiki]] |
+|---|---|---|
+| 来源 | 手动维护 + LLM Lint | follow-builders 自动从 AI Digest items 提取 |
+| Schema | [[TheSchema]] 严格约束 | 较灵活,反链聚合为主 |
+| 角色 | "schema 正版" wiki | "反链入口指针" |
+| 关联 | 每个同名页都通过「## 🔗 关联 AI Digest wiki」小节链回 | 每个同名页通过「## 🔗 关联 LLMWiki」小节链入 |
+
+学习路线入口:[[LLM学习路线]]
+
 ## 🙏 致谢
 
 本项目基于 [Andrej Karpathy](https://github.com/karpathy) 的 [LLM Wiki 模式](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 实现。

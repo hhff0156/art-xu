@@ -257,3 +257,7 @@ Glob 发现文件 → Grep 定位位置 → Read 精确读取
 - [[Claude-Code源码解析]] · Ch08（代码搜索视角）
 - [[Obsidian-AI第二大脑]] · §06（知识管理视角 + 规模阈值）
 - [[Gemma4完全指南]] · §07（本地模型 + 256K 视角）
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_grep_vs_RAG|AI Digest · 概念_grep_vs_RAG]](从 AI Digest items 自动提取的反链)

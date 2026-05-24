@@ -216,6 +216,7 @@ _(共 63 个 · 已列前 30 · 完整见 `概念/` 目录)_
 - 配套:[[平台-档-2026-LINKS 链接完整性治理]] v1.2(P2 选项 A 长期方案)
 - 上游:[[dangling-清理路线图-v1.2]] §1.2
 - LLMWiki 子项目:本 wiki **不替代** [[LLMWiki-Release-v1.0/README|LLMWiki]],是它的「自动入口指针」 —— LLMWiki 是有 schema 约束的正式 wiki,本目录是 AI Digest 实体的反链聚合页
+- **跨 wiki 关联**:本 wiki 与 LLMWiki 有 **41 个同名概念页**(MCP / Skills / Harness / Hooks / CLAUDE_md 等),已在每对页面之间加 see-also。AI Digest 页 → LLMWiki 用「## 🔗 关联 LLMWiki」小节;LLMWiki 页 → AI Digest 用「## 🔗 关联 AI Digest wiki」小节(详见 [[LLM学习路线]] 和 [[LLMWiki-Release-v1.0/TheSchema|TheSchema]])
 
 ---
 

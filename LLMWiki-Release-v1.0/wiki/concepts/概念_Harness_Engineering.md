@@ -155,3 +155,7 @@ updated: 2026-05-20
 
 - [[Claude-Code源码解析]] · Ch12 整章方法论
 - [[Hermes-Agent从入门到精通]] · §01 / §03 / §17（产品化视角）
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_Harness_Engineering|AI Digest · 概念_Harness_Engineering]](从 AI Digest items 自动提取的反链)

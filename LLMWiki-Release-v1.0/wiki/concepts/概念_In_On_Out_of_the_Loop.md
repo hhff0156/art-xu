@@ -158,3 +158,7 @@ Hermes 的自改进循环依赖一个关键假设：**它能判断自己的改�
 ## 关联来源
 
 - [[Hermes-Agent从入门到精通]] · §17 整章
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_In_On_Out_of_the_Loop|AI Digest · 概念_In_On_Out_of_the_Loop]](从 AI Digest items 自动提取的反链)

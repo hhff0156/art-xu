@@ -220,3 +220,7 @@ GitHub 最成熟项目集成三个模型：
 ## 关联来源
 
 - [[Polymarket完全指南]] · §07 整章
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_AI交易Bot|AI Digest · 概念_AI交易Bot]](从 AI Digest items 自动提取的反链)

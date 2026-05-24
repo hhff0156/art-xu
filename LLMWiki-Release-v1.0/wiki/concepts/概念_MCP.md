@@ -180,3 +180,7 @@ MCP 是 Anthropic 推出的开放协议，**[[产品_Claude_Code]]、[[产品_He
 - [[Hermes-Agent从入门到精通]] · §06(Hermes 视角 + per-server 过滤)
 - [[OpenClaw完全指南]] · §09 / §20(反 MCP 立场 + MCP/Skills 互补关系)
 - [[2026-05-22 AI Builders Digest]] · Dan Shipper / Alex Rattray on MCP design
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_MCP|AI Digest · 概念_MCP]](从 AI Digest items 自动提取的反链)

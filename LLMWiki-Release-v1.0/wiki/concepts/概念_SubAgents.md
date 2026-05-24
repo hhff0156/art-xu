@@ -303,3 +303,7 @@ Verification 阶段：**"Verification means proving the code works, not confirmi
 - [[Claude-Code从入门到精通]] · §08（用户视角）
 - [[Claude-Code源码解析]] · Ch09（源码视角）
 - [[Hermes-Agent从入门到精通]] · §06 / §15（Hermes 视角 + 3 并发的实证）
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_SubAgents|AI Digest · 概念_SubAgents]](从 AI Digest items 自动提取的反链)

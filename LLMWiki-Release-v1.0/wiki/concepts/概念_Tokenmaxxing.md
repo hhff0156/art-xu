@@ -25,3 +25,7 @@ summary: Garry Tan 提出的 token 用量最大化策略
 ## 关联
 
 (自动反链,等待 Obsidian 重建索引)
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_Tokenmaxxing|AI Digest · 概念_Tokenmaxxing]](从 AI Digest items 自动提取的反链)

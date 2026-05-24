@@ -132,3 +132,7 @@ my-vault/
 ## 关联来源
 
 - [[Obsidian-AI第二大脑]] · §05「设计你的 Vault 架构」
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_PARA|AI Digest · 概念_PARA]](从 AI Digest items 自动提取的反链)

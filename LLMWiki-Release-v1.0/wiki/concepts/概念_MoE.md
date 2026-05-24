@@ -100,3 +100,7 @@ updated: 2026-05-20
 ## 关联来源
 
 - [[Gemma4完全指南]] · §02
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_MoE|AI Digest · 概念_MoE]](从 AI Digest items 自动提取的反链)

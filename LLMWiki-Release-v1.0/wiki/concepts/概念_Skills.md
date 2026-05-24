@@ -219,3 +219,7 @@ LibTV、飞书、钉钉等第三方工具开始在**发布当天就提供 Claude
 - [[Hermes-Agent从入门到精通]] · §05（Hermes 视角）
 - [[OpenClaw完全指南]] · §19-§20 + §23 安全（市场规模 + 安全教训）
 - [[Obsidian-AI第二大脑]] · §04 + §08（obsidian-skills 案例）
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_Skills|AI Digest · 概念_Skills]](从 AI Digest items 自动提取的反链)

@@ -163,3 +163,7 @@ also look at how we manage environment variables for secrets.
 - [Anthropic · Discover plugins(code intelligence)](https://code.claude.com/docs/en/discover-plugins)
 - [AI随风 · Claude Code 大型项目最佳实践(YouTube)](https://www.youtube.com/watch?v=sBZOZyGheZ8)
 - [[Claude-Code源码解析]] · Ch08(代码搜索视角,见 [[概念_grep_vs_RAG]] 引用)
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_Code_Map|AI Digest · 概念_Code_Map]](从 AI Digest items 自动提取的反链)

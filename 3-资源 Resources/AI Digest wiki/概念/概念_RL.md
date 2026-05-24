@@ -32,3 +32,19 @@ _(待补充)_
 
 > 自动生成 · 2026-05-24 · 来源:扫描 22 个 AI Digest 源文件 + LLMWiki entities
 > 维护:任何成员可在反链中看到这个实体被引用后,补完本页 TL;DR + 主要观点
+
+## 🔗 关联 LLMWiki
+
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_RL|概念_RL]]
+
+---
+
+## 🔗 相关实体(共现 top 5)
+
+基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
+
+- [[公司_OpenAI]] (×1)
+- [[人物_Yann_Dubois]] (×1)
+- [[概念_Harness]] (×1)
+- [[概念_Continual_Learning]] (×1)
+- [[产品_ChatGPT]] (×1)

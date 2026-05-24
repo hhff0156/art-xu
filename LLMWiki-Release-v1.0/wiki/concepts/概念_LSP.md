@@ -221,3 +221,7 @@ CLAUDE.md → Hooks → Skills → Plugins → MCP → LSP + Subagents
 - [Microsoft · Language Server Protocol 官方规范](https://microsoft.github.io/language-server-protocol/)
 - [Anthropic · Plugins reference(自定义 LSP)](https://code.claude.com/docs/en/plugins-reference#lsp-servers)
 - [AI随风 · Claude Code 大型项目最佳实践(YouTube)](https://www.youtube.com/watch?v=sBZOZyGheZ8)
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_LSP|AI Digest · 概念_LSP]](从 AI Digest items 自动提取的反链)

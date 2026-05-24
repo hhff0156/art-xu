@@ -25,3 +25,7 @@ summary: 前置部署工程师(Palantir 经典模式,AI 时代复兴)
 ## 关联
 
 (自动反链,等待 Obsidian 重建索引)
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_Forward_Deployed_Engineer|AI Digest · 概念_Forward_Deployed_Engineer]](从 AI Digest items 自动提取的反链)

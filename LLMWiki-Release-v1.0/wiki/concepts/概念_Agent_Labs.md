@@ -25,3 +25,7 @@ summary: Swyx 提出的概念,AI 时代'Agent 实验室'范式
 ## 关联
 
 (自动反链,等待 Obsidian 重建索引)
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_Agent_Labs|AI Digest · 概念_Agent_Labs]](从 AI Digest items 自动提取的反链)

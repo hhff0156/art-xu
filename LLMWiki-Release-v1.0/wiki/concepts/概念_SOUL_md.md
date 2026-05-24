@@ -111,3 +111,7 @@ OpenClaw 的设计意图：
 ## 关联来源
 
 - [[OpenClaw完全指南]] · §06 / §07
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_SOUL_md|AI Digest · 概念_SOUL_md]](从 AI Digest items 自动提取的反链)

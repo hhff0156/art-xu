@@ -77,3 +77,7 @@ TAOR 是骨架。围绕它构建的五大子系统让 [[产品_Claude_Code]] 真
 ## 关联来源
 
 - [[Claude-Code源码解析]] · Ch02 架构全景
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_TAOR_Loop|AI Digest · 概念_TAOR_Loop]](从 AI Digest items 自动提取的反链)

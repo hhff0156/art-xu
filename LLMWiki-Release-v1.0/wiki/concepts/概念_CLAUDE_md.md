@@ -287,3 +287,7 @@ type 取值：fleeting / literature / permanent
 - [[Claude-Code源码解析]] · Ch05 / Ch07 中的补充视角
 - [[OpenClaw完全指南]] · §07 Agent 工作区（与 SOUL.md / AGENTS.md 系列对比）
 - [[Obsidian-AI第二大脑]] · 自序 + §05 + §09（9 个 CLAUDE.md 路由 + Obsidian vault 模板）
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_CLAUDE_md|AI Digest · 概念_CLAUDE_md]](从 AI Digest items 自动提取的反链)

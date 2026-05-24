@@ -38,3 +38,7 @@ summary: Reinforcement Learning · 强化学习 · 当前 LLM post-training 阶�
 ## 来源
 
 - [[2026-05-23 AI Builders Digest]] · Yann Dubois on the MAD Podcast: Why AI Progress Suddenly Feels Real
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_RL|AI Digest · 概念_RL]](从 AI Digest items 自动提取的反链)

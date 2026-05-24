@@ -32,3 +32,7 @@ Claude Skills 的社区生态网站 / 索引平台。
 
 > 自动生成 · 2026-05-24 · 来源:扫描 22 个 AI Digest 源文件 + LLMWiki entities
 > 维护:任何成员可在反链中看到这个实体被引用后,补完本页 TL;DR + 主要观点
+
+## 🔗 关联 LLMWiki
+
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_agentskills_io|概念_agentskills_io]]

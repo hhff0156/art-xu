@@ -94,3 +94,7 @@ AI 电影公司(3 编剧 + 5 导演)的人才画像:
 ## 关联来源
 
 - [[人物_zara_zhang-on-roles-flipping-inside-ai-native-teams-原推文-h]] · 原推文 + 中文摘要
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_T_shape|AI Digest · 概念_T_shape]](从 AI Digest items 自动提取的反链)

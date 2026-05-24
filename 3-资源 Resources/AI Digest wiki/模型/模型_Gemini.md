@@ -32,3 +32,15 @@ _(待补充)_
 
 > 自动生成 · 2026-05-24 · 来源:扫描 22 个 AI Digest 源文件 + LLMWiki entities
 > 维护:任何成员可在反链中看到这个实体被引用后,补完本页 TL;DR + 主要观点
+
+---
+
+## 🔗 相关实体(共现 top 5)
+
+基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
+
+- [[人物_Noam_Shazeer]] (×1)
+- [[公司_Google]] (×1)
+- [[公司_Anthropic]] (×1)
+- [[人物_Jeff_Hinton]] (×1)
+- [[人物_Jeff_Dean]] (×1)

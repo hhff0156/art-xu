@@ -139,3 +139,7 @@ System Card §08 公开了 Anthropic 自己的宪法遵循评估维度：
 ## 关联来源
 
 - [[Claude-Opus4.7-System-Card]] · §08 整章「行为审计与宪法遵循」
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_Claude宪法|AI Digest · 概念_Claude宪法]](从 AI Digest items 自动提取的反链)

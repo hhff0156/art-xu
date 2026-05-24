@@ -65,3 +65,7 @@ updated: 2026-05-20
 ## 关联来源
 
 - [[Claude-Code从入门到精通]] · §01
+
+## 🔗 关联 AI Digest wiki
+
+本概念在 AI Digest 中也有反链聚合页:[[3-资源 Resources/AI Digest wiki/概念/概念_终端_Agent|AI Digest · 概念_终端_Agent]](从 AI Digest items 自动提取的反链)
