@@ -90,7 +90,7 @@ Obsidian 不把 `.md.template` 后缀文件当 markdown 索引(template_in_md_li
 - [[反链待办工作法]] §4 自动化辅助 — 改 spec:用 DOM 查询,弃用 unresolvedLinks
 - [[_canon-YAML-schema]] §10 — 补一条:"aliases 字段不保证 wikilink 解析能用,
   设计 _canon 引用关系时用 pipe syntax"
-- [[followup-平台层索引追加-2026-05-21]] "alias 失效" 节
+- `[[followup-平台层索引追加-2026-05-21]]` (已删除) "alias 失效" 节
 
 ---
 
@@ -132,7 +132,7 @@ claude-code 这一头**没有立即 push back**——本来在 Read 协议后就
 - **L-002** *(待建)* · UI 渲染才是 ground truth(同样是"间接证据 vs 直接验证"的家族问题)
 - [[三联枢纽规范]] §7 Changelog v1.0 同日修订 [B2]
 - [[跨IP修改广播协议-10人轻量版|跨IP修改广播协议]] §4 ACK 机制
-- A1 三审快照:[[2026-05-21]] §A1 三审闭合
+- A1 三审快照:`[[2026-05-21]]` (已删除 daily note) §A1 三审闭合
 
 ---
 
@@ -190,7 +190,7 @@ claude-code 这一头**没有立即 push back**——本来在 Read 协议后就
 - **L-002** *(待建)* 五大诊断 · UI 渲染才是 ground truth(本 lesson 的家族同源:"间接证据 vs 直接验证")
 - L-003(本目录上一条) · web Claude 假设 vault 内某条款不存在/未定义
 - [[反链待办工作法]] §2 决策判据
-- [[2026-05-21]] §A1 三审闭合 + Phase 2 B1+B2 delta 报告
+- `[[2026-05-21]]` (已删除 daily note) §A1 三审闭合 + Phase 2 B1+B2 delta 报告
 - [[平台-档-2026-13STAGE 13 阶段流水线|13STAGE]] / [[平台-档-2026-2GATE 双 PROJECT LAW gate 标准|2GATE]] / [[平台-档-2026-TRIG 触发语驱动协议|TRIG]] (本 lesson 产出场景)
 
 ---

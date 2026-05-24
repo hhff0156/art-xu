@@ -262,7 +262,7 @@ idb-流程/
 
 > **gap 全清单**(本对照表角度 · 2026-05-22 update):
 > - **3 个 marx 点名 gap 已全补**(2026-05-21 收尾段 · 从 `idb-marx/` cp 到 `2-领域 Areas/IDB-IP/_canon/`)· [[settings|_claude/settings]] permissions.allow + [[剧本初稿|_claude/commands/剧本初稿]] !Read 列表已回填实 Read
-> - **1 个 B4 实测 gap-extra 已澄清**:`角色关系图.md` / `故事线（时间线）.md` IDB 通用版 · **2026-05-22 Phase 3 B-1 grep verify 实测属 false positive** · 实际引用是 `[名]X.md` inline code 占位符(故意保留 · L-002 严选 + L-003 v2 子模式 5 残留壳哲学 · `metadataCache.unresolvedLinks` 不扫 inline code 故接力卡作者误判为 dangling)· g-α/β/γ 全部不必要 · 详见 [[接力卡-2026-05-21-Phase2完成]] §4.2 callout + [[平台-档-2026-LES-OBS Obsidian wikilink + DOM probe|LES-OBS]] §2 子模式 4
+> - **1 个 B4 实测 gap-extra 已澄清**:`角色关系图.md` / `故事线（时间线）.md` IDB 通用版 · **2026-05-22 Phase 3 B-1 grep verify 实测属 false positive** · 实际引用是 `[名]X.md` inline code 占位符(故意保留 · L-002 严选 + L-003 v2 子模式 5 残留壳哲学 · `metadataCache.unresolvedLinks` 不扫 inline code 故接力卡作者误判为 dangling)· g-α/β/γ 全部不必要 · 详见 `[[接力卡-2026-05-21-Phase2完成]]` (已删除) §4.2 callout + [[平台-档-2026-LES-OBS Obsidian wikilink + DOM probe|LES-OBS]] §2 子模式 4
 
 ---
 
@@ -270,7 +270,7 @@ idb-流程/
 
 > 按 `协作对齐清单.md` §3 规则 ④ 维护。
 
-- **v1.4** · 2026-05-22 · @marx + @claudian · Phase 3 任务 B-6 · §路径对照表 L245 状态字段微修(🔄 动态 / gap-extra → ✅ by design)+ §路径对照表 gap 全清单 callout 内 gap-extra 描述更新为「已澄清属 false positive · inline code 占位符故意保留 · g 全部不必要」· 关联 [[接力卡-2026-05-21-Phase2完成]] §4.2 callout + [[平台-档-2026-LES-OBS Obsidian wikilink + DOM probe|LES-OBS]] §2 子模式 4
+- **v1.4** · 2026-05-22 · @marx + @claudian · Phase 3 任务 B-6 · §路径对照表 L245 状态字段微修(🔄 动态 / gap-extra → ✅ by design)+ §路径对照表 gap 全清单 callout 内 gap-extra 描述更新为「已澄清属 false positive · inline code 占位符故意保留 · g 全部不必要」· 关联 `[[接力卡-2026-05-21-Phase2完成]]` (已删除) §4.2 callout + [[平台-档-2026-LES-OBS Obsidian wikilink + DOM probe|LES-OBS]] §2 子模式 4
 - **v1.3** · 2026-05-21 · @marx + @claude · Phase 2 B4 第三步 · 文末新增 ## §路径对照表(沿用 Sub-Q 1 残留壳同款 · 24 行 · 含 3 gap + 1 gap-extra)+ §版本管理与文件结构 ### 标题下加引导 callout(指出 file tree 是 IDB IP 内部逻辑视图 · 不是 vault 物理布局)
 - v1.2 · 2026-05-17 · @marx · §0 措辞从「降级」翻转为「强化」——明确"无机器兜底 = Claude 是唯一执行者 = 规则更严格"；`.claude/commands/` 升级为必备执行剧本、`.claude/settings.md` 升级为硬法律、PostWrite 自检要求**显式向用户复述结果**
 - v1.1 · 2026-05-17 · @marx · 新增 §0「Claude.ai 项目语境使用须知」——明文规定 `.claude/commands/` 是提示词模板而非斜杠命令、`.claude/settings.md` 是约定规范而非可执行配置、PostWrite 钩子靠主动自检；同步 L-029 立法
