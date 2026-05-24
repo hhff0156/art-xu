@@ -60,9 +60,12 @@ ACCESS_LEVEL: CREATOR
 # 1. 世界观锚点（每次开工第一步）
 Read idb 世界观.md
 
-# 2. 教训外挂（避免重犯 L-001 ~ 最新L编号）
-Read task/lessons.md
-Read task/memory.md
+# 2. 教训外挂 + 审美 DNA（避免重犯 L-001 ~ 最新L编号 · 五份必读 · 2026-05-24 扩单）
+Read task/lessons.md                  # 项目级日志(P-001 / L-002 / L-003 / L-003 v2 子模式 1-6)
+Read task/memory.md                   # 项目级备忘
+Read _canon/lessons-IDB特定.md        # IDB 创作纪律主体库(L-001 ~ L-038 / P-001 ~ P-016)
+Read _canon/memory-IDB特定.md         # IDB 题材审美(主题倾向 / 视听语言 / IDB-specific 拒绝清单)
+Read 作者品味-跨IP.md                 # 跨 IP 审美 DNA(身体先于意识 / 留白>解释 / 改写习惯)
 
 # 3. 流水线定位(确认在十六阶段的哪一阶段 · canonical 源:[[平台-档-2026-16STAGE 16 阶段流水线|16STAGE]] + 剧本/README.md §1+§2)
 Read 项目流程与关键节点.md  §二
@@ -194,10 +197,10 @@ idb-流程/
 
 ## Project Lessons
 
-> 命令式硬规则。一行一条。新 L / P 条目细则见 `task/lessons.md`。本节只放"高频踩雷 + 最高优先级铁律"提要——内容详情看完整 lessons 库。
+> 命令式硬规则。一行一条。新 L / P 条目细则见 `_canon/lessons-IDB特定.md`(IDB 主体库 L-001 ~ L-038 / P-001 ~ P-016)+ `task/lessons.md`(项目级日志 · vault 治理 / dual-Claude 等)。本节只放"高频踩雷 + 最高优先级铁律"提要——内容详情看完整 lessons 库。
 
 - **永远** 先 Read `idb 世界观.md` 再动笔，缺这一步视为非法创作
-- **永远** 让 `task/lessons.md` 在开新对话第一时间被读一遍
+- **永远** 在开新对话第一时间读完五份必读:`task/lessons.md` / `task/memory.md` / `_canon/lessons-IDB特定.md` / `_canon/memory-IDB特定.md` / `作者品味-跨IP.md`(详见 §Development Workflow §2)
 - **永远** 在写剧本前完成十三文件预读 + 对齐汇报
 - **永远** 把鱼骨图→写作执行之间过 `结构稿审稿`（L-012）当作硬法律
 - **永远** 让责编 5 维度评分综合 ≥ 8.0 才能过 gate · L-038 升级后拆 2 套:gate 2(5DIM-小说版 · 阶段 9)+ gate 3(5DIM-剧本版 · 阶段 14)· 维度 ① 必 anchor 剧本 vs 小说一致性
@@ -238,6 +241,9 @@ idb-流程/
 | `协作对齐清单.md` | [[协作对齐清单-IDB\|2-领域 Areas/IDB-IP/_admin/协作对齐清单-IDB]] | ✅ |
 | `task/lessons.md` | [[lessons\|1-项目 Projects/IDB/task/lessons]] | ✅ |
 | `task/memory.md` | [[memory\|1-项目 Projects/IDB/task/memory]] | ✅ |
+| `_canon/lessons-IDB特定.md` | [[lessons-IDB特定\|2-领域 Areas/IDB-IP/_canon/lessons-IDB特定]] | ✅(2026-05-24 · 必读单扩五份新增 · IDB 主体库 1432 行) |
+| `_canon/memory-IDB特定.md` | [[memory-IDB特定\|2-领域 Areas/IDB-IP/_canon/memory-IDB特定]] | ✅(2026-05-24 · 必读单扩五份新增 · IDB 审美 260 行) |
+| `作者品味-跨IP.md` | [[作者品味-跨IP\|2-领域 Areas/创作管线方法论/作者品味-跨IP]] | ✅(2026-05-24 · 必读单扩五份新增 · 跨 IP DNA 161 行) |
 | `审稿系统/` | [[平台层-审稿系统\|3-资源 Resources/平台层-审稿系统]](提层 B3 已迁) | ✅ |
 | `写作执行大师.md` | [[写作执行大师\|3-资源 Resources/平台层-人才库/写作执行大师]] | ✅ |
 | `作家风格大师.md` | [[作家风格大师\|3-资源 Resources/平台层-人才库/作家风格大师]] | ✅ |
