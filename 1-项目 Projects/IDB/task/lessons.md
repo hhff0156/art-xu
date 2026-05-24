@@ -129,7 +129,7 @@ claude-code 这一头**没有立即 push back**——本来在 Read 协议后就
 - 我应该先 Read 验证 premise,**再**执行
 
 **关联文档**:
-- [[L-002]] · UI 渲染才是 ground truth(同样是"间接证据 vs 直接验证"的家族问题)
+- **L-002** *(待建)* · UI 渲染才是 ground truth(同样是"间接证据 vs 直接验证"的家族问题)
 - [[三联枢纽规范]] §7 Changelog v1.0 同日修订 [B2]
 - [[跨IP修改广播协议-10人轻量版|跨IP修改广播协议]] §4 ACK 机制
 - A1 三审快照:[[2026-05-21]] §A1 三审闭合
@@ -187,7 +187,7 @@ claude-code 这一头**没有立即 push back**——本来在 Read 协议后就
 
 **关联文档**:
 
-- [[L-002]] 五大诊断 · UI 渲染才是 ground truth(本 lesson 的家族同源:"间接证据 vs 直接验证")
+- **L-002** *(待建)* 五大诊断 · UI 渲染才是 ground truth(本 lesson 的家族同源:"间接证据 vs 直接验证")
 - L-003(本目录上一条) · web Claude 假设 vault 内某条款不存在/未定义
 - [[反链待办工作法]] §2 决策判据
 - [[2026-05-21]] §A1 三审闭合 + Phase 2 B1+B2 delta 报告
@@ -257,7 +257,7 @@ claude-code 这一头**没有立即 push back**——本来在 Read 协议后就
 **关联文档**(子模式 6):
 
 - 子模式 1-5(本 L-003 v2 上文 5 子模式)
-- [[L-002]] 五大诊断 · UI 渲染才是 ground truth(共同体现 Obsidian resolver 严格性)
+- **L-002** *(待建)* 五大诊断 · UI 渲染才是 ground truth(共同体现 Obsidian resolver 严格性)
 - [[平台层-方法论银行]] / [[平台层-人才库]] / [[平台层-审稿系统]] / [[平台层-lessons-全局]] / [[Lore Master 岗位手册]](2026-05-21 B5 解法 ii 应用样本 · 5 个文件 rename 后 wikilink 短形直接命中)
 
 ---

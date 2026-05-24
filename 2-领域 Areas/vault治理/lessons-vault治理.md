@@ -257,3 +257,40 @@ python3 ~/scripts/scan-dead-links.py "/Users/marx13738460375/Documents/Obsidian 
 - 同级:(待补 vault 治理其他文档)
 - 下游/衍生:(暂无)
 - 引用术语:(无 IP 专属术语)
+
+---
+
+## 附录 C · 2026-05-24 链接治理产物索引
+
+> [!info] 本次治理建的 stub 文件
+> 链接治理 F 系列任务中,为消除"内容真断链"建立了以下 stub。这些文件原本来自 inline code / yaml 示例中的 wikilink(L-VLT-007 所述的 false positive),为追求"零断链"主动建实页 — 如不再需要可移入归档。
+
+### F3/F4 阶段创建的 stub(2026-05-24)
+
+**Wiki 实体类:**
+- [[公司_Notion]]
+
+**Lore Master 概念类:**
+- [[回响会]]
+- [[反链档案]]
+- [[_canon-IDB]]
+- [[_canon-MNM]]
+
+**IDB canon 类:**
+- [[共享角色档案]]
+
+**Mnemosyne 类:**
+- [[Mnemosyne 通用鱼骨图-长篇]]
+- [[Mnemosyne 副轨晋升 gate]]
+
+**LLMWiki 概念类(共 22 个,见 [[LLM学习路线]] 的 ⏳ 列表实化):**
+- [[Anthropic Best Practices]] · [[概念_环境变量管理]] · [[概念_how-claude-code-works]]
+- 其余 22 个见 [[LLMWiki-Release-v1.0/README|LLMWiki]] 索引
+
+**方法论 / 课程 / 规范类:**
+- [[平台-档-2026-5DIM 五维评估]]
+- [[第二课-大模型与生成式 AI 原理]]
+- [[知识资产分层 L0-L3]]
+
+**日记类:**
+- [[2026-05-23]] · L-038 决议日索引
