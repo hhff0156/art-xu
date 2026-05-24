@@ -154,7 +154,7 @@ Read 剧/[纪元]/[剧名]/[剧名][对应文档].md
 > - ~~**5 个纪元 canon 切片各 3 份**~~ · ✅ **2026-05-24 已完成**(世界观切片-v1.1 + 创作lessons-v1.0 + 史内训诫-v1.0,各 5 份 = 15 份)
 > - **5 个纪元 admin** · 等各纪元首部副轨上线时按需建
 > - **CLAUDE-MNM 触发语剧本 `.claude/commands/*.md`** · 等 Mnemosyne 第一部启动时按 [[CLAUDE-IDB]] 同形建
-> - **2026-05-24 重组归档**:5 纪元 lessons 空壳 + 超canon 无版本号占位共 11 份 → [[4-归档 Archives/Mnemosyne-双轨清理-2026-05-24]];本次拆分 TODO → [[4-归档 Archives/平台改造-已完成/TODO-银河遗纪-超canon拆分-v1.0|平台改造-已完成]]
+> - **2026-05-24 重组归档**:5 纪元 lessons 空壳 + 超canon 无版本号占位共 11 份 → [[4-归档 Archives/Mnemosyne-双轨清理-2026-05-24/README|Mnemosyne-双轨清理-2026-05-24]];本次拆分 TODO → [[4-归档 Archives/平台改造-已完成/TODO-银河遗纪-超canon拆分-v1.0|平台改造-已完成]]
 
 ---
 

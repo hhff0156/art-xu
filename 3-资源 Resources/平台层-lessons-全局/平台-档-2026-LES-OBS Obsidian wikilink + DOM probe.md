@@ -29,7 +29,7 @@ aliases: [LES-OBS, Obsidian-wikilink-治理]
 | **L-003 v2 子模式 4** | 接力卡红链白名单含 false positive(代码块 / inline code / .template 内 wikilink 字符串) | 同上 |
 | **L-003 v2 子模式 6** | Obsidian wikilink filename-based · 不 fallback `directory/_index.md` | 同上 |
 
-提层目的:让其他 IP(Mnemosyne / 后续)能直接引用 `[[平台-档-2026-LES-OBS]]` 而不需通过 IDB lessons.md(IDB-internal scope)间接引用。
+提层目的:让其他 IP(Mnemosyne / 后续)能直接引用 `[[平台-档-2026-LES-OBS Obsidian wikilink + DOM probe|平台-档-2026-LES-OBS]]` 而不需通过 IDB lessons.md(IDB-internal scope)间接引用。
 
 ---
 

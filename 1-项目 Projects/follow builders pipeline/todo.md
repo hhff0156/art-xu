@@ -26,7 +26,7 @@ related:
 ### ✅ #1. 给方法论 note 加 frontmatter + wikilink
 
 - **状态**:已完成 2026-05-20 晚
-- **结果**:`3-资源 Resources/` 和 `4-归档 Archives/方法论/` 下两份都加了 frontmatter,related 字段链向 `[[产品_Claude_Code]]` `[[产品_Obsidian]]` `[[概念_PARA]]` `[[概念_Skills]]` `[[概念_MCP]]` `[[follow-builders]]`
+- **结果**:`3-资源 Resources/` 和 `4-归档 Archives/方法论/` 下两份都加了 frontmatter,related 字段链向 `[[产品_Claude_Code]]` `[[产品_Obsidian]]` `[[概念_PARA]]` `[[概念_Skills]]` `[[概念_MCP]]` `[[1-项目 Projects/follow builders pipeline/todo|follow-builders]]`
 
 ### ⬜ #2. 第 7-15 天回头修订方法论
 
@@ -55,7 +55,7 @@ related:
 ### ⬜ #4. 给 follow-builders 项目建一个 entity note
 
 - **何时做**:任何空闲时间
-- **要做什么**:在 vault 里创建 `[[follow-builders]]` 这个 entity note(可能放在 `1-项目 Projects/Follow Builders Pipeline/follow-builders.md` 或 `3-资源 Resources/skills/follow-builders.md`,看哪里顺手)
+- **要做什么**:在 vault 里创建 `[[1-项目 Projects/follow builders pipeline/todo|follow-builders]]` 这个 entity note(可能放在 `1-项目 Projects/Follow Builders Pipeline/follow-builders.md` 或 `3-资源 Resources/skills/follow-builders.md`,看哪里顺手)
 - **内容应包含**:
   - 是什么、谁做的(zarazhangrui)、license
   - 我做了哪些改动(L1 → L2 升级:onConflict、命名规范、拆分内容 note)
@@ -63,7 +63,7 @@ related:
   - 关键文件位置:run-digest.sh、deliver-obsidian.cjs、SKILL.md、launchd plist
   - 已知限制(每天 12 分钟跑、需要 Mac 开机或唤醒、依赖中心 feed 可用性)
   - 未来可能的优化(链向本 todo)
-- **完成判据**:`[[follow-builders]]` note 存在,且在多份相关 note 里被自动反链
+- **完成判据**:`[[1-项目 Projects/follow builders pipeline/todo|follow-builders]]` note 存在,且在多份相关 note 里被自动反链
 
 ### ⬜ #5. 给方法论加 mermaid 决策树
 

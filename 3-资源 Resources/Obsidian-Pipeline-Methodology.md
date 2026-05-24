@@ -12,7 +12,7 @@ related:
   - "[[概念_Skills]]"
   - "[[概念_MCP]]"
   - "[[团队-Obsidian-Git-接入SOP]]"
-source_project: "[[follow-builders]]"
+source_project: "[[1-项目 Projects/follow builders pipeline/todo|follow-builders]]"
 ---
 
 # Obsidian 信息管道项目方法论

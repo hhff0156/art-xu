@@ -84,7 +84,7 @@ Digest pipeline 假设 entity 页"应该存在"或"以后会有",但**没有同�
 
 ### 问题
 
-接力卡 / followup 文档里描述"将来要建的文件",经常写成 `[[Mnemosyne README]]` / `[[平台-档-2026-5DIM]]` / `[[L-002]]` —— **写的那一刻就成死链**,Obsidian 反链面板红点。
+接力卡 / followup 文档里描述"将来要建的文件",经常写成 `[[Mnemosyne银河遗纪-IP/README|Mnemosyne README]]` / `[[平台-档-2026-5DIM]]` / `[[L-002]]` —— **写的那一刻就成死链**,Obsidian 反链面板红点。
 
 ### 根因
 
@@ -96,7 +96,7 @@ Digest pipeline 假设 entity 页"应该存在"或"以后会有",但**没有同�
 
 | 场景 | 错误写法 | 正确写法 |
 |---|---|---|
-| 将来要建的文件 | `[[Mnemosyne README]]` | `**Mnemosyne README**` *(待建)* |
+| 将来要建的文件 | `[[Mnemosyne银河遗纪-IP/README|Mnemosyne README]]` | `**Mnemosyne README**` *(待建)* |
 | 模板里的占位符 | `[[文件名]]` | `` `[[文件名]]` ``(inline code) |
 | 标准里的变量名 | `[[X]]` | `` `[[X]]` `` |
 | 设计阶段编号 | `[[L-002]]` | `**L-002**` *(待建)* |
@@ -109,9 +109,9 @@ Digest pipeline 假设 entity 页"应该存在"或"以后会有",但**没有同�
 
 ### 问题
 
-`[[人物_Swyx]]` 与 `[[人物_swyx]]` 是**两个不同的 wikilink**,Obsidian 不会自动合并。
+`[[人物_Swyx]]` 与 `[[人物_Swyx]]` 是**两个不同的 wikilink**,Obsidian 不会自动合并。
 
-**踩坑实例**:2026-05-21 的 Digest 写 `[[人物_swyx]]`(小写),2026-05-22 的 Digest 改成了 `[[人物_Swyx]]`(大写),结果两个都是死链。
+**踩坑实例**:2026-05-21 的 Digest 写 `[[人物_Swyx]]`(小写),2026-05-22 的 Digest 改成了 `[[人物_Swyx]]`(大写),结果两个都是死链。
 
 ### 根因
 

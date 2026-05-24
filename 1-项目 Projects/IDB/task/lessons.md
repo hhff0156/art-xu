@@ -41,7 +41,7 @@ ACCESS LEVEL: CREATOR
 
 ### ❌ L-002 · Obsidian wikilink resolver 不消费 frontmatter aliases(本 vault 实测)· 2026-05-21
 
-**用户原话(等价)**:[[跨IP修改广播协议]] 在 UI 渲染为真红链,虽然 aliases 块风格已正进 metadataCache。
+**用户原话(等价)**:[[跨IP修改广播协议-10人轻量版|跨IP修改广播协议]] 在 UI 渲染为真红链,虽然 aliases 块风格已正进 metadataCache。
 
 **我做了什么**:
 在 2026-05-21 平台层文件交付中,对 3 个文件加了 frontmatter aliases(先内联、后块风格),

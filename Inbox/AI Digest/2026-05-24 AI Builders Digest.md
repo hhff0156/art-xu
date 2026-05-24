@@ -14,7 +14,7 @@ generated_at: 2026-05-23T23:08:22.909Z
 # AI Builders Digest, May 24, 2026
 
 > [!tldr] Today's signal
-> [[人物_Aaron_Levie]]预判 security engineer 的招聘潮;[[人物_Garry_Tan]]开火 Geoffrey Moore 的 chasm 框架并开源 [[产品_GBrain]];[[人物_swyx]]给出 transformer 学习边界的判断,并发布 [[产品_Kakuna]] skills;[[公司_Anthropic]]给 [[产品_Claude_Managed_Agents]] 同时上线 [[概念_Dreaming|dreaming]] / [[概念_Outcomes|outcomes]] / [[概念_Multiagent_Orchestration|multiagent]];[[人物_Oriol_Vinyals]] 解释 [[公司_Google]] 为什么坚持押注 world model。
+> [[人物_Aaron_Levie]]预判 security engineer 的招聘潮;[[人物_Garry_Tan]]开火 Geoffrey Moore 的 chasm 框架并开源 [[产品_GBrain]];[[人物_Swyx]]给出 transformer 学习边界的判断,并发布 [[产品_Kakuna]] skills;[[公司_Anthropic]]给 [[产品_Claude_Managed_Agents]] 同时上线 [[概念_Dreaming|dreaming]] / [[概念_Outcomes|outcomes]] / [[概念_Multiagent_Orchestration|multiagent]];[[人物_Oriol_Vinyals]] 解释 [[公司_Google]] 为什么坚持押注 world model。
 
 ## X / Twitter
 
@@ -48,15 +48,15 @@ https://x.com/levie/status/2058006473620463985
 
 #ai/agents #ai/gtm
 
-### [[人物_swyx]] (Latent Space, [[公司_Cognition]])
+### [[人物_Swyx]] (Latent Space, [[公司_Cognition]])
 
-[[人物_swyx]] co-signs a framework about what transformers learn well today and where they hit limits. Referencing earlier work with Ankit on adversarial [[概念_World_Models]], he argues that throwing more parameters at a "demonstrably inefficient paradigm" will be outclassed by a simpler algorithmic solution closer to the Kolmogorov-limit generator of reality. Separately, he introduced [[产品_Kakuna]], a skills system you /plan with and then let /goal for a day, which comes back with the same functionality, the boring work done, and an audit of its own output. His framing: instead of a "dark factory," build a "mullet factory" with lovable user-facing features in front and timeless production engineering in the back.
+[[人物_Swyx]] co-signs a framework about what transformers learn well today and where they hit limits. Referencing earlier work with Ankit on adversarial [[概念_World_Models]], he argues that throwing more parameters at a "demonstrably inefficient paradigm" will be outclassed by a simpler algorithmic solution closer to the Kolmogorov-limit generator of reality. Separately, he introduced [[产品_Kakuna]], a skills system you /plan with and then let /goal for a day, which comes back with the same functionality, the boring work done, and an audit of its own output. His framing: instead of a "dark factory," build a "mullet factory" with lovable user-facing features in front and timeless production engineering in the back.
 
 > [!info] Links
 > Transformer limits: https://x.com/swyx/status/2058073815301972368
 > [[产品_Kakuna]]: https://x.com/swyx/status/2057876022553690327
 
-[[人物_swyx]] 转发支持了一个关于 transformer 学习能力边界的框架。他援引自己和 Ankit 关于 adversarial [[概念_World_Models]] 的早期讨论,认为继续往一个 "已被证明效率低下的范式" 砸更多参数,最终会被一个更接近 Kolmogorov 极限的简洁算法解超越。他还介绍了一套叫 [[产品_Kakuna]] 的 skills:先用 /plan 制定,再让 /goal 自己干一天,它会带回相同功能、把无聊脏活全部干完,以及一份对自身工作的 audit。他的比喻是,不要去做 "dark factory",而要做 "mullet factory":前台是用户喜爱的独特功能,后台是经得起时间考验的生产工程。
+[[人物_Swyx]] 转发支持了一个关于 transformer 学习能力边界的框架。他援引自己和 Ankit 关于 adversarial [[概念_World_Models]] 的早期讨论,认为继续往一个 "已被证明效率低下的范式" 砸更多参数,最终会被一个更接近 Kolmogorov 极限的简洁算法解超越。他还介绍了一套叫 [[产品_Kakuna]] 的 skills:先用 /plan 制定,再让 /goal 自己干一天,它会带回相同功能、把无聊脏活全部干完,以及一份对自身工作的 audit。他的比喻是,不要去做 "dark factory",而要做 "mullet factory":前台是用户喜爱的独特功能,后台是经得起时间考验的生产工程。
 
 > [!info] 链接
 > Transformer 边界: https://x.com/swyx/status/2058073815301972368

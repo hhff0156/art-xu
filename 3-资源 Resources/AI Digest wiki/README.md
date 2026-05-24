@@ -88,7 +88,7 @@ _(共 36 个 · 已列前 30 · 完整见 `产品/` 目录)_
 | 8 | [[人物_Zara_Zhang]] |
 | 5 | [[人物_Josh_Woodward]] |
 | 5 | [[人物_Matt_Turck]] |
-| 4 | [[人物_swyx]] |
+| 4 | [[人物_Swyx]] |
 | 4 | [[人物_Jeff_Dean]] |
 | 3 | [[人物_Oriol_Vinyals]] |
 | 3 | [[人物_Jake_Stauch]] |

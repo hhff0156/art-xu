@@ -30,7 +30,7 @@ aliases: [LES-DUO, dual-Claude-工作法]
 | **L-003 v2 子模式 2** | 同一 marx 在不同会话/文档给出口径偏差 · 执行者需对照所有相关 snapshot | 同上 |
 | **L-003 v2 子模式 3** | 接力卡列出的"红链白名单"可能漏列实际新增 wikilink | 同上 |
 
-提层目的:让其他 IP / 其他 dual-Claude 协同场景能直接引用 `[[平台-档-2026-LES-DUO]]` 而不需通过 IDB-internal 间接引用。
+提层目的:让其他 IP / 其他 dual-Claude 协同场景能直接引用 `[[平台-档-2026-LES-DUO dual-Claude 协同工作法|平台-档-2026-LES-DUO]]` 而不需通过 IDB-internal 间接引用。
 
 ---
 

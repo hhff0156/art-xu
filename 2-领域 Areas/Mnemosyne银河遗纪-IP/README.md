@@ -26,7 +26,7 @@ ACCESS_LEVEL: CREATOR
 
 | 层级 | 路径 | 作用 | 主入口文件 |
 |---|---|---|---|
-| **🟦 项目层(Projects)** | [[1-项目 Projects/Mnemosyne-银河遗纪]] | 具体作品落地:副轨 / 正片 / task | `README.md`、`task/lessons.md`、`task/memory.md` |
+| **🟦 项目层(Projects)** | [[1-项目 Projects/Mnemosyne-银河遗纪/README|Mnemosyne-银河遗纪]] | 具体作品落地:副轨 / 正片 / task | `README.md`、`task/lessons.md`、`task/memory.md` |
 | **🟩 领域层 IP 统一根**(本目录) | `2-领域 Areas/Mnemosyne银河遗纪-IP/` | **IP 所有领域资产的统一根** | 本 README + 下列 7 个子目录 |
 | ↳ `_admin/` | IP 主配置 + 协作规则 | [[Mnemosyne银河遗纪-IP/_admin/CLAUDE-MNM\|CLAUDE-MNM.md]] |
 | ↳ `超canon/` | IP 顶层规范(跨 5 纪元共享 · 9 份) | [[Mnemosyne银河遗纪-IP/超canon/README\|README]] · [[银河遗纪-超世界观-v1.1\|超世界观 v1.1]] · [[_银河遗纪-超canon-说明-v1.0\|超canon 说明]] |
@@ -37,8 +37,8 @@ ACCESS_LEVEL: CREATOR
 | ↳ `纪元-熵烬纪/_canon-熵烬纪特定/` | 第 5 纪元(3 份) | [[熵烬纪-世界观切片-v1.1\|世界观切片]] · [[创作lessons-熵烬纪特定-v1.0\|创作lessons]] · [[史内训诫-熵烬纪特定-v1.0\|史内训诫]] |
 | ↳ `素材/` | **跨纪元素材库**(创作工具,非 canon) | [[素材/README\|素材库 README]] · [[群星星球设计]](12 种星球类型 + 修正项)|
 | ↳ `方法论银行/` | **IP 级方法论入口**(审稿/大师/平台方法引用)| [[Mnemosyne-方法论银行-MOC]] |
-| **🟥 归档层** | [[4-归档 Archives/银河遗纪-canon-历史版本-v1.0]] | 被 v1.1 超越的 v1.0 切片(7 份) | — |
-| **🟥 归档层** | [[4-归档 Archives/Mnemosyne-双轨清理-2026-05-24]] | 重组前的无版本号占位 + lessons 空壳(11 份) | — |
+| **🟥 归档层** | [[4-归档 Archives/银河遗纪-canon-历史版本-v1.0/README|银河遗纪-canon-历史版本-v1.0]] | 被 v1.1 超越的 v1.0 切片(7 份) | — |
+| **🟥 归档层** | [[4-归档 Archives/Mnemosyne-双轨清理-2026-05-24/README|Mnemosyne-双轨清理-2026-05-24]] | 重组前的无版本号占位 + lessons 空壳(11 份) | — |
 | **🟥 归档层** | [[4-归档 Archives/平台改造-已完成/TODO-银河遗纪-超canon拆分-v1.0\|TODO-银河遗纪-超canon拆分-v1.0]] | 本次拆分的执行 TODO(已 🟢 完成) | — |
 
 ---
