@@ -4,8 +4,8 @@
   "title": "整理Obsidian Vault未命名文件夹",
   "titleGenerationStatus": "success",
   "createdAt": 1779604792870,
-  "updatedAt": 1779604915102,
-  "lastResponseAt": 1779604915102,
+  "updatedAt": 1779605360416,
+  "lastResponseAt": 1779605360416,
   "sessionId": "207dbc02-fe10-4eeb-982a-ee8bf5cd6879",
   "providerState": {
     "providerSessionId": "207dbc02-fe10-4eeb-982a-ee8bf5cd6879"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 316,
-    "cacheReadInputTokens": 32814,
+    "cacheCreationInputTokens": 343,
+    "cacheReadInputTokens": 46908,
     "contextWindow": 1000000,
-    "contextTokens": 33131,
-    "percentage": 3,
+    "contextTokens": 47252,
+    "percentage": 5,
     "contextWindowIsAuthoritative": true
   }
 }
