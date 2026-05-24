@@ -4,6 +4,20 @@
   "title": "Fetch and organize idb-marx task documents",
   "titleGenerationStatus": "success",
   "createdAt": 1779594091050,
-  "updatedAt": 1779594095149,
-  "sessionId": null
+  "updatedAt": 1779597292409,
+  "lastResponseAt": 1779597292409,
+  "sessionId": "10444fa7-6534-45da-9d56-7a7345373b78",
+  "providerState": {
+    "providerSessionId": "10444fa7-6534-45da-9d56-7a7345373b78"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 571,
+    "cacheReadInputTokens": 251408,
+    "contextWindow": 1000000,
+    "contextTokens": 251980,
+    "percentage": 25,
+    "contextWindowIsAuthoritative": true
+  }
 }
