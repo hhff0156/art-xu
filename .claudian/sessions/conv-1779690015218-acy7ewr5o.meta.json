@@ -4,8 +4,8 @@
   "title": "解释团队 lesson 提报与整合流程",
   "titleGenerationStatus": "success",
   "createdAt": 1779690015218,
-  "updatedAt": 1779691786205,
-  "lastResponseAt": 1779691786205,
+  "updatedAt": 1779697290734,
+  "lastResponseAt": 1779697290734,
   "sessionId": "3ed8ba56-8adf-4aba-b468-8faaeb3bac5e",
   "providerState": {
     "providerSessionId": "3ed8ba56-8adf-4aba-b468-8faaeb3bac5e"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 2738,
-    "cacheReadInputTokens": 171263,
+    "cacheCreationInputTokens": 23351,
+    "cacheReadInputTokens": 208526,
     "contextWindow": 1000000,
-    "contextTokens": 174002,
-    "percentage": 17,
+    "contextTokens": 231878,
+    "percentage": 23,
     "contextWindowIsAuthoritative": true
   }
 }

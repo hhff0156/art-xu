@@ -4,20 +4,19 @@
   "title": "查找PARA相关HTML文档供工作使用",
   "titleGenerationStatus": "success",
   "createdAt": 1779689069184,
-  "updatedAt": 1779692472090,
-  "lastResponseAt": 1779692472090,
+  "updatedAt": 1779696155876,
+  "lastResponseAt": 1779696142157,
   "sessionId": "02bd55eb-9458-4dbf-88b8-4ca963dd5bee",
   "providerState": {
     "providerSessionId": "02bd55eb-9458-4dbf-88b8-4ca963dd5bee"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 1,
-    "cacheCreationInputTokens": 839,
-    "cacheReadInputTokens": 304065,
-    "contextWindow": 1000000,
-    "contextTokens": 304905,
-    "percentage": 30,
-    "contextWindowIsAuthoritative": true
+    "inputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextWindow": 200000,
+    "contextTokens": 0,
+    "percentage": 0
   }
 }

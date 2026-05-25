@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779696613261-7gg5gix32",
+  "providerId": "claude",
+  "title": "生成大宝剑主题视频",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779696613262,
+  "updatedAt": 1779696957418,
+  "lastResponseAt": 1779696957418,
+  "sessionId": "895340f7-9586-48a1-a10d-aa156f374db1",
+  "providerState": {
+    "providerSessionId": "895340f7-9586-48a1-a10d-aa156f374db1"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 806,
+    "cacheReadInputTokens": 35762,
+    "contextWindow": 1000000,
+    "contextTokens": 36569,
+    "percentage": 4,
+    "contextWindowIsAuthoritative": true
+  }
+}

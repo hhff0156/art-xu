@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779696455898-vk6nhuae4",
+  "providerId": "claude",
+  "title": "生成大宝剑图片",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779696455901,
+  "updatedAt": 1779696697006,
+  "lastResponseAt": 1779696697006,
+  "sessionId": "35b9ce18-9de2-4317-9eb8-125bb3aa70e7",
+  "providerState": {
+    "providerSessionId": "35b9ce18-9de2-4317-9eb8-125bb3aa70e7"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 693,
+    "cacheReadInputTokens": 41093,
+    "contextWindow": 1000000,
+    "contextTokens": 41787,
+    "percentage": 4,
+    "contextWindowIsAuthoritative": true
+  }
+}
