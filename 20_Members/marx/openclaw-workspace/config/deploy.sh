@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # ============================================================
-# OpenClaw 部署脚本 · marx
-# 模式:OpenAI-compatible (apiyi 中转 API,sk-xxx key)
-# 备选:Claude CLI reuse(复用本机 Claude.ai 订阅)
+# OpenClaw 部署脚本 · marx · v2 NATIVE 模式
+# 路径:brew install openclaw-cli + native host 运行(免 Docker 编排)
+# Provider:apiyi 中转 API (OpenAI-compatible) + 备用 Claude CLI reuse
+# Channel:飞书(Feishu/Lark · WebSocket 模式,免公网回调)
 #
-# 安全:API key 只写到 host 上的 ~/Workspace/openclaw/.env
-#       (该路径在 OpenClaw repo .gitignore 内,不会被 git tracked)
-#       本脚本本身在 vault 内,不含 key,只引用 host 路径
+# 安全:API key / 飞书 secret 只放 ~/.openclaw-secrets.env(host,不进 vault)
+#       本脚本在 vault 内,只引用 host 文件,不含 secret
 # ============================================================
 
 set -euo pipefail
@@ -14,10 +14,9 @@ set -euo pipefail
 # === 路径 ===
 VAULT="/Users/marx13738460375/Documents/Obsidian Vault"
 WS="$VAULT/20_Members/marx/openclaw-workspace"
-REPO="$HOME/Workspace/openclaw"
 OC_CONFIG_DIR="$HOME/.openclaw"
 OC_CONFIG_JSON="$OC_CONFIG_DIR/openclaw.json"
-ENV_FILE="$REPO/.env"
+SECRETS_FILE="$HOME/.openclaw-secrets.env"
 
 # === 工具函数 ===
 fail() { echo "❌ $*" >&2; exit 1; }
@@ -26,57 +25,58 @@ info() { echo "→  $*"; }
 
 # === 前置检查 ===
 info "前置依赖检查..."
-command -v docker >/dev/null 2>&1 || fail "缺 docker;先装 Docker Desktop"
-command -v claude >/dev/null 2>&1 || fail "缺 claude CLI(备选方案需要)"
-[[ -d "$REPO" ]]                  || fail "OpenClaw repo 不在 $REPO"
-[[ -f "$WS/SOUL.md" ]]            || fail "SOUL.md 不在 $WS/SOUL.md"
-[[ -f "$REPO/scripts/docker/setup.sh" ]] || fail "setup.sh 不在 $REPO/scripts/docker/setup.sh"
-ok "前置依赖齐"
+command -v openclaw >/dev/null 2>&1 || fail "缺 openclaw CLI;先跑: brew install openclaw-cli"
+command -v claude   >/dev/null 2>&1 || fail "缺 claude CLI(备选 provider 需要)"
+command -v node     >/dev/null 2>&1 || fail "缺 node(openclaw 依赖)"
+[[ -f "$WS/SOUL.md" ]] || fail "SOUL.md 不在 $WS/SOUL.md"
+ok "前置依赖齐 · openclaw=$(openclaw --version 2>&1 | head -1) · node=$(node --version)"
 
-# === 检查 .env(key 必须由调用者预先放好,deploy.sh 不写 key)===
-if [[ ! -f "$ENV_FILE" ]]; then
-  fail "缺 $ENV_FILE。
-       调用者必须先把以下内容写到该文件(host 路径,不入 vault):
-         OPENAI_API_KEY=sk-xxx
-         OPENAI_BASE_URL=https://api.apiyi.com/v1"
+# === 加载 host 上的 secrets(不在 vault)===
+if [[ ! -f "$SECRETS_FILE" ]]; then
+  fail "缺 $SECRETS_FILE。
+       调用者必须先把以下内容写到该文件(host,不入 vault):
+         OPENAI_API_KEY=sk-Zch...
+         OPENAI_BASE_URL=https://api.apiyi.com/v1
+         FEISHU_APP_ID=cli_xxx
+         FEISHU_APP_SECRET=xxx"
 fi
 # shellcheck disable=SC1090
-set -a; source "$ENV_FILE"; set +a
-[[ -n "${OPENAI_API_KEY:-}" ]]  || fail ".env 缺 OPENAI_API_KEY"
-[[ -n "${OPENAI_BASE_URL:-}" ]] || fail ".env 缺 OPENAI_BASE_URL"
-ok ".env OK · base=$OPENAI_BASE_URL · key=sk-...${OPENAI_API_KEY: -4}"
+set -a; source "$SECRETS_FILE"; set +a
+[[ -n "${OPENAI_API_KEY:-}" ]]      || fail ".env 缺 OPENAI_API_KEY"
+[[ -n "${OPENAI_BASE_URL:-}" ]]     || fail ".env 缺 OPENAI_BASE_URL"
+[[ -n "${FEISHU_APP_ID:-}" ]]       || fail ".env 缺 FEISHU_APP_ID"
+[[ -n "${FEISHU_APP_SECRET:-}" ]]   || fail ".env 缺 FEISHU_APP_SECRET"
+ok "Secrets OK · openai=sk-...${OPENAI_API_KEY: -4} · feishu=${FEISHU_APP_ID}"
 
-# === 确保 Docker daemon 在跑 ===
-info "检查 Docker daemon..."
-if ! docker info >/dev/null 2>&1; then
-  info "启动 Docker.app..."
-  open -a Docker
-  info "等 Docker 就绪(最多 120s)..."
-  for i in $(seq 1 120); do
-    if docker info >/dev/null 2>&1; then ok "Docker 就绪(${i}s)"; break; fi
-    sleep 1
-    [[ $i -eq 120 ]] && fail "Docker daemon 120s 内没起。打开 Docker.app 看是否卡在授权弹窗"
-  done
-else
-  ok "Docker daemon 已在跑"
-fi
-
-# === 预先生成 ~/.openclaw/openclaw.json(跳过 wizard)===
+# === 预生成 ~/.openclaw/openclaw.json ===
 mkdir -p "$OC_CONFIG_DIR"
-if [[ ! -f "$OC_CONFIG_JSON" ]]; then
-  info "生成预设 openclaw.json(apiyi 中转,model = gpt-4.1-mini)..."
-  cat > "$OC_CONFIG_JSON" <<'JSON'
+BACKUP="$OC_CONFIG_JSON.bak.$(date +%s)"
+[[ -f "$OC_CONFIG_JSON" ]] && cp "$OC_CONFIG_JSON" "$BACKUP" && info "旧 config 备份到 $BACKUP"
+
+info "生成 openclaw.json..."
+cat > "$OC_CONFIG_JSON" <<JSON
 {
   "agents": {
     "defaults": {
-      "model": { "primary": "openai/gpt-4.1-mini" }
+      "model": { "primary": "openai/gpt-4.1-mini" },
+      "workspace": "$WS"
     }
   },
   "models": {
     "providers": {
       "openai": {
-        "baseUrl": "https://api.apiyi.com/v1"
+        "baseUrl": "$OPENAI_BASE_URL"
       }
+    }
+  },
+  "channels": {
+    "feishu": {
+      "appId": "$FEISHU_APP_ID",
+      "appSecret": "$FEISHU_APP_SECRET",
+      "dmPolicy": "open",
+      "allowFrom": ["*"],
+      "groupPolicy": "open",
+      "requireMention": true
     }
   },
   "gateway": {
@@ -88,57 +88,59 @@ if [[ ! -f "$OC_CONFIG_JSON" ]]; then
   }
 }
 JSON
-  ok "openclaw.json 已生成: $OC_CONFIG_JSON"
-else
-  ok "openclaw.json 已存在,跳过生成"
-fi
+ok "openclaw.json 已写: $OC_CONFIG_JSON"
 
-# === OpenClaw 环境变量 ===
-export OPENCLAW_IMAGE="ghcr.io/openclaw/openclaw:latest"
+# === 启动 gateway ===
+info "启动 OpenClaw gateway(后台模式,nohup)..."
+
+# 确保 SOUL.md 加载(workspace 路径已在 config 设)
 export OPENCLAW_WORKSPACE_DIR="$WS"
 export OPENCLAW_CONFIG_DIR="$OC_CONFIG_DIR"
-export OPENCLAW_GATEWAY_BIND="lan"
-export OPENCLAW_TZ="Asia/Shanghai"
-# 关键:跳过交互式 wizard,直接用预设 config
-export OPENCLAW_SKIP_ONBOARDING=1
 
-info "OpenClaw 环境变量:"
-echo "  OPENCLAW_IMAGE           = $OPENCLAW_IMAGE"
-echo "  OPENCLAW_WORKSPACE_DIR   = $OPENCLAW_WORKSPACE_DIR"
-echo "  OPENCLAW_CONFIG_DIR      = $OPENCLAW_CONFIG_DIR"
-echo "  OPENCLAW_SKIP_ONBOARDING = $OPENCLAW_SKIP_ONBOARDING"
+LOG_FILE="$OC_CONFIG_DIR/gateway.log"
+PID_FILE="$OC_CONFIG_DIR/gateway.pid"
 
-# === 跑 setup(非交互模式)===
-cd "$REPO"
-info "跑 setup.sh(SKIP_ONBOARDING=1,会直接 build + 起 gateway)..."
-./scripts/docker/setup.sh
+# 若已在跑,先停
+if [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+  info "已有 gateway 在跑 PID=$(cat $PID_FILE),先停止"
+  kill "$(cat "$PID_FILE")" 2>/dev/null || true
+  sleep 2
+fi
 
-# === Post-deploy 验证 ===
-cat <<'POST'
+nohup openclaw gateway --port 18789 --verbose > "$LOG_FILE" 2>&1 &
+GATEWAY_PID=$!
+echo "$GATEWAY_PID" > "$PID_FILE"
+info "gateway PID=$GATEWAY_PID,日志: $LOG_FILE"
+
+# 等 gateway 就绪
+info "等 gateway 端口就绪..."
+for i in $(seq 1 60); do
+  if curl -sI http://127.0.0.1:18789 >/dev/null 2>&1; then
+    ok "gateway 就绪 (${i}s)"
+    break
+  fi
+  sleep 1
+  if [[ $i -eq 60 ]]; then
+    echo "❌ gateway 60s 内没就绪,看日志:"
+    tail -30 "$LOG_FILE"
+    exit 1
+  fi
+done
+
+cat <<POST
 
 ============================================================
-setup 完成!验证步骤:
+✅ OpenClaw gateway 在后台跑
 
-  curl -sI http://127.0.0.1:18789                  # gateway 健康
-  docker ps | grep openclaw-gateway                  # 容器状态
-  docker logs --tail 50 openclaw-gateway             # 日志(看 SOUL.md 是否加载)
-  docker compose -f ~/Workspace/openclaw/docker-compose.yml exec openclaw-gateway \
-      node dist/index.js models list                 # 模型列表(测试 apiyi 接通)
+  PID:      $GATEWAY_PID  (停止: kill $GATEWAY_PID)
+  日志:     $LOG_FILE
+  控制台:   http://127.0.0.1:18789
+  workspace: $WS
 
-如果 SOUL.md 没加载:
-  docker compose -f ~/Workspace/openclaw/docker-compose.yml restart openclaw-gateway
+下一步(我自动做):
+  openclaw channels login --channel feishu  # 检查飞书配置完整性
+  openclaw models list                       # 验证 apiyi 接通
 
-如果 apiyi 接不通(可能需要切换 model id):
-  常见的 apiyi 模型 id:
-    - openai/gpt-4.1-mini    (省钱)
-    - openai/gpt-5.1         (强但贵)
-    - openai/claude-sonnet-4-20250514  (走 apiyi 中转的 Claude)
-  在 ~/.openclaw/openclaw.json 改 model.primary 后 restart。
-
-下一步:
-  - 在 Telegram BotFather 创建 bot,把 token 写到 .env 的 TELEGRAM_BOT_TOKEN
-  - 在 ~/.openclaw/openclaw.json 加 channels.telegram 段
-  - 复制 5 个第一批 skill(见 skills/README.md)到 workspace/skills/
+如果飞书 channel 报错(权限/事件未配),我会把缺什么报你。
 ============================================================
-
 POST
