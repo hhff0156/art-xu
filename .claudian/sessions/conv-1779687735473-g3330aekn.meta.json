@@ -4,8 +4,8 @@
   "title": "上传最新更改到 GitHub",
   "titleGenerationStatus": "success",
   "createdAt": 1779687735473,
-  "updatedAt": 1779688388713,
-  "lastResponseAt": 1779688388713,
+  "updatedAt": 1779689812719,
+  "lastResponseAt": 1779689337447,
   "sessionId": "3482f0a6-acde-48ff-9995-4ad29e30d1f2",
   "providerState": {
     "providerSessionId": "3482f0a6-acde-48ff-9995-4ad29e30d1f2"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 595,
-    "cacheReadInputTokens": 100703,
+    "cacheCreationInputTokens": 701,
+    "cacheReadInputTokens": 123929,
     "contextWindow": 1000000,
-    "contextTokens": 101299,
-    "percentage": 10,
+    "contextTokens": 124631,
+    "percentage": 12,
     "contextWindowIsAuthoritative": true
   }
 }

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARA 完整指南</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header class="topbar topbar-merged">
+  <div class="brand">📚 PARA 完整指南</div>
+</header>
+<main class="content content-merged">
+<h1 class="doc-title">PARA 完整指南</h1>
+<nav class="toc" aria-label="目录"><div class="toc-head">📑 目录</div><ol class="toc-list"><li><a href="#sec-para-structure">PARA 结构解读 · 团队沟通版</a></li><li><a href="#sec-concept-para-llmwiki">概念 · PARA (LLMWiki schema 正版)</a></li><li><a href="#sec-concept-para-ai-digest">概念 · PARA (AI Digest 反链聚合页)</a></li><li><a href="#sec-lesson-les-dan-para-dangling">平台-档-2026-LES-DAN · PARA 重构 dangling references</a></li></ol></nav>
+<section class="doc-section" id="sec-para-structure"><header class="section-head"><div class="section-index">01 / 04</div><h2 class="section-title">PARA 结构解读 · 团队沟通版</h2><p class="section-source">📄 <code>3-资源 Resources/方法论 Methodology/PARA结构解读.md</code></p></header><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>编号</th><td>REF-PARA-2026-001</td></tr><tr><th>类型</th><td>参考</td></tr><tr><th>子类型描述</th><td>方法论解读(常青文档)</td></tr><tr><th>上游</th><td>[[mnemosyne-vault-结构方案-v2.0]]</td></tr><tr><th>配套</th><td><em>(空)</em></td></tr><tr><th>关联</th><td><em>(空)</em></td></tr><tr><th>tags</th><td><span class="tag">methodology</span> <span class="tag">knowledge-management</span> <span class="tag">para</span> <span class="tag">团队沟通</span></td></tr><tr><th>ACCESS_LEVEL</th><td>TEAM</td></tr><tr><th>生效时间</th><td>宇宙纪元 001</td></tr></table></details><h1 id="PARA-结构解读-团队沟通版">PARA 结构解读 · 团队沟通版</h1>
+<div class="callout callout-abstract"><div class="callout-title"><span class="callout-icon"></span>一句话总结</div><div class="callout-body"><p><strong>P</strong> 是要做的、<strong>A</strong> 是要守的、<strong>R</strong> 是要存的、<strong>A</strong> 是要冷藏的。 判断时不问"这讲什么",而问"我对它要做什么"。</p></div></div>
+<hr>
+<h2 id="01-核心思想">01 · 核心思想</h2>
+<p>PARA 不是按"主题"分类,而是按"<strong>可执行性</strong>"组织——这是它和传统文件夹结构最根本的区别,也是团队最容易混淆的地方。</p>
+<div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span><span class="callout-default-title">QUOTE</span></div><div class="callout-body"><p>"Organize information based on how actionable it is, not what topic it belongs to." —— Tiago Forte, <em>Building a Second Brain</em></p></div></div>
+<p>判断一条笔记的归属,看的不是它"讲什么",而是它"<strong>什么时候会被你用到</strong>"。</p>
+<hr>
+<h2 id="02-四个环节速览">02 · 四个环节速览</h2>
+<table class="md-table">
+<thead><tr>
+<th style="text-align:center">字母</th>
+<th style="text-align:center">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">一句话定义</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:center"><strong>P</strong></td>
+<td style="text-align:center">项目</td>
+<td style="text-align:left">Projects</td>
+<td style="text-align:left">有明确目标 + 有截止日期的一次性努力</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>A</strong></td>
+<td style="text-align:center">领域</td>
+<td style="text-align:left">Areas</td>
+<td style="text-align:left">需要长期承担的责任,没有终点</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>R</strong></td>
+<td style="text-align:center">资源</td>
+<td style="text-align:left">Resources</td>
+<td style="text-align:left">可能有用的参考资料,未来的"备用弹药"</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>A</strong></td>
+<td style="text-align:center">归档</td>
+<td style="text-align:left">Archives</td>
+<td style="text-align:left">前三类里已经不活跃的东西(冷藏,非删除)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="03-P-项目-Projects">03 · P · 项目 Projects</h2>
+<div class="callout callout-example"><div class="callout-title"><span class="callout-icon"></span>PROJECTS · 短期 · 有截止</div><div class="callout-body"><p><strong>有明确目标</strong>且<strong>有截止日期</strong>的一次性努力。完成后即可勾掉、归档。</p></div></div>
+<p><strong>核心属性</strong></p>
+<ul><li><strong>TIMELINE</strong> — 有明确开始 / 结束</li><li><strong>OUTCOME</strong> — 可勾选的具体成果</li><li><strong>核心提问</strong> — "什么时候算完成?"</li></ul>
+<p><strong>典型例子</strong></p>
+<ul><li>银河遗纪超 canon 拆分 v1.0</li><li>评审 IDB 文档</li><li>季度 OKR 撰写</li><li>上线某个功能</li></ul>
+<hr>
+<h2 id="04-A-领域-Areas">04 · A · 领域 Areas</h2>
+<div class="callout callout-example"><div class="callout-title"><span class="callout-icon"></span>AREAS · 长期 · 需维持</div><div class="callout-body"><p><strong>需要长期承担的责任</strong>,没有终点,要持续维护到一个"标准"。</p></div></div>
+<p><strong>核心属性</strong></p>
+<ul><li><strong>TIMELINE</strong> — 持续 · 无终点</li><li><strong>OUTCOME</strong> — 维持某种标准</li><li><strong>核心提问</strong> — "我在为什么承担责任?"</li></ul>
+<p><strong>典型例子</strong></p>
+<ul><li>团队管理</li><li>产品设计规范</li><li>个人健康 / 财务</li><li>跨故事世界观维护</li></ul>
+<hr>
+<h2 id="05-R-资源-Resources">05 · R · 资源 Resources</h2>
+<div class="callout callout-example"><div class="callout-title"><span class="callout-icon"></span>RESOURCES · 兴趣 · 参考用</div><div class="callout-body"><p><strong>感兴趣的主题或可能有用的参考资料</strong>。不为某个具体任务服务,是未来的"备用弹药"。</p></div></div>
+<p><strong>核心属性</strong></p>
+<ul><li><strong>TIMELINE</strong> — 无时限</li><li><strong>OUTCOME</strong> — 知识储备 / 灵感库</li><li><strong>核心提问</strong> — "以后可能用到?"</li></ul>
+<p><strong>典型例子</strong></p>
+<ul><li>AI 论文剪藏</li><li>设计灵感图库</li><li>行业研究</li><li>写作技巧合集</li></ul>
+<hr>
+<h2 id="06-A-归档-Archives">06 · A · 归档 Archives</h2>
+<div class="callout callout-example"><div class="callout-title"><span class="callout-icon"></span>ARCHIVES · 已完成 · 已停用</div><div class="callout-body"><p><strong>前三类里已经不活跃的所有东西</strong>。不是删除——是"冷藏",未来可能复用。</p></div></div>
+<p><strong>核心属性</strong></p>
+<ul><li><strong>TIMELINE</strong> — 已完成 / 已暂停</li><li><strong>OUTCOME</strong> — 记录历史 · 备查</li><li><strong>核心提问</strong> — "这个目前用不上了?"</li></ul>
+<p><strong>典型例子</strong></p>
+<ul><li>已完成项目</li><li>离职 / 卸任的领域</li><li>不再关注的研究方向</li></ul>
+<hr>
+<h2 id="07-第一视角-可执行性光谱">07 · 第一视角 · 可执行性光谱</h2>
+<p>理解 PARA 最关键的一张图——从左到右,"<strong>行动距离</strong>"逐渐拉远。</p>
+<pre><code>   最&quot;动手&quot; ←─────────────────────────────────→ 最&quot;参考&quot;
+
+     P              A              R              A
+     │              │              │              │
+   项目           领域           资源           归档
+   ↓              ↓              ↓              ↓
+ 本周/本月      长期持续       将来可能       当前
+   推进         维护            用到          用不上
+   ↓              ↓              ↓              ↓
+ &quot;现在&quot;         &quot;一直&quot;         &quot;将来&quot;         &quot;过去&quot;
+
+   ────────────────────────────────────────────────→
+   判断标准:这条信息距离&quot;动手做事&quot;有多近?
+   越近越靠前,越远越靠后</code></pre>
+<p><strong>问自己</strong>:它离"我下周要动手的事"有多近?</p>
+<hr>
+<h2 id="08-第二视角-属性对照表">08 · 第二视角 · 属性对照表</h2>
+<p>团队最容易混的两组:<strong>项目 vs 领域</strong>(都"在做")· <strong>资源 vs 归档</strong>(都"没在做")。</p>
+<table class="md-table">
+<thead><tr>
+<th style="text-align:left">维度</th>
+<th style="text-align:left">P 项目</th>
+<th style="text-align:left">A 领域</th>
+<th style="text-align:left">R 资源</th>
+<th style="text-align:left">X 归档</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left">有截止日期</td>
+<td style="text-align:left">✓ 必须有</td>
+<td style="text-align:left">✗ 无终点</td>
+<td style="text-align:left">✗ 无</td>
+<td style="text-align:left">— 已停止</td>
+</tr>
+<tr>
+<td style="text-align:left">有明确成果</td>
+<td style="text-align:left">✓ 可勾掉</td>
+<td style="text-align:left">✗ 维持标准</td>
+<td style="text-align:left">✗ 仅参考</td>
+<td style="text-align:left">— 已交付</td>
+</tr>
+<tr>
+<td style="text-align:left">当前在投入</td>
+<td style="text-align:left">✓ 主动推进</td>
+<td style="text-align:left">✓ 持续维护</td>
+<td style="text-align:left">✗ 被动收藏</td>
+<td style="text-align:left">✗ 暂停</td>
+</tr>
+<tr>
+<td style="text-align:left">团队感知度</td>
+<td style="text-align:left">高 · 需对齐</td>
+<td style="text-align:left">高 · 需共识</td>
+<td style="text-align:left">中 · 共享库</td>
+<td style="text-align:left">低 · 仅备查</td>
+</tr>
+<tr>
+<td style="text-align:left">典型例子</td>
+<td style="text-align:left">银河遗纪 canon 拆分</td>
+<td style="text-align:left">世界观维护</td>
+<td style="text-align:left">名词索引参考</td>
+<td style="text-align:left">历史版本</td>
+</tr>
+<tr>
+<td style="text-align:left">核心提问</td>
+<td style="text-align:left">什么时候完成?</td>
+<td style="text-align:left">维持什么标准?</td>
+<td style="text-align:left">归到哪个主题?</td>
+<td style="text-align:left">什么时候停的?</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="09-第三视角-流转关系">09 · 第三视角 · 流转关系</h2>
+<p>PARA 不是静态分类——一条笔记会随状态变化在四个区之间流动。理解流动方向,才能避免笔记"永久躺在错误的地方"。</p>
+<pre class="mermaid">flowchart TB
+    subgraph 活跃区[&quot;━━ 活跃区 Active ━━&quot;]
+        P[&quot;&lt;b&gt;P · 项目&lt;/b&gt;&lt;br/&gt;短期 · 有截止&quot;]
+        A[&quot;&lt;b&gt;A · 领域&lt;/b&gt;&lt;br/&gt;长期 · 需维持&quot;]
+    end
+
+    subgraph 非活跃区[&quot;━━ 非活跃区 Inactive ━━&quot;]
+        R[&quot;&lt;b&gt;R · 资源&lt;/b&gt;&lt;br/&gt;参考 · 备用&quot;]
+        X[&quot;&lt;b&gt;X · 归档&lt;/b&gt;&lt;br/&gt;冷藏 · 备查&quot;]
+    end
+
+    P --&gt;|项目推进领域| A
+    A -.-&gt;|领域催生项目| P
+    R -.-&gt;|调用资源| P
+    R -.-&gt;|滋养领域| A
+    P --&gt;|完成→归档| X
+    A --&gt;|停止→归档| X
+    X -.-&gt;|需要时复活| P
+    X -.-&gt;|需要时复活| A
+    X -.-&gt;|需要时复活| R
+
+    classDef projectStyle fill:#FBE8E2,stroke:#C73E1D,stroke-width:2px,color:#1A1A1A
+    classDef areaStyle fill:#DCEBE8,stroke:#1B5E5E,stroke-width:2px,color:#1A1A1A
+    classDef resourceStyle fill:#F8EDD0,stroke:#B8860B,stroke-width:2px,color:#1A1A1A
+    classDef archiveStyle fill:#E5E2DC,stroke:#5A5A5A,stroke-width:2px,color:#1A1A1A
+
+    class P projectStyle
+    class A areaStyle
+    class R resourceStyle
+    class X archiveStyle</pre>
+<p><strong>关键流向</strong></p>
+<ul><li><strong>项目 ↔ 领域</strong>:项目推进领域 / 领域催生项目(双向)</li><li><strong>资源 → 项目/领域</strong>:被调用时滋养上游</li><li><strong>项目/领域 → 归档</strong>:完成或停止后冷藏</li><li><strong>归档 → 任何区</strong>:需要时可"复活"</li></ul>
+<hr>
+<h2 id="10-三步决策法">10 · 三步决策法</h2>
+<div class="callout callout-tip"><div class="callout-title"><span class="callout-icon"></span>团队成员归档新文档时,按顺序问下面三个问题——只要走完,一定能落到唯一的区。</div><div class="callout-body"></div></div>
+<pre class="mermaid">flowchart TD
+    Start([新笔记 / 新文档]) --&gt; Q1{有具体&lt;br/&gt;截止日期吗?}
+    Q1 --&gt;|是| P[**项目 P**&lt;br/&gt;有终点的努力]
+    Q1 --&gt;|否| Q2{需长期维持&lt;br/&gt;某个标准吗?}
+    Q2 --&gt;|是| A[**领域 A**&lt;br/&gt;长期责任]
+    Q2 --&gt;|否| Q3{当前还在用&lt;br/&gt;/ 关注吗?}
+    Q3 --&gt;|是| R[**资源 R**&lt;br/&gt;知识储备]
+    Q3 --&gt;|否| X[**归档 X**&lt;br/&gt;冷藏]
+
+    classDef question fill:#F4F0E8,stroke:#1A1A1A,stroke-width:1.5px
+    classDef projectStyle fill:#FBE8E2,stroke:#C73E1D,stroke-width:2px
+    classDef areaStyle fill:#DCEBE8,stroke:#1B5E5E,stroke-width:2px
+    classDef resourceStyle fill:#F8EDD0,stroke:#B8860B,stroke-width:2px
+    classDef archiveStyle fill:#E5E2DC,stroke:#5A5A5A,stroke-width:2px
+
+    class Q1,Q2,Q3 question
+    class P projectStyle
+    class A areaStyle
+    class R resourceStyle
+    class X archiveStyle</pre>
+<p><strong>三个问题</strong></p>
+<ol><li><strong>有具体截止日期吗?</strong> → 是 → 项目 P</li><li><strong>需要长期维持某个标准吗?</strong> → 是 → 领域 A</li><li><strong>当前还在用 / 关注吗?</strong> → 是 → 资源 R / 否 → 归档 X</li></ol>
+<div class="callout callout-example"><div class="callout-title"><span class="callout-icon"></span>套用到具体例子:<code>TODO-银河遗纪-超canon拆分-v1.0</code></div><div class="callout-body"><p>它现位于 <code>1-项目 Projects</code>,完全正确——</p>
+<ul><li>有版本号 v1.0(暗示有终点)</li><li>有"执行清单"性质(可勾掉)</li><li>服务于上游"跨故事维护"领域</li><li>完成后应迁到 <code>4-归档 Archives</code></li></ul></div></div>
+<hr>
+<h2 id="11-避坑指南-团队最易踩">11 · 避坑指南 · 团队最易踩</h2>
+<div class="callout callout-warning"><div class="callout-title"><span class="callout-icon"></span>错误 1:把"领域"当成"项目"装</div><div class="callout-body"><p>✗ <strong>错误做法</strong>:把"团队管理"当成项目放在 Projects 区</p>
+<p>✓ <strong>正解</strong>:"团队管理"没有终点,应是<strong>领域 Area</strong>。但"Q3 团队绩效复盘"是项目(有终点)。</p>
+<p>🎯 <strong>区分点</strong>:能不能在日历上画一个 deadline?</p>
+<p>[!warning] 错误 2:用"主题"组织"资源"区 ✗ <strong>错误做法</strong>:把资源区当成"我的兴趣分类"</p>
+<p>✓ <strong>正解</strong>:资源区是"<strong>未来可能调用的素材库</strong>",不是兴趣分类。</p>
+<p>🎯 <strong>判断规则</strong>:如果一个主题三年都不会被任何项目/领域用到,它该去归档,不该占着资源区。</p>
+<p>[!warning] 错误 3:把"归档"当"垃圾桶" ✗ <strong>错误做法</strong>:项目结束后直接删除文档</p>
+<p>✓ <strong>正解</strong>:归档 ≠ 删除。归档是"<strong>已交付的成果博物馆</strong>",是团队的资产。</p>
+<p>🎯 <strong>正确做法</strong>:项目结束 → 归档(不是删除)——未来类似项目可直接复用历史经验。</p></div></div>
+<hr>
+<h2 id="12-团队约定建议">12 · 团队约定建议</h2>
+<p>为了让 PARA 在团队内一致执行,建议达成以下约定:</p>
+<ul><li class="task"><input type="checkbox" disabled> <strong>命名约定</strong>:Projects 文档前缀 <code>TODO-</code>,Areas 前缀 <code>AREA-</code>,Resources 前缀 <code>REF-</code>,Archives 不加前缀但加日期后缀</li><li class="task"><input type="checkbox" disabled> <strong>每月例行</strong>:Project review,完成的项目主动迁移到 Archives</li><li class="task"><input type="checkbox" disabled> <strong>每季度复审</strong>:Resources 区清理,长期未被引用的迁出</li><li class="task"><input type="checkbox" disabled> <strong>入职引导</strong>:新成员第一周必读本文档</li><li class="task"><input type="checkbox" disabled> <strong>新建文档时</strong>:在文档顶部 frontmatter 明确 <code>类型</code> 字段(项目/领域/资源/归档)</li></ul>
+<hr>
+<h2 id="13-参考资源">13 · 参考资源</h2>
+<ul><li><strong>原书</strong>:Tiago Forte, <em>Building a Second Brain: A Proven Method to Organize Your Digital Life and Unlock Your Creative Potential</em> (2022)</li><li><strong>作者原文</strong>:<a class="ext" href="https://fortelabs.com/blog/para/" target="_blank" rel="noopener">The PARA Method: A Universal System for Organizing Digital Information</a></li><li><strong>本文档配套</strong>:</li><li>HTML 版(可分享 / 打印):<code>PARA结构解读-团队沟通版.html</code></li><li>Slides 版(可演讲):<code>PARA结构解读-reveal.html</code></li></ul>
+<hr>
+<div class="callout callout-note"><div class="callout-title"><span class="callout-icon"></span>文档元信息</div><div class="callout-body"><ul><li><strong>作用</strong>:团队 PARA 方法论共识基线</li><li><strong>更新策略</strong>:常青文档,半年一次小修</li><li><strong>位置建议</strong>:放在 <code>3-资源 Resources / 方法论 Methodology / PARA/</code> 下</li><li><strong>维护者</strong>:[请填写]</li></ul></div></div><p class="back-to-top"><a href="#top">↑ 回顶</a></p></section><section class="doc-section" id="sec-concept-para-llmwiki"><header class="section-head"><div class="section-index">02 / 04</div><h2 class="section-title">概念 · PARA (LLMWiki schema 正版)</h2><p class="section-source">📄 <code>3-资源 Resources/LLMWiki/wiki/concepts/概念_PARA.md</code></p></header><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>type</th><td>concept</td></tr><tr><th>tags</th><td><span class="tag">概念</span> <span class="tag">para</span> <span class="tag">知识管理</span> <span class="tag">个人组织</span> <span class="tag">tiago-forte</span></td></tr><tr><th>summary</th><td>Tiago Forte 提出的个人知识管理框架，按「行动力」分级把所有信息分成 Projects / Areas / Resources / Archive</td></tr><tr><th>sources</th><td><span class="tag">raw/Obsidian-AI第二大脑.pdf</span></td></tr><tr><th>updated</th><td>2026-05-20</td></tr></table></details><h1 id="概念-PARA">概念 · PARA</h1>
+<h2 id="定义">定义</h2>
+<p><strong>PARA</strong> 是 <strong>Tiago Forte</strong> 提出的个人知识管理框架，把所有信息按<strong>行动力</strong>分成四个维度：</p>
+<table class="md-table">
+<thead><tr>
+<th>字母</th>
+<th>含义</th>
+<th>行动力</th>
+<th>例子</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>P</strong>rojects</td>
+<td>项目</td>
+<td><strong>最需要行动</strong>（有 deadline）</td>
+<td>"6 月前完成简历改版"</td>
+</tr>
+<tr>
+<td><strong>A</strong>reas</td>
+<td>领域</td>
+<td><strong>持续关注</strong>（无 deadline）</td>
+<td>健康、财务、家庭、职业发展</td>
+</tr>
+<tr>
+<td><strong>R</strong>esources</td>
+<td>资源</td>
+<td><strong>备用参考</strong></td>
+<td>教程、读书笔记、技术参考</td>
+</tr>
+<tr>
+<td><strong>A</strong>rchive</td>
+<td>归档</td>
+<td><strong>存档</strong></td>
+<td>已完成或不再活跃</td>
+</tr>
+</tbody></table>
+<h2 id="核心思想">核心思想</h2>
+<blockquote><p>PARA 的核心思想是<strong>按"行动力"分级</strong>：</p>
+<ul><li><strong>Projects</strong> 最需要行动（有 deadline）</li><li><strong>Areas</strong> 需要持续关注</li><li><strong>Resources</strong> 是备用参考</li><li><strong>Archive</strong> 是存档</li></ul></blockquote>
+<h2 id="在-3-资源-Resources-AI-Digest-wiki-产品-产品_Obsidian-Obsidian-vault-中的目录结构">在 <span class="wl wl-broken" title="3-资源 Resources/AI Digest wiki/产品/产品_Obsidian">Obsidian</span> vault 中的目录结构</h2>
+<pre><code>my-vault/
+├── 1-Projects/   # 有明确截止日期的项目
+├── 2-Areas/      # 持续关注的领域
+├── 3-Resources/  # 感兴趣的主题资料
+├── 4-Archive/    # 已完成/不再活跃的内容
+├── daily/        # 每日笔记
+└── CLAUDE.md     # AI 的操作手册</code></pre>
+<p><strong>前缀数字 1/2/3/4</strong> 让文件树自然按行动力排序。</p>
+<h2 id="优缺点">优缺点</h2>
+<table class="md-table">
+<thead><tr>
+<th>优点</th>
+<th>缺点</th>
+</tr></thead><tbody>
+<tr>
+<td>结构清晰，每条笔记的归属很明确</td>
+<td><strong>需要经常做"移动"操作</strong>（项目完成 → 1-Projects 移到 4-Archive）</td>
+</tr>
+<tr>
+<td>按行动力分级符合自然思维</td>
+<td>对小规模 vault 来说<strong>有点重</strong></td>
+</tr>
+<tr>
+<td>与 GTD 等任务管理框架兼容</td>
+<td>不过移动操作<strong>可以交给 <span class="wl wl-broken" title="3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code">3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code</span> 自动完成</strong></td>
+</tr>
+</tbody></table>
+<h2 id="三种-3-资源-Resources-AI-Digest-wiki-产品-产品_Obsidian-Obsidian-vault-模板对比">三种 <span class="wl wl-broken" title="3-资源 Resources/AI Digest wiki/产品/产品_Obsidian">Obsidian</span> vault 模板对比</h2>
+<p><span class="wl wl-broken" title="Obsidian-AI第二大脑">Obsidian-AI第二大脑</span> §05 给出三种 vault 模板，<strong>PARA 是其中之一</strong>：</p>
+<table class="md-table">
+<thead><tr>
+<th>模板</th>
+<th>适合</th>
+<th>核心结构</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>A 极简型</strong></td>
+<td>&lt; 200 条笔记 / 新手</td>
+<td>daily/ + notes/ + projects/ + archive/</td>
+</tr>
+<tr>
+<td><strong>B PARA 型</strong>（本概念）</td>
+<td>多项目多领域</td>
+<td><strong>1-Projects/ + 2-Areas/ + 3-Resources/ + 4-Archive/</strong></td>
+</tr>
+<tr>
+<td><strong>C <span class="wl wl-broken" title="3-资源 Resources/LLMWiki/wiki/concepts/概念_LLM_Wiki|Karpathy Wiki">3-资源 Resources/LLMWiki/wiki/concepts/概念_LLM_Wiki|Karpathy Wiki</span> 型</strong></td>
+<td>研究型 / 高度结构化</td>
+<td>raw/ + wiki/ + output/ + SCHEMA.md</td>
+</tr>
+</tbody></table>
+<h2 id="3-资源-Resources-AI-Digest-wiki-人物-人物_花叔-的实践"><span class="wl wl-broken" title="3-资源 Resources/AI Digest wiki/人物/人物_花叔">3-资源 Resources/AI Digest wiki/人物/人物_花叔</span> 的实践</h2>
+<blockquote><p>我自己的写作体系本质上就是 <strong>PARA 的变体</strong>，虽然我没有刻意按 PARA 来设计。</p>
+<p><strong>独立演化出几乎一样的结构</strong>——说明 PARA 对应的是一种很自然的信息组织方式。 —— <span class="wl wl-broken" title="Obsidian-AI第二大脑">Obsidian-AI第二大脑</span></p></blockquote>
+<h2 id="与本-Vault-的关联">与本 Vault 的关联</h2>
+<div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>你的整个 Obsidian Vault 就是一个 PARA 实例</div><div class="callout-body"><p>本 Vault 根目录结构：</p>
+<pre><code>/Users/marx13738460375/Documents/Obsidian Vault/
+├── 1-项目 Projects/      # P
+├── 2-领域 Areas/         # A
+├── 3-资源 Resources/     # R
+├── 4-归档 Archives/      # A
+└── LLMWiki-Release-v1.0/   # 这是子项目（可看作 R 资源 / P 项目）</code></pre>
+<p><strong>本 LLMWiki 子项目按 <span class="wl wl-broken" title="3-资源 Resources/LLMWiki/wiki/concepts/概念_LLM_Wiki">3-资源 Resources/LLMWiki/wiki/concepts/概念_LLM_Wiki</span> 范式组织，</strong>整个 Vault 按 PARA 框架组织。两种范式互补共存。</p></div></div>
+<p>详见 <span class="wl wl-broken" title="主题_AI驱动的个人知识管理">主题_AI驱动的个人知识管理</span>。</p>
+<h2 id="与-Karpathy-LLM-Wiki-的关系">与 Karpathy LLM Wiki 的关系</h2>
+<table class="md-table">
+<thead><tr>
+<th></th>
+<th>PARA</th>
+<th>LLM Wiki</th>
+</tr></thead><tbody>
+<tr>
+<td>关注</td>
+<td><strong>个人事务的组织</strong></td>
+<td><strong>AI 可用的知识库</strong></td>
+</tr>
+<tr>
+<td>维度</td>
+<td>行动力（Projects ~ Archive）</td>
+<td>知识层级（raw → wiki → output）</td>
+</tr>
+<tr>
+<td>维护</td>
+<td>主要人工 + AI 辅助</td>
+<td><strong>AI 主导维护</strong></td>
+</tr>
+<tr>
+<td>适合规模</td>
+<td>任意</td>
+<td>&lt; 40 万字最优</td>
+</tr>
+</tbody></table>
+<p><strong>两者不冲突，可以叠加</strong>：在 PARA 的 Resources 区里放一个 LLM Wiki 子项目（就像本 Vault 在做的）。</p>
+<h2 id="文件夹管什么-vs-不管什么-PARA-时代的修正">文件夹管什么 vs 不管什么（PARA 时代的修正）</h2>
+<p><span class="wl wl-broken" title="Obsidian-AI第二大脑">Obsidian-AI第二大脑</span> §05 给出关键洞察：</p>
+<blockquote><p><strong>文件夹应该管"生命周期"，不该管"主题分类"。</strong></p>
+<ul><li>文件夹回答："这个东西处于什么阶段？"（进行中 / 完成 / 归档）→ <strong>PARA 适合</strong></li><li>标签回答："这个东西属于什么领域？"（#AI / #投资 / #健康）</li><li>双链回答："这个概念和哪个概念有直接关系？"</li></ul></blockquote>
+<p><strong>PARA 是文件夹层的最佳实践，但还需要标签和双链补全。</strong></p>
+<h2 id="关联概念">关联概念</h2>
+<ul><li><span class="wl wl-broken" title="3-资源 Resources/LLMWiki/wiki/concepts/概念_LLM_Wiki">3-资源 Resources/LLMWiki/wiki/concepts/概念_LLM_Wiki</span> · 知识层级层的范式</li><li><span class="wl wl-broken" title="3-资源 Resources/LLMWiki/wiki/concepts/概念_第二大脑">3-资源 Resources/LLMWiki/wiki/concepts/概念_第二大脑</span> · PARA 是其落地框架</li><li><span class="wl wl-broken" title="3-资源 Resources/LLMWiki/wiki/concepts/概念_CLAUDE_md">3-资源 Resources/LLMWiki/wiki/concepts/概念_CLAUDE_md</span> · PARA 中的 CLAUDE.md 模板</li></ul>
+<h2 id="关联实体">关联实体</h2>
+<ul><li>Tiago Forte · 提出者（《Building a Second Brain》作者）</li><li><span class="wl wl-broken" title="3-资源 Resources/AI Digest wiki/人物/人物_花叔">3-资源 Resources/AI Digest wiki/人物/人物_花叔</span> · 独立演化出 PARA 变体的实践者</li><li><span class="wl wl-broken" title="3-资源 Resources/AI Digest wiki/产品/产品_Obsidian">3-资源 Resources/AI Digest wiki/产品/产品_Obsidian</span> · 实施容器</li></ul>
+<h2 id="关联综述">关联综述</h2>
+<ul><li><span class="wl wl-broken" title="主题_AI驱动的个人知识管理">主题_AI驱动的个人知识管理</span></li></ul>
+<h2 id="关联来源">关联来源</h2>
+<ul><li><span class="wl wl-broken" title="Obsidian-AI第二大脑">Obsidian-AI第二大脑</span> · §05「设计你的 Vault 架构」</li></ul>
+<h2 id="关联-AI-Digest-wiki">🔗 关联 AI Digest wiki</h2>
+<p>本概念在 AI Digest 中也有反链聚合页:<a class="wl" href="#sec-concept-para-llmwiki">AI Digest · 概念_PARA</a>(从 AI Digest items 自动提取的反链)</p><p class="back-to-top"><a href="#top">↑ 回顶</a></p></section><section class="doc-section" id="sec-concept-para-ai-digest"><header class="section-head"><div class="section-index">03 / 04</div><h2 class="section-title">概念 · PARA (AI Digest 反链聚合页)</h2><p class="section-source">📄 <code>3-资源 Resources/AI Digest wiki/概念/概念_PARA.md</code></p></header><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>type</th><td>ai-entity</td></tr><tr><th>category</th><td>概念</td></tr><tr><th>name</th><td>PARA</td></tr><tr><th>slug</th><td>概念_PARA</td></tr><tr><th>status</th><td>stub</td></tr><tr><th>created</th><td>2026-05-24</td></tr><tr><th>last_updated</th><td>2026-05-24</td></tr><tr><th>reference_count</th><td>16</td></tr><tr><th>tags</th><td><span class="tag">ai-digest</span> <span class="tag">概念</span> <span class="tag">stub</span></td></tr></table></details><h1 id="PARA">PARA</h1>
+<p>类别:<strong>概念</strong></p>
+<h2 id="TL-DR">TL;DR</h2>
+<p>_(待补充)_</p>
+<h2 id="在-vault-内出现-16-次">在 vault 内出现 16 次</h2>
+<p>本页被以下笔记引用(详细列表见 Obsidian 反向链接面板):</p>
+<ul><li>Inbox/AI Digest 系列</li><li>LLMWiki-Release-v1.0/wiki(若适用)</li></ul>
+<h2 id="待补充">待补充</h2>
+<ul><li class="task"><input type="checkbox" disabled> 详细描述 / 主要观点</li><li class="task"><input type="checkbox" disabled> 关联实体(用 wikilink 串成图谱)</li><li class="task"><input type="checkbox" disabled> 外部权威链接(官网 / 论文 / 介绍文章)</li><li class="task"><input type="checkbox" disabled> 时间锚点(创建 / 发布 / 重要事件)</li></ul>
+<hr>
+<blockquote><p>自动生成 · 2026-05-24 · 来源:扫描 22 个 AI Digest 源文件 + LLMWiki entities 维护:任何成员可在反链中看到这个实体被引用后,补完本页 TL;DR + 主要观点</p></blockquote>
+<h2 id="关联-LLMWiki">🔗 关联 LLMWiki</h2>
+<p>本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:<a class="wl" href="#sec-concept-para-llmwiki">概念_PARA</a></p><p class="back-to-top"><a href="#top">↑ 回顶</a></p></section><section class="doc-section" id="sec-lesson-les-dan-para-dangling"><header class="section-head"><div class="section-index">04 / 04</div><h2 class="section-title">平台-档-2026-LES-DAN · PARA 重构 dangling references</h2><p class="section-source">📄 <code>3-资源 Resources/平台层-lessons-全局/平台-档-2026-LES-DAN PARA 重构 dangling references.md</code></p></header><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>文档编号</th><td>平台-档-2026-LES-DAN</td></tr><tr><th>文档类型</th><td>平台层 lessons · PARA / 大重构后 dangling references</td></tr><tr><th>版本</th><td>v1.0</td></tr><tr><th>状态</th><td>活跃 · 提层自 IDB lessons.md L-003 v2 子模式 5</td></tr><tr><th>最后更新</th><td>2026-05-21</td></tr><tr><th>maintainer</th><td><span class="tag">@marx</span></td></tr><tr><th>ACCESS LEVEL</th><td>PLATFORM</td></tr><tr><th>aliases</th><td><span class="tag">LES-DAN</span> <span class="tag">PARA-dangling</span></td></tr></table></details><h1 id="平台-档-2026-LES-DAN-PARA-大重构后-dangling-references">平台-档-2026-LES-DAN · PARA / 大重构后 dangling references</h1>
+<blockquote><p>文档编号:平台-档-2026-LES-DAN 文档类型:平台层 lessons · vault 重构后 dangling references 治理(跨 IP 共享) ACCESS LEVEL:PLATFORM</p></blockquote>
+<hr>
+<h2 id="0-这份文档是什么">0. 这份文档是什么</h2>
+<p>整合 vault 中关于 <strong>PARA / 大重构后旧路径引用仍存活但目标文件已消失</strong> 的 lessons。</p>
+<p>源条目(IDB lessons.md):</p>
+<table class="md-table">
+<thead><tr>
+<th>编号</th>
+<th>描述</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>L-003 v2 子模式 5</strong></td>
+<td>vault 迁移后 ground truth 出现 gap · 旧路径引用仍存活但目标文件已消失</td>
+<td>完整内容仍在 <span class="wl wl-broken" title="lessons|IDB lessons">lessons|IDB lessons</span> · 本文为提层索引 + key takeaway + 自动化扫描 util</td>
+</tr>
+</tbody></table>
+<p>提层目的:作为 vault 治理基础设施 · 任何 IP 在做大重构(PARA / 提层 / IP 拆分 / 重命名)时<strong>必读 + 必跑</strong>。</p>
+<hr>
+<h2 id="1-核心结论">1. 核心结论</h2>
+<p><strong>vault 在迁移后,以下 3 类 references 不会自动报错 / 自动失效提示,导致 dangling 静默累积</strong>:</p>
+<table class="md-table">
+<thead><tr>
+<th>类别</th>
+<th>失效形式</th>
+<th>后果</th>
+</tr></thead><tbody>
+<tr>
+<td>(i) <code>.claude/settings.md</code> permissions.allow 路径</td>
+<td>dangling 不报错但权限失效</td>
+<td>Claude Code 静默退化为"每次问" · 用户感受到"被反复确认" 但不知道原因</td>
+</tr>
+<tr>
+<td>(ii) <code>.claude/commands/*.md</code> !Read 路径</td>
+<td>!Read 失败时会提示但仍继续</td>
+<td>用户看到 "file not found" 但 commands 仍跑 · 易被忽略</td>
+</tr>
+<tr>
+<td>(iii) 散文 / inline code 中的 <code>../X/Y.md</code> 路径</td>
+<td>用户读 spec 时看似有 ground truth · 实际指空</td>
+<td>后续 Claude / 新成员误以为文件存在 · 浪费 token + decision</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="2-实例-2026-05-21-Phase-2-B4-发现">2. 实例(2026-05-21 Phase 2 B4 发现)</h2>
+<ul><li><strong>实例 1</strong>:<code>_admin/_claude/settings.md</code> permissions.allow <strong>13 条中 3 条 dangling</strong>(<code>IDB 故事核心树状图</code> / <code>IDB 故事鱼骨图</code> / <code>工具+思维结构+方法论</code>)</li><li><strong>实例 2</strong>:<code>_admin/_claude/commands/*.md</code> !Read 路径<strong>含 3 条 gap</strong>(同上)</li><li><strong>实例 3</strong>:<span class="wl wl-broken" title="剧本-README-IDB">剧本-README-IDB</span> §3 / §6.2 等 <strong>21 条 <code>../</code> 引用</strong>中 <strong>3 条 gap + 2 条 gap-extra</strong>(<code>../角色关系图.md</code> / <code>../故事线（时间线）.md</code> IDB 通用模板,B4 实测发现,未在接力卡点名范围内)</li><li><strong>实例 4</strong>:<span class="wl wl-broken" title="CLAUDE-IDB">CLAUDE-IDB</span> §Conventions L149-172 file tree code block 完整展示 <code>idb-流程/</code> 伪根布局,与 vault 现行 PARA 物理布局<strong>整段不一致</strong>(B4 用 "callout 引导 + 文末对照表" 双层保留语义不冲突)</li></ul>
+<hr>
+<h2 id="3-应对-3-类-dangling-扫描-SOP">3. 应对 · 3 类 dangling 扫描 SOP</h2>
+<p>任何 PARA / 大重构后,<strong>必须立即跑</strong> 3 类实测:</p>
+<h3 id="3-1-settings-md-permissions-allow-扫描">3.1 settings.md permissions.allow 扫描</h3>
+<pre><code class="lang-bash"># 提取 permissions.allow 中所有 Read() / Edit() / Bash() 等动作路径
+# v1.1 改进:跳过 glob 模式(`Read(path/**/*.md)` 合法语法)+ IFS 防空格分词
+grep -E &quot;(Read|Edit|Bash|Glob|Write)\(&quot; path/to/settings.md | \
+  sed -E &#x27;s/.*\((.*)\).*/\1/&#x27; | \
+  while IFS= read -r p; do
+    [[ &quot;$p&quot; == *&quot;*&quot;* ]] &amp;&amp; continue  # 跳过 glob 模式(`**/*.md` 等通配)
+    if [ ! -e &quot;$p&quot; ] &amp;&amp; [ ! -e &quot;$(dirname &quot;$p&quot;)&quot; ]; then
+      echo &quot;DANGLING: $p&quot;
+    fi
+  done</code></pre>
+<h3 id="3-2-commands-md-Read-路径扫描">3.2 commands/*.md !Read 路径扫描</h3>
+<pre><code class="lang-bash"># 提取所有 !Read 指令路径
+# v1.1 改进:IFS 防空格分词
+grep -rE &quot;^!Read &quot; path/to/commands/ | \
+  sed -E &#x27;s/.*!Read //&#x27; | \
+  while IFS= read -r p; do
+    if [ ! -e &quot;$p&quot; ] &amp;&amp; [[ &quot;$p&quot; != *&quot;[故事名]&quot;* ]]; then
+      echo &quot;DANGLING: $p&quot;
+    fi
+  done</code></pre>
+<p>(注:含 <code>[故事名]</code> 等动态拼接的路径不在静态扫描范围 · 需 Claudian 人工 review)</p>
+<h3 id="3-3-散文-inline-code-引用扫描">3.3 散文 / inline code <code>../</code> 引用扫描</h3>
+<pre><code class="lang-bash"># 提取所有 inline code 包裹的 ../ 路径
+# v1.1 改进:IFS 防空格分词 + 空字段过滤 + 占位符过滤(与 §3.2 对齐)
+grep -rE &#x27;`\.\./[^`]+`&#x27; path/to/IP-IP/ | \
+  awk -F&#x27;`&#x27; &#x27;{print $2}&#x27; | \
+  sort -u | \
+  while IFS= read -r p; do
+    [ -z &quot;$p&quot; ] &amp;&amp; continue                      # 跳过 awk 切空字段
+    [[ &quot;$p&quot; == *&quot;[故事名]&quot;* ]] &amp;&amp; continue        # 跳过 IDB 故事占位符
+    [[ &quot;$p&quot; == *&quot;[名]&quot;* ]] &amp;&amp; continue           # 跳过平台模板占位符
+    echo &quot;REVIEW: $p · 需对照表回填 wikilink&quot;
+  done</code></pre>
+<hr>
+<h2 id="4-应对-3-类-dangling-处理选项">4. 应对 · 3 类 dangling 处理选项</h2>
+<table class="md-table">
+<thead><tr>
+<th>类别</th>
+<th>g-α 删除引用 + TODO 注释</th>
+<th>g-β 拷回 vault</th>
+<th>g-γ 加 placeholder</th>
+</tr></thead><tbody>
+<tr>
+<td>settings.md allow</td>
+<td>✅ Phase 2 B4 采纳(3 条)</td>
+<td>需 marx 决定文件实际位置</td>
+<td>简单但占位空</td>
+</tr>
+<tr>
+<td>commands !Read</td>
+<td>✅ Phase 2 B4 采纳(3 条 + <code>&lt;!-- TODO --&gt;</code> 注释)</td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>散文 / inline code</td>
+<td>✅ Phase 2 B4 采纳(残留壳哲学 + 文末对照表)</td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+</tbody></table>
+<p><strong>Phase 2 B4 决策</strong>:统一 g-α 路径 · TODO 注释保留 anchor · 等 marx 补 vault 后回填。</p>
+<p><strong>关联子模式 4 false positive</strong>:<strong>散文 / inline code 内的 wikilink 字符串本来就不被 Obsidian 解析</strong> · 改 wikilink 形式风险大;<strong>保留 inline code 形式 + 加文末对照表是 L-002 严选 最稳路径</strong>。</p>
+<hr>
+<h2 id="5-关联其他子模式">5. 关联其他子模式</h2>
+<p>L-003 v2 共 6 子模式:</p>
+<table class="md-table">
+<thead><tr>
+<th>子模式</th>
+<th>性质</th>
+<th>应对</th>
+</tr></thead><tbody>
+<tr>
+<td>1 · 接力卡 snapshot 演化</td>
+<td>dual-Claude 协同</td>
+<td>[[平台-档-2026-LES-DUO dual-Claude 协同工作法</td>
+<td>LES-DUO]] §2</td>
+</tr>
+<tr>
+<td>2 · marx 不同会话口径偏差</td>
+<td>dual-Claude 协同</td>
+<td>LES-DUO §3</td>
+</tr>
+<tr>
+<td>3 · 接力卡红链白名单漏列</td>
+<td>dual-Claude 协同</td>
+<td>LES-DUO §4</td>
+</tr>
+<tr>
+<td>4 · 接力卡红链含 false positive</td>
+<td>Obsidian 静态行为</td>
+<td>[[平台-档-2026-LES-OBS Obsidian wikilink + DOM probe</td>
+<td>LES-OBS]] §2</td>
+</tr>
+<tr>
+<td><strong>5 · PARA 重构 dangling references</strong></td>
+<td><strong>vault 治理 + 重构</strong></td>
+<td><strong>本文 LES-DAN(完整)</strong></td>
+</tr>
+<tr>
+<td>6 · Obsidian wikilink filename-based 不 fallback</td>
+<td>Obsidian 静态行为</td>
+<td>LES-OBS §3</td>
+</tr>
+</tbody></table>
+<p><strong>复用触发器</strong>(本子模式 5 / LES-DAN 专属):</p>
+<ul><li>当下次"vault 做 PARA 大重构 / 文件 mv 提层"时</li><li>我应该立即跑 3 类 dangling reference 实测(§3.1-3.3)</li><li>把发现的 dangling 列入"残留壳改写清单 + gap 待补清单 + 对照表覆盖"三层处理</li><li>而不是"反正源文件还在归档 · 文档 spec 暂时不改也无所谓"(等到下次 Claude 跑流程会撞墙)</li></ul>
+<hr>
+<h2 id="关联文档">关联文档</h2>
+<ul><li>源(完整内容):<span class="wl wl-broken" title="lessons">IDB lessons</span> L-003 v2 子模式 5</li><li>同平台 lessons:<span class="wl wl-broken" title="平台-档-2026-LES-OBS Obsidian wikilink + DOM probe">LES-OBS</span> / <span class="wl wl-broken" title="平台-档-2026-LES-DUO dual-Claude 协同工作法">LES-DUO</span></li><li>应用样本:<span class="wl wl-broken" title="CLAUDE-IDB">CLAUDE-IDB</span> §路径对照表 / <span class="wl wl-broken" title="剧本-README-IDB">剧本-README-IDB</span> §8 路径对照表 / <span class="wl wl-broken" title="settings">_admin/_claude/settings</span> permissions.allow(3 类 dangling 改写实战)</li><li>入口:<span class="wl wl-broken" title="平台层-lessons-全局">平台层-lessons-全局</span></li></ul>
+<h2 id="Changelog">Changelog</h2>
+<ul><li><strong>v1.1</strong> · 2026-05-22 · @marx + @claudian · Phase 3 任务 B-3 实测发现 4 缺陷 · §3.1-3.3 bash util 修复</li><li>§3.1 加 <code>[[ &quot;$p&quot; == *&quot;*&quot;* ]] &amp;&amp; continue</code> 跳过 glob 模式(原版 3 条 false positive:<code>Read(path/**/*.md)</code> 合法 glob 被误判 dangling)</li><li>§3.1/§3.2/§3.3 三处 <code>while read p</code> → <code>while IFS= read -r p</code>(防含空格路径默认 IFS 分词隐患 · 中文路径本身 OK · 但路径段含英文空格如 <code>2-领域 Areas/</code> 时理论可丢失部分)</li><li>§3.3 加 <code>[ -z &quot;$p&quot; ] &amp;&amp; continue</code> 过滤 awk -F'<code>&#x27; 切出的空字段(原版第一行 </code>REVIEW:  · 需对照表回填 wikilink` 空输出)</li><li>§3.3 加 <code>[[ &quot;$p&quot; == *&quot;[故事名]&quot;* ]] &amp;&amp; continue</code> + <code>[[ &quot;$p&quot; == *&quot;[名]&quot;* ]] &amp;&amp; continue</code> 占位符过滤(与 §3.2 对齐 · 原版误报 <code>[故事名]故事线（时间线）.md</code> 等模板占位)</li><li>中文路径 + UTF-8 + 全角括号 + <code>+</code>/<code>·</code> 等特殊符全部实测 work · grep/sed/awk 默认即可 · 不需要 <code>LC_ALL</code> 调整</li><li><strong>v1.0</strong> · 2026-05-21 · @marx + @claude · Phase 2 收尾段 follow-up 3 · 提层自 IDB lessons.md(L-003 v2 子模式 5)· 新增 §3 3 类 dangling 扫描 SOP(bash util)+ §4 3 类处理选项对照表</li></ul>
+<hr>
+<blockquote><p>平台。</p></blockquote><p class="back-to-top"><a href="#top">↑ 回顶</a></p></section>
+</main>
+<footer>
+  <p>源:Obsidian Vault · 自动生成 · 仅供阅读 / 打印 / 分享</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  }
+</script>
+</body>
+</html>

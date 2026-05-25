@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779690015218-acy7ewr5o",
+  "providerId": "claude",
+  "title": "解释团队 lesson 提报与整合流程",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779690015218,
+  "updatedAt": 1779691040099,
+  "lastResponseAt": 1779691040099,
+  "sessionId": "3ed8ba56-8adf-4aba-b468-8faaeb3bac5e",
+  "providerState": {
+    "providerSessionId": "3ed8ba56-8adf-4aba-b468-8faaeb3bac5e"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 910,
+    "cacheReadInputTokens": 105650,
+    "contextWindow": 1000000,
+    "contextTokens": 106561,
+    "percentage": 11,
+    "contextWindowIsAuthoritative": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_comment": "obsidian-md-to-html skill 的复跑 config — 在 vault 根目录运行 `python3 ~/.claude/skills/obsidian-md-to-html/convert.py --config attachments/para-html/_config.json`",
+  "site_title": "PARA 完整指南",
+  "output_dir": "attachments/para-html",
+  "vault_root": "/Users/marx13738460375/Documents/Obsidian Vault",
+  "merge": true,
+  "merge_filename": "para.html",
+  "documents": [
+    {
+      "title": "PARA 结构解读 · 团队沟通版",
+      "slug": "para-structure",
+      "source": "3-资源 Resources/方法论 Methodology/PARA结构解读.md"
+    },
+    {
+      "title": "概念 · PARA (LLMWiki schema 正版)",
+      "slug": "concept-para-llmwiki",
+      "source": "3-资源 Resources/LLMWiki/wiki/concepts/概念_PARA.md"
+    },
+    {
+      "title": "概念 · PARA (AI Digest 反链聚合页)",
+      "slug": "concept-para-ai-digest",
+      "source": "3-资源 Resources/AI Digest wiki/概念/概念_PARA.md"
+    },
+    {
+      "title": "平台-档-2026-LES-DAN · PARA 重构 dangling references",
+      "slug": "lesson-les-dan-para-dangling",
+      "source": "3-资源 Resources/平台层-lessons-全局/平台-档-2026-LES-DAN PARA 重构 dangling references.md"
+    }
+  ],
+  "wikilink_map": {
+    "PARA结构解读": "#sec-para-structure",
+    "概念_PARA": "#sec-concept-para-llmwiki",
+    "平台-档-2026-LES-DAN PARA 重构 dangling references": "#sec-lesson-les-dan-para-dangling",
+    "LES-DAN": "#sec-lesson-les-dan-para-dangling",
+    "PARA-dangling": "#sec-lesson-les-dan-para-dangling"
+  }
+}

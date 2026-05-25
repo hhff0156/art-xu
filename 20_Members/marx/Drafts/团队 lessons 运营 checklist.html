@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>团队 Lessons 运营 Checklist · 内部演示</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #1F2937;
+      background: #F9FAFB;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      color: white;
+      padding: 90px 0 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1), transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(255,255,255,0.08), transparent 50%);
+    }
+    .hero > .container { position: relative; z-index: 1; }
+    .hero .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border-radius: 24px;
+      font-size: 0.82em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .hero h1 {
+      font-size: 2.8em;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .hero .subtitle {
+      font-size: 1.25em;
+      opacity: 0.95;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero .meta {
+      font-size: 0.92em;
+      opacity: 0.85;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      display: inline-block;
+    }
+
+    /* TOC */
+    .toc {
+      max-width: 900px;
+      margin: -40px auto 40px;
+      background: white;
+      border-radius: 16px;
+      padding: 28px 36px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .toc h3 {
+      font-size: 0.85em;
+      color: #6366f1;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px 24px;
+    }
+    .toc a {
+      color: #374151;
+      text-decoration: none;
+      padding: 6px 0;
+      display: block;
+      font-size: 0.95em;
+      border-bottom: 1px dashed transparent;
+    }
+    .toc a:hover { color: #6366f1; border-bottom-color: #6366f1; }
+    .toc a .step-num {
+      color: #9CA3AF;
+      font-size: 0.85em;
+      margin-right: 6px;
+    }
+
+    /* sections */
+    section { padding: 70px 0; }
+    section:nth-of-type(even) { background: white; }
+    section.highlight-bg {
+      background: linear-gradient(180deg, #F9FAFB 0%, #EDE9FE 100%);
+    }
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-header .step-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      background: #EDE9FE;
+      color: #7C3AED;
+      border-radius: 20px;
+      font-size: 0.82em;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+    }
+    .section-header .step-badge.danger { background: #FEE2E2; color: #DC2626; }
+    .section-header .step-badge.warning { background: #FEF3C7; color: #D97706; }
+    .section-header h2 {
+      font-size: 2.1em;
+      margin-bottom: 14px;
+      color: #1F2937;
+      letter-spacing: -0.01em;
+    }
+    .section-header .lead {
+      font-size: 1.08em;
+      color: #6B7280;
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* diagram container */
+    .diagram {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 36px 28px 28px;
+      margin: 32px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    section:nth-of-type(even) .diagram {
+      background: #F9FAFB;
+    }
+    .diagram .caption {
+      text-align: center;
+      color: #6B7280;
+      font-size: 0.9em;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed #E5E7EB;
+    }
+    .diagram .mermaid { text-align: center; }
+
+    /* cards */
+    .card-grid { display: grid; gap: 22px; margin: 32px 0; }
+    .card-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+    .card-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card-grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    }
+    .card .card-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
+      color: #7C3AED;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6em;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.22em; margin-bottom: 6px; color: #1F2937; }
+    .card .card-meta { color: #9CA3AF; font-size: 0.85em; margin-bottom: 14px; }
+    .card p { color: #374151; font-size: 0.95em; line-height: 1.7; }
+
+    /* abcd cards */
+    .abcd-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin: 36px 0;
+    }
+    .abcd-card {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-left: 5px solid;
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .abcd-card.a { border-left-color: #6366f1; }
+    .abcd-card.b { border-left-color: #f59e0b; }
+    .abcd-card.c { border-left-color: #ef4444; }
+    .abcd-card.d { border-left-color: #10b981; }
+    .abcd-card .label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5em;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      color: white;
+      margin-bottom: 14px;
+    }
+    .abcd-card.a .label { background: linear-gradient(135deg, #6366f1, #818cf8); }
+    .abcd-card.b .label { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .abcd-card.c .label { background: linear-gradient(135deg, #ef4444, #f87171); }
+    .abcd-card.d .label { background: linear-gradient(135deg, #10b981, #34d399); }
+    .abcd-card h3 { font-size: 1.2em; margin-bottom: 6px; color: #1F2937; }
+    .abcd-card .meta { color: #9CA3AF; font-size: 0.84em; margin-bottom: 16px; }
+    .abcd-card .field-label {
+      font-size: 0.85em;
+      color: #6B7280;
+      font-weight: 600;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+    .abcd-card ul {
+      padding-left: 20px;
+      color: #374151;
+      font-size: 0.93em;
+      line-height: 1.75;
+    }
+    .abcd-card ul li { margin-bottom: 4px; }
+    .abcd-card p { color: #374151; font-size: 0.95em; line-height: 1.7; }
+
+    /* tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      margin: 28px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      font-size: 0.95em;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid #E5E7EB;
+      vertical-align: top;
+    }
+    th {
+      background: #F3F4F6;
+      font-weight: 600;
+      color: #374151;
+      font-size: 0.9em;
+      letter-spacing: 0.02em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight { background: #FEF3C7; }
+    tr.highlight td { font-weight: 600; }
+
+    /* checklist */
+    .checklist {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-left: 5px solid #6366f1;
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .checklist.warning { border-left-color: #F59E0B; }
+    .checklist h4 {
+      font-size: 1.05em;
+      margin-bottom: 14px;
+      color: #6366f1;
+      letter-spacing: 0.02em;
+    }
+    .checklist.warning h4 { color: #D97706; }
+    .checklist ul { list-style: none; padding: 0; }
+    .checklist li {
+      padding: 7px 0 7px 30px;
+      position: relative;
+      color: #374151;
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 16px; height: 16px;
+      border: 2px solid #9CA3AF;
+      border-radius: 4px;
+    }
+
+    /* callouts */
+    .callout {
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin: 22px 0;
+      border-left: 5px solid;
+      line-height: 1.75;
+    }
+    .callout.warning { background: #FEF3C7; border-color: #F59E0B; color: #78350F; }
+    .callout.danger { background: #FEE2E2; border-color: #EF4444; color: #7F1D1D; }
+    .callout.info { background: #DBEAFE; border-color: #3B82F6; color: #1E3A8A; }
+    .callout.tip { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .callout strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1em;
+    }
+
+    /* code */
+    code, .code-block {
+      font-family: "SF Mono", Menlo, Monaco, Consolas, "PingFang SC", monospace;
+      font-size: 0.88em;
+    }
+    code {
+      background: #F3F4F6;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #DB2777;
+      white-space: nowrap;
+    }
+    .code-block {
+      background: #1F2937;
+      color: #F9FAFB;
+      padding: 16px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 14px 0;
+      line-height: 1.7;
+      white-space: pre;
+      font-size: 0.84em;
+    }
+
+    /* footer */
+    footer {
+      background: #1F2937;
+      color: #9CA3AF;
+      padding: 50px 0;
+      text-align: center;
+      font-size: 0.9em;
+      line-height: 1.8;
+    }
+    footer a { color: #A5B4FC; text-decoration: none; }
+    footer .footer-title {
+      color: white;
+      font-size: 1.1em;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* dimension grid */
+    .dim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .dim {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-top: 4px solid #6366F1;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .dim h4 { font-size: 1.05em; margin-bottom: 6px; color: #1F2937; }
+    .dim p { color: #6B7280; font-size: 0.88em; line-height: 1.6; }
+    .dim.d1 { border-top-color: #6366F1; }
+    .dim.d2 { border-top-color: #F59E0B; }
+    .dim.d3 { border-top-color: #10B981; }
+    .dim.d4 { border-top-color: #EF4444; }
+
+    /* print */
+    @media print {
+      body { background: white; font-size: 11pt; }
+      section { padding: 30px 0; page-break-inside: avoid; }
+      .card, .abcd-card, .diagram, .checklist, table { page-break-inside: avoid; box-shadow: none; }
+      .hero {
+        background: #6366f1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toc { margin-top: 20px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 60px 0 50px; }
+      .hero h1 { font-size: 1.9em; }
+      .section-header h2 { font-size: 1.6em; }
+      .container { padding: 0 18px; }
+      section { padding: 50px 0; }
+      .toc { padding: 22px 24px; margin: -30px 18px 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="badge">团队内部演示 · v0.1 草案 · 2026-05-25</div>
+    <h1>团队 Lessons 运营 Checklist</h1>
+    <div class="subtitle">从提报到分发的完整动线 — 让通过的 lessons 真正被吸收,而不是堆在 Dataview 看板里</div>
+    <div class="meta">作者 marx &nbsp;·&nbsp; 配套草稿 <code style="background:rgba(255,255,255,0.2);color:white">团队 lessons 运营 checklist-草稿.md</code></div>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="container">
+  <nav class="toc">
+    <h3>目录导航</h3>
+    <div class="toc-grid">
+      <a href="#why"><span class="step-num">0</span>为什么需要这份文档</a>
+      <a href="#overview"><span class="step-num">1</span>四步动线总览</a>
+      <a href="#step1"><span class="step-num">2</span>步骤 1 · 提报</a>
+      <a href="#step2"><span class="step-num">3</span>步骤 2 · 获取</a>
+      <a href="#step3"><span class="step-num">4</span>步骤 3 · 整合</a>
+      <a href="#step4"><span class="step-num">5</span>步骤 4 · 分发 (ABCD)</a>
+      <a href="#rhythm"><span class="step-num">6</span>运营节奏一览</a>
+      <a href="#cheatsheet"><span class="step-num">7</span>60 秒 Checklist</a>
+      <a href="#exception"><span class="step-num">8</span>异常处理</a>
+      <a href="#relation"><span class="step-num">9</span>与现有 SOP 的关系</a>
+      <a href="#todo"><span class="step-num">10</span>待办与确认</a>
+    </div>
+  </nav>
+</div>
+
+<!-- 0. WHY -->
+<section id="why">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge">为什么需要这份文档</div>
+      <h2>补"接收方 / 分发方"视角</h2>
+      <p class="lead">现有 SOP 都告诉成员"怎么交上来",本文档补 lead "收到之后怎么办"。配套 checklist,运营不靠记忆。</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>文档</th><th>视角</th><th>主体动作</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lessons 评审 SOP</td><td>成员 + lead</td><td>提名 / 评审 / 裁决</td><td>已上线</td></tr>
+          <tr><td>方法论评审 SOP</td><td>成员 + lead</td><td>提名 / 评审 / 裁决</td><td>草稿</td></tr>
+          <tr><td>通用板块上传提交 SOP</td><td>成员</td><td>草稿 / 自检 / 搬运</td><td>草稿</td></tr>
+          <tr class="highlight"><td><b>本文档 · 运营 checklist</b></td><td><b>lead</b></td><td><b>获取 / 整合 / 分发</b></td><td><b>新增</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 1. OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge">四步动线</div>
+      <h2>从提报到分发的完整链路</h2>
+      <p class="lead">提报 → 获取 → 整合 → 分发。前三步现有 SOP 覆盖,第四步是本文档重点。</p>
+    </div>
+
+    <div class="diagram">
+      <div class="mermaid">
+flowchart LR
+    A[成员提报<br/>加候选标签] --> B[lead 获取<br/>扫看板 / 听群]
+    B --> C[lead 整合<br/>批量评审]
+    C --> D{三选裁决}
+    D -->|通过| E[5.A 记录<br/>5.B 广播]
+    D -->|驳回| F[5.C 反馈]
+    D -->|延期| G[标签保留<br/>下次优先]
+    E --> H[5.D 月度 Digest]
+    F --> H
+    H --> I[团队真正吸收]
+
+    style A fill:#EDE9FE,stroke:#7C3AED,stroke-width:2px
+    style B fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px
+    style C fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px
+    style D fill:#FEE2E2,stroke:#EF4444,stroke-width:2px
+    style E fill:#D1FAE5,stroke:#10B981,stroke-width:2px
+    style F fill:#D1FAE5,stroke:#10B981,stroke-width:2px
+    style G fill:#D1FAE5,stroke:#10B981,stroke-width:2px
+    style H fill:#D1FAE5,stroke:#10B981,stroke-width:2px
+    style I fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px
+      </div>
+      <div class="caption">图 1 · 团队 lessons 从提报到分发的完整动线</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>步骤</th><th>谁主导</th><th>触发条件</th><th>平均耗时</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. 提报</b></td><td>成员</td><td>写完 lesson / 方法论 / 内容</td><td>—</td></tr>
+          <tr><td><b>2. 获取</b></td><td>lead</td><td>评审周期到 / 群里 @</td><td>&lt; 2 分钟</td></tr>
+          <tr><td><b>3. 整合</b></td><td>lead + 评审组</td><td>评审仪式时间</td><td>15–60 分钟</td></tr>
+          <tr class="highlight"><td><b>4. 分发</b></td><td><b>lead</b></td><td>整合刚结束</td><td>10 分钟</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 1 - 提报 -->
+<section id="step1">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge">步骤 1</div>
+      <h2>提报 · 成员侧约定</h2>
+      <p class="lead">虽然这一步是成员的活,但你必须显式约定"提报言语",否则成员会用各种方式找你(截图、口头说、贴目录路径),分散你的注意力。</p>
+    </div>
+
+    <div class="diagram">
+      <div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant M as 成员
+    participant N as 笔记
+    participant C as Claudian
+    participant B as Dataview 看板
+    participant L as Lead (你)
+
+    M->>N: 打开 lesson 笔记
+    M->>C: 说"推进评审"
+    C->>N: frontmatter tags<br/>加 candidate-team
+    C-->>M: 回报"已加入队列"
+    N->>B: 自动出现在<br/>"待评审"区
+    Note over B,L: 评审周期到
+    L->>B: 主动扫看板
+    B-->>L: 列出队列<br/>(作者 / 项目 / 阶段 / mtime)
+      </div>
+      <div class="caption">图 2 · 提报触发链路(以 lesson 为例)</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>内容类型</th><th>成员该怎么说</th><th>实际触发</th></tr></thead>
+        <tbody>
+          <tr><td>单条 lesson</td><td>在笔记里对 Claudian 说 <code>"推进评审"</code></td><td>tag 加 <code>candidate-team</code></td></tr>
+          <tr><td>方法论草稿</td><td>同上,说 <code>"提名方法论"</code></td><td>tag 加 <code>candidate-methodology</code></td></tr>
+          <tr><td>其他(卡片 / 设定 / SOP)</td><td>群里贴草稿 wikilink @你</td><td>你直接看到</td></tr>
+          <tr><td>急件</td><td>群里用 <code>[紧急]</code> 前缀 + wikilink</td><td>你 24 小时内响应</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warning">
+      <strong>对成员的硬性约定 — 贴在 Onboarding 末尾</strong>
+      ✅ 群里只贴 <code>[[wikilink]]</code>,不贴路径、不贴截图<br/>
+      ✅ 草稿留在 <code>20_Members/{自己}/Drafts/</code>,不要自己搬到目标位置<br/>
+      ❌ 不私聊提报(避免你信息散落)<br/>
+      ❌ 不在评审外私下要求晋升
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2 - 获取 -->
+<section id="step2">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge">步骤 2</div>
+      <h2>获取 · 三个入口</h2>
+      <p class="lead">你拉,不是 AI 推。按强度排序的 3 个获取入口,确保任何场合都能快速看到队列。</p>
+    </div>
+
+    <div class="diagram">
+      <div class="mermaid">
+mindmap
+  root((获取入口))
+    看板入口·主
+      00_Team/Lessons/_Index.md
+      "待评审"区块
+      Dataview 自动列出
+      字段·作者/项目/阶段/类型/mtime
+    指令入口·次
+      列出待评审 lessons
+      show me the candidate queue
+      适合移动端
+      即时扫全 vault
+    频道入口·辅
+      团队频道 @你
+      运营便签收集
+      评审前 5 分钟过一遍
+      </div>
+      <div class="caption">图 3 · 三个获取入口的功能分工</div>
+    </div>
+
+    <div class="card-grid cols-3">
+      <div class="card">
+        <div class="card-icon">①</div>
+        <h3>看板入口(主)</h3>
+        <p class="card-meta">日常主用</p>
+        <p>打开 <code>00_Team/Lessons/_Index.md</code>,滚到"待评审"区。Dataview 自动列出所有 <code>#lesson + #candidate-team</code> 笔记。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">②</div>
+        <h3>指令入口(次)</h3>
+        <p class="card-meta">移动端 / 快速一瞥</p>
+        <p>对 Claudian 说 <code>列出待评审 lessons</code>,即时扫全 vault,按 mtime 倒序列出。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">③</div>
+        <h3>频道入口(辅)</h3>
+        <p class="card-meta">补充信号</p>
+        <p>群里收到的 wikilink 收到当周"运营便签" <code>20_Members/marx/Memory/lessons 运营便签-YYYY-WW.md</code>,评审前 5 分钟过一遍。</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 40px; margin-bottom: 14px; color: #1F2937;">获取节奏</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>内容类型</th><th>频率</th><th>固定时间(待团队拍板)</th></tr></thead>
+        <tbody>
+          <tr><td>Lesson</td><td>每 2 天</td><td>建议 周一 / 三 / 五 16:00,15 分钟</td></tr>
+          <tr><td>方法论</td><td>每周</td><td>建议 周五 16:00–17:00,60 分钟</td></tr>
+          <tr><td>其他(通用提交)</td><td>滚动响应</td><td>群里看到就处理</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3 - 整合 -->
+<section id="step3">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge">步骤 3</div>
+      <h2>整合 · 批量裁决</h2>
+      <p class="lead">按队列长度分档,三选裁决:通过 / 驳回 / 延期。每种裁决对应一句 Claudian 指令。</p>
+    </div>
+
+    <div class="diagram">
+      <div class="mermaid">
+flowchart TD
+    Start([评审周期到]) --> Q1{队列长度?}
+    Q1 -->|1-3 条 lesson| F1[当场通读 · 15 分钟<br/>可不开评审组]
+    Q1 -->|4+ 条 lesson| F2[走仪式 · 30 分钟<br/>至少 1 phase lead]
+    Q1 -->|任意条方法论| F3[必走仪式 · 60 分钟<br/>lead + 作者 + IP owner + phase leads]
+    F1 --> Per[逐条按维度过]
+    F2 --> Per
+    F3 --> Per
+    Per --> D{裁决}
+    D -->|三维全过<br/>四维全过 方法论| Pass[通过]
+    D -->|任一维不过| Reject[驳回]
+    D -->|有重大异议或缺人| Defer[延期]
+    Pass --> Cmd1["对 Claudian:<br/>把 [[xxx]] 晋升到团队层"]
+    Reject --> Cmd2["对 Claudian: 驳回 [[xxx]]<br/>+ 手写评审意见 不让 AI 代笔"]
+    Defer --> Cmd3[标签保留<br/>下次优先过]
+
+    style Pass fill:#D1FAE5,stroke:#10B981,stroke-width:2px
+    style Reject fill:#FEE2E2,stroke:#EF4444,stroke-width:2px
+    style Defer fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px
+    style Cmd1 fill:#ECFDF5,stroke:#10B981
+    style Cmd2 fill:#FEF2F2,stroke:#EF4444
+    style Cmd3 fill:#FFFBEB,stroke:#F59E0B
+      </div>
+      <div class="caption">图 4 · 整合阶段的决策树</div>
+    </div>
+
+    <h3 style="margin-top: 30px; margin-bottom: 14px; color: #1F2937;">评审维度</h3>
+    <div class="dim-grid">
+      <div class="dim d1"><h4>通用性</h4><p>能跨 IP 复用,而非该 IP 的特殊情况</p></div>
+      <div class="dim d2"><h4>可操作性</h4><p>描述足够具体,新人读了能照做</p></div>
+      <div class="dim d3"><h4>非冗余</h4><p>团队层 / 方法论银行没有等价条目</p></div>
+      <div class="dim d4"><h4>可证伪 *</h4><p>给出该方法不适用的场景<br/>(* 仅方法论评审)</p></div>
+    </div>
+
+    <h3 style="margin-top: 30px; margin-bottom: 14px; color: #1F2937;">三种裁决 + 对应指令</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>裁决</th><th>对 Claudian 说</th><th>Claudian 做什么</th><th>你额外做什么</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:#10B981;">✓ 通过</b></td><td><code>把 [[标题]] 晋升到团队层</code></td><td>改 frontmatter: scope→team / 去 candidate / 加 team-lesson</td><td>无</td></tr>
+          <tr><td><b style="color:#EF4444;">✗ 驳回</b></td><td><code>驳回 [[标题]]</code></td><td>去掉 candidate-team,scope 不变</td><td><b>手写</b>评审意见追加到笔记末尾</td></tr>
+          <tr><td><b style="color:#F59E0B;">⏸ 延期</b></td><td>不下指令</td><td>标签保留</td><td>便签记一笔,下次优先</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout danger">
+      <strong>整合环节硬性提示</strong>
+      • 同一次评审通过 ≤ 5 条 lesson(CLAUDE.md 硬性指令)<br/>
+      • 方法论"评审"和"搬运"分离:Claudian 只改 frontmatter,搬运你用 Move file 操作<br/>
+      • lesson 在队列 ≥ 6 天 → 下次评审强制优先过<br/>
+      • 评审意见 SOP 明令禁止 AI 代笔,Claudian 会拒绝
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4 - 分发(ABCD) -->
+<section id="step4" class="highlight-bg">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge danger">步骤 4 · 核心</div>
+      <h2>分发 · ABCD 四个动作</h2>
+      <p class="lead">裁决完成后,4 个动作把结果"推"回团队,让通过的 lessons 真正被读到。这是目前最缺、也最关键的一步。</p>
+    </div>
+
+    <div class="diagram">
+      <div class="mermaid">
+flowchart LR
+    Start([评审刚结束]) --> A
+    A["A · 评审记录<br/>_Index 顶部追加一行<br/>30 秒"] --> B
+    B["B · 通过项广播<br/>团队频道发模板消息<br/>3 分钟"] --> C
+    C["C · 驳回反馈<br/>笔记末尾手写评审意见<br/>5 分钟/条"] --> M[月末]
+    M --> D["D · 月度 Digest<br/>Top 3 主观挑选 + 全部清单<br/>60-90 分钟"]
+    D --> End([团队真正吸收])
+
+    style A fill:#E0E7FF,stroke:#6366F1,stroke-width:2px
+    style B fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px
+    style C fill:#FEE2E2,stroke:#EF4444,stroke-width:2px
+    style D fill:#D1FAE5,stroke:#10B981,stroke-width:2px
+    style End fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px
+      </div>
+      <div class="caption">图 5 · 分发环节四件套时序</div>
+    </div>
+
+    <div class="abcd-grid">
+
+      <div class="abcd-card a">
+        <div class="label">A</div>
+        <h3>评审记录</h3>
+        <div class="meta">每次评审后立即 · 30 秒</div>
+        <p><b>目标</b>:留下评审节奏痕迹,方便回溯。</p>
+        <div class="field-label">位置</div>
+        <p><code>00_Team/Lessons/_Index.md</code> 顶部追加</p>
+        <div class="field-label">格式</div>
+        <div class="code-block">- YYYY-MM-DD 评审:
+  N 入队,M 通过,
+  P 驳回,Q 延期</div>
+        <div class="field-label">checklist</div>
+        <ul>
+          <li>日期 YYYY-MM-DD,不写"今天"</li>
+          <li>M+P+Q = N(避免漏算)</li>
+          <li>通过项 wikilink 紧跟下方</li>
+        </ul>
+      </div>
+
+      <div class="abcd-card b">
+        <div class="label">B</div>
+        <h3>通过项广播</h3>
+        <div class="meta">评审后 10 分钟内 · 3 分钟</div>
+        <p><b>目标</b>:让没参与评审的成员主动知道通过了什么。</p>
+        <div class="field-label">位置</div>
+        <p>团队频道</p>
+        <div class="field-label">格式模板</div>
+        <div class="code-block">[评审结果 · YYYY-MM-DD]
+本期通过 M 条:
+- [[xxx]] · @作者 · 项目
+驳回 P 条:
+- [[zzz]](见笔记末尾)
+延期 Q 条:
+- [[www]](下次优先)</div>
+        <div class="field-label">checklist</div>
+        <ul>
+          <li>用 wikilink 而非纯文本</li>
+          <li>@ 作者让 TA 收到通知</li>
+          <li>驳回理由不公开,只在笔记末尾</li>
+          <li>当天发,不隔夜</li>
+        </ul>
+      </div>
+
+      <div class="abcd-card c">
+        <div class="label">C</div>
+        <h3>驳回反馈</h3>
+        <div class="meta">评审现场写完 · 5 分钟 / 条</div>
+        <p><b>目标</b>:让作者知道改什么才能再来,避免反复提名。</p>
+        <div class="field-label">位置</div>
+        <p>笔记末尾 <code>## 评审意见</code> 小节</p>
+        <div class="field-label">必含字段</div>
+        <ul>
+          <li>评审日期 + 评审人列名</li>
+          <li>哪个维度不过</li>
+          <li>具体表现(≥ 3 句话)</li>
+          <li>改进建议</li>
+          <li>重新提名最早日期</li>
+        </ul>
+        <div class="field-label">checklist</div>
+        <ul>
+          <li><b>不让 AI 代笔</b></li>
+          <li>现场写完,不"回头整理"</li>
+          <li>群里 @ 作者通知</li>
+        </ul>
+      </div>
+
+      <div class="abcd-card d">
+        <div class="label">D</div>
+        <h3>月度 Digest</h3>
+        <div class="meta">每月最后一周 · 60–90 分钟</div>
+        <p><b>目标</b>:把碎片化通过的 lessons 二次加工成可读摘要 — Dataview 列表大家不会主动看,Digest 会被读。</p>
+        <div class="field-label">路径</div>
+        <ul>
+          <li>起草: <code>marx/Drafts/团队 lessons 月度精选-YYYY-MM-草稿.md</code></li>
+          <li>入库: <code>00_Team/Lessons/月度精选/YYYY-MM.md</code></li>
+        </ul>
+        <div class="field-label">必含 4 节</div>
+        <ul>
+          <li>本月概览(数字 + 主题分布)</li>
+          <li>Top 3 主观挑选 + 一句话总结</li>
+          <li>本月全部通过项(Dataview)</li>
+          <li>下月看点</li>
+        </ul>
+        <div class="field-label">checklist</div>
+        <ul>
+          <li>每月最后一周写完</li>
+          <li>Top 3 挑跨度大、案例好读</li>
+          <li>发出后频道置顶 1 周</li>
+          <li>Top 3 同步到 Onboarding</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 节奏视图 -->
+<section id="rhythm">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge">视图</div>
+      <h2>运营节奏一览</h2>
+      <p class="lead">不同动作的频率叠加在同一张时间表上,看一眼就知道这周要做什么。</p>
+    </div>
+
+    <div class="diagram">
+      <div class="mermaid">
+gantt
+    title 团队 lessons 运营节奏(以 2026-05 第二周为例)
+    dateFormat YYYY-MM-DD
+    axisFormat %m/%d
+    excludes weekends
+
+    section Lesson 评审
+    周一短评审 15min    :a1, 2026-05-04, 1d
+    周三短评审 15min    :a2, 2026-05-06, 1d
+    周五短评审 15min    :a3, 2026-05-08, 1d
+
+    section 方法论评审
+    周五长评审 60min    :crit, b1, 2026-05-08, 1d
+
+    section 分发动作
+    评审记录 A + 广播 B  :c1, 2026-05-04, 1d
+    评审记录 A + 广播 B  :c2, 2026-05-06, 1d
+    评审记录 A + 广播 B  :c3, 2026-05-08, 1d
+
+    section 月度 Digest
+    起草 + review       :d1, 2026-05-25, 5d
+    入库 + 频道置顶      :crit, d2, 2026-05-30, 1d
+      </div>
+      <div class="caption">图 6 · 运营节奏甘特图(示例:2026-05)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 60秒 CHECKLIST -->
+<section id="cheatsheet">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge">速查</div>
+      <h2>60 秒 Checklist · 打印贴工位</h2>
+      <p class="lead">每次评审前后过一遍,运营动作不靠记忆。</p>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="checklist">
+        <h4>✦ 评审前</h4>
+        <ul>
+          <li>打开 <code>00_Team/Lessons/_Index.md</code> "待评审"区</li>
+          <li>估算队列长度(15 / 30 / 60 分钟档)</li>
+          <li>看是否有积压 ≥ 6 天的(强制优先)</li>
+          <li>评审组人到齐了吗(lesson 可选 / 方法论必到)</li>
+        </ul>
+      </div>
+
+      <div class="checklist">
+        <h4>✦ 评审中</h4>
+        <ul>
+          <li>按维度过(lesson 3 维 / 方法论 4 维)</li>
+          <li>三选一裁决:通过 / 驳回 / 延期</li>
+          <li>通过:对 Claudian 说"晋升 [[xxx]]"</li>
+          <li>驳回:当场写评审意见(<b>不 AI 代笔</b>)</li>
+          <li>通过条数 ≤ 5(超了拆批次)</li>
+        </ul>
+      </div>
+
+      <div class="checklist">
+        <h4>✦ 评审后 10 分钟(分发 ABC)</h4>
+        <ul>
+          <li>A · _Index 追加评审记录行</li>
+          <li>B · 团队频道发广播(用模板)</li>
+          <li>C · 给驳回作者发通知</li>
+        </ul>
+      </div>
+
+      <div class="checklist">
+        <h4>✦ 每月最后一周(分发 D)</h4>
+        <ul>
+          <li>起草月度 Digest 草稿</li>
+          <li>review → Move file 入库</li>
+          <li>团队频道置顶</li>
+          <li>Top 3 同步到 Onboarding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 异常处理 -->
+<section id="exception">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge warning">异常</div>
+      <h2>遇到这些情况怎么办</h2>
+      <p class="lead">积压、缺席、紧急、回滚 — 四种常见异常的处理预案。</p>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-icon">⏰</div>
+        <h3>队列长期积压</h3>
+        <p>
+          • Lesson ≥ 6 天 → 下次强制优先<br/>
+          • 方法论 ≥ 4 周 → 单独召集临时评审<br/>
+          • 整体队列 ≥ 10 条 → 临时加开一次
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <h3>评审组缺席</h3>
+        <p>
+          • lesson 缺 lead → 整次跳过,标签保留<br/>
+          • 方法论缺作者 → 该条延期,其他正常<br/>
+          • 频繁缺席同一角色 → 团队对齐补人
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚨</div>
+        <h3>紧急通道</h3>
+        <p>
+          仅用于"修复正在污染下游的错误":<br/>
+          • tags 加 <code>urgent-review</code><br/>
+          • 24 小时内召集临时评审<br/>
+          • 通过后 frontmatter 标 urgency_reason<br/>
+          • 不能用来抢节奏
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">↩</div>
+        <h3>回滚已通过项</h3>
+        <p>
+          • 笔记末尾追加 <code>## 撤销记录</code><br/>
+          • 团队频道发"撤销公告"<br/>
+          • 排查反向链接,通知相关作者<br/>
+          <i style="color:#9CA3AF;">指令待上线,目前手动操作</i>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOP 关系图 -->
+<section id="relation">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge">全景</div>
+      <h2>本文档与现有 SOP 的关系</h2>
+      <p class="lead">提交侧 + 接收侧 = 完整闭环。任何 SOP 升级后,需要 cross-check 本文档对应章节是否同步。</p>
+    </div>
+
+    <div class="diagram">
+      <div class="mermaid">
+flowchart TD
+    M[团队成员视角] --> S1[Lessons 评审 SOP<br/>提名]
+    M --> S2[方法论评审 SOP<br/>提名]
+    M --> S3[通用提交 SOP<br/>提交]
+    S1 --> L[团队 lead 视角]
+    S2 --> L
+    S3 --> L
+    L --> THIS["本文档<br/>运营 checklist"]
+    THIS --> R1[A · 记录]
+    THIS --> R2[B · 广播]
+    THIS --> R3[C · 反馈]
+    THIS --> R4[D · 月度 Digest]
+    R1 --> M2[回到团队成员]
+    R2 --> M2
+    R3 --> M2
+    R4 --> M2
+
+    style THIS fill:#FEF3C7,stroke:#F59E0B,stroke-width:3px
+    style L fill:#EDE9FE,stroke:#7C3AED,stroke-width:2px
+    style M fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px
+    style M2 fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px
+    style S1 fill:#F3F4F6,stroke:#9CA3AF
+    style S2 fill:#F3F4F6,stroke:#9CA3AF
+    style S3 fill:#F3F4F6,stroke:#9CA3AF
+    style R1 fill:#E0E7FF,stroke:#6366F1
+    style R2 fill:#FEF3C7,stroke:#F59E0B
+    style R3 fill:#FEE2E2,stroke:#EF4444
+    style R4 fill:#D1FAE5,stroke:#10B981
+      </div>
+      <div class="caption">图 7 · 提交侧 SOP 与本文档的关系(本文档高亮)</div>
+    </div>
+  </div>
+</section>
+
+<!-- TODO -->
+<section id="todo">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-badge warning">待办</div>
+      <h2>需团队确认的事项</h2>
+      <p class="lead">本文档是 v0.1 草案,以下几个点需要团队讨论确认后正式上线。</p>
+    </div>
+
+    <div class="checklist warning">
+      <h4>✦ review 待办</h4>
+      <ul>
+        <li>团队 lead 确认 5.B 广播模板是否需要简化</li>
+        <li>拍板"评审固定时间"(lesson 每 2 天 / 方法论每周)</li>
+        <li>拍板 5.D 月度 Digest 的 Top 3 挑选标准</li>
+        <li>决定 7.4 回滚指令是否上线(目前 Claudian 没有此指令)</li>
+        <li>review 通过后用 Move file 搬到 <code>00_Team/Guidelines/团队 lessons 运营 checklist.md</code></li>
+      </ul>
+    </div>
+
+    <div class="callout tip" style="margin-top: 28px;">
+      <strong>下一步建议</strong>
+      1. 在下次评审会上演示这份 HTML(浏览器打开即可)<br/>
+      2. 团队对齐 4 项待办,marx 修订草稿<br/>
+      3. review 通过后用 Obsidian Move file 把 .md 搬到 <code>00_Team/Guidelines/</code>(保留反向链接)<br/>
+      4. 这份 .html 留在 Drafts 作为可分发的演示资料,无需入库
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-title">团队 Lessons 运营 Checklist</div>
+    <p>v0.1 草案 · 2026-05-25 · 作者 marx</p>
+    <p>配套 Markdown 草稿:<code style="background:rgba(255,255,255,0.1);color:#A5B4FC">20_Members/marx/Drafts/团队 lessons 运营 checklist-草稿.md</code></p>
+    <p style="margin-top: 16px; opacity: 0.7;">本页可在浏览器中演示,也可直接 Cmd/Ctrl + P 打印为 PDF</p>
+  </div>
+</footer>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      primaryColor: '#EDE9FE',
+      primaryBorderColor: '#7C3AED',
+      primaryTextColor: '#1F2937',
+      lineColor: '#6B7280',
+      secondaryColor: '#FEF3C7',
+      tertiaryColor: '#D1FAE5'
+    },
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+    sequence: { useMaxWidth: true, mirrorActors: false },
+    gantt: { useMaxWidth: true, fontSize: 12 },
+    mindmap: { useMaxWidth: true }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779689323305-yy0jaaoht",
+  "providerId": "claude",
+  "title": "解释团队方法论上传协作流程",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779689323306,
+  "updatedAt": 1779690824084,
+  "lastResponseAt": 1779690360131,
+  "sessionId": "31d2102e-2e9c-4413-b7d6-439eba66489b",
+  "providerState": {
+    "providerSessionId": "31d2102e-2e9c-4413-b7d6-439eba66489b"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 793,
+    "cacheReadInputTokens": 107429,
+    "contextWindow": 1000000,
+    "contextTokens": 108223,
+    "percentage": 11,
+    "contextWindowIsAuthoritative": true
+  }
+}
