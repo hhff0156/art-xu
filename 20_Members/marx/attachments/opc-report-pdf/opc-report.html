@@ -397,6 +397,334 @@ h2 + p { margin-top: 5mm; }
   }
 }
 
+/* ============================================================
+ * 15. 封面页 cover-page(独立第一页,无页眉页脚)
+ * ============================================================ */
+.cover-page {
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  height: 232mm;            /* 留 15mm 余地避免溢出 */
+  max-height: 232mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.cover-page .cover-top {
+  border-top: 3pt double var(--c-accent);
+  border-bottom: 1pt solid var(--c-accent);
+  padding: 4mm 0;
+}
+
+.cover-page .cover-top {
+  width: 100%;
+}
+
+.cover-page .cover-classification {
+  font-family: var(--ff-sans);
+  font-size: 13pt;
+  font-weight: 600;
+  letter-spacing: 10pt;
+  color: var(--c-accent);
+  margin: 0;
+}
+
+.cover-page .cover-org {
+  font-family: var(--ff-sans);
+  font-size: 10pt;
+  color: var(--c-muted);
+  letter-spacing: 3pt;
+  margin: 1.5mm 0 0 0;
+}
+
+.cover-page .cover-title-block {
+  margin: 3mm 0 2mm 0;
+  max-width: 165mm;
+}
+
+.cover-page .cover-title {
+  font-family: var(--ff-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--c-accent);
+  line-height: 1.5;
+  letter-spacing: 1pt;
+  margin: 0 auto;
+  max-width: 165mm;
+  padding: 0;
+  border: none;
+}
+
+.cover-page .cover-title::before,
+.cover-page .cover-title::after { display: none; }
+
+.cover-page .cover-subtitle {
+  font-family: var(--ff-sans);
+  font-size: 11pt;
+  font-weight: 400;
+  color: var(--c-muted);
+  margin: 3mm auto 0 auto;
+  letter-spacing: 0.5pt;
+  max-width: 150mm;
+}
+
+.cover-page .cover-figure {
+  margin: 1mm auto;
+  max-width: 95mm;
+  border: 1.5pt solid var(--c-accent);
+  border-radius: 3pt;
+  overflow: hidden;
+  box-shadow: 0 3pt 14pt rgba(26,77,92,0.22);
+  background: #fff;
+  padding: 0;
+}
+
+.cover-page .cover-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72mm;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+}
+
+.cover-page .cover-meta {
+  font-family: var(--ff-serif);
+  font-size: 12pt;
+  color: var(--c-text);
+  line-height: 1.85;
+  margin: 2mm 0;
+  width: 100%;
+}
+
+.cover-page .cover-meta .meta-row {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6mm;
+  margin: 0.5mm 0;
+}
+
+.cover-page .cover-meta .meta-label {
+  font-family: var(--ff-sans);
+  color: var(--c-muted);
+  letter-spacing: 2pt;
+  min-width: 26mm;
+  text-align: right;
+}
+
+.cover-page .cover-meta .meta-value {
+  font-weight: 600;
+  color: var(--c-text);
+  text-align: left;
+  min-width: 60mm;
+}
+
+.cover-page .cover-bottom {
+  width: 100%;
+  border-top: 1pt solid var(--c-accent);
+  border-bottom: 3pt double var(--c-accent);
+  padding: 3mm 0 4mm 0;
+  font-family: var(--ff-sans);
+  font-size: 11pt;
+  color: var(--c-accent);
+  letter-spacing: 3pt;
+}
+
+.cover-page .cover-bottom .cover-confidential {
+  font-size: 9pt;
+  color: #b8331a;
+  letter-spacing: 1.5pt;
+  margin-top: 1mm;
+  font-weight: 600;
+}
+
+/* ============================================================
+ * 16. 目录页 toc-page(独立第二页)
+ * ============================================================ */
+.toc-page {
+  page-break-after: always;
+  break-after: always;
+  padding-top: 4mm;
+}
+
+.toc-page .toc-title {
+  font-family: var(--ff-sans);
+  font-size: 24pt;
+  font-weight: 700;
+  text-align: center;
+  color: var(--c-accent);
+  letter-spacing: 8pt;
+  margin: 0 0 4mm 0;
+  padding-bottom: 4mm;
+  border-bottom: 2pt solid var(--c-accent);
+}
+
+.toc-page .toc-subtitle {
+  font-family: var(--ff-sans);
+  text-align: center;
+  font-size: 11pt;
+  color: var(--c-muted);
+  margin-bottom: 8mm;
+  letter-spacing: 1pt;
+}
+
+.toc-page .toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--ff-serif);
+}
+
+.toc-page .toc-list > li {
+  display: flex;
+  align-items: baseline;
+  margin: 3.5mm 0;
+  font-size: 13.5pt;
+  line-height: 1.6;
+}
+
+.toc-page .toc-list .toc-num {
+  font-family: var(--ff-sans);
+  font-weight: 700;
+  color: var(--c-accent);
+  min-width: 14mm;
+  letter-spacing: 0.5pt;
+}
+
+.toc-page .toc-list .toc-text {
+  flex: 1;
+  color: var(--c-text);
+  border-bottom: 0.5pt dotted #b8b8b8;
+  padding-bottom: 1mm;
+  margin: 0 2mm;
+}
+
+.toc-page .toc-list .toc-page-num {
+  font-family: var(--ff-sans);
+  color: var(--c-muted);
+  font-size: 12pt;
+  min-width: 12mm;
+  text-align: right;
+}
+
+.toc-page .toc-list .toc-appendix .toc-num {
+  font-size: 12pt;
+  color: #8a5a10;
+}
+
+/* ============================================================
+ * 17. 图片统一框架(深青边 + 阴影 + 圆角 + 类型标签)
+ * ============================================================ */
+figure.figure {
+  background: #fafbfb;
+  border: 0.75pt solid var(--c-border);
+  border-top: 3pt solid var(--c-accent);
+  border-radius: 3pt;
+  padding: 4mm 4mm 3mm 4mm;
+  box-shadow: 0 1.5pt 6pt rgba(26,77,92,0.10);
+}
+
+figure.figure img {
+  box-shadow: 0 0.5pt 3pt rgba(0,0,0,0.10);
+  border-radius: 2pt;
+  border: 0.25pt solid #e3e3e3;
+}
+
+figure.figure figcaption {
+  border-top: 0.5pt dotted var(--c-border);
+  padding-top: 2mm;
+  margin-top: 3mm;
+}
+
+/* 按 data-type(由 build 脚本根据 src 注入)区分图片类别 */
+figure.figure[data-type] figcaption::before {
+  display: inline-block;
+  font-family: var(--ff-sans);
+  font-size: 9.5pt;
+  font-weight: 700;
+  padding: 0.5mm 2mm;
+  margin-right: 3mm;
+  border-radius: 1pt;
+  letter-spacing: 1pt;
+  vertical-align: 1pt;
+}
+
+figure.figure[data-type="concept"] figcaption::before    { content: "概念图"; background: var(--c-accent); color: #fff; }
+figure.figure[data-type="screenshot"] figcaption::before { content: "实景"; background: #2e6b3c; color: #fff; }
+figure.figure[data-type="poster"] figcaption::before     { content: "实证"; background: #b8331a; color: #fff; }
+figure.figure[data-type="strategy"] figcaption::before   { content: "战略图"; background: #8a5a10; color: #fff; }
+figure.figure[data-type="ip"] figcaption::before         { content: "IP 资产"; background: #5a4a8a; color: #fff; }
+figure.figure[data-type="ecosystem"] figcaption::before  { content: "生态图"; background: #1a5c4d; color: #fff; }
+figure.figure[data-type="workflow"] figcaption::before   { content: "工作流"; background: #5a6b1a; color: #fff; }
+
+/* ============================================================
+ * 18. 多图网格 image-grid(由 build 脚本根据 HTML 注释包装)
+ * ============================================================ */
+.image-grid {
+  display: grid;
+  gap: 4mm;
+  margin: 5mm 0 6mm 0;
+  page-break-inside: avoid;
+}
+
+.image-grid.grid-2 { grid-template-columns: 1fr 1fr; }
+.image-grid.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.image-grid.grid-4 { grid-template-columns: 1fr 1fr; }   /* 4 图 2x2 排 */
+
+.image-grid figure.figure {
+  margin: 0;
+  padding: 3mm;
+  max-width: none;
+}
+
+.image-grid figure.figure img {
+  max-height: 70mm;
+  width: 100%;
+  object-fit: cover;
+}
+
+.image-grid figure.figure figcaption {
+  font-size: 9.5pt;
+  margin-top: 2mm;
+  padding-top: 1.5mm;
+  line-height: 1.4;
+}
+
+.image-grid figure.figure[data-type] figcaption::before {
+  font-size: 8pt;
+  padding: 0.3mm 1.5mm;
+  margin-right: 2mm;
+}
+
+/* image-grid 之前可选标题 */
+.image-grid-title {
+  font-family: var(--ff-sans);
+  font-size: 12pt;
+  font-weight: 600;
+  color: var(--c-accent);
+  margin: 6mm 0 2mm 0;
+  padding-left: 3mm;
+  border-left: 3pt solid var(--c-accent);
+  letter-spacing: 0.5pt;
+}
+
+/* ============================================================
+ * 19. 章节页眉编号(可选,通过 H2 ::before 实现自动编号视觉)
+ * H2 已经是深底块,这里不再加 ::before,避免视觉混乱
+ * ============================================================ */
+
 </style>
 </head>
 <body id="top">
@@ -404,6 +732,41 @@ h2 + p { margin-top: 5mm; }
   <div class="brand">📚 浙创中心 AI 电影工业 OPC 社区运营建设方案</div>
 </header>
 <main class="content content-merged">
+<section class="cover-page">
+  <div class="cover-top">
+    <div class="cover-classification">公 文 请 示 报 告</div>
+    <div class="cover-org">宁波十万光年文创有限公司</div>
+  </div>
+
+  <div class="cover-title-block">
+    <div class="cover-title">关于由宁波十万光年文创有限公司承接浙创中心 AI 电影工业 OPC 社区运营的请示报告</div>
+    <p class="cover-subtitle">— 人才集团核心使命("培育和服务人才创新创业")在 AI 时代的延伸落地建议 —</p>
+  </div>
+
+  <figure class="cover-figure">
+    <img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-cover-20260526.png" alt="封面">
+  </figure>
+
+  <div class="cover-meta">
+    <div class="meta-row"><span class="meta-label">呈　送</span><span class="meta-value">东创公司(人才集团)领导</span></div>
+    <div class="meta-row"><span class="meta-label">呈报单位</span><span class="meta-value">宁波十万光年文创有限公司</span></div>
+    <div class="meta-row"><span class="meta-label">呈报日期</span><span class="meta-value">二〇二六年五月</span></div>
+  </div>
+
+  <div class="cover-bottom">
+    二 〇 二 六 · 五
+    <div class="cover-confidential">内 部 资 料 · 请 妥 善 保 管</div>
+  </div>
+</section>
+
+<section class="toc-page">
+  <div class="toc-title">目　　录</div>
+  <p class="toc-subtitle">— 正文 11 章 · 附录 3 项 —</p>
+  <ol class="toc-list">
+    <li class="toc-item"><span class="toc-num">一、</span><span class="toc-text">项目背景与缘起</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">二、</span><span class="toc-text">宁波市场现状分析(可行性论证之一)</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">三、</span><span class="toc-text">痛点与堵点分析(可行性论证之二)</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">四、</span><span class="toc-text">市场机会与窗口期(可行性论证之三)</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">五、</span><span class="toc-text">运营模式建议</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">六、</span><span class="toc-text">宁波十万光年基本情况与战略蓝图</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">七、</span><span class="toc-text">宁波十万光年承接运营的核心优势</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">八、</span><span class="toc-text">运营实施方案(纲要)</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">九、</span><span class="toc-text">预期成效与里程碑</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">十、</span><span class="toc-text">风险评估与对策</span><span class="toc-page-num"></span></li><li class="toc-item"><span class="toc-num">十一、</span><span class="toc-text">请示事项</span><span class="toc-page-num"></span></li><li class="toc-item toc-appendix"><span class="toc-num">附录 A</span><span class="toc-text">AI Native 企业升级计划课程概览(32 门)</span><span class="toc-page-num"></span></li><li class="toc-item toc-appendix"><span class="toc-num">附录 B</span><span class="toc-text">AI 电影专业训练营课程概览(26 门)</span><span class="toc-page-num"></span></li><li class="toc-item toc-appendix"><span class="toc-num">附件</span><span class="toc-text">清单</span><span class="toc-page-num"></span></li>
+  </ol>
+</section>
+
 <h1 class="doc-title">浙创中心 AI 电影工业 OPC 社区运营建设方案</h1>
 <nav class="toc" aria-label="目录"><div class="toc-head">📑 目录</div><ol class="toc-list"><li><a href="#sec-opc-report">浙创中心 AI 电影工业 OPC 社区运营建设方案</a></li></ol></nav>
 <section class="doc-section" id="sec-opc-report"><header class="section-head"><div class="section-index">01 / 01</div><h2 class="section-title">浙创中心 AI 电影工业 OPC 社区运营建设方案</h2><p class="section-source">📄 <code>20_Members/marx/Drafts/浙创中心 AI 电影工业 OPC 社区运营建设方案-公文请示版.md</code></p></header><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>关于由宁波十万光年文创有限公司承接浙创中心 AI 电影工业 OPC 社区运营的请示报告</td></tr><tr><th>created</th><td>2026-05-26</td></tr><tr><th>author</th><td>marx</td></tr><tr><th>tags</th><td><span class="tag">运营规划</span> <span class="tag">OPC</span> <span class="tag">浙创中心</span> <span class="tag">宁波</span> <span class="tag">AI电影</span> <span class="tag">社区建设</span> <span class="tag">公文</span> <span class="tag">请示报告</span></td></tr><tr><th>aliases</th><td><span class="tag">浙创中心 OPC 公文版</span> <span class="tag">OPC 运营请示</span></td></tr><tr><th>status</th><td>draft</td></tr><tr><th>version</th><td>V2.0-公文版</td></tr><tr><th>companion</th><td>[[20_Members/marx/Drafts/浙创中心 AI 电影工业 OPC 社区运营建设方案.md]]</td></tr></table></details><h1 id="关于由宁波十万光年文创有限公司承接浙创中心-AI-电影工业-OPC-社区运营的请示报告">关于由宁波十万光年文创有限公司承接浙创中心 AI 电影工业 OPC 社区运营的请示报告</h1>
@@ -429,21 +792,21 @@ h2 + p { margin-top: 5mm; }
 <td>人才集团核心使命("培育和服务人才创新创业")在 AI 时代的延伸落地建议</td>
 </tr>
 </tbody></table>
-<p><figure class="figure"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-cover-20260526.png" alt="浙创中心 OPC 社区 · 公文请示版封面" loading="lazy"><figcaption>浙创中心 OPC 社区 · 公文请示版封面</figcaption></figure></p>
+<figure class="figure" data-type="concept"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-cover-20260526.png" alt="浙创中心 OPC 社区 · 公文请示版封面" loading="lazy"><figcaption>浙创中心 OPC 社区 · 公文请示版封面</figcaption></figure>
 <hr>
 <div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>报告摘要</div><div class="callout-body"><p>东创公司作为人才集团旗下平台,核心使命是<strong>培育和服务人才创新创业</strong>。OPC(人工智能协同型一人公司)恰是 AI 时代人才创业的最小、最典型形态——<strong>承接 OPC 社区运营,本质是人才集团核心使命在新一代创业形态上的延伸落地</strong>。</p>
 <p>浙创中心拟申报省级 OPC 社区,享受甬政办发〔2026〕7 号文政策红利(千帆型最高 100 万、旗舰型最高 200 万运营补助)。本报告就<strong>由东创公司提供物理空间、基础服务与人才政策对接保障,由宁波十万光年文创有限公司(以下简称"我司")承接 OPC 社区全部专业运营事项</strong>这一合作模式,正式向集团领导请示。</p>
 <p>报告以宁波青年人才创业生态、市场痛点与可行性分析为依据,论证我司具备<strong>人才创业全周期服务能力</strong>、订单资源、高校生态与项目实证,<strong>恳请集团领导批准上述合作模式并授权双方签署正式合作协议</strong>,共同把浙创中心打造为人才集团旗下"AI 时代人才创业孵化"的旗舰社区。</p></div></div>
 <hr>
 <h2 id="一-项目背景与缘起">一、项目背景与缘起</h2>
-<p><figure class="figure"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-vision-20260526.png" alt="人才创业愿景:从传统创业到 AI 时代 OPC 新形态" loading="lazy"><figcaption>人才创业愿景:从传统创业到 AI 时代 OPC 新形态</figcaption></figure></p>
+<figure class="figure" data-type="concept"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-vision-20260526.png" alt="人才创业愿景:从传统创业到 AI 时代 OPC 新形态" loading="lazy"><figcaption>人才创业愿景:从传统创业到 AI 时代 OPC 新形态</figcaption></figure>
 <p>(一)<strong>OPC 是 AI 时代人才创业的最小、最典型形态,与人才集团核心使命天然契合。</strong> 东创公司作为人才集团旗下平台,核心使命是<strong>培育和服务人才创新创业</strong>。AI 时代,创业形态正在发生根本性变化:从"团队+融资"的传统创业,转向"一人+AI 工具栈"的协同型创业(One Person Company,简称 OPC)。这一新形态降低了创业门槛、缩短了启动周期、特别适合高校毕业生与青年创作者起步——<strong>OPC 社区运营,本质上是人才集团"人才创新创业培育"核心使命在新一代创业形态上的延伸落地</strong>,是人才集团必须抓住的战略入口。</p>
 <p>(二)<strong>国家与省级政策窗口已经打开,为人才创业培育提供前所未有的资金与政策红利。</strong> 国家十五五规划把科技创新与新质生产力列为战略核心;浙江省率先布局 OPC 试点,首批社区已揭牌运行;宁波市以甬政办发〔2026〕7 号文落实空间、算力、数据、人才、资本、监管、服务七维支持,市经信局已发布 CARES 五维绩效评估实施细则。<strong>人才集团若以浙创中心承接首批 OPC 社区,不仅可获百万级运营补助,更可借此抢占"AI 时代人才创业孵化"标准制定权</strong>。</p>
 <p>(三)<strong>浙创中心具备承接 OPC 社区的物理与政策基础,但需要专业运营方补足"AI+内容"能力短板。</strong> 浙创中心由东创公司管理,空间载体、人才政策对接、人才身份认定等人才集团核心服务体系均已成熟,但 CARES 评估对"内容+AI"专业运营能力要求极高——<strong>单纯依靠物业型空间运营,既难以达到优秀级评分,亦难以兑现"培育人才创新创业"的实质性成果</strong>。</p>
 <p>(四)<strong>我司主动请缨承接专业运营事项,与东创公司人才集团使命形成互补共赢。</strong> 我司具备 AI 电影工业全栈能力、本地企业订单资源、宁波 18 所高校生态网络以及完整的青年创作者孵化体系,愿主动承接 OPC 社区除物理空间与人才政策对接以外的全部专业运营事项。<strong>双方分工的本质是:东创公司继续承担人才集团赋予的"人才政策与身份服务"核心职能,我司补足"AI 创业能力与商业转化"专业职能</strong>——共同构成完整的人才创业孵化闭环,助力浙创中心成为人才集团旗下"AI 时代人才创业"旗舰社区。</p>
 <hr>
 <h2 id="二-宁波市场现状分析-可行性论证之一">二、宁波市场现状分析(可行性论证之一)</h2>
-<p><figure class="figure"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-ningbo-20260526.png" alt="宁波港口与制造业:从传统帆船到现代集装箱、从工业制造到 AI 内容生产" loading="lazy"><figcaption>宁波港口与制造业:从传统帆船到现代集装箱、从工业制造到 AI 内容生产</figcaption></figure></p>
+<figure class="figure" data-type="concept"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-ningbo-20260526.png" alt="宁波港口与制造业:从传统帆船到现代集装箱、从工业制造到 AI 内容生产" loading="lazy"><figcaption>宁波港口与制造业:从传统帆船到现代集装箱、从工业制造到 AI 内容生产</figcaption></figure>
 <h3 id="一-宁波市场基本面">(一)宁波市场基本面</h3>
 <table class="md-table">
 <thead><tr>
@@ -562,7 +925,7 @@ h2 + p { margin-top: 5mm; }
 <p><strong>五大窗口同时打开,错过即错失三至五年。</strong> 这是我司主动请缨承接运营的核心理由。</p>
 <hr>
 <h2 id="五-运营模式建议">五、运营模式建议</h2>
-<p><figure class="figure"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-partnership-20260526.png" alt="东创与十万光年合作架构:物理空间与基础服务 + AI 专业运营,双印交合、联袂共建" loading="lazy"><figcaption>东创与十万光年合作架构:物理空间与基础服务 + AI 专业运营,双印交合、联袂共建</figcaption></figure></p>
+<figure class="figure" data-type="concept"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-partnership-20260526.png" alt="东创与十万光年合作架构:物理空间与基础服务 + AI 专业运营,双印交合、联袂共建" loading="lazy"><figcaption>东创与十万光年合作架构:物理空间与基础服务 + AI 专业运营,双印交合、联袂共建</figcaption></figure>
 <h3 id="一-合作架构总览">(一)合作架构总览</h3>
 <pre><code>┌───────────────────────────────────────────────────────────────┐
 │                浙创中心 AI 电影工业 OPC 社区                    │
@@ -824,9 +1187,10 @@ h2 + p { margin-top: 5mm; }
 </tbody></table>
 <p><strong>核心公式</strong>:成熟 IP / 原创 IP / 空间 IP × AIGC 短剧化生产 × 欧盟合规结构 × B 端平台与文旅场景 = <strong>可复制的内容资产组合</strong>。</p>
 <p><strong>对东创公司(人才集团)的战略意义</strong>:浙创中心 OPC 社区不只是一个本地孵化器,它<strong>位于一家正在构建跨境内容资产组合的科技文化企业的战略核心位置</strong>——这意味着社区创业者天然享有十万光年三站联动的全部资源溢出,<strong>这是任何纯本地运营方都无法提供的稀缺价值</strong>。</p>
+<figure class="figure" data-type="strategy"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/three-station-overview-20260525.png" alt="十万光年三站联动战略全景图:宁波 OPC 旗舰社区(国内) → 公司业务模型升级(中段) → HTJC 欧盟跨境平台(海外)" loading="lazy"><figcaption>十万光年三站联动战略全景图:宁波 OPC 旗舰社区(国内) → 公司业务模型升级(中段) → HTJC 欧盟跨境平台(海外)</figcaption></figure>
 <hr>
 <h2 id="七-宁波十万光年承接运营的核心优势">七、宁波十万光年承接运营的核心优势</h2>
-<p><figure class="figure"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-capability-20260526.png" alt="十万光年核心能力:AI 电影工业 + 内容资产平台双驱动,从水墨传统到数字未来" loading="lazy"><figcaption>十万光年核心能力:AI 电影工业 + 内容资产平台双驱动,从水墨传统到数字未来</figcaption></figure></p>
+<figure class="figure" data-type="concept"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-capability-20260526.png" alt="十万光年核心能力:AI 电影工业 + 内容资产平台双驱动,从水墨传统到数字未来" loading="lazy"><figcaption>十万光年核心能力:AI 电影工业 + 内容资产平台双驱动,从水墨传统到数字未来</figcaption></figure>
 <h3 id="一-人才创业全周期服务能力-直接对接人才集团使命">(一)人才创业全周期服务能力(直接对接人才集团使命)</h3>
 <p>我司具备<strong>从在校大学生到成熟创业者的人才创业全生命周期服务能力</strong>,完整覆盖人才集团"培育和服务人才创新创业"的核心使命:</p>
 <table class="md-table">
@@ -864,6 +1228,7 @@ h2 + p { margin-top: 5mm; }
 <p><strong>这一全周期服务能力是其他任何运营方都不具备的稀缺资产</strong>——它把人才集团的使命兑现从"政策与身份"延伸到"能力与商业",形成完整闭环。</p>
 <h3 id="二-AI-电影工业能力-全栈交付">(二)AI 电影工业能力(全栈交付)</h3>
 <p>我司是宁波本地少数<strong>具备 AI 电影完整工业级交付能力</strong>的专业机构,自研工作台 Copy Writer(剧本/文案)+ Image Generator(分镜/视觉)+ Video Studio(成片/合成)三栏一体,支持 GPT-Image-2、Doubao-Seedance-2.0 等多模型,覆盖多比例、多分辨率、首尾帧控制、音频水印等专业能力。AIGC 影视生产 pipeline 六阶段(创作策划 → 剧本撰写 → Prompt 工程 → AI 视频生成 → 后期合成 → 商用交付)全流程可控。</p>
+<figure class="figure" data-type="screenshot"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/screenshot-platform-3panel-20260525.jpg" alt="十万光年自研 AI 电影工作台·三栏一体真实截图(Copy Writer + Image Generator + Video Studio)" loading="lazy"><figcaption>十万光年自研 AI 电影工作台·三栏一体真实截图(Copy Writer + Image Generator + Video Studio)</figcaption></figure>
 <h3 id="三-宁波本地商业资源-为人才创业输送真实订单">(三)宁波本地商业资源(为人才创业输送真实订单)</h3>
 <p>长期服务雅戈尔、博洋、奥克斯、富邦、江山万里、中哲等本地龙头企业,<strong>鄞州留创会、侨商商会会员单位</strong>自然渠道,具备将订单池规模化导入 OPC 社区的现成通路——<strong>这是把人才创业从"政策孵化"推向"市场化生存"的关键资产</strong>,也是任何外地运营方都不具备的稀缺资源。</p>
 <h3 id="四-高校生态网络-种子人才直接供给">(四)高校生态网络(种子人才直接供给)</h3>
@@ -892,17 +1257,27 @@ h2 + p { margin-top: 5mm; }
 </tr>
 </tbody></table>
 <p>三层资产池为青年 OPC 创业者提供<strong>完整的题材选型与改编空间</strong>,避免重复造轮子,<strong>大幅降低人才创业的题材选型成本与启动周期</strong>。</p>
+<p><div class="image-grid grid-3">
+<figure class="figure" data-type="ip"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/ip-original-galaxy-idb-20260525.png" alt="第一层·原创 IP:银河遗纪(科幻史诗)+ IDB(悬疑档案)" loading="lazy"><figcaption>第一层·原创 IP:银河遗纪(科幻史诗)+ IDB(悬疑档案)</figcaption></figure> <figure class="figure" data-type="ip"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/ip-china-heritage-20260525.png" alt="第二层·中国成熟文化 IP:山海经/神话/非遗/历史人物/地方文化" loading="lazy"><figcaption>第二层·中国成熟文化 IP:山海经/神话/非遗/历史人物/地方文化</figcaption></figure> <figure class="figure" data-type="ip"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/ip-europe-local-20260525.png" alt="第三层·欧洲本地 IP:法/德/意/西本地文学传说" loading="lazy"><figcaption>第三层·欧洲本地 IP:法/德/意/西本地文学传说</figcaption></figure>
+</div></p>
 <h3 id="六-项目实证-青年创业者可直接协同的标杆">(六)项目实证(青年创业者可直接协同的标杆)</h3>
 <p>内部 Projects 控制台<strong>六个孵化中项目并行推进</strong>:孤城戌、精卫、沧海、忒修斯、赛博武侠、无启乱,已交付孤城戌、无启乱、忒修斯、三日囚四张商业级电影海报与样片物料。<strong>OPC 创业者入孵即可参与协同共创</strong>,边干边学,而不是从零起步——<strong>显著提高人才创业成功率</strong>。</p>
+<figure class="figure" data-type="screenshot"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/screenshot-projects-board-20260525.png" alt="十万光年内部 Projects 控制台:6 个孵化中项目并行推进的实景截图" loading="lazy"><figcaption>十万光年内部 Projects 控制台:6 个孵化中项目并行推进的实景截图</figcaption></figure>
+<p><div class="image-grid grid-4">
+<figure class="figure" data-type="poster"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/poster-gucheng-shu-20260525.jpg" alt="孤城戌 THE LAST STRONGHOLD · 古风军事家国" loading="lazy"><figcaption>孤城戌 THE LAST STRONGHOLD · 古风军事家国</figcaption></figure> <figure class="figure" data-type="poster"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/poster-wuqiluan-20260525.jpg" alt="无启乱 WUQIRUAN · 武侠水墨个体江湖" loading="lazy"><figcaption>无启乱 WUQIRUAN · 武侠水墨个体江湖</figcaption></figure> <figure class="figure" data-type="poster"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/poster-theseus-20260525.jpg" alt="忒修斯 THESEUS · 西方史诗女性骑士" loading="lazy"><figcaption>忒修斯 THESEUS · 西方史诗女性骑士</figcaption></figure> <figure class="figure" data-type="poster"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/poster-undercurrent-20260525.jpg" alt="三日囚 UNDERCURRENT · 现代悬疑档案叙事" loading="lazy"><figcaption>三日囚 UNDERCURRENT · 现代悬疑档案叙事</figcaption></figure>
+</div></p>
 <h3 id="七-三十二门课程体系-人才能力培育基础设施">(七)三十二门课程体系(人才能力培育基础设施)</h3>
 <p>十万学院 32 门课程矩阵覆盖底层认知、Agent 智能体范式、AI Coding 工程化交付三大模块,<strong>已具备企业高管认知建设、技术团队能力升级、入孵 OPC 创业者训练</strong>三类场景的成熟课程供给,可直接迁移至 OPC 社区作为人才创业的基础能力培训资源。</p>
+<figure class="figure" data-type="screenshot"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/screenshot-ai-course-bubble-20260525.jpg" alt="十万学院 32 门 AI Native 课程矩阵气泡图(详见附录 A 完整清单)" loading="lazy"><figcaption>十万学院 32 门 AI Native 课程矩阵气泡图(详见附录 A 完整清单)</figcaption></figure>
 <h3 id="八-技术平台与公共-Agent-矩阵-人才服务数字底座">(八)技术平台与公共 Agent 矩阵(人才服务数字底座)</h3>
 <p>已研发产业培育大模型 + 五大公共 Agent(社区管理/法务咨询/一键软著/一键域名/人事招募),可直接服务于 OPC 社区的入驻管理、健康度评分、CARES 报表生成、政策与法务一站式问答——<strong>为东创公司人才服务提供数字化抓手</strong>,显著降低人才创业孵化的运营与申报成本。</p>
+<figure class="figure" data-type="workflow"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/hypermodal-workflow-graph-20260525.png" alt="十万光年超模态工作流能力图谱:1000+ 节点高密度连通,跨模态融合可调度" loading="lazy"><figcaption>十万光年超模态工作流能力图谱:1000+ 节点高密度连通,跨模态融合可调度</figcaption></figure>
 <h3 id="九-差异化定位-为人才集团抢占赛道空白">(九)差异化定位(为人才集团抢占赛道空白)</h3>
 <p>我司聚焦 <strong>AI 电影级内容</strong>(叙事感+品牌感+商业感三位一体),对标外贸出海与高端品牌内容需求,<strong>与杭州的电商内容集群、上海的影视短视频集群形成清晰差异化</strong>,主打"宁波制造业+外贸+文旅"专属赛道——<strong>为人才集团抢占"AI 时代人才创业孵化"细分领域的标准制定权</strong>。</p>
 <div class="callout callout-tip"><div class="callout-title"><span class="callout-icon"></span>一句话总结我司优势</div><div class="callout-body"><p><strong>人才创业全周期服务 + AI 电影能力 + 本地订单 + 高校生态 + 三层 IP + 项目实证 + 课程体系 + 技术平台 + 清晰差异化</strong>——九项资源同时具备,均已落地、非纸面承诺。其中<strong>人才创业全周期服务能力直接对接人才集团核心使命</strong>,这是承接浙创中心 OPC 社区运营<strong>唯一无需重新组建、且与人才集团使命高度契合的现成方案</strong>。</p></div></div>
 <hr>
 <h2 id="八-运营实施方案-纲要">八、运营实施方案(纲要)</h2>
+<figure class="figure" data-type="ecosystem"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-ecosystem-compound-20260525.png" alt="浙创中心 OPC 社区运营生态总图:四大支柱协同、订单池与人才生态双轮驱动" loading="lazy"><figcaption>浙创中心 OPC 社区运营生态总图:四大支柱协同、订单池与人才生态双轮驱动</figcaption></figure>
 <h3 id="一-社区四大支柱">(一)社区四大支柱</h3>
 <pre><code>政策对接(东创公司)    专业运营(十万光年)
        ↓                    ↓
@@ -946,6 +1321,7 @@ h2 + p { margin-top: 5mm; }
 <p>活跃度 / 订单转化 / 作品产出 / 政策合规 / 社区贡献 / 客户满意度 六维评估。<strong>连续两季度低于基准退出物理工位,转线上会员,候补名单递补入孵</strong>,确保社区活力。</p>
 <h3 id="五-AI-Native-企业升级闭环-订单池培育">(五)AI Native 企业升级闭环(订单池培育)</h3>
 <p>六步闭环:<strong>企业 AI 通识培训 → 业务场景诊断 → 流程导入 → 专属工作流搭建 → 项目转化为 OPC 订单 → 案例沉淀</strong>——既培育本地企业 AI 转型,又为社区持续导入真实商业场景。</p>
+<figure class="figure" data-type="ecosystem"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/cycle-enterprise-20260525.png" alt="AI Native 企业升级计划六步闭环:从培训到案例沉淀,既培育企业又为 OPC 持续导入订单" loading="lazy"><figcaption>AI Native 企业升级计划六步闭环:从培训到案例沉淀,既培育企业又为 OPC 持续导入订单</figcaption></figure>
 <h3 id="六-高校合作与赛事系列化">(六)高校合作与赛事系列化</h3>
 <table class="md-table">
 <thead><tr>
@@ -1010,7 +1386,7 @@ h2 + p { margin-top: 5mm; }
 <blockquote><p>完整实施细节请见<strong>附件:《浙创中心 AI 电影工业 OPC 社区运营建设方案 V1.1》</strong>。</p></blockquote>
 <hr>
 <h2 id="九-预期成效与里程碑">九、预期成效与里程碑</h2>
-<p><figure class="figure"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-milestone-20260526.png" alt="三阶段里程碑:千帆型 → 旗舰型 → 华东 AI 内容创作高地,如三峰渐高、金凤腾起" loading="lazy"><figcaption>三阶段里程碑:千帆型 → 旗舰型 → 华东 AI 内容创作高地,如三峰渐高、金凤腾起</figcaption></figure></p>
+<figure class="figure" data-type="concept"><img src="file:///Users/marx13738460375/Documents/Obsidian%20Vault/20_Members/marx/attachments/opc-doc-milestone-20260526.png" alt="三阶段里程碑:千帆型 → 旗舰型 → 华东 AI 内容创作高地,如三峰渐高、金凤腾起" loading="lazy"><figcaption>三阶段里程碑:千帆型 → 旗舰型 → 华东 AI 内容创作高地,如三峰渐高、金凤腾起</figcaption></figure>
 <h3 id="一-三阶段目标">(一)三阶段目标</h3>
 <table class="md-table">
 <thead><tr>

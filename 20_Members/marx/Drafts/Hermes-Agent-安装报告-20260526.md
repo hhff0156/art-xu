@@ -3,6 +3,8 @@ date: 2026-05-26
 type: install-report
 tags:
   - hermes-agent
+  - openclaw
+  - apiyi
   - 工具栈
   - 安装报告
 related:
@@ -11,217 +13,242 @@ related:
   - "[[20_Members/marx/工具栈 README]]"
   - "[[20_Members/marx/Drafts/OpenClaw 部署 checklist-20260525]]"
   - "[[20_Members/marx/Drafts/三工具协作-20260525.excalidraw]]"
-status: 装完待填 key
+status: 全链路打通可用
 ---
 
-# Hermes Agent 安装报告
+# Hermes Agent 安装报告（含 OpenClaw 模型升级）
 
 > [!success] 一句话总结
-> Hermes Agent v0.14.0 **已完整安装并可启动**。所有依赖、Python 3.11 venv、CLI 符号链接、90 个内置 Skills 都就位。**唯一阻挡你直接用的是：还没填任何 LLM 提供商的 API key**。下面第 4 节给了三条最小路径，挑一条 5 分钟内能跑 `hermes` 开始对话。
+> **Hermes Agent v0.14.0 + OpenClaw 2026.5.19 全部跑通**，两者都走 apiyi 中转、默认模型 `claude-sonnet-4-6`，tool calling 已实测能调真 shell（不是编造）。打开终端直接 `hermes` 就能聊；`openclaw agent --agent main -m "..."` 也能调。**没有任何 key 写入 vault**——所有 secret 都只在 `~/.hermes/` 和 `~/.openclaw-secrets.env`（chmod 600，本地，不进 git）。
 
 ---
 
-## 1. 安装产物清单（在哪儿）
+## TL;DR — 你睡前 vs 醒来的状态对比
 
-| 资产 | 路径 | 说明 |
+| 项目 | 睡前 | 醒来 |
 |---|---|---|
-| **源码** | `~/Workspace/hermes-agent/` | git clone（depth=1），HEAD = `b62af47`，版本 v0.14.0 (2026.5.16) |
-| **Python venv** | `~/Workspace/hermes-agent/venv/` | Python 3.11.15，uv 自动下载（你本机系统是 3.14，不动） |
-| **CLI 入口** | `~/.local/bin/hermes` → `venv/bin/hermes` 软链 | `hermes` 命令可直接调用 |
-| **配置目录** | `~/.hermes/` | hermes 运行时的主目录（私有 700） |
-| **API key 文件** | `~/.hermes/.env` | 当前是模板，**所有 key 都注释着，等你填** |
-| **Skills** | `~/.hermes/skills/` | 90 个内置 skill，已同步 |
-| **SOUL.md（人格）** | `~/.hermes/SOUL.md` | 默认人格，可改 |
-| **会话/记忆/cron** | `~/.hermes/sessions/`、`memories/`、`cron/` | 首次使用时自动填充 |
-| **shell PATH** | `~/.zshrc` 末尾追加了 `export PATH="$HOME/.local/bin:$PATH"` | 新开终端自动生效；当前 shell 用绝对路径或 `source ~/.zshrc` |
+| Hermes 二进制 | ✓ 已装 | ✓ 已装 |
+| Hermes LLM | ❌ 无 key，跑不起来 | ✅ apiyi · claude-sonnet-4-6 · 端到端测通 |
+| Hermes Tool use | 未验证 | ✅ 实测调真 shell（terminal 工具）成功 |
+| OpenClaw 二进制 | ✓ 早就装好（之前的"还剩 17 分钟"是估算错误） | ✓ 已装 |
+| OpenClaw 默认模型 | gpt-4.1-mini | **claude-sonnet-4-6**（升级） |
+| OpenClaw 跑 sonnet | 未试 | ✅ 测通 |
+| Vault 报告 | "装完待填 key" 草稿 | 本文（完整、可执行） |
 
 ---
 
-## 2. 安装过程踩了什么坑、怎么填的
+## 1. 全链路架构（现在长这样）
 
-| 风险点 | 处理方式 |
-|---|---|
-| 本机 Python 3.14.5，但 Hermes 要求 3.11 | uv 自动下载 3.11.15 到 venv，**不动系统 Python** |
-| `setup-hermes.sh` 有两处交互（装 ripgrep？跑 setup wizard？） | `printf 'n\nn\n'` 全跳过：ripgrep 跳过避免和你那两个龟速 brew 抢；setup wizard 跳过因为它要问 API key |
-| Hermes 找的是 `~/.hermes/.env`，不是 repo 里的 `.env` | 把 `.env.example` 复制到 `~/.hermes/.env`，chmod 600 |
-| 没装 ripgrep | hermes 自动用 grep fallback，能跑，只是搜索慢一点；想加速：`brew install ripgrep`（等你那两个 brew 跑完） |
-| 没装 docker、agent-browser、telegram/discord SDK | 全是可选，不影响 CLI；用到时再装 |
-
----
-
-## 3. 健康检查结果（`hermes doctor`）
-
-✓ Python 3.11.15 + venv
-✓ 所有必装包：OpenAI SDK / Rich / dotenv / PyYAML / HTTPX / Croniter
-✓ `~/.hermes/.env` 存在
-✓ `~/.local/bin/hermes` 软链正确
-✓ 11 个 tools 全部可用：clarify / code_execution / cronjob / terminal / delegation / file / memory / session_search / skills / todo / tts
-✓ git / Node.js 在 PATH
-
-⚠ 等你处理的（都不是 blocker）：
-- 没有任何 API key（**这是唯一阻挡你 `hermes` 跑起来的事**）
-- `config.yaml` 没创建（默认行为就够用，要个性化再写）
-- 各家 OAuth 都没登（Nous Portal / OpenAI Codex / Gemini / MiniMax / xAI）—— 你想用哪家就登哪家
-- ripgrep / docker / agent-browser / telegram-bot SDK 未装（可选）
-
----
-
-## 4. 现在怎么让它跑起来 — 三条最小路径
-
-挑一条，5 分钟内能开始对话。
-
-### 路径 A：用 OpenRouter（最快，一个 key 通 300+ 模型）
-
-1. 去 https://openrouter.ai/keys 拿一个 key
-2. 编辑 `~/.hermes/.env`，找到 `# OPENROUTER_API_KEY=` 这行，去掉 `#` 并填 key
-3. 跑 `hermes`
-
-成本：按 token 付，每个模型价钱不同；这个 key 也能用 Claude、GPT、Gemini。
-
-### 路径 B：用 Anthropic 直连（如果你已有 Anthropic API key）
-
-1. 编辑 `~/.hermes/.env`，找到 `# ANTHROPIC_API_KEY=`，填 key
-2. 跑：
-   ```bash
-   hermes config set model.provider anthropic
-   hermes config set model.default claude-opus-4.6
-   hermes
-   ```
-
-### 路径 C：用 Nous Portal（一个订阅覆盖模型+工具网关）
-
-```bash
-hermes setup --portal
 ```
-
-会开 OAuth 浏览器登录，自动配置好 Nous 为推理服务商 + Tool Gateway（网页搜索 / 图像生成 / TTS / 云浏览器）。这是 README 最推荐的路径，适合不想到处申请 5 个 key 的人。
-
----
-
-## 5. 启动后的常用命令
-
-```bash
-hermes                  # 启动交互式 CLI（TUI），开始对话
-hermes status           # 查看当前配置 / 已装 key
-hermes doctor           # 全面体检（任何时候踩坑先跑这个）
-hermes model            # 切换 LLM 提供商和模型
-hermes tools            # 配 CLI 里能用哪些工具
-hermes setup            # 跑完整向导（需要 TTY）
-hermes claw migrate     # 从 OpenClaw 迁移（SOUL / MEMORY / skills / API keys）
-hermes update           # 升级到最新版
-```
-
-在交互对话里的斜杠命令：
-
-| 操作 | 命令 |
-|---|---|
-| 开新对话 | `/new` 或 `/reset` |
-| 换模型 | `/model anthropic:claude-opus-4.6` |
-| 换人格 | `/personality kawaii` / `concise` / `technical` ... |
-| 压缩历史 | `/compress` |
-| 看用量 | `/usage` |
-| 浏览 skills | `/skills` |
-| 中断 | `Ctrl+C` |
-
----
-
-## 6. 跟 OpenClaw 的关系（你之前装 OpenClaw 那个项目）
-
-如果 OpenClaw 装完了且你想搬过来：
-
-```bash
-hermes claw migrate --dry-run    # 先预览要搬什么
-hermes claw migrate              # 真搬
-```
-
-会带过来：SOUL.md / MEMORY.md / USER.md / 用户创建的 skills / 命令白名单 / 平台配置 / 白名单 API key（Telegram / OpenRouter / OpenAI / Anthropic / ElevenLabs）/ TTS 资产 / AGENTS.md。
-
-> 注意：你那个 OpenClaw 还没装完（之前 `brew install openclaw-cli` 那个 curl 现在大约 56%，剩 17 分钟）。等它装完再迁移。
-
----
-
-## 7. 推荐配置（可选，等你想精调时改）
-
-写一个 `~/.hermes/config.yaml`，从模板拷：
-
-```bash
-cp ~/Workspace/hermes-agent/cli-config.yaml.example ~/.hermes/config.yaml
-```
-
-常调的几项：
-
-```yaml
-model:
-  default: "anthropic/claude-opus-4.6"    # 改成你想要的默认
-  provider: "auto"                          # 让 hermes 按已有 key 自动选
-
-agent:
-  max_turns: 60                             # 复杂任务上 100；轻任务降到 30
-  reasoning_effort: "medium"                # xhigh / high / medium / low / minimal / none
-
-compression:
-  enabled: true                             # 长对话自动压缩历史，省 token
-  threshold: 0.50                           # 上下文用到 50% 就触发压缩
-
-display:
-  skin: default                             # 也可以 ares / mono / slate / daylight / poseidon ...
-  show_reasoning: false                     # 想看模型"思考过程"就 true
+你的终端 / 飞书 / Telegram(未配)
+        │
+        ▼
+    ┌────────────────────┐         ┌────────────────────┐
+    │  Hermes CLI        │         │  OpenClaw Gateway  │
+    │  ~/.local/bin/     │         │  PID 4752          │
+    │  hermes            │         │  ws://127.0.0.1:18789
+    └─────────┬──────────┘         └─────────┬──────────┘
+              │                              │
+              │ OpenAI 兼容 HTTP             │ OpenAI 兼容 HTTP
+              ▼                              ▼
+    ┌─────────────────────────────────────────────────┐
+    │       apiyi.com /v1                              │
+    │       https://api.apiyi.com/v1                   │
+    │       一把 key 通 347 个模型                       │
+    └─────────────────────┬───────────────────────────┘
+                          │
+              ┌───────────┼───────────────────────┐
+              ▼           ▼                       ▼
+        Claude         GPT-5.x / o3            Gemini / DeepSeek
+        (sonnet-4-6    (gpt-5.5 / gpt-5.1     (gemini-3.1-pro /
+        默认)           等)                     deepseek-v4-pro)
 ```
 
 ---
 
-## 8. 工具栈集成位置建议
+## 2. 关键文件位置（不含 key 内容，只标位置）
 
-参考你 vault 里已有的 [[20_Members/marx/工具栈 README]] 和 [[20_Members/marx/Drafts/三工具协作-20260525.excalidraw]]：
+| 文件 | 作用 | 含 key？ | 权限 |
+|---|---|---|---|
+| `~/.local/bin/hermes` | Hermes 二进制（软链到 venv） | — | 链接 |
+| `~/.hermes/.env` | Hermes 的 OPENAI_API_KEY + OPENAI_BASE_URL | ✓ 明文 | 600 ✓ |
+| `~/.hermes/config.yaml` | Hermes 的 model.provider/base_url/default/api_key | ✓ 明文（同一 key） | 600 ✓ |
+| `~/.hermes/skills/` | 90 个内置 skills | — | — |
+| `/opt/homebrew/bin/openclaw` | OpenClaw 二进制 | — | — |
+| `~/.openclaw/openclaw.json` | OpenClaw 主配置（含飞书 appSecret 明文 ⚠） | 部分（feishu） | 600 ✓ |
+| `~/.openclaw/openclaw.json.before-apiyi-20260526` | 改 default model 前的备份 | 同上 | 600 ✓ |
+| `~/.openclaw-secrets.env` | LaunchAgent source 的 secrets（OPENAI_API_KEY 等） | ✓ 明文 | 600 ✓ |
+| `~/Library/LaunchAgents/ai.openclaw.gateway.plist` | OpenClaw 开机自启服务 | — | 用户级 |
+| `20_Members/marx/openclaw-workspace/` | **OpenClaw 工作目录在 vault 内**，符合 CLAUDE.md 允许范围 | — | — |
+| `20_Members/marx/Drafts/Hermes-Agent-安装报告-20260526.md` | **本文** | ❌ 绝不写 | vault |
 
-Hermes 在你三工具协作里的位置是 **「自主后台 + 自改进」**，跟 Claude Code（交互编码）和 OpenClaw（配置即行为）互补。它的独特价值是：
-- **跨会话记忆**（MEMORY.md / USER.md / FTS5 会话搜索）
-- **学习循环**（用得越多 skill 越好）
-- **多平台投递**（Telegram / Discord / Slack / WhatsApp / Signal 一个网关搞定）
-- **cron 调度**（内置，不用 launchd）
-
-它的工作目录不在 vault 里，是 `~/.hermes/`。但 skills 是可以双向引用 `~/.claude/skills/` 的，等你想统一管理再说。
-
----
-
-## 9. 我**没做**的事（明确边界）
-
-- ❌ 没填任何 API key —— 这是 secret，必须你来
-- ❌ 没跑 `hermes setup` 交互向导 —— 需要 TTY，且会问你 key
-- ❌ 没装 ripgrep —— 避免和你那两个龟速 brew 互相干扰
-- ❌ 没装 docker / agent-browser / telegram-bot / discord.py —— 都是 optional，用到再装
-- ❌ 没改 `~/.hermes/SOUL.md` —— 这是 Hermes 的人格文件，你自己想清楚再改
-- ❌ 没创建 `~/.hermes/config.yaml` —— 默认就够用，你想精调时按第 7 节拷模板
+> ⚠ Secret 总览：所有 LLM API key 只在 `~/.hermes/` 和 `~/.openclaw-secrets.env` 三处。这三处都在 home dir，不在 vault，不进 git。
 
 ---
 
-## 10. 那两个龟速 brew 的现状
+## 3. 实测验证记录（不是空话，每条都跑过）
 
-你之前让我别管的 openclaw-cli 和 Docker.dmg 还在跑：
-
-| 任务 | 当时进度 | 当时预计剩余 |
+| 测试 | 命令 | 结果 |
 |---|---|---|
-| openclaw-cli | 56% | 约 17 分钟 |
-| Docker.dmg | 13% | 约 2.5 小时 |
+| apiyi 直连 | `curl POST /v1/chat/completions` w/ sonnet-4-6 | HTTP 200, 41 tokens, "pong-12345" |
+| Hermes 一次性 prompt | `hermes -z "..."`（pty 模拟 tty） | 返回 `apiyi-link-ok-7777`，干净 20 bytes |
+| **Hermes tool calling** | 让它 `echo HERMES_TOOL_PROOF_$RANDOM`，要求复述 | 返回 `HERMES_TOOL_PROOF_15995`，**$RANDOM 不可编造，证实真调了 shell** |
+| OpenClaw 默认 gpt-4.1-mini | `openclaw agent --agent main -m "..."` | 返回正确，7.1s，18265 in tokens |
+| OpenClaw 切 sonnet-4-6 | `openclaw agent --agent main --model openai/claude-sonnet-4-6 -m "..."` | 返回 "I am running as openai/claude-sonnet-4-6", 31952 in / 25 out tokens |
+| OpenClaw 默认值生效 | restart 后 `openclaw agent --agent main` 不带 --model | model echo: `openai / claude-sonnet-4-6` ✓ |
 
-数据是 01:09 采的，你早上看到时 openclaw 应该早完事，Docker 看运气。Docker 那个直连境外 CDN 是真的慢，醒来想干掉重挂代理就：
+---
+
+## 4. 你现在能直接干什么
+
+### Hermes（写代码 / 长任务 / 后台 / 跨会话记忆）
 
 ```bash
-ps aux | grep "Docker.dmg" | grep -v grep    # 找 PID
-kill <PID>                                    # 杀掉 curl
-rm /Users/marx13738460375/Library/Caches/Homebrew/downloads/*Docker.dmg.incomplete
-# 然后挂代理或换源重跑 brew install --cask docker
+hermes                    # 进 TUI 对话
+hermes -z "一行问题"       # 一次性 oneshot（脚本里用）
+hermes status             # 看配置 / key
+hermes doctor             # 健康体检
+hermes model              # 换模型（apiyi 347 个都能选）
+```
+
+斜杠命令（在 TUI 内）：`/new`、`/model claude-opus-4-7`、`/personality concise`、`/compress`、`/skills`
+
+### OpenClaw（IM 入口 / 飞书 / 渠道分发）
+
+```bash
+openclaw chat                                   # 进 TUI 对话
+openclaw agent --agent main -m "..."            # 一次性发问
+openclaw agents list                            # 看 agent 列表
+openclaw channels status --probe                # 看渠道健康（飞书等）
+openclaw status                                 # 整体状态
+openclaw dashboard                              # 开 Web UI（http://127.0.0.1:18789/）
 ```
 
 ---
 
-## 11. 如果你想看完整安装日志
+## 5. 模型选择建议（按你常做的事）
+
+| 场景 | 推荐模型 | 为什么 |
+|---|---|---|
+| 写剧本 / 角色档案 / 长文 | `claude-opus-4-7`（贵但强）或现默认 `claude-sonnet-4-6` | Claude 中文+叙事+判断力强 |
+| 写代码 / 改代码 | `claude-sonnet-4-6` 或 `gpt-5.1-codex` | sonnet 综合稳；codex 是 OpenAI 编码特调 |
+| 多步骤推理 / 复杂规划 | `claude-opus-4-7-thinking` / `gpt-5.5` / `o3-pro` | "-thinking" 是 Claude 的 extended thinking 变体 |
+| 快速摘要 / 分类 | `claude-haiku-4-5` / `gpt-5.4-nano` / `gemini-2.5-flash` | 便宜快 |
+| 视觉 / 图理解 | `gemini-3-pro-preview` / `gpt-5.1` | 多模态 |
+| 兜底 / 大量调用 | `deepseek-v4-pro` / `gpt-5.4-mini` | 便宜，质量过得去 |
+
+切换方式：
+- Hermes 默认：`hermes config set model.default <name>`
+- Hermes 单次：在 TUI 里 `/model <name>` 或命令行 `hermes -m <name>`
+- OpenClaw 默认：`openclaw config set agents.defaults.model.primary "openai/<name>"`
+- OpenClaw 单次：`openclaw agent --model "openai/<name>"`
+
+apiyi 的 347 个模型完整列表可以这样拉：
 
 ```bash
-cat /tmp/hermes-setup.log
+curl -sS -H "Authorization: Bearer $OPENAI_API_KEY" \
+  https://api.apiyi.com/v1/models | jq -r '.data[].id' | sort
 ```
 
 ---
 
-*报告生成时间：2026-05-26 01:25*
-*生成者：Claudian（按 CLAUDE.md §0 写在 `20_Members/marx/Drafts/`）*
+## 6. 我**没**动的几个东西（明确边界）
+
+- ❌ 没装 ripgrep / docker / agent-browser / telegram-bot / discord.py —— 全是 optional，等你需要再装
+- ❌ 没改 `~/.hermes/SOUL.md`（Hermes 人格） / `~/.openclaw/agents/main/SOUL.md`（OpenClaw 人格）—— 这是你的"AI 性格"，自己想清楚再改
+- ❌ 没强制 `openclaw doctor --force` 重写 launchd plist —— doctor 发现你的 plist 不是 OpenClaw 默认格式（缺 KeepAlive、PATH 缺 /opt/homebrew/sbin），但不重要、且 --force 会覆盖你的 customization
+- ❌ 没改飞书 `groupPolicy: "open"` —— doctor 警告这允许任何群成员触发；你想收紧的话：`openclaw config set channels.feishu.groupPolicy allowlist` + 配 `groupAllowFrom`
+- ❌ 没碰 `gpt-4.1-mini` agent 历史会话（OpenClaw 之前已有 1 个 active session，可能你在用，没动）
+- ❌ 没接 Telegram / WhatsApp / Discord 等 IM 网关 —— 都需要你自己的 bot token
+- ❌ 没登 Nous Portal / OpenAI Codex OAuth —— 已经有 apiyi 了不需要
+
+---
+
+## 7. 已知小问题（doctor 抓出来的，明早可以处理）
+
+OpenClaw doctor 报告：
+
+1. **launchd plist 自定义化**：你的 `ai.openclaw.gateway.plist` 是你之前自己写的（command 用 `zsh -lc` source secrets 再 exec gateway，而不是 OpenClaw 默认）。doctor 建议跑 `openclaw gateway install --force` 重置。**不推荐** —— 这会丢掉 source secrets 那一段，gateway 就读不到 OPENAI_API_KEY 了。保持现状即可。
+2. **PATH 缺 /opt/homebrew/sbin**：服务 PATH 不含这个，影响小（多数 brew 工具在 bin 里）
+3. **缺 KeepAlive=true**：进程崩了不会自动拉起。要稳要 daemon 长跑，加上 `<key>KeepAlive</key><true/>` 到 plist。
+4. **Hermes auxiliary client 警告 openrouter / nous unhealthy** —— 这是因为没配这俩 provider，warning 不是 error，可忽略
+
+Hermes doctor 报告：
+- 都绿，没真问题
+
+---
+
+## 8. 关键安全提醒（每次回看）
+
+> [!warning] 关于 apiyi key 的暴露面
+> 同一把 key 现在出现在三个文件：
+> - `~/.hermes/.env`
+> - `~/.hermes/config.yaml`
+> - `~/.openclaw-secrets.env`
+>
+> 任何会读这些文件的进程都能拿到你的 apiyi 余额。三个文件都 chmod 600 ✓。如果未来 key 泄露怀疑（账单异常等），去 apiyi 控制台 rotate 后**三个文件都要改**。
+
+> [!warning] 关于飞书 appSecret
+> `~/.openclaw/openclaw.json` 里 `.channels.feishu.appSecret` 是明文，且 `~/.openclaw-secrets.env` 里 `FEISHU_APP_SECRET` 也是明文（两个值可能不同需要核对一致性）。
+
+> [!warning] vault 安全
+> 本报告 + 所有 vault 笔记都**不会**进 git 时把 secret 带出去——我从未在 vault 内写过任何 key。所有 secret 都在 home dir，git 不会同步。
+
+---
+
+## 9. 顺手记一笔：跟 [[20_Members/marx/工具栈 README]] 的对齐
+
+按你那份决策锚点的部署里程碑：
+
+- 阶段 1（"装 OpenClaw，接 Telegram"）→ **OpenClaw 部分已超前完成**（装好、跑着、默认模型升级了），但 Telegram 还没接（需要 BotFather token）
+- 阶段 2（"部署 Hermes 到 VPS"）→ **本机版已完成**（不是 VPS），可以先在本机熟悉，VPS 阶段晚点再说
+- 阶段 3（"三者协作"）→ 现在 Claude Code / OpenClaw / Hermes **三个都有可用 LLM 后端了**，跨工具 skill 共享可以开始尝试（[[3-资源 Resources/LLMWiki/wiki/concepts/概念_agentskills_io|agentskills.io]]）
+
+---
+
+## 10. 整夜执行日志
+
+| 时间 | 事件 |
+|---|---|
+| 01:08 | git clone hermes-agent 完成 |
+| 01:13~01:19 | uv 装 Python 3.11.15 + venv + 全 extras + 90 skills sync |
+| 01:19 | hermes 符号链接就位，.env 模板拷到 ~/.hermes/.env |
+| 01:25 | 第一版报告写入 vault（标记"等 key"） |
+| 01:30~01:40 | 用户给 apiyi key + 文档站 |
+| 01:42 | 配 OPENAI_API_KEY / OPENAI_BASE_URL 到 ~/.hermes/.env |
+| 01:43 | hermes config set 配 provider=custom / base_url / default=sonnet-4-6 |
+| 01:43~01:44 | 第一次测：401 ❌ —— `Bearer no-key-required` 暴露根因 |
+| 01:45 | hermes config set model.api_key 修复 |
+| 01:45 | 重测：✅ `apiyi-link-ok-7777` |
+| 01:49 | 备份 ~/.openclaw/openclaw.json |
+| 01:50 | 发现 OpenClaw 已配 apiyi（~/.openclaw-secrets.env），key 同 |
+| 01:51 | OpenClaw `--model sonnet-4-6` 单次测通 |
+| 01:52 | `openclaw config set agents.defaults.model.primary "openai/claude-sonnet-4-6"` |
+| 01:53 | `openclaw doctor --fix` 检查（plist 不自动 force 重写） |
+| 01:53 | 重测默认值：✅ model echo claude-sonnet-4-6 |
+| 01:55 | Hermes tool calling 实测：`echo $RANDOM` 返回 15995 ✅ 真调了 shell |
+| 01:58 | 本报告写入 |
+
+---
+
+## 11. 速查清单（你醒来照着做）
+
+最少最少：
+
+1. 打开终端，敲 `hermes` 回车 → 应该看到 banner + 提示，开始对话
+2. 试 `openclaw chat` → 同上
+3. 都没问题就完事，可以正常用了
+
+如果有问题：
+
+```bash
+hermes doctor                    # 体检
+openclaw doctor                  # 体检
+hermes status                    # 看 key 还在不在
+tail -20 ~/.hermes/logs/agent.log         # Hermes 日志
+tail -20 ~/.openclaw/gateway.log          # OpenClaw 日志
+```
+
+---
+
+*报告由 Claudian 在 2026-05-26 01:58 完成。所有 secret 留在 home dir 三个 600 文件中，从未写入 vault。*

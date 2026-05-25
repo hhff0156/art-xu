@@ -223,6 +223,8 @@ companion: "[[20_Members/marx/Drafts/浙创中心 AI 电影工业 OPC 社区运�
 
 **对东创公司(人才集团)的战略意义**:浙创中心 OPC 社区不只是一个本地孵化器,它**位于一家正在构建跨境内容资产组合的科技文化企业的战略核心位置**——这意味着社区创业者天然享有十万光年三站联动的全部资源溢出,**这是任何纯本地运营方都无法提供的稀缺价值**。
 
+![十万光年三站联动战略全景图:宁波 OPC 旗舰社区(国内) → 公司业务模型升级(中段) → HTJC 欧盟跨境平台(海外)](20_Members/marx/attachments/three-station-overview-20260525.png)
+
 ---
 
 ## 七、宁波十万光年承接运营的核心优势
@@ -246,6 +248,8 @@ companion: "[[20_Members/marx/Drafts/浙创中心 AI 电影工业 OPC 社区运�
 
 我司是宁波本地少数**具备 AI 电影完整工业级交付能力**的专业机构,自研工作台 Copy Writer(剧本/文案)+ Image Generator(分镜/视觉)+ Video Studio(成片/合成)三栏一体,支持 GPT-Image-2、Doubao-Seedance-2.0 等多模型,覆盖多比例、多分辨率、首尾帧控制、音频水印等专业能力。AIGC 影视生产 pipeline 六阶段(创作策划 → 剧本撰写 → Prompt 工程 → AI 视频生成 → 后期合成 → 商用交付)全流程可控。
 
+![十万光年自研 AI 电影工作台·三栏一体真实截图(Copy Writer + Image Generator + Video Studio)](20_Members/marx/attachments/screenshot-platform-3panel-20260525.jpg)
+
 ### (三)宁波本地商业资源(为人才创业输送真实订单)
 
 长期服务雅戈尔、博洋、奥克斯、富邦、江山万里、中哲等本地龙头企业,**鄞州留创会、侨商商会会员单位**自然渠道,具备将订单池规模化导入 OPC 社区的现成通路——**这是把人才创业从"政策孵化"推向"市场化生存"的关键资产**,也是任何外地运营方都不具备的稀缺资源。
@@ -264,17 +268,40 @@ companion: "[[20_Members/marx/Drafts/浙创中心 AI 电影工业 OPC 社区运�
 
 三层资产池为青年 OPC 创业者提供**完整的题材选型与改编空间**,避免重复造轮子,**大幅降低人才创业的题材选型成本与启动周期**。
 
+<!-- image-grid:3 三层 IP 资产池 -->
+
+![第一层·原创 IP:银河遗纪(科幻史诗)+ IDB(悬疑档案)](20_Members/marx/attachments/ip-original-galaxy-idb-20260525.png)
+![第二层·中国成熟文化 IP:山海经/神话/非遗/历史人物/地方文化](20_Members/marx/attachments/ip-china-heritage-20260525.png)
+![第三层·欧洲本地 IP:法/德/意/西本地文学传说](20_Members/marx/attachments/ip-europe-local-20260525.png)
+
+<!-- /image-grid -->
+
 ### (六)项目实证(青年创业者可直接协同的标杆)
 
 内部 Projects 控制台**六个孵化中项目并行推进**:孤城戌、精卫、沧海、忒修斯、赛博武侠、无启乱,已交付孤城戌、无启乱、忒修斯、三日囚四张商业级电影海报与样片物料。**OPC 创业者入孵即可参与协同共创**,边干边学,而不是从零起步——**显著提高人才创业成功率**。
+
+![十万光年内部 Projects 控制台:6 个孵化中项目并行推进的实景截图](20_Members/marx/attachments/screenshot-projects-board-20260525.png)
+
+<!-- image-grid:4 四张已交付商业级电影海报 -->
+
+![孤城戌 THE LAST STRONGHOLD · 古风军事家国](20_Members/marx/attachments/poster-gucheng-shu-20260525.jpg)
+![无启乱 WUQIRUAN · 武侠水墨个体江湖](20_Members/marx/attachments/poster-wuqiluan-20260525.jpg)
+![忒修斯 THESEUS · 西方史诗女性骑士](20_Members/marx/attachments/poster-theseus-20260525.jpg)
+![三日囚 UNDERCURRENT · 现代悬疑档案叙事](20_Members/marx/attachments/poster-undercurrent-20260525.jpg)
+
+<!-- /image-grid -->
 
 ### (七)三十二门课程体系(人才能力培育基础设施)
 
 十万学院 32 门课程矩阵覆盖底层认知、Agent 智能体范式、AI Coding 工程化交付三大模块,**已具备企业高管认知建设、技术团队能力升级、入孵 OPC 创业者训练**三类场景的成熟课程供给,可直接迁移至 OPC 社区作为人才创业的基础能力培训资源。
 
+![十万学院 32 门 AI Native 课程矩阵气泡图(详见附录 A 完整清单)](20_Members/marx/attachments/screenshot-ai-course-bubble-20260525.jpg)
+
 ### (八)技术平台与公共 Agent 矩阵(人才服务数字底座)
 
 已研发产业培育大模型 + 五大公共 Agent(社区管理/法务咨询/一键软著/一键域名/人事招募),可直接服务于 OPC 社区的入驻管理、健康度评分、CARES 报表生成、政策与法务一站式问答——**为东创公司人才服务提供数字化抓手**,显著降低人才创业孵化的运营与申报成本。
+
+![十万光年超模态工作流能力图谱:1000+ 节点高密度连通,跨模态融合可调度](20_Members/marx/attachments/hypermodal-workflow-graph-20260525.png)
 
 ### (九)差异化定位(为人才集团抢占赛道空白)
 
@@ -286,6 +313,8 @@ companion: "[[20_Members/marx/Drafts/浙创中心 AI 电影工业 OPC 社区运�
 ---
 
 ## 八、运营实施方案(纲要)
+
+![浙创中心 OPC 社区运营生态总图:四大支柱协同、订单池与人才生态双轮驱动](20_Members/marx/attachments/opc-ecosystem-compound-20260525.png)
 
 ### (一)社区四大支柱
 
@@ -321,6 +350,8 @@ companion: "[[20_Members/marx/Drafts/浙创中心 AI 电影工业 OPC 社区运�
 ### (五)AI Native 企业升级闭环(订单池培育)
 
 六步闭环:**企业 AI 通识培训 → 业务场景诊断 → 流程导入 → 专属工作流搭建 → 项目转化为 OPC 订单 → 案例沉淀**——既培育本地企业 AI 转型,又为社区持续导入真实商业场景。
+
+![AI Native 企业升级计划六步闭环:从培训到案例沉淀,既培育企业又为 OPC 持续导入订单](20_Members/marx/attachments/cycle-enterprise-20260525.png)
 
 ### (六)高校合作与赛事系列化
 

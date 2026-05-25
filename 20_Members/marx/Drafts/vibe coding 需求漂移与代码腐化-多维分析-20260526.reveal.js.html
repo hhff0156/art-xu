@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vibe coding 需求漂移与代码腐化-多维分析-20260526</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+<style>
+/* ============================================================
+ * obsidian-md-to-revealjs · 中文演示稿主题
+ *
+ * 参考: PARA 结构解读-reveal.html 的精装样式 (米色调 + 4 色 accent +
+ *      衬线标题 + 无衬线正文)
+ *
+ * 命名空间: 全部样式都在 .reveal 选择器下,不会影响其它非 reveal 页面。
+ * 可直接复制 :root 变量并改色,得到自己的主题。
+ * ========================================================== */
+
+:root {
+  /* Neutral palette */
+  --bg: #FAF7F2;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #8A8A8A;
+  --line: #D8D2C6;
+  --line-soft: #E8E3D8;
+  --paper: #FFFFFF;
+
+  /* 4-color accent palette (semantic-neutral, 仅作"调色板序号 1-4")
+   * 1 红 / 2 绿 / 3 金 / 4 灰 — 区分度高,中文演示友好。 */
+  --c-1: #C73E1D; --c-1-bg: #FBE8E2;
+  --c-2: #1B5E5E; --c-2-bg: #DCEBE8;
+  --c-3: #B8860B; --c-3-bg: #F8EDD0;
+  --c-4: #5A5A5A; --c-4-bg: #E5E2DC;
+
+  /* Aliases (与参考 PARA 风格一致,方便迁移已有调色) */
+  --c-project:  var(--c-1); --c-project-bg:  var(--c-1-bg);
+  --c-area:     var(--c-2); --c-area-bg:     var(--c-2-bg);
+  --c-resource: var(--c-3); --c-resource-bg: var(--c-3-bg);
+  --c-archive:  var(--c-4); --c-archive-bg:  var(--c-4-bg);
+}
+
+/* ===== Reveal viewport background ===== */
+
+body.reveal-viewport,
+.reveal-viewport {
+  background: var(--bg) !important;
+}
+
+/* ===== Reveal base ===== */
+
+.reveal {
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0 0 18px 0;
+  border: none;
+}
+.reveal h1 { font-size: 60px; font-weight: 700; }
+.reveal h1 .accent { color: var(--c-1); font-style: italic; }
+.reveal h2 { font-size: 42px; font-weight: 700; }
+.reveal h3 { font-size: 26px; font-weight: 700; color: var(--ink); }
+.reveal h4 { font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+
+.reveal p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.reveal ul, .reveal ol {
+  font-size: 19px;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  margin: 0 0 12px 0;
+  display: block;
+}
+.reveal li { margin: 4px 0; }
+.reveal li.task { list-style: none; margin-left: -1.4em; }
+.reveal li.task input { margin-right: 6px; transform: translateY(1px); }
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); font-style: italic; }
+
+.reveal a {
+  color: var(--c-2);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--c-2);
+}
+.reveal a:hover { color: var(--c-1); border-bottom-color: var(--c-1); }
+
+/* ===== Decorative bits ===== */
+
+.reveal .eyebrow {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reveal .section-chip {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reveal .page-badge {
+  position: absolute;
+  top: 24px;
+  right: 50px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.reveal .divider {
+  width: 80px;
+  height: 3px;
+  background: var(--c-1);
+  margin: 18px 0;
+}
+
+.reveal .subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 920px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.reveal .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+}
+
+/* ===== Slide layouts ===== */
+
+.reveal section.deck-cover,
+.reveal section.source-cover,
+.reveal section.summary-slide,
+.reveal section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal section.deck-cover h1 { font-size: 64px; }
+
+.reveal section.source-cover .src-path {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+.reveal section.center-slide { align-items: center; text-align: center; }
+.reveal section.center-slide .subtitle { max-width: 900px; text-align: center; }
+
+/* ===== Tables ===== */
+
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  margin: 10px 0;
+  box-shadow: none;
+}
+
+.reveal table.md-table th,
+.reveal table th {
+  background: #F4F0E8;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.reveal table.md-table td,
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--ink);
+  border-left: none;
+  border-right: none;
+}
+
+.reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Code blocks ===== */
+
+.reveal code {
+  font-family: "SF Mono", Consolas, monospace;
+  background: #F4F0E8;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.reveal pre {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow: auto;
+  max-height: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reveal pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* ===== Blockquote ===== */
+
+.reveal blockquote {
+  margin: 12px 0;
+  padding: 10px 18px;
+  background: #F4F0E8;
+  border-left: 3px solid var(--ink-mute);
+  color: var(--ink-soft);
+  font-style: normal;
+  width: auto;
+  box-shadow: none;
+  font-size: 18px;
+}
+.reveal blockquote p:first-child { margin-top: 0; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout (Obsidian > [!type] title) ===== */
+
+.reveal .callout {
+  margin: 14px 0;
+  border-left: 4px solid var(--c-4);
+  background: var(--c-4-bg);
+  padding: 14px 20px;
+  border-radius: 0 4px 4px 0;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.reveal .callout-icon::before { content: "📌"; }
+.reveal .callout-body > p:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+.reveal .callout-body p,
+.reveal .callout-body li { font-size: 17px; line-height: 1.6; }
+
+.reveal .callout-note,
+.reveal .callout-info,
+.reveal .callout-tip,
+.reveal .callout-hint,
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary,
+.reveal .callout-todo        { background: var(--c-2-bg); border-color: var(--c-2); }
+.reveal .callout-warning,
+.reveal .callout-caution     { background: var(--c-3-bg); border-color: var(--c-3); }
+.reveal .callout-important,
+.reveal .callout-danger      { background: var(--c-1-bg); border-color: var(--c-1); }
+.reveal .callout-quote,
+.reveal .callout-cite {
+  background: var(--paper);
+  border-color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.reveal .callout-note     .callout-icon::before,
+.reveal .callout-info     .callout-icon::before { content: "ℹ️"; }
+.reveal .callout-tip      .callout-icon::before,
+.reveal .callout-hint     .callout-icon::before { content: "💡"; }
+.reveal .callout-warning  .callout-icon::before,
+.reveal .callout-caution  .callout-icon::before { content: "⚠️"; }
+.reveal .callout-important .callout-icon::before,
+.reveal .callout-danger    .callout-icon::before { content: "❗"; }
+.reveal .callout-quote    .callout-icon::before,
+.reveal .callout-cite     .callout-icon::before { content: "❝"; }
+.reveal .callout-example  .callout-icon::before { content: "📘"; }
+.reveal .callout-abstract .callout-icon::before,
+.reveal .callout-summary  .callout-icon::before { content: "📄"; }
+.reveal .callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Wikilink chip ===== */
+
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--c-2-bg);
+  color: var(--c-2);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.reveal .wl:hover { border-color: var(--c-2); }
+.reveal .wl.wl-broken {
+  background: var(--c-1-bg);
+  color: var(--c-1);
+  cursor: help;
+  border-style: dashed;
+}
+
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--c-3-bg);
+  color: var(--c-3);
+  font-size: 0.92em;
+}
+
+/* ===== Frontmatter (compact on source-cover) ===== */
+
+.reveal details.frontmatter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter summary {
+  cursor: pointer;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter table.fm-table {
+  margin: 8px 0 0;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+.reveal details.frontmatter table.fm-table th,
+.reveal details.frontmatter table.fm-table td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 8px;
+}
+.reveal details.frontmatter table.fm-table th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  width: 130px;
+}
+
+/* ===== Tag chip ===== */
+
+.reveal .tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 2px 2px 2px 0;
+  border-radius: 10px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ===== Reveal controls / progress / slide number ===== */
+
+.reveal .progress {
+  color: var(--c-1);
+  height: 3px;
+}
+.reveal .controls { color: var(--ink-mute); }
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink-mute);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ===== Scrollable slide (for long content) ===== */
+
+.reveal section[data-state="scrollable"],
+.reveal section.scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section[data-state="scrollable"]::-webkit-scrollbar,
+.reveal section.scrollable::-webkit-scrollbar { width: 6px; }
+.reveal section[data-state="scrollable"]::-webkit-scrollbar-thumb,
+.reveal section.scrollable::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 3px;
+}
+
+/* ===== Hr ===== */
+
+.reveal hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* ===== Mermaid ===== */
+
+.reveal pre.mermaid {
+  background: var(--paper);
+  text-align: center;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  padding: 16px;
+  white-space: normal;
+  overflow: visible;
+  max-height: none;
+}
+.reveal pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== Print to PDF ===== */
+@media print {
+  .reveal section { padding: 36px 48px; }
+  .reveal pre, .reveal table, .reveal .callout { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<section class="source-cover" id="sec-vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">COVER</div><h2>vibe coding 需求漂移与代码腐化-多维分析-20260526</h2><div class="src-path">📄 20_Members/marx/Drafts/vibe coding 需求漂移与代码腐化-多维分析-20260526.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>Vibe Coding 需求漂移导致代码混乱：多维分析与当下防范</td></tr><tr><th>created</th><td>2026-05-26</td></tr><tr><th>tags</th><td><span class="tag">draft</span> <span class="tag">lesson</span> <span class="tag">ai-coding</span> <span class="tag">software-engineering</span> <span class="tag">vibe-coding</span> <span class="tag">tech-debt</span></td></tr><tr><th>scope</th><td>project</td></tr><tr><th>aliases</th><td><span class="tag">vibe coding 腐化分析</span> <span class="tag">AI 编程漂移防范</span> <span class="tag">需求漂移代码混乱</span></td></tr></table></details><h1 id="TL-DR">TL;DR</h1><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>一句话</div><div class="callout-body"><p><strong>Vibe coding 的"快"不是免费的——它把"理解"和"约束"这两件事打了白条</strong>，第 1 周不还，第 1 个月起利息，第 3 个月开始爆雷。 防范的核心<strong>不是写更多测试</strong>，而是给 AI 和自己<strong>预先建立"不能越界"的硬护栏</strong>：领域语言、模块边界、不变式、Prompt 纪律——四件套缺一不可。</p></div></div><p><strong>本文回答 3 个问题：</strong></p><ol><li>3 个月后到底"乱"在哪里？——给出可验证的症状清单</li><li>为什么 vibe coding 必然漂移？——5 个根因机制</li><li>当下要做什么？——从 commit 级到组织级的 4 层护栏 + 7 件立刻能做的事</li></ol><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">01 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="一-现象-3-个月后到底-乱-在哪里">一、现象：3 个月后到底"乱"在哪里</h1></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">02 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="1-1-什么是-vibe-coding">1.1 什么是 vibe coding</h2><p>Andrej Karpathy 在 2025 年初提出 "vibe coding"——<strong>主要靠和 AI 对话推进、不太关心代码细节、跟着感觉走</strong>的编程方式。典型动作：</p><ul><li>把需求口述给 AI → 接受 diff → 跑一下能用就 commit</li><li>出 bug 时把报错贴回去 → 让 AI 修 → 反复直到不报错</li><li>很少打开整个项目的目录树，很少做架构图</li></ul><p>它的<strong>优点是真的快</strong>：原型阶段 1 天能干传统方式 1 周的活。 它的<strong>致命问题是没有"全局心智账本"</strong>——开发者和 AI 都只看到当前对话窗口里的局部。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">03 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="1-2-什么是需求漂移">1.2 什么是需求漂移</h2><p>需求漂移（Requirement Drift）= <strong>同一个抽象，被反复以新的、互相矛盾的方式追加约束</strong>。</p><pre><code>Day 1:  &quot;做一个用户登录&quot;
+Day 7:  &quot;登录后跳到 dashboard&quot;
+Day 15: &quot;用户分两种角色，跳到不同 dashboard&quot;
+Day 30: &quot;新增第三种角色，要求弹窗确认&quot;
+Day 45: &quot;新增 SSO，跳过密码这一步&quot;
+Day 60: &quot;SSO 用户也要走角色判断，但只对 A 角色弹窗&quot;
+Day 90: &quot;审计要求所有登录都记录，但不能记 SSO 的密码字段&quot;
+            ↑ 到这里 login 函数已经是 600 行的 if/else 迷宫</code></pre><p>每一步<strong>单独看都合理</strong>，AI 也都"完美完成"了——但<strong>没有人在 Day 30 时停下来重新设计登录抽象</strong>。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">04 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="1-3-典型-3-个月后症状清单">1.3 典型 3 个月后症状清单</h2><div class="callout callout-warning"><div class="callout-title"><span class="callout-icon"></span>自检清单：命中 3 条以上就是腐化已经发生</div><div class="callout-body"><ul><li class="task"><input type="checkbox" disabled> 一个函数超过 200 行，且包含 5 个以上 if 分支</li><li class="task"><input type="checkbox" disabled> 同一概念有 2 个以上命名（<code>user</code> / <code>account</code> / <code>customer</code> / <code>member</code> 混用）</li><li class="task"><input type="checkbox" disabled> 出现 <code>utils.py</code> / <code>helpers.py</code> / <code>common.py</code> 这种<strong>"垃圾桶模块"</strong>，啥都往里塞</li><li class="task"><input type="checkbox" disabled> 改一个功能要动 5 个以上文件，且开发者说不清"为什么这几个"</li><li class="task"><input type="checkbox" disabled> AI 改完代码后，<strong>测试还在过但用户那边复现 bug</strong></li><li class="task"><input type="checkbox" disabled> 你需要先问 AI "这段代码是干嘛的" 才能继续——<strong>说明心智模型已丢</strong></li><li class="task"><input type="checkbox" disabled> 出现两份做同一件事的代码（A 写在 service 层、B 写在 controller 层）</li><li class="task"><input type="checkbox" disabled> 配置散落在 <code>.env</code> / <code>config.py</code> / 硬编码常量 / 数据库 setting 表四处</li><li class="task"><input type="checkbox" disabled> 新人 onboarding 需要超过 3 天才能改对一个简单 bug</li><li class="task"><input type="checkbox" disabled> 你开始害怕重构，宁可"再加一个 if"也不动旧代码</li></ul></div></div><p>每一条都对应一个<strong>具体的腐烂机制</strong>，下面拆。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">05 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="二-根因-为什么-vibe-coding-必然漂移">二、根因：为什么 vibe coding 必然漂移</h1></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">06 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="2-1-上下文窗口的-金鱼记忆">2.1 上下文窗口的"金鱼记忆"</h2><p>无论 Claude / GPT / Cursor，<strong>单次对话的有效上下文都是有限的</strong>（哪怕宣称 200K，真正高质量利用区只有头部几十 K）。</p><ul><li>你今天告诉 AI"User 表的 email 必须小写"——明天换个对话窗口，AI 不知道</li><li>AI 看到的"项目结构"是你<strong>这次贴给它的几个文件</strong>，不是真正的全貌</li><li>第 50 次对话时，AI 已经<strong>不记得</strong>第 5 次对话里你立下的设计规则</li></ul><p><strong>后果</strong>：每一次 AI 修改都是"局部最优"，叠加起来就是熵增。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">07 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="2-2-局部最优-vs-全局架构">2.2 局部最优 vs 全局架构</h2><p>经典的"添柴"效应：</p><pre><code>正确做法              vibe coding 实际发生的
+─────────             ──────────────────
+看到第 3 个相似函数   →  让 AI 再写第 4 个
+   ↓                     ↓
+意识到该抽象          继续写第 5、6 个
+   ↓                     ↓
+重构 → 一个通用函数   半年后：12 个变体
+                         ↓
+                      谁也不敢动</code></pre><p>AI 默认<strong>不会主动建议你重构</strong>——除非你明确问它"这里是否该抽象"。它的训练目标是"完成你的请求"，<strong>不是质疑你的请求</strong>。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">08 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="2-3-心智模型与代码状态脱钩">2.3 心智模型与代码状态脱钩</h2><p>人类大脑里的"这个项目的架构"和<strong>真实代码状态</strong>之间，有一个永远的延迟。</p><ul><li>在传统编程里，这个延迟靠"亲手敲代码"来同步——每打一行字都在更新心智模型</li><li>在 vibe coding 里，<strong>这个同步通道被切断了</strong>——你只看到 diff 的两端，不看中间过程</li></ul><p>3 个月后的典型对话：</p><blockquote><p>"诶？这个 <code>validateUser</code> 函数怎么还在调 <code>legacyAuth</code>？我以为上次已经废弃了？" （废弃的只是你心智模型里的，代码里还活得好好的）</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">09 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="2-4-AI-的-善意补丁-倾向">2.4 AI 的"善意补丁"倾向</h2><p>AI 修 bug 时，<strong>默认行为是加代码、不是改架构</strong>。</p><ul><li>测试失败？加一个 try/except</li><li>边界条件出错？加一个 if</li><li>用户反馈奇怪？加一个特殊 case 分支</li></ul><p>这是因为<strong>改架构是有风险的</strong>（可能动到别处），而<strong>加补丁是安全的</strong>（局部修改）。AI 对"安全"的偏好 = 对"补丁"的偏好 = 对"复杂度增加"的偏好。</p><p>每一个补丁都"看起来无害"，<strong>但补丁之间的交互</strong>是指数级的——10 个补丁就有 2^10 = 1024 种组合状态。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">10 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="2-5-没有-领域语言锚点">2.5 没有"领域语言锚点"</h2><p>DDD（领域驱动设计）讲的核心：<strong>语言即设计</strong>。如果项目里同一个东西有 3 个名字，那一定有 3 套互不兼容的逻辑。</p><p>Vibe coding 里很容易出现：</p><table class="md-table">
+<thead><tr>
+<th>第一周 AI 写的</th>
+<th>第一个月 AI 写的</th>
+<th>第三个月 AI 写的</th>
+</tr></thead><tbody>
+<tr>
+<td><code>User</code></td>
+<td><code>Account</code></td>
+<td><code>Customer</code></td>
+</tr>
+<tr>
+<td><code>is_paid</code></td>
+<td><code>has_subscription</code></td>
+<td><code>premium_flag</code></td>
+</tr>
+<tr>
+<td><code>delete_user()</code></td>
+<td><code>archive_account()</code></td>
+<td><code>soft_remove_customer()</code></td>
+</tr>
+</tbody></table><p>三个名字背后<strong>其实是同一个业务概念</strong>，但代码里<strong>它们是三个独立的对象</strong>，三套独立的逻辑，三套独立的 bug。</p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>一句行业老话</div><div class="callout-body"><p><strong>"代码是写给人读的，机器只是顺便能跑。"</strong> 当代码失去了一致的语言，它就同时失去了机器之外的所有读者——包括 3 个月后的你自己。</p></div></div><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">11 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="三-多维度腐烂剖析">三、多维度腐烂剖析</h1><p>把"代码混乱"拆成 6 个维度，每个维度都有它自己的腐烂路径和早期信号。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">12 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="3-1-代码维度-最直观">3.1 代码维度（最直观）</h2><table class="md-table">
+<thead><tr>
+<th>腐烂模式</th>
+<th>早期信号</th>
+<th>3 个月后形态</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>God Function</strong></td>
+<td>单函数 &gt; 80 行</td>
+<td>单函数 &gt; 500 行的 if 大杂烩</td>
+</tr>
+<tr>
+<td><strong>垃圾桶模块</strong></td>
+<td>出现 <code>utils.py</code></td>
+<td><code>utils.py</code> 占整个项目 30% 代码</td>
+</tr>
+<tr>
+<td><strong>重复实现</strong></td>
+<td>出现 2 个相似函数</td>
+<td>同一逻辑有 5+ 份拷贝，bug 修一处漏四处</td>
+</tr>
+<tr>
+<td><strong>魔法常量</strong></td>
+<td>代码里出现 <code>if x == 7</code></td>
+<td>业务规则散落在 200 处硬编码里</td>
+</tr>
+<tr>
+<td><strong>死代码沉积</strong></td>
+<td>被注释掉的代码块</td>
+<td>30% 代码从未被执行，但没人敢删</td>
+</tr>
+</tbody></table></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">13 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="3-2-架构维度-最隐蔽">3.2 架构维度（最隐蔽）</h2><table class="md-table">
+<thead><tr>
+<th>腐烂模式</th>
+<th>描述</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>循环依赖</strong></td>
+<td>A 依赖 B，B 又依赖 A，重构时一拉就崩</td>
+</tr>
+<tr>
+<td><strong>跨层调用</strong></td>
+<td>UI 直接查数据库、绕过 service 层；service 直接渲染 HTML</td>
+</tr>
+<tr>
+<td><strong>隐性耦合</strong></td>
+<td>改 A 模块会让 B 模块的测试挂掉，但代码里看不到任何 import 关系（通过全局状态、配置、文件路径耦合）</td>
+</tr>
+<tr>
+<td><strong>抽象层错位</strong></td>
+<td>业务逻辑写在了 controller / route 里，model 里反而都是 setter</td>
+</tr>
+<tr>
+<td><strong>边界腐烂</strong></td>
+<td>原本设计的"领域边界"早就没人维护，现在所有模块都互相 import</td>
+</tr>
+</tbody></table></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">14 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="3-3-测试维度-最有欺骗性">3.3 测试维度（最有欺骗性）</h2><div class="callout callout-warning"><div class="callout-title"><span class="callout-icon"></span>危险信号：<strong>测试 100% 通过，但 bug 越来越多</strong></div><div class="callout-body"><p>这说明测试已经退化成"代码副本"——只验证"代码确实是这么写的"，不验证"业务确实是这么想的"。</p></div></div><p>具体表现：</p><ul><li><strong>测试随代码漂移</strong>：每次改业务逻辑都顺手改测试，测试不再是"独立判官"</li><li><strong>mock 一切</strong>：所有依赖都被 mock，测试相当于在测试自己</li><li><strong>重要路径无覆盖</strong>：核心业务路径反而没人写测试，因为"AI 改的时候没让它写"</li><li><strong>测试本身腐烂</strong>：测试代码自己变成了 vibe coding 的重灾区，重复、混乱、不可读</li></ul></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">15 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="3-4-文档维度-最容易被忽视">3.4 文档维度（最容易被忽视）</h2><p>文档腐烂的特征：<strong>README 永远停留在 Day 1</strong>。</p><ul><li>架构图：要么没有，要么是 Day 1 画的、和当前架构对不上</li><li>API 文档：第一个 endpoint 有，后面 20 个 endpoint 全靠 AI 看代码现读</li><li>ADR（架构决策记录）：<strong>完全缺失</strong>——为什么这么设计？没人记得</li><li>部署文档：上次能部署是因为某个人脑子里的"那 5 步"，那人离开就再也部不上</li></ul></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">16 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="3-5-协作维度-团队层面会放大-10-倍">3.5 协作维度（团队层面会放大 10 倍）</h2><p>vibe coding 在<strong>单人项目里就够危险</strong>，<strong>多人 + 多 AI 协作</strong>会指数放大：</p><ul><li>张三让 Cursor 改了 user 模块，引入了新的 <code>UserDTO</code></li><li>李四同一天让 Claude 改了 auth 模块，引入了另一个 <code>UserPayload</code></li><li>两人都通过了自己的测试，PR 合并后，user 模块和 auth 模块<strong>对同一个用户有两种数据结构</strong></li><li>一周后，王五在 dashboard 模块发现拿不到 user.email，<strong>他不知道该用哪个</strong></li></ul><p><strong>多 Agent 协作时这个问题更严重</strong>：每个 Agent 都有自己的"上下文窗口"，互不可见。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">17 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="3-6-心理维度-最致命-因为它自我加速">3.6 心理维度（最致命，因为它自我加速）</h2><p>代码腐烂的<strong>最终阶段是心理腐烂</strong>：</p><ol><li>第 1 个月：你还愿意打开旧代码看一看</li><li>第 2 个月：你开始"信任 AI"——"它说改好了应该就好了"</li><li>第 3 个月：你<strong>害怕</strong>打开旧文件，因为打开 = 要理解 = 要负责</li><li>第 4 个月：<strong>所有新功能都是补丁</strong>——加新文件、加新分支、加新参数，绝不动旧的</li><li>第 6 个月：项目进入"维护地狱"——改一个字段要测一整周，没人敢承诺工期</li></ol><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>心理腐烂一旦发生，技术解决方案就没用了——因为没人愿意去用它们。</div><div class="callout-body"></div></div><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">18 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="四-时间轴-腐烂的典型轨迹">四、时间轴：腐烂的典型轨迹</h1><table class="md-table">
+<thead><tr>
+<th>阶段</th>
+<th>时间</th>
+<th>代码量</th>
+<th>心智状态</th>
+<th>关键事件</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>蜜月期</strong></td>
+<td>Day 1–7</td>
+<td>0 → 2K 行</td>
+<td>"AI 真神，1 天干 1 周的活"</td>
+<td>原型跑通；没写测试；没写文档</td>
+</tr>
+<tr>
+<td><strong>加速期</strong></td>
+<td>Week 2–4</td>
+<td>2K → 8K 行</td>
+<td>"再加几个功能就 demo 给客户"</td>
+<td>出现第一个 <code>utils.py</code>；同一概念有了 2 个名字；第 1 个 PR 没人 review</td>
+</tr>
+<tr>
+<td><strong>预警期</strong></td>
+<td>Month 2</td>
+<td>8K → 20K 行</td>
+<td>"诶？这个 bug 我以为修过了"</td>
+<td>出现第一次 regression；改 A 挂了 B；开始有人不敢动旧代码</td>
+</tr>
+<tr>
+<td><strong>爆发期</strong></td>
+<td>Month 3</td>
+<td>20K → 35K 行</td>
+<td>"重构？不行，没时间"</td>
+<td>单个 PR 改 15 个文件还不全；测试要跑 30 分钟；onboarding 新人需要 1 周</td>
+</tr>
+<tr>
+<td><strong>维护地狱</strong></td>
+<td>Month 6+</td>
+<td>35K+</td>
+<td>"下次重写一遍算了"</td>
+<td>任何小改动都要 1 周；招新人留不住；客户开始流失</td>
+</tr>
+</tbody></table><p><strong>关键观察</strong>：从"加速期"到"预警期"的转折点，<strong>通常出现在代码量 5K–10K 行之间</strong>。这是 vibe coding 项目的"生死线"——过了这个点不主动重构，就会一路滑向爆发期。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">19 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="五-防范方案-当下就要建立的护栏">五、防范方案：当下就要建立的护栏</h1><p>护栏要<strong>分层建立</strong>，不同层级解决不同尺度的问题。<strong>别试图一次到位</strong>——按下面这个优先级渐进落地。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">20 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="5-1-第一层-单文件级-每次提交前">5.1 第一层：单文件级（每次提交前）</h2><p><strong>目标</strong>：让每个 commit 都是"局部一致"的，不留烂摊子给未来的自己。</p><div class="callout callout-tip"><div class="callout-title"><span class="callout-icon"></span>5 分钟自审清单（写在 .git/PR_TEMPLATE.md）</div><div class="callout-body"><p>在 commit / 推 PR 前，对<strong>改动的每个文件</strong>问自己：</p>
+<ol><li>命名是否和项目其他地方一致？（同一概念别用新词）</li><li>是否引入了新的"垃圾桶函数/模块"？</li><li>这个改动如果半年后看，能猜出"为什么这么改"吗？（不能 → 加注释或 commit message）</li><li>改了行为吗？测试覆盖到了吗？</li><li>是否复制粘贴了已有代码？（是 → 现在就抽象，不要拖到下次）</li></ol></div></div><p><strong>强制工具链</strong>（pre-commit hook 接入）：</p><ul><li><code>linter</code>（eslint / ruff / golangci-lint）→ 卡死风格</li><li><code>formatter</code>（prettier / black）→ 杜绝格式 diff</li><li><code>type checker</code>（mypy / tsc --strict）→ 卡死类型漂移</li><li><code>dead code detector</code>（vulture / ts-prune）→ 每周清一次</li></ul></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">21 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="5-2-第二层-项目级-每周">5.2 第二层：项目级（每周）</h2><p><strong>目标</strong>：让"全局视图"每周强制更新一次，对抗心智模型漂移。</p><h3 id="5-2-1-周维护节奏-建议放在周五下午">5.2.1 周维护节奏（建议放在周五下午）</h3><table class="md-table">
+<thead><tr>
+<th>动作</th>
+<th>时间</th>
+<th>工具</th>
+</tr></thead><tbody>
+<tr>
+<td>跑覆盖率，找出"无覆盖核心路径"</td>
+<td>10 min</td>
+<td><code>coverage report</code></td>
+</tr>
+<tr>
+<td>跑复杂度扫描，找出本周新增的"长函数"</td>
+<td>10 min</td>
+<td><code>radon</code> / <code>eslint complexity</code></td>
+</tr>
+<tr>
+<td>跑依赖图，看是否有新的循环依赖</td>
+<td>10 min</td>
+<td><code>pydeps</code> / <code>madge</code></td>
+</tr>
+<tr>
+<td>清理本周新增的 <code>TODO</code> / <code>FIXME</code></td>
+<td>20 min</td>
+<td>简单 grep</td>
+</tr>
+<tr>
+<td><strong>重构一个"看起来要烂"的地方</strong></td>
+<td>30 min</td>
+<td>手动 + AI 辅助</td>
+</tr>
+</tbody></table><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>关键纪律：<strong>每周必须重构 1 个地方</strong>——哪怕只是改个函数名。</div><div class="callout-body"><p>这不是为了今天的产出，是为了<strong>保持"我有权改旧代码"的肌肉记忆</strong>。一旦这个肌肉萎缩，心理腐烂就开始了。</p></div></div><h3 id="5-2-2-文档同步制度">5.2.2 文档同步制度</h3><p>每周更新一次（5 分钟即可）：</p><ul><li><code>README.md</code> 的"当前架构"段落（一段话，描述顶层模块）</li><li><code>docs/decisions/</code> 下追加本周做过的<strong>架构决策</strong>（ADR，每条 &lt; 200 字）</li><li>模块卡片：每个核心模块一个 markdown，记"我负责什么、不负责什么"</li></ul></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">22 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="5-3-第三层-架构级-每月">5.3 第三层：架构级（每月）</h2><p><strong>目标</strong>：每月强制做一次"全景体检"，确认架构没漂。</p><h3 id="5-3-1-月度架构-review-清单">5.3.1 月度架构 review 清单</h3><div class="callout callout-note"><div class="callout-title"><span class="callout-icon"></span>月度 review（建议 2 小时）</div><div class="callout-body"><ol><li><strong>画一遍当前架构图</strong>（不看旧图，凭记忆画）</li><li>对比上月的图——有没有出现"画不出来"的部分？那部分就是腐烂区</li><li>跑一遍<strong>领域语言审计</strong>：列出代码里所有核心概念名词，找重复</li><li>跑一遍<strong>模块边界审计</strong>：每个模块的"对外接口"是否还清晰？</li><li>选 1 个最严重的腐烂区，<strong>安排下个月重构</strong></li></ol></div></div><h3 id="5-3-2-假新人测试">5.3.2 "假新人测试"</h3><p>每月做一次：<strong>找一个真新人（实习生 / 跨组同事）来 onboarding</strong>。</p><ul><li>给他一份 README，让他独立部署、跑通、改一个简单 bug</li><li>计时：从开始到提交第一个 PR，花了多久？</li><li>&gt; <strong>3 天 = 腐烂预警</strong></li><li>&gt; <strong>&gt; 1 周 = 必须重构</strong></li></ul><p>新人是最好的"复杂度试纸"——他不带任何上下文偏见。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">23 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="5-4-第四层-组织级-持续">5.4 第四层：组织级（持续）</h2><p><strong>目标</strong>：把上面这些不靠"个人自律"，而是靠<strong>制度和工具</strong>强制执行。</p><h3 id="5-4-1-给-AI-立-宪法">5.4.1 给 AI 立"宪法"</h3><p>在项目根目录维护一份 <code>CLAUDE.md</code> / <code>.cursorrules</code> / <code>AGENTS.md</code>（视工具而定），内容包括：</p><pre><code class="lang-markdown"># 本项目 AI 编程铁律
+
+## 命名一致性
+- 用户实体统一叫 `User`，禁止用 `Account` / `Customer`
+- 数据库操作统一在 `repo/` 层，禁止在 service 里写 SQL
+
+## 模块边界
+- `domain/` 不准 import 任何外部库
+- `api/` 不准直接调 `repo/`，必须经过 `service/`
+
+## 必做检查
+- 修改任何函数前，先列出该函数被哪些地方调用
+- 增加任何新文件前，先确认是否有现成的模块可以放
+
+## 禁止行为
+- 禁止创建 utils.py / helpers.py / common.py
+- 禁止在 try/except 里吞异常
+- 禁止用魔法常量，必须命名</code></pre><p><strong>这份文件就是 AI 的"宪法"</strong>——AI 每次开新对话都会读，相当于给金鱼装上了长期记忆。</p><h3 id="5-4-2-PR-review-制度">5.4.2 PR review 制度</h3><p><strong>任何 AI 生成的 PR 都必须有人类 review</strong>，且 review 不能是"看起来对就行"——必须回答 3 个问题：</p><ol><li>这个改动<strong>为什么</strong>这么做？（why）</li><li>它影响哪些<strong>其他模块</strong>？（blast radius）</li><li>它是否引入了<strong>新的概念 / 命名 / 模式</strong>？（漂移检测）</li></ol><h3 id="5-4-3-重构预算">5.4.3 重构预算</h3><p><strong>显式预留 20% 的开发时间给重构</strong>——写进 sprint planning，不能被业务需求吃掉。</p><p>类比：财务上的"维修基金"——你不是在花掉它，你是在<strong>避免大修</strong>。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">24 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="六-AI-协作专属防范">六、AI 协作专属防范</h1><p>上面是通用工程纪律，下面是<strong>专门针对"和 AI 一起写代码"的额外护栏</strong>。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">25 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="6-1-三段式-prompt-模板-先复述-再设计-后执行">6.1 三段式 prompt 模板：先复述、再设计、后执行</h2><p><strong>反面教材</strong>（典型 vibe coding）：</p><blockquote><p>"给我加一个登录功能"</p></blockquote><p><strong>正确做法</strong>（三段式）：</p><pre><code># Step 1: 复述
+我现在的 user 模块结构是这样的：[贴出关键文件结构]
+我要加的功能是：用户用邮箱+密码登录，登录后返回 JWT。
+请你先**复述一遍**你理解的需求，并指出可能的歧义。
+
+# Step 2: 设计
+基于上面的需求，请提出 2-3 个可能的设计方案，
+分析每个方案的优缺点。**先不要写代码**。
+
+# Step 3: 执行
+我选方案 X。请按这个方案实现，并在每个新增函数前面
+写一行注释说明它的&quot;契约&quot;（输入、输出、失败模式）。</code></pre><p>这个模板<strong>强迫 AI 暴露它的理解</strong>——避免它默默地按错误假设写出一堆代码。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">26 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="6-2-AI-输出的-必查清单">6.2 AI 输出的"必查清单"</h2><p><strong>每次接受 AI 的 diff 前</strong>，问 4 个问题：</p><ol><li><strong>它动了我没让它动的地方吗？</strong>（AI 经常"顺手优化"，制造无关 diff）</li><li><strong>它引入了我项目里没有的概念吗？</strong>（新名词 = 新债务）</li><li><strong>它修复 bug 时是加补丁还是改架构？</strong>（连续 3 次都是补丁 → 警报）</li><li><strong>它写的测试在验证什么？</strong>（验证业务 vs 验证代码副本）</li></ol></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">27 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="6-3-Context-管理-别让-AI-失忆">6.3 Context 管理：别让 AI 失忆</h2><p><strong>每个新对话开始时，强制喂这 3 样</strong>：</p><pre><code>1. CLAUDE.md（项目宪法）
+2. 当前架构概览（一段话 + 模块树）
+3. 本次任务相关的核心文件全文（不是摘要）</code></pre><p><strong>不要假设 AI 记得上次的对话</strong>——它不记得。哪怕用同一个 IDE、同一个 session，<strong>长对话里的早期约束会被遗忘</strong>。</p></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">28 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h2 id="6-4-危险信号识别">6.4 危险信号识别</h2><p>当 AI 出现下面任一行为，立刻停下：</p><table class="md-table">
+<thead><tr>
+<th>信号</th>
+<th>含义</th>
+<th>应对</th>
+</tr></thead><tbody>
+<tr>
+<td>AI 开始用"应该"、"可能"、"大概"</td>
+<td>它在猜，不在知</td>
+<td>让它<strong>先读相关文件</strong>再答</td>
+</tr>
+<tr>
+<td>AI 一次性改 &gt; 5 个文件</td>
+<td>blast radius 过大</td>
+<td>拆成多个小 PR</td>
+</tr>
+<tr>
+<td>AI 没问任何问题就开始写</td>
+<td>它没确认歧义</td>
+<td>强制让它<strong>先列假设</strong></td>
+</tr>
+<tr>
+<td>AI 改完后说"我添加了一些辅助函数"</td>
+<td>抽象漏出</td>
+<td>检查是否在制造垃圾桶模块</td>
+</tr>
+<tr>
+<td>AI 反复修同一个 bug 修不好</td>
+<td>它在补丁循环里</td>
+<td>你亲自看代码，<strong>别再让 AI 改了</strong></td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">29 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="七-可立即落地的-7-件事">七、可立即落地的 7 件事</h1><p>如果你今天只能做一件事，做第 1 件。如果有 1 小时，做前 3 件。如果有一周，全做。</p><h3 id="1-写-CLAUDE-md-cursorrules-30-分钟">1. 写 <code>CLAUDE.md</code> / <code>.cursorrules</code>（30 分钟）</h3><p>把你项目里<strong>所有"AI 不该做的事"</strong>列成清单，放进项目根目录。<strong>今天就做</strong>——这是 ROI 最高的一件事。</p><h3 id="2-加-pre-commit-hook-30-分钟">2. 加 pre-commit hook（30 分钟）</h3><p>最低配置：linter + formatter + type checker。<strong>让烂代码进不了仓库</strong>。</p><h3 id="3-起草一份当前架构图-1-小时">3. 起草一份当前架构图（1 小时）</h3><p>不用很精美，纸笔画也行。<strong>画不出来的部分就是腐烂区</strong>——立刻标记。</p><h3 id="4-建-docs-decisions-目录-10-分钟">4. 建 <code>docs/decisions/</code> 目录（10 分钟）</h3><p>下次做任何<strong>架构决策</strong>都往里加一条 ADR。模板：</p><pre><code class="lang-markdown"># ADR-001: 为什么 user 模块叫 User 不叫 Account
+
+日期：2026-05-26
+状态：已采纳
+
+## 上下文
+项目里早期混用 user / account / customer，造成 3 处重复实现。
+
+## 决策
+统一用 User。其他命名删除。
+
+## 后果
++ 命名一致，新人 onboarding 更快
+- 需要一次性迁移 12 个文件</code></pre><h3 id="5-设定每周五-维护日-每周-1-小时">5. 设定每周五"维护日"（每周 1 小时）</h3><p>不写新功能，只做：跑指标 / 清 TODO / 重构 1 处。<strong>写进日历，强制执行</strong>。</p><h3 id="6-三段式-prompt-习惯-立刻开始">6. 三段式 prompt 习惯（立刻开始）</h3><p>从下一次让 AI 写代码开始，<strong>强制走"复述 → 设计 → 执行"三步</strong>。不写代码不要紧，<strong>先把理解对齐</strong>。</p><h3 id="7-找一个-假新人-试-onboarding-本月内">7. 找一个"假新人"试 onboarding（本月内）</h3><p>实习生、隔壁组同事、甚至你自己开一个全新虚拟机。<strong>计时</strong>——超过 3 天就是预警。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">30 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="八-关键反直觉认知">八、关键反直觉认知</h1><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>5 条容易被忽略的真相</div><div class="callout-body"><ol><li><strong>vibe coding 不是错——错的是"只 vibe coding"</strong>。原型阶段它无可替代，但过了 5K 行就该上护栏。</li><li><strong>AI 写的代码不是"AI 的责任"</strong>——是你的责任。它没法被 fired，你能。</li><li><strong>测试通过 ≠ 没问题</strong>。测试只能证明"代码做了你测的事"，不能证明"代码做了你想的事"。</li><li><strong>重构不是"等以后有空再做"——"以后"永远不会来</strong>。预算化、制度化、强制化。</li><li><strong>腐烂的尽头不是"代码烂"，是"团队烂"</strong>——人会因为代码烂而离职，离职带走 context，剩下的代码更烂，恶性循环。</li></ol></div></div><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">31 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="九-延伸阅读-关联笔记">九、延伸阅读 / 关联笔记</h1><ul><li><span class="wl wl-broken" title="20_Members/marx/Drafts/skills-标准-草稿">20_Members/marx/Drafts/skills-标准-草稿</span> — 本 vault 里的 skill 工程化标准（可对照 AI 工具治理）</li><li><span class="wl wl-broken" title="20_Members/marx/工具栈 README">20_Members/marx/工具栈 README</span> — 当前 AI 工具栈现状</li><li><span class="wl wl-broken" title="20_Members/marx/Lessons">20_Members/marx/Lessons</span> — 个人 lessons 沉淀区（本文可作为一条 candidate lesson 待提名）</li><li>推荐外部资料：</li><li>Andrej Karpathy 关于 vibe coding 的原始推文（2025.02）</li><li>Martin Fowler《Refactoring》第 2 版 —— 重构的语言基础</li><li>《Domain-Driven Design》Eric Evans —— 领域语言锚点理论源头</li><li>《A Philosophy of Software Design》John Ousterhout —— "战略 vs 战术"编程</li></ul><hr></section>
+<section class="content-slide scrollable" data-source-slug="vibe-coding-需求漂移与代码腐化-多维分析-20260526"><div class="page-badge">32 / 32 · vibe-coding-需求漂移与代码腐化-多维分析-20260526</div><div class="section-chip">— vibe coding 需求漂移与代码腐化-多维分析-20260526 —</div><h1 id="十-状态与下一步">十、状态与下一步</h1><div class="callout callout-todo"><div class="callout-title"><span class="callout-icon"></span>这篇笔记的后续动作</div><div class="callout-body"><ul><li class="task"><input type="checkbox" disabled> 试用一周第 1-3 件事（CLAUDE.md / pre-commit / 架构图）</li><li class="task"><input type="checkbox" disabled> 在 openclaw-workspace 上做一次"假新人测试"，记录耗时</li><li class="task"><input type="checkbox" disabled> 如果验证有效，提名为 <strong>candidate-team lesson</strong>（添加 <code>candidate-team</code> 标签后走团队评审）</li><li class="task"><input type="checkbox" disabled> 整理成可发布版本，考虑作为团队 onboarding 材料</li></ul></div></div></section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "transitionSpeed": "default", "width": 1280, "height": 800, "margin": 0.04, "minScale": 0.2, "maxScale": 2.0, "keyboard": true, "overview": true, "touch": true});
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+    });
+    const renderMermaid = (root) => {
+      const scope = root || document;
+      const nodes = scope.querySelectorAll('pre.mermaid:not([data-processed])');
+      if (!nodes.length) return;
+      try { mermaid.run({ nodes: Array.from(nodes) }); }
+      catch (e) { console.warn('mermaid render skipped:', e); }
+    };
+    Reveal.on('ready', () => renderMermaid());
+    Reveal.on('slidechanged', e => renderMermaid(e.currentSlide));
+  }
+</script>
+</body>
+</html>
