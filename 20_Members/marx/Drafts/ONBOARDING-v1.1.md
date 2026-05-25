@@ -4,7 +4,7 @@ updated: 2026-05-25
 version: v1.1
 supersedes: v1.0 (2026-05-22)
 type: onboarding
-status: draft
+status: active
 tags:
   - onboarding
   - team

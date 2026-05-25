@@ -4,8 +4,8 @@
   "title": "关联Claude账号替代API Key方案咨询",
   "titleGenerationStatus": "success",
   "createdAt": 1779673390125,
-  "updatedAt": 1779674441751,
-  "lastResponseAt": 1779674441751,
+  "updatedAt": 1779674700325,
+  "lastResponseAt": 1779674700325,
   "sessionId": "b48038b6-4694-4fed-814e-d3b18b32ae32",
   "providerState": {
     "providerSessionId": "b48038b6-4694-4fed-814e-d3b18b32ae32"
@@ -14,10 +14,10 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 2897,
-    "cacheReadInputTokens": 92609,
+    "cacheCreationInputTokens": 2353,
+    "cacheReadInputTokens": 99718,
     "contextWindow": 1000000,
-    "contextTokens": 95507,
+    "contextTokens": 102072,
     "percentage": 10,
     "contextWindowIsAuthoritative": true
   }
