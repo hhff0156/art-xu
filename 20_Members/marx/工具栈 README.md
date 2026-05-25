@@ -122,7 +122,7 @@ aliases:
 ### 个人配套笔记
 - [[20_Members/marx/Drafts/Skill 候选清单-20260525]]
 - [[20_Members/marx/Drafts/OpenClaw 部署 checklist-20260525]]
-- [[20_Members/marx/Drafts/MCP-API-Hooks-CLI 概念关系图解]]
+- [[MCP-API-Hooks-CLI 概念关系图解]]
 
 ## 更新日志
 

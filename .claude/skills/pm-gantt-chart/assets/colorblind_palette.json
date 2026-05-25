@@ -1,0 +1,12 @@
+{
+  "name": "colorblind",
+  "description": "Okabe-Ito 配色（2008），对红绿色盲、蓝黄色盲均友好。给投资方报告 / 投影演示 / 色弱观众优先使用。来源 https://jfly.uni-koeln.de/color/",
+  "phase_colors": {
+    "开发": "#0072B2",
+    "前期": "#56B4E9",
+    "拍摄": "#E69F00",
+    "后期": "#009E73",
+    "宣发": "#D55E00"
+  },
+  "other_color": "#999999"
+}
