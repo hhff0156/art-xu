@@ -35,4 +35,4 @@ Claude Code 的子 Agent 机制 —— 主 Agent 派生独立上下文的子 Age
 
 ## 🔗 关联 LLMWiki
 
-本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_SubAgents|概念_SubAgents]]
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[3-资源 Resources/LLMWiki/wiki/concepts/概念_SubAgents|概念_SubAgents]]

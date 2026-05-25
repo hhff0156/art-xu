@@ -217,4 +217,4 @@ comm -23 /tmp/digest_links.txt /tmp/wiki_files.txt
 - [[Lore Master 岗位手册]] · wiki 治理总入口
 - [[反链待办工作法]] · 反链 review 流程
 - [[_canon-YAML-schema]] · YAML 规范
-- LLMWiki:[[LLMWiki-Release-v1.0/README]] · [[LLMWiki-Release-v1.0/TheSchema]]
+- LLMWiki:[[3-资源 Resources/LLMWiki/README]] · [[TheSchema]]

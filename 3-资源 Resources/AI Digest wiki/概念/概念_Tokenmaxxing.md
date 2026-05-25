@@ -35,7 +35,7 @@ _(待补充)_
 
 ## 🔗 关联 LLMWiki
 
-本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_Tokenmaxxing|概念_Tokenmaxxing]]
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[3-资源 Resources/LLMWiki/wiki/concepts/概念_Tokenmaxxing|概念_Tokenmaxxing]]
 
 ---
 
@@ -43,8 +43,8 @@ _(待补充)_
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[公司_Y_Combinator]] (×2)
-- [[人物_Garry_Tan]] (×1)
-- [[公司_Microsoft]] (×1)
-- [[产品_GBrain]] (×1)
-- [[产品_WinFS]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Y_Combinator]] (×2)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Garry_Tan]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Microsoft]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_GBrain]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_WinFS]] (×1)

@@ -33,6 +33,6 @@ Notion · 知识管理与协作软件公司。AI 时代加大了 AI Writing / Q&
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[产品_Cursor]] (×1)
-- [[人物_Ryo_Lu]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Cursor]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Ryo_Lu]] (×1)
 - [[公司_Stripe]] (×1)

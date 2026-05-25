@@ -155,7 +155,7 @@ aliases: [Claude Code 大型代码库最佳实践, How Claude Code works in larg
 ## 五、Vault 内关联
 
 - 实操配置见:[[Claude Code grep+LSP 双模式搜索配置]]
-- 产品页:[[产品_Claude_Code]]
-- 核心论点对应概念:[[概念_Harness_Engineering]]
-- 导航机制对应概念:[[概念_grep_vs_RAG]]
-- 符号级搜索对应概念:[[概念_LSP]]
+- 产品页:[[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]]
+- 核心论点对应概念:[[3-资源 Resources/AI Digest wiki/概念/概念_Harness_Engineering]]
+- 导航机制对应概念:[[3-资源 Resources/AI Digest wiki/概念/概念_grep_vs_RAG]]
+- 符号级搜索对应概念:[[3-资源 Resources/AI Digest wiki/概念/概念_LSP]]

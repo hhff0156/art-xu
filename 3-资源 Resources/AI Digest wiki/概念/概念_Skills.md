@@ -35,4 +35,4 @@ Anthropic 在 2026 年推出的 Claude 能力扩展机制 —— 允许用户/�
 
 ## 🔗 关联 LLMWiki
 
-本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_Skills|概念_Skills]]
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[3-资源 Resources/LLMWiki/wiki/concepts/概念_Skills|概念_Skills]]

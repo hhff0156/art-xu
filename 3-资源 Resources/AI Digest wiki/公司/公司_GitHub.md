@@ -40,4 +40,4 @@ _(待补充)_
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
 - [[公司_OpenClaw]] (×1)
-- [[人物_Peter_Steinberger]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Peter_Steinberger]] (×1)

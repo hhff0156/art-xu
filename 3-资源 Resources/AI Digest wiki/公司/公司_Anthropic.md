@@ -39,8 +39,8 @@ Claude 系列模型开发商。创立于 2021 年,前 OpenAI 员工创办,以「
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[产品_Claude_Managed_Agents]] (×3)
-- [[产品_Claude_Code]] (×3)
-- [[产品_MCP_Tunnels]] (×2)
-- [[公司_Cognition]] (×2)
-- [[公司_OpenAI]] (×2)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Managed_Agents]] (×3)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]] (×3)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_MCP_Tunnels]] (×2)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Cognition]] (×2)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_OpenAI]] (×2)

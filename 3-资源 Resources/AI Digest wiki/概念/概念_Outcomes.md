@@ -15,11 +15,11 @@ tags: [ai-digest, 概念, minimal-content, anthropic]
 类别:**概念**
 
 ## TL;DR
-[[公司_Anthropic]] 在 2026-05-06 给 [[产品_Claude_Managed_Agents]] 推出的**成功评估机制**:用户写一份描述「什么算成功」的 rubric,由一个独立 grader(拥有自己的 context window,不会被 agent 推理污染)对每个输出打分并指出该改什么。内部 benchmark 中,outcomes 让任务成功率最多提升 10 个百分点(docx +8.4%、pptx +10.1%)。
+[[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] 在 2026-05-06 给 [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Managed_Agents]] 推出的**成功评估机制**:用户写一份描述「什么算成功」的 rubric,由一个独立 grader(拥有自己的 context window,不会被 agent 推理污染)对每个输出打分并指出该改什么。内部 benchmark 中,outcomes 让任务成功率最多提升 10 个百分点(docx +8.4%、pptx +10.1%)。
 
 ## 关键事实
 - **发布日期**:2026-05-06
-- **隶属产品**:[[产品_Claude_Managed_Agents]]
+- **隶属产品**:[[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Managed_Agents]]
 - **核心创新**:grader 拥有独立 context window,避免被 agent 推理污染
 - **benchmark 提升**:任务成功率最多 +10pp(docx +8.4%、pptx +10.1%)
 - **早期用户**:

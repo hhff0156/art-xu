@@ -39,4 +39,4 @@ AI 编程工具选择题:用 grep + 文件读取的「确定性检索」,还是�
 
 ## 🔗 关联 LLMWiki
 
-本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_grep_vs_RAG|概念_grep_vs_RAG]]
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[3-资源 Resources/LLMWiki/wiki/concepts/概念_grep_vs_RAG|概念_grep_vs_RAG]]

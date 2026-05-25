@@ -41,5 +41,5 @@ _(待补充)_
 
 - [[产品_Codex]] (×1)
 - [[概念_Agent]] (×1)
-- [[产品_Claude_Code]] (×1)
-- [[人物_Peter_Yang]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Peter_Yang]] (×1)

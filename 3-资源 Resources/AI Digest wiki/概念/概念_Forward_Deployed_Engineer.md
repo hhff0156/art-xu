@@ -35,7 +35,7 @@ _(待补充)_
 
 ## 🔗 关联 LLMWiki
 
-本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_Forward_Deployed_Engineer|概念_Forward_Deployed_Engineer]]
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[3-资源 Resources/LLMWiki/wiki/concepts/概念_Forward_Deployed_Engineer|概念_Forward_Deployed_Engineer]]
 
 ---
 
@@ -43,5 +43,5 @@ _(待补充)_
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[公司_Box]] (×1)
-- [[人物_Aaron_Levie]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Box]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Aaron_Levie]] (×1)

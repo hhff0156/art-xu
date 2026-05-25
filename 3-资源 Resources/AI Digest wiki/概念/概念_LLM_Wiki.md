@@ -35,4 +35,4 @@ marx 在 vault 内的「LLM 主题 Wiki」子项目,用 PARA + entity-relation �
 
 ## 🔗 关联 LLMWiki
 
-本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_LLM_Wiki|概念_LLM_Wiki]]
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[3-资源 Resources/LLMWiki/wiki/concepts/概念_LLM_Wiki|概念_LLM_Wiki]]

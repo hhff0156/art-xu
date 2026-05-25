@@ -201,8 +201,8 @@ which pyright-langserver typescript-language-server
 - [mcp-language-server (isaacphi)](https://github.com/isaacphi/mcp-language-server)
 - [Claude Code MCP 文档](https://code.claude.com/docs/en/mcp)
 - 上游理论:[[Claude Code 在大型代码库中的最佳实践]]
-- 产品页:[[产品_Claude_Code]]
-- 概念页:[[概念_LSP]] · [[概念_grep_vs_RAG]]
+- 产品页:[[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]]
+- 概念页:[[3-资源 Resources/AI Digest wiki/概念/概念_LSP]] · [[3-资源 Resources/AI Digest wiki/概念/概念_grep_vs_RAG]]
 
 ---
 

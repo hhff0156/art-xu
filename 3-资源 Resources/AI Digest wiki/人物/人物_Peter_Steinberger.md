@@ -41,5 +41,5 @@ OpenClaw 创始人。前 PSPDFKit 创办人,德国 iOS 老牌开发者,转型 AI
 
 - [[公司_OpenClaw]] (×1)
 - [[公司_GitHub]] (×1)
-- [[产品_OpenClaw]] (×1)
-- [[产品_Cotypist]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_OpenClaw]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Cotypist]] (×1)

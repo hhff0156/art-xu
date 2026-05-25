@@ -285,7 +285,7 @@ python3 ~/scripts/scan-dead-links.py "/Users/marx13738460375/Documents/Obsidian 
 
 **LLMWiki 概念类(共 22 个,见 [[LLM学习路线]] 的 ⏳ 列表实化):**
 - [[Anthropic Best Practices]] · [[概念_环境变量管理]] · [[概念_how-claude-code-works]]
-- 其余 22 个见 [[LLMWiki-Release-v1.0/README|LLMWiki]] 索引
+- 其余 22 个见 [[3-资源 Resources/LLMWiki/README|LLMWiki]] 索引
 
 **方法论 / 课程 / 规范类:**
 - [[平台-档-2026-5DIM 五维评估]]

@@ -10,25 +10,25 @@ tags:
   - ai-copilot
   - business-tool
 related:
-  - "[[概念_MCP]]"
-  - "[[产品_Claude_Code]]"
-  - "[[人物_Dan_Shipper]]"
-  - "[[人物_Alex_Rattray]]"
-  - "[[公司_Stainless]]"
-  - "[[公司_Anthropic]]"
-  - "[[产品_Notion]]"
-  - "[[产品_HubSpot]]"
-source_tweet: "https://x.com/danshipper/status/2057122805657821240"
-source_podcast: "AI and I · Alex Rattray on Stainless (2026-10)"
-source_event: "Anthropic 2026-05 以 3 亿美元收购 Stainless"
-captured_via: "follow-builders digest · 2026-05-22 AI Builders Digest"
+  - "[[3-资源 Resources/AI Digest wiki/概念/概念_MCP]]"
+  - "[[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]]"
+  - "[[3-资源 Resources/AI Digest wiki/人物/人物_Dan_Shipper]]"
+  - "[[3-资源 Resources/AI Digest wiki/人物/人物_Alex_Rattray]]"
+  - "[[3-资源 Resources/AI Digest wiki/公司/公司_Stainless]]"
+  - "[[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]]"
+  - "[[3-资源 Resources/AI Digest wiki/产品/产品_Notion]]"
+  - "[[3-资源 Resources/AI Digest wiki/产品/产品_HubSpot]]"
+source_tweet: https://x.com/danshipper/status/2057122805657821240
+source_podcast: AI and I · Alex Rattray on Stainless (2026-10)
+source_event: Anthropic 2026-05 以 3 亿美元收购 Stainless
+captured_via: follow-builders digest · 2026-05-22 AI Builders Digest
 updated: 2026-05-22
 ---
 
 # 方法论 · MCP server 设计 + 公司大脑工作流
 
-> **来源**:[[人物_Dan_Shipper]](Every CEO,Stainless 早期投资人) 2026-05-22 的推文,综合他 2026-10 月采访 [[人物_Alex_Rattray]](Stainless CEO)的 [[产品_AI_and_I]] 播客内容
-> **触发事件**:[[公司_Anthropic]] 以 3 亿美元收购 [[公司_Stainless]],Dan 把 10 月那期节目翻出来重新审视
+> **来源**:[[3-资源 Resources/AI Digest wiki/人物/人物_Dan_Shipper]](Every CEO,Stainless 早期投资人) 2026-05-22 的推文,综合他 2026-10 月采访 [[3-资源 Resources/AI Digest wiki/人物/人物_Alex_Rattray]](Stainless CEO)的 [[3-资源 Resources/AI Digest wiki/产品/产品_AI_and_I]] 播客内容
+> **触发事件**:[[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] 以 3 亿美元收购 [[3-资源 Resources/AI Digest wiki/公司/公司_Stainless]],Dan 把 10 月那期节目翻出来重新审视
 > **本质**:**这不是关于 Stainless 的方法,这是关于"怎么用 MCP + Claude Code 在自己公司里建 AI copilot"的方法**
 
 ---
@@ -252,12 +252,12 @@ git push -u origin main
 
 ### 3.3 相关 entity
 
-- [[人物_Dan_Shipper]](Every CEO,本方法论 messenger)
-- [[人物_Alex_Rattray]](Stainless CEO,本方法论原始智识来源)
-- [[公司_Stainless]](API SDK 生成,Anthropic 收购)
-- [[公司_Anthropic]](Claude 母公司)
-- [[概念_MCP]](本方法论核心协议)
-- [[产品_Claude_Code]](公司大脑模式的承载工具)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Dan_Shipper]](Every CEO,本方法论 messenger)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Alex_Rattray]](Stainless CEO,本方法论原始智识来源)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Stainless]](API SDK 生成,Anthropic 收购)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]](Claude 母公司)
+- [[3-资源 Resources/AI Digest wiki/概念/概念_MCP]](本方法论核心协议)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]](公司大脑模式的承载工具)
 
 ---
 
@@ -280,7 +280,7 @@ git push -u origin main
 - 上游:[[Obsidian-Pipeline-Methodology]] · [[团队-Obsidian-Git-接入SOP]]
 - 同级:[[AI协作方法]] · [[平台层-方法论银行]]
 - 下游/衍生:(待补 · §4 待办落地后)
-- 引用术语:[[概念_MCP]] · [[产品_Claude_Code]]
+- 引用术语:[[3-资源 Resources/AI Digest wiki/概念/概念_MCP]] · [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]]
 
 ---
 
