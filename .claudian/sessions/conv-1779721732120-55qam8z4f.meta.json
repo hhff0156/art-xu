@@ -4,8 +4,8 @@
   "title": "Hermes与Open Claw vibe coding实操指南",
   "titleGenerationStatus": "success",
   "createdAt": 1779721732120,
-  "updatedAt": 1779728676751,
-  "lastResponseAt": 1779728676751,
+  "updatedAt": 1779729084396,
+  "lastResponseAt": 1779729084396,
   "sessionId": "88ed2235-909e-451d-9147-56aa10daaf9c",
   "providerState": {
     "providerSessionId": "88ed2235-909e-451d-9147-56aa10daaf9c"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 639,
-    "cacheReadInputTokens": 389155,
+    "cacheCreationInputTokens": 7167,
+    "cacheReadInputTokens": 390447,
     "contextWindow": 1000000,
-    "contextTokens": 389795,
-    "percentage": 39,
+    "contextTokens": 397615,
+    "percentage": 40,
     "contextWindowIsAuthoritative": true
   }
 }

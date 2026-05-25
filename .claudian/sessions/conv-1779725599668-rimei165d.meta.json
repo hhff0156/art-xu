@@ -4,20 +4,20 @@
   "title": "修订浙创中心OPC社区运营可行性方案",
   "titleGenerationStatus": "success",
   "createdAt": 1779725599668,
-  "updatedAt": 1779728548832,
-  "lastResponseAt": 1779728548832,
+  "updatedAt": 1779730561932,
+  "lastResponseAt": 1779730561932,
   "sessionId": "06ee3c4e-b4c7-4de7-8f07-c761d5b2f41b",
   "providerState": {
     "providerSessionId": "06ee3c4e-b4c7-4de7-8f07-c761d5b2f41b"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 1,
-    "cacheCreationInputTokens": 803,
-    "cacheReadInputTokens": 269827,
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 2024,
+    "cacheReadInputTokens": 285872,
     "contextWindow": 1000000,
-    "contextTokens": 270631,
-    "percentage": 27,
+    "contextTokens": 287902,
+    "percentage": 29,
     "contextWindowIsAuthoritative": true
   }
 }
