@@ -25,7 +25,7 @@ aliases: [marx, Marx]
 
 - `Lessons/` — 个人 lesson 收集（私有，不进 Git）
 - `Memory/` — 个人创作直觉 / 灵感卡片（私有，不进 Git）
-- `Drafts/` — 草稿区（已有：`ONBOARDING-v1.1.md`、`ONBOARDING-v1.1-PR描述.md`）
+- `Drafts/` — 草稿区（当前无活动草稿；历次完工草稿见 [[4-归档 Archives/团队接入-v1.1草稿/ONBOARDING-v1.1|团队接入 v1.1 草稿归档]]）
 
 ## 联系方式
 

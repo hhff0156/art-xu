@@ -4,8 +4,11 @@ Claudian / 其他 AI 工具默认把生成内容写到这里（按 CLAUDE.md「A
 
 ## 当前内容
 
-- `ONBOARDING-v1.1.md` — ONBOARDING.md 改版草稿
-- `ONBOARDING-v1.1-PR描述.md` — 配套 PR 描述
+（暂无活动草稿）
+
+## 历史完工草稿
+
+- 2026-05-22 ~ 2026-05-25 · ONBOARDING v1.1 改版 → [[4-归档 Archives/团队接入-v1.1草稿/ONBOARDING-v1.1|草稿]] · [[4-归档 Archives/团队接入-v1.1草稿/ONBOARDING-v1.1-PR描述|PR 描述]]
 
 ## 工作流
 
