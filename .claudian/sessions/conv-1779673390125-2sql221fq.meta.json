@@ -1,0 +1,24 @@
+{
+  "id": "conv-1779673390125-2sql221fq",
+  "providerId": "claude",
+  "title": "关联Claude账号替代API Key方案咨询",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779673390125,
+  "updatedAt": 1779673453775,
+  "lastResponseAt": 1779673453775,
+  "sessionId": "b48038b6-4694-4fed-814e-d3b18b32ae32",
+  "providerState": {
+    "providerSessionId": "b48038b6-4694-4fed-814e-d3b18b32ae32"
+  },
+  "currentNote": "00_Team/Onboarding/ONBOARDING.md",
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 4413,
+    "cacheReadInputTokens": 26042,
+    "contextWindow": 1000000,
+    "contextTokens": 30456,
+    "percentage": 3,
+    "contextWindowIsAuthoritative": true
+  }
+}

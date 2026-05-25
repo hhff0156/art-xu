@@ -4,6 +4,20 @@
   "title": "Restructure Obsidian vault for team collaboration",
   "titleGenerationStatus": "success",
   "createdAt": 1779672335903,
-  "updatedAt": 1779672340780,
-  "sessionId": null
+  "updatedAt": 1779673456558,
+  "lastResponseAt": 1779673456558,
+  "sessionId": "b2397f58-684d-44fc-8edb-44ec5dc921f8",
+  "providerState": {
+    "providerSessionId": "b2397f58-684d-44fc-8edb-44ec5dc921f8"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2929,
+    "cacheReadInputTokens": 104068,
+    "contextWindow": 1000000,
+    "contextTokens": 106998,
+    "percentage": 11,
+    "contextWindowIsAuthoritative": true
+  }
 }
