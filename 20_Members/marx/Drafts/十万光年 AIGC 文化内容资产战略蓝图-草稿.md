@@ -57,9 +57,7 @@ flowchart LR
     B2 --> C2
     B3 --> C3
 
-    style A1 fill:#fef3c7
-    style B1 fill:#dbeafe
-    style C1 fill:#d1fae5
+    style B1 fill:#fef3c7,stroke:#92400e
 ```
 
 **核心公式**:
@@ -156,8 +154,7 @@ flowchart LR
     E --> F[案例沉淀/标杆企业]
     F --> A
 
-    style E fill:#fef3c7
-    style F fill:#d1fae5
+    style E fill:#fef3c7,stroke:#92400e
 ```
 
 服务对象:雅戈尔、博洋、奥克斯、富邦、江山万里、中哲等本地龙头 + 鄞州留创会 / 侨商商会会员单位。
@@ -193,9 +190,7 @@ flowchart TD
     D --> E["第五步:资产沉淀<br/>剧本+视觉+数字人物/空间+版权授权"]
     E -.复用.-> B
 
-    style A fill:#fef3c7
-    style C fill:#dbeafe
-    style E fill:#d1fae5
+    style C fill:#fef3c7,stroke:#92400e
 ```
 
 每个项目沉淀四类资产,可重复用于续集、衍生短片、文旅活动、展陈、AR 导览、海外发行和品牌联名。
@@ -219,8 +214,7 @@ flowchart LR
     LU --> IE[爱尔兰<br/>欧盟数字与税务]
     IE --> EU[欧盟市场<br/>平台+文旅+品牌]
 
-    style CN fill:#fef3c7
-    style EU fill:#d1fae5
+    style EU fill:#fef3c7,stroke:#92400e
 ```
 
 ---
@@ -333,10 +327,7 @@ flowchart TD
     SP -.场景内容化.-> SWGY
     SWGY -.内容供应.-> PL
 
-    style SWGY fill:#fef3c7
-    style HTJC fill:#dbeafe
-    style DC fill:#d1fae5
-    style CAP fill:#fce7f3
+    style SWGY fill:#fef3c7,stroke:#92400e
 ```
 
 ---
