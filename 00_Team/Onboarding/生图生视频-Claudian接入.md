@@ -1,0 +1,84 @@
+---
+type: onboarding
+tags:
+  - team
+  - 工具
+  - claudian
+  - 生图
+  - 生视频
+status: active
+---
+
+# 在 Claudian 接入「生图 / 生视频」(vault-media)
+
+> 公司自建的 **生图（GPT-image-2）/ 生视频（Seedance 2.0）** 能力，已部署在公司服务器上。
+> 你**不用装任何东西、不用申请 API Key**——只要 Claudian 能正常用，连上远程服务、填入你的专属令牌即可。
+> API 密钥由公司在服务器统一保管，你看不到也不用管。
+
+---
+
+## 0. 前提
+
+1. Claudian 已能正常对话（见 [[ONBOARDING]]）。
+2. 找 **@marx** 要一个**你专属的访问令牌**（形如 `vmcp_xxxxxxxx`，每人一个）。⚠️ 别外传、别提交进 git。
+
+---
+
+## 1. 在 Claudian 添加远程 MCP 服务器
+
+Claudian 设置 → **MCP 服务器** → 点 `+`，按下表填：
+
+| 字段 | 填写 |
+|---|---|
+| Server name | `vault-media` |
+| **Type** | **HTTP / Streamable HTTP**（**不是** Stdio）|
+| **URL** | `https://mcp.swgn100k.com/mcp` |
+| **鉴权头 / Header** | `Authorization: Bearer 你的令牌` |
+| Enabled | 开 |
+| Context-saving mode | 关（这样直接说话就能用，不必 @ 提及）|
+
+> 如果界面里没有"请求头 / Header"输入框，改为编辑**本库**的 `.claude/mcp.json`：
+> ```json
+> {
+>   "mcpServers": {
+>     "vault-media": {
+>       "type": "http",
+>       "url": "https://mcp.swgn100k.com/mcp",
+>       "headers": { "Authorization": "Bearer 你的令牌" }
+>     }
+>   }
+> }
+> ```
+
+---
+
+## 2. 重载 Obsidian
+
+`Cmd/Ctrl + P` → 输入 `reload` → 选 **Reload app without saving**。
+
+---
+
+## 3. 直接用（说人话即可）
+
+| 你说 | 结果 |
+|---|---|
+| `帮我生成一张极简风格的封面图` | 图片**自动存进** `attachments/`，笔记里直接显示 |
+| `生成一个 5 秒的产品短视频` | 视频**自动下载进** `attachments/` 并嵌入，可直接播放 |
+| `把我笔记里的 logo.png 背景改成白色` | 改图 |
+| `把 cover.png 做成一个 5 秒动画` | 图生视频 |
+
+> 生视频时 Claudian 会跑一条下载命令，按你的权限模式可能**弹一次确认**，点同意即可（不是出错）。
+
+---
+
+## 4. 注意事项
+
+- **令牌是你专属的：别提交进 git、别发群、别外传。** 本库已把 `.claude/mcp.json` 加入忽略，正常不会被提交；但仍请留意，不要把令牌写进任何会提交的笔记。
+- 令牌丢失 / 人员变动，找 **@marx** 重发或吊销（不影响其他人）。
+- 服务跑在公司服务器，偶发繁忙时生视频可能要等 1–3 分钟，属正常。
+
+---
+
+## 相关
+- [[Claudian 常用指令]]
+- [[ONBOARDING]]
