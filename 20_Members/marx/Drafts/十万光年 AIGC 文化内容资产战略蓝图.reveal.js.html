@@ -482,42 +482,143 @@ body.reveal-viewport,
 }
 
 </style>
+
+<style>
+/* ===== fit-to-slide overrides v4 — government/SOE grade + poster row ===== */
+.reveal { font-family: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "PingFang SC", serif; }
+.reveal .slides section { padding: 1.0em 1.4em !important; box-sizing: border-box; text-align: left; }
+.reveal h1 { font-size: 1.8em !important; line-height: 1.2; margin: 0 0 0.35em; font-weight: 700; color: #1f1f1f; }
+.reveal h2 { font-size: 1.45em !important; line-height: 1.2; margin: 0 0 0.45em; font-weight: 600; color: #1f1f1f; border-bottom: 2px solid rgba(146, 64, 14, 0.25); padding-bottom: 0.2em; }
+.reveal h3 { font-size: 1.08em !important; line-height: 1.3; margin: 0.55em 0 0.25em; font-weight: 600; color: #3a2410; }
+.reveal p, .reveal li { font-size: 0.82em !important; line-height: 1.55; color: #2a2a2a; }
+.reveal table { font-size: 0.6em !important; margin: 0.35em auto !important; width: 100%; table-layout: auto; border-collapse: collapse; }
+.reveal table th, .reveal table td { padding: 0.3em 0.55em !important; line-height: 1.45; vertical-align: top; word-break: break-word; border-bottom: 1px solid rgba(146, 64, 14, 0.15); }
+.reveal table th { background: rgba(146, 64, 14, 0.08); font-weight: 600; color: #3a2410; border-bottom: 1.5px solid rgba(146, 64, 14, 0.35); }
+.reveal table tr:hover td { background: rgba(254, 243, 199, 0.25); }
+.reveal .embed-img { margin: 0.4em auto !important; text-align: center; max-height: 36vh; }
+.reveal .embed-img img { display: block; max-width: 78% !important; max-height: 34vh !important; width: auto !important; height: auto !important; object-fit: contain; margin: 0 auto !important; border-radius: 4px; box-shadow: 0 3px 14px rgba(0,0,0,0.10); }
+.reveal section.source-cover .embed-img img { max-height: 42vh !important; max-width: 70% !important; }
+
+/* ===== poster row (3+ horizontally arranged posters) ===== */
+.reveal .poster-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 0.7em !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  margin: 0.5em 0 !important;
+  max-height: 56vh !important;
+  width: 100% !important;
+}
+.reveal .poster-row .embed-img {
+  flex: 1 1 0 !important;
+  margin: 0 !important;
+  max-height: 56vh !important;
+  text-align: center;
+}
+.reveal .poster-row .embed-img img {
+  max-width: 100% !important;
+  max-height: 54vh !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover !important;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+
+/* mermaid */
+.reveal pre.mermaid, .reveal .mermaid { max-height: 45vh !important; margin: 0.4em auto !important; text-align: center; font-size: 0.82em; }
+.reveal pre.mermaid svg, .reveal .mermaid svg { max-height: 44vh !important; width: auto !important; margin: 0 auto !important; }
+
+/* callouts */
+.reveal .callout { margin: 0.45em 0 !important; padding: 0.55em 0.85em !important; font-size: 0.82em; border-radius: 3px; border-left-width: 3px; border-left-style: solid; }
+.reveal .callout-title { font-size: 0.95em !important; margin-bottom: 0.2em !important; font-weight: 600; }
+.reveal .callout-body p { margin: 0.25em 0 !important; }
+
+/* lists */
+.reveal ul, .reveal ol { margin: 0.35em 0 0.35em 1.3em !important; }
+.reveal li { margin: 0.15em 0 !important; }
+.reveal hr { margin: 0.5em 0 !important; opacity: 0.25; border-color: #92400e; }
+.reveal blockquote { font-size: 0.85em !important; margin: 0.45em 0 !important; padding: 0.45em 0.85em !important; border-left: 3px solid #92400e; background: rgba(254, 243, 199, 0.35); border-radius: 0 3px 3px 0; font-style: normal; }
+.reveal .slides section.scrollable { overflow-y: auto !important; max-height: 96vh; }
+.reveal .progress { color: #92400e; height: 4px; }
+.reveal .slide-number { background: rgba(146, 64, 14, 0.12); border-radius: 3px; font-family: "PingFang SC", sans-serif; font-size: 0.7em; }
+.reveal .controls { color: #92400e; }
+.reveal strong { color: #3a2410; font-weight: 700; }
+.reveal em { color: #5a3a18; font-style: italic; }
+</style>
+
 </head>
 <body>
 <div class="reveal">
   <div class="slides">
-<section class="source-cover" id="sec-十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">COVER</div><h2>十万光年 AIGC 文化内容资产战略蓝图-草稿</h2><div class="src-path">📄 20_Members/marx/Drafts/十万光年 AIGC 文化内容资产战略蓝图-草稿.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>十万光年 AIGC 文化内容资产战略蓝图 V0.1</td></tr><tr><th>created</th><td>2026-05-25</td></tr><tr><th>author</th><td>marx</td></tr><tr><th>tags</th><td><span class="tag">运营规划</span> <span class="tag">战略蓝图</span> <span class="tag">十万光年</span> <span class="tag">AIGC</span> <span class="tag">短剧</span> <span class="tag">OPC</span> <span class="tag">HTJC</span> <span class="tag">draft</span></td></tr><tr><th>aliases</th><td><span class="tag">十万光年战略蓝图</span> <span class="tag">运营规划整合版</span></td></tr><tr><th>status</th><td>draft</td></tr><tr><th>sources</th><td><span class="tag">desktop://运营规划/OPC社区运营合作方案0521-6053044d(1).md</span> <span class="tag">desktop://运营规划/十万光年公司简介优化意见与业务模型框架_V0.1.md</span> <span class="tag">desktop://运营规划/HTJC_十万光年_欧盟短剧出海资本BP重构笔记_V0.1.md</span></td></tr></table></details><h1 id="十万光年-AIGC-文化内容资产战略蓝图-V0-1">十万光年 AIGC 文化内容资产战略蓝图 V0.1</h1><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>一句话定位</div><div class="callout-body"><p>我们不是单纯做 AI 短剧,而是用 AIGC 把原创 IP、中国成熟文化 IP 和真实空间 IP 转化为<strong>可发行、可授权、可分账、可联动线下空间的内容资产</strong>。</p>
-<p>三站布局:<strong>宁波 OPC 旗舰社区</strong>(国内落地) → <strong>公司业务模型升级</strong>(中段能力) → <strong>HTJC 欧盟跨境平台</strong>(海外扩张)。</p></div></div><p><figure class="embed-img"><img src="../attachments/cover-strategy-20260525.png" alt="cover-strategy-20260525.png" style="max-width:100%;max-height:62vh;display:block;margin:0 auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,0.12);"/></figure></p><p>整合自三份运营规划源文档:</p><ul><li><strong>OPC 社区运营合作方案 V1</strong>(2026-05-21):宁波东创公司主体、十万光年专业运营的浙创中心 AI 电影 OPC 社区落地方案</li><li><strong>公司简介优化意见与业务模型框架 V0.1</strong>(2026-05-21):面向资本和国资基金的公司定位升级与五步业务闭环</li><li><strong>HTJC 欧盟短剧出海资本 BP 重构笔记 V0.1</strong>(2026-05-19):与 HTJC 合作的欧盟 AIGC 文化内容资产平台架构</li></ul><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">01 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="一图概览-三站联动战略">一图概览:三站联动战略</h2><pre class="mermaid">flowchart LR
-    subgraph 国内[&quot;国内落地 · 第一站&quot;]
-        A1[宁波 OPC 旗舰社区]
-        A2[制造业/外贸订单池]
-        A3[18 所高校人才生态]
-    end
-
-    subgraph 公司[&quot;公司能力 · 第二站&quot;]
-        B1[AIGC 影视生产 Pipeline]
-        B2[三层 IP 资产池]
-        B3[原创双 IP:银河遗纪+IDB]
-    end
-
-    subgraph 海外[&quot;海外扩张 · 第三站&quot;]
-        C1[HTJC 欧盟合规架构]
-        C2[欧洲本地 IP 入口]
-        C3[B 端平台+文旅空间]
-    end
-
-    A1 --&gt; B1
-    A2 --&gt; B1
-    A3 --&gt; B2
-    B1 --&gt; C1
-    B2 --&gt; C2
-    B3 --&gt; C3
-
-    style B1 fill:#fef3c7,stroke:#92400e</pre><p><strong>核心公式</strong>:</p><blockquote><p>成熟 IP / 原创 IP / 空间 IP × AIGC 短剧化生产 × 欧盟合规结构 × B 端平台与文旅场景 = 可复制的内容资产组合</p></blockquote><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">02 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="1-公司定位-从-AI-短剧公司-到-内容资产平台">1. 公司定位:从"AI 短剧公司"到"内容资产平台"</h2><h3 id="现有表达-创作者路演稿">现有表达(创作者路演稿)</h3><p>十万光年是一家 AI 电影 / AI 短剧公司,拥有双 IP 战略,通过 AI 生产工具降低影视制作成本,打造中国原创科幻和悬疑内容。</p><h3 id="资本版升级表达">资本版升级表达</h3><p>十万光年是一家 <strong>AIGC 影视内容生产与 IP 资产运营公司</strong>,核心能力是用 AI 重构影视内容的开发、制作、测试、分发和衍生流程。以原创 IP 为长期资产,以成熟 IP 改编和短剧化生产为早期商业验证路径,面向国内外平台、文旅空间、品牌和产业资本提供可规模化、可合规、可商业化的内容资产。</p><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>叙事转变</div><div class="callout-body"><p>原来:我们有两个原创 IP,用 AI 做短剧,未来靠平台、众创、衍生品变现。</p>
-<p>现在:我们用 AIGC 把 IP 从「故事资产」转化为「可发行、可分账、可授权、可联动线下空间」的<strong>内容资产</strong>。</p></div></div><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">03 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="2-核心能力-AI-电影级内容生产">2. 核心能力:AI 电影级内容生产</h2><table class="md-table">
+<section class="source-cover" id="sec-十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">COVER</div><h2>十万光年 AIGC 文化内容资产战略蓝图-草稿</h2><div class="src-path">📄 20_Members/marx/Drafts/十万光年 AIGC 文化内容资产战略蓝图-草稿.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>十万光年 AIGC 文化内容资产战略蓝图 V0.2</td></tr><tr><th>created</th><td>2026-05-25</td></tr><tr><th>author</th><td>marx</td></tr><tr><th>tags</th><td><span class="tag">运营规划</span> <span class="tag">战略蓝图</span> <span class="tag">十万光年</span> <span class="tag">AIGC</span> <span class="tag">短剧</span> <span class="tag">OPC</span> <span class="tag">HTJC</span> <span class="tag">draft</span></td></tr><tr><th>aliases</th><td><span class="tag">十万光年战略蓝图</span> <span class="tag">运营规划整合版</span></td></tr><tr><th>status</th><td>draft</td></tr><tr><th>sources</th><td><span class="tag">desktop://运营规划/OPC社区运营合作方案0521-6053044d(1).md</span> <span class="tag">desktop://运营规划/十万光年公司简介优化意见与业务模型框架_V0.1.md</span> <span class="tag">desktop://运营规划/HTJC_十万光年_欧盟短剧出海资本BP重构笔记_V0.1.md</span> <span class="tag">desktop://运营规划/文件(1).rar (9 张平台/课程截图)</span></td></tr></table></details><h1 id="十万光年-AIGC-文化内容资产战略蓝图-V0-2">十万光年 AIGC 文化内容资产战略蓝图 V0.2</h1><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>一句话定位</div><div class="callout-body"><p>我们不是单纯做 AI 短剧,而是用 AIGC 把原创 IP、中国成熟文化 IP 和真实空间 IP 转化为<strong>可发行、可授权、可分账、可联动线下空间的内容资产</strong>。</p>
+<p>三站布局:<strong>宁波 OPC 旗舰社区</strong>(国内落地) → <strong>公司业务模型升级</strong>(中段能力) → <strong>HTJC 欧盟跨境平台</strong>(海外扩张)。</p></div></div><p><figure class="embed-img"><img src="../attachments/cover-strategy-20260525.png" alt="cover-strategy-20260525.png" loading="lazy"/></figure></p><p><strong>整合自三份运营规划源文档 + 平台/课程截图素材</strong>:</p><ul><li><strong>OPC 社区运营合作方案 V1</strong>(2026-05-21):宁波东创公司主体、十万光年专业运营的浙创中心 AI 电影 OPC 社区落地方案</li><li><strong>公司简介优化意见与业务模型框架 V0.1</strong>(2026-05-21):面向资本和国资基金的公司定位升级与五步业务闭环</li><li><strong>HTJC 欧盟短剧出海资本 BP 重构笔记 V0.1</strong>(2026-05-19):与 HTJC 合作的欧盟 AIGC 文化内容资产平台架构</li><li><strong>9 张内部平台/课程截图</strong>:作为真实能力实证嵌入</li></ul><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">01 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="一图概览-三站联动战略">一图概览:三站联动战略</h2><p><figure class="embed-img"><img src="../attachments/three-station-overview-20260525.png" alt="three-station-overview-20260525.png" loading="lazy"/></figure></p><table class="md-table">
+<thead><tr>
+<th>站位</th>
+<th>关键任务</th>
+<th>核心资产</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一站·国内落地</strong>(宁波)</td>
+<td>OPC 旗舰社区 · 制造业/外贸订单池 · 18 所高校人才生态</td>
+<td>千帆型→旗舰型 OPC 社区运营资质</td>
+</tr>
+<tr>
+<td><strong>第二站·公司能力</strong>(中段)</td>
+<td>AIGC 影视生产 Pipeline · 三层 IP 资产池 · 原创双 IP(银河遗纪+IDB)</td>
+<td>内容资产库 + 可复用 AIGC 产线</td>
+</tr>
+<tr>
+<td><strong>第三站·海外扩张</strong>(欧盟)</td>
+<td>HTJC 欧盟合规架构 · 欧洲本地 IP 入口 · B 端平台 + 文旅空间</td>
+<td>跨境内容资产组合 + 卢/法/爱/中四地结构</td>
+</tr>
+</tbody></table><blockquote><p><strong>核心公式</strong>:成熟 IP / 原创 IP / 空间 IP × AIGC 短剧化生产 × 欧盟合规结构 × B 端平台与文旅场景 = <strong>可复制的内容资产组合</strong></p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">02 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="1-公司定位-AI-电影公司-内容资产平台">1. 公司定位:AI 电影公司 + 内容资产平台</h2><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>双驱动定位</div><div class="callout-body"><p>十万光年 = <strong>AI 电影公司</strong>(创作端)+ <strong>内容资产平台</strong>(运营端) 两条腿走路:一条腿做精品 AI 电影内容,一条腿做可复用、可授权、可分账的内容资产组合。</p></div></div><h3 id="双驱动各自承担什么">双驱动各自承担什么</h3><table class="md-table">
+<thead><tr>
+<th>驱动</th>
+<th>角色</th>
+<th>主要产出</th>
+<th>主要变现</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>① AI 电影公司</strong>(创作驱动)</td>
+<td>原创内容创造者 + AI 电影美学标准制定者</td>
+<td>精品 AI 电影短片 / 短剧 / 微电影 / 样片;原创双 IP(银河遗纪 + IDB)</td>
+<td>平台授权 · 分账 · 衍生品 · 品牌联名</td>
+</tr>
+<tr>
+<td><strong>② 内容资产平台</strong>(运营驱动)</td>
+<td>三层 IP 资产池运营 + 跨境内容资产组合管理</td>
+<td>中国成熟 IP 改编 · 欧洲本地 IP 转化 · 真实空间数字资产</td>
+<td>IP 改编服务费 · 文旅空间项目 · 平台供应链收入 · 产线服务输出</td>
+</tr>
+</tbody></table><h3 id="表达升级-从-创作者路演稿-到-资本与产业版">表达升级:从"创作者路演稿"到"资本与产业版"</h3><table class="md-table">
+<thead><tr>
+<th>现有(创作者自述)</th>
+<th>升级(资本+产业版)</th>
+</tr></thead><tbody>
+<tr>
+<td>AI 电影 / AI 短剧公司</td>
+<td><strong>AIGC 影视内容生产 + IP 资产运营</strong>双驱动公司</td>
+</tr>
+<tr>
+<td>双 IP 战略 + AI 降本</td>
+<td>用 AI 重构影视开发、制作、测试、分发、衍生<strong>全流程</strong></td>
+</tr>
+<tr>
+<td>原创科幻 + 悬疑内容</td>
+<td>原创 IP 为长期资产 + 成熟 IP 改编为早期变现</td>
+</tr>
+<tr>
+<td>(无)</td>
+<td>面向平台 / 文旅 / 品牌 / 国资产业基金,提供<strong>可规模化、可合规、可商业化</strong>的内容资产</td>
+</tr>
+</tbody></table><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>一句话叙事</div><div class="callout-body"><p>从「内容创业」升级为「跨境文化内容资产组合」——我们不只是做内容,我们是<strong>把 IP 变成可投资资产的工厂</strong>。</p></div></div><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">03 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="2-核心能力-AI-电影级内容生产">2. 核心能力:AI 电影级内容生产</h2><p><figure class="embed-img"><img src="../attachments/screenshot-platform-3panel-20260525.jpg" alt="screenshot-platform-3panel-20260525.jpg" loading="lazy"/></figure></p><blockquote><p><strong>真实自研工作台</strong>:Copy Writer(剧本/文案)+ Image Generator(分镜/视觉)+ Video Studio(成片/合成)三栏一体,支持 GPT-Image-2、Doubao-Seedance-2.0 等多模型,多比例(16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9)、多分辨率(480p/720p/1080p/24fps)、首帧尾帧/音频/水印控制。</p></blockquote><h3 id="五维能力矩阵">五维能力矩阵</h3><table class="md-table">
 <thead><tr>
 <th>能力维度</th>
 <th>内容</th>
@@ -532,82 +633,223 @@ body.reveal-viewport,
 </tr>
 <tr>
 <td><strong>多版本/多语言/多平台</strong></td>
-<td>竖屏短剧、横屏微电影、IP 样片、文旅空间短剧、数字人物内容、衍生</td>
+<td>竖屏短剧、横屏微电影、IP 样片、文旅空间短剧、数字人物、衍生内容</td>
 </tr>
 <tr>
 <td><strong>数据驱动追投机制</strong></td>
-<td>把内容投资拆成"小样片测试 + 数据验证 + 阶段追投",从盲押变组合管理</td>
+<td>内容投资拆成"小样片测试 + 数据验证 + 阶段追投",从盲押变组合管理</td>
 </tr>
 <tr>
-<td><strong>技术平台与 Agent</strong></td>
-<td>社区管理 Agent、法务咨询 Agent、一键软著/域名认证 Agent、人事招募 Agent</td>
+<td><strong>技术平台与 Agent 矩阵</strong></td>
+<td>社区管理 / 法务咨询 / 一键软著 / 一键域名 / 人事招募筛选 5 大 Agent</td>
 </tr>
-</tbody></table><p><figure class="embed-img"><img src="../attachments/aigc-pipeline-20260525.png" alt="aigc-pipeline-20260525.png" style="max-width:100%;max-height:62vh;display:block;margin:0 auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,0.12);"/></figure></p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">04 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="3-三层-IP-资产池">3. 三层 IP 资产池</h2><p><figure class="embed-img"><img src="../attachments/three-tier-ip-20260525.png" alt="three-tier-ip-20260525.png" style="max-width:100%;max-height:62vh;display:block;margin:0 auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,0.12);"/></figure></p><table class="md-table">
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">04 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="AIGC-影视生产流水线">AIGC 影视生产流水线</h2><p><figure class="embed-img"><img src="../attachments/aigc-pipeline-20260525.png" alt="aigc-pipeline-20260525.png" loading="lazy"/></figure></p><blockquote><p><strong>从创作策划到商用交付,六个阶段全流程可控</strong></p></blockquote><table class="md-table">
+<thead><tr>
+<th>阶段</th>
+<th>关键动作</th>
+<th>AI 工具角色</th>
+</tr></thead><tbody>
+<tr>
+<td>① <strong>创作策划</strong></td>
+<td>题材选型 · 受众定位 · 商业目标拆解</td>
+<td>LLM 协同选题 + 数据辅助评估</td>
+</tr>
+<tr>
+<td>② <strong>剧本撰写</strong></td>
+<td>大纲 · 分集 · 分镜脚本</td>
+<td>Copy Writer + LLM 共创</td>
+</tr>
+<tr>
+<td>③ <strong>Prompt 工程</strong></td>
+<td>视觉风格 · 角色设定 · 镜头语法</td>
+<td>视觉 Prompt 模板库</td>
+</tr>
+<tr>
+<td>④ <strong>AI 视频生成</strong></td>
+<td>镜头生成 · 角色一致性 · 多场景拼接</td>
+<td>Image Gen + Video Studio</td>
+</tr>
+<tr>
+<td>⑤ <strong>后期合成</strong></td>
+<td>剪辑 · 音效 · 调色 · 字幕</td>
+<td>AI 剪辑工具链</td>
+</tr>
+<tr>
+<td>⑥ <strong>商用交付</strong></td>
+<td>多平台适配 · 多语言版本 · 数据回流</td>
+<td>平台适配 Agent</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">05 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="十万光年-超模态工作流">十万光年·超模态工作流</h2><p><figure class="embed-img"><img src="../attachments/hypermodal-workflow-graph-20260525.png" alt="hypermodal-workflow-graph-20260525.png" loading="lazy"/></figure></p><blockquote><p><strong>能力图谱实证</strong>(取自十万光年内部知识/工作流图谱):每个节点 = 一个能力单元(剧本 / 分镜 / 角色 / 场景 / 提示词 / 模型 / 工具 / 数据集 / 交付物),连线 = 复用与协同关系。</p></blockquote><h3 id="这张图想说明三件事">这张图想说明三件事</h3><table class="md-table">
+<thead><tr>
+<th>维度</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>跨模态融合</strong></td>
+<td>文本 / 图像 / 视频 / 音频 / 3D / 数据多模态在同一工作流内可调度,不再是孤立工具的拼接</td>
+</tr>
+<tr>
+<td><strong>高密度复用</strong></td>
+<td>1000+ 节点高度连通(粉/绿/青/红/灰多色聚类),意味着一个 IP 的资产(角色/场景/分镜)可在多剧、多空间、多语言中复用</td>
+</tr>
+<tr>
+<td><strong>持续生长</strong></td>
+<td>周边松散的节点 = 新进入的能力或素材,图谱不是静态的,而是随每个项目持续扩张</td>
+</tr>
+</tbody></table><blockquote><p>这就是「AIGC 影视生产 pipeline」在工程层的真实形态——<strong>不是一条流水线,而是一张能力图谱</strong>。</p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">06 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="3-三层-IP-资产池">3. 三层 IP 资产池</h2><p><figure class="embed-img"><img src="../attachments/three-tier-ip-20260525.png" alt="three-tier-ip-20260525.png" loading="lazy"/></figure></p><table class="md-table">
 <thead><tr>
 <th>层级</th>
 <th>IP 来源</th>
 <th>商业角色</th>
-<th>关键说法</th>
+<th>早期举例</th>
 </tr></thead><tbody>
 <tr>
 <td><strong>第一层</strong> 原创 IP</td>
-<td>银河遗纪(科幻史诗,男性向,长线)+ IDB(悬疑档案,女性向,短周期现金流)</td>
-<td>长期估值锚点和公司品牌资产</td>
-<td>原创 IP 证明想象力</td>
+<td>银河遗纪(科幻史诗,男性向,长线) + IDB(悬疑档案,女性向,短周期现金流)</td>
+<td>长期估值锚点,公司品牌资产</td>
+<td>银河遗纪世界观、IDB 档案系列</td>
 </tr>
 <tr>
 <td><strong>第二层</strong> 中国成熟文化 IP</td>
 <td>山海经 / 神话体系 / 非遗故事 / 历史人物 / 地方文化 IP</td>
 <td>把"中国文化出海"从抽象口号变成可生产内容</td>
-<td>成熟 IP 自带认知基础,适合早期商业验证</td>
+<td>山海经异兽 · 洛阳永宁塔 · 非遗传承人 · 神话人物欧洲再叙事</td>
 </tr>
 <tr>
 <td><strong>第三层</strong> 欧洲本地 IP</td>
-<td>法国/德国/意大利/西班牙等本地文学、历史、人物、地方传说;欧洲网红/运动员/艺术家 AI 形象授权</td>
+<td>法国/德国/意大利/西班牙本地文学、历史、人物、地方传说;欧洲网红/运动员/艺术家 AI 形象授权</td>
 <td>欧盟市场的本土化内容入口</td>
-<td>欧洲 IP 降低市场教育成本,提高平台采购确定性</td>
+<td>法国地方传说 · 欧洲历史人物 · 城堡/修道院故事 · 法语区女性向悬疑</td>
 </tr>
-</tbody></table><div class="callout callout-tip"><div class="callout-title"><span class="callout-icon"></span>顺序调整</div><div class="callout-body"><p>不要一上来进入大量世界观设定。<strong>先说明每个 IP 服务什么商业目标,再用少量关键设定证明深度</strong>。详细设定全部放到附录或 IP Bible。</p></div></div><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">05 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="4-第一站-宁波-OPC-旗舰社区-国内落地">4. 第一站·宁波 OPC 旗舰社区(国内落地)</h2><p><figure class="embed-img"><img src="../attachments/ningbo-opc-20260525.png" alt="ningbo-opc-20260525.png" style="max-width:100%;max-height:62vh;display:block;margin:0 auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,0.12);"/></figure></p><p><strong>主体:</strong> 宁波东部科创产业发展有限公司(东创公司) <strong>专业运营:</strong> 宁波十万光年文创有限公司 <strong>目标:</strong> 申报省级 OPC 社区,首年 CARES 评分 ≥80 分(优秀级)</p><h3 id="三大窗口期">三大窗口期</h3><ol><li><strong>政策窗口</strong>:甬政办发〔2026〕7 号文,千帆型社区最高 100 万、旗舰型最高 200 万运营补助</li><li><strong>市场窗口</strong>:宁波是制造业单项冠军之城,跨境电商/抖音电商/外贸独立站构成天然内容订单池;华东"内容+AI"孵化载体空白</li><li><strong>赛道窗口</strong>:生成式视频完成"短片段演示→分钟级叙事"跨越,企业品牌微电影、外贸出海素材、文旅形象片 AI 替代率显著提升</li></ol><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">06 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="5-OPC-社区六大旗舰职责">5. OPC 社区六大旗舰职责</h2><div class="callout callout-note"><div class="callout-title"><span class="callout-icon"></span>"主体单位牵头建设 + 专业机构协同运营"</div><div class="callout-body"></div></div><table class="md-table">
+</tbody></table><div class="callout callout-tip"><div class="callout-title"><span class="callout-icon"></span>关键说法(对资本)</div><div class="callout-body"><ul><li>原创 IP <strong>证明想象力</strong>(团队能造世界)</li><li>成熟 IP <strong>证明商业确定性</strong>(自带认知基础,平台采购更容易)</li><li>欧洲 IP <strong>降低市场教育成本</strong>(欧盟平台准入门槛低)</li></ul></div></div><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">07 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="4-项目矩阵实证-十万光年在做什么">4. 项目矩阵实证:十万光年在做什么</h2><p><figure class="embed-img"><img src="../attachments/screenshot-projects-board-20260525.png" alt="screenshot-projects-board-20260525.png" loading="lazy"/></figure></p><blockquote><p><strong>真实项目看板截图</strong>(取自十万光年内部 Projects 控制台,May 2026):6 个孵化中项目并行推进,验证"小样片测试 + 数据验证 + 阶段追投"的组合下注逻辑。</p></blockquote><table class="md-table">
 <thead><tr>
-<th>序号</th>
+<th>项目代号</th>
+<th>题材属性</th>
+<th>商业定位</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>孤城戌</strong></td>
+<td>古风战争/家国叙事</td>
+<td>IDB 档案系列,女性向短剧验证</td>
+</tr>
+<tr>
+<td><strong>精卫</strong></td>
+<td>神话改编/古风女性</td>
+<td>中国成熟文化 IP 实验(山海经系列)</td>
+</tr>
+<tr>
+<td><strong>沧海</strong></td>
+<td>史诗/海洋意象</td>
+<td>银河遗纪扩展宇宙的母题预演</td>
+</tr>
+<tr>
+<td><strong>戎修斯</strong></td>
+<td>欧洲题材转译</td>
+<td>欧洲本地 IP 试水,法语区市场探路</td>
+</tr>
+<tr>
+<td><strong>赛博武侠</strong></td>
+<td>国风+赛博朋克跨类型</td>
+<td>类型融合实验,IP 衍生与海外发行潜力</td>
+</tr>
+<tr>
+<td><strong>无启乱</strong></td>
+<td>悬疑/异闻</td>
+<td>IDB 风格短剧二期,平台分账验证</td>
+</tr>
+</tbody></table><blockquote><p>每个项目都按"3-8 分钟样片 → 数据验证 → 阶段追投"流程跑,失败止损,成功放大。</p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">08 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="项目电影海报实证-已交付物料">项目电影海报实证(已交付物料)</h2><div class="poster-row"><figure class="embed-img"><img src="../attachments/poster-gucheng-shu-20260525.jpg" alt="poster-gucheng-shu-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-jingwei-20260525.jpg" alt="poster-jingwei-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-theseus-20260525.jpg" alt="poster-theseus-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-undercurrent-20260525.jpg" alt="poster-undercurrent-20260525.jpg" loading="lazy"/></figure></div><table class="md-table">
+<thead><tr>
+<th>海报</th>
+<th>项目</th>
+<th>题材</th>
+<th>对应资产层</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>孤城戌</strong> THE LAST STRONGHOLD</td>
+<td>古风 · 军事 · 家国</td>
+<td>安西军守孤城</td>
+<td><strong>中国成熟文化 IP</strong>(唐风历史)</td>
+</tr>
+<tr>
+<td><strong>精卫</strong> JINGWEI(The Image of Jingwei)</td>
+<td>神话 × 科幻 · 太空叙事</td>
+<td>上映窗口 2026.07</td>
+<td><strong>中国成熟文化 IP</strong>(山海经现代化)</td>
+</tr>
+<tr>
+<td><strong>戎修斯</strong> THESEUS</td>
+<td>西方史诗 · 女性骑士</td>
+<td>"In the fall of empires, she did not kneel"</td>
+<td><strong>欧洲本地 IP</strong>(法语区可发行)</td>
+</tr>
+<tr>
+<td><strong>三日囚</strong> UNDERCURRENT</td>
+<td>现代悬疑 · 档案叙事</td>
+<td>上映窗口 4.25</td>
+<td><strong>原创 IP</strong>(IDB 档案系列)</td>
+</tr>
+</tbody></table><blockquote><p><strong>四张海报印证三件事</strong>:① 跨类型、跨语境的视觉能力都已落地;② 已有商业级宣发物料,不是 PPT 概念;③ 三层 IP 资产池(原创 / 中国成熟 / 欧洲本地)有真实作品对应。</p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">09 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="5-第一站-宁波-OPC-旗舰社区-国内落地">5. 第一站·宁波 OPC 旗舰社区(国内落地)</h2><p><figure class="embed-img"><img src="../attachments/ningbo-opc-20260525.png" alt="ningbo-opc-20260525.png" loading="lazy"/></figure></p><p><strong>主体单位:</strong> 宁波东部科创产业发展有限公司(东创公司) <strong>专业运营:</strong> 宁波十万光年文创有限公司 <strong>目标:</strong> 申报省级 OPC 社区,首年 CARES 评分 ≥80 分(优秀级)</p><h3 id="三大窗口期叠加">三大窗口期叠加</h3><table class="md-table">
+<thead><tr>
+<th>窗口</th>
+<th>关键事实</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>政策窗口</strong></td>
+<td>甬政办发〔2026〕7 号文,千帆型社区最高 100 万、旗舰型最高 200 万运营补助。市经信局《OPC 社区建设实施细则》CARES 五维评估正式落地</td>
+</tr>
+<tr>
+<td><strong>市场窗口</strong></td>
+<td>宁波制造业单项冠军之城(雅戈尔/博洋/奥克斯/富邦/江山万里/中哲),跨境电商+抖音电商+外贸独立站构成天然内容订单池;华东"内容+AI"孵化载体空白</td>
+</tr>
+<tr>
+<td><strong>赛道窗口</strong></td>
+<td>生成式视频完成"短片段演示→分钟级叙事"跨越,企业品牌微电影/外贸出海素材/文旅形象片 AI 替代率显著提升,但稳定交付方稀缺</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">10 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="6-OPC-社区六大旗舰职责">6. OPC 社区六大旗舰职责</h2><div class="callout callout-note"><div class="callout-title"><span class="callout-icon"></span>合作模式</div><div class="callout-body"><p>主体单位牵头建设(东创公司) + 专业机构协同运营(十万光年)。</p></div></div><table class="md-table">
+<thead><tr>
+<th>#</th>
 <th>旗舰职责</th>
-<th>关键承诺</th>
+<th>关键承诺与可量化指标</th>
 </tr></thead><tbody>
 <tr>
 <td><strong>1</strong></td>
-<td>内容创作标杆</td>
-<td>年产 30 部 AI 电影短片,其中 ≥5 部具备市场影响力</td>
+<td><strong>内容创作标杆</strong></td>
+<td>年产 30 部 AI 电影短片,其中 ≥5 部具备市场影响力;发布社区 AI 内容创作规范白皮书</td>
 </tr>
 <tr>
 <td><strong>2</strong></td>
-<td>订单集采与分单</td>
-<td>统一承接 → 需求拆解 → 按能分发 → 全程交付管理,分单透明化</td>
+<td><strong>订单集采与分单</strong></td>
+<td>统一承接 → 需求拆解 → 按能分发 → 全程交付管理;公开分单评估标准与积分体系</td>
 </tr>
 <tr>
 <td><strong>3</strong></td>
-<td>技术支持与工具赋能</td>
-<td>AI 工具整合平台、季度横评报告、Prompt 一对一辅导、Agent 矩阵免费开放</td>
+<td><strong>技术支持与工具赋能</strong></td>
+<td>AI 工具整合平台、《AI 工具季度横评报告》、Prompt 一对一辅导、Agent 矩阵免费开放</td>
 </tr>
 <tr>
 <td><strong>4</strong></td>
-<td>AI Native 企业升级计划</td>
-<td>面向制造业/外贸/电商高管,场景诊断+流程导入+专属工作流搭建</td>
+<td><strong>AI Native 企业升级计划</strong></td>
+<td>面向制造业/外贸/电商高管,场景诊断+流程导入+专属工作流搭建+标杆案例打造</td>
 </tr>
 <tr>
 <td><strong>5</strong></td>
-<td>高校赛事与人才生态</td>
+<td><strong>高校赛事与人才生态</strong></td>
 <td>AI 大创赛/电影杯/电影节系列化运营,种子 OPC→成长→优选→生态合伙人四级孵化</td>
 </tr>
 <tr>
 <td><strong>6</strong></td>
-<td>招商布局与生态建议</td>
-<td>梳理 AI 内容细分赛道,提供入孵质量评估标准与差异化招商建议</td>
+<td><strong>招商布局与生态建议</strong></td>
+<td>梳理 AI 内容细分赛道,提供入孵质量评估标准、差异化招商方向、招商物料策划</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">07 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="6-AI-Native-企业升级计划-订单池培育闭环">6. AI Native 企业升级计划:订单池培育闭环</h2><pre class="mermaid">flowchart LR
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">11 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="7-AI-Native-企业升级计划-订单池培育闭环">7. AI Native 企业升级计划:订单池培育闭环</h2><pre class="mermaid">flowchart LR
     A[企业 AI 通识培训] --&gt; B[业务场景诊断]
     B --&gt; C[AI 内容生产流程导入]
     C --&gt; D[企业专属 AI 工作流搭建]
@@ -615,31 +857,122 @@ body.reveal-viewport,
     E --&gt; F[案例沉淀/标杆企业]
     F --&gt; A
 
-    style E fill:#fef3c7,stroke:#92400e</pre><p>服务对象:雅戈尔、博洋、奥克斯、富邦、江山万里、中哲等本地龙头 + 鄞州留创会 / 侨商商会会员单位。</p><blockquote><p>一方面帮宁波企业降低 AI 转型门槛;另一方面为入驻 OPC 持续导入真实商业场景和稳定订单。</p></blockquote><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">08 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="7-第二站-公司业务模型升级-中段能力">7. 第二站·公司业务模型升级(中段能力)</h2><h3 id="现有简介的五个问题">现有简介的五个问题</h3><ol><li>太像创作者自述,<strong>资本语言不足</strong></li><li>世界观细节过多,<strong>商业闭环不够前置</strong></li><li>对原创 IP 信心强,但<strong>早期变现确定性解释不够</strong></li><li>缺少 ESG / 版权 / AI 治理 / 海外合规的<strong>体系化表达</strong></li><li><strong>缺少与外部成熟 IP、线下空间、文旅资产、欧洲资源结合的接口</strong></li></ol><h3 id="升级后的简介结构-8-页">升级后的简介结构(8 页)</h3><ol><li>公司定位 · 2. 核心能力 · 3. 产品形态 · 4. 双 IP 资产</li><li>商业模式 · 6. 合作模式 · 7. ESG 与合规治理 · 8. 阶段目标</li></ol><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">09 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="8-五步业务闭环">8. 五步业务闭环</h2><pre class="mermaid">flowchart TD
+    style E fill:#fef3c7,stroke:#92400e</pre><h3 id="六大服务子项">六大服务子项</h3><ol><li><strong>企业 AI 通识培训</strong>:面向高管、品牌部、市场部、外贸团队、电商团队</li><li><strong>业务场景诊断与转型咨询</strong>:品牌传播 / 产品展示 / 外贸获客 / 电商内容 / 客户服务 / 知识库</li><li><strong>AI 内容生产流程导入</strong>:AI 图像 + 视频 + 文案 + 配音 + 翻译 + 剪辑工具组合</li><li><strong>企业专属 AI 工作流搭建</strong>:品牌内容 / 产品视频 / 外贸邮件 / 宣传物料 / 短视频脚本 / 客户问答</li><li><strong>真实项目转化为 OPC 订单</strong>:企业需求 → 社区承接 → OPC 交付 → 案例沉淀闭环</li><li><strong>AI Native 升级课程体系</strong>:线上课程 + 线下工作坊 + 企业定制内训三位一体</li></ol><blockquote><p><strong>服务对象</strong>:雅戈尔、博洋、奥克斯、富邦、江山万里、中哲等本地龙头 + 鄞州留创会 / 侨商商会会员单位。</p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">12 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="8-AI-Native-课程体系总览-附录-A-一">8. AI Native 课程体系总览(附录 A · 一)</h2><p><figure class="embed-img"><img src="../attachments/screenshot-ai-course-bubble-20260525.jpg" alt="screenshot-ai-course-bubble-20260525.jpg" loading="lazy"/></figure></p><blockquote><p><strong>课程总览气泡图</strong>(取自十万学院实际课程矩阵):30+ 课程模块覆盖从底层认知到落地实战的完整学习路径,服务企业高管 AI 思维建设与团队能力升级。</p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">13 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="AI-Native-课程体系结构-附录-A-二">AI Native 课程体系结构(附录 A · 二)</h2><h3 id="五大学习类别-从-32-门课提炼">五大学习类别(从 32 门课提炼)</h3><table class="md-table">
+<thead><tr>
+<th>类别</th>
+<th>代表课程</th>
+<th>学习目标</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>① 认知建立</strong>(2 门核心必修)</td>
+<td>LLM 发展历程 2017-2026 · AI 时代底层认知</td>
+<td>高管 AI 思维入门</td>
+</tr>
+<tr>
+<td><strong>② 原理理解</strong>(2 门推荐)</td>
+<td>大模型与生成式 AI 原理 · 大模型应用完整心智模型 v2</td>
+<td>串联原理-工具-场景</td>
+</tr>
+<tr>
+<td><strong>③ 工具实操</strong>(8 门)</td>
+<td>Prompt 与 Monica 轻量化 · Context Engineering · 向量数据库 · Embedding · 知识库建设</td>
+<td>个人提效 + 企业落地</td>
+</tr>
+<tr>
+<td><strong>④ Agent 体系</strong>(7 门)</td>
+<td>AI Agent 架构与设计模式 · OpenClaw vs Hermes · Claude Cowork · 一人公司 OS</td>
+<td>持久化 AI 员工范式</td>
+</tr>
+<tr>
+<td><strong>⑤ AI Coding 落地</strong>(7 门)</td>
+<td>AI 编程九层模型 · Cursor / VS Code / Claude Code 选型 · Codex 完整指南 · 前后端分离</td>
+<td>工程化交付能力</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">14 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="AI-Native-课程实例-高质量-Prompt-六要素">AI Native 课程实例:高质量 Prompt 六要素</h2><p><figure class="embed-img"><img src="../attachments/screenshot-prompt-six-elements-20260525.png" alt="screenshot-prompt-six-elements-20260525.png" loading="lazy"/></figure></p><blockquote><p><strong>课程内页实例</strong>:高质量 Prompt 六要素(Role · Background · Goal · Task · Format · Constraint)。整套体系兼顾「理论严谨度」与「立即可用度」,可直接服务企业高管与团队提效场景。</p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">15 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="9-第二站-公司业务模型升级-中段能力">9. 第二站·公司业务模型升级(中段能力)</h2><h3 id="现有简介的五个问题">现有简介的五个问题</h3><ol><li>太像创作者自述,<strong>资本语言不足</strong></li><li>世界观细节过多,<strong>商业闭环不够前置</strong></li><li>对原创 IP 信心强,但<strong>早期变现确定性解释不够</strong></li><li>缺少 ESG / 版权 / AI 治理 / 海外合规的<strong>体系化表达</strong></li><li><strong>缺少与外部成熟 IP、线下空间、文旅资产、欧洲资源结合的接口</strong></li></ol><h3 id="升级后的简介结构-8-页">升级后的简介结构(8 页)</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>页面</th>
+<th>#</th>
+<th>页面</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>公司定位</td>
+<td><strong>5</strong></td>
+<td>商业模式</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>核心能力</td>
+<td><strong>6</strong></td>
+<td>合作模式</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>产品形态</td>
+<td><strong>7</strong></td>
+<td>ESG 与合规治理</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>双 IP 资产</td>
+<td><strong>8</strong></td>
+<td>阶段目标</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">16 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="10-五步业务闭环">10. 五步业务闭环</h2><pre class="mermaid">flowchart TD
     A[&quot;第一步:IP 获取&lt;br/&gt;原创+中国成熟+欧洲本地&quot;] --&gt; B[&quot;第二步:AIGC 短剧化开发&lt;br/&gt;3-8min 样片 → 15-22min 竖屏 → 60-90min 横屏&quot;]
     B --&gt; C[&quot;第三步:市场验证&lt;br/&gt;平台/文旅/IP 方/产业基金/品牌/海外发行&quot;]
     C --&gt; D[&quot;第四步:阶段追投&lt;br/&gt;未达标停止 · 达标制作完整短剧 · 高达标系列/衍生/空间/海外&quot;]
     D --&gt; E[&quot;第五步:资产沉淀&lt;br/&gt;剧本+视觉+数字人物/空间+版权授权&quot;]
     E -.复用.-&gt; B
 
-    style C fill:#fef3c7,stroke:#92400e</pre><p>每个项目沉淀四类资产,可重复用于续集、衍生短片、文旅活动、展陈、AR 导览、海外发行和品牌联名。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">10 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="9-第三站-欧盟出海架构-海外扩张">9. 第三站·欧盟出海架构(海外扩张)</h2><p><figure class="embed-img"><img src="../attachments/eu-bridge-20260525.png" alt="eu-bridge-20260525.png" style="max-width:100%;max-height:62vh;display:block;margin:0 auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,0.12);"/></figure></p><h3 id="我们不是去欧洲-卖中国短剧">我们不是去欧洲"卖中国短剧"</h3><p>而是在欧盟合规框架内,用中国 AIGC 产能把<strong>成熟文化 IP、欧洲本地故事 IP 和真实文旅空间数字资产</strong>,转化为可规模化发行、可授权、可分账、可衍生的短剧内容资产。</p><h3 id="四地结构">四地结构</h3><pre class="mermaid">flowchart LR
+    style C fill:#fef3c7,stroke:#92400e</pre><h3 id="第五步-资产沉淀-四类可复用资产">第五步「资产沉淀」四类可复用资产</h3><table class="md-table">
+<thead><tr>
+<th>资产类型</th>
+<th>沉淀形态</th>
+<th>复用场景</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>剧本资产</strong></td>
+<td>剧本库 + 母题库 + 角色弧光库</td>
+<td>续集 / 衍生短剧 / 改编授权</td>
+</tr>
+<tr>
+<td><strong>视觉资产</strong></td>
+<td>分镜 / 场景 / 构图 / 色调风格库</td>
+<td>多剧复用 / 文旅展陈 / 海外重剪</td>
+</tr>
+<tr>
+<td><strong>数字人物 &amp; 空间资产</strong></td>
+<td>数字人/AI 形象 + 古建/景区数字孪生</td>
+<td>AR 导览 / 互动剧 / 衍生短片</td>
+</tr>
+<tr>
+<td><strong>版权与授权资产</strong></td>
+<td>IP 链路 + 平台白名单 + 海外发行通路</td>
+<td>后续融资估值锚点</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">17 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="11-第三站-欧盟出海架构-海外扩张">11. 第三站·欧盟出海架构(海外扩张)</h2><p><figure class="embed-img"><img src="../attachments/eu-bridge-20260525.png" alt="eu-bridge-20260525.png" loading="lazy"/></figure></p><h3 id="我们不是去欧洲-卖中国短剧">我们不是去欧洲"卖中国短剧"</h3><p>而是在欧盟合规框架内,用中国 AIGC 产能把<strong>成熟文化 IP、欧洲本地故事 IP 和真实文旅空间数字资产</strong>,转化为可规模化发行、可授权、可分账、可衍生的短剧内容资产。</p><h3 id="四地结构-资本架构-内容流向">四地结构(资本架构 + 内容流向)</h3><pre class="mermaid">flowchart LR
     CN[中国&lt;br/&gt;AIGC 产能+原创 IP] --&gt; FR[法国&lt;br/&gt;本地资源+IP 入口]
     FR --&gt; LU[卢森堡&lt;br/&gt;资本架构]
     LU --&gt; IE[爱尔兰&lt;br/&gt;欧盟数字与税务]
     IE --&gt; EU[欧盟市场&lt;br/&gt;平台+文旅+品牌]
 
-    style EU fill:#fef3c7,stroke:#92400e</pre><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">11 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="10-HTJC-跨境三方角色重构">10. HTJC 跨境三方角色重构</h2><table class="md-table">
+    style EU fill:#fef3c7,stroke:#92400e</pre><blockquote><p><strong>为什么现在</strong>:短剧全球化 + AI 降本 + 欧盟合规窗口(French Tech)+ 文化出海政策窗口四重叠加。</p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">18 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="12-HTJC-跨境三方角色重构">12. HTJC 跨境三方角色重构</h2><table class="md-table">
 <thead><tr>
 <th>角色</th>
 <th>核心贡献</th>
 </tr></thead><tbody>
 <tr>
 <td><strong>HTJC</strong>(跨境产业架构师与欧盟落地通道)</td>
-<td>French Tech 合规身份设计 · 欧洲本地 IP/人物 IP/文旅空间/平台/资本连接 · 卢森堡/法国/爱尔兰/中国四地结构</td>
+<td>French Tech 合规身份设计 · 欧洲本地 IP / 人物 IP / 文旅空间 / 平台 / 资本连接 · 卢森堡/法国/爱尔兰/中国四地结构</td>
 </tr>
 <tr>
 <td><strong>十万光年</strong>(AIGC 内容生产主力与示范样片引擎)</td>
@@ -647,10 +980,10 @@ body.reveal-viewport,
 </tr>
 <tr>
 <td><strong>资本与产业方</strong>(资金/空间/场景/政策放大器)</td>
-<td>启动资金与阶段性追投 · 真实物理空间(文旅、寺庙、园区、地标、博物馆、非遗场景)· ESG 与正向价值观约束 · 政策对接</td>
+<td>启动资金与阶段性追投 · 真实物理空间(文旅、寺庙、园区、地标、博物馆、非遗场景) · ESG 与正向价值观约束 · 政策对接</td>
 </tr>
 </tbody></table><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>国资基金最想看到的</div><div class="callout-body"><p>不是"投一个短剧公司",而是"投一个能激活存量文旅空间和文化资产的<strong>内容基础设施</strong>"。</p></div></div><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">12 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="11-六大收入流-按确定性排序">11. 六大收入流(按确定性排序)</h2><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">19 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="13-六大收入流-按确定性排序">13. 六大收入流(按确定性排序)</h2><table class="md-table">
 <thead><tr>
 <th>#</th>
 <th>收入流</th>
@@ -693,31 +1026,60 @@ body.reveal-viewport,
 <td>★★★</td>
 <td>Y2 平台化阶段</td>
 </tr>
-</tbody></table><div class="callout callout-warning"><div class="callout-title"><span class="callout-icon"></span>资本表达原则</div><div class="callout-body"><p>Y1 不要把"众创 IP 分润"放在核心收入位,它更像 Y2 之后的平台化放大器。 早期先证明"能卖",再证明"能爆"。</p></div></div><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">13 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="12-内容资产-空间资产-三种产品">12. 内容资产 × 空间资产 三种产品</h2><blockquote><p>国资 / 产业基金最容易参与的接口。</p></blockquote><table class="md-table">
+</tbody></table><div class="callout callout-warning"><div class="callout-title"><span class="callout-icon"></span>资本表达原则</div><div class="callout-body"><p>Y1 不要把"众创 IP 分润"放在核心收入位,它更像 Y2 之后的平台化放大器。 <strong>早期先证明「能卖」,再证明「能爆」。</strong></p></div></div><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">20 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="14-内容资产-空间资产-三种产品">14. 内容资产 × 空间资产 三种产品</h2><blockquote><p>国资 / 产业基金最容易参与的接口。</p></blockquote><table class="md-table">
 <thead><tr>
 <th>产品</th>
 <th>形态</th>
 <th>案例方向</th>
+<th>估算客单价 &amp; 周期</th>
 </tr></thead><tbody>
 <tr>
 <td><strong>空间短剧化</strong></td>
-<td>以景区/寺庙/老街/博物馆/城市地标为故事发生地,生产竖屏短剧或系列微短片</td>
+<td>以景区 / 寺庙 / 老街 / 博物馆 / 城市地标为故事发生地,生产竖屏短剧或系列微短片</td>
 <td>寺庙志怪剧 · 古镇悬疑短剧 · 博物馆夜游剧</td>
+<td>单空间 5-30 万 · 2-6 周</td>
 </tr>
 <tr>
 <td><strong>空间数字分身</strong></td>
-<td>把建筑/文物/路线/仪式/人物故事做成可复用 AIGC 资产库,后续多剧复用</td>
+<td>把建筑 / 文物 / 路线 / 仪式 / 人物故事做成可复用 AIGC 资产库,后续多剧复用</td>
 <td>古建数字孪生 · 非遗工艺动作库 · 历史人物形象库</td>
+<td>单空间 30-150 万 · 1-3 月</td>
 </tr>
 <tr>
 <td><strong>内容引流线下</strong></td>
 <td>短剧内置剧情打卡点、AR 任务、联名票务、夜游活动、展陈和文创销售</td>
-<td>短剧→文旅 OTA→现场 AR→文创周边</td>
+<td>短剧 → 文旅 OTA → 现场 AR → 文创周边</td>
+<td>单 IP 启动 20-80 万 · 配合景区分账</td>
 </tr>
-</tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">14 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="13-ESG-与内容治理机制">13. ESG 与内容治理机制</h2><div class="callout callout-note"><div class="callout-title"><span class="callout-icon"></span>不要只写"正能量",要写"内容治理机制"。</div><div class="callout-body"></div></div><h3 id="Environmental">Environmental</h3><p>优先减少实拍大规模迁移、布景浪费和高碳制作,用 AIGC <strong>降低内容生产碳足迹</strong>。</p><h3 id="Social">Social</h3><p>内容主题围绕:文化互鉴、女性成长、家庭关系、历史记忆、非遗传承、城市更新、青年创业、科技向善、文明对话。</p><h3 id="Governance">Governance</h3><ul><li>AI 生成内容标识(全流程透明)</li><li>版权链管理(原创 + 授权可追溯)</li><li>肖像权授权(数字人/演员形象合规)</li><li>内容审核(发行前多层把关)</li><li>数据合规(GDPR / 国内数据出境合规)</li></ul><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">15 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="14-三阶段里程碑-从社区到平台">14. 三阶段里程碑:从社区到平台</h2><table class="md-table">
+</tbody></table><blockquote><p><strong>注</strong>:客单价为内部估算区间,实际按景区规模、IP 复杂度、交付周期议定。</p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">21 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="15-ESG-与内容治理机制">15. ESG 与内容治理机制</h2><div class="callout callout-note"><div class="callout-title"><span class="callout-icon"></span>不要只写"正能量",要写"内容治理机制"。</div><div class="callout-body"></div></div><h3 id="Environmental-用-AIGC-降低内容生产碳足迹">Environmental — 用 AIGC 降低内容生产碳足迹</h3><table class="md-table">
+<thead><tr>
+<th>维度</th>
+<th>传统实拍单集估算</th>
+<th>AIGC 单集估算</th>
+<th>节降幅度</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>制作成本</strong></td>
+<td>50-200 万</td>
+<td>5-30 万</td>
+<td>70-90%</td>
+</tr>
+<tr>
+<td><strong>制作周期</strong></td>
+<td>3-6 月</td>
+<td>2-6 周</td>
+<td>60-80%</td>
+</tr>
+<tr>
+<td><strong>置景/差旅碳排放</strong></td>
+<td>大规模</td>
+<td>接近 0</td>
+<td>&gt;90%</td>
+</tr>
+</tbody></table><h3 id="Social-内容主题正向化">Social — 内容主题正向化</h3><p>文化互鉴 · 文明对话 · 非遗传承 · 城市更新 · 青年成长 · 科技向善 · 女性成长 · 家庭伦理 · 历史记忆。</p><h3 id="Governance-五位一体内容治理">Governance — 五位一体内容治理</h3><ul><li>① <strong>AI 生成内容标识</strong>(全流程透明)</li><li>② <strong>版权链管理</strong>(原创+授权可追溯)</li><li>③ <strong>肖像权授权</strong>(数字人/演员形象合规)</li><li>④ <strong>内容审核</strong>(发行前多层把关)</li><li>⑤ <strong>数据合规</strong>(GDPR / 国内数据出境合规)</li></ul><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">22 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="16-三阶段里程碑-从社区到平台">16. 三阶段里程碑:从社区到平台</h2><table class="md-table">
 <thead><tr>
 <th>阶段</th>
 <th>时间窗</th>
@@ -728,28 +1090,28 @@ body.reveal-viewport,
 <tr>
 <td><strong>第一阶段</strong></td>
 <td>0-12 月</td>
-<td>千帆型市级 OPC·CARES 优秀级,订单池年营收 500 万+,高校联动覆盖 12 所+</td>
-<td>3-4 个样片完成,1-2 笔 B 端定制/授权收入</td>
+<td>千帆型市级 OPC · CARES 优秀级,订单池年营收 500 万+,高校联动覆盖 12 所+</td>
+<td>3-4 个样片完成,1-2 笔 B 端定制/授权收入,产业培育大模型部署</td>
 <td>完成 HTJC 架构、首个欧洲 IP 试点样片</td>
 </tr>
 <tr>
 <td><strong>第二阶段</strong></td>
 <td>12-36 月</td>
-<td>旗舰型社区·宁波 AI 内容标杆,订单池年营收 1000 万+,产业培育大模型 SaaS 化</td>
-<td>形成内容资产库和可复用 AIGC 产线</td>
+<td>旗舰型社区 · 宁波 AI 内容标杆,订单池年营收 1000 万+,产业培育大模型 SaaS 化输出</td>
+<td>形成内容资产库和可复用 AIGC 产线,可复制 OPC 孵化方法论</td>
 <td>完成首个 B 端平台采购、首个文旅空间联动收入</td>
 </tr>
 <tr>
 <td><strong>第三阶段</strong></td>
 <td>36 月+</td>
 <td>华东 AI 内容创作高地,订单池年营收 2000 万+,辐射多城市,参与省级 AI 内容标准建设</td>
-<td>开放共创、工具授权、衍生品、平台化</td>
-<td>进入规模化生产,跨境内容资产组合模型成型</td>
+<td>开放共创 / 工具授权 / 衍生品 / 平台化</td>
+<td>进入规模化生产,跨境内容资产组合模型成型,引导下一轮融资</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">16 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="15-首批试点-四类样片不要-一套大故事">15. 首批试点:四类样片不要"一套大故事"</h2><blockquote><p>90 天内拿到平台、IP 方、空间方、资本方的可验证反馈。</p></blockquote><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">23 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="17-首批试点-四类样片不要-一套大故事">17. 首批试点:四类样片不要"一套大故事"</h2><blockquote><p>90 天内拿到平台、IP 方、空间方、资本方的可验证反馈。<strong>每个样片 3-8 分钟,单片预算估算 3-15 万,4 片总预算约 30-60 万。</strong></p></blockquote><table class="md-table">
 <thead><tr>
-<th>序号</th>
+<th>#</th>
 <th>样片类型</th>
 <th>验证目标</th>
 <th>优先方向</th>
@@ -757,29 +1119,29 @@ body.reveal-viewport,
 <tr>
 <td><strong>1</strong></td>
 <td>十万光年原创 IP 样片</td>
-<td>团队原创能力和 AIGC 视觉能力</td>
+<td>团队原创能力 + AIGC 视觉能力</td>
 <td><strong>IDB 优先</strong>(短剧验证更适合,成本更低,反馈更快)</td>
 </tr>
 <tr>
 <td><strong>2</strong></td>
 <td>中国成熟文化 IP 样片</td>
 <td>文化出海与国家级文化资源协同</td>
-<td>山海经异兽现代化 / 非遗传承人故事 / 中国神话欧洲再叙事</td>
+<td>山海经异兽现代化 · 非遗传承人故事 · 中国神话欧洲再叙事</td>
 </tr>
 <tr>
 <td><strong>3</strong></td>
 <td>欧洲本地 IP 样片</td>
 <td>欧盟本土化能力</td>
-<td>法国地方传说 / 欧洲历史人物 / 城堡修道院故事 / 法语区女性向悬疑</td>
+<td>法国地方传说 · 欧洲历史人物 · 城堡/修道院故事 · 法语区女性向悬疑</td>
 </tr>
 <tr>
 <td><strong>4</strong></td>
 <td>真实空间联动样片</td>
 <td>空间资产转化能力(资本/产业方最关心)</td>
-<td>寺庙/景区/历史街区/博物馆,短剧+AR+打卡+文创一体化</td>
+<td>寺庙 / 景区 / 历史街区 / 博物馆,短剧 + AR + 打卡 + 文创一体化</td>
 </tr>
-</tbody></table><p>每个样片控制在 3-8 分钟。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">17 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="16-关键合作方分工">16. 关键合作方分工</h2><pre class="mermaid">flowchart TD
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">24 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="18-关键合作方分工">18. 关键合作方分工</h2><pre class="mermaid">flowchart TD
     HTJC[HTJC&lt;br/&gt;跨境产业架构]
     SWGY[十万光年&lt;br/&gt;AIGC 内容生产]
     DC[东创公司&lt;br/&gt;OPC 社区主体]
@@ -795,30 +1157,102 @@ body.reveal-viewport,
     SP -.场景内容化.-&gt; SWGY
     SWGY -.内容供应.-&gt; PL
 
-    style SWGY fill:#fef3c7,stroke:#92400e</pre><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">18 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="17-融资逻辑与资金用途">17. 融资逻辑与资金用途</h2><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>融资语言</div><div class="callout-body"><p>不要讲成"投一家短剧公司",而是讲成"投一个<strong>可复制的跨境文化内容资产组合</strong>"。</p></div></div><h3 id="资金用途六拆">资金用途六拆</h3><ol><li>样片开发(优先 4 类样片)</li><li>成熟 IP 授权(中国对外文化集团等)</li><li>AIGC 产线建设(工具链 + Agent 矩阵)</li><li>欧盟合规和本地化(HTJC 通道)</li><li>文旅空间试点(寺庙/景区/博物馆)</li><li>平台发行和商务拓展(B 端授权)</li></ol><h3 id="阶段目标">阶段目标</h3><table class="md-table">
+    style SWGY fill:#fef3c7,stroke:#92400e</pre><table class="md-table">
+<thead><tr>
+<th>合作方</th>
+<th>提供资源</th>
+<th>进入时机</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>HTJC</strong></td>
+<td>欧盟架构 / 法国 IP / 资本 / 合规通道</td>
+<td>第一阶段同步启动</td>
+</tr>
+<tr>
+<td><strong>东创公司</strong></td>
+<td>物理空间 / 社区主体 / 政策申报</td>
+<td>第一阶段牵头</td>
+</tr>
+<tr>
+<td><strong>资本/产业方</strong></td>
+<td>启动资金 / 阶段追投 / 政策导入</td>
+<td>第一阶段启动 + 全程追投</td>
+</tr>
+<tr>
+<td><strong>IP 方</strong></td>
+<td>成熟 IP 授权 / 共创 / 海外传播</td>
+<td>第一阶段陆续接入</td>
+</tr>
+<tr>
+<td><strong>空间方</strong></td>
+<td>真实文旅场景 / 历史文化内容 / 线下转化</td>
+<td>第一阶段试点 + 第二阶段放大</td>
+</tr>
+<tr>
+<td><strong>平台方</strong></td>
+<td>内容采购 / 播放数据 / 分账与海外发行</td>
+<td>第一阶段意向 + 第二阶段交付</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">25 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="19-融资逻辑与资金用途">19. 融资逻辑与资金用途</h2><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>融资语言</div><div class="callout-body"><p>不要讲成"投一家短剧公司",而是讲成"投一个<strong>可复制的跨境文化内容资产组合</strong>"。</p></div></div><h3 id="资金用途六拆">资金用途六拆</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>用途</th>
+<th>占比预估</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>样片开发(优先 4 类样片)</td>
+<td>20%</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>成熟 IP 授权(中国对外文化集团等)</td>
+<td>15%</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>AIGC 产线建设(工具链 + Agent 矩阵)</td>
+<td>25%</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>欧盟合规和本地化(HTJC 通道)</td>
+<td>10%</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>文旅空间试点(寺庙/景区/博物馆)</td>
+<td>15%</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>平台发行和商务拓展(B 端授权)</td>
+<td>15%</td>
+</tr>
+</tbody></table><h3 id="阶段目标">阶段目标</h3><table class="md-table">
 <thead><tr>
 <th>时间</th>
 <th>目标</th>
 </tr></thead><tbody>
 <tr>
-<td>90 天</td>
-<td>首批样片 + 平台/空间方反馈</td>
+<td><strong>90 天</strong></td>
+<td>首批样片 + 平台 / 空间方反馈</td>
 </tr>
 <tr>
-<td>180 天</td>
+<td><strong>180 天</strong></td>
 <td>首个授权或定制收入</td>
 </tr>
 <tr>
-<td>12 个月</td>
+<td><strong>12 个月</strong></td>
 <td>可复制的 IP 短剧化和空间数字资产模型</td>
 </tr>
 <tr>
-<td>18-24 个月</td>
+<td><strong>18-24 个月</strong></td>
 <td>进入规模化生产 + 下一轮融资</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">19 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="18-风险与对策">18. 风险与对策</h2><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">26 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="20-风险与对策">20. 风险与对策</h2><table class="md-table">
 <thead><tr>
 <th>风险</th>
 <th>对策</th>
@@ -837,7 +1271,7 @@ body.reveal-viewport,
 </tr>
 <tr>
 <td><strong>OPC 社区订单池启动慢</strong></td>
-<td>AI Native 企业升级计划→ 本地龙头订单导入 → 鄞州留创会/侨商商会会员单位批量集采</td>
+<td>AI Native 企业升级计划 → 本地龙头订单导入 → 鄞州留创会/侨商商会会员单位批量集采</td>
 </tr>
 <tr>
 <td><strong>国家级文化 IP 谈判周期长</strong></td>
@@ -845,19 +1279,61 @@ body.reveal-viewport,
 </tr>
 <tr>
 <td><strong>上海联合基金港主体待核验</strong></td>
-<td>在正式 BP 中不写成可核验机构背书,先表述为"已接触的国资基金管理服务平台",取得主体信息后再升级表述</td>
+<td>正式 BP 中暂表述为"已接触的国资基金管理服务平台",取得主体信息后再升级</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">20 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="19-下一步需要补齐的材料">19. 下一步需要补齐的材料</h2><ol><li><strong>十万光年主体信息</strong>:股权结构、团队履历、过往作品样片</li><li><strong>AIGC 产线真实数据</strong>:成本、周期、人员配置、可展示案例</li><li><strong>HTJC 法国资源清单</strong>:欧洲 IP、人物 IP、平台、资本、法律/税务/合规伙伴</li><li><strong>国家级文化 IP 方接触清单</strong>:中国对外文化集团等</li><li><strong>联合基金港正式主体信息</strong>与可调动空间资产</li><li><strong>首批 3-4 个试点 IP / 空间候选名单</strong></li><li><strong>保守版财务模型</strong>:不依赖爆款,先证明授权费、定制费和样片转化</li></ol><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">21 / 21 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="20-结语-从内容出海到文化资产运营">20. 结语:从内容出海到文化资产运营</h2><blockquote><p>我们用 AIGC 把原创 IP、成熟文化 IP 和真实空间 IP 转化为可发行、可授权、可分账、可衍生的内容资产;</p>
-<p><strong>HTJC</strong> 负责欧盟架构和资源入口, <strong>十万光年</strong> 负责内容生产, <strong>资本方</strong> 负责资金与场景放大,</p>
-<p>最终形成面向欧盟市场的<strong>文化内容资产运营平台</strong>。</p></blockquote><hr><p><em>文档版本:V0.1 · 日期:2026-05-25 · 整合自三份运营规划源材料 · 待用户 review</em></p></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">27 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="21-下一步需要补齐的材料">21. 下一步需要补齐的材料</h2><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>材料</th>
+<th>优先级</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>十万光年主体信息:股权结构、团队履历、过往作品样片</td>
+<td>高</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>AIGC 产线真实数据:成本、周期、人员配置、可展示案例</td>
+<td>高</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>HTJC 法国资源清单:欧洲 IP、人物 IP、平台、资本、法律/税务/合规伙伴</td>
+<td>高</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>国家级文化 IP 方接触清单(中国对外文化集团等)</td>
+<td>中</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>联合基金港正式主体信息 + 可调动空间资产</td>
+<td>中</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>首批 3-4 个试点 IP / 空间候选名单</td>
+<td>高</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>保守版财务模型:不依赖爆款,先证明授权费、定制费和样片转化</td>
+<td>高</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图-草稿"><div class="page-badge">28 / 28 · 十万光年-aigc-文化内容资产战略蓝图-草稿</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图-草稿 —</div><h2 id="22-结语-三方各自一句话承诺">22. 结语:三方各自一句话承诺</h2><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>跨境文化内容资产平台的三方契约</div><div class="callout-body"><p><strong>HTJC</strong>:用 French Tech 合规身份 + 卢/法/爱/中四地结构,把内容资产装进可被资本投、被平台采购、被产业并购的容器。</p>
+<p><strong>十万光年</strong>:用自研 AIGC 工作台 + 双原创 IP + 六项目矩阵,在 12 个月内交付 4 类样片 + 1 个文旅空间试点 + 首笔 B 端授权。</p>
+<p><strong>资本与产业方</strong>:用启动资金 + 真实空间 + 政策资源,把存量文旅空间转化为内容基础设施,共同孵化跨境内容资产组合。</p>
+<p><strong>共同目标</strong>:从「内容出海」升级为「文化资产运营」,从「投一家短剧公司」升级为「投一个可复制的内容平台」。</p></div></div><hr><p><em>文档版本:V0.2 · 日期:2026-05-25 · 整合自三份运营规划源材料 + 9 张内部截图实证 · 待用户 review</em></p></section>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
-  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "transitionSpeed": "default", "width": 1280, "height": 800, "margin": 0.04, "minScale": 0.2, "maxScale": 2.0, "keyboard": true, "overview": true, "touch": true});
+  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "width": 1600, "height": 1000, "margin": 0.04, "minScale": 0.1, "maxScale": 2.5});
 
   if (window.mermaid) {
     mermaid.initialize({
