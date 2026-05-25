@@ -4,8 +4,8 @@
   "title": "探讨AI builder关于未来工作方式的观点",
   "titleGenerationStatus": "success",
   "createdAt": 1779697227772,
-  "updatedAt": 1779697540660,
-  "lastResponseAt": 1779697540660,
+  "updatedAt": 1779700510488,
+  "lastResponseAt": 1779700510488,
   "sessionId": "44155f1c-2a70-46e2-a79a-83b30e327d42",
   "providerState": {
     "providerSessionId": "44155f1c-2a70-46e2-a79a-83b30e327d42"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 11495,
-    "cacheReadInputTokens": 99644,
+    "cacheCreationInputTokens": 2234,
+    "cacheReadInputTokens": 142983,
     "contextWindow": 1000000,
-    "contextTokens": 111140,
-    "percentage": 11,
+    "contextTokens": 145218,
+    "percentage": 15,
     "contextWindowIsAuthoritative": true
   }
 }
