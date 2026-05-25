@@ -4,6 +4,20 @@
   "title": "整合桌面银河遗纪文档并归入Vault",
   "titleGenerationStatus": "success",
   "createdAt": 1779717488286,
-  "updatedAt": 1779717493884,
-  "sessionId": null
+  "updatedAt": 1779719742064,
+  "lastResponseAt": 1779719742064,
+  "sessionId": "5793d9e7-697f-4013-997c-fb83bf14351a",
+  "providerState": {
+    "providerSessionId": "5793d9e7-697f-4013-997c-fb83bf14351a"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 4333,
+    "cacheReadInputTokens": 234794,
+    "contextWindow": 1000000,
+    "contextTokens": 239128,
+    "percentage": 24,
+    "contextWindowIsAuthoritative": true
+  }
 }

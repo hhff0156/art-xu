@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  window.__isPrintPdf = !!window.location.search.match(/print-pdf/gi);
+</script>
+
+<title>浙创中心 AI 电影工业 OPC 社区运营建设方案</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+<style>
+/* ============================================================
+ * obsidian-md-to-revealjs · 中文演示稿主题
+ *
+ * 参考: PARA 结构解读-reveal.html 的精装样式 (米色调 + 4 色 accent +
+ *      衬线标题 + 无衬线正文)
+ *
+ * 命名空间: 全部样式都在 .reveal 选择器下,不会影响其它非 reveal 页面。
+ * 可直接复制 :root 变量并改色,得到自己的主题。
+ * ========================================================== */
+
+:root {
+  /* Neutral palette */
+  --bg: #FAF7F2;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #8A8A8A;
+  --line: #D8D2C6;
+  --line-soft: #E8E3D8;
+  --paper: #FFFFFF;
+
+  /* 4-color accent palette (semantic-neutral, 仅作"调色板序号 1-4")
+   * 1 红 / 2 绿 / 3 金 / 4 灰 — 区分度高,中文演示友好。 */
+  --c-1: #C73E1D; --c-1-bg: #FBE8E2;
+  --c-2: #1B5E5E; --c-2-bg: #DCEBE8;
+  --c-3: #B8860B; --c-3-bg: #F8EDD0;
+  --c-4: #5A5A5A; --c-4-bg: #E5E2DC;
+
+  /* Aliases (与参考 PARA 风格一致,方便迁移已有调色) */
+  --c-project:  var(--c-1); --c-project-bg:  var(--c-1-bg);
+  --c-area:     var(--c-2); --c-area-bg:     var(--c-2-bg);
+  --c-resource: var(--c-3); --c-resource-bg: var(--c-3-bg);
+  --c-archive:  var(--c-4); --c-archive-bg:  var(--c-4-bg);
+}
+
+/* ===== Reveal viewport background ===== */
+
+body.reveal-viewport,
+.reveal-viewport {
+  background: var(--bg) !important;
+}
+
+/* ===== Reveal base ===== */
+
+.reveal {
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0 0 18px 0;
+  border: none;
+}
+.reveal h1 { font-size: 60px; font-weight: 700; }
+.reveal h1 .accent { color: var(--c-1); font-style: italic; }
+.reveal h2 { font-size: 42px; font-weight: 700; }
+.reveal h3 { font-size: 26px; font-weight: 700; color: var(--ink); }
+.reveal h4 { font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+
+.reveal p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.reveal ul, .reveal ol {
+  font-size: 19px;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  margin: 0 0 12px 0;
+  display: block;
+}
+.reveal li { margin: 4px 0; }
+.reveal li.task { list-style: none; margin-left: -1.4em; }
+.reveal li.task input { margin-right: 6px; transform: translateY(1px); }
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); font-style: italic; }
+
+.reveal a {
+  color: var(--c-2);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--c-2);
+}
+.reveal a:hover { color: var(--c-1); border-bottom-color: var(--c-1); }
+
+/* ===== Decorative bits ===== */
+
+.reveal .eyebrow {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reveal .section-chip {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reveal .page-badge {
+  position: absolute;
+  top: 24px;
+  right: 50px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.reveal .divider {
+  width: 80px;
+  height: 3px;
+  background: var(--c-1);
+  margin: 18px 0;
+}
+
+.reveal .subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 920px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.reveal .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+}
+
+/* ===== Slide layouts ===== */
+
+.reveal section.deck-cover,
+.reveal section.source-cover,
+.reveal section.summary-slide,
+.reveal section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal section.deck-cover h1 { font-size: 64px; }
+
+.reveal section.source-cover .src-path {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+.reveal section.center-slide { align-items: center; text-align: center; }
+.reveal section.center-slide .subtitle { max-width: 900px; text-align: center; }
+
+/* ===== Tables ===== */
+
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  margin: 10px 0;
+  box-shadow: none;
+}
+
+.reveal table.md-table th,
+.reveal table th {
+  background: #F4F0E8;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.reveal table.md-table td,
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--ink);
+  border-left: none;
+  border-right: none;
+}
+
+.reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Code blocks ===== */
+
+.reveal code {
+  font-family: "SF Mono", Consolas, monospace;
+  background: #F4F0E8;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.reveal pre {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow: auto;
+  max-height: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reveal pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* ===== Blockquote ===== */
+
+.reveal blockquote {
+  margin: 12px 0;
+  padding: 10px 18px;
+  background: #F4F0E8;
+  border-left: 3px solid var(--ink-mute);
+  color: var(--ink-soft);
+  font-style: normal;
+  width: auto;
+  box-shadow: none;
+  font-size: 18px;
+}
+.reveal blockquote p:first-child { margin-top: 0; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout (Obsidian > [!type] title) ===== */
+
+.reveal .callout {
+  margin: 14px 0;
+  border-left: 4px solid var(--c-4);
+  background: var(--c-4-bg);
+  padding: 14px 20px;
+  border-radius: 0 4px 4px 0;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.reveal .callout-icon::before { content: "📌"; }
+.reveal .callout-body > p:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+.reveal .callout-body p,
+.reveal .callout-body li { font-size: 17px; line-height: 1.6; }
+
+.reveal .callout-note,
+.reveal .callout-info,
+.reveal .callout-tip,
+.reveal .callout-hint,
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary,
+.reveal .callout-todo        { background: var(--c-2-bg); border-color: var(--c-2); }
+.reveal .callout-warning,
+.reveal .callout-caution     { background: var(--c-3-bg); border-color: var(--c-3); }
+.reveal .callout-important,
+.reveal .callout-danger      { background: var(--c-1-bg); border-color: var(--c-1); }
+.reveal .callout-quote,
+.reveal .callout-cite {
+  background: var(--paper);
+  border-color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.reveal .callout-note     .callout-icon::before,
+.reveal .callout-info     .callout-icon::before { content: "ℹ️"; }
+.reveal .callout-tip      .callout-icon::before,
+.reveal .callout-hint     .callout-icon::before { content: "💡"; }
+.reveal .callout-warning  .callout-icon::before,
+.reveal .callout-caution  .callout-icon::before { content: "⚠️"; }
+.reveal .callout-important .callout-icon::before,
+.reveal .callout-danger    .callout-icon::before { content: "❗"; }
+.reveal .callout-quote    .callout-icon::before,
+.reveal .callout-cite     .callout-icon::before { content: "❝"; }
+.reveal .callout-example  .callout-icon::before { content: "📘"; }
+.reveal .callout-abstract .callout-icon::before,
+.reveal .callout-summary  .callout-icon::before { content: "📄"; }
+.reveal .callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Wikilink chip ===== */
+
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--c-2-bg);
+  color: var(--c-2);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.reveal .wl:hover { border-color: var(--c-2); }
+.reveal .wl.wl-broken {
+  background: var(--c-1-bg);
+  color: var(--c-1);
+  cursor: help;
+  border-style: dashed;
+}
+
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--c-3-bg);
+  color: var(--c-3);
+  font-size: 0.92em;
+}
+
+/* ===== Frontmatter (compact on source-cover) ===== */
+
+.reveal details.frontmatter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter summary {
+  cursor: pointer;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter table.fm-table {
+  margin: 8px 0 0;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+.reveal details.frontmatter table.fm-table th,
+.reveal details.frontmatter table.fm-table td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 8px;
+}
+.reveal details.frontmatter table.fm-table th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  width: 130px;
+}
+
+/* ===== Tag chip ===== */
+
+.reveal .tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 2px 2px 2px 0;
+  border-radius: 10px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ===== Reveal controls / progress / slide number ===== */
+
+.reveal .progress {
+  color: var(--c-1);
+  height: 3px;
+}
+.reveal .controls { color: var(--ink-mute); }
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink-mute);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ===== Scrollable slide (for long content) ===== */
+
+.reveal section[data-state="scrollable"],
+.reveal section.scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section[data-state="scrollable"]::-webkit-scrollbar,
+.reveal section.scrollable::-webkit-scrollbar { width: 6px; }
+.reveal section[data-state="scrollable"]::-webkit-scrollbar-thumb,
+.reveal section.scrollable::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 3px;
+}
+
+/* ===== Hr ===== */
+
+.reveal hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* ===== Mermaid ===== */
+
+.reveal pre.mermaid {
+  background: var(--paper);
+  text-align: center;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  padding: 16px;
+  white-space: normal;
+  overflow: visible;
+  max-height: none;
+}
+.reveal pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== Print to PDF ===== */
+@media print {
+  .reveal section { padding: 36px 48px; }
+  .reveal pre, .reveal table, .reveal .callout { break-inside: avoid; }
+}
+
+</style>
+
+<style>
+.reveal { font-family: "Songti SC","Source Han Serif SC","Noto Serif SC","PingFang SC",serif; }
+.reveal .slides section { padding: 1.0em 1.4em !important; box-sizing: border-box; text-align: left; }
+.reveal .src-path, .reveal .page-badge, .reveal .section-chip { display: none !important; }
+.reveal h1 { font-size: 2.0em !important; line-height: 1.2; margin: 0 0 0.4em; font-weight: 700; color: #1f1f1f; }
+.reveal h2 { font-size: 1.6em !important; line-height: 1.2; margin: 0 0 0.5em; font-weight: 600; color: #1f1f1f; border-bottom: 2px solid rgba(146,64,14,0.3); padding-bottom: 0.2em; }
+.reveal h3 { font-size: 1.2em !important; line-height: 1.3; margin: 0.6em 0 0.3em; font-weight: 600; color: #3a2410; }
+.reveal p, .reveal li { font-size: 0.95em !important; line-height: 1.65; color: #2a2a2a; }
+.reveal table { font-size: 0.72em !important; margin: 0.45em auto !important; width: 100%; border-collapse: collapse; }
+.reveal table th, .reveal table td { padding: 0.4em 0.65em !important; line-height: 1.5; vertical-align: top; border-bottom: 1px solid rgba(146,64,14,0.18); }
+.reveal table th { background: rgba(146,64,14,0.10); font-weight: 600; color: #3a2410; border-bottom: 1.5px solid rgba(146,64,14,0.4); }
+.reveal .embed-img { margin: 0.4em auto !important; text-align: center; max-height: 38vh; }
+.reveal .embed-img img { display: block; max-width: 80% !important; max-height: 36vh !important; object-fit: contain; margin: 0 auto !important; border-radius: 4px; box-shadow: 0 3px 14px rgba(0,0,0,0.1); }
+.reveal section.source-cover .embed-img img { max-height: 46vh !important; max-width: 72% !important; }
+.reveal .image-row { display: flex !important; gap: 0.7em !important; justify-content: center; align-items: center; margin: 0.5em 0 !important; width: 100%; max-height: 44vh !important; }
+.reveal .image-row .embed-img { flex: 1 1 0 !important; margin: 0 !important; max-height: 44vh !important; }
+.reveal .image-row .embed-img img { max-width: 100% !important; max-height: 44vh !important; width: auto !important; height: auto !important; object-fit: contain !important; }
+.reveal .poster-row { display: flex !important; gap: 0.8em !important; justify-content: center; align-items: stretch; margin: 0.5em 0 !important; width: 100%; max-height: 50vh !important; }
+.reveal .poster-row .embed-img { flex: 1 1 0 !important; margin: 0 !important; aspect-ratio: 2/3 !important; max-height: 50vh !important; max-width: calc(50vh * 2 / 3) !important; background: #1a1a1a !important; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); display: flex !important; align-items: center; justify-content: center; overflow: hidden; }
+.reveal .poster-row .embed-img img { width: 100% !important; height: 100% !important; object-fit: contain !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; display: block !important; }
+.reveal pre.mermaid, .reveal .mermaid { max-height: 44vh !important; margin: 0.4em auto !important; text-align: center; font-size: 0.9em; background: transparent !important; padding: 0 !important; border: none !important; }
+.reveal pre.mermaid:not([data-mm-done]) { display: none !important; }
+.reveal pre.mermaid svg, .reveal .mermaid svg { max-height: 42vh !important; width: auto !important; margin: 0 auto !important; display: block; }
+.reveal blockquote { margin: 0.45em 0 !important; padding: 0.55em 0.95em !important; font-size: 0.9em !important; border-left: 3px solid #92400e !important; border-radius: 0 3px 3px 0 !important; background: rgba(254,243,199,0.35) !important; }
+.reveal blockquote p { margin: 0.25em 0 !important; }
+.reveal ul, .reveal ol { margin: 0.4em 0 0.4em 1.4em !important; }
+.reveal li { margin: 0.2em 0 !important; }
+.reveal hr { margin: 0.6em 0 !important; opacity: 0.25; border-color: #92400e; }
+.reveal strong { color: #3a2410; font-weight: 700; }
+.reveal .slides section.scrollable { overflow-y: auto !important; max-height: 96vh; }
+</style>
+
+<style>
+html.pdf-mode, html.pdf-mode body { width: 1600px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fdf6e3 !important; font-family: "Songti SC","Source Han Serif SC","Noto Serif SC","PingFang SC",serif !important; }
+html.pdf-mode .reveal, html.pdf-mode .reveal .slides, html.pdf-mode .reveal .controls, html.pdf-mode .reveal .progress, html.pdf-mode .reveal .backgrounds { display: none !important; }
+html.pdf-mode #pdf-pages { display: block; width: 1600px; }
+html.pdf-mode .pdf-page { width: 1600px !important; height: 1000px !important; padding: 60px 90px !important; margin: 0 !important; box-sizing: border-box !important; page-break-after: always !important; break-after: page !important; overflow: hidden !important; background: #fdf6e3 !important; position: relative !important; display: block !important; color: #2a2a2a !important; }
+html.pdf-mode .pdf-page:last-child { page-break-after: auto !important; }
+html.pdf-mode .pdf-page:first-child { display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; padding: 70px 120px !important; background: linear-gradient(180deg,#fdf6e3 0%,#f5e9c8 100%) !important; }
+html.pdf-mode .pdf-page:first-child h1 { font-size: 60px !important; line-height: 1.2 !important; margin: 0 0 24px !important; letter-spacing: 0.08em !important; color: #1f1f1f !important; font-weight: 700 !important; border: none !important; padding: 0 !important; }
+html.pdf-mode .pdf-page:first-child > p:first-of-type { font-size: 26px !important; color: #5a3a18 !important; font-weight: 600 !important; margin: 0 0 36px !important; letter-spacing: 0.10em !important; }
+html.pdf-mode .pdf-page:first-child .embed-img { margin: 20px auto 30px !important; }
+html.pdf-mode .pdf-page:first-child .embed-img img { max-width: 60% !important; max-height: 340px !important; margin: 0 auto !important; border-radius: 8px !important; box-shadow: 0 8px 32px rgba(0,0,0,0.15) !important; }
+html.pdf-mode .pdf-page:first-child > p { font-size: 19px !important; line-height: 1.75 !important; margin: 10px 0 !important; max-width: 1100px !important; color: #2a2a2a !important; }
+html.pdf-mode .pdf-page:first-child > p:last-of-type { font-size: 16px !important; color: #5a3a18 !important; margin-top: 32px !important; letter-spacing: 0.15em !important; font-weight: 500 !important; }
+html.pdf-mode .pdf-page h1 { font-size: 44px !important; margin: 0 0 16px !important; color: #1f1f1f !important; font-weight: 700 !important; }
+html.pdf-mode .pdf-page h2 { font-size: 36px !important; margin: 0 0 18px !important; color: #1f1f1f !important; border-bottom: 2px solid rgba(146,64,14,0.3) !important; padding-bottom: 8px !important; font-weight: 600 !important; }
+html.pdf-mode .pdf-page h3 { font-size: 22px !important; margin: 18px 0 10px !important; color: #3a2410 !important; font-weight: 600 !important; }
+html.pdf-mode .pdf-page p, html.pdf-mode .pdf-page li { font-size: 18px !important; line-height: 1.65 !important; margin: 6px 0 !important; color: #2a2a2a !important; }
+html.pdf-mode .pdf-page table { font-size: 15px !important; width: 100% !important; border-collapse: collapse !important; margin: 10px 0 !important; }
+html.pdf-mode .pdf-page table th, html.pdf-mode .pdf-page table td { padding: 8px 12px !important; line-height: 1.45 !important; vertical-align: top !important; border-bottom: 1px solid rgba(146,64,14,0.18) !important; word-break: break-word !important; }
+html.pdf-mode .pdf-page table th { background: rgba(146,64,14,0.10) !important; font-weight: 600 !important; color: #3a2410 !important; }
+html.pdf-mode .pdf-page .embed-img { margin: 12px auto !important; text-align: center !important; }
+html.pdf-mode .pdf-page .embed-img img { max-width: 80% !important; max-height: 380px !important; object-fit: contain !important; border-radius: 4px !important; box-shadow: 0 3px 14px rgba(0,0,0,0.1) !important; display: block !important; margin: 0 auto !important; }
+html.pdf-mode .pdf-page .image-row { display: flex !important; gap: 14px !important; justify-content: center !important; align-items: center !important; margin: 12px 0 !important; width: 100% !important; max-height: 440px !important; }
+html.pdf-mode .pdf-page .image-row .embed-img { flex: 1 1 0 !important; margin: 0 !important; max-height: 440px !important; }
+html.pdf-mode .pdf-page .image-row .embed-img img { max-width: 100% !important; max-height: 440px !important; width: auto !important; height: auto !important; object-fit: contain !important; }
+html.pdf-mode .pdf-page .poster-row { display: flex !important; gap: 16px !important; justify-content: center !important; align-items: stretch !important; margin: 12px 0 !important; width: 100% !important; max-height: 500px !important; }
+html.pdf-mode .pdf-page .poster-row .embed-img { flex: 1 1 0 !important; margin: 0 !important; aspect-ratio: 2/3 !important; max-height: 500px !important; max-width: calc(500px * 2 / 3) !important; background: #1a1a1a !important; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); display: flex !important; align-items: center; justify-content: center; overflow: hidden; }
+html.pdf-mode .pdf-page .poster-row .embed-img img { width: 100% !important; height: 100% !important; object-fit: contain !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; display: block !important; }
+html.pdf-mode .pdf-page pre.mermaid, html.pdf-mode .pdf-page .mermaid { max-height: 400px !important; margin: 10px auto !important; text-align: center !important; }
+html.pdf-mode .pdf-page pre.mermaid svg, html.pdf-mode .pdf-page .mermaid svg { max-height: 400px !important; width: auto !important; margin: 0 auto !important; display: block !important; }
+html.pdf-mode .pdf-page blockquote { font-size: 17px !important; margin: 10px 0 !important; padding: 10px 16px !important; border-left: 3px solid #92400e !important; background: rgba(254,243,199,0.35) !important; color: #2a2a2a !important; }
+html.pdf-mode .pdf-page ul, html.pdf-mode .pdf-page ol { margin: 8px 0 8px 28px !important; }
+html.pdf-mode .pdf-page li { margin: 4px 0 !important; }
+html.pdf-mode .pdf-page strong { color: #3a2410 !important; font-weight: 700 !important; }
+html.pdf-mode .pdf-page hr { margin: 8px 0 !important; opacity: 0.25 !important; border-color: #92400e !important; }
+@page { size: 1600px 1000px; margin: 0; }
+</style>
+
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<section class="source-cover" id="sec-浙创中心-ai-电影工业-opc-社区运营建设方案"><h2>浙创中心 AI 电影工业 OPC 社区运营建设方案</h2><h1 id="浙创中心-AI-电影工业-OPC-社区运营建设方案">浙创中心 AI 电影工业 OPC 社区运营建设方案</h1><p><strong>主体单位:宁波东部科创产业发展有限公司 · 协同运营:宁波十万光年文创有限公司</strong></p><p><figure class="embed-img"><img src="../attachments/ningbo-opc-20260525.png" alt="ningbo-opc-20260525.png" loading="lazy"/></figure></p><p>申报省级 OPC 社区,首年 CARES 评分 ≥80 分(优秀级),三年内升级旗舰型社区,五年内成为华东 AI 电影内容创作高地。</p><p><strong>社区四大支柱</strong>:政策对接(东创公司) · 专业运营(十万光年) · 订单集采 · 高校生态</p><p>宁波东部科创产业发展有限公司 · 宁波十万光年文创有限公司 · 二〇二六年五月</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="一图概览-OPC-社区运营生态">一图概览:OPC 社区运营生态</h2><pre class="mermaid">flowchart LR
+    subgraph 主体[&quot;主体单位 · 东创公司&quot;]
+        A1[空间载体保障]
+        A2[政策申报组织]
+        A3[运营统筹管理]
+    end
+
+    subgraph 运营[&quot;专业运营 · 十万光年&quot;]
+        B1[AI 内容生态建设]
+        B2[订单集采与分单]
+        B3[OPC 孵化与课程]
+    end
+
+    subgraph 生态[&quot;生态四大入口&quot;]
+        C1[宁波制造业 / 外贸订单池]
+        C2[18 所高校人才生态]
+        C3[政府文旅 / 国资基金]
+        C4[平台分发 / 海外发行]
+    end
+
+    A1 --&gt; B1
+    A2 --&gt; B2
+    A3 --&gt; B3
+    C1 --&gt; B2
+    C2 --&gt; B3
+    C3 --&gt; B1
+    B1 --&gt; C4
+
+    style B1 fill:#fef3c7,stroke:#92400e
+    style B2 fill:#fef3c7,stroke:#92400e
+    style B3 fill:#fef3c7,stroke:#92400e</pre><p><strong>运营公式</strong>:<strong>主体单位牵头建设 + 专业机构协同运营 + 制造业订单池 + 高校人才生态 = 可持续社区</strong></p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="1-背景-OPC-政策窗口已至">1. 背景:OPC 政策窗口已至</h2><p><strong>OPC = 人工智能协同型一人公司(One Person Company)</strong>——"一人 + AI 工具栈"构建最小商业闭环,是十五五规划下浙江省率先布局的产业培育载体。</p><h3 id="政策路径">政策路径</h3><table class="md-table">
+<thead><tr>
+<th>层级</th>
+<th>文件</th>
+<th>关键内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>国家级</strong></td>
+<td>十五五规划</td>
+<td>科技创新与新质生产力列为国家战略核心</td>
+</tr>
+<tr>
+<td><strong>省级</strong></td>
+<td>浙江省 OPC 试点</td>
+<td>多个首批社区揭牌成功,验证可行性</td>
+</tr>
+<tr>
+<td><strong>市级</strong></td>
+<td>甬政办发〔2026〕7 号文</td>
+<td>空间 / 算力 / 数据 / 人才 / 资本 / 监管 / 服务七维支持</td>
+</tr>
+<tr>
+<td><strong>区级</strong></td>
+<td>市经信局实施细则</td>
+<td>CARES 五维绩效评估正式落地</td>
+</tr>
+</tbody></table><h3 id="补助力度">补助力度</h3><table class="md-table">
+<thead><tr>
+<th>社区类型</th>
+<th>首年绩效要求</th>
+<th>最高运营补助</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>千帆型社区</strong></td>
+<td>CARES 评估优秀(≥80 分)</td>
+<td><strong>100 万元</strong></td>
+</tr>
+<tr>
+<td><strong>旗舰型社区</strong></td>
+<td>CARES 评估优秀 + 行业引领</td>
+<td><strong>200 万元</strong></td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="2-浙创中心-OPC-社区-主体与定位">2. 浙创中心 OPC 社区·主体与定位</h2><h3 id="双轨合作结构">双轨合作结构</h3><table class="md-table">
+<thead><tr>
+<th>角色</th>
+<th>单位</th>
+<th>核心职责</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>主体单位</strong>(建设牵头)</td>
+<td>宁波东部科创产业发展有限公司(东创公司)</td>
+<td>空间载体 / 政策申报 / 运营统筹 / 产业服务协同</td>
+</tr>
+<tr>
+<td><strong>专业运营</strong>(协同运营)</td>
+<td>宁波十万光年文创有限公司</td>
+<td>AI 内容生态 / 订单集采 / OPC 孵化 / 课程体系 / 高校赛事 / 招商建议</td>
+</tr>
+</tbody></table><h3 id="申报目标">申报目标</h3><table class="md-table">
+<thead><tr>
+<th>阶段</th>
+<th>时间窗</th>
+<th>目标</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一阶段</strong></td>
+<td>首年</td>
+<td>千帆型市级 OPC 社区认定 · <strong>CARES 评分 ≥80 分(优秀级)</strong></td>
+</tr>
+<tr>
+<td><strong>第二阶段</strong></td>
+<td>2-3 年</td>
+<td>升级<strong>旗舰型社区</strong>(最高补助 200 万) · 形成可复制 OPC 孵化方法论</td>
+</tr>
+<tr>
+<td><strong>第三阶段</strong></td>
+<td>3 年+</td>
+<td><strong>华东 AI 内容创作高地</strong> · 引导省级 AI 内容标准建设</td>
+</tr>
+</tbody></table><h3 id="差异化避战策略">差异化避战策略</h3><p>聚焦 <strong>AI 电影级内容</strong>(叙事感 + 品牌感 + 商业感),对标外贸出海与高端品牌内容需求,<strong>对标杭州 / 上海同类社区形成清晰差异化</strong>。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="3-三大窗口期叠加">3. 三大窗口期叠加</h2><p>宁波在内容 + AI 赛道目前仍是华东空白,<strong>三个窗口同时打开,先发优势明确</strong>。</p><table class="md-table">
+<thead><tr>
+<th>窗口</th>
+<th>关键事实</th>
+<th>战略意义</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>政策窗口</strong></td>
+<td>甬政办发〔2026〕7 号文 · 千帆型 100 万 / 旗舰型 200 万运营补助 · CARES 五维评估落地</td>
+<td>资金 + 评估体系完整支撑</td>
+</tr>
+<tr>
+<td><strong>市场窗口</strong></td>
+<td>宁波制造业单项冠军之城(雅戈尔 / 博洋 / 奥克斯 / 富邦 / 江山万里 / 中哲) · 跨境电商 + 抖音电商 + 外贸独立站构成天然内容订单池 · 18 所高校 20+ 万学生 · <strong>华东"内容+AI"孵化载体空白</strong></td>
+<td>订单 + 人才 + 先发空间</td>
+</tr>
+<tr>
+<td><strong>赛道窗口</strong></td>
+<td>生成式视频完成"短片段演示 → 分钟级叙事"跨越 · 企业品牌微电影 / 外贸出海素材 / 文旅形象片 AI 替代率显著提升 · <strong>稳定交付方稀缺</strong></td>
+<td>供给端缺口明确</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="4-专业运营方-十万光年简介">4. 专业运营方·十万光年简介</h2><p>宁波十万光年文创有限公司专注 <strong>AI 电影精品剧创作 + AI 内容工程化能力</strong>,定位为具有全球影响力的科幻内容创作领导者。</p><h3 id="双驱动定位">双驱动定位</h3><table class="md-table">
+<thead><tr>
+<th>驱动</th>
+<th>角色</th>
+<th>主要产出</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>① AI 电影公司</strong>(创作驱动)</td>
+<td>原创内容创造者 + AI 电影美学标准制定者</td>
+<td>精品 AI 电影短片 / 短剧 / 微电影 / 样片</td>
+</tr>
+<tr>
+<td><strong>② 内容资产平台</strong>(运营驱动)</td>
+<td>三层 IP 资产池运营 + 课程体系 + 订单集采</td>
+<td>中国成熟 IP 改编 · 跨境内容运营 · OPC 服务输出</td>
+</tr>
+</tbody></table><h3 id="核心运营资质">核心运营资质</h3><ul><li><strong>本地商业资源</strong>:长期服务宁波制造业 + 外贸 + 品牌龙头,鄞州留创会 / 侨商商会会员单位渠道</li><li><strong>高校连接器</strong>:已发起宁波首届 AI 大创赛,覆盖 18 所本地高校,征集 AI 影像作品 80+ 件</li><li><strong>技术平台与 Agent 矩阵</strong>:主流 AI 平台二次开发 + 工作流编排 + 多模型 API 集成 + Agent 原型设计</li><li><strong>课程体系</strong>:十万学院 30+ 课程矩阵,覆盖企业高管 AI 认知与团队能力升级</li></ul><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="5-核心能力-AI-电影级内容生产">5. 核心能力:AI 电影级内容生产</h2><p><figure class="embed-img"><img src="../attachments/screenshot-platform-3panel-20260525.jpg" alt="screenshot-platform-3panel-20260525.jpg" loading="lazy"/></figure></p><p>自研工作台 Copy Writer(剧本/文案)+ Image Generator(分镜/视觉)+ Video Studio(成片/合成)三栏一体,支持 GPT-Image-2、Doubao-Seedance-2.0 等多模型,多比例多分辨率/首尾帧/音频/水印控制。</p><h3 id="五维能力矩阵">五维能力矩阵</h3><table class="md-table">
+<thead><tr>
+<th>能力维度</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>AIGC 影视生产 pipeline</strong></td>
+<td>创作策划 → 剧本撰写 → Prompt 工程 → AI 视频生成 → 后期合成 → 商用交付</td>
+</tr>
+<tr>
+<td><strong>AI 电影美学标准</strong></td>
+<td>自主定义"叙事感 + 品牌感 + 商业感"三位一体,区别于低质泛娱乐</td>
+</tr>
+<tr>
+<td><strong>多版本/多语言/多平台</strong></td>
+<td>竖屏短剧、横屏微电影、IP 样片、文旅空间短剧、数字人物、衍生内容</td>
+</tr>
+<tr>
+<td><strong>数据驱动追投机制</strong></td>
+<td>内容投资拆成"小样片测试 + 数据验证 + 阶段追投",从盲押变组合管理</td>
+</tr>
+<tr>
+<td><strong>技术平台与 Agent 矩阵</strong></td>
+<td>社区管理 / 法务咨询 / 一键软著 / 一键域名 / 人事招募筛选 5 大 Agent</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="AIGC-影视生产流水线">AIGC 影视生产流水线</h2><p><figure class="embed-img"><img src="../attachments/cover-yongningta-20260525.png" alt="cover-yongningta-20260525.png" loading="lazy"/></figure></p><p>从洛阳永宁塔的匠心传承到 AIGC 影视的现代工艺——从创作策划到商用交付,六阶段全流程可控。</p><table class="md-table">
+<thead><tr>
+<th>阶段</th>
+<th>关键动作</th>
+<th>AI 工具角色</th>
+</tr></thead><tbody>
+<tr>
+<td>① <strong>创作策划</strong></td>
+<td>题材选型 · 受众定位 · 商业目标拆解</td>
+<td>LLM 协同选题 + 数据辅助评估</td>
+</tr>
+<tr>
+<td>② <strong>剧本撰写</strong></td>
+<td>大纲 · 分集 · 分镜脚本</td>
+<td>Copy Writer + LLM 共创</td>
+</tr>
+<tr>
+<td>③ <strong>Prompt 工程</strong></td>
+<td>视觉风格 · 角色设定 · 镜头语法</td>
+<td>视觉 Prompt 模板库</td>
+</tr>
+<tr>
+<td>④ <strong>AI 视频生成</strong></td>
+<td>镜头生成 · 角色一致性 · 多场景拼接</td>
+<td>Image Gen + Video Studio</td>
+</tr>
+<tr>
+<td>⑤ <strong>后期合成</strong></td>
+<td>剪辑 · 音效 · 调色 · 字幕</td>
+<td>AI 剪辑工具链</td>
+</tr>
+<tr>
+<td>⑥ <strong>商用交付</strong></td>
+<td>多平台适配 · 多语言版本 · 数据回流</td>
+<td>平台适配 Agent</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="项目矩阵实证-专业运营方在做什么">项目矩阵实证:专业运营方在做什么</h2><p><figure class="embed-img"><img src="../attachments/screenshot-projects-board-20260525.png" alt="screenshot-projects-board-20260525.png" loading="lazy"/></figure></p><p>十万光年内部 Projects 控制台:6 个孵化中项目并行推进,<strong>作为 OPC 入孵创作者的标杆参考与协同共创基础</strong>。</p><table class="md-table">
+<thead><tr>
+<th>项目代号</th>
+<th>题材属性</th>
+<th>商业定位</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>孤城戌</strong></td>
+<td>古风战争 / 家国叙事</td>
+<td>中国成熟文化 IP(唐风历史)</td>
+</tr>
+<tr>
+<td><strong>精卫</strong></td>
+<td>神话改编 / 古风女性</td>
+<td>山海经 IP 现代化</td>
+</tr>
+<tr>
+<td><strong>沧海</strong></td>
+<td>史诗 / 海洋意象</td>
+<td>原创 IP 母题预演</td>
+</tr>
+<tr>
+<td><strong>忒修斯</strong></td>
+<td>欧洲题材转译</td>
+<td>跨文化 IP 试水</td>
+</tr>
+<tr>
+<td><strong>赛博武侠</strong></td>
+<td>国风 + 赛博朋克跨类型</td>
+<td>类型融合实验</td>
+</tr>
+<tr>
+<td><strong>无启乱</strong></td>
+<td>武侠 / 异闻</td>
+<td>原创 IP,东方武侠水墨视觉</td>
+</tr>
+</tbody></table><p>每个项目按"3-8 分钟样片 → 数据验证 → 阶段追投"流程跑,<strong>为社区 OPC 提供标准化创作方法论</strong>。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="项目电影海报实证-已交付物料">项目电影海报实证(已交付物料)</h2><div class="poster-row"><figure class="embed-img"><img src="../attachments/poster-gucheng-shu-20260525.jpg" alt="poster-gucheng-shu-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-wuqiluan-20260525.jpg" alt="poster-wuqiluan-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-theseus-20260525.jpg" alt="poster-theseus-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-undercurrent-20260525.jpg" alt="poster-undercurrent-20260525.jpg" loading="lazy"/></figure></div><table class="md-table">
+<thead><tr>
+<th>海报</th>
+<th>项目</th>
+<th>题材</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>孤城戌</strong> THE LAST STRONGHOLD</td>
+<td>古风军事家国</td>
+<td>安西军守孤城</td>
+</tr>
+<tr>
+<td><strong>无启乱</strong> WUQIRUAN</td>
+<td>武侠 · 水墨 · 个体江湖</td>
+<td>戴笠侠客 · 大字"乱"水墨</td>
+</tr>
+<tr>
+<td><strong>忒修斯</strong> THESEUS</td>
+<td>西方史诗 · 女性骑士</td>
+<td>"In the fall of empires, she did not kneel"</td>
+</tr>
+<tr>
+<td><strong>三日囚</strong> UNDERCURRENT</td>
+<td>现代悬疑 · 档案叙事</td>
+<td>上映窗口 4/25</td>
+</tr>
+</tbody></table><p>四张海报体现:① 跨类型、跨语境的视觉能力都已落地;② 已有商业级宣发物料,<strong>OPC 创作者可直接参与协同共创</strong>;③ 真实项目,不是 PPT 概念。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="6-六大旗舰职责">6. 六大旗舰职责</h2><p>社区运营节奏由东创公司统筹,<strong>十万光年以"旗舰店"定位</strong>承接六大专业职责。</p><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>旗舰职责</th>
+<th>关键承诺与可量化指标</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>内容创作标杆</strong></td>
+<td>年产 30 部 AI 电影短片,其中 ≥5 部具备市场影响力;发布社区 AI 内容创作规范白皮书</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>订单集采与分单</strong></td>
+<td>统一承接 → 需求拆解 → 按能分发 → 全程交付管理;公开分单评估标准与积分体系</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>技术支持与工具赋能</strong></td>
+<td>AI 工具整合平台 · 《AI 工具季度横评报告》 · Prompt 一对一辅导 · Agent 矩阵免费开放</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>AI Native 企业升级计划</strong></td>
+<td>面向制造业 / 外贸 / 电商高管,场景诊断 + 流程导入 + 专属工作流搭建 + 标杆案例打造</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td><strong>高校赛事与人才生态</strong></td>
+<td>AI 大创赛 / 电影杯 / 电影节系列化运营,种子 OPC → 成长 → 优选 → 生态合伙人四级孵化</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td><strong>招商布局与生态建议</strong></td>
+<td>梳理 AI 内容细分赛道,提供入孵质量评估标准、差异化招商方向、招商物料策划</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="7-AI-Native-企业升级计划-订单池培育闭环">7. AI Native 企业升级计划:订单池培育闭环</h2><p><figure class="embed-img"><img src="../attachments/cycle-enterprise-20260525.png" alt="cycle-enterprise-20260525.png" loading="lazy"/></figure></p><p>六大服务子项构成完整闭环:<strong>通识培训 → 场景诊断 → 流程导入 → 工作流搭建 → 项目转化 → 案例沉淀</strong>,既培育本地企业 AI 转型,<strong>又为社区 OPC 持续导入真实商业场景</strong>。</p><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>服务子项</th>
+<th>服务内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>①</strong></td>
+<td>企业 AI 通识培训</td>
+<td>面向高管、品牌部、市场部、外贸团队、电商团队</td>
+</tr>
+<tr>
+<td><strong>②</strong></td>
+<td>业务场景诊断与转型咨询</td>
+<td>品牌传播 / 产品展示 / 外贸获客 / 电商内容 / 客户服务 / 知识库</td>
+</tr>
+<tr>
+<td><strong>③</strong></td>
+<td>AI 内容生产流程导入</td>
+<td>AI 图像 + 视频 + 文案 + 配音 + 翻译 + 剪辑工具组合</td>
+</tr>
+<tr>
+<td><strong>④</strong></td>
+<td>企业专属 AI 工作流搭建</td>
+<td>品牌内容 / 产品视频 / 外贸邮件 / 宣传物料 / 短视频脚本 / 客户问答</td>
+</tr>
+<tr>
+<td><strong>⑤</strong></td>
+<td>真实项目转化为 OPC 订单</td>
+<td>企业需求 → 社区承接 → OPC 交付 → 案例沉淀</td>
+</tr>
+<tr>
+<td><strong>⑥</strong></td>
+<td>AI Native 升级课程体系</td>
+<td>线上课程 + 线下工作坊 + 企业定制内训三位一体</td>
+</tr>
+</tbody></table><p><strong>服务对象</strong>:雅戈尔、博洋、奥克斯、富邦、江山万里、中哲等本地龙头 + 鄞州留创会 / 侨商商会会员单位。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="8-AI-Native-课程体系总览">8. AI Native 课程体系总览</h2><p><figure class="embed-img"><img src="../attachments/screenshot-ai-course-bubble-20260525.jpg" alt="screenshot-ai-course-bubble-20260525.jpg" loading="lazy"/></figure></p><p>十万学院实际课程矩阵:<strong>32 门课程模块</strong>覆盖从底层认知到落地实战的完整学习路径,服务<strong>企业高管 AI 思维建设、团队能力升级、入孵 OPC 创作者训练</strong>三类场景。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="AI-Native-课程体系-一-认知-原理-工具实操">AI Native 课程体系(一)— 认知 · 原理 · 工具实操</h2><h3 id="核心必修-2-门-推荐学习-2-门">核心必修(2 门) · 推荐学习(2 门)</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>课程名称</th>
+<th>类型</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>AI 时代的底层认知 | 高管 AI 认知导入课</td>
+<td>核心必修</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>LLM 的发展历程 2017—2026</td>
+<td>核心必修</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>大模型与生成式 AI 原理</td>
+<td>推荐学习</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>大模型应用完整心智模型 v2</td>
+<td>推荐学习</td>
+</tr>
+</tbody></table><h3 id="工具实操与企业落地-选修-10-门">工具实操与企业落地(选修 10 门)</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>课程名称</th>
+<th>#</th>
+<th>课程名称</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>5</strong></td>
+<td>AI 对产业与商业模式的影响 | 企业 AI 应用场景与案例</td>
+<td><strong>10</strong></td>
+<td>Context Engineering 上下文工程</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>AI 战略、组织与落地路径 | AI 风险治理与高管决策框架</td>
+<td><strong>11</strong></td>
+<td>向量数据库与 Embedding</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>AI 伦理、安全与合规</td>
+<td><strong>12</strong></td>
+<td>企业 AI 知识库建设与 AI 化转型方案</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>AGI 与 AI 未来展望</td>
+<td><strong>13</strong></td>
+<td>RLHF 与模型对齐</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>企业高管 AI 提效实战课:Prompt 与 Monica 轻量化应用</td>
+<td><strong>14</strong></td>
+<td>模型微调与 LoRA</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="AI-Native-课程体系-二-Agent-体系-AI-Coding-落地">AI Native 课程体系(二)— Agent 体系 · AI Coding 落地</h2><h3 id="Agent-智能体范式-选修-8-门">Agent 智能体范式(选修 8 门)</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>课程名称</th>
+<th>#</th>
+<th>课程名称</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>15</strong></td>
+<td>AI 算力与基础设施</td>
+<td><strong>19</strong></td>
+<td>OpenClaw 与 Hermes Agent | 两种持久化 AI 智能体的范式之争</td>
+</tr>
+<tr>
+<td><strong>16</strong></td>
+<td>AI Agent 系统架构 — 关系图示 PPT</td>
+<td><strong>20</strong></td>
+<td>Claude Agent Skills 完整教学 — AI 时代的真正玩法</td>
+</tr>
+<tr>
+<td><strong>17</strong></td>
+<td>AI Agent 架构与设计模式</td>
+<td><strong>21</strong></td>
+<td>Claude Cowork 完整教学 — 快速打造你的 AI 员工</td>
+</tr>
+<tr>
+<td><strong>18</strong></td>
+<td>AI 关键人物图谱 · 时间线 × 人物线 × 爱恨情仇</td>
+<td><strong>22</strong></td>
+<td>OpenClaw 完整教学 — 零基础部署你的 AI 员工</td>
+</tr>
+</tbody></table><h3 id="AI-Coding-工程化交付-选修-10-门">AI Coding 工程化交付(选修 10 门)</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>课程名称</th>
+<th>#</th>
+<th>课程名称</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>23</strong></td>
+<td>指挥你的超级 AI Agent — Codex 完整指南</td>
+<td><strong>28</strong></td>
+<td>前后端分离:表现形式、优点、缺点与适用场景</td>
+</tr>
+<tr>
+<td><strong>24</strong></td>
+<td>一人公司 OS 系统 — AI 员工全自动为你工作赚钱</td>
+<td><strong>29</strong></td>
+<td>项目文件结构说明 | Reveal.js Presentation</td>
+</tr>
+<tr>
+<td><strong>25</strong></td>
+<td>AI 编程系统九层模型</td>
+<td><strong>30</strong></td>
+<td>AI Coding 与墨家思想的共通之处 | 东方工程理性 × 当代技术伦理</td>
+</tr>
+<tr>
+<td><strong>26</strong></td>
+<td>AI Coding 工具选型:Cursor、VS Code 与 Claude Code</td>
+<td><strong>31</strong></td>
+<td>创始人行动手册 · The Founder's Playbook</td>
+</tr>
+<tr>
+<td><strong>27</strong></td>
+<td>Claude Code 从入门到精通</td>
+<td><strong>32</strong></td>
+<td>Musk、Altman 与美国 AI 巨头的前世今生</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="AI-Native-课程实例-节选">AI Native 课程实例(节选)</h2><div class="image-row image-row-4"><figure class="embed-img"><img src="../attachments/screenshot-prompt-six-elements-20260525.png" alt="screenshot-prompt-six-elements-20260525.png" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/screenshot-course-aiperson-20260525.png" alt="screenshot-course-aiperson-20260525.png" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/screenshot-course-claudecode-20260525.jpg" alt="screenshot-course-claudecode-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/screenshot-course-aicoding-9tier-20260525.png" alt="screenshot-course-aicoding-9tier-20260525.png" loading="lazy"/></figure></div><p>四个课程实例(自左至右):<strong>Prompt 六要素</strong>(Role / Background / Goal / Task / Format / Constraint) · <strong>AI 关键人物图谱</strong>(28 位人物 × 5 大维度) · <strong>Claude Code &amp; Codex</strong>(同时跨越产品层与 Agent 层的编程 AI 产品) · <strong>AI 编程系统九层架构塔</strong>(从模型层到 Harness 评测层)。</p><p>整套课程体系<strong>兼顾理论严谨度与立即可用度</strong>,覆盖企业高管认知建设、技术团队能力升级、外贸/电商团队落地实操、入孵 OPC 创作者训练四类场景。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="9-OPC-成员四级分层体系">9. OPC 成员四级分层体系</h2><p>入孵 OPC 按能力分四级,<strong>形成种子 → 成长 → 优选 → 合伙人的进阶路径</strong>。</p><table class="md-table">
+<thead><tr>
+<th>层级</th>
+<th>定义与标准</th>
+<th>来源通道</th>
+<th>主要权益</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>种子 OPC</strong></td>
+<td>高校创作者及初创团队</td>
+<td>大创赛 / 实习工位</td>
+<td>工位 + 基础工具 + 导师辅导</td>
+</tr>
+<tr>
+<td><strong>成长 OPC</strong></td>
+<td>具备基础 AI 内容交付能力,已完成 ≥1 单商业交付</td>
+<td>种子晋升 + 直接申报</td>
+<td>工位 + 订单分配 + 技术辅导</td>
+</tr>
+<tr>
+<td><strong>优选 OPC</strong></td>
+<td>稳定交付能力强 · 季度健康度评分优秀</td>
+<td>成长晋升</td>
+<td>大单拆分参与 + 跨项目共创</td>
+</tr>
+<tr>
+<td><strong>生态合伙人</strong></td>
+<td>具备团队带教与资源共享能力</td>
+<td>优选晋升 + 推荐</td>
+<td>社区治理参与 + 品牌代言 + 大客户对接</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="10-入孵双轨评审">10. 入孵双轨评审</h2><p>入孵分两条轨道并行评估,<strong>确保政策合规 + 专业能力双达标</strong>。</p><h3 id="政策资质轨-东创公司负责">政策资质轨(东创公司负责)</h3><ul><li>学历 / 年龄 / 户籍 / 社保 / 创业状态等申报条件审核</li><li>材料真实性与合规性</li></ul><h3 id="专业能力轨-十万光年负责">专业能力轨(十万光年负责)</h3><ul><li>作品质量评估</li><li>AI 工具使用能力</li><li>商业交付潜力</li><li>创作稳定性</li><li>订单承接基础</li></ul><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="11-季度健康度考核">11. 季度健康度考核</h2><p>每季度对全体 OPC 进行健康度评分,<strong>六维评估,连续两季度低于基准线者退出物理工位,转线上社区会员</strong>。</p><table class="md-table">
+<thead><tr>
+<th>维度</th>
+<th>评估指标</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>活跃度</strong></td>
+<td>工位使用率 / 社区活动参与 / 在线协作时长</td>
+</tr>
+<tr>
+<td><strong>订单转化</strong></td>
+<td>接单数量 / 完成率 / 客户满意度</td>
+</tr>
+<tr>
+<td><strong>作品产出</strong></td>
+<td>季度作品数 / 平均质量评分 / 代表作</td>
+</tr>
+<tr>
+<td><strong>政策合规</strong></td>
+<td>申报材料更新 / 税务合规 / 知识产权</td>
+</tr>
+<tr>
+<td><strong>社区贡献</strong></td>
+<td>经验分享 / 师徒带教 / 跨项目协同</td>
+</tr>
+<tr>
+<td><strong>客户满意度</strong></td>
+<td>商业客户复购率 / 推荐率 / 投诉处理</td>
+</tr>
+</tbody></table><p>退出机制:<strong>两季度低于基准 → 退物理工位 → 转线上会员 → 候补名单递补入孵</strong>,确保社区活力。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="12-产业培育大模型-公共服务-Agent-矩阵">12. 产业培育大模型 + 公共服务 Agent 矩阵</h2><p>由十万光年研发,东创公司负责场景与管理需求确认,<strong>为社区运营提供数字底座</strong>。</p><h3 id="大模型四大核心功能">大模型四大核心功能</h3><table class="md-table">
+<thead><tr>
+<th>功能</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>入驻信息管理</strong></td>
+<td>归集 OPC 入驻资料、营收数据、合同信息、项目进度、服务记录</td>
+</tr>
+<tr>
+<td><strong>健康度评分系统</strong></td>
+<td>按活跃度 / 订单转化 / 作品产出 / 政策合规等维度自动评分</td>
+</tr>
+<tr>
+<td><strong>CARES 报表生成</strong></td>
+<td>支持生成季度、半年和年度绩效评估材料,大幅降低申报成本</td>
+</tr>
+<tr>
+<td><strong>AI 咨询助手</strong></td>
+<td>为 OPC 提供政策申报、税务合规、工具使用、创作规范等一站式问答</td>
+</tr>
+</tbody></table><h3 id="公共服务-Agent-矩阵-向-OPC-免费开放">公共服务 Agent 矩阵(向 OPC 免费开放)</h3><table class="md-table">
+<thead><tr>
+<th>Agent</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>社区管理 Agent</strong></td>
+<td>自动化运营调度与任务跟踪</td>
+</tr>
+<tr>
+<td><strong>法务咨询 Agent</strong></td>
+<td>合规问题一键响应</td>
+</tr>
+<tr>
+<td><strong>一键软著报审 Agent</strong></td>
+<td>知识产权注册全流程自动化</td>
+</tr>
+<tr>
+<td><strong>人事招募筛选 Agent</strong></td>
+<td>高效人才评估与匹配</td>
+</tr>
+<tr>
+<td><strong>一键数字资产认证 / 域名认证 Agent</strong></td>
+<td>资产合规一键登记</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="13-要素保障体系">13. 要素保障体系</h2><table class="md-table">
+<thead><tr>
+<th>要素</th>
+<th>保障内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>算力供给</strong></td>
+<td>对接宁波人工智能超算中心 + 城市算力网 + 普惠算力,为 OPC 提供低成本算力服务</td>
+</tr>
+<tr>
+<td><strong>数据资源</strong></td>
+<td>在合规前提下对接公共数据开放平台,支持 OPC 文旅 / 产业传播等 AI 内容场景探索</td>
+</tr>
+<tr>
+<td><strong>工具平台</strong></td>
+<td>集成大语言模型 / AI 图像 / AI 视频 / AI 配音 / AI 音乐 / AI 剪辑及工作流编排工具</td>
+</tr>
+<tr>
+<td><strong>技术服务</strong></td>
+<td>定期发布《AI 工具季度横评报告》,帮助 OPC 选择合适工具组合,降低试错成本</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="14-高校合作与赛事体系">14. 高校合作与赛事体系</h2><p>高校生态是社区<strong>持续获得年轻创作者、种子项目、创新作品</strong>的核心入口。十万光年负责专业策划与赛事执行,东创公司负责场地、资源、合作协调。</p><h3 id="高校合作框架">高校合作框架</h3><p>与宁波 <strong>18 所本地高校</strong>建立合作,重点对接影视传媒 / 计算机科学 / 艺术设计 / 数字媒体 / 新闻传播 / 电子商务等院系。</p><p><strong>合作方向</strong>:课程共建 · 实践基地挂牌 · 赛事共创 · 毕业设计孵化 · 种子 OPC 转化 · 企业真实项目实训。</p><h3 id="AI-大创赛系列化运营">AI 大创赛系列化运营</h3><table class="md-table">
+<thead><tr>
+<th>赛事</th>
+<th>状态 / 目标</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>AI 大创赛</strong>(首届)</td>
+<td>已成功举办,覆盖 18 所高校,征集 AI 影像作品 80+ 件</td>
+</tr>
+<tr>
+<td><strong>AI 电影杯</strong></td>
+<td>系列化运营,<strong>形成年度创作 IP</strong></td>
+</tr>
+<tr>
+<td><strong>AI 电影节</strong></td>
+<td>品牌级赛事,辐射华东</td>
+</tr>
+<tr>
+<td><strong>种子 OPC 通道</strong></td>
+<td>优秀参赛作品与团队<strong>直接进入孵化程序</strong></td>
+</tr>
+</tbody></table><h3 id="双向流动机制">双向流动机制</h3><ul><li><strong>OPC 进高校计划</strong>:每学期赴高校开展 AI 工具实操 / Prompt 创作技法 / AI 电影案例拆解 / OPC 创业政策解读 / 商业实战分享</li><li><strong>高校进 OPC 计划</strong>:开放"高校创作实习生"工位,优质团队评审后通过种子 OPC 通道入孵</li></ul><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="15-三阶段里程碑-从社区到平台">15. 三阶段里程碑:从社区到平台</h2><table class="md-table">
+<thead><tr>
+<th>阶段</th>
+<th>时间窗</th>
+<th>关键指标</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一阶段</strong></td>
+<td>首年</td>
+<td><strong>千帆型市级 OPC · CARES 优秀级</strong>(≥80 分);订单池年营收 <strong>500 万+</strong>;高校联动覆盖 12 所+;首年补助 100 万</td>
+</tr>
+<tr>
+<td><strong>第二阶段</strong></td>
+<td>2-3 年</td>
+<td><strong>旗舰型社区</strong>(最高补助 200 万) · 宁波 AI 内容标杆;订单池年营收 <strong>1000 万+</strong>;产业培育大模型 SaaS 化输出;可复制的 OPC 孵化方法论</td>
+</tr>
+<tr>
+<td><strong>第三阶段</strong></td>
+<td>3 年+</td>
+<td><strong>华东 AI 内容创作高地</strong>;订单池年营收 <strong>2000 万+</strong>;辐射多城市;<strong>参与省级 AI 内容标准建设</strong></td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="16-运营合作框架与收益分配">16. 运营合作框架与收益分配</h2><h3 id="主体单位职责-东创公司">主体单位职责(东创公司)</h3><ul><li>社区建设牵头 · 空间载体保障 · 运营统筹管理 · 政策申报组织 · 产业服务协同</li></ul><h3 id="专业运营合作方职责-十万光年">专业运营合作方职责(十万光年)</h3><ul><li>AI 内容生态建设(核心) · 订单集采与商业化转化 · OPC 创作者孵化 · 课程体系建设 · 技术平台与工具体系 · 高校赛事与人才生态 · 招商布局与生态建议 · 品牌传播与案例输出</li></ul><h3 id="收益分配原则">收益分配原则</h3><table class="md-table">
+<thead><tr>
+<th>收入类别</th>
+<th>分配原则</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>社区运营类收入</strong></td>
+<td>包括工位服务 / 场地活动 / 基础企业服务等,东创公司作为主体统筹管理,按协议结算</td>
+</tr>
+<tr>
+<td><strong>专业运营类收入</strong></td>
+<td>包括 AI 电影训练营 / 课程培训 / 订单集采抽佣 / 专业咨询服务等,十万光年为收益方</td>
+</tr>
+<tr>
+<td><strong>政策性资金</strong></td>
+<td>政府运营补助及项目扶持资金由东创公司作为主体单位申报接收;十万光年实际承担的专业运营服务支出可按合作协议合规列支</td>
+</tr>
+<tr>
+<td><strong>平台与 IP 收入</strong></td>
+<td>产业培育大模型 SaaS 收入 / IP 作品分账 / 版权运营 / 技术平台输出收入,按具体项目协议或双方补充协议执行</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="浙创中心-ai-电影工业-opc-社区运营建设方案"><h2 id="17-项目启动路径">17. 项目启动路径</h2><table class="md-table">
+<thead><tr>
+<th>90 天</th>
+<th>6 个月</th>
+<th>12 个月</th>
+</tr></thead><tbody>
+<tr>
+<td>空间装修完成 · 首批种子 OPC 入孵 · 产业培育大模型上线</td>
+<td>首批商业订单交付 · AI 大创赛第二届启动 · 标杆企业案例输出</td>
+<td><strong>千帆型 OPC 认定 · CARES 优秀级评分 · 年营收 500 万+ · 高校联动 12 所+</strong></td>
+</tr>
+</tbody></table><hr><p><em>宁波东部科创产业发展有限公司 · 宁波十万光年文创有限公司 · 二〇二六年五月</em></p></section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  if (!window.__isPrintPdf) { Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "width": 1600, "height": 1000, "margin": 0.04, "minScale": 0.1, "maxScale": 2.5}); }
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose',
+      fontFamily: '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' } });
+    const renderMermaid = async (root) => {
+      const scope = root || document;
+      const nodes = scope.querySelectorAll('pre.mermaid:not([data-mm-done])');
+      for (const node of nodes) {
+        try {
+          const code = node.textContent.trim();
+          const id = 'mm-' + Math.random().toString(36).slice(2);
+          const { svg } = await mermaid.render(id, code);
+          node.innerHTML = svg;
+          node.setAttribute('data-mm-done', 'true');
+        } catch (e) { console.warn('mermaid:', e); }
+      }
+    };
+    if (window.Reveal && !window.__isPrintPdf) {
+      Reveal.on('ready', () => setTimeout(renderMermaid, 80));
+      Reveal.on('slidechanged', e => renderMermaid(e.currentSlide));
+    }
+  }
+</script>
+
+<script>
+(async function(){
+  if (!window.__isPrintPdf) return;
+  async function waitMermaid() {
+    if (!window.mermaid) return;
+    mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose', fontFamily: '"Songti SC","Source Han Serif SC","PingFang SC",serif', flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' } });
+    const nodes = document.querySelectorAll('pre.mermaid:not([data-mm-done])');
+    for (const node of nodes) {
+      try { const code = node.textContent.trim(); const id = 'mm-' + Math.random().toString(36).slice(2); const { svg } = await mermaid.render(id, code); node.innerHTML = svg; node.setAttribute('data-mm-done', 'true'); } catch(e) { console.warn(e); }
+    }
+  }
+  await waitMermaid();
+  document.documentElement.classList.add('pdf-mode');
+  const sections = document.querySelectorAll('.reveal .slides > section');
+  const container = document.createElement('div'); container.id = 'pdf-pages';
+  sections.forEach((sec) => { const page = document.createElement('div'); page.className = 'pdf-page'; page.innerHTML = sec.innerHTML; container.appendChild(page); });
+  document.body.appendChild(container);
+  window.__deckReady = true;
+})();
+</script>
+
+</body>
+</html>

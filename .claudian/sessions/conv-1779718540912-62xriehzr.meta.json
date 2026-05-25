@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779718540912-62xriehzr",
+  "providerId": "claude",
+  "title": "Organize and relocate three Obsidian vault notes",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779718540913,
+  "updatedAt": 1779719654206,
+  "lastResponseAt": 1779719654206,
+  "sessionId": "e5cd0a51-3289-4e88-8b07-5a2e73446454",
+  "providerState": {
+    "providerSessionId": "e5cd0a51-3289-4e88-8b07-5a2e73446454"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1473,
+    "cacheReadInputTokens": 62903,
+    "contextWindow": 1000000,
+    "contextTokens": 64377,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}
