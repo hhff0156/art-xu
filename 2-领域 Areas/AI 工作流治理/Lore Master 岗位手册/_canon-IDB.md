@@ -15,7 +15,7 @@ aliases: ["IDB_canon"]
 
 ## TL;DR
 
-Lore Master 语义中 IDB IP 的 canon 集合(由 Lore Master 维护)。具体见 IDB IP 内 _canon/ 目录。
+Lore Master 语义中 IDB IP 的 canon 集合(由 Lore Master 维护)。具体见 IDB IP 内 canon/ 目录。
 
 ## 待补
 

@@ -13,7 +13,7 @@
 
 ```
 # 单文件(精确 · 6 条)
-Read(2-领域 Areas/IDB-IP/_canon/IDB世界观-主-v2.1.md)
+Read(2-领域 Areas/IDB-IP/canon/IDB世界观-主-v2.1.md)
 Read(2-领域 Areas/IDB-IP/_admin/README-IDB.md)
 Read(2-领域 Areas/IDB-IP/_admin/项目流程与关键节点-IDB.md)
 Read(2-领域 Areas/IDB-IP/_admin/协作对齐清单-IDB.md)
@@ -26,9 +26,9 @@ Read(3-资源 Resources/平台层-人才库/**/*.md)
 Read(1-项目 Projects/IDB/**/*.md)
 
 # 3 gap 文件已补回 vault(2026-05-21 收尾段 · marx 从 idb-marx/ cp 入)
-Read(2-领域 Areas/IDB-IP/_canon/IDB 故事核心树状图.md)
-Read(2-领域 Areas/IDB-IP/_canon/IDB 故事鱼骨图（三段·不归点结构）.md)
-Read(2-领域 Areas/IDB-IP/_canon/工具+思维结构+方法论.md)
+Read(2-领域 Areas/IDB-IP/canon/IDB 故事核心树状图.md)
+Read(2-领域 Areas/IDB-IP/canon/IDB 故事鱼骨图（三段·不归点结构）.md)
+Read(2-领域 Areas/IDB-IP/canon/工具+思维结构+方法论.md)
 ```
 
 ### 1. propose（推荐方案给用户选 · 不归档）

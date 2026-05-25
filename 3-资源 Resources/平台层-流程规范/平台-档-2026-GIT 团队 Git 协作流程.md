@@ -248,7 +248,7 @@ GitHub 会**根据你改的路径,自动找对应的审核人**,不用你想。
 | `1-项目 Projects/IDB/**` | dingan323424-dev + xingyuwu717 | 两人任一 |
 | `1-项目 Projects/银河遗纪/**` | dingan323424-dev + xingyuwu717 | 两人任一 |
 | `2-领域 Areas/IDB-IP/**`(非 _canon、_admin) | dingan323424-dev + xingyuwu717 | 两人任一 |
-| `2-领域 Areas/IDB-IP/_canon/**` | **marx** | 只能 marx |
+| `2-领域 Areas/IDB-IP/canon/**` | **marx** | 只能 marx |
 | `2-领域 Areas/IDB-IP/_admin/**` | **marx** | 只能 marx |
 | `CLAUDE.md` / `首页.md` / `.gitignore` / `.github/` | **marx** | 只能 marx |
 | `_templates/` | **marx** | 只能 marx |

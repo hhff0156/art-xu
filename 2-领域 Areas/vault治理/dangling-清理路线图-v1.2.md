@@ -128,7 +128,7 @@ if " §" in target:
 | 次数 | target | 处置 |
 |---:|---|---|
 | 3 | `X` | 真占位,建议改为普通文本 `xxx` 不带 `[[]]` · 或加 `<!-- placeholder -->` 注释豁免 |
-| 3 | `L-002` | 跨 IP 的 lesson 编号 · 应改为 `[[2-领域 Areas/IDB-IP/_canon/lessons-IDB特定#L-002]]` 之类的具体路径 |
+| 3 | `L-002` | 跨 IP 的 lesson 编号 · 应改为 `[[2-领域 Areas/IDB-IP/canon/lessons-IDB特定#L-002]]` 之类的具体路径 |
 | 1 | `L-003` | 同上 |
 | 1 | `平台-档-2026-LES-XXX` | 真占位,标记豁免 |
 

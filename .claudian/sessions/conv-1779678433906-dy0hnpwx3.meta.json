@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779678433906-dy0hnpwx3",
+  "providerId": "claude",
+  "title": "Create Obsidian brain graph CSS snippet",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779678433906,
+  "updatedAt": 1779687718350,
+  "lastResponseAt": 1779687051155,
+  "sessionId": "fee5442f-1b94-4681-99c6-d171944fed32",
+  "providerState": {
+    "providerSessionId": "fee5442f-1b94-4681-99c6-d171944fed32"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 982,
+    "cacheReadInputTokens": 336139,
+    "contextWindow": 1000000,
+    "contextTokens": 337122,
+    "percentage": 34,
+    "contextWindowIsAuthoritative": true
+  }
+}

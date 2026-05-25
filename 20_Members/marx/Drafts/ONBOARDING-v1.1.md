@@ -287,7 +287,7 @@ git pull
 | 场景 | 做法 |
 |---|---|
 | 你负责"化妆镜"剧本 | 主写 `1-项目 Projects/IDB/化妆镜/`,别人不动 |
-| 公共 canon(`_canon/`) | 改前先 @marx 同步(或走 [[跨IP修改广播协议-10人轻量版|跨 IP 广播]]) |
+| 公共 canon(`canon/`) | 改前先 @marx 同步(或走 [[跨IP修改广播协议-10人轻量版|跨 IP 广播]]) |
 | 教训库 / 方法论 | append 自己一条,不删别人的 |
 | 接力卡 | 写新文件,不改别人的 |
 | 别人 `20_Members/{他人}/` | **绝不动** |
@@ -340,7 +340,7 @@ git pull
 - ❌ **不要**改其他隐藏目录:`.claude/` `.claudian/` `.github/`(没 @marx 同意)
 - ⚠️ **`.claudian/sessions/` 是团队共享会话索引**(只含 metadata:标题 / 时间 / token,**不含正文**)— 它会被 commit,所以你跟 Claudian 起过哪些会话团队可见
 - ❌ **不要**提交 API key / PAT / token 到任何文件(包括 markdown)
-- ❌ **不要**用 yolo 模式让 AI 改 `_canon/` / `_admin/` — 这些是公共契约,要 @marx 拍板
+- ❌ **不要**用 yolo 模式让 AI 改 `canon/` / `_admin/` — 这些是公共契约,要 @marx 拍板
 - ❌ **不要**改 `CLAUDE.md`(vault 工作约定,改之前 @marx 同意)
 - ❌ **不要**改其他人的 `20_Members/{他人}/`
 - ❌ **不要** force push / rebase main — 8 个人都在用(且分支保护会拒)

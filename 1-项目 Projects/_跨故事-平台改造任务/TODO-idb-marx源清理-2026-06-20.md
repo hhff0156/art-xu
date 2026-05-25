@@ -58,7 +58,7 @@ ACCESS_LEVEL: CREATOR
 
 - [ ] vault 在 Obsidian 里跑了 30 天,没出过"文件丢失"问题
 - [ ] 6 个故事(跑鞋 / 站台 / 充电宝 / 化妆镜 / 夹层 / 筹码)在 Projects/IDB/ 里都能用
-- [ ] _canon/ 10 份文件读得正常
+- [ ] canon/ 10 份文件读得正常
 - [ ] _admin/_claude/commands/ 在 Cowork 里能用
 - [ ] 平台层资源(方法论银行 / 大师库 / 审稿系统)被评审委员会引用过且没问题
 - [ ] 校准基准集 5 份小说在评分会议里跑过
@@ -120,7 +120,7 @@ cat > "/Users/marx13738460375/Documents/Obsidian Vault/1-项目 Projects/_跨故
 
 - [ ] vault 在 Obsidian 里跑了 30 天,没出过"文件丢失"问题
 - [ ] 6 个故事(跑鞋 / 站台 / 充电宝 / 化妆镜 / 夹层 / 筹码)在 Projects/IDB/ 里都能用
-- [ ] _canon/ 10 份文件读得正常
+- [ ] canon/ 10 份文件读得正常
 - [ ] _admin/_claude/commands/ 在 Cowork 里能用
 - [ ] 平台层资源(方法论银行 / 大师库 / 审稿系统)被评审委员会引用过且没问题
 - [ ] 校准基准集 5 份小说在评分会议里跑过

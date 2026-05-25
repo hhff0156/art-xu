@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779686437836-mx55o6q0g",
+  "providerId": "claude",
+  "title": "Install Obsidian Claude Code Skills script",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779686437836,
+  "updatedAt": 1779686805209,
+  "lastResponseAt": 1779686745184,
+  "sessionId": "21044be8-1a3f-4554-99f2-985ccb5a8277",
+  "providerState": {
+    "providerSessionId": "21044be8-1a3f-4554-99f2-985ccb5a8277"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 476,
+    "cacheReadInputTokens": 46969,
+    "contextWindow": 1000000,
+    "contextTokens": 47446,
+    "percentage": 5,
+    "contextWindowIsAuthoritative": true
+  }
+}

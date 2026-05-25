@@ -5,8 +5,8 @@
 ## 默认写权限
 
 - ✅ 允许自由写入：`20_Members/{当前用户}/**` 下任意路径
-- ⚠️ 需要人工确认后才能写：`10_Submissions/{当前用户}/**`、`1-项目 Projects/{IP}/**`（除 `task/lessons` 和 `task/memory` 之外）
-- ❌ 默认禁止写入：`00_Team/**`、`3-资源 Resources/**`、`2-领域 Areas/**`、`4-归档 Archives/**`、`_templates/**`、其他成员的 `20_Members/{他人}/**`、`1-项目 Projects/{IP}/task/lessons/**`、`1-项目 Projects/{IP}/task/memory/**`（项目核心资产，必须人工 review 后由用户移入）
+- ⚠️ 需要人工确认后才能写：`10_Submissions/{当前用户}/**`、`2-领域 Areas/{IP}-IP/**`（IP 工作区，含 task/、README、草稿等。**例外**：canon 路径、`{IP}-IP/task/lessons/**`、`{IP}-IP/方法论银行/**` 仍按"默认禁止"处理）
+- ❌ 默认禁止写入：`00_Team/**`、`3-资源 Resources/**`、`2-领域 Areas 下不属于任何 IP-IP 的目录`、`4-归档 Archives/**`、`_templates/**`、其他成员的 `20_Members/{他人}/**`、`canon 路径（详见下方"Canon 路径的特殊保护"小节）`、`任意 IP 下 task/lessons/**`、`任意 IP 下的 方法论银行/**`（项目核心资产，必须人工 review 后由用户移入）
 
 ## 写入团队区的标准流程
 
@@ -20,6 +20,16 @@
 - 不在允许范围的写操作，必须先向用户确认，等明确"可以"才执行
 - 不要批量写入团队区。一次操作如果涉及超过 5 个团队区文件，停下来请求分批确认
 - 移动文件一律使用 Obsidian 的 fileManager API，禁止用文件系统层面的 rename
+
+## Canon 路径的特殊保护
+
+Canon 在不同 IP 下可能有不同物理位置（模式 A：`{IP}/canon/`；模式 B / Mnemosyne 范式：`{IP}/超canon/` + `{IP}/{sub-unit}/_canon-{sub-unit}特定/`）。判断目标路径是否属于 canon 时，匹配以下任一规则即视为 canon，按"默认禁止"处理：
+
+- 路径段名等于 `canon`
+- 路径段名等于 `超canon`
+- 路径段名以 `_canon-` 开头（含 `_canon-XX特定` 这种）
+
+**理由**：canon 是 IP 的根基，AI 误写会污染所有依赖它的剧本、分镜、世界观笔记，恢复成本极高。
 
 ---
 

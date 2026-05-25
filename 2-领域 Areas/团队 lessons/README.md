@@ -20,7 +20,7 @@ vault 已有 3 种 lessons,各司其职,**不要混**:
 | 类型 | 位置 | 性质 | 谁维护 |
 |------|------|------|--------|
 | **平台层全局 lessons** | `3-资源 Resources/平台层-lessons-全局/` | 技术 / 工作流类(LES-OBS / LES-DUO / LES-DAN) | marx + Claude |
-| **IP 级 lessons** | `2-领域 Areas/{IP}-IP/_canon/lessons-{IP}特定/` | 某个 IP 内部经验 | IP Lore Master |
+| **IP 级 lessons** | `2-领域 Areas/{IP}-IP/canon/lessons-{IP}特定/` | 某个 IP 内部经验 | IP Lore Master |
 | **项目级 lessons** | `1-项目 Projects/{IP}/task/lessons` | 单个故事 / 项目踩坑 | 项目执行人 |
 | **团队 lessons(本目录)** | `2-领域 Areas/团队 lessons/` | **创作环节经验**(按 13STAGE 分类) | 全员提交 / marx 审核 |
 

@@ -49,6 +49,10 @@ Desktop.ini
 # 2-领域 Areas/财务/
 # 2-领域 Areas/HR/
 
+# --- 个人 Memory(创作直觉 / 灵感卡片 · 与 marx/README.md 的"私有,不进 Git"一致;仅保留 README 占位) ---
+20_Members/*/Memory/*
+!20_Members/*/Memory/README.md
+
 # --- 依赖 / 构建产物 ---
 node_modules/
 *.log

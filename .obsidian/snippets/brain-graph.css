@@ -1,0 +1,24 @@
+.workspace-leaf-content[data-type="graph"] .view-content,
+.workspace-leaf-content[data-type="localgraph"] .view-content {
+  background: #faf8f3 !important;
+}
+
+.graph-view.color-line {
+  color: rgba(120, 110, 100, 0.18);
+}
+
+.graph-view.color-fill-highlight {
+  color: #d946ef;
+}
+
+.graph-view.color-line-highlight {
+  color: rgba(217, 70, 239, 0.6);
+}
+
+.graph-view.color-fill {
+  color: inherit;
+}
+
+.graph-view.color-circle {
+  color: rgba(0, 0, 0, 0.15);
+}

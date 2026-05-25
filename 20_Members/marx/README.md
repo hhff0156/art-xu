@@ -16,10 +16,10 @@ aliases: [marx, Marx]
 
 ## 我在做的项目
 
-- [[1-项目 Projects/Mnemosyne-银河遗纪/README|Mnemosyne-银河遗纪]]
-- IDB — `1-项目 Projects/IDB/`（项目根暂无 README，待补）
-- follow builders pipeline — `1-项目 Projects/follow builders pipeline/`（项目根暂无 README，待补）
-- _跨故事-平台改造任务 — `1-项目 Projects/_跨故事-平台改造任务/`（项目根暂无 README，待补）
+- [[1-项目 Projects/IDB|IDB]]
+- [[1-项目 Projects/Mnemosyne-银河遗纪|Mnemosyne-银河遗纪]]
+- [[1-项目 Projects/follow builders pipeline|follow builders pipeline]]
+- [[1-项目 Projects/_跨故事-平台改造任务|_跨故事-平台改造任务]]
 
 ## 个人空间入口
 

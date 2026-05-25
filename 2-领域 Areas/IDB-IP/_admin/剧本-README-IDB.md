@@ -339,7 +339,7 @@ ACCESS_LEVEL: CREATOR
 
 | 旧 inline 路径(正文出现) | 现行 vault 实测路径 | 状态 |
 |---|---|---|
-| `../idb 世界观.md` | [[IDB世界观-主-v2.1\|2-领域 Areas/IDB-IP/_canon/IDB世界观-主-v2.1]] | ✅ |
+| `../idb 世界观.md` | [[IDB世界观-主-v2.1\|2-领域 Areas/IDB-IP/canon/IDB世界观-主-v2.1]] | ✅ |
 | `../README.md` | [[README-IDB\|2-领域 Areas/IDB-IP/_admin/README-IDB]] | ✅ |
 | `../task/lessons.md` | [[lessons\|1-项目 Projects/IDB/task/lessons]] | ✅ |
 | `../task/memory.md` | [[memory\|1-项目 Projects/IDB/task/memory]] | ✅ |
@@ -348,7 +348,7 @@ ACCESS_LEVEL: CREATOR
 | `../写作执行大师.md` | [[写作执行大师\|3-资源 Resources/平台层-人才库/写作执行大师]] | ✅ |
 | `../评论审稿大师.md` | [[评论审稿大师\|3-资源 Resources/平台层-人才库/评论审稿大师]] | ✅ |
 | `../视觉风格大师.md` | [[视觉风格大师\|3-资源 Resources/平台层-人才库/视觉风格大师]] | ✅ |
-| `../工具+思维结构+方法论.md` | [[工具+思维结构+方法论\|2-领域 Areas/IDB-IP/_canon/工具+思维结构+方法论]] | ✅(2026-05-21 收尾段 marx 补回) |
+| `../工具+思维结构+方法论.md` | [[IDB-工具+思维结构+方法论\|2-领域 Areas/IDB-IP/canon/IDB-工具+思维结构+方法论]] | ✅(2026-05-25 dedup 后改指 canonical · 旧版已 trash) |
 | `../角色关系图.md`(IDB IP 通用模板) | ❓ vault 现行不存在 · 本段 B4 实测发现的额外 gap candidate | gap-extra |
 | `../故事线（时间线）.md`(IDB IP 通用模板) | ❓ vault 现行不存在 · 本段 B4 实测发现的额外 gap candidate | gap-extra |
 | `./[故事名]/[故事名]X.md`(单故事产物 8 份) | `1-项目 Projects/IDB/[故事名]/[故事名]X.md`(运行时拼接 · 不可静态 wikilink) | 🔄 动态 |
@@ -357,7 +357,7 @@ ACCESS_LEVEL: CREATOR
 > ⚠️ **gap-extra 提醒**(2026-05-21 B4 实测发现):`../角色关系图.md` 和 `../故事线（时间线）.md` 在 IDB 旧布局是 IDB IP 通用模板,vault 现行 PARA 重组后 0 命中。**不在 marx 点名的 3 gap 范围内**(marx 只点 `工具+思维结构+方法论` / `故事核心树状图` / `故事鱼骨图`)。本对照表标 gap-extra 待 marx 决策(同 3 gap 一并补回 vault / 或确认只用单故事版而非通用版模板)。
 
 > **gap 全清单**(本对照表角度 · 2026-05-21 收尾段 update):
-> - **1 个 marx 点名已补**:`工具+思维结构+方法论` → ✅ `2-领域 Areas/IDB-IP/_canon/`
+> - **1 个 marx 点名已补**:`工具+思维结构+方法论` → ✅ `2-领域 Areas/IDB-IP/canon/`
 > - **2 个 B4 实测 gap-extra 仍 pending**:`../角色关系图.md` / `../故事线（时间线）.md`(IDB IP 通用模板 · 单故事版有 · 通用版未补 · 等 marx 决定同补 / 确认只用单故事版)
 > - 其他 2 个 marx 点名(`IDB 故事核心树状图` / `IDB 故事鱼骨图`)本文件未引用,在 [[CLAUDE-IDB]] 对照表中体现(已补)
 

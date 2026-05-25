@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779677864959-nrqsx901w",
+  "providerId": "claude",
+  "title": "Audit IDB-IP structure and calibrate naming docs",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779677864959,
+  "updatedAt": 1779687959034,
+  "lastResponseAt": 1779686755657,
+  "sessionId": "dc43611e-bde1-4a68-aff9-3fc62f797b98",
+  "providerState": {
+    "providerSessionId": "dc43611e-bde1-4a68-aff9-3fc62f797b98"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 435,
+    "cacheReadInputTokens": 511904,
+    "contextWindow": 1000000,
+    "contextTokens": 512340,
+    "percentage": 51,
+    "contextWindowIsAuthoritative": true
+  }
+}
