@@ -21,6 +21,8 @@
 
 # --- Claude Code 本机配置 ---
 .claude/settings.local.json
+# 各成员的 MCP 配置(含远程服务访问令牌,每人不同),防止令牌被误提交泄露
+.claude/mcp.json
 
 # --- Obsidian 默认新建空笔记(易误生 · 防 vault backup 收编) ---
 未命名.md
