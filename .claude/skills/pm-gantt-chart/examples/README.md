@@ -4,7 +4,7 @@
 
 ```bash
 # 在 vault 根目录执行（推荐）
-python .claude/skills/pm-gantt-chart/scripts/render_gantt.py \
+python3 .claude/skills/pm-gantt-chart/scripts/render_gantt.py \
   .claude/skills/pm-gantt-chart/assets/tasks_template.csv \
   --out-dir .claude/skills/pm-gantt-chart/examples \
   --basename example-gantt
@@ -18,7 +18,7 @@ python .claude/skills/pm-gantt-chart/scripts/render_gantt.py \
 试一下色盲安全配色：
 
 ```bash
-python .claude/skills/pm-gantt-chart/scripts/render_gantt.py \
+python3 .claude/skills/pm-gantt-chart/scripts/render_gantt.py \
   .claude/skills/pm-gantt-chart/assets/tasks_template.csv \
   --out-dir .claude/skills/pm-gantt-chart/examples \
   --basename example-gantt-cb \
@@ -28,7 +28,7 @@ python .claude/skills/pm-gantt-chart/scripts/render_gantt.py \
 按负责人聚合：
 
 ```bash
-python .claude/skills/pm-gantt-chart/scripts/render_gantt.py \
+python3 .claude/skills/pm-gantt-chart/scripts/render_gantt.py \
   .claude/skills/pm-gantt-chart/assets/tasks_template.csv \
   --out-dir .claude/skills/pm-gantt-chart/examples \
   --basename example-gantt-by-owner \

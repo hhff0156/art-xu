@@ -4,20 +4,20 @@
   "title": "Establish vault skills documentation and naming...",
   "titleGenerationStatus": "success",
   "createdAt": 1779721504195,
-  "updatedAt": 1779724979377,
-  "lastResponseAt": 1779724979377,
+  "updatedAt": 1779725374792,
+  "lastResponseAt": 1779725374792,
   "sessionId": "adf92bcd-4f8c-4803-9736-7c935c12a7d9",
   "providerState": {
     "providerSessionId": "adf92bcd-4f8c-4803-9736-7c935c12a7d9"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 6,
-    "cacheCreationInputTokens": 4588,
-    "cacheReadInputTokens": 158044,
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 5094,
+    "cacheReadInputTokens": 173183,
     "contextWindow": 1000000,
-    "contextTokens": 162638,
-    "percentage": 16,
+    "contextTokens": 178278,
+    "percentage": 18,
     "contextWindowIsAuthoritative": true
   }
 }

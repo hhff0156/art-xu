@@ -12,11 +12,32 @@ cross-tool: true
 
 ## 依赖（首次使用前装一次）
 
+包含 `pandas`、`plotly`、`kaleido`（PNG 用）。前两个必须；kaleido 缺失只影响 PNG 输出，HTML 仍能生成。
+
+**macOS + Homebrew Python**（团队默认环境）：
+
 ```bash
-pip install -r .claude/skills/pm-gantt-chart/scripts/requirements.txt
+pip3 install --user --break-system-packages -r .claude/skills/pm-gantt-chart/scripts/requirements.txt
 ```
 
-包含 `pandas`、`plotly`、`kaleido`（PNG 用）。前两个必须；kaleido 缺失只影响 PNG 输出，HTML 仍能生成。
+`--user` 把包装到 `~/Library/Python/3.x/`，不动 Homebrew；`--break-system-packages` 是 PEP 668 要求的显式开关，单加 `--user` 也会被拒。
+
+**Linux / 其他 Python**：
+
+```bash
+pip3 install -r .claude/skills/pm-gantt-chart/scripts/requirements.txt
+```
+
+**洁癖派 / 不想动全局**：
+
+```bash
+python3 -m venv .claude/skills/pm-gantt-chart/.venv
+source .claude/skills/pm-gantt-chart/.venv/bin/activate
+pip install -r .claude/skills/pm-gantt-chart/scripts/requirements.txt
+# 之后每次跑脚本前都要先 source 这个 venv,或者用 .venv/bin/python3 显式调
+```
+
+> 团队里多数成员选第一条 `--user --break-system-packages`，因为后续可以直接 `python3 ...` 不必激活 venv。
 
 ## 输入识别
 
@@ -60,7 +81,7 @@ pip install -r .claude/skills/pm-gantt-chart/scripts/requirements.txt
 最简形式：
 
 ```bash
-python .claude/skills/pm-gantt-chart/scripts/render_gantt.py tasks.json
+python3 .claude/skills/pm-gantt-chart/scripts/render_gantt.py tasks.json
 ```
 
 默认输出到 `<vault>/20_Members/{当前用户}/attachments/`，文件名 `gantt-<project>-<YYYYMMDD>.{html,png}`。**这符合 CLAUDE.md §0 写权限边界，无需额外确认**。脚本会自动从 `.claudian/claudian-settings.json` 读 `userName`。
@@ -68,7 +89,7 @@ python .claude/skills/pm-gantt-chart/scripts/render_gantt.py tasks.json
 交付到项目目录（团队区）时——例如 `1-项目 Projects/IDB/化妆镜/排期/`——必须**先向用户确认**：
 
 ```bash
-python .claude/skills/pm-gantt-chart/scripts/render_gantt.py tasks.json \
+python3 .claude/skills/pm-gantt-chart/scripts/render_gantt.py tasks.json \
   --out-dir "1-项目 Projects/IDB/化妆镜/排期" \
   --basename "化妆镜-排期-v1"
 ```
