@@ -4,13 +4,12 @@
   "title": "Explain fine-tune meaning in Chinese",
   "titleGenerationStatus": "success",
   "createdAt": 1779670231440,
-  "updatedAt": 1779670457193,
+  "updatedAt": 1779676381945,
   "lastResponseAt": 1779670457193,
   "sessionId": "9beb14bd-70d5-4add-8444-cd4803bccae7",
   "providerState": {
     "providerSessionId": "9beb14bd-70d5-4add-8444-cd4803bccae7"
   },
-  "currentNote": "Inbox/AI Digest/2026-05-25 AI Builders Digest.md",
   "usage": {
     "model": "opus",
     "inputTokens": 1,
