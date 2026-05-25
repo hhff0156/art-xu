@@ -4,8 +4,8 @@
   "title": "归档文档至团队可访问位置",
   "titleGenerationStatus": "success",
   "createdAt": 1779688462579,
-  "updatedAt": 1779688651790,
-  "lastResponseAt": 1779688651790,
+  "updatedAt": 1779689179463,
+  "lastResponseAt": 1779689056199,
   "sessionId": "02bf995c-8ef1-46b7-89bc-65130ae88b6d",
   "providerState": {
     "providerSessionId": "02bf995c-8ef1-46b7-89bc-65130ae88b6d"
@@ -13,10 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 2074,
-    "cacheReadInputTokens": 45306,
-    "contextWindow": 200000,
-    "contextTokens": 47381,
-    "percentage": 24
+    "cacheCreationInputTokens": 2141,
+    "cacheReadInputTokens": 74100,
+    "contextWindow": 1000000,
+    "contextTokens": 76242,
+    "percentage": 8,
+    "contextWindowIsAuthoritative": true
   }
 }

@@ -27,7 +27,20 @@ ACCESS_LEVEL: CREATOR
 > 协作:@编剧×3
 > ACCESS LEVEL:CREATOR
 > 创建日期:2026-XX-XX · 当前版本:v1.0
-> **状态:🔴 待触发**(触发条件见 §0.2)
+> **状态:🟢 已完成**(2026-05-24 · 触发条件 §0.2 第 2 条「@marx 主动判断」自然满足并执行完毕)
+
+> [!success] 完成纪要(2026-05-24)
+> 本次拆分由 marx 主动判断触发,使用 `银河遗纪-IP-canon-v1.x` 文档包一次性落地。**实际产出 30 份文件**,分布如下:
+>
+> - 超 canon 层(8 份新增):见 [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/README|超canon]](README + 7 份 v1.x canon)
+> - 纪元特定层(15 份新增):5 纪元 × 3 份(世界观切片 v1.1 / 创作lessons / 史内训诫),见 `2-领域 Areas/银河-{摇篮/大探索/大繁荣/大衰退/熵烬}纪/_canon-X纪特定/`
+> - 历史版本归档(7 份):见 [[4-归档 Archives/银河遗纪-canon-历史版本-v1.0/README|银河遗纪-canon-历史版本-v1.0]]
+>
+> **保留的双轨说明**:超canon 目录下同时保留了原有「无版本号占位文件」与新「v1.x 正式版」,详见 [[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/README#vault 协作者必读双轨文件并存|超canon README §双轨说明]]。
+>
+> **关联文档**:[[Mnemosyne银河遗纪-IP/README|Mnemosyne IP 总导航]] · [[Mnemosyne银河遗纪-IP/_admin/CLAUDE-MNM|CLAUDE-MNM.md §路径对照表]](待回写更新)
+>
+> **历史版本**:本文件的执行时归档实例保存在 [[4-归档 Archives/平台改造-已完成/TODO-银河遗纪-超canon拆分-v1.0|平台改造-已完成/TODO-银河遗纪-超canon拆分-v1.0]](无 frontmatter · 时间戳备份)
 
 ---
 
