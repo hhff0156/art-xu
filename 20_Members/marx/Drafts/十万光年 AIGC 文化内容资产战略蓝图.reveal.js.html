@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>十万光年 AIGC 文化内容资产战略蓝图</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
@@ -483,70 +484,207 @@ body.reveal-viewport,
 
 </style>
 
-<script>
-  if (window.location.search.match(/print-pdf/gi)) {
-    var link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/theme/print/pdf.css';
-    document.head.appendChild(link);
-  }
-</script>
-
 <style>
-/* ===== final release v6: fit + neutral + print ===== */
+/* ===== v7: formal release · bigger fonts · multi-image rows · hide metadata ===== */
 .reveal { font-family: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "PingFang SC", serif; }
 .reveal .slides section { padding: 1.0em 1.4em !important; box-sizing: border-box; text-align: left; }
-.reveal h1 { font-size: 1.8em !important; line-height: 1.2; margin: 0 0 0.35em; font-weight: 700; color: #1f1f1f; }
-.reveal h2 { font-size: 1.45em !important; line-height: 1.2; margin: 0 0 0.45em; font-weight: 600; color: #1f1f1f; border-bottom: 2px solid rgba(146, 64, 14, 0.25); padding-bottom: 0.2em; }
-.reveal h3 { font-size: 1.08em !important; line-height: 1.3; margin: 0.55em 0 0.25em; font-weight: 600; color: #3a2410; }
-.reveal p, .reveal li { font-size: 0.82em !important; line-height: 1.55; color: #2a2a2a; }
-.reveal table { font-size: 0.6em !important; margin: 0.35em auto !important; width: 100%; table-layout: auto; border-collapse: collapse; }
-.reveal table th, .reveal table td { padding: 0.3em 0.55em !important; line-height: 1.45; vertical-align: top; word-break: break-word; border-bottom: 1px solid rgba(146, 64, 14, 0.15); }
-.reveal table th { background: rgba(146, 64, 14, 0.08); font-weight: 600; color: #3a2410; border-bottom: 1.5px solid rgba(146, 64, 14, 0.35); }
-.reveal table tr:hover td { background: rgba(254, 243, 199, 0.25); }
-.reveal .embed-img { margin: 0.4em auto !important; text-align: center; max-height: 36vh; }
-.reveal .embed-img img { display: block; max-width: 78% !important; max-height: 34vh !important; width: auto !important; height: auto !important; object-fit: contain; margin: 0 auto !important; border-radius: 4px; box-shadow: 0 3px 14px rgba(0,0,0,0.10); }
-.reveal section.source-cover .embed-img img { max-height: 42vh !important; max-width: 70% !important; }
-.reveal .poster-row { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.8em !important; justify-content: center !important; align-items: stretch !important; margin: 0.5em 0 !important; width: 100% !important; max-height: 52vh !important; }
-.reveal .poster-row .embed-img { flex: 1 1 0 !important; margin: 0 !important; aspect-ratio: 2 / 3 !important; max-height: 52vh !important; max-width: calc(52vh * 2 / 3) !important; background: #1a1a1a !important; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.20); display: flex !important; align-items: center; justify-content: center; overflow: hidden; text-align: center; }
-.reveal .poster-row .embed-img img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; display: block !important; }
 
-/* Mermaid — hide unrendered blocks to prevent white boxes */
-.reveal pre.mermaid, .reveal .mermaid { max-height: 45vh !important; margin: 0.4em auto !important; text-align: center; font-size: 0.82em; min-height: 0 !important; background: transparent !important; padding: 0 !important; border: none !important; }
+/* HIDE source-cover metadata that user complained about */
+.reveal .src-path { display: none !important; }
+.reveal .page-badge { display: none !important; }
+.reveal .section-chip { display: none !important; }
+
+/* Bigger fonts for SOE/government readability */
+.reveal h1 { font-size: 2.0em !important; line-height: 1.2; margin: 0 0 0.4em; font-weight: 700; color: #1f1f1f; }
+.reveal h2 { font-size: 1.6em !important; line-height: 1.2; margin: 0 0 0.5em; font-weight: 600; color: #1f1f1f; border-bottom: 2px solid rgba(146, 64, 14, 0.3); padding-bottom: 0.2em; }
+.reveal h3 { font-size: 1.2em !important; line-height: 1.3; margin: 0.6em 0 0.3em; font-weight: 600; color: #3a2410; }
+.reveal p, .reveal li { font-size: 0.95em !important; line-height: 1.65; color: #2a2a2a; }
+
+/* Tables — slightly larger, cleaner */
+.reveal table { font-size: 0.72em !important; margin: 0.45em auto !important; width: 100%; table-layout: auto; border-collapse: collapse; }
+.reveal table th, .reveal table td { padding: 0.4em 0.65em !important; line-height: 1.5; vertical-align: top; word-break: break-word; border-bottom: 1px solid rgba(146, 64, 14, 0.18); }
+.reveal table th { background: rgba(146, 64, 14, 0.10); font-weight: 600; color: #3a2410; border-bottom: 1.5px solid rgba(146, 64, 14, 0.4); }
+.reveal table tr:hover td { background: rgba(254, 243, 199, 0.3); }
+
+/* Single image */
+.reveal .embed-img { margin: 0.4em auto !important; text-align: center; max-height: 38vh; }
+.reveal .embed-img img { display: block; max-width: 80% !important; max-height: 36vh !important; width: auto !important; height: auto !important; object-fit: contain; margin: 0 auto !important; border-radius: 4px; box-shadow: 0 3px 14px rgba(0,0,0,0.10); }
+.reveal section.source-cover .embed-img img { max-height: 46vh !important; max-width: 72% !important; }
+
+/* Image-row: 2/3/4 images side by side, uniform height, no crop */
+.reveal .image-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 0.7em !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0.5em 0 !important;
+  width: 100% !important;
+  max-height: 44vh !important;
+}
+.reveal .image-row .embed-img {
+  flex: 1 1 0 !important;
+  margin: 0 !important;
+  max-height: 44vh !important;
+  text-align: center;
+}
+.reveal .image-row .embed-img img {
+  max-width: 100% !important;
+  max-height: 44vh !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+}
+
+/* Poster-row: 2/3/4 movie posters with 2:3 aspect-ratio + dark letterbox */
+.reveal .poster-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 0.8em !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  margin: 0.5em 0 !important;
+  width: 100% !important;
+  max-height: 50vh !important;
+}
+.reveal .poster-row .embed-img {
+  flex: 1 1 0 !important;
+  margin: 0 !important;
+  aspect-ratio: 2 / 3 !important;
+  max-height: 50vh !important;
+  max-width: calc(50vh * 2 / 3) !important;
+  background: #1a1a1a !important;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.20);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+.reveal .poster-row .embed-img img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: block !important;
+}
+
+/* Mermaid */
+.reveal pre.mermaid, .reveal .mermaid { max-height: 44vh !important; margin: 0.4em auto !important; text-align: center; font-size: 0.9em; min-height: 0 !important; background: transparent !important; padding: 0 !important; border: none !important; }
 .reveal pre.mermaid:not([data-mm-done]) { display: none !important; }
-.reveal pre.mermaid svg, .reveal .mermaid svg { max-height: 44vh !important; width: auto !important; margin: 0 auto !important; display: block; }
+.reveal pre.mermaid svg, .reveal .mermaid svg { max-height: 42vh !important; width: auto !important; margin: 0 auto !important; display: block; }
 
-/* Neutralize callouts */
-.reveal .callout, .reveal blockquote { margin: 0.45em 0 !important; padding: 0.5em 0.9em !important; font-size: 0.85em !important; border-left: 3px solid #92400e !important; border-radius: 0 3px 3px 0 !important; background: rgba(254, 243, 199, 0.35) !important; border-top: none !important; border-right: none !important; border-bottom: none !important; font-style: normal !important; color: #2a2a2a !important; }
+/* Neutralize callouts (legacy safety net) */
+.reveal .callout, .reveal blockquote { margin: 0.45em 0 !important; padding: 0.55em 0.95em !important; font-size: 0.9em !important; border-left: 3px solid #92400e !important; border-radius: 0 3px 3px 0 !important; background: rgba(254, 243, 199, 0.35) !important; border-top: none !important; border-right: none !important; border-bottom: none !important; font-style: normal !important; color: #2a2a2a !important; }
 .reveal .callout-title { display: none !important; }
 .reveal .callout-body p { margin: 0.25em 0 !important; }
 .reveal blockquote p { margin: 0.25em 0 !important; font-size: inherit !important; }
-.reveal ul, .reveal ol { margin: 0.35em 0 0.35em 1.3em !important; }
-.reveal li { margin: 0.15em 0 !important; }
-.reveal hr { margin: 0.5em 0 !important; opacity: 0.25; border-color: #92400e; }
+
+/* Lists */
+.reveal ul, .reveal ol { margin: 0.4em 0 0.4em 1.4em !important; }
+.reveal li { margin: 0.2em 0 !important; }
+.reveal hr { margin: 0.6em 0 !important; opacity: 0.25; border-color: #92400e; }
+
+/* Scrollable safety net */
 .reveal .slides section.scrollable { overflow-y: auto !important; max-height: 96vh; }
+
+/* Reveal navigation */
 .reveal .progress { color: #92400e; height: 4px; }
 .reveal .slide-number { background: rgba(146, 64, 14, 0.12); border-radius: 3px; font-family: "PingFang SC", sans-serif; font-size: 0.7em; }
 .reveal .controls { color: #92400e; }
 .reveal strong { color: #3a2410; font-weight: 700; }
 .reveal em { color: #5a3a18; font-style: italic; }
 
-/* ===== Print-PDF specific: 16:10 page, no controls/progress, allow long content ===== */
+/* ===== Print-PDF: 16:10 page, no controls/progress ===== */
 @media print {
   @page { size: 1600px 1000px; margin: 0; }
   body, html { background: #fdf6e3 !important; }
-  .reveal .controls, .reveal .progress, .reveal .slide-number, .reveal .speaker-notes, .reveal .page-badge, .reveal .section-chip { display: none !important; }
+  .reveal .controls, .reveal .progress, .reveal .slide-number, .reveal .speaker-notes, .reveal .page-badge, .reveal .section-chip, .reveal .src-path { display: none !important; }
   .reveal .slides section { padding: 1.0em 1.4em !important; page-break-after: always; page-break-inside: avoid; overflow: visible !important; max-height: none !important; }
   .reveal .slides section.scrollable { overflow: visible !important; max-height: none !important; }
 }
 </style>
 
+
+
+<style>
+/* ===== Print-PDF mode: replace reveal layout with flat sequential pages ===== */
+html.pdf-mode, html.pdf-mode body { 
+  width: 1600px !important;
+  margin: 0 !important; padding: 0 !important; overflow: visible !important;
+  background: #fdf6e3 !important;
+  font-family: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "PingFang SC", serif !important;
+}
+html.pdf-mode .reveal,
+html.pdf-mode .reveal .slides,
+html.pdf-mode .reveal .controls,
+html.pdf-mode .reveal .progress,
+html.pdf-mode .reveal .backgrounds { display: none !important; }
+html.pdf-mode #pdf-pages { display: block; width: 1600px; }
+html.pdf-mode .pdf-page {
+  width: 1600px !important;
+  height: 1000px !important;
+  padding: 60px 90px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  page-break-after: always !important;
+  break-after: page !important;
+  overflow: hidden !important;
+  background: #fdf6e3 !important;
+  position: relative !important;
+  display: block !important;
+  color: #2a2a2a !important;
+}
+html.pdf-mode .pdf-page:last-child { page-break-after: auto !important; }
+html.pdf-mode .pdf-page h1 { font-size: 44px !important; margin: 0 0 16px !important; color: #1f1f1f !important; font-weight: 700 !important; }
+html.pdf-mode .pdf-page h2 { font-size: 36px !important; margin: 0 0 18px !important; color: #1f1f1f !important; border-bottom: 2px solid rgba(146,64,14,0.3) !important; padding-bottom: 8px !important; font-weight: 600 !important; }
+html.pdf-mode .pdf-page h3 { font-size: 22px !important; margin: 18px 0 10px !important; color: #3a2410 !important; font-weight: 600 !important; }
+html.pdf-mode .pdf-page p, html.pdf-mode .pdf-page li { font-size: 18px !important; line-height: 1.65 !important; margin: 6px 0 !important; color: #2a2a2a !important; }
+html.pdf-mode .pdf-page table { font-size: 15px !important; width: 100% !important; border-collapse: collapse !important; margin: 10px 0 !important; }
+html.pdf-mode .pdf-page table th, html.pdf-mode .pdf-page table td { padding: 8px 12px !important; line-height: 1.45 !important; vertical-align: top !important; border-bottom: 1px solid rgba(146,64,14,0.18) !important; word-break: break-word !important; }
+html.pdf-mode .pdf-page table th { background: rgba(146,64,14,0.10) !important; font-weight: 600 !important; color: #3a2410 !important; }
+html.pdf-mode .pdf-page .embed-img { margin: 12px auto !important; text-align: center !important; }
+html.pdf-mode .pdf-page .embed-img img { max-width: 80% !important; max-height: 380px !important; object-fit: contain !important; border-radius: 4px !important; box-shadow: 0 3px 14px rgba(0,0,0,0.1) !important; display: block !important; margin: 0 auto !important; }
+html.pdf-mode .pdf-page .image-row { display: flex !important; flex-direction: row !important; gap: 14px !important; justify-content: center !important; align-items: center !important; margin: 12px 0 !important; width: 100% !important; max-height: 440px !important; }
+html.pdf-mode .pdf-page .image-row .embed-img { flex: 1 1 0 !important; margin: 0 !important; max-height: 440px !important; }
+html.pdf-mode .pdf-page .image-row .embed-img img { max-width: 100% !important; max-height: 440px !important; width: auto !important; height: auto !important; object-fit: contain !important; }
+html.pdf-mode .pdf-page .poster-row { display: flex !important; flex-direction: row !important; gap: 16px !important; justify-content: center !important; align-items: stretch !important; margin: 12px 0 !important; width: 100% !important; max-height: 500px !important; }
+html.pdf-mode .pdf-page .poster-row .embed-img { flex: 1 1 0 !important; margin: 0 !important; aspect-ratio: 2/3 !important; max-height: 500px !important; max-width: calc(500px * 2 / 3) !important; background: #1a1a1a !important; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); display: flex !important; align-items: center; justify-content: center; overflow: hidden; }
+html.pdf-mode .pdf-page .poster-row .embed-img img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; display: block !important; }
+html.pdf-mode .pdf-page pre.mermaid, html.pdf-mode .pdf-page .mermaid { max-height: 400px !important; margin: 10px auto !important; text-align: center !important; }
+html.pdf-mode .pdf-page pre.mermaid svg, html.pdf-mode .pdf-page .mermaid svg { max-height: 400px !important; width: auto !important; margin: 0 auto !important; display: block !important; }
+html.pdf-mode .pdf-page blockquote { font-size: 17px !important; margin: 10px 0 !important; padding: 10px 16px !important; border-left: 3px solid #92400e !important; background: rgba(254,243,199,0.35) !important; color: #2a2a2a !important; }
+html.pdf-mode .pdf-page ul, html.pdf-mode .pdf-page ol { margin: 8px 0 8px 28px !important; }
+html.pdf-mode .pdf-page li { margin: 4px 0 !important; }
+html.pdf-mode .pdf-page strong { color: #3a2410 !important; font-weight: 700 !important; }
+html.pdf-mode .pdf-page em { color: #5a3a18 !important; font-style: italic !important; }
+html.pdf-mode .pdf-page hr { margin: 8px 0 !important; opacity: 0.25 !important; border-color: #92400e !important; }
+html.pdf-mode .pdf-page .src-path, html.pdf-mode .pdf-page .page-badge, html.pdf-mode .pdf-page .section-chip { display: none !important; }
+@page { size: 1600px 1000px; margin: 0; }
+</style>
+
+<script>
+(function(){
+  if (!window.location.search.match(/print-pdf/gi)) return;
+  // Block Reveal.initialize and reveal's auto-init
+  window.__isPrintPdf = true;
+})();
+</script>
+
 </head>
 <body>
 <div class="reveal">
   <div class="slides">
-<section class="source-cover" id="sec-十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">COVER</div><h2>十万光年 AIGC 文化内容资产战略蓝图</h2><div class="src-path">📄 20_Members/marx/Drafts/十万光年 AIGC 文化内容资产战略蓝图.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>十万光年 AIGC 文化内容资产战略蓝图</td></tr><tr><th>created</th><td>2026-05-25</td></tr><tr><th>author</th><td>marx</td></tr><tr><th>tags</th><td><span class="tag">运营规划</span> <span class="tag">战略蓝图</span> <span class="tag">十万光年</span> <span class="tag">AIGC</span> <span class="tag">短剧</span> <span class="tag">OPC</span> <span class="tag">HTJC</span></td></tr><tr><th>aliases</th><td><span class="tag">十万光年战略蓝图</span> <span class="tag">运营规划整合版</span></td></tr><tr><th>status</th><td>final</td></tr><tr><th>version</th><td>V1.0</td></tr></table></details><h1 id="十万光年-AIGC-文化内容资产战略蓝图">十万光年 AIGC 文化内容资产战略蓝图</h1><p>我们用 AIGC 把原创 IP、中国成熟文化 IP 和真实空间 IP 转化为<strong>可发行、可授权、可分账、可联动线下空间的内容资产</strong>。</p><p>战略布局:<strong>宁波 OPC 旗舰社区</strong>(国内落地) → <strong>公司业务模型升级</strong>(中段能力) → <strong>HTJC 欧盟跨境平台</strong>(海外扩张)。</p><p><figure class="embed-img"><img src="../attachments/cover-strategy-20260525.png" alt="cover-strategy-20260525.png" loading="lazy"/></figure></p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">01 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="一图概览-三站联动战略">一图概览:三站联动战略</h2><p><figure class="embed-img"><img src="../attachments/three-station-overview-20260525.png" alt="three-station-overview-20260525.png" loading="lazy"/></figure></p><table class="md-table">
+<section class="source-cover" id="sec-十万光年-aigc-文化内容资产战略蓝图"><h2>十万光年 AIGC 文化内容资产战略蓝图</h2><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>十万光年 AIGC 文化内容资产战略蓝图</td></tr><tr><th>created</th><td>2026-05-25</td></tr><tr><th>author</th><td>marx</td></tr><tr><th>tags</th><td><span class="tag">运营规划</span> <span class="tag">战略蓝图</span> <span class="tag">十万光年</span> <span class="tag">AIGC</span> <span class="tag">短剧</span> <span class="tag">OPC</span> <span class="tag">HTJC</span></td></tr><tr><th>aliases</th><td><span class="tag">十万光年战略蓝图</span> <span class="tag">运营规划整合版</span></td></tr><tr><th>status</th><td>final</td></tr><tr><th>version</th><td>V1.1</td></tr></table></details><h1 id="十万光年-AIGC-文化内容资产战略蓝图">十万光年 AIGC 文化内容资产战略蓝图</h1><p>我们用 AIGC 把原创 IP、中国成熟文化 IP 和真实空间 IP 转化为<strong>可发行、可授权、可分账、可联动线下空间的内容资产</strong>。</p><p>战略布局:<strong>宁波 OPC 旗舰社区</strong>(国内落地) → <strong>公司业务模型升级</strong>(中段能力) → <strong>HTJC 欧盟跨境平台</strong>(海外扩张)。</p><p><figure class="embed-img"><img src="../attachments/cover-strategy-20260525.png" alt="cover-strategy-20260525.png" loading="lazy"/></figure></p><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="一图概览-三站联动战略">一图概览:三站联动战略</h2><p><figure class="embed-img"><img src="../attachments/three-station-overview-20260525.png" alt="three-station-overview-20260525.png" loading="lazy"/></figure></p><table class="md-table">
 <thead><tr>
 <th>站位</th>
 <th>关键任务</th>
@@ -554,21 +692,21 @@ body.reveal-viewport,
 </tr></thead><tbody>
 <tr>
 <td><strong>第一站·国内落地</strong>(宁波)</td>
-<td>OPC 旗舰社区 · 制造业/外贸订单池 · 18 所高校人才生态</td>
-<td>千帆型→旗舰型 OPC 社区运营资质</td>
+<td>OPC 旗舰社区 · 制造业 / 外贸订单池 · 18 所高校人才生态</td>
+<td>千帆型 → 旗舰型 OPC 社区运营资质</td>
 </tr>
 <tr>
 <td><strong>第二站·公司能力</strong>(中段)</td>
-<td>AIGC 影视生产 Pipeline · 三层 IP 资产池 · 原创双 IP(银河遗纪+IDB)</td>
+<td>AIGC 影视生产 Pipeline · 三层 IP 资产池 · 原创双 IP(银河遗纪 + IDB)</td>
 <td>内容资产库 + 可复用 AIGC 产线</td>
 </tr>
 <tr>
 <td><strong>第三站·海外扩张</strong>(欧盟)</td>
 <td>HTJC 欧盟合规架构 · 欧洲本地 IP 入口 · B 端平台 + 文旅空间</td>
-<td>跨境内容资产组合 + 卢/法/爱/中四地结构</td>
+<td>跨境内容资产组合 + 卢 / 法 / 爱 / 中四地结构</td>
 </tr>
 </tbody></table><p><strong>核心公式</strong>:成熟 IP / 原创 IP / 空间 IP × AIGC 短剧化生产 × 欧盟合规结构 × B 端平台与文旅场景 = <strong>可复制的内容资产组合</strong>。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">02 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="1-公司定位-AI-电影公司-内容资产平台">1. 公司定位:AI 电影公司 + 内容资产平台</h2><p>十万光年是一家 <strong>AI 电影公司 + 内容资产平台</strong>的双驱动公司。</p><p>我们用 AI 重构影视内容的开发、制作、测试、分发和衍生<strong>全流程</strong>。以原创 IP 为长期资产,以成熟 IP 改编和短剧化生产为早期商业验证路径,面向国内外平台、文旅空间、品牌和产业资本提供<strong>可规模化、可合规、可商业化</strong>的内容资产。</p><h3 id="双驱动各自承担">双驱动各自承担</h3><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="1-公司定位-AI-电影公司-内容资产平台">1. 公司定位:AI 电影公司 + 内容资产平台</h2><p>十万光年是一家 <strong>AI 电影公司 + 内容资产平台</strong>的双驱动公司。</p><p>我们用 AI 重构影视内容的开发、制作、测试、分发和衍生<strong>全流程</strong>。以原创 IP 为长期资产,以成熟 IP 改编和短剧化生产为早期商业验证路径,面向国内外平台、文旅空间、品牌和产业资本提供<strong>可规模化、可合规、可商业化</strong>的内容资产。</p><h3 id="双驱动各自承担">双驱动各自承担</h3><table class="md-table">
 <thead><tr>
 <th>驱动</th>
 <th>角色</th>
@@ -588,7 +726,7 @@ body.reveal-viewport,
 <td>IP 改编服务费 · 文旅空间项目 · 平台供应链收入 · 产线服务输出</td>
 </tr>
 </tbody></table><p>我们不只是做内容,我们是<strong>把 IP 变成可投资资产的工厂</strong>。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">03 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="2-核心能力-AI-电影级内容生产">2. 核心能力:AI 电影级内容生产</h2><p><figure class="embed-img"><img src="../attachments/screenshot-platform-3panel-20260525.jpg" alt="screenshot-platform-3panel-20260525.jpg" loading="lazy"/></figure></p><p>自研工作台 Copy Writer(剧本/文案)+ Image Generator(分镜/视觉)+ Video Studio(成片/合成)三栏一体,支持 GPT-Image-2、Doubao-Seedance-2.0 等多模型,多比例(16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9)、多分辨率(480p / 720p / 1080p / 24fps)、首尾帧/音频/水印控制。</p><h3 id="五维能力矩阵">五维能力矩阵</h3><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="2-核心能力-AI-电影级内容生产">2. 核心能力:AI 电影级内容生产</h2><p><figure class="embed-img"><img src="../attachments/screenshot-platform-3panel-20260525.jpg" alt="screenshot-platform-3panel-20260525.jpg" loading="lazy"/></figure></p><p>自研工作台 Copy Writer(剧本/文案)+ Image Generator(分镜/视觉)+ Video Studio(成片/合成)三栏一体,支持 GPT-Image-2、Doubao-Seedance-2.0 等多模型,多比例(16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9)、多分辨率(480p / 720p / 1080p / 24fps)、首尾帧 / 音频 / 水印控制。</p><h3 id="五维能力矩阵">五维能力矩阵</h3><table class="md-table">
 <thead><tr>
 <th>能力维度</th>
 <th>内容</th>
@@ -614,7 +752,7 @@ body.reveal-viewport,
 <td>社区管理 / 法务咨询 / 一键软著 / 一键域名 / 人事招募筛选 5 大 Agent</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">04 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="AIGC-影视生产流水线">AIGC 影视生产流水线</h2><p><figure class="embed-img"><img src="../attachments/aigc-pipeline-20260525.png" alt="aigc-pipeline-20260525.png" loading="lazy"/></figure></p><p>从创作策划到商用交付,六个阶段全流程可控。</p><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="AIGC-影视生产流水线">AIGC 影视生产流水线</h2><p><figure class="embed-img"><img src="../attachments/cover-yongningta-20260525.png" alt="cover-yongningta-20260525.png" loading="lazy"/></figure></p><p>从洛阳永宁塔的匠心传承到 AIGC 影视的现代工艺——<strong>从创作策划到商用交付,六阶段全流程可控</strong>。</p><table class="md-table">
 <thead><tr>
 <th>阶段</th>
 <th>关键动作</th>
@@ -651,7 +789,7 @@ body.reveal-viewport,
 <td>平台适配 Agent</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">05 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="十万光年-超模态工作流">十万光年·超模态工作流</h2><p><figure class="embed-img"><img src="../attachments/hypermodal-workflow-graph-20260525.png" alt="hypermodal-workflow-graph-20260525.png" loading="lazy"/></figure></p><p>十万光年内部能力图谱:每个节点是一个能力单元(剧本 / 分镜 / 角色 / 场景 / 提示词 / 模型 / 工具 / 数据集 / 交付物),连线代表复用与协同关系。</p><h3 id="图谱体现三个特征">图谱体现三个特征</h3><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="十万光年-超模态工作流">十万光年·超模态工作流</h2><p><figure class="embed-img"><img src="../attachments/hypermodal-workflow-graph-20260525.png" alt="hypermodal-workflow-graph-20260525.png" loading="lazy"/></figure></p><p>十万光年内部能力图谱:每个节点是一个能力单元(剧本 / 分镜 / 角色 / 场景 / 提示词 / 模型 / 工具 / 数据集 / 交付物),连线代表复用与协同关系。</p><h3 id="图谱体现三个特征">图谱体现三个特征</h3><table class="md-table">
 <thead><tr>
 <th>维度</th>
 <th>说明</th>
@@ -669,7 +807,7 @@ body.reveal-viewport,
 <td>周边松散节点是新进入的能力或素材,图谱随每个项目持续扩张</td>
 </tr>
 </tbody></table><p>AIGC 影视生产 pipeline 在工程层的真实形态——<strong>不是一条流水线,而是一张能力图谱</strong>。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">06 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="3-三层-IP-资产池">3. 三层 IP 资产池</h2><p><figure class="embed-img"><img src="../attachments/three-tier-ip-20260525.png" alt="three-tier-ip-20260525.png" loading="lazy"/></figure></p><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="3-三层-IP-资产池">3. 三层 IP 资产池</h2><div class="image-row image-row-3"><figure class="embed-img"><img src="../attachments/ip-original-galaxy-idb-20260525.png" alt="ip-original-galaxy-idb-20260525.png" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/ip-china-heritage-20260525.png" alt="ip-china-heritage-20260525.png" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/ip-europe-local-20260525.png" alt="ip-europe-local-20260525.png" loading="lazy"/></figure></div><table class="md-table">
 <thead><tr>
 <th>层级</th>
 <th>IP 来源</th>
@@ -678,24 +816,24 @@ body.reveal-viewport,
 </tr></thead><tbody>
 <tr>
 <td><strong>第一层</strong> 原创 IP</td>
-<td>银河遗纪(科幻史诗,男性向,长线) + IDB(悬疑档案,女性向,短周期现金流)</td>
+<td>银河遗纪(科幻史诗) + IDB(悬疑档案)</td>
 <td>长期估值锚点,公司品牌资产</td>
-<td>银河遗纪世界观、IDB 档案系列</td>
+<td>银河遗纪世界观 · IDB 档案系列</td>
 </tr>
 <tr>
 <td><strong>第二层</strong> 中国成熟文化 IP</td>
 <td>山海经 / 神话体系 / 非遗故事 / 历史人物 / 地方文化 IP</td>
 <td>把中国文化出海从抽象口号变成可生产内容</td>
-<td>山海经异兽 · 洛阳永宁塔 · 非遗传承人 · 神话人物欧洲再叙事</td>
+<td>山海经异兽 · 洛阳永宁塔 · 非遗传承人 · 神话欧洲再叙事</td>
 </tr>
 <tr>
 <td><strong>第三层</strong> 欧洲本地 IP</td>
-<td>法国/德国/意大利/西班牙本地文学、历史、人物、地方传说;欧洲网红/运动员/艺术家 AI 形象授权</td>
+<td>法国 / 德国 / 意大利 / 西班牙本地文学、历史、人物、传说</td>
 <td>欧盟市场的本土化内容入口</td>
-<td>法国地方传说 · 欧洲历史人物 · 城堡/修道院故事 · 法语区女性向悬疑</td>
+<td>法国地方传说 · 欧洲历史人物 · 城堡 / 修道院故事 · 法语区悬疑</td>
 </tr>
 </tbody></table><p>三层资产分别承担不同价值:<strong>原创 IP 证明想象力</strong>(团队能造世界)、<strong>成熟 IP 证明商业确定性</strong>(自带认知基础,平台采购更容易)、<strong>欧洲 IP 降低市场教育成本</strong>(欧盟平台准入门槛低)。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">07 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="4-项目矩阵实证-十万光年在做什么">4. 项目矩阵实证:十万光年在做什么</h2><p><figure class="embed-img"><img src="../attachments/screenshot-projects-board-20260525.png" alt="screenshot-projects-board-20260525.png" loading="lazy"/></figure></p><p>十万光年内部 Projects 控制台:6 个孵化中项目并行推进,验证"小样片测试 + 数据验证 + 阶段追投"的组合下注逻辑。</p><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="4-项目矩阵实证-十万光年在做什么">4. 项目矩阵实证:十万光年在做什么</h2><div class="image-row image-row-2"><figure class="embed-img"><img src="../attachments/screenshot-projects-board-20260525.png" alt="screenshot-projects-board-20260525.png" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/screenshot-platform-altscene-20260525.png" alt="screenshot-platform-altscene-20260525.png" loading="lazy"/></figure></div><p>十万光年内部 Projects 控制台:6 个孵化中项目并行推进,验证"小样片测试 + 数据验证 + 阶段追投"的组合下注逻辑。</p><table class="md-table">
 <thead><tr>
 <th>项目代号</th>
 <th>题材属性</th>
@@ -732,7 +870,7 @@ body.reveal-viewport,
 <td>原创 IP,东方武侠母题水墨视觉</td>
 </tr>
 </tbody></table><p>每个项目按"3-8 分钟样片 → 数据验证 → 阶段追投"流程跑,失败止损,成功放大。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">08 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="项目电影海报实证-已交付物料">项目电影海报实证(已交付物料)</h2><div class="poster-row"><figure class="embed-img"><img src="../attachments/poster-gucheng-shu-20260525.jpg" alt="poster-gucheng-shu-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-wuqiluan-20260525.jpg" alt="poster-wuqiluan-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-theseus-20260525.jpg" alt="poster-theseus-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-undercurrent-20260525.jpg" alt="poster-undercurrent-20260525.jpg" loading="lazy"/></figure></div><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="项目电影海报实证-已交付物料">项目电影海报实证(已交付物料)</h2><div class="poster-row"><figure class="embed-img"><img src="../attachments/poster-gucheng-shu-20260525.jpg" alt="poster-gucheng-shu-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-wuqiluan-20260525.jpg" alt="poster-wuqiluan-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-theseus-20260525.jpg" alt="poster-theseus-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/poster-undercurrent-20260525.jpg" alt="poster-undercurrent-20260525.jpg" loading="lazy"/></figure></div><table class="md-table">
 <thead><tr>
 <th>海报</th>
 <th>项目</th>
@@ -749,7 +887,7 @@ body.reveal-viewport,
 <td><strong>无启乱</strong> WUQIRUAN</td>
 <td>武侠 · 水墨 · 个体江湖</td>
 <td>戴笠侠客 · 大字"乱"水墨笔触</td>
-<td><strong>原创 IP</strong>(银河遗纪扩展宇宙的东方武侠母题)</td>
+<td><strong>原创 IP</strong>(银河遗纪扩展宇宙东方武侠母题)</td>
 </tr>
 <tr>
 <td><strong>忒修斯</strong> THESEUS</td>
@@ -763,8 +901,8 @@ body.reveal-viewport,
 <td>上映窗口 4/25</td>
 <td><strong>原创 IP</strong>(IDB 档案系列)</td>
 </tr>
-</tbody></table><p>四张海报体现三件事:① 跨类型、跨语境的视觉能力都已落地;② 已有商业级宣发物料;③ 三层 IP 资产池(原创 / 中国成熟 / 欧洲本地)均有真实作品对应。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">09 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="5-第一站-宁波-OPC-旗舰社区-国内落地">5. 第一站·宁波 OPC 旗舰社区(国内落地)</h2><p><figure class="embed-img"><img src="../attachments/ningbo-opc-20260525.png" alt="ningbo-opc-20260525.png" loading="lazy"/></figure></p><p><strong>主体单位:</strong> 宁波东部科创产业发展有限公司(东创公司) <strong>专业运营:</strong> 宁波十万光年文创有限公司 <strong>目标:</strong> 申报省级 OPC 社区,首年 CARES 评分 ≥80 分(优秀级)</p><h3 id="三大窗口期叠加">三大窗口期叠加</h3><table class="md-table">
+</tbody></table><p>四张海报体现三件事:① 跨类型、跨语境的视觉能力都已落地;② 已有商业级宣发物料;③ 三层 IP 资产池均有真实作品对应。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="5-宁波-OPC-旗舰社区-国内落地">5. 宁波 OPC 旗舰社区(国内落地)</h2><p><figure class="embed-img"><img src="../attachments/ningbo-opc-20260525.png" alt="ningbo-opc-20260525.png" loading="lazy"/></figure></p><p><strong>主体单位:</strong> 宁波东部科创产业发展有限公司(东创公司) <strong>专业运营:</strong> 宁波十万光年文创有限公司 <strong>目标:</strong> 申报省级 OPC 社区,首年 CARES 评分 ≥80 分(优秀级)</p><h3 id="三大窗口期叠加">三大窗口期叠加</h3><table class="md-table">
 <thead><tr>
 <th>窗口</th>
 <th>关键事实</th>
@@ -775,14 +913,14 @@ body.reveal-viewport,
 </tr>
 <tr>
 <td><strong>市场窗口</strong></td>
-<td>宁波制造业单项冠军之城(雅戈尔/博洋/奥克斯/富邦/江山万里/中哲),跨境电商+抖音电商+外贸独立站构成天然内容订单池;华东"内容+AI"孵化载体空白</td>
+<td>宁波制造业单项冠军之城(雅戈尔/博洋/奥克斯/富邦/江山万里/中哲),跨境电商 + 抖音电商 + 外贸独立站构成天然内容订单池;华东"内容+AI"孵化载体空白</td>
 </tr>
 <tr>
 <td><strong>赛道窗口</strong></td>
-<td>生成式视频完成"短片段演示→分钟级叙事"跨越,企业品牌微电影/外贸出海素材/文旅形象片 AI 替代率显著提升,稳定交付方稀缺</td>
+<td>生成式视频完成"短片段演示 → 分钟级叙事"跨越,企业品牌微电影 / 外贸出海素材 / 文旅形象片 AI 替代率显著提升,稳定交付方稀缺</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">10 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="6-OPC-社区六大旗舰职责">6. OPC 社区六大旗舰职责</h2><p>合作模式:<strong>主体单位牵头建设(东创公司)+ 专业机构协同运营(十万光年)</strong>。</p><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="6-OPC-社区六大旗舰职责">6. OPC 社区六大旗舰职责</h2><p>合作模式:<strong>主体单位牵头建设(东创公司)+ 专业机构协同运营(十万光年)</strong>。</p><table class="md-table">
 <thead><tr>
 <th>#</th>
 <th>旗舰职责</th>
@@ -806,12 +944,12 @@ body.reveal-viewport,
 <tr>
 <td><strong>4</strong></td>
 <td><strong>AI Native 企业升级计划</strong></td>
-<td>面向制造业/外贸/电商高管,场景诊断+流程导入+专属工作流搭建+标杆案例打造</td>
+<td>面向制造业 / 外贸 / 电商高管,场景诊断 + 流程导入 + 专属工作流搭建 + 标杆案例打造</td>
 </tr>
 <tr>
 <td><strong>5</strong></td>
 <td><strong>高校赛事与人才生态</strong></td>
-<td>AI 大创赛/电影杯/电影节系列化运营,种子 OPC→成长→优选→生态合伙人四级孵化</td>
+<td>AI 大创赛 / 电影杯 / 电影节系列化运营,种子 OPC → 成长 → 优选 → 生态合伙人四级孵化</td>
 </tr>
 <tr>
 <td><strong>6</strong></td>
@@ -819,50 +957,164 @@ body.reveal-viewport,
 <td>梳理 AI 内容细分赛道,提供入孵质量评估标准、差异化招商方向、招商物料策划</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">11 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="7-AI-Native-企业升级计划-订单池培育闭环">7. AI Native 企业升级计划:订单池培育闭环</h2><pre class="mermaid">flowchart LR
-    A[企业 AI 通识培训] --&gt; B[业务场景诊断]
-    B --&gt; C[AI 内容生产流程导入]
-    C --&gt; D[企业专属 AI 工作流搭建]
-    D --&gt; E[真实项目转化为 OPC 订单]
-    E --&gt; F[案例沉淀/标杆企业]
-    F --&gt; A
-
-    style E fill:#fef3c7,stroke:#92400e</pre><h3 id="六大服务子项">六大服务子项</h3><ol><li><strong>企业 AI 通识培训</strong>:面向高管、品牌部、市场部、外贸团队、电商团队</li><li><strong>业务场景诊断与转型咨询</strong>:品牌传播 / 产品展示 / 外贸获客 / 电商内容 / 客户服务 / 知识库</li><li><strong>AI 内容生产流程导入</strong>:AI 图像 + 视频 + 文案 + 配音 + 翻译 + 剪辑工具组合</li><li><strong>企业专属 AI 工作流搭建</strong>:品牌内容 / 产品视频 / 外贸邮件 / 宣传物料 / 短视频脚本 / 客户问答</li><li><strong>真实项目转化为 OPC 订单</strong>:企业需求 → 社区承接 → OPC 交付 → 案例沉淀闭环</li><li><strong>AI Native 升级课程体系</strong>:线上课程 + 线下工作坊 + 企业定制内训三位一体</li></ol><p>服务对象:雅戈尔、博洋、奥克斯、富邦、江山万里、中哲等本地龙头 + 鄞州留创会 / 侨商商会会员单位。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">12 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="8-AI-Native-课程体系总览-附录-A-一">8. AI Native 课程体系总览(附录 A · 一)</h2><p><figure class="embed-img"><img src="../attachments/screenshot-ai-course-bubble-20260525.jpg" alt="screenshot-ai-course-bubble-20260525.jpg" loading="lazy"/></figure></p><p>十万学院实际课程矩阵:30+ 课程模块覆盖从底层认知到落地实战的完整学习路径,服务企业高管 AI 思维建设与团队能力升级。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">13 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="AI-Native-课程体系结构-附录-A-二">AI Native 课程体系结构(附录 A · 二)</h2><h3 id="五大学习类别-从-32-门课提炼">五大学习类别(从 32 门课提炼)</h3><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="7-AI-Native-企业升级计划-订单池培育闭环">7. AI Native 企业升级计划:订单池培育闭环</h2><p><figure class="embed-img"><img src="../attachments/cycle-enterprise-20260525.png" alt="cycle-enterprise-20260525.png" loading="lazy"/></figure></p><p>六大服务子项构成完整闭环:<strong>通识培训 → 场景诊断 → 流程导入 → 工作流搭建 → 项目转化 → 案例沉淀</strong>,再回流复制到下一家企业。</p><table class="md-table">
 <thead><tr>
-<th>类别</th>
-<th>代表课程</th>
-<th>学习目标</th>
+<th>#</th>
+<th>服务子项</th>
+<th>服务内容</th>
 </tr></thead><tbody>
 <tr>
-<td><strong>① 认知建立</strong>(2 门核心必修)</td>
-<td>LLM 发展历程 2017-2026 · AI 时代底层认知</td>
-<td>高管 AI 思维入门</td>
+<td><strong>①</strong></td>
+<td>企业 AI 通识培训</td>
+<td>面向高管、品牌部、市场部、外贸团队、电商团队</td>
 </tr>
 <tr>
-<td><strong>② 原理理解</strong>(2 门推荐)</td>
-<td>大模型与生成式 AI 原理 · 大模型应用完整心智模型 v2</td>
-<td>串联原理-工具-场景</td>
+<td><strong>②</strong></td>
+<td>业务场景诊断与转型咨询</td>
+<td>品牌传播 / 产品展示 / 外贸获客 / 电商内容 / 客户服务 / 知识库</td>
 </tr>
 <tr>
-<td><strong>③ 工具实操</strong>(8 门)</td>
-<td>Prompt 与 Monica 轻量化 · Context Engineering · 向量数据库 · Embedding · 知识库建设</td>
-<td>个人提效 + 企业落地</td>
+<td><strong>③</strong></td>
+<td>AI 内容生产流程导入</td>
+<td>AI 图像 + 视频 + 文案 + 配音 + 翻译 + 剪辑工具组合</td>
 </tr>
 <tr>
-<td><strong>④ Agent 体系</strong>(7 门)</td>
-<td>AI Agent 架构与设计模式 · OpenClaw vs Hermes · Claude Cowork · 一人公司 OS</td>
-<td>持久化 AI 员工范式</td>
+<td><strong>④</strong></td>
+<td>企业专属 AI 工作流搭建</td>
+<td>品牌内容 / 产品视频 / 外贸邮件 / 宣传物料 / 短视频脚本 / 客户问答</td>
 </tr>
 <tr>
-<td><strong>⑤ AI Coding 落地</strong>(7 门)</td>
-<td>AI 编程九层模型 · Cursor / VS Code / Claude Code 选型 · Codex 完整指南 · 前后端分离</td>
-<td>工程化交付能力</td>
+<td><strong>⑤</strong></td>
+<td>真实项目转化为 OPC 订单</td>
+<td>企业需求 → 社区承接 → OPC 交付 → 案例沉淀</td>
+</tr>
+<tr>
+<td><strong>⑥</strong></td>
+<td>AI Native 升级课程体系</td>
+<td>线上课程 + 线下工作坊 + 企业定制内训三位一体</td>
+</tr>
+</tbody></table><p><strong>服务对象</strong>:雅戈尔、博洋、奥克斯、富邦、江山万里、中哲等本地龙头 + 鄞州留创会 / 侨商商会会员单位。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="8-AI-Native-课程体系总览">8. AI Native 课程体系总览</h2><p><figure class="embed-img"><img src="../attachments/screenshot-ai-course-bubble-20260525.jpg" alt="screenshot-ai-course-bubble-20260525.jpg" loading="lazy"/></figure></p><p>十万学院实际课程矩阵:<strong>30+ 课程模块</strong>覆盖从底层认知到落地实战的完整学习路径,服务企业高管 AI 思维建设与团队能力升级。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="AI-Native-课程完整列表-附录-A">AI Native 课程完整列表(附录 A)</h2><h3 id="核心必修-2-门-推荐学习-2-门">核心必修(2 门) · 推荐学习(2 门)</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>课程名称</th>
+<th>类型</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>AI 时代的底层认知 | 高管 AI 认知导入课</td>
+<td>核心必修</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>LLM 的发展历程 2017—2026</td>
+<td>核心必修</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>大模型与生成式 AI 原理</td>
+<td>推荐学习</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>大模型应用完整心智模型 v2</td>
+<td>推荐学习</td>
+</tr>
+</tbody></table><h3 id="选修拓展-28-门-精选">选修拓展(28 门,精选)</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>课程名称</th>
+<th>#</th>
+<th>课程名称</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>5</strong></td>
+<td>AI 对产业与商业模式的影响 | 企业 AI 应用场景与案例</td>
+<td><strong>19</strong></td>
+<td>OpenClaw 与 Hermes Agent | 两种持久化 AI 智能体的范式之争</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>AI 战略、组织与落地路径 | AI 风险治理与高管决策框架</td>
+<td><strong>20</strong></td>
+<td>Claude Agent Skills 完整教学 — AI 时代的真正玩法</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>AI 伦理、安全与合规</td>
+<td><strong>21</strong></td>
+<td>Claude Cowork 完整教学 — 快速打造你的 AI 员工</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>AGI 与 AI 未来展望</td>
+<td><strong>22</strong></td>
+<td>OpenClaw 完整教学 — 零基础部署你的 AI 员工</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>企业高管 AI 提效实战课:Prompt 与 Monica 轻量化应用</td>
+<td><strong>23</strong></td>
+<td>指挥你的超级 AI Agent — Codex 完整指南</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>Context Engineering 上下文工程</td>
+<td><strong>24</strong></td>
+<td>一人公司 OS 系统 — AI 员工全自动为你工作赚钱</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>向量数据库与 Embedding</td>
+<td><strong>25</strong></td>
+<td>AI 编程系统九层模型</td>
+</tr>
+<tr>
+<td><strong>12</strong></td>
+<td>企业 AI 知识库建设与 AI 化转型方案</td>
+<td><strong>26</strong></td>
+<td>AI Coding 工具选型:Cursor、VS Code 与 Claude Code</td>
+</tr>
+<tr>
+<td><strong>13</strong></td>
+<td>RLHF 与模型对齐</td>
+<td><strong>27</strong></td>
+<td>Claude Code 从入门到精通</td>
+</tr>
+<tr>
+<td><strong>14</strong></td>
+<td>模型微调与 LoRA</td>
+<td><strong>28</strong></td>
+<td>前后端分离:表现形式、优点、缺点与适用场景</td>
+</tr>
+<tr>
+<td><strong>15</strong></td>
+<td>AI 算力与基础设施</td>
+<td><strong>29</strong></td>
+<td>项目文件结构说明 | Reveal.js Presentation</td>
+</tr>
+<tr>
+<td><strong>16</strong></td>
+<td>AI Agent 系统架构 — 关系图示 PPT</td>
+<td><strong>30</strong></td>
+<td>AI Coding 与墨家思想的共通之处 | 东方工程理性 × 当代技术伦理</td>
+</tr>
+<tr>
+<td><strong>17</strong></td>
+<td>AI Agent 架构与设计模式</td>
+<td><strong>31</strong></td>
+<td>创始人行动手册 · The Founder's Playbook</td>
+</tr>
+<tr>
+<td><strong>18</strong></td>
+<td>AI 关键人物图谱 · 时间线 × 人物线 × 爱恨情仇</td>
+<td><strong>32</strong></td>
+<td>Musk、Altman 与美国 AI 巨头的前世今生</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">14 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="AI-Native-课程实例-高质量-Prompt-六要素">AI Native 课程实例:高质量 Prompt 六要素</h2><p><figure class="embed-img"><img src="../attachments/screenshot-prompt-six-elements-20260525.png" alt="screenshot-prompt-six-elements-20260525.png" loading="lazy"/></figure></p><p>课程内页实例:高质量 Prompt 六要素(Role · Background · Goal · Task · Format · Constraint)。整套体系兼顾理论严谨度与立即可用度,可直接服务企业高管与团队提效场景。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">15 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="9-第二站-公司业务模型-中段能力">9. 第二站·公司业务模型(中段能力)</h2><h3 id="公司战略八大要素">公司战略八大要素</h3><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="AI-Native-课程实例-节选">AI Native 课程实例(节选)</h2><div class="image-row image-row-4"><figure class="embed-img"><img src="../attachments/screenshot-prompt-six-elements-20260525.png" alt="screenshot-prompt-six-elements-20260525.png" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/screenshot-course-aiperson-20260525.png" alt="screenshot-course-aiperson-20260525.png" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/screenshot-course-claudecode-20260525.jpg" alt="screenshot-course-claudecode-20260525.jpg" loading="lazy"/></figure><figure class="embed-img"><img src="../attachments/screenshot-course-aicoding-9tier-20260525.png" alt="screenshot-course-aicoding-9tier-20260525.png" loading="lazy"/></figure></div><p>四个课程实例(自左至右):<strong>Prompt 六要素</strong>(Role / Background / Goal / Task / Format / Constraint) · <strong>AI 关键人物图谱</strong>(28 位关键人物 × 5 大维度) · <strong>Claude Code &amp; Codex</strong>(同时跨越产品层与 Agent 层的编程 AI 产品) · <strong>AI 编程系统九层架构塔</strong>(从模型层到 Harness 评测层)。</p><p>整套课程体系<strong>兼顾理论严谨度与立即可用度</strong>,可直接服务企业高管认知建设、技术团队能力升级、外贸/电商团队落地实操三类场景。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="9-第二站-公司业务模型-中段能力">9. 第二站·公司业务模型(中段能力)</h2><h3 id="公司战略八大要素">公司战略八大要素</h3><table class="md-table">
 <thead><tr>
 <th>#</th>
 <th>要素</th>
@@ -894,14 +1146,38 @@ body.reveal-viewport,
 <td>阶段目标</td>
 </tr>
 </tbody></table><p>公司以 AIGC 影视内容生产 + IP 资产运营为双驱动,面向国内外平台、文旅空间、品牌与产业资本提供可规模化、可合规、可商业化的内容资产。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">16 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="10-五步业务闭环">10. 五步业务闭环</h2><pre class="mermaid">flowchart TD
-    A[&quot;第一步:IP 获取&lt;br/&gt;原创+中国成熟+欧洲本地&quot;] --&gt; B[&quot;第二步:AIGC 短剧化开发&lt;br/&gt;3-8min 样片 → 15-22min 竖屏 → 60-90min 横屏&quot;]
-    B --&gt; C[&quot;第三步:市场验证&lt;br/&gt;平台/文旅/IP 方/产业基金/品牌/海外发行&quot;]
-    C --&gt; D[&quot;第四步:阶段追投&lt;br/&gt;未达标停止 · 达标制作完整短剧 · 高达标系列/衍生/空间/海外&quot;]
-    D --&gt; E[&quot;第五步:资产沉淀&lt;br/&gt;剧本+视觉+数字人物/空间+版权授权&quot;]
-    E -.复用.-&gt; B
-
-    style C fill:#fef3c7,stroke:#92400e</pre><h3 id="第五步-资产沉淀-四类可复用资产">第五步「资产沉淀」四类可复用资产</h3><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="10-五步业务闭环">10. 五步业务闭环</h2><p><figure class="embed-img"><img src="../attachments/workflow-five-stages-20260525.png" alt="workflow-five-stages-20260525.png" loading="lazy"/></figure></p><p>五步循环:<strong>IP 获取 → AIGC 短剧化开发 → 市场验证 → 阶段追投 → 资产沉淀</strong>,资产沉淀可复用回流到第二步开发。</p><table class="md-table">
+<thead><tr>
+<th>步骤</th>
+<th>关键动作</th>
+<th>产出</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>① IP 获取</strong></td>
+<td>原创 + 中国成熟 + 欧洲本地 三层来源</td>
+<td>备选 IP 池</td>
+</tr>
+<tr>
+<td><strong>② AIGC 短剧化开发</strong></td>
+<td>3-8min 样片 → 15-22min 竖屏 → 60-90min 横屏</td>
+<td>多版本视频内容</td>
+</tr>
+<tr>
+<td><strong>③ 市场验证</strong></td>
+<td>平台 / 文旅 / IP 方 / 产业基金 / 品牌 / 海外发行</td>
+<td>数据反馈 + 意向订单</td>
+</tr>
+<tr>
+<td><strong>④ 阶段追投</strong></td>
+<td>未达标停止 · 达标制作完整短剧 · 高达标系列 / 衍生 / 空间 / 海外</td>
+<td>投资决策</td>
+</tr>
+<tr>
+<td><strong>⑤ 资产沉淀</strong></td>
+<td>剧本 + 视觉 + 数字人物 / 空间 + 版权授权</td>
+<td>可复用资产库,回流第②步</td>
+</tr>
+</tbody></table><h3 id="第五步-资产沉淀-四类可复用资产">第五步「资产沉淀」四类可复用资产</h3><table class="md-table">
 <thead><tr>
 <th>资产类型</th>
 <th>沉淀形态</th>
@@ -919,7 +1195,7 @@ body.reveal-viewport,
 </tr>
 <tr>
 <td><strong>数字人物 &amp; 空间资产</strong></td>
-<td>数字人/AI 形象 + 古建/景区数字孪生</td>
+<td>数字人 / AI 形象 + 古建 / 景区数字孪生</td>
 <td>AR 导览 / 互动剧 / 衍生短片</td>
 </tr>
 <tr>
@@ -928,14 +1204,39 @@ body.reveal-viewport,
 <td>后续融资估值锚点</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">17 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="11-第三站-欧盟出海架构-海外扩张">11. 第三站·欧盟出海架构(海外扩张)</h2><p><figure class="embed-img"><img src="../attachments/eu-bridge-20260525.png" alt="eu-bridge-20260525.png" loading="lazy"/></figure></p><p>在欧盟合规框架内,用中国 AIGC 产能把<strong>成熟文化 IP、欧洲本地故事 IP 和真实文旅空间数字资产</strong>,转化为可规模化发行、可授权、可分账、可衍生的短剧内容资产。</p><h3 id="四地结构-资本架构-内容流向">四地结构(资本架构 + 内容流向)</h3><pre class="mermaid">flowchart LR
-    CN[中国&lt;br/&gt;AIGC 产能+原创 IP] --&gt; FR[法国&lt;br/&gt;本地资源+IP 入口]
-    FR --&gt; LU[卢森堡&lt;br/&gt;资本架构]
-    LU --&gt; IE[爱尔兰&lt;br/&gt;欧盟数字与税务]
-    IE --&gt; EU[欧盟市场&lt;br/&gt;平台+文旅+品牌]
-
-    style EU fill:#fef3c7,stroke:#92400e</pre><h3 id="战略窗口">战略窗口</h3><p>短剧全球化 + AI 降本 + 欧盟合规通道(French Tech) + 文化出海政策窗口,四重利好叠加。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">18 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="12-HTJC-跨境三方角色">12. HTJC 跨境三方角色</h2><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="11-第三站-欧盟出海架构-海外扩张">11. 第三站·欧盟出海架构(海外扩张)</h2><p><figure class="embed-img"><img src="../attachments/eu-four-stations-20260525.png" alt="eu-four-stations-20260525.png" loading="lazy"/></figure></p><p>在欧盟合规框架内,用中国 AIGC 产能把<strong>成熟文化 IP、欧洲本地故事 IP 和真实文旅空间数字资产</strong>,转化为可规模化发行、可授权、可分账、可衍生的短剧内容资产。</p><h3 id="四地结构-资本架构-内容流向">四地结构(资本架构 + 内容流向)</h3><table class="md-table">
+<thead><tr>
+<th>节点</th>
+<th>角色</th>
+<th>主要功能</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>中国</strong></td>
+<td>AIGC 产能 + 原创 IP</td>
+<td>内容生产中台,源源不断输出</td>
+</tr>
+<tr>
+<td><strong>法国</strong></td>
+<td>本地资源 + IP 入口</td>
+<td>欧洲 IP 接入 · French Tech 合规身份</td>
+</tr>
+<tr>
+<td><strong>卢森堡</strong></td>
+<td>资本架构</td>
+<td>跨境投资结构 · 知识产权持有</td>
+</tr>
+<tr>
+<td><strong>爱尔兰</strong></td>
+<td>欧盟数字与税务</td>
+<td>数字业务运营主体 · 税务优化</td>
+</tr>
+<tr>
+<td><strong>欧盟市场</strong></td>
+<td>平台 + 文旅 + 品牌</td>
+<td>内容分发 · 文旅空间联动 · 品牌客户</td>
+</tr>
+</tbody></table><p><strong>战略窗口</strong>:短剧全球化 + AI 降本 + 欧盟合规通道(French Tech) + 文化出海政策窗口,四重利好叠加。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="12-HTJC-跨境三方角色">12. HTJC 跨境三方角色</h2><table class="md-table">
 <thead><tr>
 <th>角色</th>
 <th>核心贡献</th>
@@ -953,7 +1254,7 @@ body.reveal-viewport,
 <td>启动资金与阶段性追投 · 真实物理空间(文旅、寺庙、园区、地标、博物馆、非遗场景) · ESG 与正向价值观约束 · 政策对接</td>
 </tr>
 </tbody></table><p>本项目不是"投一个短剧公司",而是<strong>投一个能激活存量文旅空间和文化资产的内容基础设施</strong>。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">19 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="13-六大收入流-按确定性排序">13. 六大收入流(按确定性排序)</h2><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="13-六大收入流-按确定性排序">13. 六大收入流(按确定性排序)</h2><table class="md-table">
 <thead><tr>
 <th>#</th>
 <th>收入流</th>
@@ -997,7 +1298,7 @@ body.reveal-viewport,
 <td>Y2 平台化阶段</td>
 </tr>
 </tbody></table><p>第一阶段以 B 端授权 / IP 改编服务 / 文旅空间项目三项确定性收入为核心;众创 IP 分润作为 Y2 之后的平台化放大器。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">20 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="14-内容资产-空间资产-三种产品">14. 内容资产 × 空间资产 三种产品</h2><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="14-内容资产-空间资产-三种产品">14. 内容资产 × 空间资产 三种产品</h2><table class="md-table">
 <thead><tr>
 <th>产品</th>
 <th>形态</th>
@@ -1023,7 +1324,7 @@ body.reveal-viewport,
 <td>单 IP 启动 20-80 万 · 配合景区分账</td>
 </tr>
 </tbody></table><p>注:客单价为内部估算区间,实际按景区规模、IP 复杂度、交付周期议定。</p><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">21 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="15-ESG-与内容治理机制">15. ESG 与内容治理机制</h2><h3 id="Environmental-用-AIGC-降低内容生产碳足迹">Environmental — 用 AIGC 降低内容生产碳足迹</h3><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="15-ESG-与内容治理机制">15. ESG 与内容治理机制</h2><h3 id="Environmental-用-AIGC-降低内容生产碳足迹">Environmental — 用 AIGC 降低内容生产碳足迹</h3><table class="md-table">
 <thead><tr>
 <th>维度</th>
 <th>传统实拍单集估算</th>
@@ -1049,7 +1350,7 @@ body.reveal-viewport,
 <td>&gt;90%</td>
 </tr>
 </tbody></table><h3 id="Social-内容主题正向化">Social — 内容主题正向化</h3><p>文化互鉴 · 文明对话 · 非遗传承 · 城市更新 · 青年成长 · 科技向善 · 女性成长 · 家庭伦理 · 历史记忆。</p><h3 id="Governance-五位一体内容治理">Governance — 五位一体内容治理</h3><ul><li>① <strong>AI 生成内容标识</strong>(全流程透明)</li><li>② <strong>版权链管理</strong>(原创 + 授权可追溯)</li><li>③ <strong>肖像权授权</strong>(数字人 / 演员形象合规)</li><li>④ <strong>内容审核</strong>(发行前多层把关)</li><li>⑤ <strong>数据合规</strong>(GDPR / 国内数据出境合规)</li></ul><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">22 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="16-三阶段里程碑-从社区到平台">16. 三阶段里程碑:从社区到平台</h2><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="16-三阶段里程碑-从社区到平台">16. 三阶段里程碑:从社区到平台</h2><table class="md-table">
 <thead><tr>
 <th>阶段</th>
 <th>时间窗</th>
@@ -1079,7 +1380,7 @@ body.reveal-viewport,
 <td>进入规模化生产,跨境内容资产组合模型成型,引导下一轮融资</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">23 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="17-首批试点-四类样片">17. 首批试点:四类样片</h2><p>90 天内拿到平台、IP 方、空间方、资本方的可验证反馈。每个样片 3-8 分钟,单片预算估算 3-15 万,4 片总预算约 30-60 万。</p><table class="md-table">
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="17-首批试点-四类样片">17. 首批试点:四类样片</h2><p>90 天内拿到平台、IP 方、空间方、资本方的可验证反馈。每个样片 3-8 分钟,单片预算估算 3-15 万,4 片总预算约 30-60 万。</p><table class="md-table">
 <thead><tr>
 <th>#</th>
 <th>样片类型</th>
@@ -1111,7 +1412,7 @@ body.reveal-viewport,
 <td>寺庙 / 景区 / 历史街区 / 博物馆,短剧 + AR + 打卡 + 文创一体化</td>
 </tr>
 </tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">24 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="18-关键合作方分工">18. 关键合作方分工</h2><pre class="mermaid">flowchart TD
+<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><h2 id="18-关键合作方分工">18. 关键合作方分工</h2><pre class="mermaid">flowchart TD
     HTJC[HTJC&lt;br/&gt;跨境产业架构]
     SWGY[十万光年&lt;br/&gt;AIGC 内容生产]
     DC[东创公司&lt;br/&gt;OPC 社区主体]
@@ -1163,102 +1464,13 @@ body.reveal-viewport,
 <td>内容采购 / 播放数据 / 分账与海外发行</td>
 <td>第一阶段意向 + 第二阶段交付</td>
 </tr>
-</tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">25 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="19-融资逻辑与资金用途">19. 融资逻辑与资金用途</h2><p>本轮融资定位:<strong>投一个可复制的跨境文化内容资产组合</strong>。</p><h3 id="资金用途六拆">资金用途六拆</h3><table class="md-table">
-<thead><tr>
-<th>#</th>
-<th>用途</th>
-<th>占比预估</th>
-</tr></thead><tbody>
-<tr>
-<td><strong>1</strong></td>
-<td>样片开发(优先 4 类样片)</td>
-<td>20%</td>
-</tr>
-<tr>
-<td><strong>2</strong></td>
-<td>成熟 IP 授权(中国对外文化集团等)</td>
-<td>15%</td>
-</tr>
-<tr>
-<td><strong>3</strong></td>
-<td>AIGC 产线建设(工具链 + Agent 矩阵)</td>
-<td>25%</td>
-</tr>
-<tr>
-<td><strong>4</strong></td>
-<td>欧盟合规和本地化(HTJC 通道)</td>
-<td>10%</td>
-</tr>
-<tr>
-<td><strong>5</strong></td>
-<td>文旅空间试点(寺庙 / 景区 / 博物馆)</td>
-<td>15%</td>
-</tr>
-<tr>
-<td><strong>6</strong></td>
-<td>平台发行和商务拓展(B 端授权)</td>
-<td>15%</td>
-</tr>
-</tbody></table><h3 id="阶段目标">阶段目标</h3><table class="md-table">
-<thead><tr>
-<th>时间</th>
-<th>目标</th>
-</tr></thead><tbody>
-<tr>
-<td><strong>90 天</strong></td>
-<td>首批样片 + 平台 / 空间方反馈</td>
-</tr>
-<tr>
-<td><strong>180 天</strong></td>
-<td>首个授权或定制收入</td>
-</tr>
-<tr>
-<td><strong>12 个月</strong></td>
-<td>可复制的 IP 短剧化和空间数字资产模型</td>
-</tr>
-<tr>
-<td><strong>18-24 个月</strong></td>
-<td>进入规模化生产 + 下一轮融资</td>
-</tr>
-</tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">26 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="20-风险与对策">20. 风险与对策</h2><table class="md-table">
-<thead><tr>
-<th>风险</th>
-<th>对策</th>
-</tr></thead><tbody>
-<tr>
-<td><strong>AIGC 内容合规与版权链不清晰</strong></td>
-<td>全流程 AI 标识 + 版权链管理 + 肖像权授权 + 多层内容审核</td>
-</tr>
-<tr>
-<td><strong>过度依赖爆款假设</strong></td>
-<td>保守验证模型:先 B 端授权 / 定制 / 样片转化,再做爆款</td>
-</tr>
-<tr>
-<td><strong>欧盟法律与平台准入门槛</strong></td>
-<td>HTJC 法国本地编剧终审 + French Tech 合规身份 + 卢/法/爱/中四地架构</td>
-</tr>
-<tr>
-<td><strong>OPC 社区订单池启动慢</strong></td>
-<td>AI Native 企业升级计划 → 本地龙头订单导入 → 鄞州留创会 / 侨商商会会员单位批量集采</td>
-</tr>
-<tr>
-<td><strong>国家级文化 IP 谈判周期长</strong></td>
-<td>同步推进 3-5 家(对外文化集团 + 地方文旅集团 + 出版社 + 博物馆 + 非遗机构)</td>
-</tr>
-<tr>
-<td><strong>跨境数据 / 资本流动合规复杂</strong></td>
-<td>French Tech 合规身份 + 卢/法/爱/中四地税务架构 + 全程合规通道</td>
-</tr>
-</tbody></table><hr></section>
-<section class="content-slide scrollable" data-source-slug="十万光年-aigc-文化内容资产战略蓝图"><div class="page-badge">27 / 27 · 十万光年-aigc-文化内容资产战略蓝图</div><div class="section-chip">— 十万光年 AIGC 文化内容资产战略蓝图 —</div><h2 id="21-三方共识-跨境文化内容资产平台">21. 三方共识:跨境文化内容资产平台</h2><p><strong>HTJC</strong>:用 French Tech 合规身份 + 卢/法/爱/中四地结构,把内容资产装进可被资本投、被平台采购、被产业并购的容器。</p><p><strong>十万光年</strong>:用自研 AIGC 工作台 + 双原创 IP + 六项目矩阵,在 12 个月内交付 4 类样片 + 1 个文旅空间试点 + 首笔 B 端授权。</p><p><strong>资本与产业方</strong>:用启动资金 + 真实空间 + 政策资源,把存量文旅空间转化为内容基础设施,共同孵化跨境内容资产组合。</p><p><strong>共同目标</strong>:从「内容出海」升级为「文化资产运营」,从「投一家短剧公司」升级为「投一个可复制的内容平台」。</p><hr><p><em>宁波十万光年文创有限公司 · 二〇二六年五月</em></p></section>
+</tbody></table><hr><p><em>宁波十万光年文创有限公司 · 二〇二六年五月</em></p></section>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
-  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "width": 1600, "height": 1000, "margin": 0.04, "minScale": 0.1, "maxScale": 2.5, "pdfSeparateFragments": false, "pdfMaxPagesPerSlide": 1});
+  if (!window.__isPrintPdf) { Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "width": 1600, "height": 1000, "margin": 0.04, "minScale": 0.1, "maxScale": 2.5, "pdfSeparateFragments": false, "pdfMaxPagesPerSlide": 1}); }
   if (window.mermaid) {
     mermaid.initialize({
       startOnLoad: false,
@@ -1277,24 +1489,59 @@ body.reveal-viewport,
           const { svg } = await mermaid.render(id, code);
           node.innerHTML = svg;
           node.setAttribute('data-mm-done', 'true');
-        } catch (e) {
-          console.warn('mermaid failed on a block:', e);
-        }
+        } catch (e) { console.warn('mermaid failed:', e); }
       }
     };
-    const renderAll = async () => {
-      await renderMermaid(document);
-      window.__deckReady = true;
-    };
+    const renderAll = async () => { await renderMermaid(document); window.__deckReady = true; };
     Reveal.on('ready', () => setTimeout(renderAll, 80));
     Reveal.on('slidechanged', e => renderMermaid(e.currentSlide));
-    // PDF mode: render every slide & signal when done
-    if (window.location.search.match(/print-pdf/gi)) {
-      setTimeout(renderAll, 200);
-    }
-  } else {
-    window.__deckReady = true;
-  }
+    if (window.location.search.match(/print-pdf/gi)) setTimeout(renderAll, 200);
+  } else { window.__deckReady = true; }
 </script>
+
+<script>
+(async function(){
+  if (!window.__isPrintPdf) return;
+  
+  // Wait for mermaid to load and render all blocks
+  async function waitMermaid() {
+    if (!window.mermaid) return;
+    mermaid.initialize({
+      startOnLoad: false, theme: 'default', securityLevel: 'loose',
+      fontFamily: '"Songti SC","Source Han Serif SC","PingFang SC",serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+    });
+    const nodes = document.querySelectorAll('pre.mermaid:not([data-mm-done])');
+    for (const node of nodes) {
+      try {
+        const code = node.textContent.trim();
+        const id = 'mm-' + Math.random().toString(36).slice(2);
+        const { svg } = await mermaid.render(id, code);
+        node.innerHTML = svg;
+        node.setAttribute('data-mm-done', 'true');
+      } catch(e) { console.warn('mermaid err:', e); }
+    }
+  }
+  await waitMermaid();
+  
+  // Add pdf-mode class to trigger CSS
+  document.documentElement.classList.add('pdf-mode');
+  
+  // Collect all sections and rebuild DOM as flat pdf-pages
+  const sections = document.querySelectorAll('.reveal .slides > section');
+  const container = document.createElement('div');
+  container.id = 'pdf-pages';
+  sections.forEach((sec) => {
+    const page = document.createElement('div');
+    page.className = 'pdf-page';
+    page.innerHTML = sec.innerHTML;
+    container.appendChild(page);
+  });
+  document.body.appendChild(container);
+  
+  window.__deckReady = true;
+})();
+</script>
+
 </body>
 </html>
