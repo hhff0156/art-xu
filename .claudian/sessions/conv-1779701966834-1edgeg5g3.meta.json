@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779701966834-1edgeg5g3",
+  "providerId": "claude",
+  "title": "添加成员到 Vault Members 目录",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779701966834,
+  "updatedAt": 1779702485425,
+  "lastResponseAt": 1779702485425,
+  "sessionId": "f34bba9c-4371-4827-949b-8e99b2cf7a3a",
+  "providerState": {
+    "providerSessionId": "f34bba9c-4371-4827-949b-8e99b2cf7a3a"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextWindow": 200000,
+    "contextTokens": 0,
+    "percentage": 0,
+    "contextWindowIsAuthoritative": true
+  }
+}
