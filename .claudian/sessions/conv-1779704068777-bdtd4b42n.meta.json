@@ -1,0 +1,22 @@
+{
+  "id": "conv-1779704068777-bdtd4b42n",
+  "providerId": "claude",
+  "title": "识别运营规划文件并生成MD与RevealJS演示",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779704068777,
+  "updatedAt": 1779704152598,
+  "lastResponseAt": 1779704152598,
+  "sessionId": "62185cf6-4e70-4c0c-bd6f-c833ead6d150",
+  "providerState": {
+    "providerSessionId": "62185cf6-4e70-4c0c-bd6f-c833ead6d150"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2693,
+    "cacheReadInputTokens": 37088,
+    "contextWindow": 200000,
+    "contextTokens": 39782,
+    "percentage": 20
+  }
+}

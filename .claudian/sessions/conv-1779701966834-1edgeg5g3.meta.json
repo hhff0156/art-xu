@@ -4,20 +4,20 @@
   "title": "添加成员到 Vault Members 目录",
   "titleGenerationStatus": "success",
   "createdAt": 1779701966834,
-  "updatedAt": 1779702485425,
-  "lastResponseAt": 1779702485425,
+  "updatedAt": 1779703890244,
+  "lastResponseAt": 1779703890244,
   "sessionId": "f34bba9c-4371-4827-949b-8e99b2cf7a3a",
   "providerState": {
     "providerSessionId": "f34bba9c-4371-4827-949b-8e99b2cf7a3a"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 0,
-    "cacheCreationInputTokens": 0,
-    "cacheReadInputTokens": 0,
-    "contextWindow": 200000,
-    "contextTokens": 0,
-    "percentage": 0,
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2374,
+    "cacheReadInputTokens": 50098,
+    "contextWindow": 1000000,
+    "contextTokens": 52473,
+    "percentage": 5,
     "contextWindowIsAuthoritative": true
   }
 }
