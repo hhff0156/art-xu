@@ -6,11 +6,11 @@ tags:
   - obsidian-pipeline
   - ai-pipeline
 related:
-  - "[[产品_Claude_Code]]"
-  - "[[产品_Obsidian]]"
-  - "[[概念_PARA]]"
-  - "[[概念_Skills]]"
-  - "[[概念_MCP]]"
+  - "[[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]]"
+  - "[[3-资源 Resources/AI Digest wiki/产品/产品_Obsidian]]"
+  - "[[3-资源 Resources/AI Digest wiki/概念/概念_PARA]]"
+  - "[[3-资源 Resources/AI Digest wiki/概念/概念_Skills]]"
+  - "[[3-资源 Resources/AI Digest wiki/概念/概念_MCP]]"
   - "[[团队-Obsidian-Git-接入SOP]]"
 source_project: "[[1-项目 Projects/follow builders pipeline/todo|follow-builders]]"
 ---

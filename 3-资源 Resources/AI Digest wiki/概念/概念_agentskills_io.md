@@ -35,4 +35,4 @@ Claude Skills 的社区生态网站 / 索引平台。
 
 ## 🔗 关联 LLMWiki
 
-本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_agentskills_io|概念_agentskills_io]]
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[3-资源 Resources/LLMWiki/wiki/concepts/概念_agentskills_io|概念_agentskills_io]]

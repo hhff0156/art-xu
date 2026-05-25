@@ -39,8 +39,8 @@ _(待补充)_
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[公司_Vercel]] (×2)
-- [[产品_Claude_Managed_Agents]] (×2)
-- [[公司_Anthropic]] (×1)
-- [[公司_Modal]] (×1)
-- [[公司_Daytona]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Vercel]] (×2)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Managed_Agents]] (×2)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Modal]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Daytona]] (×1)

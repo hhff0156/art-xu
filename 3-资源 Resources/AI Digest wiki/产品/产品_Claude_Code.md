@@ -43,8 +43,8 @@ Anthropic 推出的官方 CLI AI 编程工具,在终端里运行,直接与代码
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[公司_Anthropic]] (×3)
-- [[人物_Alex_Rattray]] (×2)
-- [[概念_MCP]] (×2)
-- [[公司_Stainless]] (×2)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] (×3)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Alex_Rattray]] (×2)
+- [[3-资源 Resources/AI Digest wiki/概念/概念_MCP]] (×2)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Stainless]] (×2)
 - [[产品_Feishu]] (×1)

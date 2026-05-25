@@ -39,8 +39,8 @@ _(待补充)_
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[人物_Matt_Turck]] (×1)
-- [[公司_FirstMark_Capital]] (×1)
-- [[模型_Gemini_3_Flash]] (×1)
-- [[公司_Box]] (×1)
-- [[人物_Aaron_Levie]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Matt_Turck]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_FirstMark_Capital]] (×1)
+- [[3-资源 Resources/AI Digest wiki/模型/模型_Gemini_3_Flash]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Box]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Aaron_Levie]] (×1)

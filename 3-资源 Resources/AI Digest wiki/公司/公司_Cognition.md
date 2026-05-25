@@ -39,8 +39,8 @@ _(待补充)_
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[人物_Swyx]] (×3)
-- [[公司_Anthropic]] (×2)
-- [[产品_Devin]] (×1)
-- [[人物_Scott_Wu]] (×1)
-- [[产品_MCP_Tunnels]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Swyx]] (×3)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] (×2)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Devin]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Scott_Wu]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_MCP_Tunnels]] (×1)

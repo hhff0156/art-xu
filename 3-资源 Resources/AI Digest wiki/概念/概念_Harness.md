@@ -35,7 +35,7 @@ Anthropic 用语,指「驾驭/约束 AI 模型的工程层」 —— 包括工�
 
 ## 🔗 关联 LLMWiki
 
-本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[LLMWiki-Release-v1.0/wiki/concepts/概念_Harness|概念_Harness]]
+本 wiki 是 AI Digest 反链聚合;同概念的 schema 正版 wiki 页:[[3-资源 Resources/LLMWiki/wiki/concepts/概念_Harness|概念_Harness]]
 
 ---
 
@@ -43,8 +43,8 @@ Anthropic 用语,指「驾驭/约束 AI 模型的工程层」 —— 包括工�
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[概念_RL]] (×1)
-- [[公司_OpenAI]] (×1)
+- [[3-资源 Resources/AI Digest wiki/概念/概念_RL]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_OpenAI]] (×1)
 - [[人物_Yann_Dubois]] (×1)
 - [[概念_Continual_Learning]] (×1)
-- [[产品_ChatGPT]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_ChatGPT]] (×1)

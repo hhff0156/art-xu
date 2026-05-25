@@ -39,8 +39,8 @@ _(待补充)_
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[人物_Garry_Tan]] (×4)
-- [[概念_Tokenmaxxing]] (×2)
-- [[产品_GBrain]] (×2)
-- [[人物_Sam_Altman]] (×2)
-- [[公司_OpenAI]] (×2)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Garry_Tan]] (×4)
+- [[3-资源 Resources/AI Digest wiki/概念/概念_Tokenmaxxing]] (×2)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_GBrain]] (×2)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Sam_Altman]] (×2)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_OpenAI]] (×2)

@@ -183,6 +183,6 @@ summary: Forward Deployed Engineer(FDE)岗位详解 —— 起源、定义、典
 
 ## 八、关联笔记
 
-- [[概念_Agentic_Coding]] — FDE 在 AI 时代的核心工作模式
-- [[人物_花叔]] — 中文 AI 应用工程师的实践案例
-- [[产品_Claude_Code]] — FDE 常用的核心工具之一
+- [[3-资源 Resources/AI Digest wiki/概念/概念_Agentic_Coding]] — FDE 在 AI 时代的核心工作模式
+- [[3-资源 Resources/AI Digest wiki/人物/人物_花叔]] — 中文 AI 应用工程师的实践案例
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]] — FDE 常用的核心工具之一

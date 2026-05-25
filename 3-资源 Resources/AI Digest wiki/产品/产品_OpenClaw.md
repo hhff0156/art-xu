@@ -39,8 +39,8 @@ Peter Steinberger 创办的开源 Claude Code 类项目,把 Claude 集成到 IDE
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[人物_Garry_Tan]] (×1)
-- [[公司_Exa]] (×1)
-- [[公司_Y_Combinator]] (×1)
-- [[人物_Peter_Steinberger]] (×1)
-- [[产品_Cotypist]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Garry_Tan]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Exa]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Y_Combinator]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Peter_Steinberger]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Cotypist]] (×1)

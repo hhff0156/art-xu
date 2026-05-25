@@ -16,11 +16,11 @@ aliases: [多 agent 协作, 多智能体编排]
 类别:**概念**
 
 ## TL;DR
-[[公司_Anthropic]] 在 2026-05-06 给 [[产品_Claude_Managed_Agents]] 推出的**多 agent 协作机制**:lead agent 把任务拆给若干 [[概念_SubAgents|subagent]],大家共享同一个文件系统并行执行;因为所有 event 与 agent 记忆都持久化,lead 可以在工作流中途回头查看进度,Claude Console 里能看到完整 trace。
+[[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] 在 2026-05-06 给 [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Managed_Agents]] 推出的**多 agent 协作机制**:lead agent 把任务拆给若干 [[3-资源 Resources/AI Digest wiki/概念/概念_SubAgents|subagent]],大家共享同一个文件系统并行执行;因为所有 event 与 agent 记忆都持久化,lead 可以在工作流中途回头查看进度,Claude Console 里能看到完整 trace。
 
 ## 关键事实
 - **发布日期**:2026-05-06
-- **隶属产品**:[[产品_Claude_Managed_Agents]]
+- **隶属产品**:[[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Managed_Agents]]
 - **核心机制**:共享 filesystem + 持久化 event/memory + Claude Console 完整 trace
 - **早期用户**:
   - [[公司_Netflix]] 平台团队:跨数千应用并行分析构建日志
@@ -29,7 +29,7 @@ aliases: [多 agent 协作, 多智能体编排]
 ## 关联
 - [[概念_Dreaming]] · 同期推出
 - [[概念_Outcomes]] · 同期推出
-- [[概念_SubAgents]] · subagent 概念
+- [[3-资源 Resources/AI Digest wiki/概念/概念_SubAgents]] · subagent 概念
 - [[概念_Agent]]
 
 ## 来源

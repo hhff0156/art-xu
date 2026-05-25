@@ -39,8 +39,8 @@ Box CEO,AI 企业化与企业市场层级分化(enterprise AI cost stratificatio
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[公司_Box]] (×4)
-- [[模型_Gemini_3_Flash]] (×1)
-- [[模型_Gemini_3.5_Flash]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Box]] (×4)
+- [[3-资源 Resources/AI Digest wiki/模型/模型_Gemini_3_Flash]] (×1)
+- [[3-资源 Resources/AI Digest wiki/模型/模型_Gemini_3.5_Flash]] (×1)
 - [[概念_Agent]] (×1)
 - [[概念_Jevons_Paradox]] (×1)

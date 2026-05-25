@@ -1,3 +1,103 @@
+# AI 助手写盘边界（团队协作规则）
+
+适用范围：本 vault 内所有 AI 写盘类插件（Claudian / Copilot / Smart Connections 等）。
+
+## 默认写权限
+
+- ✅ 允许自由写入：`20_Members/{当前用户}/**` 下任意路径
+- ⚠️ 需要人工确认后才能写：`10_Submissions/{当前用户}/**`、`1-项目 Projects/{IP}/**`（除 `task/lessons` 和 `task/memory` 之外）
+- ❌ 默认禁止写入：`00_Team/**`、`3-资源 Resources/**`、`2-领域 Areas/**`、`4-归档 Archives/**`、`_templates/**`、其他成员的 `20_Members/{他人}/**`、`1-项目 Projects/{IP}/task/lessons/**`、`1-项目 Projects/{IP}/task/memory/**`（项目核心资产，必须人工 review 后由用户移入）
+
+## 写入团队区的标准流程
+
+1. AI 在 `20_Members/{当前用户}/Drafts/` 下生成草稿
+2. 由用户人工 review
+3. 由用户用 Obsidian 的 Move file 移到目标位置（保留反向链接）
+
+## 硬性指令
+
+- 任何 create / write / rename 操作之前，先检查目标路径是否在允许范围
+- 不在允许范围的写操作，必须先向用户确认，等明确"可以"才执行
+- 不要批量写入团队区。一次操作如果涉及超过 5 个团队区文件，停下来请求分批确认
+- 移动文件一律使用 Obsidian 的 fileManager API，禁止用文件系统层面的 rename
+
+---
+
+# Lesson 工作流指令映射（Claudian 行为规则）
+
+本节是给 Claudian 自己读的执行手册：用户说出下列任意自然语言指令时，按对应的精确操作执行。
+
+## 指令：推进评审队列
+
+**用户句式**：包含"推进评审 / 提交评审 / 提名 / promote to candidate"任一关键词。
+
+**前置检查**：
+1. 当前活动笔记存在
+2. 笔记 frontmatter 包含 `lesson` 标签和 `scope: project`，否则停下来报告"这不是一条项目层 lesson"
+
+**操作**：在 `tags` 数组追加 `candidate-team`（已存在则跳过，报告"已经在队列里了"）。
+
+**权限**:任意用户。
+
+---
+
+## 指令：撤回评审
+
+**用户句式**：包含"撤回评审 / 退出评审 / withdraw from candidate"任一关键词。
+
+**前置检查**：当前笔记 `tags` 含 `candidate-team`，否则报告"这条不在评审队列里"。
+
+**操作**：从 `tags` 移除 `candidate-team`。
+
+**权限**：任意用户。
+
+---
+
+## 指令：通过晋升
+
+**用户句式**：包含"晋升 / 通过 / approve and promote"任一关键词。
+
+**前置检查**：
+1. 用户必须用 `[[标题]]` 形式明确给出目标，不接受"当前笔记"作为隐式目标
+2. 目标笔记必须有 `#lesson` 和 `candidate-team` 标签，否则停下来报告
+3. **honor-system 权限确认**：执行前必须复述意图——"我理解你想把 [[X]] 晋升到团队层，请确认你被授权做这个决定"——用户回"确认/yes/可以"才执行。无法验证身份是已知限制，Git commit 会留下操作者记录
+
+**操作**：
+1. 把目标笔记 frontmatter 的 `scope` 改为 `team`
+2. 从 `tags` 移除 `candidate-team`
+3. 在 `tags` 追加 `team-lesson`
+
+---
+
+## 指令：驳回评审
+
+**用户句式**：包含"驳回 / 拒绝晋升 / reject"任一关键词。
+
+**前置检查**：同"通过晋升"的 1、2、3 项。
+
+**操作**：从目标笔记 `tags` 移除 `candidate-team`（`scope` 保持 `project`，不动文件位置）。
+
+---
+
+## 指令：查询评审队列
+
+**用户句式**：包含"评审队列 / 候选 / candidate queue / 待评审"任一关键词。
+
+**操作**：扫描全 vault，过滤出同时有 `#lesson` 和 `#candidate-team` 的笔记，按 `file.mtime` 降序，每行输出：`标题 | 源项目 | 作者 | 最后更新日期`。
+
+**权限**：任意用户（只读）。
+
+---
+
+## 通用规则
+
+1. 上述所有写入操作的目标都在 `1-项目 Projects/{IP}/task/lessons/`，该路径按 CLAUDE.md 的写权限规则属"默认禁止 AI 写入"。但用户明确发起本节列举的指令本身即构成 explicit user instruction，可以执行——**严格限定在本节列举的指令范围内、只改 frontmatter、每次操作单文件**。任何超出范围的写入仍走"先向用户确认"的标准流程。
+2. 如果用户句式接近但不完全匹配上述关键词，Claudian 必须先复述理解的意图，让用户确认后再执行（"我理解你想把当前这条 lesson 推进评审队列，对吗？"）。
+3. 所有操作完成后简短报告：动了哪个文件、frontmatter diff、有无警告。
+4. 用户说"撤销"或"undo"时，回滚刚才那一步的 frontmatter 改动。
+
+---
+
 # CLAUDE.md — Obsidian Vault 工作约定
 
 本文件用于约束 Claude 在本目录中的所有行为。任何与本文件冲突的默认习惯,均以本文件为准。

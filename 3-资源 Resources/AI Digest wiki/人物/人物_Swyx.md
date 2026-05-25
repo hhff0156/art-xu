@@ -39,8 +39,8 @@ _(待补充)_
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[公司_Cognition]] (×3)
-- [[产品_Latent_Space]] (×2)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Cognition]] (×3)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Latent_Space]] (×2)
 - [[产品_Kakuna]] (×1)
 - [[概念_World_Models]] (×1)
-- [[人物_Sam_Altman]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Sam_Altman]] (×1)

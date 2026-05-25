@@ -39,8 +39,8 @@ tags: [ai-digest, 公司, minimal-content]
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[产品_Project_Genie]] (×2)
-- [[公司_Anthropic]] (×2)
-- [[产品_Gemini_Spark]] (×1)
-- [[人物_Josh_Woodward]] (×1)
-- [[产品_Gemini_App]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Project_Genie]] (×2)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] (×2)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Gemini_Spark]] (×1)
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Josh_Woodward]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_Gemini_App]] (×1)

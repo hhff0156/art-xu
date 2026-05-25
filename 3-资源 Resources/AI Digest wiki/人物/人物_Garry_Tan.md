@@ -39,8 +39,8 @@ _(待补充)_
 
 基于 AI Digest items 内共现统计(本实体与下列实体在同一篇 digest 出现过 N 次):
 
-- [[公司_Y_Combinator]] (×4)
-- [[产品_GBrain]] (×2)
-- [[概念_Tokenmaxxing]] (×1)
-- [[公司_Microsoft]] (×1)
-- [[产品_WinFS]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Y_Combinator]] (×4)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_GBrain]] (×2)
+- [[3-资源 Resources/AI Digest wiki/概念/概念_Tokenmaxxing]] (×1)
+- [[3-资源 Resources/AI Digest wiki/公司/公司_Microsoft]] (×1)
+- [[3-资源 Resources/AI Digest wiki/产品/产品_WinFS]] (×1)

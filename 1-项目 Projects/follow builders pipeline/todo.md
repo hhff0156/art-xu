@@ -9,8 +9,8 @@ tags:
   - obsidian-pipeline
 related:
   - "[[Obsidian-Pipeline-Methodology]]"
-  - "[[产品_Claude_Code]]"
-  - "[[产品_Obsidian]]"
+  - "[[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]]"
+  - "[[3-资源 Resources/AI Digest wiki/产品/产品_Obsidian]]"
 ---
 
 # Follow Builders Pipeline — 优化待办

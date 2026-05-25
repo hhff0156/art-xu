@@ -267,7 +267,7 @@ sources:
 | 阵营 | 核心人物 | 代表模型 / 产品 | 战略定位 | 当前态势 |
 |---|---|---|---|---|
 | **OpenAI** | Sam Altman | GPT-5.5 / GPT-6 | 商业化 + AGI 竞赛 | 领跑者 |
-| **Anthropic** | Dario Amodei | [[模型_Claude_Opus_4.7\|Claude Opus 4.7]] / Sonnet 4.6 | 安全 AI 第一 | 编程 AI #1 |
+| **Anthropic** | Dario Amodei | [[3-资源 Resources/AI Digest wiki/模型/模型_Claude_Opus_4.7\|Claude Opus 4.7]] / Sonnet 4.6 | 安全 AI 第一 | 编程 AI #1 |
 | **Google DeepMind** | Hassabis / Pichai | Gemini 3.1 Ultra | 科研 + 产品双线 | 份额反弹 |
 | **Meta AI** | Zuckerberg | Llama 4(1000 万 token) | 开源民主化 | 开源第一 |
 | **xAI(SpaceX 旗下)** | Elon Musk | Grok 4 | 「真相 AI」 | 诉讼上诉中 |
@@ -302,7 +302,7 @@ sources:
 > 本质矛盾:两个控制欲极强的人争夺 AI 史上最重要公司的控制权。Musk 一边说 AI 最危险,一边全力建更强的 AI(xAI / Grok)。
 
 > [!example] #2 · OpenAI 出走潮 · 安全路线决裂
-> - **2021 第一波**:Dario Amodei 带 11 人出走,创立 [[公司_Anthropic|Anthropic]]
+> - **2021 第一波**:Dario Amodei 带 11 人出走,创立 [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic|Anthropic]]
 >   - 名单:Dario、Daniela Amodei、Tom Brown(GPT-3 主作者)、Chris Olah、Sam McCandlish……
 > - **2024 第二波**:Sutskever + Jan Leike 辞职,Superalignment 团队解散
 >   - Sutskever → 创立 SSI(Safe Superintelligence Inc.),不做产品、不接受用户
@@ -407,9 +407,9 @@ sources:
 
 ### LLM Wiki 实体库
 
-- [[LLMWiki-Release-v1.0/wiki/index|LLMWiki 索引]] — 产品 / 模型 / 人物 / 公司 全实体库
-- [[公司_OpenAI]] · [[公司_Anthropic]] · [[公司_Google]] · [[公司_Microsoft]]
-- [[人物_Sam_Altman]] · [[人物_Andrej_Karpathy]]
+- [[index|LLMWiki 索引]] — 产品 / 模型 / 人物 / 公司 全实体库
+- [[3-资源 Resources/AI Digest wiki/公司/公司_OpenAI]] · [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] · [[3-资源 Resources/AI Digest wiki/公司/公司_Google]] · [[3-资源 Resources/AI Digest wiki/公司/公司_Microsoft]]
+- [[3-资源 Resources/AI Digest wiki/人物/人物_Sam_Altman]] · [[3-资源 Resources/AI Digest wiki/人物/人物_Andrej_Karpathy]]
 
 ---
 
