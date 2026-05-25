@@ -4,6 +4,20 @@
   "title": "Evaluate Claude code map structure for IDB vault",
   "titleGenerationStatus": "success",
   "createdAt": 1779676390023,
-  "updatedAt": 1779676394192,
-  "sessionId": null
+  "updatedAt": 1779676754205,
+  "lastResponseAt": 1779676676033,
+  "sessionId": "d900fc72-8cd6-410e-bc7e-73ab93040318",
+  "providerState": {
+    "providerSessionId": "d900fc72-8cd6-410e-bc7e-73ab93040318"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1940,
+    "cacheReadInputTokens": 67719,
+    "contextWindow": 1000000,
+    "contextTokens": 69660,
+    "percentage": 7,
+    "contextWindowIsAuthoritative": true
+  }
 }
