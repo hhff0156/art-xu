@@ -1,3 +1,28 @@
+# AI 助手写盘边界（团队协作规则）
+
+适用范围：本 vault 内所有 AI 写盘类插件（Claudian / Copilot / Smart Connections 等）。
+
+## 默认写权限
+
+- ✅ 允许自由写入：`20_Members/{当前用户}/**` 下任意路径
+- ⚠️ 需要人工确认后才能写：`10_Submissions/{当前用户}/**`、`1-项目 Projects/**`
+- ❌ 默认禁止写入：`00_Team/**`、`3-资源 Resources/**`、`2-领域 Areas/**`、`4-归档 Archives/**`、`_templates/**`、其他成员的 `20_Members/{他人}/**`
+
+## 写入团队区的标准流程
+
+1. AI 在 `20_Members/{当前用户}/Drafts/` 下生成草稿
+2. 由用户人工 review
+3. 由用户用 Obsidian 的 Move file 移到目标位置（保留反向链接）
+
+## 硬性指令
+
+- 任何 create / write / rename 操作之前，先检查目标路径是否在允许范围
+- 不在允许范围的写操作，必须先向用户确认，等明确"可以"才执行
+- 不要批量写入团队区。一次操作如果涉及超过 5 个团队区文件，停下来请求分批确认
+- 移动文件一律使用 Obsidian 的 fileManager API，禁止用文件系统层面的 rename
+
+---
+
 # CLAUDE.md — Obsidian Vault 工作约定
 
 本文件用于约束 Claude 在本目录中的所有行为。任何与本文件冲突的默认习惯,均以本文件为准。
