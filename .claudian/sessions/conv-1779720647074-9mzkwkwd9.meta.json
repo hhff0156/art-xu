@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779720647074-9mzkwkwd9",
+  "providerId": "claude",
+  "title": "Explain MCP API hooks CLI relationships",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779720647074,
+  "updatedAt": 1779720701126,
+  "lastResponseAt": 1779720701126,
+  "sessionId": "9cd6f593-c411-4dc3-ad1f-6727ff073967",
+  "providerState": {
+    "providerSessionId": "9cd6f593-c411-4dc3-ad1f-6727ff073967"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 13575,
+    "cacheReadInputTokens": 18577,
+    "contextWindow": 1000000,
+    "contextTokens": 32158,
+    "percentage": 3,
+    "contextWindowIsAuthoritative": true
+  }
+}
