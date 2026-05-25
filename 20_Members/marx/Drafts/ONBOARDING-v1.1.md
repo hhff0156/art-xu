@@ -424,8 +424,12 @@ git pull
 - [ ] 知道 6 个实体前缀(`人物_` `产品_` `公司_` `模型_` `概念_` `主题_`)
 
 **首次提交(作为里程碑)**
-- [ ] 在 `20_Members/{你}/Drafts/` 写一份"我是谁 + 我接手什么"的简短自介
-- [ ] 走 §4.2 流程开个 PR 把自介挪到 `10_Submissions/{Writers or Directors}/{你}/intro.md`
+- [ ] 在 `20_Members/{你的英文名}/Drafts/` 写一份"我是谁 + 我接手什么"的简短自介(自由区,先随便写)
+- [ ] 走 §4.2 流程开 PR,把自介挪到对应的提案区:
+  - 编剧 → `10_Submissions/Writers/{你的英文名}/intro.md`
+  - 导演 → `10_Submissions/Directors/{你的英文名}/intro.md`
+  - `{你的英文名}/` 子目录目前是**空的**,需要你自己 mkdir(在 Obsidian 里 = 新建文件时把路径打全,Obsidian 会自动建中间目录)
+- [ ] PR merge 后,你就有了:① 团队公共可见的自介、② 跑通的 Git/PR 链路、③ 一个长期专属的 `10_Submissions/{角色}/{你}/` 提案目录
 
 完成全部 = 接入成功 🎉
 
