@@ -1,13 +1,11 @@
 filters:
   and:
-    - 'file.ext == "md"'
-    - 'type == "era-readme"'
-    - 'ip == "Mnemosyne-银河遗纪"'
-
+    - file.ext == "md"
+    - type == "era-readme"
+    - ip == "Mnemosyne-银河遗纪"
 formulas:
-  era_icon: 'if(era_order == 1, "🌱", if(era_order == 2, "🚀", if(era_order == 3, "✨", if(era_order == 4, "🌙", if(era_order == 5, "🔥", "📍")))))'
-  days_since_update: '(now() - file.mtime).days'
-
+  era_icon: if(era_order == 1, "🌱", if(era_order == 2, "🚀", if(era_order == 3, "✨", if(era_order == 4, "🌙", if(era_order == 5, "🔥", "📍")))))
+  days_since_update: (now() - file.mtime).days
 properties:
   era:
     displayName: 纪元
@@ -19,11 +17,8 @@ properties:
     displayName: IP
   file.mtime:
     displayName: 最后修改
-  formula.era_icon:
-    displayName: ""
   formula.days_since_update:
     displayName: 天数
-
 views:
   - type: table
     name: 📜 纪元一览（按序号）
