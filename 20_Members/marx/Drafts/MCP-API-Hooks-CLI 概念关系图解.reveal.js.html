@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP-API-Hooks-CLI 概念关系图解</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+<style>
+/* ============================================================
+ * obsidian-md-to-revealjs · 中文演示稿主题
+ *
+ * 参考: PARA 结构解读-reveal.html 的精装样式 (米色调 + 4 色 accent +
+ *      衬线标题 + 无衬线正文)
+ *
+ * 命名空间: 全部样式都在 .reveal 选择器下,不会影响其它非 reveal 页面。
+ * 可直接复制 :root 变量并改色,得到自己的主题。
+ * ========================================================== */
+
+:root {
+  /* Neutral palette */
+  --bg: #FAF7F2;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #8A8A8A;
+  --line: #D8D2C6;
+  --line-soft: #E8E3D8;
+  --paper: #FFFFFF;
+
+  /* 4-color accent palette (semantic-neutral, 仅作"调色板序号 1-4")
+   * 1 红 / 2 绿 / 3 金 / 4 灰 — 区分度高,中文演示友好。 */
+  --c-1: #C73E1D; --c-1-bg: #FBE8E2;
+  --c-2: #1B5E5E; --c-2-bg: #DCEBE8;
+  --c-3: #B8860B; --c-3-bg: #F8EDD0;
+  --c-4: #5A5A5A; --c-4-bg: #E5E2DC;
+
+  /* Aliases (与参考 PARA 风格一致,方便迁移已有调色) */
+  --c-project:  var(--c-1); --c-project-bg:  var(--c-1-bg);
+  --c-area:     var(--c-2); --c-area-bg:     var(--c-2-bg);
+  --c-resource: var(--c-3); --c-resource-bg: var(--c-3-bg);
+  --c-archive:  var(--c-4); --c-archive-bg:  var(--c-4-bg);
+}
+
+/* ===== Reveal viewport background ===== */
+
+body.reveal-viewport,
+.reveal-viewport {
+  background: var(--bg) !important;
+}
+
+/* ===== Reveal base ===== */
+
+.reveal {
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0 0 18px 0;
+  border: none;
+}
+.reveal h1 { font-size: 60px; font-weight: 700; }
+.reveal h1 .accent { color: var(--c-1); font-style: italic; }
+.reveal h2 { font-size: 42px; font-weight: 700; }
+.reveal h3 { font-size: 26px; font-weight: 700; color: var(--ink); }
+.reveal h4 { font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+
+.reveal p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.reveal ul, .reveal ol {
+  font-size: 19px;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  margin: 0 0 12px 0;
+  display: block;
+}
+.reveal li { margin: 4px 0; }
+.reveal li.task { list-style: none; margin-left: -1.4em; }
+.reveal li.task input { margin-right: 6px; transform: translateY(1px); }
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); font-style: italic; }
+
+.reveal a {
+  color: var(--c-2);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--c-2);
+}
+.reveal a:hover { color: var(--c-1); border-bottom-color: var(--c-1); }
+
+/* ===== Decorative bits ===== */
+
+.reveal .eyebrow {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reveal .section-chip {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reveal .page-badge {
+  position: absolute;
+  top: 24px;
+  right: 50px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.reveal .divider {
+  width: 80px;
+  height: 3px;
+  background: var(--c-1);
+  margin: 18px 0;
+}
+
+.reveal .subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 920px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.reveal .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+}
+
+/* ===== Slide layouts ===== */
+
+.reveal section.deck-cover,
+.reveal section.source-cover,
+.reveal section.summary-slide,
+.reveal section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal section.deck-cover h1 { font-size: 64px; }
+
+.reveal section.source-cover .src-path {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+.reveal section.center-slide { align-items: center; text-align: center; }
+.reveal section.center-slide .subtitle { max-width: 900px; text-align: center; }
+
+/* ===== Tables ===== */
+
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  margin: 10px 0;
+  box-shadow: none;
+}
+
+.reveal table.md-table th,
+.reveal table th {
+  background: #F4F0E8;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.reveal table.md-table td,
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--ink);
+  border-left: none;
+  border-right: none;
+}
+
+.reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Code blocks ===== */
+
+.reveal code {
+  font-family: "SF Mono", Consolas, monospace;
+  background: #F4F0E8;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.reveal pre {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow: auto;
+  max-height: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reveal pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* ===== Blockquote ===== */
+
+.reveal blockquote {
+  margin: 12px 0;
+  padding: 10px 18px;
+  background: #F4F0E8;
+  border-left: 3px solid var(--ink-mute);
+  color: var(--ink-soft);
+  font-style: normal;
+  width: auto;
+  box-shadow: none;
+  font-size: 18px;
+}
+.reveal blockquote p:first-child { margin-top: 0; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout (Obsidian > [!type] title) ===== */
+
+.reveal .callout {
+  margin: 14px 0;
+  border-left: 4px solid var(--c-4);
+  background: var(--c-4-bg);
+  padding: 14px 20px;
+  border-radius: 0 4px 4px 0;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.reveal .callout-icon::before { content: "📌"; }
+.reveal .callout-body > p:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+.reveal .callout-body p,
+.reveal .callout-body li { font-size: 17px; line-height: 1.6; }
+
+.reveal .callout-note,
+.reveal .callout-info,
+.reveal .callout-tip,
+.reveal .callout-hint,
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary,
+.reveal .callout-todo        { background: var(--c-2-bg); border-color: var(--c-2); }
+.reveal .callout-warning,
+.reveal .callout-caution     { background: var(--c-3-bg); border-color: var(--c-3); }
+.reveal .callout-important,
+.reveal .callout-danger      { background: var(--c-1-bg); border-color: var(--c-1); }
+.reveal .callout-quote,
+.reveal .callout-cite {
+  background: var(--paper);
+  border-color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.reveal .callout-note     .callout-icon::before,
+.reveal .callout-info     .callout-icon::before { content: "ℹ️"; }
+.reveal .callout-tip      .callout-icon::before,
+.reveal .callout-hint     .callout-icon::before { content: "💡"; }
+.reveal .callout-warning  .callout-icon::before,
+.reveal .callout-caution  .callout-icon::before { content: "⚠️"; }
+.reveal .callout-important .callout-icon::before,
+.reveal .callout-danger    .callout-icon::before { content: "❗"; }
+.reveal .callout-quote    .callout-icon::before,
+.reveal .callout-cite     .callout-icon::before { content: "❝"; }
+.reveal .callout-example  .callout-icon::before { content: "📘"; }
+.reveal .callout-abstract .callout-icon::before,
+.reveal .callout-summary  .callout-icon::before { content: "📄"; }
+.reveal .callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Wikilink chip ===== */
+
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--c-2-bg);
+  color: var(--c-2);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.reveal .wl:hover { border-color: var(--c-2); }
+.reveal .wl.wl-broken {
+  background: var(--c-1-bg);
+  color: var(--c-1);
+  cursor: help;
+  border-style: dashed;
+}
+
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--c-3-bg);
+  color: var(--c-3);
+  font-size: 0.92em;
+}
+
+/* ===== Frontmatter (compact on source-cover) ===== */
+
+.reveal details.frontmatter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter summary {
+  cursor: pointer;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter table.fm-table {
+  margin: 8px 0 0;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+.reveal details.frontmatter table.fm-table th,
+.reveal details.frontmatter table.fm-table td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 8px;
+}
+.reveal details.frontmatter table.fm-table th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  width: 130px;
+}
+
+/* ===== Tag chip ===== */
+
+.reveal .tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 2px 2px 2px 0;
+  border-radius: 10px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ===== Reveal controls / progress / slide number ===== */
+
+.reveal .progress {
+  color: var(--c-1);
+  height: 3px;
+}
+.reveal .controls { color: var(--ink-mute); }
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink-mute);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ===== Scrollable slide (for long content) ===== */
+
+.reveal section[data-state="scrollable"],
+.reveal section.scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section[data-state="scrollable"]::-webkit-scrollbar,
+.reveal section.scrollable::-webkit-scrollbar { width: 6px; }
+.reveal section[data-state="scrollable"]::-webkit-scrollbar-thumb,
+.reveal section.scrollable::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 3px;
+}
+
+/* ===== Hr ===== */
+
+.reveal hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* ===== Mermaid ===== */
+
+.reveal pre.mermaid {
+  background: var(--paper);
+  text-align: center;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  padding: 16px;
+  white-space: normal;
+  overflow: visible;
+  max-height: none;
+}
+.reveal pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== Print to PDF ===== */
+@media print {
+  .reveal section { padding: 36px 48px; }
+  .reveal pre, .reveal table, .reveal .callout { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<section class="source-cover" id="sec-mcp-api-hooks-cli-概念关系图解"><div class="page-badge">COVER</div><h2>MCP-API-Hooks-CLI 概念关系图解</h2><div class="src-path">📄 20_Members/marx/Drafts/MCP-API-Hooks-CLI 概念关系图解.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>MCP · API · Hooks · CLI 概念关系图解</td></tr><tr><th>created</th><td>2026-05-25</td></tr><tr><th>tags</th><td><span class="tag">concepts</span> <span class="tag">developer-glossary</span> <span class="tag">ai-tooling</span></td></tr></table></details><h1 id="MCP-API-Hooks-CLI">MCP · API · Hooks · CLI</h1><blockquote><p>四个常被混用的词，到底各自是什么？类似词又有哪些？</p></blockquote><p><span class="embed" title="![[20_Members/marx/attachments/concept-cover-20260525.png]]">📎 20_Members/marx/attachments/concept-cover-20260525.png</span></p></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">01 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="一句话定位">一句话定位</h2><p>它们都是 <strong>"让两个东西对话"</strong> 的方式。</p><p>区别只在 —— <strong>对话双方是谁、谁主动</strong>。</p><div class="callout callout-tip"><div class="callout-title"><span class="callout-icon"></span>看图记忆</div><div class="callout-body"><p>把四个词想象成 <strong>餐厅的四种点餐方式</strong>：菜单、服务员、国际通用手势、叫号铃。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">02 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="四者定位速查表">四者定位速查表</h2><table class="md-table">
+<thead><tr>
+<th>名称</th>
+<th>全称</th>
+<th>本质</th>
+<th>谁调用谁</th>
+<th>典型例子</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>API</strong></td>
+<td>Application Programming Interface</td>
+<td>接口规范</td>
+<td>程序 → 程序</td>
+<td>REST 端点、函数签名</td>
+</tr>
+<tr>
+<td><strong>CLI</strong></td>
+<td>Command Line Interface</td>
+<td>人机接口</td>
+<td>人 → 程序</td>
+<td><code>git commit</code>、<code>npm install</code></td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>Model Context Protocol</td>
+<td>AI 专用协议</td>
+<td>LLM ↔ 工具</td>
+<td>Claude 调 <code>vault-media</code></td>
+</tr>
+<tr>
+<td><strong>Hooks</strong></td>
+<td>(无固定全称)</td>
+<td>事件回调钩子</td>
+<td>框架 → 你的代码</td>
+<td>Git <code>pre-commit</code>、React <code>useEffect</code></td>
+</tr>
+</tbody></table></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">03 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="API-程序的菜单">API · 程序的菜单</h2><p><span class="embed" title="![[20_Members/marx/attachments/api-foundation-20260525.png]]">📎 20_Members/marx/attachments/api-foundation-20260525.png</span></p><ul><li><strong>本质</strong>：一组<strong>约定好的函数 / 端点</strong></li><li><strong>谁用</strong>：另一段程序（不是人，也不是 AI）</li><li><strong>比喻</strong>：<strong>菜单</strong> —— 上面写着"有什么、怎么点"</li><li><strong>例子</strong>：REST API、Python 函数签名、SQL 接口</li></ul><div class="callout callout-note"><div class="callout-title"><span class="callout-icon"></span>关键</div><div class="callout-body"><p>API 是所有其他形式的<strong>地基</strong>，CLI / MCP / Hook 本质上都在调 API。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">04 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="CLI-人类的服务员">CLI · 人类的服务员</h2><p><span class="embed" title="![[20_Members/marx/attachments/cli-terminal-20260525.png]]">📎 20_Members/marx/attachments/cli-terminal-20260525.png</span></p><ul><li><strong>本质</strong>：让<strong>人</strong>通过终端命令调用程序</li><li><strong>谁用</strong>：开发者本人</li><li><strong>比喻</strong>：<strong>服务员</strong> —— 你跟他说话，他帮你去厨房（API）拿菜</li><li><strong>例子</strong>：<code>git push</code>、<code>npm install</code>、<code>ls -la</code></li></ul><div class="callout callout-info"><div class="callout-title"><span class="callout-icon"></span>CLI 是 API 的"人类前端"</div><div class="callout-body"><p><code>git push</code> 背后是 git 一堆内部 API 函数的组合。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">05 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="MCP-给-AI-的国际通用手势">MCP · 给 AI 的国际通用手势</h2><p><span class="embed" title="![[20_Members/marx/attachments/mcp-protocol-20260525.png]]">📎 20_Members/marx/attachments/mcp-protocol-20260525.png</span></p><ul><li><strong>本质</strong>：让 <strong>LLM</strong> 调用外部工具 / 数据的<strong>标准协议</strong></li><li><strong>谁用</strong>：Claude、Cursor、各类 AI Agent</li><li><strong>比喻</strong>：<strong>国际通用点餐手势</strong> —— 任何外国人在任何餐厅都能点</li><li><strong>例子</strong>：Claude 调 <code>vault-media</code> 生图、IDE 让 LLM 读文件</li></ul><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>MCP = AI 版的 API + 标准化</div><div class="callout-body"><p>底层就是 JSON-RPC。让 <strong>"任何 LLM 调任何工具"</strong> 变成可能。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">06 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="Hooks-餐厅的叫号铃">Hooks · 餐厅的叫号铃</h2><p><span class="embed" title="![[20_Members/marx/attachments/hooks-bell-20260525.png]]">📎 20_Members/marx/attachments/hooks-bell-20260525.png</span></p><ul><li><strong>本质</strong>：<strong>事件发生时</strong>自动触发你写的代码</li><li><strong>谁用</strong>：框架 / 平台（不是你主动调）</li><li><strong>比喻</strong>：<strong>叫号铃</strong> —— 菜上桌时它叫你，而不是你一直问</li><li><strong>例子</strong>：Git <code>pre-commit</code>、React <code>useEffect</code>、Webhook</li></ul><div class="callout callout-warning"><div class="callout-title"><span class="callout-icon"></span>方向反了</div><div class="callout-body"><p>Hook 是 API 的<strong>反向调用</strong> —— 不是你调它，是它在某个时刻调你。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">07 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="四者层级关系总图">四者层级关系总图</h2><pre class="mermaid">flowchart TD
+    人[&quot;👤 人&quot;] --&gt;|敲命令| CLI
+    LLM[&quot;🤖 LLM&quot;] --&gt;|JSON-RPC| MCP
+    CLI --&gt;|内部调| API[(&quot;API · 地基&quot;)]
+    MCP --&gt;|内部调| API
+    API -.-&gt;|事件触发| Hooks[(&quot;Hooks · 反向回调&quot;)]
+    Hooks -.-&gt;|执行你的代码| 你的代码[&quot;你写的回调&quot;]
+
+    classDef base fill:#d4a52a,stroke:#1a3a5c,color:#1a3a5c
+    classDef ai fill:#7a9176,stroke:#1a3a5c,color:#fff
+    classDef hook fill:#c97b5e,stroke:#1a3a5c,color:#fff
+    class API base
+    class MCP,LLM ai
+    class Hooks hook</pre><p><strong>速记</strong>：API 是地基，CLI / MCP 是不同用户群的外壳，Hook 是控制权反向。</p></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">08 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="主动-vs-被动-自己写-vs-别人写">主动 vs 被动 · 自己写 vs 别人写</h2><p><span class="embed" title="![[20_Members/marx/attachments/matrix-2x2-20260525.png]]">📎 20_Members/marx/attachments/matrix-2x2-20260525.png</span></p><table class="md-table">
+<thead><tr>
+<th></th>
+<th><strong>我主动调</strong></th>
+<th><strong>它主动调我</strong></th>
+</tr></thead><tbody>
+<tr>
+<td><strong>别人写的代码</strong></td>
+<td>API · CLI · MCP · SDK</td>
+<td>Hook · Webhook · Callback · Trigger</td>
+</tr>
+<tr>
+<td><strong>我自己写的代码</strong></td>
+<td>(普通函数)</td>
+<td>Hook 里挂的回调函数</td>
+</tr>
+</tbody></table><div class="callout callout-tip"><div class="callout-title"><span class="callout-icon"></span>一眼分类法</div><div class="callout-body"><p>想知道某个词属于哪类？只问两件事：<strong>谁的代码、谁先开口</strong>。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">09 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="类似词-A-程序间通信">类似词 A · 程序间通信</h2><pre class="mermaid">mindmap
+  root((API 同类))
+    SDK
+      封装库
+      工具集
+      比 API 大一圈
+    RPC
+      gRPC
+      JSON-RPC
+      MCP 底层
+    Webhook
+      HTTP 版 Hook
+      事件→POST URL
+    HTTP API 风格
+      REST
+      GraphQL
+      SOAP
+    IPC
+      本机进程间
+      管道 / Socket</pre></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">10 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="类似词-B-人机接口">类似词 B · 人机接口</h2><pre class="mermaid">mindmap
+  root((CLI 同类))
+    GUI
+      图形界面
+      鼠标驱动
+    TUI
+      终端图形
+      vim / htop
+    REPL
+      交互式 shell
+      Python / Node
+    Voice UI
+      语音交互
+      Siri / Alexa</pre></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">11 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="类似词-C-扩展机制">类似词 C · 扩展机制</h2><pre class="mermaid">mindmap
+  root((Hooks 同类))
+    Callback
+      回调函数
+      最通用叫法
+    Event Listener
+      事件监听
+      前端常用
+    Trigger
+      数据库触发器
+      自动化平台
+    Middleware
+      中间件
+      请求处理链
+    Plugin / Extension
+      插件
+      比 Hook 更成体系</pre></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">12 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="类似词-D-服务-通信架构">类似词 D · 服务 / 通信架构</h2><pre class="mermaid">mindmap
+  root((更上层))
+    Service
+      Microservice
+      被调用的功能单元
+    Daemon
+      后台常驻服务
+    Message Queue
+      Kafka
+      RabbitMQ
+      消息总线
+    Protocol
+      HTTP / WebSocket
+      MCP 本身就是协议</pre></section>
+<section class="content-slide scrollable" data-source-slug="mcp-api-hooks-cli-概念关系图解"><div class="page-badge">13 / 13 · mcp-api-hooks-cli-概念关系图解</div><div class="section-chip">— MCP-API-Hooks-CLI 概念关系图解 —</div><h2 id="一句话总结">一句话总结</h2><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>全部浓缩</div><div class="callout-body"><p><strong>API</strong> 是地基；<strong>CLI / MCP</strong> 是同一套能力面向不同"用户群体"（人 / AI）的外壳；<strong>Hooks</strong> 是把控制权反过来的特殊调用方式。其余词都是这四者的<strong>变种或组合</strong>。</p></div></div><pre class="mermaid">flowchart LR
+    A[&quot;API · 地基&quot;] --&gt; B[&quot;CLI · 给人&quot;]
+    A --&gt; C[&quot;MCP · 给 AI&quot;]
+    A -.反向.-&gt; D[&quot;Hooks · 事件回调&quot;]
+    B --&gt; E((&quot;其余词都是变种&quot;))
+    C --&gt; E
+    D --&gt; E
+
+    classDef base fill:#d4a52a,stroke:#1a3a5c,color:#1a3a5c
+    class A base</pre></section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "transitionSpeed": "default", "width": 1280, "height": 800, "margin": 0.04, "minScale": 0.2, "maxScale": 2.0, "keyboard": true, "overview": true, "touch": true});
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+    });
+    const renderMermaid = (root) => {
+      const scope = root || document;
+      const nodes = scope.querySelectorAll('pre.mermaid:not([data-processed])');
+      if (!nodes.length) return;
+      try { mermaid.run({ nodes: Array.from(nodes) }); }
+      catch (e) { console.warn('mermaid render skipped:', e); }
+    };
+    Reveal.on('ready', () => renderMermaid());
+    Reveal.on('slidechanged', e => renderMermaid(e.currentSlide));
+  }
+</script>
+</body>
+</html>
