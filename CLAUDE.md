@@ -5,8 +5,8 @@
 ## 默认写权限
 
 - ✅ 允许自由写入：`20_Members/{当前用户}/**` 下任意路径
-- ⚠️ 需要人工确认后才能写：`10_Submissions/{当前用户}/**`、`1-项目 Projects/**`
-- ❌ 默认禁止写入：`00_Team/**`、`3-资源 Resources/**`、`2-领域 Areas/**`、`4-归档 Archives/**`、`_templates/**`、其他成员的 `20_Members/{他人}/**`
+- ⚠️ 需要人工确认后才能写：`10_Submissions/{当前用户}/**`、`1-项目 Projects/{IP}/**`（除 `task/lessons` 和 `task/memory` 之外）
+- ❌ 默认禁止写入：`00_Team/**`、`3-资源 Resources/**`、`2-领域 Areas/**`、`4-归档 Archives/**`、`_templates/**`、其他成员的 `20_Members/{他人}/**`、`1-项目 Projects/{IP}/task/lessons/**`、`1-项目 Projects/{IP}/task/memory/**`（项目核心资产，必须人工 review 后由用户移入）
 
 ## 写入团队区的标准流程
 
