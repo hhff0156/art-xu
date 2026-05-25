@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队 lessons 运营 checklist（草稿）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.5/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.5/dist/theme/white.css" id="theme">
+<style>
+/* ============================================================
+   theme.css — obsidian-md-to-revealjs 演示样式覆盖
+   内联到输出 HTML 中。覆盖 reveal.js 内置主题以适配:
+   - 中文字体优先
+   - 较高内容密度(适合 SOP / checklist 类文档)
+   - Obsidian Callout / 表格 / 代码块 / Mermaid 适配
+   ============================================================ */
+
+/* ---- 全局字体 & 行高 ---- */
+.reveal {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+               "Source Han Sans CN", sans-serif;
+  font-size: 28px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: #1F2937;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal section {
+  padding: 24px 32px;
+}
+
+/* ---- 标题层级 ---- */
+.reveal h1 {
+  font-size: 1.9em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4em;
+  color: #1F2937;
+  text-transform: none;
+}
+.reveal h2 {
+  font-size: 1.45em;
+  font-weight: 700;
+  margin-bottom: 0.5em;
+  color: #4F46E5;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  border-bottom: 2px solid #E0E7FF;
+  padding-bottom: 0.2em;
+}
+.reveal h3 {
+  font-size: 1.15em;
+  font-weight: 600;
+  margin-top: 0.8em;
+  margin-bottom: 0.4em;
+  color: #374151;
+  text-transform: none;
+}
+.reveal h4 {
+  font-size: 1em;
+  font-weight: 600;
+  color: #6B7280;
+  margin-top: 0.6em;
+  margin-bottom: 0.3em;
+  text-transform: none;
+}
+
+/* ---- 段落 / 列表 ---- */
+.reveal p {
+  margin: 0.4em 0;
+  color: #374151;
+}
+.reveal ul,
+.reveal ol {
+  display: block;
+  margin: 0.4em 0 0.6em 1.2em;
+}
+.reveal li {
+  margin: 0.2em 0;
+  color: #374151;
+}
+.reveal li.task input[type="checkbox"] {
+  margin-right: 0.4em;
+  transform: translateY(1px);
+}
+
+/* ---- 强调 ---- */
+.reveal strong { color: #1F2937; font-weight: 700; }
+.reveal em { color: #4B5563; font-style: italic; }
+
+/* ---- 行内代码 / 代码块 ---- */
+.reveal code {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, "PingFang SC", monospace;
+  font-size: 0.82em;
+  background: #F3F4F6;
+  color: #DB2777;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.reveal pre {
+  width: 100%;
+  font-size: 0.7em;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-radius: 8px;
+  margin: 0.6em 0;
+  background: #1F2937;
+}
+.reveal pre code {
+  background: transparent;
+  color: #F9FAFB;
+  padding: 16px 20px;
+  display: block;
+  border-radius: 8px;
+  white-space: pre;
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+
+/* ---- 表格 ---- */
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78em;
+  margin: 0.5em 0;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.reveal th,
+.reveal td {
+  padding: 8px 12px;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid #E5E7EB;
+  vertical-align: top;
+}
+.reveal th {
+  background: #F3F4F6;
+  font-weight: 600;
+  color: #374151;
+}
+.reveal tr:last-child td { border-bottom: none; }
+
+/* ---- 引用 / Callout ---- */
+.reveal blockquote {
+  background: #F9FAFB;
+  border-left: 4px solid #9CA3AF;
+  padding: 10px 16px;
+  margin: 0.6em 0;
+  font-size: 0.95em;
+  color: #4B5563;
+  width: auto;
+  box-shadow: none;
+  font-style: normal;
+}
+.reveal blockquote p { margin: 0.2em 0; }
+
+.reveal .callout {
+  border-radius: 8px;
+  border-left: 4px solid;
+  padding: 12px 16px;
+  margin: 0.6em 0;
+  font-size: 0.9em;
+  background: #F9FAFB;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 0.3em;
+  font-size: 0.95em;
+}
+.reveal .callout-body { color: #374151; }
+.reveal .callout-body > *:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+
+.reveal .callout-note,
+.reveal .callout-info { background: #DBEAFE; border-color: #3B82F6; color: #1E3A8A; }
+.reveal .callout-note .callout-title,
+.reveal .callout-info .callout-title { color: #1E3A8A; }
+
+.reveal .callout-tip,
+.reveal .callout-hint { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+.reveal .callout-tip .callout-title,
+.reveal .callout-hint .callout-title { color: #065F46; }
+
+.reveal .callout-warning,
+.reveal .callout-caution { background: #FEF3C7; border-color: #F59E0B; color: #78350F; }
+.reveal .callout-warning .callout-title,
+.reveal .callout-caution .callout-title { color: #92400E; }
+
+.reveal .callout-important,
+.reveal .callout-danger { background: #FEE2E2; border-color: #EF4444; color: #7F1D1D; }
+.reveal .callout-important .callout-title,
+.reveal .callout-danger .callout-title { color: #991B1B; }
+
+.reveal .callout-todo { background: #EDE9FE; border-color: #7C3AED; color: #5B21B6; }
+.reveal .callout-todo .callout-title { color: #5B21B6; }
+
+.reveal .callout-quote,
+.reveal .callout-cite { background: #F9FAFB; border-color: #9CA3AF; color: #4B5563; }
+
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary { background: #F3F4F6; border-color: #6B7280; color: #374151; }
+
+/* ---- Wikilink 渲染 ---- */
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  background: #EDE9FE;
+  color: #5B21B6;
+  border-radius: 4px;
+  font-size: 0.88em;
+  text-decoration: none;
+}
+.reveal .wl:hover { background: #DDD6FE; }
+.reveal .wl-broken {
+  background: #F3F4F6;
+  color: #6B7280;
+  cursor: help;
+}
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  background: #FEF3C7;
+  color: #92400E;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+/* ---- Frontmatter 元信息表(默认隐藏在演示中) ---- */
+.reveal details.frontmatter {
+  display: none;
+}
+
+/* ---- 封面 slide ---- */
+.reveal section.slide-cover {
+  text-align: center !important;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+  color: white;
+}
+.reveal section.slide-cover h1,
+.reveal section.slide-cover h2,
+.reveal section.slide-cover p {
+  color: white;
+}
+.reveal section.slide-cover .cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 40px;
+}
+.reveal section.slide-cover .cover-title {
+  font-size: 2.4em;
+  font-weight: 700;
+  margin-bottom: 0.3em;
+  letter-spacing: -0.02em;
+  border: none;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.reveal section.slide-cover .cover-subtitle {
+  font-size: 1.15em;
+  opacity: 0.95;
+  max-width: 800px;
+  margin: 0.4em auto 1.6em;
+  line-height: 1.6;
+}
+.reveal section.slide-cover .cover-meta {
+  font-size: 0.85em;
+  opacity: 0.88;
+  padding-top: 1em;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  display: inline-block;
+}
+.reveal section.slide-cover .cover-sep {
+  margin: 0 8px;
+  opacity: 0.6;
+}
+
+/* ---- 内容 slide ---- */
+.reveal section.slide-content {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section.slide-content::-webkit-scrollbar {
+  width: 6px;
+}
+.reveal section.slide-content::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 3px;
+}
+
+/* ---- 水平线 ---- */
+.reveal hr {
+  border: none;
+  border-top: 1px solid #E5E7EB;
+  margin: 1em 0;
+}
+
+/* ---- Mermaid 图 ---- */
+.reveal pre.mermaid {
+  background: white;
+  padding: 16px;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  text-align: center;
+  font-size: 14px;
+  white-space: normal;
+  overflow: visible;
+  margin: 0.6em auto;
+  max-width: 100%;
+}
+.reveal pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---- 进度条 & slide 编号 ---- */
+.reveal .progress {
+  color: #7C3AED;
+  height: 4px;
+}
+.reveal .slide-number {
+  font-size: 0.7em;
+  color: #6B7280;
+  background: rgba(255,255,255,0.85);
+  padding: 4px 10px;
+  border-radius: 12px;
+  right: 16px;
+  bottom: 16px;
+}
+
+/* ---- 控制按钮 ---- */
+.reveal .controls {
+  color: #6366f1;
+}
+
+/* ---- 打印 PDF 优化 ---- */
+@media print {
+  .reveal section { padding: 32px 40px; }
+  .reveal section.slide-cover {
+    background: #6366f1 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .reveal pre.mermaid { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* ---- 自适应小屏 ---- */
+@media (max-width: 768px) {
+  .reveal { font-size: 22px; }
+  .reveal section { padding: 18px 20px; }
+  .reveal h1 { font-size: 1.6em; }
+  .reveal h2 { font-size: 1.25em; }
+}
+
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<section class="slide-cover" data-background-gradient="linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%)"><div class="cover"><h1 class="cover-title">团队 lessons 运营 checklist（草稿）</h1><div class="cover-meta"><span class="cover-author">marx</span><span class="cover-sep">·</span><span class="cover-date">2026-05-25</span></div></div></section>
+<section class="slide-content"><h2 id="0-这份文档解决什么">0. 这份文档解决什么</h2>
+<p>现有 SOP 覆盖的是<strong>提交方</strong>视角：</p>
+<table class="md-table">
+<thead><tr>
+<th>文档</th>
+<th>视角</th>
+<th>主体动作</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="wl wl-broken" title="Lessons 评审 SOP">Lessons 评审 SOP</span></td>
+<td>成员 + lead</td>
+<td>提名 / 评审 / 裁决</td>
+<td>已上线</td>
+</tr>
+<tr>
+<td><span class="wl wl-broken" title="方法论评审 SOP-草稿">方法论评审 SOP-草稿</span></td>
+<td>成员 + lead</td>
+<td>提名 / 评审 / 裁决</td>
+<td>草稿</td>
+</tr>
+<tr>
+<td><span class="wl wl-broken" title="通用板块上传提交 SOP-草稿">通用板块上传提交 SOP-草稿</span></td>
+<td>成员</td>
+<td>草稿 / 自检 / 搬运</td>
+<td>草稿</td>
+</tr>
+</tbody></table>
+<p><strong>本文档补的是接收/分发方视角</strong>——团队 lead 在收到提报后，<strong>怎么有效获取、批量整合、再发回团队</strong>，让通过的 lessons 真正被全员吸收，而不只是堆在 Dataview 看板里。</p>
+<p>配套：可执行的 checklist，运营动作不靠记忆。</p>
+<hr></section>
+<section class="slide-content"><h2 id="1-四步动线总览">1. 四步动线总览</h2>
+<pre><code>[提报] 成员加候选标签        →  你被动等通知 + 主动扫看板
+   ↓
+[获取] 扫 Dataview / 听群    →  确认队列长度、内容范围
+   ↓
+[整合] 按节奏批量评审         →  三选裁决：通过 / 驳回 / 延期
+   ↓
+[分发] 记录·广播·反馈·摘要    →  团队真正接收到沉淀</code></pre>
+<table class="md-table">
+<thead><tr>
+<th>步骤</th>
+<th>谁主导</th>
+<th>触发条件</th>
+<th>平均耗时</th>
+</tr></thead><tbody>
+<tr>
+<td>1. 提报</td>
+<td>成员</td>
+<td>写完 lesson / 方法论 / 内容</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2. 获取</td>
+<td>lead</td>
+<td>评审周期到 / 群里@</td>
+<td>&lt; 2 分钟</td>
+</tr>
+<tr>
+<td>3. 整合</td>
+<td>lead + 评审组</td>
+<td>评审仪式时间</td>
+<td>15–60 分钟</td>
+</tr>
+<tr>
+<td>4. 分发</td>
+<td>lead</td>
+<td>整合刚结束</td>
+<td>10 分钟</td>
+</tr>
+</tbody></table>
+<hr></section>
+<section class="slide-content"><h2 id="2-步骤-1-提报-成员侧-你不主动做">2. 步骤 1 · 提报（成员侧 — 你不主动做）</h2>
+<p>虽然这一步是成员的活，但你要<strong>显式约定一套"提报言语"</strong>，否则成员会用各种方式找你（截图、口头说、贴目录路径），分散你的注意力。</p>
+<h3 id="2-1-提报言语约定">2.1 提报言语约定</h3>
+<table class="md-table">
+<thead><tr>
+<th>内容类型</th>
+<th>成员该怎么说</th>
+<th>实际触发</th>
+</tr></thead><tbody>
+<tr>
+<td>单条 lesson</td>
+<td>在自己笔记里对 Claudian 说 <code>&quot;推进评审&quot;</code></td>
+<td>tag 多 <code>candidate-team</code>，自动进看板</td>
+</tr>
+<tr>
+<td>方法论草稿</td>
+<td>同上，说 <code>&quot;提名方法论&quot;</code></td>
+<td>tag 多 <code>candidate-methodology</code></td>
+</tr>
+<tr>
+<td>其他（卡片 / 设定 / SOP 类）</td>
+<td>在团队频道贴草稿 wikilink，@你</td>
+<td>你看到消息</td>
+</tr>
+<tr>
+<td>急件</td>
+<td>在团队频道用 <code>[紧急]</code> 前缀 + 贴 wikilink</td>
+<td>你 24 小时内响应</td>
+</tr>
+</tbody></table>
+<h3 id="2-2-你要求成员遵守的硬性约定">2.2 你要求成员遵守的硬性约定</h3>
+<ul><li>✅ 群里<strong>只贴 wikilink</strong> <code>[[xxx]]</code>，不贴目录路径、不贴截图</li><li>✅ 草稿仍保留在 <code>20_Members/{自己}/Drafts/</code>，<strong>不要自己搬到目标位置</strong></li><li>❌ 不私聊提报（避免你信息散落）</li><li>❌ 不在评审外私下要求晋升</li></ul>
+<blockquote><p>把这一段单独抽出来贴在 <span class="wl wl-broken" title="00_Team/Onboarding/如何加入团队">00_Team/Onboarding/如何加入团队</span> 末尾，新成员上线时就读到。</p></blockquote>
+<hr></section>
+<section class="slide-content"><h2 id="3-步骤-2-获取-你拉-不是-AI-推">3. 步骤 2 · 获取（你拉，不是 AI 推）</h2>
+<p>三个入口，按强度排序：</p>
+<h3 id="3-1-看板入口-主">3.1 看板入口（主）</h3>
+<p>打开 <span class="wl wl-broken" title="00_Team/Lessons/_Index.md">00_Team/Lessons/_Index.md</span>，滚到"待评审是否晋升到团队层"区块。Dataview 自动列出所有 <code>#lesson + #candidate-team</code> 的笔记。</p>
+<p><strong>关注字段</strong>：作者、源项目、阶段、类型、最后更新时间。</p>
+<h3 id="3-2-指令入口-次">3.2 指令入口（次）</h3>
+<p>对 Claudian 说任一句：</p>
+<ul><li><code>列出待评审 lessons</code></li><li><code>show me the candidate queue</code></li><li><code>当前评审队列里有哪些 lesson</code></li></ul>
+<p>Claudian 会扫全 vault，按 mtime 倒序列出。<strong>适合移动端或离开看板时快速看一眼</strong>。</p>
+<h3 id="3-3-频道入口-辅">3.3 频道入口（辅）</h3>
+<p>成员在团队频道 @你的提报消息。<strong>当周收到的所有 wikilink 收到当周"运营便签"里</strong>（建议放在 <code>20_Members/marx/Memory/lessons 运营便签-YYYY-WW.md</code>），评审前 5 分钟过一遍。</p>
+<h3 id="3-4-获取节奏">3.4 获取节奏</h3>
+<table class="md-table">
+<thead><tr>
+<th>内容类型</th>
+<th>频率</th>
+<th>固定时间</th>
+</tr></thead><tbody>
+<tr>
+<td>Lesson</td>
+<td>每 2 天</td>
+<td>待团队拍板（建议 周一/三/五 16:00）</td>
+</tr>
+<tr>
+<td>方法论</td>
+<td>每周</td>
+<td>待团队拍板（建议 周五 16:00–17:00）</td>
+</tr>
+<tr>
+<td>其他（通用提交）</td>
+<td>滚动响应</td>
+<td>不固定，群里看到就处理</td>
+</tr>
+</tbody></table>
+<hr></section>
+<section class="slide-content"><h2 id="4-步骤-3-整合-裁决">4. 步骤 3 · 整合（裁决）</h2>
+<p>按队列长度分档：</p>
+<table class="md-table">
+<thead><tr>
+<th>队列长度</th>
+<th>处理方式</th>
+<th>时长上限</th>
+<th>评审组到场要求</th>
+</tr></thead><tbody>
+<tr>
+<td>1–3 条 lesson</td>
+<td>当场通读，直接裁决</td>
+<td>15 分钟</td>
+<td>可选</td>
+</tr>
+<tr>
+<td>4+ 条 lesson</td>
+<td>走仪式，逐条过三维</td>
+<td>30 分钟</td>
+<td>至少 1 phase lead</td>
+</tr>
+<tr>
+<td>任意条方法论</td>
+<td><strong>必走仪式</strong>，4 维评审，作者答辩</td>
+<td>60 分钟</td>
+<td>必到（lead + 作者 + IP owner + phase leads）</td>
+</tr>
+</tbody></table>
+<h3 id="4-1-三种裁决-对应指令">4.1 三种裁决 + 对应指令</h3>
+<table class="md-table">
+<thead><tr>
+<th>裁决</th>
+<th>对 Claudian 说</th>
+<th>Claudian 做什么</th>
+<th>你额外做什么</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>通过</strong></td>
+<td><code>把 [[标题]] 晋升到团队层</code></td>
+<td>改 frontmatter：scope→team / 去 candidate-team / 加 team-lesson</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>驳回</strong></td>
+<td><code>驳回 [[标题]]</code></td>
+<td>去掉 candidate-team，scope 保持 project</td>
+<td><strong>手写</strong>评审意见追加到笔记末尾</td>
+</tr>
+<tr>
+<td><strong>延期</strong></td>
+<td>不下指令</td>
+<td>标签保留，下次继续</td>
+<td>在便签里记一笔，下次优先过</td>
+</tr>
+</tbody></table>
+<blockquote><p>⚠️ "评审意见" SOP 明令禁止 AI 代笔，必须人手写。Claudian 会拒绝代写。</p></blockquote>
+<h3 id="4-2-整合环节硬性提示">4.2 整合环节硬性提示</h3>
+<ul><li>同一次评审通过 ≤ 5 条 lesson（CLAUDE.md 硬性指令，团队区单次写 ≤ 5）</li><li>方法论的"评审"和"搬运"分离：Claudian 只改 frontmatter，<strong>搬运你自己在 Obsidian 用 Move file 操作</strong></li><li>任何 lesson 在队列里超过 6 天（3 个周期）→ 下次评审<strong>强制优先过</strong></li></ul>
+<hr></section>
+<section class="slide-content"><h2 id="5-步骤-4-分发回团队-核心动作-ABCD">5. 步骤 4 · 分发回团队（核心动作 ABCD）</h2>
+<p>裁决完成后，4 个动作把结果"推"回团队，让通过的 lessons 真正被读到。</p>
+<h3 id="5-A-评审记录-每次评审后立即-30-秒">5.A · 评审记录（每次评审后立即 · 30 秒）</h3>
+<p><strong>目标</strong>：留下评审节奏的痕迹，方便回溯。</p>
+<p><strong>位置</strong>：<span class="wl wl-broken" title="00_Team/Lessons/_Index.md">00_Team/Lessons/_Index.md</span> 顶部追加一行。</p>
+<p><strong>格式</strong>：</p>
+<pre><code>- YYYY-MM-DD 评审：N 条入队，M 条通过，P 条驳回，Q 条延期</code></pre>
+<p><strong>checklist</strong>：</p>
+<ul><li class="task"><input type="checkbox" disabled> 日期格式 <code>YYYY-MM-DD</code>，不要写"今天"</li><li class="task"><input type="checkbox" disabled> 数字加总等于 N（M+P+Q=N，避免漏算）</li><li class="task"><input type="checkbox" disabled> 若 M ≥ 1，下方紧跟通过项的 wikilink（方便点开看）</li></ul>
+<hr>
+<h3 id="5-B-通过项广播-评审后-10-分钟内-3-分钟">5.B · 通过项广播（评审后 10 分钟内 · 3 分钟）</h3>
+<p><strong>目标</strong>：让没参与评审的成员<strong>主动知道</strong>这一期通过了什么。</p>
+<p><strong>位置</strong>：团队频道。</p>
+<p><strong>格式</strong>（建议复制粘贴模板）：</p>
+<pre><code>[评审结果 · YYYY-MM-DD]
+本期通过 M 条：
+- [[xxx]] · 作者 @TA · 源项目 IDB
+- [[yyy]] · 作者 @TA · 源项目 Mnemosyne
+
+驳回 P 条：
+- [[zzz]]（原因见笔记末尾&quot;评审意见&quot;小节）
+
+延期 Q 条：
+- [[www]]（下次评审优先过）
+
+完整队列见 [[00_Team/Lessons/_Index.md]]</code></pre>
+<p><strong>checklist</strong>：</p>
+<ul><li class="task"><input type="checkbox" disabled> 用 wikilink 而非纯文本，方便点开</li><li class="task"><input type="checkbox" disabled> @ 作者（成员 IM ID），让 TA 收到通知</li><li class="task"><input type="checkbox" disabled> 驳回项<strong>不要在群里展开理由</strong>——理由在笔记末尾，避免公开点评伤人</li><li class="task"><input type="checkbox" disabled> 评审当天发，不要隔夜（衰减太快）</li></ul>
+<hr>
+<h3 id="5-C-驳回反馈-评审现场写完-5-分钟-条">5.C · 驳回反馈（评审现场写完 · 5 分钟/条）</h3>
+<p><strong>目标</strong>：让被驳回的作者知道<strong>改什么才能再来</strong>，避免反复提名。</p>
+<p><strong>位置</strong>：被驳回 lesson / 方法论笔记<strong>正文末尾</strong>新增 <code>## 评审意见</code> 小节。</p>
+<p><strong>格式</strong>（手写，AI 不代笔）：</p>
+<pre><code class="lang-markdown"></code></pre></section>
+<section class="slide-content"><h2 id="评审意见">评审意见</h2>
+<ul><li>评审日期：YYYY-MM-DD</li><li>评审人：marx（+ 当期其他到场评审人列名）</li><li>不通过维度：通用性 / 可操作性 / 非冗余 / 可证伪（圈出来不过的）</li><li>具体反馈：</li><li>[一段话讲清楚不通过的具体表现，例如"这条只在充电宝故事用过一次，跨 IP 复用未验证"]</li><li>改进建议：</li><li>[如果作者想再次提名，需要补什么。例如"补 2 个不同 IP 的实操案例"]</li><li>重新提名最早日期：YYYY-MM-DD（lesson 立即可以，方法论建议 7 天后）</li></ul>
+<pre><code>
+**checklist**：
+
+- [ ] 评审仪式现场就写完，不要&quot;我回去整理一下再发&quot;
+- [ ] 至少 3 句话，**不能只写&quot;不够通用&quot;**这种结论性反馈
+- [ ] 写完通知作者：群里 @TA 一句&quot;你的 [[xxx]] 评审意见已贴在笔记末尾&quot;
+
+---
+
+### 5.D · 月度 Digest（每月最后一周 · 60–90 分钟）
+
+**目标**：把碎片化通过的 lessons **二次加工成可读摘要**，让团队真正吸收。Dataview 列表大家不会主动看，月度 Digest 会被读。
+
+**位置**：
+
+1. 起草：`20_Members/marx/Drafts/团队 lessons 月度精选-YYYY-MM-草稿.md`
+2. review 后用 Move file 搬到：`00_Team/Lessons/月度精选/YYYY-MM.md`
+
+**Digest 必含 4 节**：
+</code></pre>
+<hr>
+<p>type: monthly-digest month: YYYY-MM curator: marx tags: [lessons, monthly-digest]</p>
+<hr>
+<h1 id="YYYY-年-M-月-团队-lessons-精选">YYYY 年 M 月 · 团队 lessons 精选</h1></section>
+<section class="slide-content"><h2 id="本月概览">本月概览</h2>
+<ul><li>评审 N 次，通过 M 条</li><li>来自 X 个项目、Y 位作者</li><li>主题分布：pre-production K1 / production K2 / post K3</li></ul></section>
+<section class="slide-content"><h2 id="本月-Top-3-lead-主观挑选">本月 Top 3（lead 主观挑选）</h2>
+<h3 id="1-xxx-一句话总结">1. <span class="wl wl-broken" title="xxx">xxx</span> · 一句话总结</h3>
+<blockquote><p>摘录正文 1–2 句关键论断</p></blockquote>
+<ul><li>为什么挑它：[lead 视角的价值判断]</li><li>推荐谁读：[编剧 / 导演 / 后期]</li></ul>
+<p>（重复 3 次）</p></section>
+<section class="slide-content"><h2 id="本月全部通过项">本月全部通过项</h2>
+<p>[Dataview 自动列出 month-matching 的 team-lesson]</p></section>
+<section class="slide-content"><h2 id="下月看点">下月看点</h2>
+<ul><li>[将晋升的候选条目]</li><li>[积压超过 2 周仍未裁决的，给作者改进建议]</li></ul>
+<pre><code>
+**checklist**：
+
+- [ ] 每月最后一周写完，最迟次月 3 日发
+- [ ] Top 3 主观挑选，**不是&quot;打分最高的 3 条&quot;**——挑跨度大、案例好读、对新人有用的
+- [ ] 发出后在团队频道置顶 1 周
+- [ ] 把 Top 3 同步到 Onboarding 文档作为新成员推荐阅读
+
+---</code></pre></section>
+<section class="slide-content"><h2 id="6-运营-checklist-速查-每次评审-60-秒过一遍">6. 运营 checklist 速查（每次评审 60 秒过一遍）</h2>
+<p>打印这一节贴在工位 / 钉在 Obsidian Pin 笔记。</p>
+<h3 id="6-1-评审前">6.1 评审前</h3>
+<ul><li class="task"><input type="checkbox" disabled> 打开 <span class="wl wl-broken" title="00_Team/Lessons/_Index.md">00_Team/Lessons/_Index.md</span> "待评审"区</li><li class="task"><input type="checkbox" disabled> 估算队列长度（决定 15 / 30 / 60 分钟档）</li><li class="task"><input type="checkbox" disabled> 看是否有积压 ≥ 6 天的（强制优先）</li><li class="task"><input type="checkbox" disabled> 评审组人到齐了吗（lesson 可选 / 方法论必到）</li></ul>
+<h3 id="6-2-评审中">6.2 评审中</h3>
+<ul><li class="task"><input type="checkbox" disabled> 每条按维度过（lesson 3 维 / 方法论 4 维）</li><li class="task"><input type="checkbox" disabled> 通过 / 驳回 / 延期 三选一</li><li class="task"><input type="checkbox" disabled> 通过的：对 Claudian 说 <code>把 [[xxx]] 晋升到团队层</code></li><li class="task"><input type="checkbox" disabled> 驳回的：当场写"评审意见"小节（<strong>不要 AI 代笔</strong>）</li><li class="task"><input type="checkbox" disabled> 通过条数 ≤ 5（超了拆批次）</li></ul>
+<h3 id="6-3-评审后-10-分钟-分发-ABC">6.3 评审后 10 分钟（分发 ABC）</h3>
+<ul><li class="task"><input type="checkbox" disabled> 5.A 在 _Index 顶部追加评审记录行</li><li class="task"><input type="checkbox" disabled> 5.B 在团队频道发广播</li><li class="task"><input type="checkbox" disabled> 5.C 给驳回作者发通知</li></ul>
+<h3 id="6-4-每月最后一周-分发-D">6.4 每月最后一周（分发 D）</h3>
+<ul><li class="task"><input type="checkbox" disabled> 5.D 起草月度 Digest 草稿</li><li class="task"><input type="checkbox" disabled> review → Move file 入库</li><li class="task"><input type="checkbox" disabled> 团队频道置顶</li><li class="task"><input type="checkbox" disabled> Top 3 同步到 Onboarding</li></ul>
+<hr></section>
+<section class="slide-content"><h2 id="7-异常处理">7. 异常处理</h2>
+<h3 id="7-1-队列长期积压">7.1 队列长期积压</h3>
+<ul><li>单条 lesson 在队列 ≥ 6 天 → 下次评审强制优先过</li><li>单条方法论在队列 ≥ 4 周 → lead 单独召集临时评审</li><li>整个队列 ≥ 10 条 → 临时加开一次评审</li></ul>
+<h3 id="7-2-评审组缺席">7.2 评审组缺席</h3>
+<ul><li>lesson 缺 lead → 整次跳过，标签保留</li><li>方法论缺作者 → 该条延期，其他正常评审</li><li>频繁缺席同一角色 → 团队内部对齐补人</li></ul>
+<h3 id="7-3-紧急通道">7.3 紧急通道</h3>
+<p>仅用于"修复正在污染下游的错误方法/lesson"。</p>
+<ul><li>提名时 tags 加 <code>urgent-review</code></li><li>24 小时内召集临时评审</li><li>通过后在 frontmatter 标 <code>urgency_reason</code></li><li><strong>不能用来抢节奏</strong></li></ul>
+<h3 id="7-4-回滚已通过项">7.4 回滚已通过项</h3>
+<p>若某条已晋升的 lesson / 方法论被发现错误：</p>
+<ol><li>对 Claudian 说 <code>撤销晋升 [[xxx]]</code>（待该指令上线，目前手动操作）</li><li>在笔记末尾追加 <code>## 撤销记录</code>，说明撤销原因</li><li>团队频道发"撤销公告"</li><li>若已被引用 → 排查反向链接，通知相关作者</li></ol>
+<hr></section>
+<section class="slide-content"><h2 id="8-与其他-SOP-的关系">8. 与其他 SOP 的关系</h2>
+<pre><code>                        [团队成员视角]
+                              ↓
+            ┌─────────────────────────────────┐
+            ↓                  ↓               ↓
+    Lessons 评审 SOP   方法论评审 SOP   通用提交 SOP
+        （提名）          （提名）         （提交）
+            ↓                  ↓               ↓
+            └─────────────────────────────────┘
+                              ↓
+                       [团队 lead 视角]
+                              ↓
+                  【本文档 · 运营 checklist】
+                              ↓
+             记录 / 广播 / 反馈 / 月度 Digest
+                              ↓
+                       回到团队成员手中</code></pre>
+<p>本文档与现有 SOP 是"提交侧 + 接收侧 = 完整闭环"的关系。任何 SOP 升级后，需要 cross-check 本文档对应章节是否需要同步。</p>
+<hr></section>
+<section class="slide-content"><h2 id="9-修订记录">9. 修订记录</h2>
+<table class="md-table">
+<thead><tr>
+<th>日期</th>
+<th>修订人</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-05-25</td>
+<td>marx（草稿）</td>
+<td>初稿，补"团队 lead 视角"运营 SOP，与现有提交侧 SOP 互补</td>
+</tr>
+</tbody></table>
+<hr>
+<div class="callout callout-todo"><div class="callout-title"><span class="callout-icon"></span>review 待办</div><div class="callout-body"><ul><li class="task"><input type="checkbox" disabled> 团队 lead 确认 5.B 广播模板是否需要简化</li><li class="task"><input type="checkbox" disabled> 拍板"评审固定时间"（lesson 每 2 天 / 方法论每周）</li><li class="task"><input type="checkbox" disabled> 拍板 5.D 月度 Digest 的 "Top 3" 挑选标准</li><li class="task"><input type="checkbox" disabled> 决定 7.4 回滚指令是否上线（目前 Claudian 没有此指令）</li><li class="task"><input type="checkbox" disabled> review 通过后用 Move file 搬到 <code>00_Team/Guidelines/团队 lessons 运营 checklist.md</code></li></ul></div></div></section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.5/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  Reveal.initialize({"hash": true, "slideNumber": "c/t", "transition": "slide", "controls": true, "progress": true, "center": false, "width": 1280, "height": 800, "margin": 0.06, "minScale": 0.2, "maxScale": 2.0});
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+      sequence: { useMaxWidth: true },
+      gantt: { useMaxWidth: true, fontSize: 12 },
+      mindmap: { useMaxWidth: true }
+    });
+
+    const renderMermaid = () => {
+      const pending = document.querySelectorAll('.reveal pre.mermaid:not([data-processed])');
+      if (!pending.length) return;
+      mermaid.run({ nodes: Array.from(pending) })
+        .catch(e => console.warn('mermaid render error:', e));
+    };
+    Reveal.on('ready', renderMermaid);
+    Reveal.on('slidechanged', renderMermaid);
+  }
+</script>
+</body>
+</html>

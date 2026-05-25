@@ -218,7 +218,31 @@ Canon 在不同 IP 下可能有不同物理位置（模式 A：`{IP}/canon/`；�
 
 ---
 
-## 5. 备忘
+## 5. 工具偏好（本 vault 制作 HTML / 演示文稿）
+
+任何在本 vault 内"做 HTML"的需求,**先判断目的是演示还是阅读,然后走对应的 Python skill,不允许手写 HTML**。
+
+| 需求场景 | 走哪个 skill | 输出文件后缀 |
+|---|---|---|
+| **演示用 HTML / 给团队展示 / 投屏 / 幻灯片** | `~/.claude/skills/obsidian-md-to-revealjs/convert.py` | `*.reveal.js.html` |
+| 阅读 / 打印 / 邮件分享用的静态网页 | `~/.claude/skills/obsidian-md-to-html/convert.py` | `*.html` |
+
+**硬性约定**:
+
+1. 演示类 HTML 文件名**必须**以 `.reveal.js.html` 结尾,普通静态 HTML 用 `.html`,便于一眼区分
+2. 两个 skill 都是零外部依赖(Python 3 标准库 + jsdelivr CDN),可在 vault 内任何位置执行
+3. `obsidian-md-to-revealjs` 依赖 `obsidian-md-to-html` 的 parser(改 parser 两边都受益),不要复制粘贴 parser 代码
+4. **不要直接 Write 一份手写 HTML**,即便用户只是"想要个 HTML"——先确认目的、再选 skill、再跑 skill
+5. 输出位置遵守 §0 写权限:落到 `00_Team/`、`3-资源 Resources/` 等"默认禁止"区,**必须先向用户确认**
+
+**触发关键词**:
+
+- 演示类(走 revealjs):"演示文稿" / "幻灯片" / "slide deck" / "给团队展示" / "投屏" / "reveal.js" / "演讲用"
+- 阅读类(走 html):"转 html" / "导出 HTML" / "可分享网页" / "可打印版本" / "做个小站"
+
+---
+
+## 6. 备忘
 
 - 本文件本身也是一份「领域」级长期文件,任何修改请遵循 §2.2 的确认流程。
 - 若发现本文件中的规则与 Obsidian 默认行为或某个插件冲突,先告知我,不要擅自调整。
