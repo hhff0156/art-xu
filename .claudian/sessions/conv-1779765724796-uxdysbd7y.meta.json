@@ -4,8 +4,8 @@
   "title": "查询Zara Zhang飞书与OpenClaw集成方案",
   "titleGenerationStatus": "success",
   "createdAt": 1779765724797,
-  "updatedAt": 1779767089487,
-  "lastResponseAt": 1779767089487,
+  "updatedAt": 1779769101760,
+  "lastResponseAt": 1779769101760,
   "sessionId": "c3095c52-6b18-41ce-86f0-78b4c22bd5eb",
   "providerState": {
     "providerSessionId": "c3095c52-6b18-41ce-86f0-78b4c22bd5eb"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 280,
-    "cacheReadInputTokens": 144124,
+    "cacheCreationInputTokens": 111,
+    "cacheReadInputTokens": 221468,
     "contextWindow": 1000000,
-    "contextTokens": 144405,
-    "percentage": 14,
+    "contextTokens": 221580,
+    "percentage": 22,
     "contextWindowIsAuthoritative": true
   }
 }

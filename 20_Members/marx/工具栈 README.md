@@ -8,7 +8,7 @@ tags:
   - hermes
   - 决策锚点
 created: 2026-05-25
-updated: 2026-05-25
+updated: 2026-05-26
 aliases:
   - AI 工具栈 README
   - 工具栈
@@ -25,8 +25,8 @@ aliases:
 | 我的位置 | 工具 | 我的角色 | 类比 |
 |---|---|---|---|
 | ✅ 已有(每天用) | **Claude Code**(Claudian 在 Obsidian 里跑) | 结对编程 / 改 vault / 实时对话 | 白天结对工程师 |
-| ⏳ 待补 | **OpenClaw** | 让 AI 出现在 IM(微信 / 飞书 / Telegram) | 标准化员工,管"生活" |
-| ⏳ 待补 | **Hermes** | 24/7 后台跑,跨会话记忆,自改进 | 夜班团队 |
+| ✅ 已装(本机 launchd · 2026-05-26) | **OpenClaw**(`ai.openclaw.gateway`) | 让 AI 出现在飞书 IM(已收紧到只 marx 触发) | 标准化员工,管"生活" |
+| ✅ 已装(本机 launchd · 2026-05-26) | **Hermes** 🌙(`ai.hermes.gateway`) | 24/7 后台守夜,cron 调度,跨会话记忆 | 夜班团队 |
 
 > 三者关系详见 [[Claude-Code_vs_OpenClaw_vs_Hermes]] 与 [[20_Members/marx/attachments/三工具协作-20260525.excalidraw|三工具协作图]]。
 
@@ -39,10 +39,10 @@ aliases:
 | 把桌面/Downloads 文件归入 vault | Claude Code | 多文件 + PARA 判断,要看我点头 |
 | 笔记 → reveal.js 演示 | Claude Code | 已有 obsidian-md-to-revealjs skill |
 | 概念关系图解释(MCP/API/CLI) | Claude Code | 解释 + 画图,实时迭代 |
-| 临时在飞书叫一下 AI 查个东西 | **OpenClaw**(未来) | 不想打开终端,IM 即时 |
-| 让 AI 在飞书帮我整理消息 / 待办 | **OpenClaw**(未来) | 渠道原生,SOUL.md 可审计 |
-| 凌晨 4 点跑代码审查 / 追新闻 | **Hermes**(未来) | 24/7 + 自改进,我不在场 |
-| 让 AI 持续跟踪 follow builders | **Hermes**(未来) | 长期积累 + 跨会话记忆 |
+| 临时在飞书叫一下 AI 查个东西 | **OpenClaw** ✅ | 不想打开终端,IM 即时 |
+| 让 AI 在飞书帮我整理消息 / 待办 | **OpenClaw** ✅ | 渠道原生,SOUL.md 可审计 |
+| 凌晨 4 点跑代码审查 / 追新闻 | **Hermes** ✅ | 24/7 + 跨会话记忆,我不在场(已设 daily-memory-distill cron) |
+| 让 AI 持续跟踪 follow builders | **Hermes** ✅(可设 blogwatcher skill + cron) | 长期积累 + 跨会话记忆 |
 | 跨 IP 方法论沉淀(每周一次) | **Hermes + Claude Code** | Hermes 持续读 + 提炼,Claude Code 写终稿 |
 
 ## Skill 是马鞍(三工具共用)
@@ -56,26 +56,32 @@ aliases:
 
 ## 部署里程碑
 
-### 阶段 0(本周,已开始) · 沉淀 Skill
-- [ ] 选出 2-3 个高频 Skill,按 agentskills.io 标准写到 `~/.claude/skills/`
-- [ ] 参考:[[20_Members/marx/Drafts/Skill 候选清单-20260525]] 推荐"第一批"
+### 阶段 0 · 沉淀 Skill(✅ 走通)
+- [x] 选出 2-3 个高频 Skill,按 agentskills.io 标准写到 `~/.claude/skills/`(已有 24 个)
+- [x] 参考:[[20_Members/marx/Drafts/Skill 候选清单-20260525]] 第一批已迁(mermaid / canvas / excalidraw / md-to-html / md-to-revealjs)
 
-### 阶段 1(下周) · 装 OpenClaw,接 Telegram
-- [ ] 走 [[20_Members/marx/Drafts/OpenClaw 部署 checklist-20260525]]
-- [ ] 写第一份 SOUL.md(明确"vault 只读")
-- [ ] 接 Telegram + 开 `allowFrom` 白名单
-- [ ] 设 `maxCostPerDay: 5.00` + Fallback 链
+### 阶段 1 · 装 OpenClaw + IM channel(✅ 完工 · 2026-05-26)
+- [x] 走 [[20_Members/marx/Drafts/OpenClaw 部署 checklist-20260525]]
+- [x] 写第一份 SOUL.md(明确"vault 只读")—— [[20_Members/marx/openclaw-workspace/SOUL.md|OpenClaw SOUL v1.0]]
+- [x] ~~接 Telegram~~ → **改接飞书** + `allowFrom` 收紧到只 marx 一人(`ou_4e1a...471d`)
+- [x] 用 apiyi 中转替代 maxCostPerDay + Fallback(一把 key 通 347 模型,不用单独配 fallback 链)
+- 终稿:[[20_Members/marx/Drafts/睡醒看-OpenClaw 部署结果-20260526]]
 
-### 阶段 2(两周后) · 部署 Hermes 到 VPS
-- [ ] 走 [[Hermes-Agent从入门到精通]] Part 3
-- [ ] 同样接 Telegram(复用渠道经验)
-- [ ] 用最小 toolset 启动:web + terminal + file + skills
-- [ ] 观察 3-5 天后的"飞轮转动"
+### 阶段 2 · 部署 Hermes(✅ 完工 · 2026-05-26)
+- [x] ~~部署到 VPS~~ → **改本机** launchd(VPS 推迟,本机够用)
+- [x] 写 [[20_Members/marx/hermes-workspace/SOUL.md|Hermes SOUL v1.0.1]](定位:后台守夜,显式不接 IM)
+- [x] 最小 toolset:核心 4 类 skill(software-development / github / autonomous-ai-agents / research)+ 按需 5 类(详见 [[20_Members/marx/hermes-workspace/skills/README.md|skills 选用清单]])
+- [x] 禁用 `note-taking.obsidian` skill(违反 SOUL §2.1)
+- [x] launchd 持久化(`ai.hermes.gateway`)
+- [x] 设第一个 cron job:`daily-memory-distill`(每天 9 点抽 memory)
+- [ ] 观察 3-5 天的"飞轮转动" —— 进行中
+- 终稿:[[20_Members/marx/Drafts/睡醒看-Hermes 部署结果-20260526]]
 
-### 阶段 3(一个月后) · 三者协作
-- [ ] 通过 openclaw-claude-code-skill 桥接
+### 阶段 3 · 三者协作(部分进行中)
+- [ ] 通过 `openclaw-claude-code-skill` 桥接(OC → CC,未装)
+- [ ] 通过 Hermes 自带 `autonomous-ai-agents/claude-code` skill 桥接(Hermes → CC,未启用)
 - [ ] 飞书发 "重构 X" → OpenClaw → Claude Code → 回执
-- [ ] Hermes 跑后台长期任务(follow builders / 跨 IP 方法论)
+- [x] Hermes 跑后台长期任务(daily-memory-distill 已设,blogwatcher / weekly-vault-log 待加)
 
 ## 关键避坑(我事后会反复忘)
 
@@ -96,13 +102,15 @@ aliases:
 
 ## 我现在最该决定的事
 
-| 决定 | 当前状态 | 下一步 |
+| 决定 | 状态 | 结果 / 下一步 |
 |---|---|---|
-| 要不要装 OpenClaw | ⏳ 想装 | 走 checklist,本机 Docker |
-| VPS 选哪家(为 Hermes) | ❓ 待定 | 阶段 2 再决定,候选 Vultr / Hetzner |
-| OpenClaw 第一个渠道 | ❓ Telegram vs 飞书 | **先 Telegram**(门槛低,白名单简单) |
-| 三个工具的 SOUL.md 怎么写 | ❓ 待规划 | 装 OpenClaw 当天起草 |
-| 本机能不能跑 Ollama 给 Hermes 兜底 | ❓ 待测(M 系列 Mac) | 装 Hermes 时实测 Gemma 4 8B |
+| 要不要装 OpenClaw | ✅ 已装 | 飞书 channel · launchd · allowlist 收紧 |
+| VPS 选哪家(为 Hermes) | ✅ 不要了 | 本机 launchd 够用,VPS 推迟到真有跨机需求时再说 |
+| OpenClaw 第一个渠道 | ✅ 飞书 | 选了飞书而不是 Telegram(企业账户 + 自建应用范围有限,反而更安全) |
+| 三个工具的 SOUL.md 怎么写 | ✅ 都写了 | Claudian 用 CLAUDE.md / OpenClaw [[20_Members/marx/openclaw-workspace/SOUL.md\|SOUL v1.0]] / Hermes [[20_Members/marx/hermes-workspace/SOUL.md\|SOUL v1.0.1]] |
+| 本机能不能跑 Ollama 给 Hermes 兜底 | ❌ 没必要 | apiyi 一把 key 通 347 模型,本地兜底不再是 P0 |
+| **新增**:是否装 OC ↔ CC 桥接 skill | ⏳ 未装 | 先观察 1 周再说(阶段 3) |
+| **新增**:是否装 Hermes → CC 桥接(autonomous-ai-agents/claude-code) | ⏳ 已有但未启用 | 想让 Hermes 把 vault 写盘任务转给 Claudian 时再启 |
 
 ## 关联资料(vault 内)
 
@@ -122,6 +130,10 @@ aliases:
 ### 个人配套笔记
 - [[20_Members/marx/Drafts/Skill 候选清单-20260525]]
 - [[20_Members/marx/Drafts/OpenClaw 部署 checklist-20260525]]
+- [[20_Members/marx/Drafts/Hermes-Agent-安装报告-20260526]]
+- [[20_Members/marx/Drafts/睡醒看-OpenClaw 部署结果-20260526]]
+- [[20_Members/marx/Drafts/睡醒看-Hermes 部署结果-20260526]]
+- [[20_Members/marx/openclaw-workspace/README]] · [[20_Members/marx/hermes-workspace/README]]
 - [[MCP-API-Hooks-CLI 概念关系图解]]
 
 ## 更新日志
@@ -129,3 +141,4 @@ aliases:
 | 日期 | 改动 |
 |---|---|
 | 2026-05-25 | 初稿:决策矩阵 + 部署里程碑 + 避坑清单(基于和 Claudian 的全局梳理对话) |
+| 2026-05-26 | **OpenClaw + Hermes 双双完工**:阶段 1 + 2 勾打上 · 决策表全部落定(飞书替 Telegram,本机替 VPS,apiyi 替 Ollama) · 阶段 3 桥接 skill 留作下周观察后再决定 |
