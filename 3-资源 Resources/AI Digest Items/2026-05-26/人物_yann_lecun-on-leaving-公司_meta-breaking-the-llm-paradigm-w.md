@@ -17,6 +17,7 @@ products:
 models: []
 concepts:
   - 概念_JEPA
+  - 概念_Fine-tuning
 tags:
   - ai-content-item
   - ai-source/podcast

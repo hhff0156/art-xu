@@ -14,6 +14,7 @@ models:
   - 模型_Qwen3.5-397B
 concepts:
   - 概念_RAG
+  - 概念_Fine-tuning
 tags:
   - ai-content-item
   - ai-source/x

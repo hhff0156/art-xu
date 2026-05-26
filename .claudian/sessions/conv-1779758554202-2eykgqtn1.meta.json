@@ -1,0 +1,24 @@
+{
+  "id": "conv-1779758554202-2eykgqtn1",
+  "providerId": "claude",
+  "title": "Fine-tune知识点入库整合微调笔记",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779758554202,
+  "updatedAt": 1779759747310,
+  "lastResponseAt": 1779759370338,
+  "sessionId": "1cebed9e-aa2e-471b-9cd7-bd4c67d8feff",
+  "providerState": {
+    "providerSessionId": "1cebed9e-aa2e-471b-9cd7-bd4c67d8feff"
+  },
+  "currentNote": "3-资源 Resources/AI Digest/2026-05-26 AI Builders Digest.md",
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 540,
+    "cacheReadInputTokens": 56083,
+    "contextWindow": 1000000,
+    "contextTokens": 56624,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

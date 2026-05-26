@@ -13,23 +13,13 @@ related:
   - "[[20_Members/marx/工具栈 README]]"
   - "[[20_Members/marx/Drafts/OpenClaw 部署 checklist-20260525]]"
   - "[[20_Members/marx/Drafts/三工具协作-20260525.excalidraw]]"
-status: 全链路打通可用 · feishu 已锁定待你给 open_id
+status: 全链路打通可用 · feishu 已解锁到 marx 本人
 ---
 
 # Hermes Agent 安装报告（含 OpenClaw 模型升级 + 飞书安全收紧）
 
-> [!warning] 醒来必读：飞书 channel 现在是「全锁」状态
-> 为防你睡着时被任何人触发烧 token，我把飞书 dm/group 都设成 `allowlist` + 占位符 `__PENDING_OWNER_OPEN_ID__`。**现在没人能让 bot 响应**（包括你自己）。
->
-> **解锁只需一行**：把你的飞书 open_id（`ou_xxxxxxxxxxxxxxxx` 这种格式）告诉我，我把占位替换掉就好；或者你自己跑：
-> ```bash
-> OID="ou_你的真ID"
-> openclaw config set channels.feishu.allowFrom "[\"$OID\"]"
-> openclaw config set channels.feishu.groupAllowFrom "[\"$OID\"]"
-> launchctl kickstart -k "gui/$UID/ai.openclaw.gateway"   # 不需要重新 bootstrap
-> ```
->
-> 详见末尾「§12 飞书安全收紧记录」。
+> [!success] 飞书 channel 当前状态
+> 已收紧到 `allowlist` + 你本人的 open_id（`ou_4e1a...471d`）。**只有你能触发 bot**，其他人消息一律 policy 拒掉。详见末尾「§12 飞书安全收紧记录」。
 
 > [!success] 一句话总结
 > **Hermes Agent v0.14.0 + OpenClaw 2026.5.19 全部跑通**，两者都走 apiyi 中转、默认模型 `claude-sonnet-4-6`，tool calling 已实测能调真 shell（不是编造）。打开终端直接 `hermes` 就能聊；`openclaw agent --agent main -m "..."` 也能调。**没有任何 key 写入 vault**——所有 secret 都只在 `~/.hermes/` 和 `~/.openclaw-secrets.env`（chmod 600，本地，不进 git）。
@@ -346,5 +336,33 @@ openclaw security audit | grep allowlist
 | 02:12 | security audit：`groups: open=0, allowlist=1` ✓ |
 | 02:13 | `openclaw daemon restart` 失败（macOS launchctl bootstrap I/O error）—— gateway 进程被 unload 没起来 |
 | 02:14 | 手动 `launchctl bootstrap` 恢复，PID 16467，/health 200，LLM 链路通过验证 `sec-tighten-up-ok-654` ✓ |
+| 09:25 | marx 给我 `app_id + app_secret`，让我自行查 open_id |
+| 09:25 | 拿 `tenant_access_token` ✓ → 探多个 endpoint → 全部 401 缺 scope |
+| 09:30 | 提供两条出路：A 临时开窗 / B 申请最小 scope |
+| 09:35 | marx 选 B → 截图确认 `contact:contact.base:readonly` 已开通 |
+| 09:36 | `GET /contact/v3/scopes` 返回 ✓，可见范围**只 1 个 user**: `ou_4e1aa7fc8a69f96e988c0e1a4780471d` |
+| 09:36 | `GET /contact/v3/users/<id>` 验证（最小 scope name 字段是 None，但 open_id+union_id 拿到） |
+| 09:37 | 写入 allowlist 真实 open_id，`launchctl kickstart -k` 重启 |
+| 09:37 | 验证：新 PID 18938，/health 200，LLM `feishu-unlock-ok-2026` ✓，audit `open=0, allowlist=1` ✓ |
+
+### 我现在留给你的 open_id 标识
+
+- **marx 的飞书 open_id**：`ou_4e1aa7fc8a69f96e988c0e1a4780471d`（PII 注意：写在 vault 里，进 git 时若 git remote 是公开仓库需要审一下；OpenClaw 用它做 allowlist 匹配）
+- **marx 的飞书 union_id**（跨应用稳定 ID）：`on_4862caa16d5a440abbf325a67c4c3b90`
+- **bot 自己的 open_id**（不是你）：`ou_0832fea2b18c93876163a189136817c1`（`app_name="marx openclaw"`）
+- **app_id**：`cli_aa9ec7fe2b38dbb3`
+- **应用可见范围**：仅 1 个 user（你自己，自建应用默认行为）
+
+### 还可以选申请的 scope（按需）
+
+当前已开：
+- ✅ `contact:contact.base:readonly` —— 拿 open_id 用过了
+
+将来用得上的：
+- `contact:user.base:readonly` —— 拿用户姓名/部门（让 `peers list` 能 query "名字"）
+- `im:chat:readonly` —— 列 bot 所在群（群级 routing）
+- `im:message:send_as_bot` —— bot 主动发消息（已开应该）
+
+需要时打开 https://open.feishu.cn/app/cli_aa9ec7fe2b38dbb3/auth 选对应 scope。
 
 
