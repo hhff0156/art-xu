@@ -4,8 +4,8 @@
   "title": "Continue Hermes IDB creative workflow discussion",
   "titleGenerationStatus": "success",
   "createdAt": 1779807747680,
-  "updatedAt": 1779809219752,
-  "lastResponseAt": 1779809219751,
+  "updatedAt": 1779810450795,
+  "lastResponseAt": 1779809668386,
   "sessionId": "01dcb855-1131-4a93-bce5-9c6119bf36a3",
   "providerState": {
     "providerSessionId": "01dcb855-1131-4a93-bce5-9c6119bf36a3",
@@ -182,11 +182,11 @@
   },
   "usage": {
     "model": "sonnet",
-    "inputTokens": 1,
-    "cacheCreationInputTokens": 517,
-    "cacheReadInputTokens": 103269,
+    "inputTokens": 3,
+    "cacheCreationInputTokens": 414,
+    "cacheReadInputTokens": 103786,
     "contextWindow": 200000,
-    "contextTokens": 103787,
+    "contextTokens": 104203,
     "percentage": 52,
     "contextWindowIsAuthoritative": true
   }
