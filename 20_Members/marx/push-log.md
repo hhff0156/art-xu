@@ -171,3 +171,45 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-27 07:31:32 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `3f69eb9` vault backup: 2026-05-27 07:29:50 — marx
+- `c24aa42` vault backup: 2026-05-27 04:59:44 — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/push-log.md                        |  18 ++
+ ...y-ai-raises-expectations-not-unemployment-原.md |  28 ++
+ ...-generated-impersonation-原推文-https-x-com-.md |  27 ++
+ ...elf-improving-agent-recipe-with-llm-as-judge.md |  30 ++
+ ...the-mad-podcast-why-aws-and-azure-cannot-run.md |  59 ++++
+ ...cs-who-ship-code-原推文-https-x-com-nikunj-s.md |  27 ++
+ ...r-on-dependency-dieting-and-token-efficient-.md |  36 +++
+ ...kenmaxxing-system-building-and-codex-vs-clau.md |  38 +++
+ .../2026-05-27/人物_aaron_levie-公司_box-ceo.md    |  32 +++
+ .../人物_aaron_levie-反驳-ai-抢工作-的悲观论.md    |  30 ++
+ ...ell-philosopher-and-ethicist-at-公司_anthropic.md |  37 +++
+ .../2026-05-27/人物_amanda_askell-防冒名声明.md    |  29 ++
+ .../2026-05-27/人物_dan_shipper-公司_every-ceo.md  |  31 +++
+ .../人物_garry_tan-公司_y_combinator-ceo.md        |  32 +++
+ ...arry_tan-用三个前沿模型当评委逼-skill-自我迭代.md |  31 +++
+ ...n-on-mad-podcast-why-aws-and-azure-cannot-run-.md |  59 ++++
+ ...terviews-人物_ivan_burazin-on-the-mad-podcast-.md |  49 ++++
+ ...��_nikunj_kothari-partner-at-公司_fpv_ventures.md |  31 +++
+ ...��_nikunj_kothari-为什么-vc-也得亲自下场写代码.md |  29 ++
+ ..._peter_steinberger-maintainer-of-产品_openclaw.md |  33 +++
+ ...berger-给-公司_openclaw-瘦身-给-skill-作者提醒.md |  29 ++
+ ...ang-codex-vs-claude-tokenmaxxing-systems-first.md |  33 +++
+ .../人物_peter_yang-product-at-公司_roblox.md      |  39 +++
+ Inbox/AI Digest/2026-05-27 AI Builders Digest.md   | 302 +++++++++++++++++++++
+ 24 files changed, 1089 insertions(+)
+```
+
+---

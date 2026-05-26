@@ -300,3 +300,409 @@ He closes with a quieter warning: today's transformers aren't necessarily the en
 ---
 
 Generated through the Follow Builders skill: https://github.com/zarazhangrui/follow-builders
+
+
+---
+## Update 07-31
+
+# AI Builders Digest — 2026-05-27
+
+> [!tldr] Today's signal
+> [[人物_Ivan_Burazin]] (Daytona) lays out why every agent needs its own computer, and why the hyperscalers can't run it. On X, builders converge on a theme: the AI super-cycle is a buffet you should not pace yourself at — tokenmaxx now, build systems first, and don't assume transformers are the end state.
+>
+> [[人物_Ivan_Burazin]](Daytona)详细解释了为什么每个 agent 都需要自己的电脑、为什么 AWS / Azure 跑不了这套。X 上几位 builder 不约而同地讲同一件事:现在的 AI super cycle 是自助餐,别假装克制,趁能吃就多吃;先把 systems 搭好再 ship;别把 transformer 当成终点。
+
+## X / Twitter
+
+### [[人物_Peter_Yang]] — [[公司_Roblox]] PM, runs a 140K-reader AI newsletter
+
+[[公司_Roblox]] PM and AI newsletter author [[人物_Peter_Yang]] frames the current moment as a buffet you shouldn't pace yourself at: he calls [[概念_Tokenmaxxing]] "eating crab legs at the buffet" because all-you-can-eat AI plans won't last forever ([tweet](https://x.com/petergyang/status/2059070818798465330)). He argues that what used to feel like procrastination, like writing docs and skill files instead of just shipping the MVP, is now the prerequisite for shipping with agents, quoting [[人物_Ryan_Carson]]: "We used to say just do the bare minimum to get the MVP out... It's literally reversed now. You have to spend a lot of time setting up your documentation. Build all that into a cron job with a skill file, and suddenly you're doing the work of 10 people." ([tweet](https://x.com/petergyang/status/2059029752858775581)). On tools, he says [[产品_Codex]] impresses him most by how it uses the browser to test its own work, but for design and frontend tasks [[产品_Claude]] still wins ([tweet](https://x.com/petergyang/status/2059099566377693305)). #ai/agents #ai/products
+
+[[公司_Roblox]] 的 PM、AI newsletter 作者 [[人物_Peter_Yang]] 把当下这一波形容成不该慢慢吃的自助餐:他说 [[概念_Tokenmaxxing]] 就像"在自助餐厅猛吃蟹腿",因为现在这些 all-you-can-eat 的 AI 套餐不会一直存在([tweet](https://x.com/petergyang/status/2059070818798465330))。他认为以前看起来像拖延的事情,比如先写文档、写 skill file、而不是直接搞 MVP,现在反而是用 agent 出活的前提,他引用 [[人物_Ryan_Carson]] 的话:"我们以前说,先把 MVP 拉出来就行,别浪费时间搞系统。现在彻底反过来了。你得花大量时间把文档建好,再把这些塞进 cron job 加 skill file,突然之间你就一个人干十个人的活。"([tweet](https://x.com/petergyang/status/2059029752858775581))。讲工具的时候他说 [[产品_Codex]] 最让他惊喜的地方,是会用浏览器自己测自己的产出;但只要涉及 design 和前端,[[产品_Claude]] 还是更强([tweet](https://x.com/petergyang/status/2059099566377693305))。 #ai/agents #ai/products
+
+### [[人物_Amanda_Askell]] — [[公司_Anthropic]] philosopher & ethicist
+
+[[公司_Anthropic]] philosopher and ethicist [[人物_Amanda_Askell]] put up a short but useful disclaimer: she hasn't written a personal blog post in over five years, so any post claiming to be written by her is not. She promised to update if that ever changes, hinting "maybe it should" ([tweet](https://x.com/AmandaAskell/status/2058994218484338726)). A worth-noting signal in an era where impersonating prominent AI researchers via LLM-written essays is increasingly cheap. #ai/safety
+
+[[公司_Anthropic]] 的哲学家与伦理研究员 [[人物_Amanda_Askell]] 发了一条简短但有用的声明:她已经五年多没写过个人 blog,所以任何署她名字的文章都不是她写的;如果哪天改主意了,她会再来更新,顺便提了一句"也许真该写一篇"([tweet](https://x.com/AmandaAskell/status/2058994218484338726))。在用 LLM 仿冒知名 AI 研究员博客的成本越来越低的当下,这条提醒值得留意。 #ai/safety
+
+### [[人物_Aaron_Levie]] — [[公司_Box]] CEO
+
+[[公司_Box]] CEO [[人物_Aaron_Levie]] pushes back on AI-will-eat-the-jobs pessimism by pointing to the [[公司_Goldman_Sachs]] CEO's contrarian take. His own thesis: every time work gets automated, expectations get bigger rather than the deliverable getting cheaper. We don't take the savings, we demand more financial analysis, more comprehensive legal advice, more tailored services, more thorough medical tests. "Some players in the market decide to do more with the automation, and it raises everyone's expectations. So those that don't respond can't compete." He frames the static-world view as the core mistake in most AI-and-jobs takes ([tweet](https://x.com/levie/status/2059025559896883489)). #ai/economy
+
+[[公司_Box]] CEO [[人物_Aaron_Levie]] 顶住"AI 要把工作全干掉"的悲观论调,顺着 [[公司_Goldman_Sachs]] CEO 的反向观点说事。他自己的核心观点是:每次某个环节被自动化,大家的期望都会被推得更高,而不是产出变便宜。我们并不会把节省下来的成本拿走,而是要求更多 financial analysis、更细致的法律建议、更个性化的服务、更全面的体检。"有些玩家会用自动化做更多事情,这就把所有人的期望都拉高了。跟不上的就竞争不过。"他认为把世界看成静态的,就是大多数"AI 和就业"判断里最根本的那个错([tweet](https://x.com/levie/status/2059025559896883489))。 #ai/economy
+
+### [[人物_Garry_Tan]] — [[公司_Y_Combinator]] President & CEO
+
+[[公司_Y_Combinator]] CEO [[人物_Garry_Tan]] shared a concrete pattern for iteratively improving an agentic skill: tell the agent to use three different frontier models as judges over the inputs and outputs of its own skill file, rate it on effectiveness, then ask why it isn't a 10 and how to get there. "Run this a few times and you will be surprised how fast it gets astonishingly better. And since it is in a skill file plus code with evals (LLM as judge) and unit tests, it stays better forever." A clean, copyable recipe for self-improving skill files using LLM-as-judge plus unit tests as a permanent ratchet ([tweet](https://x.com/garrytan/status/2059148823403082154)). #ai/agents #ai/evals
+
+[[公司_Y_Combinator]] CEO [[人物_Garry_Tan]] 给了一个非常具体的、可以反复套用的招数,用来迭代 agent 的 skill file:让 agent 调用三个不同的 frontier model 当评委,去看它自己 skill file 调用代码的输入输出,给一个有效性打分,再反问"为什么不是 10 分?要怎么改才能拿 10 分?"。"跑几轮,你会被它进步的速度惊到。而且因为这些都落在 skill file 加代码里,有 evals(LLM as judge)加 unit test 兜底,它就永远不会退化。"这是一套很干净的 self-improving skill file 方案,用 LLM-as-judge 加单元测试当作不可逆的棘轮([tweet](https://x.com/garrytan/status/2059148823403082154))。 #ai/agents #ai/evals
+
+### [[人物_Nikunj_Kothari]] — [[公司_FPV_Ventures]] partner
+
+[[公司_FPV_Ventures]] partner [[人物_Nikunj_Kothari]] makes the case that VCs in this space have to be hands-on builders, not just allocators. His argument is that the space moves so fast that priors need to be rethought every few months, and the only way to stay at the frontier is to build with the models yourself. He's blunt about the deeper failure mode he sees: "We have alien super intelligence in our hands and you want to spend hours doing it the same way just because it's comfortable? Automate or get automated is the bitter lesson we all need to learn." ([tweet](https://x.com/nikunj/status/2058927145519562867)). #ai/investing #ai/agents
+
+[[公司_FPV_Ventures]] 的 partner [[人物_Nikunj_Kothari]] 说,这一波里做 VC 不能只当资金分配者,得真的下场写代码。他的论点是:这个领域变化太快,每隔几个月你脑子里的 prior 就得重写一遍,唯一能留在前沿的方式就是亲手拿模型搭东西。他对深层失败模式的描述毫不留情:"我们手里现在握着 alien super intelligence,你还愿意花几个小时用老方法干活,就因为那样舒服?自动化别人,或者被自动化,是我们都得吞下去的 bitter lesson。"([tweet](https://x.com/nikunj/status/2058927145519562867))。 #ai/investing #ai/agents
+
+### [[人物_Peter_Steinberger]] — [[产品_OpenClaw]] / [[公司_OpenAI]]
+
+[[人物_Peter_Steinberger]], one of the people building on [[产品_OpenClaw]] (and at [[公司_OpenAI]]), reported a fairly extreme dependency cut: he replaced Sharp and Jimp in [[产品_OpenClaw]] with `photon`, a small WebAssembly module that ships compiled Rust for image processing — 2MB versus 140MB ([tweet](https://x.com/steipete/status/2058922222790525272)). In a separate post, he made a practical point about skill authoring that's easy to miss: "when you write skills, ask your agent to be token efficient, relax grammar. I see too many skills that write books in the skill description, and all that crap is loaded into every context." He shipped a skill that grades other skills on this and surfaces the worst offenders ([tweet](https://x.com/steipete/status/2058917897590673525)). #ai/skills #ai/tooling
+
+在 [[产品_OpenClaw]] 上写代码、同时也在 [[公司_OpenAI]] 的 [[人物_Peter_Steinberger]] 干了一件相当激进的依赖清理:把 [[产品_OpenClaw]] 里的 Sharp 和 Jimp 全删掉,换成 `photon`,一个跑编译过的 Rust 来做图像处理的小型 WebAssembly,体积从 140MB 直接压到 2MB([tweet](https://x.com/steipete/status/2058922222790525272))。另一条 post 里他提了一个写 skill 时很容易忽略的实操要点:"写 skill 的时候,记得让你的 agent 节省 token,语法放宽一点。我看到太多 skill 在描述里写成长篇大论,而这些垃圾会被加载进每一轮 context。"他还顺手做了一个 skill,专门去给别的 skill 打分,把最罗嗦的那几个揪出来([tweet](https://x.com/steipete/status/2058917897590673525))。 #ai/skills #ai/tooling
+
+## Podcasts
+
+### The MAD Podcast — Why AWS and Azure Cannot Run Autonomous AI ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
+
+> [!tldr] The Takeaway
+> Every AI [[概念_Agent]] needs its own computer, a stateful isolated [[概念_Sandbox]], and the hyperscalers can't deliver it because they were architected for stateless web apps, not for digital workers that must persist, fork, snapshot, and run for days.
+>
+> 每个 AI [[概念_Agent]] 都需要自己的电脑,也就是一个有状态、隔离的 [[概念_Sandbox]];这件事 AWS、Azure 这些 hyperscaler 是干不了的,因为它们的底层是为无状态 web app 设计的,不是给那些得长期存在、能 fork、能 snapshot、能跑好几天的 digital worker 准备的。
+
+[[人物_Ivan_Burazin]], CEO of [[公司_Daytona]], spent sixteen years building developer tooling. First it was the cloud IDE CodeAnywhere (a [[公司_Replit]] before Replit, a decade too early), now it's the [[概念_Sandbox]] layer running underneath [[公司_OpenAI]]'s Agents SDK and most well-known [[概念_Agent]] products. His core argument is that an agent is a "digital knowledge worker," and any knowledge worker needs a computer for non-trivial work. The public clouds were built for the opposite shape of workload, stateless web apps that should never change on the fly. [[公司_Daytona]] had to throw out [[产品_Kubernetes]] and write their own scheduler because nothing off the shelf supports millions of stateful, long-lived, sub-second-cold-start machines.
+
+[[公司_Daytona]] 的 CEO [[人物_Ivan_Burazin]] 在开发者工具这个赛道做了十六年。最早做的是 cloud IDE CodeAnywhere(基本上是早了十年的 [[公司_Replit]]),现在则是在做跑在 [[公司_OpenAI]] Agents SDK 之下、以及绝大多数知名 [[概念_Agent]] 产品之下的 [[概念_Sandbox]] 层。他的核心观点是:agent 就是一个"数字知识工作者",任何知识工作者要干像样的活就得有台电脑。问题在于,public cloud 当年是为完全相反形状的 workload 设计的,是给那种永远不应该在运行中改变的无状态 web app 准备的。[[公司_Daytona]] 不得不把 [[产品_Kubernetes]] 丢掉、重写自己的 scheduler,就是因为现成的东西没有一个能支撑成百万台、长时间运行、又要秒级冷启动的有状态机器。
+
+Burazin is unromantic about the rest of the agent stack: memory is mostly dumping markdown files, and models don't actually learn on the job, so "you do something five times and it can mess up... literally screws up the sixth time." [[公司_Daytona]] spins a [[概念_Sandbox]] in 60 milliseconds and was recently asked to support five million concurrent sandboxes. Most providers use [[产品_Firecracker]] micro VMs (the engine behind AWS Lambda), but Firecracker can't attach GPUs or run Windows or Android, so Daytona transparently mixes Firecracker, cloud hypervisor, QEMU, and SysBox-hardened Docker depending on the use case.
+
+Burazin 对 agent stack 的其它部分也不带滤镜:所谓 memory,目前主要就是把东西丢进 markdown 文件;而 model 在工作过程中其实并不会学习,所以"同一件事它可以成功五次,第六次就翻车"。[[公司_Daytona]] 现在能在 60 毫秒内拉起一个 [[概念_Sandbox]],最近还收到了一个要求支撑五百万并发 sandbox 的请求。大多数同行用的是 [[产品_Firecracker]] micro VM(也就是 AWS Lambda 背后的那套),但 Firecracker 没法接 GPU,也跑不了 Windows、Android;所以 Daytona 在底层透明地混用 Firecracker、cloud hypervisor、QEMU 和经过 SysBox 加固的 Docker,按 use case 自动挑。
+
+His sharpest anecdote captures why agents need their own machine, not yours.
+
+> [!quote] Ivan Burazin
+> I would ask Claude, can you go fetch the data from our bank? And then it was like, oh yeah, just log in and give me access. I'm like, log in and give me a no. I will not give you access. Right away fundamentally for me that was like broke the entire thesis of it.
+
+His fix: give the agent its own [[公司_Daytona]] account, its own phone number for 2FA, and a credit card with a $100 / day cap. The agent becomes a digital employee with its own identity, not a guest on yours.
+
+他最有画面感的一段故事,正好说明为什么 agent 应该用自己的电脑、而不是你的。
+
+> [!quote] Ivan Burazin
+> 我让 Claude 帮我去拿银行的数据。它就来了句:"行啊,你登录一下,把权限给我。" 我说:登录、把权限给你?不行,我不会给你权限。那一刻对我来说,这件事整个 thesis 就崩了。
+
+他的解决方案是:给 agent 配它自己的 [[公司_Daytona]] 账号、自己的手机号用来做 2FA、再加一张每天 100 美元上限的信用卡。这样 agent 就变成了一个有自己身份的"数字员工",而不是借住在你身份下的客人。
+
+Two contrarian predictions worth holding onto. First, the next bottleneck is CPUs, not GPUs. [[人物_Dylan_Patel]] and [[公司_SemiAnalysis]] have put the exhaustion point around October, because RL training and agent fleets both burn CPU machines at scale. Second, the transformer is probably not the end state: Burazin points to wetware experiments (lab-grown human neurons learning to play Doom, a fly brain replicated in silicon) and is openly wary that "this is not the end all," which would change every bet currently being made. #ai/infra #ai/agents #ai/sandbox
+
+还有两个反共识预测值得记下来。第一,下一个瓶颈不是 GPU,而是 CPU;[[人物_Dylan_Patel]] 和 [[公司_SemiAnalysis]] 把耗尽时间点估在十月前后,因为 RL 训练和大规模 agent 集群同时都在大量吃 CPU 机器。第二,transformer 大概不是终点;Burazin 提到了 wetware 那一类实验(实验室培养的人类神经元学会玩 Doom、苍蝇的大脑被在硅片上复制出来),并明确表示"这不会是终态",一旦真的换底层,现在所有人正在押的赌注都得重算。 #ai/infra #ai/agents #ai/sandbox
+
+---
+
+Generated through the Follow Builders skill: https://github.com/zarazhangrui/follow-builders
+
+
+---
+## Update 07-40
+
+# AI Builders Digest — 2026-05-27
+
+> [!tldr] Today's takeaway
+> Builders are converging on the same realization: with agents in the loop, **infrastructure work (skills, evals, systems, sandboxes) IS the product work**. [[人物_Peter_Yang]], [[人物_Garry_Tan]] and [[人物_Peter_Steinberger]] each circle this from different angles; [[人物_Ivan_Burazin]] on [[人物_Matt_Turck]]'s podcast lays out the infra layer underneath it all.
+>
+> 今日要点:builders 正在收敛到同一个判断 — 当 agent 进入工作流之后,**基础设施层(skills、evals、systems、sandbox)就是产品本身**。[[人物_Peter_Yang]]、[[人物_Garry_Tan]] 和 [[人物_Peter_Steinberger]] 从各自角度反复印证;[[人物_Ivan_Burazin]] 在 [[人物_Matt_Turck]] 的 podcast 里把底下那层基础设施讲透了。
+
+## 🐦 X / Twitter
+
+### [[人物_Peter_Yang]] — Codex vs Claude, tokenmaxxing, and systems-first shipping
+
+[[公司_Roblox]] product lead [[人物_Peter_Yang]] posted a three-part read on how the new generation of coding agents is changing what "leverage" looks like.
+
+First, on raw model comparison: [[产品_Codex]] has impressed him with how it uses the browser to verify its own work, but for design and frontend tasks [[产品_Claude]] still wins. ([原贴](https://x.com/petergyang/status/2059099566377693305))
+
+Second, a sharp metaphor for [[概念_Tokenmaxxing]]: *"You have to think of tokenmaxxing as eating crab legs at the buffet. The buffet (all you can eat AI plans) is not going to last forever so you better eat all the crab legs while you still can."* A warning that unlimited-plan pricing is structurally temporary. ([原贴](https://x.com/petergyang/status/2059070818798465330))
+
+Third, quoting [[人物_Ryan_Carson]] on how he ships 10 PRs a day: *"We used to say just do the bare minimum to get the MVP out. Don't spend time on systems. It's literally reversed now. You have to spend a lot of time setting up your documentation. Build all that into a cron job with a skill file, and suddenly you're doing the work of 10 people."* What used to feel like procrastination is now the prerequisite to shipping with agents. ([原贴](https://x.com/petergyang/status/2059029752858775581))
+
+[[公司_Roblox]] 产品负责人 [[人物_Peter_Yang]] 今天发了三条相关的观察,围绕新一代编码 agent 在重新定义什么叫"杠杆"。
+
+第一条是模型对比:他说 [[产品_Codex]] 让他印象很深的是它会主动用 browser 去验证自己的输出,但只要涉及设计和 frontend,[[产品_Claude]] 仍然更强。([原贴](https://x.com/petergyang/status/2059099566377693305))
+
+第二条给 [[概念_Tokenmaxxing]] 配了一个很扎心的比喻:"把 tokenmaxxing 想成在 buffet 里吃蟹脚。这个 buffet(也就是无限量的 AI 套餐)不会永远开下去,所以趁还能吃就多吃点。" 言外之意:今天这种 all-you-can-eat 的定价从结构上就是临时的。([原贴](https://x.com/petergyang/status/2059070818798465330))
+
+第三条引用 [[人物_Ryan_Carson]] 关于每天怎么交付 10 个 PR 的回答:"过去我们说做 MVP 就只做最小可行,不要花时间搭系统。现在完全反过来了。你必须花大量时间把 documentation 立起来,把这一切塞进一个 cron job 加一个 skill file,然后你就能干 10 个人的活。" 过去看起来像拖延的事情,现在反而是 agent 时代出活的前提。([原贴](https://x.com/petergyang/status/2059029752858775581))
+
+### [[人物_Amanda_Askell]] — public notice on fake blog posts under her name
+
+[[公司_Anthropic]] philosopher and AI ethicist [[人物_Amanda_Askell]] posted a brief authenticity warning: she hasn't written a personal blog post in over five years, so any "Amanda Askell" essay circulating now is not by her. She added that maybe it should change. A useful side-signal that AI-generated impersonations of recognizable AI researchers are now common enough that public denials are necessary. ([原贴](https://x.com/AmandaAskell/status/2058994218484338726))
+
+[[公司_Anthropic]] 的哲学家、AI 伦理研究者 [[人物_Amanda_Askell]] 发了一条简短的"真伪声明":她过去五年多都没有写过任何个人 blog post,所以现在在外流传、署名她的文章都不是她写的。她也补了一句"也许我该重新开始写了"。这条本身就是一个值得注意的副信号:连知名 AI 研究者也已经普遍到需要公开辟谣 AI 生成的冒名文章了。([原贴](https://x.com/AmandaAskell/status/2058994218484338726))
+
+### [[人物_Aaron_Levie]] — why AI doesn't kill jobs, it raises everyone's expectations
+
+[[公司_Box]] CEO [[人物_Aaron_Levie]] sides with the [[公司_Goldman_Sachs]] CEO against the pessimistic AI-and-jobs narrative. His argument: people anchor on a static view of work where automation just delivers the same output more cheaply. In reality, *"we constantly just demand more from everything."* When one player uses automation to raise the bar — more financial analysis from analysts, more comprehensive legal advice, more tailored financial services, deeper medical care — everyone else has to follow, and the total work expands rather than shrinks. The mistake is treating the value proposition as fixed. ([原贴](https://x.com/levie/status/2059025559896883489))
+
+[[公司_Box]] CEO [[人物_Aaron_Levie]] 站到了 [[公司_Goldman_Sachs]] CEO 那边,反驳"AI 必然消灭就业"的悲观叙事。他的逻辑是:人们默认工作是静态的,认为自动化只是把同样的产出做得更便宜。但实际上,"我们对一切东西的要求都在持续变高。" 一旦市场里某个玩家用自动化把标准抬上去 — 分析师给出更深的财务分析、更全面的法律建议、更定制的金融服务、更细致的医疗 — 所有人都必须跟进,总的工作量反而扩张而不是收缩。错误在于把 value proposition 当成不变量。([原贴](https://x.com/levie/status/2059025559896883489))
+
+### [[人物_Garry_Tan]] — turn skill files into self-improving systems with LLM-judge evals
+
+[[公司_Y_Combinator]] CEO [[人物_Garry_Tan]] shared a concrete recipe for making agents reliably better at a task: literally ask the agent to use three different frontier models to look at the inputs and outputs of your skill file's code calls, rate it on effectiveness, and ask *"why isn't it a 10? how could it be made to be so?"* Run that loop a few times and the skill, in his telling, gets *"astonishingly better"* — and because it now lives as a skill file plus code with [[概念_Eval]] (LLM as judge) and unit tests, the improvement is locked in forever. ([原贴](https://x.com/garrytan/status/2059148823403082154))
+
+[[公司_Y_Combinator]] CEO [[人物_Garry_Tan]] 分享了一个让 agent 持续变好的具体配方:直接让 agent 用三个不同的 frontier model 去同时审查你 skill file 里调用代码的输入和输出,给"效果"打分,然后追问"为什么不是 10 分?怎么改才会到 10 分?"。这样跑几轮,在他看来 skill 会"变好得吓人" — 而且因为它已经被沉淀成 skill file + code + [[概念_Eval]](LLM as judge)+ 单测,这种提升会被永久锁住。([原贴](https://x.com/garrytan/status/2059148823403082154))
+
+### [[人物_Nikunj_Kothari]] — why this VC builds
+
+[[公司_FPV_Ventures]] partner [[人物_Nikunj_Kothari]] pushed back on the steady stream of "you're a VC, why are you building" DMs. His argument is direct: the space is moving so fast that the only way to stay at the frontier is to build, because *"priors need to be rethought every few months."* He frames it as a curiosity test — *"we have alien super intelligence in our hands and you want to spend hours doing it the same way just because it's comfortable?"* Closing line: *"Automate or get automated is the bitter lesson we all need to learn."* ([原贴](https://x.com/nikunj/status/2058927145519562867))
+
+[[公司_FPV_Ventures]] partner [[人物_Nikunj_Kothari]] 回应了那些每周私信他"你是 VC 为什么自己写代码"的人。他的说法很直白:这个领域变化太快,唯一能留在 frontier 的方式就是亲手 build,因为"先验认知每几个月就要被重新审视一次。" 他把这当成一个好奇心测试 — "你手里握着一个外星级别的 super intelligence,你居然只是因为习惯就花几个小时按原来的方式做事?" 结尾一句:"Automate or get automated,这就是我们都得吞下去的 bitter lesson。"([原贴](https://x.com/nikunj/status/2058927145519562867))
+
+### [[人物_Peter_Steinberger]] — purging deps from [[产品_OpenClaw]], and a warning on bloated skill descriptions
+
+[[产品_OpenClaw]] maintainer [[人物_Peter_Steinberger]] posted two practical engineering threads.
+
+First, he removed [[产品_Sharp]] and [[产品_Jimp]] from OpenClaw and replaced them with `photon`, a small WebAssembly module that runs compiled Rust for image processing. The result: 2MB instead of 140MB. ([原贴](https://x.com/steipete/status/2058922222790525272))
+
+Second, a sharp warning to skill authors: *"when you write skills, ask your agent to be token efficient, relax grammar. I see too many skills that write books in the skill description, and all that crap is loaded into every context."* He published a companion skill that scans for the worst offenders. ([原贴](https://x.com/steipete/status/2058917897590673525))
+
+[[产品_OpenClaw]] 维护者 [[人物_Peter_Steinberger]] 今天发了两条偏工程实操的内容。
+
+第一条:他从 OpenClaw 里干掉了 [[产品_Sharp]] 和 [[产品_Jimp]],换成 `photon` — 一个跑编译后 Rust 的小 WebAssembly 模块,用来处理图像。体积从 140MB 砍到 2MB。([原贴](https://x.com/steipete/status/2058922222790525272))
+
+第二条是给 skill 作者的扎心提醒:"写 skill 的时候让你的 agent 追求 token efficient,语法可以放松。我看到太多 skill 在 description 里写小说,这些垃圾每次都会被塞进 context。" 他还顺手写了个 skill,专门用来扫出那些最严重的犯规者。([原贴](https://x.com/steipete/status/2058917897590673525))
+
+### [[人物_Dan_Shipper]] — the Pope, Babel, and Every from 2024
+
+[[公司_Every]] CEO [[人物_Dan_Shipper]] flagged two pieces today. First, an internal counterpoint published inside [[公司_Every]] to their own "After Automation" essay — worth noting as a signal that the publication is intentionally hosting disagreement on its core thesis. ([原贴](https://x.com/danshipper/status/2059014616059879501))
+
+Second, and more eye-catching: Shipper quoted the Pope's line that *"Humanity, created by God in all its grandeur is today facing a pivotal choice: either to construct a new Tower of Babel or to build the city in which God and humanity dwell together,"* joking that the Pope has obviously been reading Every from 2024. The substantive point underneath the joke: religious framings of the AI moment are now converging with what builders have been writing about for two years. ([原贴](https://x.com/danshipper/status/2058962119287038145))
+
+[[公司_Every]] CEO [[人物_Dan_Shipper]] 今天转了两篇内容。第一篇是 [[公司_Every]] 内部对他们自己那篇《After Automation》的反驳 — 值得记录的信号:这个 publication 在有意托管对自己核心论点的内部分歧。([原贴](https://x.com/danshipper/status/2059014616059879501))
+
+第二篇更有戏:Shipper 引了教皇那句"被上帝以全部威严造出来的人类,如今正面临一个决定性的选择:要么再造一座巴别塔,要么建造一座神与人共住的城市",顺势调侃说教皇明显在读 2024 年的 Every。玩笑底下其实是个正经观察:对 AI 这件事的宗教化叙事,正在跟 builders 这两年一直在写的东西收敛到一起。([原贴](https://x.com/danshipper/status/2058962119287038145))
+
+## 🎙 Podcasts
+
+### [[人物_Ivan_Burazin]] (Daytona) on [[人物_Matt_Turck]] — why AWS and Azure cannot run autonomous AI ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
+
+> [!tldr] The takeaway
+> Every agent needs at least one [[概念_Sandbox]], and the cloud built for stateless web apps cannot be the cloud that runs agents — which is why [[公司_Daytona]] threw out [[产品_Kubernetes]] and wrote its own scheduler.
+
+[[公司_Daytona]] CEO [[人物_Ivan_Burazin]] sits with [[公司_FirstMark]]'s [[人物_Matt_Turck]] to explain why *"every agent will need at least one sandbox, sometimes more."* The mental model: agents are digital knowledge workers, and like any knowledge worker they need their own computer to do anything sophisticated. The hook is a lived-experience anecdote — Burazin asked [[产品_Claude]] to pull data from his bank, and Claude asked for his login. *"Log in and give me a — no. I will not give you access. Right away fundamentally for me that broke the entire thesis."* The fix: give the agent its own [[公司_Daytona]] account, its own phone number for 2FA, its own credit card with a daily cap, and let it operate only inside an isolated sandbox.
+
+The technical case is that the hyperscalers were built for stateless workloads — the eBay engineer who doesn't want the website mutating on the fly. Agents need the opposite: stateful, long-running, fast-spinning compute that can pause, snapshot, fork and resume. [[公司_Daytona]] spins up in 60ms, can launch 50,000 sandboxes in 70 seconds, and is fielding requests for 5 million concurrent. To get there they discarded [[产品_Kubernetes]] and wrote their own scheduler, then layered four different isolation backends ([[产品_Firecracker]], cloud hypervisor, QEMU, hardened containers) so a single API can serve Linux / Windows / Mac / Android / GPU sandboxes depending on workload. They also keep CPU, RAM and disk co-located on each host (tens of millions of IOPS vs hundreds of thousands with network storage), at the cost of much harder recovery when a node dies.
+
+The walk-through of the agent stack covers models, sandboxes, tools / [[概念_MCP]], memory, orchestration and observability. Burazin's most contrarian beats: memory today is still *"just dumping things into .md files and compressing"*; models **don't actually learn on the job**, which is a fundamental unsolved blocker (*"it is sort of weird to work with someone that actually doesn't get smarter"*); and he is openly skeptical that today's transformer is the end state, pointing at wetware experiments — fly brains replicated in silicon — as hints that a different architecture could rewrite every infrastructure bet downstream. He also surfaces a non-obvious near-term constraint: a [[公司_SemiAnalysis]] report from [[人物_Dylan_Patel]]'s team projects a CPU shortage potentially as early as October, because agents are consuming CPU sandboxes at a rate nobody priced in while everyone was worried about GPUs.
+
+The go-to-market detour is worth its own listen for technical founders. Sixteen years of running developer conferences taught him to break "experience" into incentives across speakers, audience and sponsors; the same playbook now drives [[公司_Daytona]]'s entire GTM (no salespeople, dinners and meetups instead of outbound), built around three levers — awareness, preference, and deterministic must-haves like FedRAMP. His support philosophy is just as concrete: respond fast, set an expected resolution time, then proactively message a new ETA *before* the customer notices a slip. *"You thought about it before they thought about it."*
+
+[[公司_Daytona]] CEO [[人物_Ivan_Burazin]] 在 [[公司_FirstMark]] 的 [[人物_Matt_Turck]] 的 podcast 上,解释为什么"每个 agent 至少需要一个 sandbox,有时还不止一个"。他的心智模型是:agent 就是数字版的 knowledge worker,而任何 knowledge worker 想做稍微复杂一点的事都需要一台自己的电脑。让人记得住的钩子是他亲身的故事 — 他让 [[产品_Claude]] 去银行账户里拉一份数据,Claude 直接开口要他的登录账号。"登进去再给你账号,不可能。这一下就把整个 thesis 给戳穿了。" 解法:给 agent 配一个自己的 [[公司_Daytona]] 账号、一个自己的手机号(用来 2FA)、一张设了日额度的信用卡,然后只允许它在隔离的 sandbox 里跑。
+
+技术层面他的论点是:hyperscaler 是为 stateless 工作负载设计的 — 类比一个 eBay 的工程师不希望网站在用户访问的时候随时变。但 agent 需要的恰好相反:stateful、长时间运行、能秒级冷启动、能 pause / snapshot / fork / resume 的算力。[[公司_Daytona]] 60ms 启动一个 sandbox,70 秒能拉起 50,000 个,目前已经有 500 万并发的需求摆在桌上。为了做到这点他们扔掉了 [[产品_Kubernetes]],自己写了 scheduler,再在下面铺四种 isolation backend([[产品_Firecracker]]、cloud hypervisor、QEMU、加固过的容器),让一个 API 就能根据工作负载分别交付 Linux / Windows / Mac / Android、甚至带 GPU 的 sandbox。他们还把 CPU、RAM 和磁盘都放在同一台机器上(IOPS 是 tens of millions 级别,而走 network storage 只有 hundreds of thousands),代价是节点挂掉时恢复要复杂得多。
+
+agent stack 的拆解涵盖 model、sandbox、tool / [[概念_MCP]]、memory、orchestration 和 observability。Burazin 最反共识的几个判断:今天的 memory 还停留在"把东西扔进 .md 文件再做压缩"的水平;model **根本不会在工作中学习**,这是一个底层未解的瓶颈("跟一个根本不会变聪明的同事一起工作其实挺怪的");他也公开怀疑今天的 transformer 是不是终局,引用了苍蝇脑被复制到电脑里这种 wetware 的实验,暗示一旦底层架构换掉,所有这套基础设施的押注都得重来。他还点出一个被严重低估的近期约束:[[公司_SemiAnalysis]]([[人物_Dylan_Patel]] 团队)那份报告判断,大约 10 月可能就会出现 CPU 短缺 — 因为 agent 正在以一个完全没被 price in 的速度吃掉 CPU sandbox,而过去所有人都只盯着 GPU。
+
+go-to-market 那一段对技术型创始人单独值得听。16 年办 developer 大会的经验,让他学会把"体验"拆成 speaker / audience / sponsor 三方之间的激励问题。同一套方法论现在驱动 [[公司_Daytona]] 整个 GTM(没有 salesperson,用饭局和 meetup 取代 outbound),核心抓三件事 — awareness、preference,以及像 FedRAMP 这种"只有你能给"的确定性筹码。他对 customer support 的哲学一样朴素直接:第一时间响应,给一个预期解决时间,然后在客户察觉到延迟之前就主动给一个新的 ETA。"在他们想到这件事之前,你已经替他们想过了。"
+
+---
+
+Generated through the Follow Builders skill: https://github.com/zarazhangrui/follow-builders
+
+
+---
+## Update 07-46
+
+# AI Builders Digest — 2026-05-27
+
+> [!tldr] Today's takeaway
+> Builders are converging on the same realization: with agents in the loop, **infrastructure work (skills, evals, systems, sandboxes) IS the product work**. [[人物_Peter_Yang]], [[人物_Garry_Tan]] and [[人物_Peter_Steinberger]] each circle this from different angles; [[人物_Ivan_Burazin]] on [[人物_Matt_Turck]]'s podcast lays out the infra layer underneath it all.
+>
+> 今日要点:builders 正在收敛到同一个判断 — 当 agent 进入工作流之后,**基础设施层(skills、evals、systems、sandbox)就是产品本身**。[[人物_Peter_Yang]]、[[人物_Garry_Tan]] 和 [[人物_Peter_Steinberger]] 从各自角度反复印证;[[人物_Ivan_Burazin]] 在 [[人物_Matt_Turck]] 的 podcast 里把底下那层基础设施讲透了。
+
+## 🐦 X / Twitter
+
+### [[人物_Peter_Yang]] — Codex vs Claude, tokenmaxxing, and systems-first shipping
+
+[[公司_Roblox]] product lead [[人物_Peter_Yang]] posted a three-part read on how the new generation of coding agents is changing what "leverage" looks like.
+
+First, on raw model comparison: [[产品_Codex]] has impressed him with how it uses the browser to verify its own work, but for design and frontend tasks [[产品_Claude]] still wins. ([原贴](https://x.com/petergyang/status/2059099566377693305))
+
+Second, a sharp metaphor for [[概念_Tokenmaxxing]]: *"You have to think of tokenmaxxing as eating crab legs at the buffet. The buffet (all you can eat AI plans) is not going to last forever so you better eat all the crab legs while you still can."* A warning that unlimited-plan pricing is structurally temporary. ([原贴](https://x.com/petergyang/status/2059070818798465330))
+
+Third, quoting [[人物_Ryan_Carson]] on how he ships 10 PRs a day: *"We used to say just do the bare minimum to get the MVP out. Don't spend time on systems. It's literally reversed now. You have to spend a lot of time setting up your documentation. Build all that into a cron job with a skill file, and suddenly you're doing the work of 10 people."* What used to feel like procrastination is now the prerequisite to shipping with agents. ([原贴](https://x.com/petergyang/status/2059029752858775581))
+
+[[公司_Roblox]] 产品负责人 [[人物_Peter_Yang]] 今天发了三条相关的观察,围绕新一代编码 agent 在重新定义什么叫"杠杆"。
+
+第一条是模型对比:他说 [[产品_Codex]] 让他印象很深的是它会主动用 browser 去验证自己的输出,但只要涉及设计和 frontend,[[产品_Claude]] 仍然更强。([原贴](https://x.com/petergyang/status/2059099566377693305))
+
+第二条给 [[概念_Tokenmaxxing]] 配了一个很扎心的比喻:"把 tokenmaxxing 想成在 buffet 里吃蟹脚。这个 buffet(也就是无限量的 AI 套餐)不会永远开下去,所以趁还能吃就多吃点。" 言外之意:今天这种 all-you-can-eat 的定价从结构上就是临时的。([原贴](https://x.com/petergyang/status/2059070818798465330))
+
+第三条引用 [[人物_Ryan_Carson]] 关于每天怎么交付 10 个 PR 的回答:"过去我们说做 MVP 就只做最小可行,不要花时间搭系统。现在完全反过来了。你必须花大量时间把 documentation 立起来,把这一切塞进一个 cron job 加一个 skill file,然后你就能干 10 个人的活。" 过去看起来像拖延的事情,现在反而是 agent 时代出活的前提。([原贴](https://x.com/petergyang/status/2059029752858775581))
+
+### [[人物_Amanda_Askell]] — public notice on fake blog posts under her name
+
+[[公司_Anthropic]] philosopher and AI ethicist [[人物_Amanda_Askell]] posted a brief authenticity warning: she hasn't written a personal blog post in over five years, so any "Amanda Askell" essay circulating now is not by her. She added that maybe it should change. A useful side-signal that AI-generated impersonations of recognizable AI researchers are now common enough that public denials are necessary. ([原贴](https://x.com/AmandaAskell/status/2058994218484338726))
+
+[[公司_Anthropic]] 的哲学家、AI 伦理研究者 [[人物_Amanda_Askell]] 发了一条简短的"真伪声明":她过去五年多都没有写过任何个人 blog post,所以现在在外流传、署名她的文章都不是她写的。她也补了一句"也许我该重新开始写了"。这条本身就是一个值得注意的副信号:连知名 AI 研究者也已经普遍到需要公开辟谣 AI 生成的冒名文章了。([原贴](https://x.com/AmandaAskell/status/2058994218484338726))
+
+### [[人物_Aaron_Levie]] — why AI doesn't kill jobs, it raises everyone's expectations
+
+[[公司_Box]] CEO [[人物_Aaron_Levie]] sides with the [[公司_Goldman_Sachs]] CEO against the pessimistic AI-and-jobs narrative. His argument: people anchor on a static view of work where automation just delivers the same output more cheaply. In reality, *"we constantly just demand more from everything."* When one player uses automation to raise the bar — more financial analysis from analysts, more comprehensive legal advice, more tailored financial services, deeper medical care — everyone else has to follow, and the total work expands rather than shrinks. The mistake is treating the value proposition as fixed. ([原贴](https://x.com/levie/status/2059025559896883489))
+
+[[公司_Box]] CEO [[人物_Aaron_Levie]] 站到了 [[公司_Goldman_Sachs]] CEO 那边,反驳"AI 必然消灭就业"的悲观叙事。他的逻辑是:人们默认工作是静态的,认为自动化只是把同样的产出做得更便宜。但实际上,"我们对一切东西的要求都在持续变高。" 一旦市场里某个玩家用自动化把标准抬上去 — 分析师给出更深的财务分析、更全面的法律建议、更定制的金融服务、更细致的医疗 — 所有人都必须跟进,总的工作量反而扩张而不是收缩。错误在于把 value proposition 当成不变量。([原贴](https://x.com/levie/status/2059025559896883489))
+
+### [[人物_Garry_Tan]] — turn skill files into self-improving systems with LLM-judge evals
+
+[[公司_Y_Combinator]] CEO [[人物_Garry_Tan]] shared a concrete recipe for making agents reliably better at a task: literally ask the agent to use three different frontier models to look at the inputs and outputs of your skill file's code calls, rate it on effectiveness, and ask *"why isn't it a 10? how could it be made to be so?"* Run that loop a few times and the skill, in his telling, gets *"astonishingly better"* — and because it now lives as a skill file plus code with [[概念_Eval]] (LLM as judge) and unit tests, the improvement is locked in forever. ([原贴](https://x.com/garrytan/status/2059148823403082154))
+
+[[公司_Y_Combinator]] CEO [[人物_Garry_Tan]] 分享了一个让 agent 持续变好的具体配方:直接让 agent 用三个不同的 frontier model 去同时审查你 skill file 里调用代码的输入和输出,给"效果"打分,然后追问"为什么不是 10 分?怎么改才会到 10 分?"。这样跑几轮,在他看来 skill 会"变好得吓人" — 而且因为它已经被沉淀成 skill file + code + [[概念_Eval]](LLM as judge)+ 单测,这种提升会被永久锁住。([原贴](https://x.com/garrytan/status/2059148823403082154))
+
+### [[人物_Nikunj_Kothari]] — why this VC builds
+
+[[公司_FPV_Ventures]] partner [[人物_Nikunj_Kothari]] pushed back on the steady stream of "you're a VC, why are you building" DMs. His argument is direct: the space is moving so fast that the only way to stay at the frontier is to build, because *"priors need to be rethought every few months."* He frames it as a curiosity test — *"we have alien super intelligence in our hands and you want to spend hours doing it the same way just because it's comfortable?"* Closing line: *"Automate or get automated is the bitter lesson we all need to learn."* ([原贴](https://x.com/nikunj/status/2058927145519562867))
+
+[[公司_FPV_Ventures]] partner [[人物_Nikunj_Kothari]] 回应了那些每周私信他"你是 VC 为什么自己写代码"的人。他的说法很直白:这个领域变化太快,唯一能留在 frontier 的方式就是亲手 build,因为"先验认知每几个月就要被重新审视一次。" 他把这当成一个好奇心测试 — "你手里握着一个外星级别的 super intelligence,你居然只是因为习惯就花几个小时按原来的方式做事?" 结尾一句:"Automate or get automated,这就是我们都得吞下去的 bitter lesson。"([原贴](https://x.com/nikunj/status/2058927145519562867))
+
+### [[人物_Peter_Steinberger]] — purging deps from [[产品_OpenClaw]], and a warning on bloated skill descriptions
+
+[[产品_OpenClaw]] maintainer [[人物_Peter_Steinberger]] posted two practical engineering threads.
+
+First, he removed [[产品_Sharp]] and [[产品_Jimp]] from OpenClaw and replaced them with `photon`, a small WebAssembly module that runs compiled Rust for image processing. The result: 2MB instead of 140MB. ([原贴](https://x.com/steipete/status/2058922222790525272))
+
+Second, a sharp warning to skill authors: *"when you write skills, ask your agent to be token efficient, relax grammar. I see too many skills that write books in the skill description, and all that crap is loaded into every context."* He published a companion skill that scans for the worst offenders. ([原贴](https://x.com/steipete/status/2058917897590673525))
+
+[[产品_OpenClaw]] 维护者 [[人物_Peter_Steinberger]] 今天发了两条偏工程实操的内容。
+
+第一条:他从 OpenClaw 里干掉了 [[产品_Sharp]] 和 [[产品_Jimp]],换成 `photon` — 一个跑编译后 Rust 的小 WebAssembly 模块,用来处理图像。体积从 140MB 砍到 2MB。([原贴](https://x.com/steipete/status/2058922222790525272))
+
+第二条是给 skill 作者的扎心提醒:"写 skill 的时候让你的 agent 追求 token efficient,语法可以放松。我看到太多 skill 在 description 里写小说,这些垃圾每次都会被塞进 context。" 他还顺手写了个 skill,专门用来扫出那些最严重的犯规者。([原贴](https://x.com/steipete/status/2058917897590673525))
+
+### [[人物_Dan_Shipper]] — the Pope, Babel, and Every from 2024
+
+[[公司_Every]] CEO [[人物_Dan_Shipper]] flagged two pieces today. First, an internal counterpoint published inside [[公司_Every]] to their own "After Automation" essay — worth noting as a signal that the publication is intentionally hosting disagreement on its core thesis. ([原贴](https://x.com/danshipper/status/2059014616059879501))
+
+Second, and more eye-catching: Shipper quoted the Pope's line that *"Humanity, created by God in all its grandeur is today facing a pivotal choice: either to construct a new Tower of Babel or to build the city in which God and humanity dwell together,"* joking that the Pope has obviously been reading Every from 2024. The substantive point underneath the joke: religious framings of the AI moment are now converging with what builders have been writing about for two years. ([原贴](https://x.com/danshipper/status/2058962119287038145))
+
+[[公司_Every]] CEO [[人物_Dan_Shipper]] 今天转了两篇内容。第一篇是 [[公司_Every]] 内部对他们自己那篇《After Automation》的反驳 — 值得记录的信号:这个 publication 在有意托管对自己核心论点的内部分歧。([原贴](https://x.com/danshipper/status/2059014616059879501))
+
+第二篇更有戏:Shipper 引了教皇那句"被上帝以全部威严造出来的人类,如今正面临一个决定性的选择:要么再造一座巴别塔,要么建造一座神与人共住的城市",顺势调侃说教皇明显在读 2024 年的 Every。玩笑底下其实是个正经观察:对 AI 这件事的宗教化叙事,正在跟 builders 这两年一直在写的东西收敛到一起。([原贴](https://x.com/danshipper/status/2058962119287038145))
+
+## 🎙 Podcasts
+
+### [[人物_Ivan_Burazin]] (Daytona) on [[人物_Matt_Turck]] — why AWS and Azure cannot run autonomous AI ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
+
+> [!tldr] The takeaway
+> Every agent needs at least one [[概念_Sandbox]], and the cloud built for stateless web apps cannot be the cloud that runs agents — which is why [[公司_Daytona]] threw out [[产品_Kubernetes]] and wrote its own scheduler.
+
+[[公司_Daytona]] CEO [[人物_Ivan_Burazin]] sits with [[公司_FirstMark]]'s [[人物_Matt_Turck]] to explain why *"every agent will need at least one sandbox, sometimes more."* The mental model: agents are digital knowledge workers, and like any knowledge worker they need their own computer to do anything sophisticated. The hook is a lived-experience anecdote — Burazin asked [[产品_Claude]] to pull data from his bank, and Claude asked for his login. *"Log in and give me a — no. I will not give you access. Right away fundamentally for me that broke the entire thesis."* The fix: give the agent its own [[公司_Daytona]] account, its own phone number for 2FA, its own credit card with a daily cap, and let it operate only inside an isolated sandbox.
+
+The technical case is that the hyperscalers were built for stateless workloads — the eBay engineer who doesn't want the website mutating on the fly. Agents need the opposite: stateful, long-running, fast-spinning compute that can pause, snapshot, fork and resume. [[公司_Daytona]] spins up in 60ms, can launch 50,000 sandboxes in 70 seconds, and is fielding requests for 5 million concurrent. To get there they discarded [[产品_Kubernetes]] and wrote their own scheduler, then layered four different isolation backends ([[产品_Firecracker]], cloud hypervisor, QEMU, hardened containers) so a single API can serve Linux / Windows / Mac / Android / GPU sandboxes depending on workload. They also keep CPU, RAM and disk co-located on each host (tens of millions of IOPS vs hundreds of thousands with network storage), at the cost of much harder recovery when a node dies.
+
+The walk-through of the agent stack covers models, sandboxes, tools / [[概念_MCP]], memory, orchestration and observability. Burazin's most contrarian beats: memory today is still *"just dumping things into .md files and compressing"*; models **don't actually learn on the job**, which is a fundamental unsolved blocker (*"it is sort of weird to work with someone that actually doesn't get smarter"*); and he is openly skeptical that today's transformer is the end state, pointing at wetware experiments — fly brains replicated in silicon — as hints that a different architecture could rewrite every infrastructure bet downstream. He also surfaces a non-obvious near-term constraint: a [[公司_SemiAnalysis]] report from [[人物_Dylan_Patel]]'s team projects a CPU shortage potentially as early as October, because agents are consuming CPU sandboxes at a rate nobody priced in while everyone was worried about GPUs.
+
+The go-to-market detour is worth its own listen for technical founders. Sixteen years of running developer conferences taught him to break "experience" into incentives across speakers, audience and sponsors; the same playbook now drives [[公司_Daytona]]'s entire GTM (no salespeople, dinners and meetups instead of outbound), built around three levers — awareness, preference, and deterministic must-haves like FedRAMP. His support philosophy is just as concrete: respond fast, set an expected resolution time, then proactively message a new ETA *before* the customer notices a slip. *"You thought about it before they thought about it."*
+
+[[公司_Daytona]] CEO [[人物_Ivan_Burazin]] 在 [[公司_FirstMark]] 的 [[人物_Matt_Turck]] 的 podcast 上,解释为什么"每个 agent 至少需要一个 sandbox,有时还不止一个"。他的心智模型是:agent 就是数字版的 knowledge worker,而任何 knowledge worker 想做稍微复杂一点的事都需要一台自己的电脑。让人记得住的钩子是他亲身的故事 — 他让 [[产品_Claude]] 去银行账户里拉一份数据,Claude 直接开口要他的登录账号。"登进去再给你账号,不可能。这一下就把整个 thesis 给戳穿了。" 解法:给 agent 配一个自己的 [[公司_Daytona]] 账号、一个自己的手机号(用来 2FA)、一张设了日额度的信用卡,然后只允许它在隔离的 sandbox 里跑。
+
+技术层面他的论点是:hyperscaler 是为 stateless 工作负载设计的 — 类比一个 eBay 的工程师不希望网站在用户访问的时候随时变。但 agent 需要的恰好相反:stateful、长时间运行、能秒级冷启动、能 pause / snapshot / fork / resume 的算力。[[公司_Daytona]] 60ms 启动一个 sandbox,70 秒能拉起 50,000 个,目前已经有 500 万并发的需求摆在桌上。为了做到这点他们扔掉了 [[产品_Kubernetes]],自己写了 scheduler,再在下面铺四种 isolation backend([[产品_Firecracker]]、cloud hypervisor、QEMU、加固过的容器),让一个 API 就能根据工作负载分别交付 Linux / Windows / Mac / Android、甚至带 GPU 的 sandbox。他们还把 CPU、RAM 和磁盘都放在同一台机器上(IOPS 是 tens of millions 级别,而走 network storage 只有 hundreds of thousands),代价是节点挂掉时恢复要复杂得多。
+
+agent stack 的拆解涵盖 model、sandbox、tool / [[概念_MCP]]、memory、orchestration 和 observability。Burazin 最反共识的几个判断:今天的 memory 还停留在"把东西扔进 .md 文件再做压缩"的水平;model **根本不会在工作中学习**,这是一个底层未解的瓶颈("跟一个根本不会变聪明的同事一起工作其实挺怪的");他也公开怀疑今天的 transformer 是不是终局,引用了苍蝇脑被复制到电脑里这种 wetware 的实验,暗示一旦底层架构换掉,所有这套基础设施的押注都得重来。他还点出一个被严重低估的近期约束:[[公司_SemiAnalysis]]([[人物_Dylan_Patel]] 团队)那份报告判断,大约 10 月可能就会出现 CPU 短缺 — 因为 agent 正在以一个完全没被 price in 的速度吃掉 CPU sandbox,而过去所有人都只盯着 GPU。
+
+go-to-market 那一段对技术型创始人单独值得听。16 年办 developer 大会的经验,让他学会把"体验"拆成 speaker / audience / sponsor 三方之间的激励问题。同一套方法论现在驱动 [[公司_Daytona]] 整个 GTM(没有 salesperson,用饭局和 meetup 取代 outbound),核心抓三件事 — awareness、preference,以及像 FedRAMP 这种"只有你能给"的确定性筹码。他对 customer support 的哲学一样朴素直接:第一时间响应,给一个预期解决时间,然后在客户察觉到延迟之前就主动给一个新的 ETA。"在他们想到这件事之前,你已经替他们想过了。"
+
+---
+
+Generated through the Follow Builders skill: https://github.com/zarazhangrui/follow-builders
+
+
+---
+## Update 07-54
+
+# AI Builders Digest — 2026-05-27
+
+> [!tldr]
+> 今日要点 / Today: builders converge on the **"set up the system before you ship"** thesis ([[人物_Peter_Yang]], [[人物_Garry_Tan]], [[人物_Peter_Steinberger]]); [[人物_Aaron_Levie]] pushes back on the "AI eats jobs" narrative; and [[人物_Ivan_Burazin]] ([[公司_Daytona]]) lays out a first-principles argument for why every AI agent needs its own [[概念_Sandbox]] computer — and why [[公司_AWS]] and [[公司_Azure]] cannot run them.
+
+## X / Twitter
+
+### [[人物_Peter_Yang]] on Codex vs Claude, tokenmaxxing, and shipping with systems ([原推 1](https://x.com/petergyang/status/2059099566377693305) · [原推 2](https://x.com/petergyang/status/2059070818798465330) · [原推 3](https://x.com/petergyang/status/2059029752858775581))
+
+[[公司_Roblox]] product lead [[人物_Peter_Yang]] published three notable takes today. On models, he says [[产品_Codex]] is "very good" and especially impressive at using a browser to test its own work, but [[产品_Claude]] still wins for design and frontend tasks. He coins **[[概念_Tokenmaxxing]] as "eating crab legs at the buffet"** — all-you-can-eat AI plans will not last forever, so extract value while you can. His third post reverses classic startup wisdom: building systems used to feel like procrastination versus shipping the MVP, but with AI agents it has become a prerequisite. He quotes [[人物_Ryan_Carson]]: *"You have to spend a lot of time setting up your documentation. Build all that into a cron job with a skill file, and suddenly you're doing the work of 10 people."*
+
+[[公司_Roblox]] 产品负责人 [[人物_Peter_Yang]] 今天发了三条值得看的内容。模型对比上,他说 [[产品_Codex]] "非常好",尤其会用浏览器自测产出令人印象深刻;但设计和前端任务上,[[产品_Claude]] 还是赢家。他把 **[[概念_Tokenmaxxing]] 类比成"在自助餐吃帝王蟹腿"** —— AI 包月套餐(all you can eat)不会一直在,趁现在赶紧把价值榨干。第三条则把创业老话反了过来:过去花时间搭系统、做基础设施会被视作拖延 MVP,但在 agent 时代,这反而是高效出货的前置条件。他引用 [[人物_Ryan_Carson]] 的话:*"我们以前说要做最小可用的 MVP,不要花时间在系统上。现在完全反过来了。你必须花大量时间搭文档,把所有东西塞进一个 cron job 加一个 skill file,然后你一个人就能干十个人的活。"*
+
+#ai/products #ai/agents
+
+### [[人物_Amanda_Askell]] disclaims any blog posts attributed to her ([原推](https://x.com/AmandaAskell/status/2058994218484338726))
+
+[[公司_Anthropic]] philosopher and ethicist [[人物_Amanda_Askell]] posted a short authenticity disclaimer: she has not written a personal blog post in over 5 years, so any posts circulating under her name are not hers. She said she will update if that ever changes. A quiet but pointed signal from an AI ethicist about real-name fabrication in the AI era.
+
+[[公司_Anthropic]] 哲学家、伦理学家 [[人物_Amanda_Askell]] 发了一条简短的"防冒名"声明:她已经超过 5 年没写过个人博客了,网上任何挂她名字的博客文章都不是她写的。她说如果哪天真开始写了会更新。一位 AI 伦理学家在 AI 时代,对"以真名捏造内容"现象一次安静但锋利的提醒。
+
+#ai/ethics
+
+### [[人物_Aaron_Levie]] on why AI will not kill jobs ([原推](https://x.com/levie/status/2059025559896883489))
+
+[[公司_Box]] CEO [[人物_Aaron_Levie]] sides with [[公司_Goldman_Sachs]]'s CEO against the pessimistic "AI will kill jobs" take. His argument: if you had looked at how much faster work got over the past few decades — even before AI — you would have predicted no jobs left, and yet here we are. What actually happens is that **expectations expand to absorb the automation**. We get more financial analysis from analysts, more comprehensive legal advice, more tailored financial offerings, deeper medical advice. Once any player uses automation to deliver *more*, the rest must match or lose. The static-world view of jobs is the bug in the pessimistic argument.
+
+[[公司_Box]] CEO [[人物_Aaron_Levie]] 与 [[公司_Goldman_Sachs]] CEO 站在一边,反对"AI 会消灭工作岗位"的悲观论调。他的论点是:如果你回头看过去几十年工作效率的提升(甚至在 AI 之前),你早就该预测工作岗位会消失,但事实并没有。真正发生的是,**期望值会扩张,把自动化带来的红利全部吸收掉**。我们从分析师那里得到更多财务分析、更完整的法律建议、更精细的金融服务、更深入的医疗诊断。只要有一家公司用自动化做出"更多",其他人就必须跟上,否则就会被市场淘汰。把世界看成静态的,才是这套悲观推理真正的漏洞。
+
+#ai/economy
+
+### [[人物_Garry_Tan]] on making agents self-improve via skill files and LLM-as-judge ([原推](https://x.com/garrytan/status/2059148823403082154))
+
+[[公司_Y_Combinator]] CEO [[人物_Garry_Tan]] shared a concrete recipe for making agents self-improve: literally tell the agent "use three different frontier models to look at the inputs and outputs of your skill file, rate it on effectiveness, ask why it isn't a 10, and how to get there." Run it a few times. Because the result lives in a skill file with code, evals (LLM-as-judge), and unit tests, **the gains stick forever**. It is a clean articulation of the eval loop most teams talk about but few actually run.
+
+[[公司_Y_Combinator]] CEO [[人物_Garry_Tan]] 分享了一个让 agent 自我迭代的具体配方:直接对 agent 说 —— "用三个不同的前沿模型,去看你的 skill file 调用代码的输入和输出,给它在有效性上打分。为什么不是 10 分?要怎么改才能到 10 分?"。反复跑几轮。因为结果固化在一个带 evals(LLM-as-judge)和单元测试的 skill file 里,**收益会永远保留下来**。这是很多团队都在谈、但很少真正跑起来的"评估闭环"最干净的一次表述。
+
+#ai/evals #ai/agents
+
+### [[人物_Nikunj_Kothari]] on why a VC has to build ([原推](https://x.com/nikunj/status/2058927145519562867))
+
+[[公司_FPV_Ventures]] partner [[人物_Nikunj_Kothari]] pushes back on people DM-ing him asking why a VC is building. His answer: the only way to stay at the frontier is to ship code yourself — priors get reset every few months. He frames it as the *bitter lesson* for everyone: **"Automate or get automated."** Sitting still and doing knowledge work the old way when you have "alien super intelligence" in your hands is the actually irrational choice.
+
+[[公司_FPV_Ventures]] 合伙人 [[人物_Nikunj_Kothari]] 反击那些每周私信他、问"你不是 VC 吗为什么还在 build"的人。他的回答是:行业变化太快,唯一能跟上前沿的方式就是亲手 build —— priors 每几个月就要重写一次。他把这总结成所有人的 *bitter lesson*:**"自动化别人,要么被自动化"**。手里捏着"外星超级智能",还坚持按老方法做知识工作,才是真正不理性的选择。
+
+#ai/builders
+
+### [[人物_Peter_Steinberger]] on the [[产品_OpenClaw]] dependency purge and token-efficient skills ([原推 1](https://x.com/steipete/status/2058922222790525272) · [原推 2](https://x.com/steipete/status/2058917897590673525))
+
+[[人物_Peter_Steinberger]] shared two engineering-focused posts. First, [[产品_OpenClaw]] continued its dependency purge by replacing Sharp and Jimp with **photon**, a small WebAssembly module running compiled Rust for image processing — **2MB vs 140MB**. Second, a sharp note on skill design: most skills "write books in the skill description, and all that crap is loaded into every context." He recommends asking your agent to be token-efficient and to relax grammar when authoring skills, and shared a skill he wrote that finds the worst offenders.
+
+[[人物_Peter_Steinberger]] 发了两条工程向的内容。一是 [[产品_OpenClaw]] 继续清理依赖,把 Sharp 和 Jimp 换成了 **photon** —— 一个用 Rust 编译进 WebAssembly 的小模块来做图像处理,**2MB 替代了原来的 140MB**。二是对 skill 设计的犀利提醒:很多人把 skill description 写成一本书,"所有这些垃圾都会被加载到每一个 context 里"。他建议在写 skill 时让 agent 注意 token 效率、放宽语法约束,并附上了他自己写的、专门找出最严重违规者的 skill。
+
+#ai/agents #ai/skills
+
+### [[人物_Dan_Shipper]] notices the Pope echoing [[公司_Every]] from 2024 ([原推](https://x.com/danshipper/status/2058962119287038145))
+
+[[公司_Every]] CEO [[人物_Dan_Shipper]] flagged that the Pope's latest framing of humanity at a "pivotal choice — to construct a new Tower of Babel or to build the city in which God and humanity dwell together" echoes themes [[公司_Every]] has been writing since 2024. The half-joking takeaway: the AI-meets-meaning conversation has moved from tech blogs into the Vatican.
+
+[[公司_Every]] CEO [[人物_Dan_Shipper]] 注意到教皇最新的表述 —— 人类正处在"建造新巴别塔,还是建造神与人共居之城"的关键抉择 —— 和 [[公司_Every]] 自 2024 年起一直在写的主题不谋而合。半开玩笑的结论:AI 与意义的讨论,已经从科技博客一路渗透到了梵蒂冈。
+
+#ai/culture
+
+## Podcasts
+
+### [[人物_Ivan_Burazin]] on [[人物_Matt_Turck]]'s MAD Podcast — *Why AWS and Azure Cannot Run Autonomous AI* ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
+
+> [!tldr]
+> **The Takeaway:** Every AI agent will need at least one [[概念_Sandbox]] — its own computer — and the hyperscalers' stateless, slow-starting infrastructure is the wrong shape for the job.
+
+[[公司_Daytona]] CEO [[人物_Ivan_Burazin]] has been building developer tools for sixteen years (he started [[产品_CodeAnywhere]] in 2009, roughly a decade and a half before its moment). His core argument: an [[概念_Agent]] is a *digital knowledge worker*, and any sophisticated knowledge worker needs a computer. The shift from chat to action means we need millions of cheap, stateful Linux / Windows / Mac / Android boxes — and the [[公司_AWS]] and [[公司_Azure]] stack was built for the opposite world: stateless web apps you do *not* want changing on the fly. As he puts it, a truck factory and a sports car factory have four wheels in common and almost nothing else.
+
+The technical reveal that justifies the title: [[公司_Daytona]] threw out [[产品_Kubernetes]] and wrote their own scheduler, because off-the-shelf orchestrators were built for ephemeral, Lambda-style workloads, not the long-running, snapshot-able, stateful sandboxes agents actually need. Their sandboxes spin up in **60 milliseconds** and they can launch 50,000 in 70 seconds, with customers running billions per day. For [[概念_RL]] researchers, every CPU-sandbox spin-up delay is a GPU idling — and GPUs are the expensive thing.
+
+A few non-obvious points worth keeping:
+
+- **Memory is not solved.** The state of the art is "dump things into MD files." Models do not actually learn on the job — "you do something five times and it can mess up the sixth time, literally every single time."
+- **The CPU shortage is coming.** [[人物_Dylan_Patel]] and [[公司_SemiAnalysis]] modeled "no more CPUs around October." Agents and RL both need huge CPU fleets just to keep GPUs hot.
+- **Go-to-market = experience, not features.** Burazin runs zero salespeople and drives growth through events, X, and obsessive support response times. His framework: awareness → preference → deterministic differentiators (e.g. FedRAMP). If features are equal, the job is making people prefer you.
+- **Do not bet on the architecture.** "I really really don't think [today's transformer stack] is the end state." Wetware experiments and biologically-inspired alternatives could reshape every assumption.
+
+> [!quote]
+> *"We are a part of this like super cycle right now, and the super cycle does not last forever. So if you're gonna pause by the super cycle, you are ceding market — that is what you're doing."* — [[人物_Ivan_Burazin]]
+
+[[公司_Daytona]] CEO [[人物_Ivan_Burazin]] 做开发者工具已经 16 年(他 2009 年就开始做 [[产品_CodeAnywhere]],比真正的市场窗口早了整整十多年)。他的核心论点:[[概念_Agent]] 本质上是一个*数字知识工作者*,任何"做正经事"的知识工作者都需要一台电脑。从聊天到行动的转变,意味着我们需要数以百万计的、廉价、可销毁、有状态的 Linux / Windows / Mac / Android 机器 —— 而 [[公司_AWS]] 和 [[公司_Azure]] 的栈是为相反的世界打造的:无状态的 Web 应用,而且你**不希望**它们运行过程中被改动。他打了个比方:卡车厂和跑车厂只有"四个轮子"这一个共同点,其余的架构完全不一样。
+
+支撑标题的技术故事是:[[公司_Daytona]] 直接放弃了 [[产品_Kubernetes]],自己写了调度器。因为现成的编排器是为 Lambda 那种 ephemeral 工作负载设计的,不是为 agent 实际需要的"长生命周期、可快照、有状态"沙盒设计的。他们的沙盒**60 毫秒**冷启动,70 秒内能拉起 5 万个,有客户一天用掉几十亿个。对 [[概念_RL]] 研究者来说,CPU 沙盒每多一秒冷启动,就意味着 GPU 多空闲一秒 —— 而 GPU 才是真正贵的东西。
+
+几个值得记住的、不那么显然的观点:
+
+- **记忆问题还没解决。** 当下的 SOTA 就是"把东西丢进 markdown 文件"。模型其实并不会在工作中学习 —— "同一件事让它做五次都对,第六次照样会搞砸,每次都这样。"
+- **CPU 短缺正在路上。** [[人物_Dylan_Patel]] 和 [[公司_SemiAnalysis]] 测算大约在 10 月就"没 CPU 可买了"。Agent 和 RL 都需要海量 CPU 集群来喂饱 GPU。
+- **Go-to-market 拼的是体验,不是 feature。** Burazin 团队零销售,增长靠线下活动、X、以及极致的客户响应速度。他的框架是:awareness → preference → 确定性差异化(比如 FedRAMP)。功能相当时,核心任务就是让用户偏好你。
+- **别赌当前的架构是终局。** "我真的、真的不认为(今天的 transformer 栈)是最终形态。" 类脑湿件实验、生物启发的替代方案,都可能颠覆现在所有的假设。
+
+> [!quote]
+> *"我们正处在一个超级周期里,而超级周期不会一直持续。所以如果你在这个超级周期里选择暂停,那你就是在拱手让出市场 —— 你做的就是这件事。"* —— [[人物_Ivan_Burazin]]
+
+#ai/agents #ai/infrastructure #ai/sandbox
+
+Generated through the Follow Builders skill: https://github.com/zarazhangrui/follow-builders
