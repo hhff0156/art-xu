@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM 的发展历程 2017—2026</title>
+<link href="https://fonts.googleapis.cn/css2?display=swap&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#e8b84b;--blue:#4a9eff;--teal:#2dd4bf;--purple:#a78bfa;--coral:#f97066;
+  --bg:#0a0e1a;--card:#111827;
+  --t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;
+  --bdr:rgba(255,255,255,0.08);--bdg:rgba(232,184,75,0.25);
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+
+/* ── deck & slides ── */
+#deck{width:100vw;height:100vh;position:relative}
+.slide{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;
+  padding:5% 7%;
+  background:var(--bg);
+  overflow:hidden;
+}
+.slide.active{display:flex}
+.slide::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 12.5%,rgba(255,255,255,0.008) 12.5%,rgba(255,255,255,0.008) calc(12.5% + 1px));
+  pointer-events:none;
+}
+
+/* ── controls ── */
+#ctrl{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:12px;
+  background:rgba(10,14,26,0.92);border:1px solid var(--bdr);
+  border-radius:40px;padding:10px 22px;z-index:9999;
+  backdrop-filter:blur(10px);
+}
+#ctrl button{
+  background:none;border:1px solid var(--bdr);color:var(--t2);
+  font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;
+  font-family:'Noto Sans SC',sans-serif;transition:all .15s;
+}
+#ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:60px;text-align:center}
+
+/* ── progress bar ── */
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .3s;z-index:9999}
+
+/* ── slide header ── */
+.sh{display:flex;align-items:center;gap:3%;margin-bottom:4%;flex-shrink:0}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(16px,2.4vw,30px);font-weight:600;color:var(--t1);white-space:nowrap}
+.al{flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+.pn{position:absolute;bottom:3%;right:7%;font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3)}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t3);margin-bottom:4%;line-height:1.6;flex-shrink:0}
+
+/* colors */
+.c1{color:var(--blue)}.c2{color:var(--purple)}.c3{color:var(--teal)}.c4{color:var(--gold)}.c5{color:var(--coral)}
+.b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}.b4{background:var(--gold)}.b5{background:var(--coral)}
+
+/* ── COVER ── */
+.cover{justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 75% 55% at 82% 50%,#1a2a4a,var(--bg) 70%)}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:4px;color:var(--gold);margin-bottom:2%}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:2%}
+.cover h1 span{color:var(--gold)}
+.c-sub{font-size:clamp(12px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:5%;max-width:42%;line-height:1.75}
+.ctag{display:inline-block;border:1px solid var(--bdg);color:var(--gold);font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-right:8px;margin-bottom:8px}
+.orb{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:50%;opacity:.1}
+.orb circle{fill:none;stroke:var(--blue);stroke-width:1}
+
+/* ── 5-phase grid ── */
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;flex:1}
+.pc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5% 4%;position:relative}
+.pb{position:absolute;top:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0}
+.pi{font-size:clamp(18px,2vw,26px);margin-bottom:8%;display:block}
+.pp{font-size:clamp(9px,0.85vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.pn2{font-family:'Noto Serif SC',serif;font-size:clamp(11px,1.2vw,15px);font-weight:600;color:var(--t1);margin-bottom:10%;line-height:1.4}
+.pkw{font-size:clamp(9px,0.95vw,12px);color:var(--t3);line-height:2.1}
+
+/* ── 2-col timeline ── */
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%;display:flex;flex-direction:column}
+.ty{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-2px;margin-bottom:2%}
+.th{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:4%;line-height:1.4}
+.tp{list-style:none}
+.tp li{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3% 0 3% 6%;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tp li:last-child{border-bottom:none}
+.tp li::before{content:'';position:absolute;left:0;top:1em;width:5px;height:1px;background:var(--t3)}
+.ts{margin-top:auto;padding-top:4%;font-size:clamp(9px,0.9vw,11px);color:var(--gold);font-style:italic;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06)}
+
+/* ── 3-col content ── */
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;flex:1}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%}
+.cl{font-size:clamp(8px,0.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.ct{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.35vw,16px);font-weight:600;margin-bottom:5%;line-height:1.4}
+.cb{font-size:clamp(10px,1.1vw,13px);color:var(--t2);line-height:1.75}
+.cb p{margin-bottom:8%}.cb p:last-child{margin-bottom:0}
+.tr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5%}
+.tg{font-size:clamp(9px,0.85vw,11px);padding:2px 8px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--bdr)}
+
+/* ── evo table ── */
+.ew{flex:1;overflow:hidden}
+.et{width:100%;border-collapse:collapse}
+.et th{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);text-align:left;padding:3%;border-bottom:1px solid var(--bdr);font-weight:400}
+.et td{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3%;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.6}
+.et tr:last-child td{border-bottom:none}
+.et td:first-child{color:var(--t1);font-weight:500}
+.te{color:#475569!important}.tm{color:#94a3b8!important}.tn{color:var(--teal)!important}
+
+/* ── mainline ── */
+.ml{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0;margin:3% 0 4%}
+.mn{background:var(--card);border:1px solid var(--bdr);border-radius:3px;padding:2% 3%;font-size:clamp(10px,1.1vw,13px);color:var(--t1);white-space:nowrap}
+.ma{color:var(--gold);font-size:clamp(12px,1.4vw,16px);padding:0 1%}
+.ig{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;margin-top:3%}
+.ic{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:4%}
+.il{font-size:clamp(8px,0.8vw,10px);letter-spacing:2px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.it{font-size:clamp(10px,1.05vw,12px);color:var(--t2);line-height:1.7}
+
+/* ── conclusion ── */
+.concl{justify-content:center;background:radial-gradient(ellipse 65% 55% at 30% 50%,#0f1f3d,var(--bg) 70%)}
+.cq{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.8vw,22px);font-weight:400;line-height:1.9;color:var(--t1);max-width:75%;margin:0 auto 5%;text-align:center}
+.cq em{color:var(--gold);font-style:normal}
+.ctags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xtag{font-size:clamp(9px,1vw,12px);padding:5px 16px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr);color:var(--t2)}
+
+/* ── keyboard hint ── */
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<div id="hint">← → 或点击按钮翻页</div>
+
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide cover active">
+  <div class="c-eye">2017 — 2026 &nbsp;|&nbsp; LLM EVOLUTION</div>
+  <h1>LLM 的<span>发展历程</span></h1>
+  <p class="c-sub">从 Transformer 架构奠基，到智能体与可信 AI 时代<br>十年技术跃迁的核心脉络</p>
+  <div>
+    <span class="ctag">架构创新</span><span class="ctag">规模扩张</span><span class="ctag">对话交互</span>
+    <span class="ctag">多模态融合</span><span class="ctag">智能体化</span><span class="ctag">可信 AI</span>
+  </div>
+  <svg class="orb" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="110"/>
+    <circle cx="300" cy="300" r="190"/>
+    <circle cx="300" cy="300" r="265"/>
+    <circle cx="300" cy="300" r="295" stroke-dasharray="4 8"/>
+  </svg>
+  <div class="pn">01 / 13</div>
+</div>
+
+<!-- S02 五大阶段 -->
+<div class="slide">
+  <div class="sh"><span class="sn">02</span><h2>五大发展阶段总览</h2><div class="al"></div></div>
+  <p class="si">2017—2026 年，LLM 发展归纳为五个递进阶段，每个阶段都标志着能力边界的根本性突破。</p>
+  <div class="pg">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">⬡</span><div class="pp">2017 — 2018</div><div class="pn2">架构奠基阶段</div><div class="pkw">Transformer<br>注意力机制<br>BERT / GPT-1<br>预训练 + 微调</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">⬡</span><div class="pp">2019 — 2020</div><div class="pn2">规模扩张阶段</div><div class="pkw">GPT-2 / GPT-3<br>1750 亿参数<br>零/少样本学习<br>规模定律</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">⬡</span><div class="pp">2021 — 2022</div><div class="pn2">多模态探索阶段</div><div class="pkw">CLIP / 代码模型<br>ChatGPT<br>指令微调 / RLHF<br>大众化普及</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">⬡</span><div class="pp">2023 — 2024</div><div class="pn2">生态爆发阶段</div><div class="pkw">GPT-4 / LLaMA<br>RAG 检索增强<br>AI Agent<br>长上下文</div></div>
+    <div class="pc"><div class="pb b5"></div><span class="pi c5">⬡</span><div class="pp">2025 — 2026</div><div class="pn2">智能体与行业化</div><div class="pkw">推理模型<br>多步骤智能体<br>实时多模态<br>可信 AI</div></div>
+  </div>
+  <div class="pn">02 / 13</div>
+</div>
+
+<!-- S03 2017-2018 -->
+<div class="slide">
+  <div class="sh"><span class="sn">03</span><h2>架构奠基阶段（2017—2018）</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c1">2017</div>
+      <div class="th">Transformer 模型提出</div>
+      <ul class="tp">
+        <li>注意力机制替代传统 RNN / LSTM，大幅提升并行计算效率</li>
+        <li>有效解决长距离依赖问题，上下文关联捕捉更精准</li>
+        <li>为超大规模训练提供坚实的可扩展架构基础</li>
+        <li>开启大规模预训练模型时代的序幕</li>
+        <li>推动 NLP 从手工特征工程转向数据驱动学习</li>
+      </ul>
+      <div class="ts">架构突破：从序列建模到全局注意力，语言模型进入新纪元</div>
+    </div>
+    <div class="tc">
+      <div class="ty c1">2018</div>
+      <div class="th">预训练语言模型兴起</div>
+      <ul class="tp">
+        <li>BERT：双向 Transformer 编码器，显著提升自然语言理解任务</li>
+        <li>GPT-1：验证生成式预训练的有效性，奠定 GPT 系列基础</li>
+        <li>预训练 + 微调范式确立，先训通用能力，再适配具体任务</li>
+        <li>NLP 从特征工程时代正式转向大规模预训练范式</li>
+        <li>下游任务建模成本大幅降低，AI 应用门槛开始下降</li>
+      </ul>
+      <div class="ts">范式确立：预训练 + 微调成为主流，大模型时代拉开帷幕</div>
+    </div>
+  </div>
+  <div class="pn">03 / 13</div>
+</div>
+
+<!-- S04 2019-2020 -->
+<div class="slide">
+  <div class="sh"><span class="sn">04</span><h2>规模扩张阶段（2019—2020）</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c2">2019</div>
+      <div class="th">GPT-2：通用生成能力初现</div>
+      <ul class="tp">
+        <li>强调无监督学习，文本生成质量大幅提升</li>
+        <li>展示大规模语言模型的通用生成潜力</li>
+        <li>参数量增长带来能力提升，规模化路径初步验证</li>
+        <li>微调技术快速发展，推动模型从实验走向实际任务</li>
+        <li>初步体现规模化带来的"涌现能力"现象</li>
+      </ul>
+      <div class="ts">关键词：GPT-2 · 无监督 · 规模化 · 涌现能力</div>
+    </div>
+    <div class="tc">
+      <div class="ty c2">2020</div>
+      <div class="th">GPT-3：大型语言模型阶段开启</div>
+      <ul class="tp">
+        <li>参数规模达 1750 亿，语言理解与生成能力质的飞跃</li>
+        <li>零样本与少样本学习，大幅减少对标注数据的依赖</li>
+        <li>提示词工程受到关注，任务通过自然语言描述即可完成</li>
+        <li>模型从"工具接口"转向"语言接口"，交互方式根本改变</li>
+        <li>规模定律成为重要研究方向，参数·数据·算力共同决定能力</li>
+      </ul>
+      <div class="ts">关键词：GPT-3 · 1750亿参数 · 零样本 · 提示词 · 规模定律</div>
+    </div>
+  </div>
+  <div class="pn">04 / 13</div>
+</div>
+
+<!-- S05 2021 -->
+<div class="slide">
+  <div class="sh"><span class="sn">05</span><h2>多模态探索阶段 · 上（2021）</h2><div class="al"></div></div>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">图文理解</div>
+      <div class="ct c3">CLIP 等图文对齐模型</div>
+      <div class="cb">
+        <p>连接图像与文本语义空间，实现跨模态理解能力。推动图像检索、图文匹配、视觉问答等应用快速发展。</p>
+        <p>模型从"读写文字"扩展到理解更丰富的信息形式，多模态理解成为重要研究方向。</p>
+      </div>
+      <div class="tr"><span class="tg">CLIP</span><span class="tg">跨模态</span><span class="tg">图文匹配</span><span class="tg">视觉语言</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">图像生成</div>
+      <div class="ct c3">生成式图像模型发展</div>
+      <div class="cb">
+        <p>文本生成图像能力逐步增强，多模态生成成为重要方向。扩散模型（Diffusion Models）开始崭露头角。</p>
+        <p>为后续 Stable Diffusion、DALL·E 等文生图应用铺路，AI 创作能力边界大幅扩展。</p>
+      </div>
+      <div class="tr"><span class="tg">文生图</span><span class="tg">扩散模型</span><span class="tg">多模态生成</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">代码智能</div>
+      <div class="ct c3">代码大模型兴起</div>
+      <div class="cb">
+        <p>Codex 等代码大模型支持代码补全与生成，开发者生产力大幅提升，AI 辅助编程场景率先落地。</p>
+        <p>大模型从"内容生成工具"转变为"工作效率工具"，开发者成为最早大规模受益的群体。</p>
+      </div>
+      <div class="tr"><span class="tg">Codex</span><span class="tg">代码补全</span><span class="tg">AI 编程</span></div>
+    </div>
+  </div>
+  <div class="pn">05 / 13</div>
+</div>
+
+<!-- S06 2022 -->
+<div class="slide">
+  <div class="sh"><span class="sn">06</span><h2>多模态探索阶段 · 下（2022）</h2><div class="al"></div></div>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">大众化突破</div>
+      <div class="ct c3">ChatGPT 推动破圈</div>
+      <div class="cb">
+        <p>对话式界面大幅降低使用门槛，普通用户无需懂模型，即可完成写作、总结、翻译、问答等任务。</p>
+        <p>大语言模型从技术圈走向社会大众，AI 认知普及加速，月活用户创历史纪录。</p>
+      </div>
+      <div class="tr"><span class="tg">ChatGPT</span><span class="tg">对话式 AI</span><span class="tg">大众化</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">对齐技术</div>
+      <div class="ct c3">指令微调与 RLHF</div>
+      <div class="cb">
+        <p>指令微调让模型更好理解人类意图，提高任务完成度和交互自然度，显著增强多轮对话能力。</p>
+        <p>RLHF（人类反馈强化学习）提升回答有用性与安全性，减少不符合人类偏好的输出，强化对齐能力。</p>
+      </div>
+      <div class="tr"><span class="tg">指令微调</span><span class="tg">RLHF</span><span class="tg">人类对齐</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">多模态持续</div>
+      <div class="ct c3">图文多模态能力完善</div>
+      <div class="cb">
+        <p>模型支持图像、文本等多模态输入，实现跨模态任务处理，视觉语言理解能力持续增强。</p>
+        <p>应用于图像描述、图像问答等场景，为后续原生多模态模型的全面爆发奠定能力基础。</p>
+      </div>
+      <div class="tr"><span class="tg">图文问答</span><span class="tg">多模态输入</span><span class="tg">视觉理解</span></div>
+    </div>
+  </div>
+  <div class="pn">06 / 13</div>
+</div>
+
+<!-- S07 2023 -->
+<div class="slide">
+  <div class="sh"><span class="sn">07</span><h2>生态爆发阶段 · 上（2023）</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c4">GPT-4</div>
+      <div class="th">高性能模型与开源生态</div>
+      <ul class="tp">
+        <li>GPT-4 提升复杂推理、写作、代码和图像理解等多项能力</li>
+        <li>长文本和复杂任务处理能力显著增强，接近专业级辅助工具</li>
+        <li>LLaMA 等开源模型降低研究和商业门槛，推动社区创新</li>
+        <li>企业可私有化部署、微调和定制模型，生态多元化加速</li>
+        <li>开源与闭源路线并行发展，形成良性竞争格局</li>
+      </ul>
+      <div class="ts">关键词：GPT-4 · LLaMA · 开源生态 · 多模态推理</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">RAG</div>
+      <div class="th">检索增强与 Agent 雏形</div>
+      <ul class="tp">
+        <li>RAG 连接外部知识库，让模型回答更准确、知识更及时</li>
+        <li>企业知识问答、文档分析、客服系统大量采用 RAG 架构</li>
+        <li>AI Agent 概念升温，模型开始结合工具调用能力</li>
+        <li>支持任务规划和自动执行，从"问答助手"走向"任务助手"</li>
+        <li>工作流自动化开始成为核心应用方向，Agent 框架涌现</li>
+      </ul>
+      <div class="ts">关键词：RAG · 知识库 · AI Agent · 工具调用 · 任务规划</div>
+    </div>
+  </div>
+  <div class="pn">07 / 13</div>
+</div>
+
+<!-- S08 2024 -->
+<div class="slide">
+  <div class="sh"><span class="sn">08</span><h2>生态爆发阶段 · 下（2024）</h2><div class="al"></div></div>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">感知能力</div>
+      <div class="ct c4">原生多模态模型</div>
+      <div class="cb">
+        <p>支持文本、图像、音频、视频等多模态输入输出，提升实时语音交互与视觉理解能力。</p>
+        <p>AI 助手体验开始接近自然交流，交互方式发生根本性转变，从聊天框走向环境感知。</p>
+      </div>
+      <div class="tr"><span class="tg">原生多模态</span><span class="tg">实时语音</span><span class="tg">视觉理解</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">上下文与推理</div>
+      <div class="ct c4">长上下文与工具调用</div>
+      <div class="cb">
+        <p>长上下文支持处理完整文档、代码库和超长对话，增强法律、金融、科研场景的深度应用。</p>
+        <p>工具调用能力提升，模型可调用搜索、代码解释器、数据库等外部工具，推动 Agent 工作流落地。</p>
+      </div>
+      <div class="tr"><span class="tg">长上下文</span><span class="tg">工具调用</span><span class="tg">Agent 工作流</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">效率与普及</div>
+      <div class="ct c4">小模型与端侧部署</div>
+      <div class="cb">
+        <p>开源与闭源模型竞争加剧，开源模型性能快速追赶，企业可按成本、安全和需求灵活选择。</p>
+        <p>小模型与端侧模型降低推理成本，支持隐私保护场景，推动 AI 进入手机、PC 和边缘设备。</p>
+      </div>
+      <div class="tr"><span class="tg">小模型</span><span class="tg">端侧部署</span><span class="tg">隐私保护</span></div>
+    </div>
+  </div>
+  <div class="pn">08 / 13</div>
+</div>
+
+<!-- S09 2025 -->
+<div class="slide">
+  <div class="sh"><span class="sn">09</span><h2>智能体与行业化阶段 · 上（2025）</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c5">推理</div>
+      <div class="th">推理型模型快速发展</div>
+      <ul class="tp">
+        <li>强化数学、代码和复杂逻辑任务能力，追求更深的思考过程</li>
+        <li>通过"链式思考"提升解题质量和可靠性</li>
+        <li>适用于科研、编程、规划等高难度多步骤任务</li>
+        <li>不再只追求快速回答，而是追求更可靠的推理链条</li>
+        <li>推理能力成为各大模型的核心竞争焦点</li>
+      </ul>
+      <div class="ts">关键词：推理模型 · 链式思考 · 数学代码 · 复杂逻辑</div>
+    </div>
+    <div class="tc">
+      <div class="ty c5">协作</div>
+      <div class="th">智能体工作流与多模型协作</div>
+      <ul class="tp">
+        <li>智能体支持任务拆解、工具调用和多步骤持续执行</li>
+        <li>能完成调研、写作、编程、数据分析等复合型任务</li>
+        <li>从单轮问答转向持续执行，AI 向"数字员工"形态演进</li>
+        <li>多模型协作成为趋势，不同模型承担规划、执行、校验角色</li>
+        <li>推理加速、蒸馏和量化技术推动大规模调用成本降低</li>
+      </ul>
+      <div class="ts">关键词：智能体 · 多步骤执行 · 多模型协作 · 成本优化</div>
+    </div>
+  </div>
+  <div class="pn">09 / 13</div>
+</div>
+
+<!-- S10 2026 -->
+<div class="slide">
+  <div class="sh"><span class="sn">10</span><h2>智能体与行业化阶段 · 下（2026）</h2><div class="al"></div></div>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">核心应用形态</div>
+      <div class="ct c5">智能体成为主流</div>
+      <div class="cb">
+        <p>AI 从回答问题转向主动完成任务，支持跨应用、跨系统、跨数据源协同操作。</p>
+        <p>在办公、开发、运营和个人助理场景深入落地，组织流程开始围绕 AI 能力重新设计。</p>
+      </div>
+      <div class="tr"><span class="tg">跨系统协同</span><span class="tg">主动执行</span><span class="tg">个人助理</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">行业深化</div>
+      <div class="ct c5">专业领域大模型</div>
+      <div class="cb">
+        <p>面向医疗、法律、金融、制造、教育等行业优化，结合行业知识、业务流程和合规要求。</p>
+        <p>从通用能力走向专业生产力，大模型应用从辅助问答深入到参与核心业务流程。</p>
+      </div>
+      <div class="tr"><span class="tg">医疗法律金融</span><span class="tg">行业合规</span><span class="tg">业务流程</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">安全治理</div>
+      <div class="ct c5">可信、安全与可控</div>
+      <div class="cb">
+        <p>加强内容安全、隐私保护和模型审计，提升对幻觉、偏见和滥用风险的控制能力。</p>
+        <p>推动模型治理与监管框架完善，可解释、可审计、可追责成为大规模商用的基础门槛。</p>
+      </div>
+      <div class="tr"><span class="tg">可信 AI</span><span class="tg">模型审计</span><span class="tg">模型治理</span></div>
+    </div>
+  </div>
+  <div class="pn">10 / 13</div>
+</div>
+
+<!-- S11 能力演进表 -->
+<div class="slide">
+  <div class="sh"><span class="sn">11</span><h2>各阶段核心能力演进对比</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:11%">能力维度</th>
+          <th style="width:29%">早期阶段（2017—2020）</th>
+          <th style="width:29%">中期阶段（2021—2022）</th>
+          <th style="width:31%">近期阶段（2023—2026）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>模型架构</td><td class="te">Transformer 基础架构，大规模解码器模型</td><td class="tm">指令调优模型，跨模态架构探索</td><td class="tn">MoE、长上下文、原生多模态、推理专用架构</td></tr>
+        <tr><td>训练方式</td><td class="te">预训练 + 任务微调，依赖大量标注数据</td><td class="tm">指令微调、RLHF 对齐，减少标注依赖</td><td class="tn">推理训练、多阶段对齐、蒸馏 + 量化优化</td></tr>
+        <tr><td>交互方式</td><td class="te">结构化文本输入输出，接口形式为主</td><td class="tm">对话式自然语言交互</td><td class="tn">语音、视觉、工具调用、多步骤智能体交互</td></tr>
+        <tr><td>主要能力</td><td class="te">语言理解与文本生成</td><td class="tm">少样本学习、多轮对话、跨模态理解</td><td class="tn">复杂推理、任务规划、工具执行、多模态协作</td></tr>
+        <tr><td>应用形态</td><td class="te">NLP 专项任务模型，研究为主</td><td class="tm">通用聊天助手，面向大众用户</td><td class="tn">智能体、行业系统、数字员工、企业流程</td></tr>
+        <tr><td>主要挑战</td><td class="te">模型效果不足，计算成本极高</td><td class="tm">幻觉与输出安全、对齐难题</td><td class="tn">可信合规、成本优化、复杂任务可靠性</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">11 / 13</div>
+</div>
+
+<!-- S12 核心主线 -->
+<div class="slide">
+  <div class="sh"><span class="sn">12</span><h2>核心发展主线</h2><div class="al"></div></div>
+  <p class="si">LLM 的发展不是年份的简单堆叠，而是能力的层层叠加——每一层突破都建立在前一层之上。</p>
+  <div class="ml">
+    <span class="mn">架构创新</span><span class="ma">→</span>
+    <span class="mn">预训练范式</span><span class="ma">→</span>
+    <span class="mn">规模扩张</span><span class="ma">→</span>
+    <span class="mn">通用生成</span><span class="ma">→</span>
+    <span class="mn">对话交互</span><span class="ma">→</span>
+    <span class="mn">多模态理解</span><span class="ma">→</span>
+    <span class="mn">工具 + RAG</span><span class="ma">→</span>
+    <span class="mn">智能体执行</span><span class="ma">→</span>
+    <span class="mn">行业化 · 可信 AI</span>
+  </div>
+  <div class="ig">
+    <div class="ic"><div class="il">架构突破</div><div class="it">Transformer 为大规模语言模型提供了可扩展的底层基础，使并行训练成为可能</div></div>
+    <div class="ic"><div class="il">规模突破</div><div class="it">GPT 系列验证大模型可成为通用语言接口，规模定律指引技术方向</div></div>
+    <div class="ic"><div class="il">交互突破</div><div class="it">ChatGPT 降低使用门槛，对话式 AI 推动大众化普及，月活破亿</div></div>
+    <div class="ic"><div class="il">生态突破</div><div class="it">开源模型、RAG、Agent 共同构建完整应用生态，推动企业大规模落地</div></div>
+    <div class="ic"><div class="il">治理突破</div><div class="it">安全、合规、可信成为大规模商用的必要条件，监管框架持续完善</div></div>
+  </div>
+  <div class="pn">12 / 13</div>
+</div>
+
+<!-- S13 CONCLUSION -->
+<div class="slide concl">
+  <div class="sh" style="justify-content:center;margin-bottom:4%"><span class="sn">13</span><h2>总结</h2><div class="al" style="flex:none;width:60px"></div></div>
+  <p class="cq">从 2017 年 Transformer 奠定架构基础开始，LLM 经历了<em>预训练、规模化、多模态、对话化、工具化、智能体化和行业化</em>的发展过程。到 2026 年，大模型的核心价值已不只是生成文本，而是成为能够<em>理解复杂信息、调用工具、执行任务、参与决策</em>并与人协作的智能系统。</p>
+  <div class="ctags">
+    <span class="xtag">2017 架构奠基</span>
+    <span class="xtag">2018 预训练范式</span>
+    <span class="xtag">2019—2020 规模扩张</span>
+    <span class="xtag">2021—2022 多模态与大众化</span>
+    <span class="xtag">2023—2024 生态爆发</span>
+    <span class="xtag">2025—2026 智能体 · 可信 AI</span>
+  </div>
+  <div class="pn">13 / 13</div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- controls -->
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 13</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 13;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+
+// swipe support
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+
+// init progress
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

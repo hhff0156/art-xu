@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI 战略、组织与落地路径｜AI 风险治理与高管决策框架</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif}
+
+/* ── Engine ──────────────────────────── */
+.deck{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(36px,4.8vh,68px) clamp(28px,7vw,108px) clamp(50px,6vh,76px);opacity:0;transform:translateX(32px);transition:opacity .44s cubic-bezier(.4,0,.2,1),transform .44s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto;z-index:2}
+.slide.center{align-items:center;text-align:center}
+
+/* ── Backgrounds ─────────────────────── */
+.bg-cover{background:radial-gradient(ellipse 90% 70% at 50% 25%,#0a1828 0%,#000 70%)}
+.bg-dark{background:#000}
+.bg-blue{background:radial-gradient(ellipse 75% 65% at 28% 45%,#050e1c 0%,#000 68%)}
+.bg-green{background:radial-gradient(ellipse 70% 60% at 65% 42%,#061410 0%,#000 68%)}
+.bg-red{background:radial-gradient(ellipse 70% 60% at 55% 38%,#1a0408 0%,#000 68%)}
+.bg-orange{background:radial-gradient(ellipse 70% 60% at 42% 40%,#160b00 0%,#000 68%)}
+.bg-purple{background:radial-gradient(ellipse 70% 60% at 55% 38%,#0d0820 0%,#000 68%)}
+
+/* ── Eyebrow ─────────────────────────── */
+.eyebrow{font-size:clamp(10px,1vw,13px);font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#6e6e73;margin-bottom:clamp(10px,1.6vh,18px);display:flex;align-items:center;gap:9px;flex-shrink:0}
+.eyebrow::before{content:"";display:block;width:22px;height:2px;border-radius:2px;flex-shrink:0}
+.eb-blue::before{background:linear-gradient(90deg,#2997ff,#bf5af2)}.eb-blue{color:#2997ff}
+.eb-green::before{background:linear-gradient(90deg,#30d158,#34c759)}.eb-green{color:#30d158}
+.eb-orange::before{background:linear-gradient(90deg,#ff9f0a,#ff6b00)}.eb-orange{color:#ff9f0a}
+.eb-red::before{background:linear-gradient(90deg,#ff453a,#ff6b00)}.eb-red{color:#ff453a}
+
+/* ── Typography ──────────────────────── */
+h1{font-size:clamp(38px,5.8vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.044em;color:#f5f5f7;max-width:1000px}
+h2{font-size:clamp(24px,3.6vw,52px);line-height:1.09;font-weight:700;letter-spacing:-.036em;color:#f5f5f7;max-width:1040px;margin-bottom:clamp(12px,1.8vh,20px)}
+h3{font-size:clamp(13px,1.35vw,18px);font-weight:600;letter-spacing:-.01em;color:#f5f5f7;margin-bottom:5px}
+p.lead{font-size:clamp(15px,1.5vw,20px);line-height:1.62;color:#a1a1a6;max-width:860px;margin-top:clamp(8px,1.3vh,14px)}
+
+.grad{background:linear-gradient(95deg,#2997ff 10%,#bf5af2 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-green{background:linear-gradient(95deg,#30d158,#34c759);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-orange{background:linear-gradient(95deg,#ff9f0a,#ff6b00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-red{background:linear-gradient(95deg,#ff453a,#ff9f0a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.blue{color:#2997ff}.purple{color:#bf5af2}.green{color:#30d158}
+.orange{color:#ff9f0a}.red{color:#ff453a}.silver{color:#8e8e93}
+
+/* ── Cards ───────────────────────────── */
+.cards{display:grid;gap:clamp(9px,1.1vw,14px);width:100%;margin-top:clamp(14px,2.2vh,24px)}
+.c2{grid-template-columns:repeat(2,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.c6{grid-template-columns:repeat(6,1fr)}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:clamp(13px,1.3vw,18px);padding:clamp(14px,1.7vw,22px)}
+.card.blue-c{background:rgba(41,151,255,.07);border-color:rgba(41,151,255,.22)}
+.card.green-c{background:rgba(48,209,88,.07);border-color:rgba(48,209,88,.22)}
+.card.warn-c{background:rgba(255,159,10,.07);border-color:rgba(255,159,10,.22)}
+.card.danger-c{background:rgba(255,69,58,.07);border-color:rgba(255,69,58,.22)}
+.card.purple-c{background:rgba(191,90,242,.07);border-color:rgba(191,90,242,.22)}
+.card.ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.07)}
+.card h3{color:#f5f5f7}
+.card p{font-size:clamp(12px,1.1vw,15px);color:#86868b;line-height:1.5;margin:0}
+.card .num{font-size:clamp(26px,2.6vw,36px);font-weight:700;background:linear-gradient(135deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:7px;line-height:1}
+.card.span2{grid-column:1/-1}
+.card.center{text-align:center}
+
+/* ── Statement ───────────────────────── */
+.statement{padding:clamp(18px,2.2vw,30px);border-radius:clamp(13px,1.4vw,20px);max-width:1000px}
+.st-blue{background:rgba(41,151,255,.07);border:1px solid rgba(41,151,255,.2)}
+.st-green{background:rgba(48,209,88,.07);border:1px solid rgba(48,209,88,.2)}
+.st-orange{background:rgba(255,159,10,.07);border:1px solid rgba(255,159,10,.2)}
+.st-red{background:rgba(255,69,58,.07);border:1px solid rgba(255,69,58,.2)}
+.st-neutral{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.big-quote{font-size:clamp(18px,2.6vw,38px);line-height:1.4;font-weight:600;letter-spacing:-.03em;color:#f5f5f7}
+
+/* ── Note ────────────────────────────── */
+.note{margin-top:clamp(12px,1.8vh,20px);padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,22px);border-radius:clamp(9px,.9vw,13px);font-size:clamp(12px,1.1vw,15px);color:#a1a1a6;line-height:1.55;max-width:1060px}
+.note.blue{background:rgba(41,151,255,.07);border-left:3px solid #2997ff}
+.note.green{background:rgba(48,209,88,.07);border-left:3px solid #30d158}
+.note.orange{background:rgba(255,159,10,.07);border-left:3px solid #ff9f0a}
+.note.red{background:rgba(255,69,58,.07);border-left:3px solid #ff453a}
+
+/* ── Table ───────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;margin-top:clamp(12px,1.8vh,20px)}
+.tbl th{padding:clamp(8px,.9vh,11px) clamp(11px,1.1vw,15px);font-size:clamp(10px,.95vw,12px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6e6e73;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;white-space:nowrap}
+.tbl td{padding:clamp(11px,1.3vh,15px) clamp(11px,1.1vw,15px);font-size:clamp(12px,1.1vw,15px);color:#a1a1a6;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:top;line-height:1.45}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{color:#f5f5f7;font-weight:500;white-space:nowrap}
+.tbl .hi td:first-child{color:#2997ff}
+.tbl .hi-green td:first-child{color:#30d158}
+.tbl .hi-orange td:first-child{color:#ff9f0a}
+.tbl .hi-red td:first-child{color:#ff453a}
+.tbl .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.bg-low{background:rgba(48,209,88,.15);color:#86efac}
+.bg-mid{background:rgba(255,159,10,.15);color:#fcd34d}
+.bg-high{background:rgba(255,69,58,.15);color:#fca5a5}
+.bg-ban{background:rgba(191,90,242,.15);color:#d8b4fe}
+
+/* ── Flow ────────────────────────────── */
+.flow{display:flex;align-items:stretch;width:100%;margin-top:clamp(12px,1.8vh,20px)}
+.flow-step{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:clamp(11px,1.1vw,15px);padding:clamp(12px,1.4vw,18px) clamp(8px,.9vw,12px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.flow-arrow{display:flex;align-items:center;color:#2997ff;font-size:clamp(13px,1.3vw,17px);padding:0 clamp(3px,.5vw,8px);flex-shrink:0}
+.flow-title{font-size:clamp(11px,1.05vw,14px);font-weight:600;color:#f5f5f7;margin-bottom:3px;line-height:1.3}
+.flow-sub{font-size:clamp(10px,.9vw,12px);color:#6e6e73;line-height:1.25}
+
+/* ── Steps (numbered vertical) ───────── */
+.steps{display:flex;flex-direction:column;gap:clamp(8px,1vh,12px);width:100%;margin-top:clamp(14px,2vh,22px)}
+.step-row{display:flex;align-items:flex-start;gap:clamp(12px,1.3vw,18px);padding:clamp(12px,1.4vw,18px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(12px,1.2vw,16px)}
+.step-num{min-width:clamp(28px,2.8vw,38px);height:clamp(28px,2.8vw,38px);border-radius:50%;display:grid;place-items:center;font-size:clamp(12px,1.2vw,15px);font-weight:700;flex-shrink:0;color:#fff}
+.step-num.sn-blue{background:linear-gradient(135deg,#2997ff,#bf5af2)}
+.step-num.sn-green{background:linear-gradient(135deg,#30d158,#0a8a38)}
+.step-num.sn-orange{background:linear-gradient(135deg,#ff9f0a,#ff6b00)}
+.step-body h3{font-size:clamp(13px,1.25vw,17px);margin-bottom:3px}
+.step-body p{font-size:clamp(11px,1.05vw,14px);color:#6e6e73;line-height:1.4;margin:0}
+
+/* ── Pills ───────────────────────────── */
+.pills{display:flex;flex-wrap:wrap;gap:clamp(6px,.7vw,9px);margin-top:clamp(12px,1.8vh,20px)}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:clamp(5px,.55vh,7px) clamp(11px,1.1vw,15px);font-size:clamp(11px,1.05vw,14px)}
+.pill.blue{background:rgba(41,151,255,.1);border:1px solid rgba(41,151,255,.25);color:#6cb4f5}
+.pill.green{background:rgba(48,209,88,.1);border:1px solid rgba(48,209,88,.25);color:#86efac}
+.pill.orange{background:rgba(255,159,10,.1);border:1px solid rgba(255,159,10,.25);color:#fcd34d}
+.pill.red{background:rgba(255,69,58,.1);border:1px solid rgba(255,69,58,.25);color:#fca5a5}
+.pill.gray{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#a1a1a6}
+
+/* ── Cover badge ─────────────────────── */
+.cover-badge{display:inline-block;border-radius:999px;padding:clamp(5px,.6vh,8px) clamp(13px,1.3vw,17px);font-size:clamp(11px,1.05vw,13px);font-weight:500;margin-bottom:clamp(14px,2.2vh,24px)}
+.cb-blue{background:rgba(41,151,255,.12);border:1px solid rgba(41,151,255,.28);color:#6cb4f5}
+.cb-green{background:rgba(48,209,88,.12);border:1px solid rgba(48,209,88,.28);color:#86efac}
+
+/* ── List ────────────────────────────── */
+ul.clean{list-style:none;padding:0;margin:clamp(7px,.9vh,11px) 0 0}
+ul.clean li{font-size:clamp(12px,1.1vw,15px);color:#86868b;padding:clamp(5px,.6vh,7px) 0;border-bottom:1px solid rgba(255,255,255,.055);display:flex;align-items:flex-start;gap:7px;line-height:1.45}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"—";color:#3d3d3f;flex-shrink:0;margin-top:1px}
+
+/* ── Sentence list ───────────────────── */
+.sentence-list{display:flex;flex-direction:column;gap:clamp(7px,.9vh,10px);margin-top:clamp(14px,2vh,22px);max-width:960px;width:100%}
+.sentence-item{padding:clamp(13px,1.5vh,18px) clamp(15px,1.6vw,22px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(10px,1vw,13px);font-size:clamp(13px,1.2vw,17px);color:#a1a1a6;line-height:1.5;display:flex;gap:12px}
+.sentence-item strong{color:#f5f5f7;flex-shrink:0}
+
+/* ── Big icon ────────────────────────── */
+.big-icon{font-size:clamp(28px,3vw,44px);line-height:1;margin-bottom:clamp(7px,.9vh,12px);display:block}
+
+/* ── Nav ─────────────────────────────── */
+.toolbar{position:fixed;top:16px;right:18px;z-index:30;display:flex;gap:7px}
+.toolbar button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f5f5f7;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit;backdrop-filter:blur(20px);transition:background .2s}
+.toolbar button:hover{background:rgba(41,151,255,.18)}
+.footer-bar{position:fixed;left:0;right:0;bottom:0;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(28px,7vw,108px);z-index:10;pointer-events:none}
+.footer-label{font-size:11px;color:#3d3d3f;letter-spacing:.03em}
+.pg-num{font-size:11px;color:#3d3d3f}
+.progress-line{position:fixed;bottom:0;left:0;height:1.5px;background:linear-gradient(90deg,#2997ff,#bf5af2,#30d158);transition:width .32s ease;z-index:30}
+
+/* ── Responsive ──────────────────────── */
+@media(max-width:960px){
+  .c3,.c4,.c6{grid-template-columns:repeat(2,1fr)}
+  .flow{flex-wrap:wrap}.flow-step{min-width:clamp(100px,40%,180px)}
+}
+@media(max-width:600px){
+  .c2,.c3,.c4,.c6{grid-template-columns:1fr}
+  .toolbar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="prevSlide()">← 上一页</button>
+  <button onclick="nextSlide()">下一页 →</button>
+  <button onclick="toggleFS()">全屏</button>
+  <button onclick="dlHTML()">下载</button>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ══════════════════════════════════════
+     总览封面
+════════════════════════════════════════ -->
+<section class="slide bg-cover center active">
+  <div class="cover-badge cb-blue">高管 AI 认知课 · 第五 &amp; 六课</div>
+  <h1>AI 转型的<span class="grad">系统工程</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(12px,2vh,20px) auto 0;max-width:700px">从单点试点走向系统转型，从大胆尝试走向可控创新</p>
+  <div class="pills" style="justify-content:center;margin-top:clamp(16px,2.5vh,26px)">
+    <span class="pill blue">AI 战略</span>
+    <span class="pill blue">组织机制</span>
+    <span class="pill blue">落地路径</span>
+    <span class="pill orange">风险治理</span>
+    <span class="pill orange">决策框架</span>
+    <span class="pill green">行动清单</span>
+  </div>
+</section>
+
+<!-- 两课定位 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">课程定位</div>
+  <h2>前四课解决 <span class="silver">"是什么、会变什么"</span>，<br/>后两课解决 <span class="blue">"怎么做、怎么管"</span></h2>
+  <div class="cards c2">
+    <div class="card blue-c">
+      <div class="num">05</div>
+      <h3>AI 战略、组织与落地路径</h3>
+      <p>核心问题：企业如何制定 AI 转型路线图？</p>
+      <p style="margin-top:8px;color:#6cb4f5">从单点试点走向系统转型</p>
+    </div>
+    <div class="card orange" style="background:rgba(255,159,10,.07);border-color:rgba(255,159,10,.22)">
+      <div class="num" style="background:linear-gradient(135deg,#ff9f0a,#bf5af2)">06</div>
+      <h3>AI 风险治理与高管决策框架</h3>
+      <p>核心问题：高管如何管好 AI、投对 AI？</p>
+      <p style="margin-top:8px;color:#fcd34d">从大胆尝试走向可控创新</p>
+    </div>
+  </div>
+  <div class="note blue">核心判断：企业 AI 转型不是买工具、上系统、做试点，而是战略、数据、场景、流程、组织、人才、治理共同演进的系统工程。</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     第五课封面
+════════════════════════════════════════ -->
+<section class="slide bg-cover center">
+  <div class="cover-badge cb-blue">第五课</div>
+  <h1>AI 战略、组织与<span class="grad">落地路径</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(12px,2vh,20px) auto 0;max-width:700px">企业如何制定 AI 转型路线图？</p>
+  <div class="statement st-blue" style="margin-top:clamp(16px,2.5vh,26px)">
+    <p class="big-quote" style="text-align:center;font-size:clamp(16px,2vw,28px)">AI 转型不是采购一个系统，<br/>而是战略共识、数据基础、业务场景、<br/>组织机制和能力建设的<span class="blue">系统工程</span>。</p>
+  </div>
+</section>
+
+<!-- 第五课目标 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">第五课目标</div>
+  <h2>本课结束后，高管应掌握<span class="blue">五项能力</span></h2>
+  <div class="cards c3" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card"><div class="num">01</div><h3>理解 AI 转型本质</h3><p>AI 不是外挂工具，而要嵌入业务流程和组织运行。</p></div>
+    <div class="card"><div class="num">02</div><h3>掌握六步路线图</h3><p>从认知统一、场景盘点、试点验证，到数据治理、平台建设、规模推广。</p></div>
+    <div class="card"><div class="num">03</div><h3>明确高管任务</h3><p>不只是批准预算，而是定方向、选场景、建机制、控风险。</p></div>
+    <div class="card"><div class="num">04</div><h3>理解组织机制</h3><p>AI 成败取决于高管推动、业务参与、中层执行和技术支撑。</p></div>
+    <div class="card"><div class="num">05</div><h3>推动第一批项目</h3><p>形成可试点、可衡量、可复制的推进方式。</p></div>
+    <div class="card ghost" style="display:flex;align-items:center;justify-content:center">
+      <p style="color:#3d3d3f;font-size:clamp(12px,1.1vw,15px);text-align:center">从尝试工具<br/>↓<br/>系统转型</p>
+    </div>
+  </div>
+</section>
+
+<!-- 常见误区 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-red">常见误区</div>
+  <h2>先纠正高管对 AI 落地的<span class="red">五大误区</span></h2>
+  <table class="tbl">
+    <thead><tr><th>误区</th><th>典型表现</th><th>正确理解</th></tr></thead>
+    <tbody>
+      <tr><td>把 AI 当工具采购</td><td>采购几个 SaaS 工具让员工自行使用</td><td>工具只是入口，流程和组织才决定价值</td></tr>
+      <tr><td>把 AI 当 IT 项目</td><td>全部交给技术部门推进</td><td>AI 必须由业务和技术部门共同负责</td></tr>
+      <tr><td>把 AI 当形象工程</td><td>做演示、做大屏、做样板间</td><td>应以真实业务价值和可复制能力为目标</td></tr>
+      <tr><td>把 AI 当降本手段</td><td>只关注能否少招人、裁岗位</td><td>更重要的是提效、提质、创新和组织升级</td></tr>
+      <tr><td>把 AI 当万能系统</td><td>期待一次上线解决所有问题</td><td>AI 需要分阶段试点、迭代和治理</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- AI 转型三层次 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">转型层次</div>
+  <h2>AI 转型的<span class="blue">三个层次</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>工具使用层</h3>
+      <p>员工个人效率提升</p>
+      <ul class="clean"><li>写材料、做纪要</li><li>查资料、生成文案</li></ul>
+    </div>
+    <div class="card blue-c">
+      <div class="num">02</div>
+      <h3>场景应用层</h3>
+      <p>部门流程效率提升</p>
+      <ul class="clean"><li>销售助手</li><li>客服知识库</li><li>合同初审</li></ul>
+    </div>
+    <div class="card purple-c">
+      <div class="num">03</div>
+      <h3>企业能力层</h3>
+      <p>AI 融入组织运行</p>
+      <ul class="clean"><li>数据治理</li><li>平台能力</li><li>流程重构</li><li>治理机制</li></ul>
+    </div>
+  </div>
+  <div class="note blue">企业可以从工具使用开始，但不能止步于工具使用。真正的 AI 转型，是让 AI 成为企业流程、知识、决策和创新的一部分。</div>
+</section>
+
+<!-- 六步路线图 总览 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eb-blue">核心框架</div>
+  <h2>企业 AI 转型<span class="blue">六步路线图</span></h2>
+  <div class="flow" style="margin-top:clamp(16px,2.5vh,26px)">
+    <div class="flow-step"><div class="flow-title">第一步</div><div class="flow-sub">认知统一</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">第二步</div><div class="flow-sub">场景盘点</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">第三步</div><div class="flow-sub">试点验证</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">第四步</div><div class="flow-sub">数据治理</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">第五步</div><div class="flow-sub">平台建设</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">第六步</div><div class="flow-sub">规模推广</div></div>
+  </div>
+  <table class="tbl" style="margin-top:clamp(14px,2vh,22px)">
+    <thead><tr><th>步骤</th><th>核心任务</th><th>高管关注点</th><th>关键产出</th></tr></thead>
+    <tbody>
+      <tr><td>认知统一</td><td>高管层统一 AI 认知和战略共识</td><td>AI 对公司意味着什么？</td><td>AI 战略共识会</td></tr>
+      <tr><td>场景盘点</td><td>从业务痛点中识别 AI 机会</td><td>哪些场景最值得做？</td><td>AI 场景清单</td></tr>
+      <tr><td>试点验证</td><td>选择小切口快速验证价值</td><td>是否能产生真实业务效果？</td><td>试点项目与评估报告</td></tr>
+      <tr><td>数据治理</td><td>整理数据、知识库、权限和流程</td><td>AI 是否有可靠上下文？</td><td>数据与知识治理方案</td></tr>
+      <tr><td>平台建设</td><td>选择工具、模型、系统集成方式</td><td>自建、采购还是混合？</td><td>AI 技术与平台方案</td></tr>
+      <tr><td>规模推广</td><td>培训、流程嵌入、制度调整</td><td>如何复制到更多部门？</td><td>推广机制与运营体系</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 第一步：认知统一 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">第一步</div>
+  <h2>认知统一：<span class="blue">管理层先达成五项共识</span></h2>
+  <div class="cards c3" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card blue-c"><h3>AI 是战略议题</h3><p>不只是 IT 议题，而是关乎竞争力和业务模式的方向判断。</p></div>
+    <div class="card blue-c"><h3>先做业务价值</h3><p>不先追求技术炫酷，而是从真实业务痛点出发。</p></div>
+    <div class="card blue-c"><h3>AI 是组织能力</h3><p>不是单点工具，而要嵌入流程、数据和组织机制。</p></div>
+    <div class="card blue-c"><h3>允许试错有边界</h3><p>鼓励快速试点，但要有安全、合规和责任边界。</p></div>
+    <div class="card blue-c"><h3>跨部门共同参与</h3><p>业务、技术、数据、法务、人力必须协同推进。</p></div>
+    <div class="card ghost" style="display:flex;align-items:center;justify-content:center;padding:clamp(14px,1.6vw,20px)">
+      <p style="color:#2997ff;font-size:clamp(12px,1.15vw,15px);text-align:center;line-height:1.6">AI 转型的第一步<br/>不是技术上线，<br/>而是管理层对方向、<br/>边界和投入形成一致判断。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 第二步：场景盘点 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">第二步</div>
+  <h2>场景盘点：从<span class="silver">五类业务问题</span>找 <span class="blue">AI 机会</span></h2>
+  <table class="tbl">
+    <thead><tr><th>问题类型</th><th>典型问题</th><th>可能场景</th></tr></thead>
+    <tbody>
+      <tr><td>效率问题</td><td>哪些工作重复、耗时、依赖人工？</td><td>会议纪要、文档摘要、客服问答</td></tr>
+      <tr><td>质量问题</td><td>哪些工作质量不稳定、依赖个人经验？</td><td>销售话术、合同初审、质检辅助</td></tr>
+      <tr><td>成本问题</td><td>哪些环节人工成本高、重复服务多？</td><td>客服、内容生产、数据整理</td></tr>
+      <tr><td>体验问题</td><td>哪些客户体验慢、不一致、不个性化？</td><td>智能导购、客户服务、售后支持</td></tr>
+      <tr><td>风险问题</td><td>哪些风险发现晚、审核压力大？</td><td>合规审查、财务异常、舆情监测</td></tr>
+    </tbody>
+  </table>
+  <div class="note blue">不是所有场景都适合先做，第一批场景要选择价值清楚、风险可控、容易验证的业务切口。</div>
+</section>
+
+<!-- 第三步：试点验证 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">第三步</div>
+  <h2>试点验证：<span class="blue">好试点的六个标准</span></h2>
+  <div class="cards c3" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card green-c"><h3 class="green">痛点明确</h3><p>业务部门真的需要，不是为了展示。</p></div>
+    <div class="card green-c"><h3 class="green">使用频繁</h3><p>能够快速产生使用数据和反馈。</p></div>
+    <div class="card green-c"><h3 class="green">结果可衡量</h3><p>能评估效率、成本、质量或体验变化。</p></div>
+    <div class="card green-c"><h3 class="green">风险可控</h3><p>错误可发现、可纠正、可人工复核。</p></div>
+    <div class="card green-c"><h3 class="green">资源可承接</h3><p>有业务负责人、数据支持和技术支持。</p></div>
+    <div class="card green-c"><h3 class="green">可复制</h3><p>成功经验能推广到其他团队或流程。</p></div>
+  </div>
+  <div class="note green">AI 试点不是看演示效果，而是看真实业务流程中是否有人用、用得稳、能产生可衡量价值。</div>
+</section>
+
+<!-- 试点评估指标 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">试点管理</div>
+  <h2>试点项目<span class="blue">评估指标体系</span></h2>
+  <table class="tbl">
+    <thead><tr><th>评估维度</th><th>指标示例</th></tr></thead>
+    <tbody>
+      <tr><td>效率</td><td>任务完成时间下降多少</td></tr>
+      <tr><td>成本</td><td>人工处理量减少多少</td></tr>
+      <tr><td>质量</td><td>错误率、返工率是否下降</td></tr>
+      <tr><td>体验</td><td>客户满意度、响应速度是否改善</td></tr>
+      <tr><td>使用</td><td>员工使用频率、留存率</td></tr>
+      <tr><td>风险</td><td>错误输出、投诉、合规问题数量</td></tr>
+    </tbody>
+  </table>
+  <div class="note blue">每个试点项目必须明确：一个业务负责人、一个技术负责人、一个数据负责人、一个风险合规负责人、一组可量化指标、一个明确的复盘周期。</div>
+</section>
+
+<!-- 第四步：数据治理 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-orange">第四步</div>
+  <h2>数据治理：<span class="orange">AI 效果的地基</span></h2>
+  <div class="cards c2" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card danger-c">
+      <h3>企业常见数据问题</h3>
+      <ul class="clean">
+        <li>文档分散在不同系统和个人电脑</li>
+        <li>知识库长期不更新</li>
+        <li>同一问题有多个版本答案</li>
+        <li>数据口径不统一</li>
+        <li>权限体系不清晰</li>
+        <li>历史经验没有沉淀为结构化知识</li>
+      </ul>
+    </div>
+    <div class="card warn-c">
+      <h3>AI 时代治理重点</h3>
+      <ul class="clean">
+        <li>知识整理：制度、流程、FAQ 统一整理</li>
+        <li>数据质量：清理重复、过期、错误信息</li>
+        <li>权限管理：不同岗位访问不同级别数据</li>
+        <li>数据分级：区分公开、内部、敏感、机密</li>
+        <li>知识更新：建立定期更新和责任人机制</li>
+        <li>安全规范：明确哪些信息不能输入外部模型</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note orange">AI 转型会倒逼企业重新整理自己的知识资产；过去混乱的数据，在 AI 时代会直接变成混乱的智能。</div>
+</section>
+
+<!-- 第五步：平台建设 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">第五步</div>
+  <h2>平台建设：<span class="blue">三种模式的选择</span></h2>
+  <table class="tbl">
+    <thead><tr><th>模式</th><th>适合企业</th><th>优点</th><th>不足</th></tr></thead>
+    <tbody>
+      <tr><td>公有 AI 工具</td><td>中小企业、低风险场景</td><td>成本低、上线快、体验好</td><td>数据安全和权限控制有限</td></tr>
+      <tr><td>企业级 SaaS</td><td>有部门级需求的企业</td><td>实施较快，有管理功能</td><td>定制化有限，受供应商约束</td></tr>
+      <tr><td>私有化 / 混合部署</td><td>大型企业、高安全行业</td><td>安全可控、可深度集成</td><td>成本高、周期长、技术要求高</td></tr>
+    </tbody>
+  </table>
+  <div class="note blue">企业 AI 平台建设不应一开始追求"大而全"，而应围绕高价值场景逐步沉淀共性能力。</div>
+</section>
+
+<!-- 第六步：规模推广 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-green">第六步</div>
+  <h2>规模推广：<span class="green">样板到复制的关键动作</span></h2>
+  <div class="cards c2" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card green-c">
+      <h3>关键推广动作</h3>
+      <ul class="clean">
+        <li>把试点经验标准化</li>
+        <li>建立内部 AI 使用规范</li>
+        <li>形成岗位级培训体系</li>
+        <li>设置业务部门 AI 负责人</li>
+        <li>建立效果评估和复盘机制</li>
+        <li>将优秀提示词和案例沉淀为组织资产</li>
+      </ul>
+    </div>
+    <div class="card danger-c">
+      <h3>推广常见阻力 &amp; 应对</h3>
+      <ul class="clean">
+        <li>员工担心被替代 → 强调岗位增强，配套培训</li>
+        <li>中层动力不足 → 与业务指标和绩效改善挂钩</li>
+        <li>业务部门不参与 → 设立场景负责人</li>
+        <li>数据质量差 → 先做知识治理和数据清理</li>
+        <li>试点碎片化 → 建立统一标准和共享机制</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 组织架构 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eb-blue">组织机制</div>
+  <h2>AI 转型<span class="blue">组织架构建议</span></h2>
+  <table class="tbl">
+    <thead><tr><th>角色 / 机制</th><th>主要职责</th></tr></thead>
+    <tbody>
+      <tr><td>AI 战略委员会</td><td>决定方向、资源、边界和重大项目</td></tr>
+      <tr><td>AI 推进办公室</td><td>统筹项目、标准、培训和复盘</td></tr>
+      <tr><td>业务场景负责人</td><td>定义需求、推动使用、评估价值</td></tr>
+      <tr><td>技术 / 数字化团队</td><td>工具选型、系统集成、模型接入</td></tr>
+      <tr><td>数据治理负责人</td><td>数据质量、知识库、权限和安全</td></tr>
+      <tr><td>风险合规负责人</td><td>审核合规、安全和责任边界</td></tr>
+      <tr><td>AI Champion</td><td>在各部门带动使用和案例复制</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 三层能力要求 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">能力分工</div>
+  <h2>不同层级的 <span class="blue">AI 能力要求</span></h2>
+  <div class="cards c3" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card blue-c">
+      <h3>高管层</h3>
+      <ul class="clean"><li>战略判断</li><li>投资决策</li><li>风险治理</li><li>组织推动</li></ul>
+    </div>
+    <div class="card">
+      <h3>中层管理者</h3>
+      <ul class="clean"><li>场景识别</li><li>流程重构</li><li>团队培训</li><li>效果评估</li></ul>
+    </div>
+    <div class="card">
+      <h3>一线员工</h3>
+      <ul class="clean"><li>工具使用</li><li>提示词优化</li><li>人机协同</li><li>结果复核</li></ul>
+    </div>
+    <div class="card">
+      <h3>技术团队</h3>
+      <ul class="clean"><li>模型接入</li><li>系统集成</li><li>数据安全</li><li>平台运维</li></ul>
+    </div>
+    <div class="card">
+      <h3>风控合规团队</h3>
+      <ul class="clean"><li>数据合规</li><li>权限管理</li><li>内容审核</li><li>风险分级</li></ul>
+    </div>
+    <div class="card ghost" style="display:flex;align-items:center;justify-content:center">
+      <p style="color:#2997ff;text-align:center;font-size:clamp(12px,1.1vw,15px);line-height:1.6">AI 成败取决于<br/>高管推动<br/>业务参与<br/>中层执行<br/>员工使用</p>
+    </div>
+  </div>
+</section>
+
+<!-- 第五课收束 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eb-blue">第五课收束</div>
+  <h2>企业 AI 转型的核心<span class="blue">不是买到最先进的模型</span></h2>
+  <div class="statement st-blue" style="margin-top:clamp(16px,2.5vh,26px)">
+    <p class="big-quote" style="text-align:center">而是有没有建立<br/><span class="grad">持续发现业务场景、持续沉淀数据知识、<br/>持续优化人机流程、持续管理风险</span><br/>的组织能力。</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     第六课封面
+════════════════════════════════════════ -->
+<section class="slide bg-red center">
+  <div class="cover-badge cb-green">第六课</div>
+  <h1>AI 风险治理与<span class="grad-orange">高管决策框架</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(12px,2vh,20px) auto 0;max-width:700px">高管如何管好 AI、投对 AI？</p>
+  <div class="statement st-orange" style="margin-top:clamp(16px,2.5vh,26px)">
+    <p class="big-quote" style="text-align:center;font-size:clamp(15px,1.9vw,26px)">AI 治理的关键是让<span class="orange">创新可控、风险可见、责任可追溯</span>，<br/>并建立适合企业自身阶段的投资与治理机制。</p>
+  </div>
+</section>
+
+<!-- 第六课目标 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-orange">第六课目标</div>
+  <h2>本课结束后，高管应掌握<span class="orange">五项能力</span></h2>
+  <div class="cards c3" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card warn-c"><div class="num" style="background:linear-gradient(135deg,#ff9f0a,#ff6b00)">01</div><h3>识别企业 AI 主要风险</h3><p>数据安全、幻觉、合规、版权、伦理、品牌和组织风险。</p></div>
+    <div class="card warn-c"><div class="num" style="background:linear-gradient(135deg,#ff9f0a,#ff6b00)">02</div><h3>建立风险分级意识</h3><p>不同场景应采用不同管理强度，不能一刀切。</p></div>
+    <div class="card warn-c"><div class="num" style="background:linear-gradient(135deg,#ff9f0a,#ff6b00)">03</div><h3>掌握 AI 治理基本原则</h3><p>分级管理、人审机制、权限控制、日志留痕、责任追溯。</p></div>
+    <div class="card warn-c"><div class="num" style="background:linear-gradient(135deg,#ff9f0a,#ff6b00)">04</div><h3>建立项目投资决策框架</h3><p>从战略价值、业务价值、数据条件、风险成本进行判断。</p></div>
+    <div class="card warn-c"><div class="num" style="background:linear-gradient(135deg,#ff9f0a,#ff6b00)">05</div><h3>形成近期行动清单</h3><p>让企业知道接下来 30–90 天应该做什么。</p></div>
+    <div class="card ghost" style="display:flex;align-items:center;justify-content:center">
+      <p style="color:#ff9f0a;text-align:center;font-size:clamp(12px,1.1vw,15px);line-height:1.6">从大胆尝试<br/>↓<br/>可控创新</p>
+    </div>
+  </div>
+</section>
+
+<!-- 为什么需要治理 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eb-orange">核心认知</div>
+  <h2>为什么 AI <span class="green">越有价值</span>，越需要<span class="orange">治理</span>？</h2>
+  <div class="statement st-orange" style="margin-top:clamp(16px,2.5vh,26px)">
+    <p class="big-quote" style="text-align:center">没有治理的 AI 创新，很容易从效率工具变成<span class="red">风险放大器</span>；<br/>有治理的 AI 创新，才能成为<span class="green">企业可持续能力</span>。</p>
+  </div>
+  <div class="note orange" style="margin-top:clamp(16px,2.5vh,24px)">AI 治理不是"不让用"，而是建立清晰规则：什么可以用、什么谨慎用、什么不能用、谁来审核、出问题谁负责、过程如何追溯。</div>
+</section>
+
+<!-- 六大风险类型 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-red">风险识别</div>
+  <h2>企业 AI <span class="red">六大风险类型</span></h2>
+  <table class="tbl">
+    <thead><tr><th>风险类型</th><th>典型表现</th><th>可能后果</th></tr></thead>
+    <tbody>
+      <tr><td>数据安全风险</td><td>员工把客户资料、合同、财务数据输入外部 AI</td><td>商业秘密泄露、个人信息违规</td></tr>
+      <tr><td>模型幻觉风险</td><td>AI 编造数据、案例、法规、结论</td><td>误导决策、引发投诉或损失</td></tr>
+      <tr><td>合规监管风险</td><td>违反行业监管、数据保护、内容管理要求</td><td>行政处罚、业务中断</td></tr>
+      <tr><td>知识产权风险</td><td>生成内容涉及版权争议，或代码来源不明</td><td>侵权纠纷、法律风险</td></tr>
+      <tr><td>偏见与伦理风险</td><td>输出歧视性、不公平、不透明结果</td><td>品牌损害、员工或客户争议</td></tr>
+      <tr><td>组织依赖风险</td><td>员工过度依赖 AI，不再独立判断</td><td>能力退化、责任模糊</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 数据安全风险 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-red">数据安全</div>
+  <h2>数据分级与 <span class="red">AI 使用边界</span></h2>
+  <table class="tbl">
+    <thead><tr><th>数据级别</th><th>例子</th><th>AI 使用建议</th></tr></thead>
+    <tbody>
+      <tr class="hi-green"><td>公开数据</td><td>官网资料、公开报告、公开新闻</td><td><span class="badge bg-low">可使用</span></td></tr>
+      <tr><td>内部数据</td><td>普通制度、通用培训资料、非敏感流程</td><td><span class="badge bg-mid">授权环境使用</span></td></tr>
+      <tr class="hi-orange"><td>敏感数据</td><td>客户资料、合同、经营数据、员工信息</td><td><span class="badge bg-mid">脱敏后谨慎使用</span></td></tr>
+      <tr class="hi-red"><td>机密数据</td><td>战略计划、核心算法、重大交易、未披露财务</td><td><span class="badge bg-high">原则上禁止输入外部模型</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note red">企业 AI 安全第一条红线：不能让员工把企业最核心的数据，随手交给一个不受控的外部系统。</div>
+</section>
+
+<!-- 幻觉风险 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-red">模型幻觉</div>
+  <h2>幻觉的危险在于<span class="red">看起来专业</span></h2>
+  <div class="cards c2" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card danger-c">
+      <h3>幻觉的常见表现</h3>
+      <ul class="clean">
+        <li>编造不存在的政策法规</li>
+        <li>捏造案例和数据来源</li>
+        <li>给出错误但自信的结论</li>
+        <li>把过期信息当成最新事实</li>
+        <li>对不确定问题给出确定答案</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>不同场景的复核要求</h3>
+      <ul class="clean">
+        <li>内部初稿 → 可使用，需人工检查</li>
+        <li>客户沟通 → 必须人工确认关键信息</li>
+        <li>法律财务合规 → 必须专业人员复核</li>
+        <li>重大经营决策 → AI 只能辅助，不可直接定论</li>
+        <li>对外发布内容 → 必须走正式审核流程</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note red">AI 输出不是事实本身，而是一个需要验证的候选答案。</div>
+</section>
+
+<!-- 高风险场景 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-red">责任边界</div>
+  <h2>这些场景<span class="red">不能让 AI 独立做决定</span></h2>
+  <div class="cards c3" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card danger-c"><h3>人力资源</h3><p>直接决定录用、裁员、晋升</p></div>
+    <div class="card danger-c"><h3>金融财务</h3><p>直接做信贷、投资、审批决策</p></div>
+    <div class="card danger-c"><h3>法律合规</h3><p>直接采信 AI 法律结论</p></div>
+    <div class="card danger-c"><h3>医疗健康</h3><p>替代医生诊断和治疗建议</p></div>
+    <div class="card danger-c"><h3>安全生产</h3><p>自动执行高危操作</p></div>
+    <div class="card danger-c"><h3>客户承诺</h3><p>AI 自动承诺价格、赔偿、交期</p></div>
+  </div>
+  <div class="note red">AI 可以参与判断过程，但企业不能把责任外包给 AI。</div>
+</section>
+
+<!-- 风险分级治理框架 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-orange">核心框架</div>
+  <h2>AI 场景<span class="orange">风险分级治理框架</span></h2>
+  <table class="tbl">
+    <thead><tr><th>风险等级</th><th>典型场景</th><th>治理方式</th></tr></thead>
+    <tbody>
+      <tr class="hi-green"><td>低风险</td><td>会议纪要、内部文案、资料摘要、培训材料初稿</td><td><span class="badge bg-low">鼓励使用，建立基本规范</span></td></tr>
+      <tr class="hi-orange"><td>中风险</td><td>客户沟通、合同初审、经营分析、招聘筛选辅助</td><td><span class="badge bg-mid">人工复核，权限控制，日志留痕</span></td></tr>
+      <tr class="hi-red"><td>高风险</td><td>法律结论、财务审批、人事裁决、重大投资</td><td><span class="badge bg-high">AI 只能辅助，不得自动决策</span></td></tr>
+      <tr><td style="color:#bf5af2">禁用 / 严控</td><td>机密数据外传、未授权个人信息处理</td><td><span class="badge bg-ban">禁止或必须专项审批</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 五项治理机制 -->
+<section class="slide bg-orange">
+  <div class="eyebrow eb-orange">治理机制</div>
+  <h2>AI 治理<span class="orange">五项基本机制</span></h2>
+  <div class="steps">
+    <div class="step-row">
+      <div class="step-num sn-orange">1</div>
+      <div class="step-body"><h3>场景准入机制</h3><p>哪些 AI 场景可以做，哪些需要审批，哪些禁止</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-orange">2</div>
+      <div class="step-body"><h3>数据分级机制</h3><p>明确数据类型、敏感等级和使用边界</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-orange">3</div>
+      <div class="step-body"><h3>人工复核机制</h3><p>高风险输出必须由专业人员确认</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-orange">4</div>
+      <div class="step-body"><h3>日志审计机制</h3><p>记录谁用了、用了什么数据、输出了什么结果</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-orange">5</div>
+      <div class="step-body"><h3>责任归属机制</h3><p>明确业务、技术、合规和管理层责任</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI 使用红线 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eb-red">使用红线</div>
+  <h2>企业 AI 使用的<span class="red">五条红线</span></h2>
+  <div class="sentence-list" style="margin:clamp(14px,2vh,22px) auto 0">
+    <div class="sentence-item"><strong class="red">×</strong> 不得向外部 AI 输入机密数据（战略、财务、客户、合同、源代码等）</div>
+    <div class="sentence-item"><strong class="red">×</strong> 不得直接采信 AI 高风险结论（法律、财务、医疗、安全等必须专业复核）</div>
+    <div class="sentence-item"><strong class="red">×</strong> 不得让 AI 自动做重大权益决定（录用、裁员、授信、赔付、投资等需人类负责）</div>
+    <div class="sentence-item"><strong class="red">×</strong> 不得发布未经审核的 AI 生成内容（对外内容必须经过品牌、业务或法务审核）</div>
+    <div class="sentence-item"><strong class="red">×</strong> 不得使用来源不明的 AI 生成代码或素材（需进行版权、安全和协议审查）</div>
+  </div>
+  <div class="note red" style="margin-top:clamp(12px,1.8vh,18px)">AI 治理最好的状态，是员工既敢用 AI，又知道边界在哪里。</div>
+</section>
+
+<!-- 高管决策六问 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">决策框架</div>
+  <h2>高管判断 AI 项目的<span class="blue">六问法</span></h2>
+  <table class="tbl">
+    <thead><tr><th>问题</th><th>判断重点</th><th>关键提示</th></tr></thead>
+    <tbody>
+      <tr><td>战略上是否重要？</td><td>是否关系未来竞争力、客户体验或核心能力</td><td>不是所有项目都值得高层关注</td></tr>
+      <tr><td>业务上是否高频高痛？</td><td>是否解决真实痛点、影响关键指标</td><td>避免为了 AI 而 AI</td></tr>
+      <tr><td>数据上是否具备条件？</td><td>是否有可用数据、知识库和流程资料</td><td>没有数据，AI 很难稳定</td></tr>
+      <tr><td>技术上是否可行？</td><td>当前模型和系统是否能实现</td><td>不要把科研问题当业务项目</td></tr>
+      <tr><td>风险上是否可控？</td><td>是否涉及安全、合规、责任和品牌风险</td><td>高风险项目需强治理</td></tr>
+      <tr><td>组织上是否能承接？</td><td>是否有人负责、有人使用、有人评估</td><td>没有组织承接，项目容易烂尾</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 投资优先级矩阵 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">投资判断</div>
+  <h2>AI 项目<span class="blue">投资优先级矩阵</span></h2>
+  <table class="tbl">
+    <thead><tr><th>项目类型</th><th>特征</th><th>投资建议</th></tr></thead>
+    <tbody>
+      <tr class="hi-green"><td>高战略价值 + 高业务价值 + 风险可控</td><td>影响核心业务，条件成熟</td><td><span class="badge bg-low">优先投入，重点推进</span></td></tr>
+      <tr class="hi-green"><td>高业务价值 + 低实施难度</td><td>能快速见效，适合试点</td><td><span class="badge bg-low">快速验证，形成样板</span></td></tr>
+      <tr class="hi-orange"><td>高战略价值 + 高实施难度</td><td>长期重要，但当前复杂</td><td><span class="badge bg-mid">分阶段投入，先做试验田</span></td></tr>
+      <tr><td>低价值 + 低难度</td><td>可作为培训和工具普及</td><td><span class="badge bg-mid">小规模尝试即可</span></td></tr>
+      <tr class="hi-red"><td>低价值 + 高风险 / 高难度</td><td>投入大，收益不清晰</td><td><span class="badge bg-high">暂缓或放弃</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note blue">高管投 AI，不是投概念、投工具、投热度，而是投业务价值、组织能力和未来竞争优势。</div>
+</section>
+
+<!-- 立项评分表 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">评分工具</div>
+  <h2>AI 项目<span class="blue">立项评分表</span>（每项 1–5 分）</h2>
+  <table class="tbl">
+    <thead><tr><th>评分维度</th><th>评分问题</th></tr></thead>
+    <tbody>
+      <tr><td>战略价值</td><td>是否支撑公司核心战略或未来竞争优势？</td></tr>
+      <tr><td>业务价值</td><td>是否能明确带来降本、增效、增收、提质或控险？</td></tr>
+      <tr><td>场景频率</td><td>使用频次是否足够高？</td></tr>
+      <tr><td>数据条件</td><td>数据、文档、知识库是否可用？</td></tr>
+      <tr><td>流程清晰度</td><td>输入、处理、输出是否明确？</td></tr>
+      <tr><td>技术可行性</td><td>当前技术是否能够稳定实现？</td></tr>
+      <tr><td>风险可控性</td><td>是否能通过审核、权限、脱敏等方式控制风险？</td></tr>
+      <tr><td>组织准备度</td><td>是否有负责人、使用者和评估机制？</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 90 天行动清单 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-green">行动计划</div>
+  <h2><span class="green">90 天 AI 行动清单</span></h2>
+  <div class="cards c3" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card green-c">
+      <h3 class="green">第 1–30 天：认知与盘点</h3>
+      <ul class="clean">
+        <li>召开高管 AI 共识会</li>
+        <li>组织核心管理层 AI 培训</li>
+        <li>各部门提交 AI 场景清单</li>
+        <li>明确 AI 推进牵头机制</li>
+        <li>制定 AI 使用初步规范</li>
+      </ul>
+      <p style="margin-top:10px;color:#30d158">目标：知道 AI 对公司哪里重要</p>
+    </div>
+    <div class="card blue-c">
+      <h3 class="blue">第 31–60 天：选点与验证</h3>
+      <ul class="clean">
+        <li>评估场景优先级，确定 2–3 个试点</li>
+        <li>建立跨部门试点小组</li>
+        <li>准备知识库和数据材料</li>
+        <li>选择工具或技术方案</li>
+        <li>设置评估指标</li>
+      </ul>
+      <p style="margin-top:10px;color:#2997ff">目标：用数据验证真实业务价值</p>
+    </div>
+    <div class="card warn-c">
+      <h3 class="orange">第 61–90 天：复盘与固化</h3>
+      <ul class="clean">
+        <li>复盘试点效果，形成评估报告</li>
+        <li>优化流程和知识库</li>
+        <li>制定推广方案</li>
+        <li>完善风险分级和审核机制</li>
+        <li>沉淀案例、提示词、流程模板</li>
+      </ul>
+      <p style="margin-top:10px;color:#ff9f0a">目标：从单点成功走向可复制</p>
+    </div>
+  </div>
+</section>
+
+<!-- 总收束 -->
+<section class="slide bg-cover center">
+  <div class="cover-badge cb-blue">两课总收束</div>
+  <h2 style="max-width:900px;text-align:center">真正成熟的企业，不是简单追求<span class="silver">用了多少 AI</span>，<br/>而是能够持续<span class="grad">识别场景、沉淀能力、<br/>重构流程、管理风险</span></h2>
+  <div class="pills" style="justify-content:center;margin-top:clamp(16px,2.5vh,26px)">
+    <span class="pill blue">AI 战略</span>
+    <span class="pill blue">六步路线图</span>
+    <span class="pill green">数据治理</span>
+    <span class="pill green">组织机制</span>
+    <span class="pill orange">风险分级</span>
+    <span class="pill orange">使用红线</span>
+    <span class="pill gray">决策六问</span>
+    <span class="pill gray">90 天行动</span>
+  </div>
+  <div class="note blue" style="margin-top:clamp(16px,2.5vh,24px);text-align:left">第五课：把 AI 从"尝试工具"推进到"系统转型"&emsp;|&emsp;第六课：把 AI 从"大胆创新"纳入"可控治理"</div>
+</section>
+
+</main>
+
+<div class="footer-bar">
+  <div class="footer-label">AI 战略、组织与落地路径｜AI 风险治理与高管决策框架</div>
+  <div class="pg-num" id="pgNum">1 / 30</div>
+</div>
+<div class="progress-line" id="bar"></div>
+
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const pgNum=document.getElementById('pgNum');
+const bar=document.getElementById('bar');
+let cur=0;
+function show(i){
+  if(i<0)i=0;if(i>=slides.length)i=slides.length-1;
+  slides[cur].classList.remove('active');cur=i;
+  slides[cur].classList.add('active');
+  pgNum.textContent=`${cur+1} / ${slides.length}`;
+  bar.style.width=`${((cur+1)/slides.length)*100}%`;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function nextSlide(){show(cur+1)}
+function prevSlide(){show(cur-1)}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+function dlHTML(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+  a.download='第五六课-AI战略落地与风险治理-Apple风格.html';a.click();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextSlide()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide()}
+  if(e.key==='Home'){e.preventDefault();show(0)}
+  if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+  if(e.key.toLowerCase()==='f')toggleFS();
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('.toolbar'))return;
+  e.clientX>window.innerWidth*.6?nextSlide():e.clientX<window.innerWidth*.22?prevSlide():null;
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].screenX;if(Math.abs(d)>50)d>0?nextSlide():prevSlide()},{passive:true});
+const h=parseInt(location.hash.replace('#',''));
+if(!isNaN(h))show(h-1);
+</script>
+</body>
+</html>

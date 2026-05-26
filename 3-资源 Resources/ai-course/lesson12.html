@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent 架构与设计模式</title>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#e8b84b;--blue:#4a9eff;--teal:#2dd4bf;--purple:#a78bfa;--coral:#f97066;
+  --bg:#0a0e1a;--card:#111827;
+  --t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;
+  --bdr:rgba(255,255,255,0.08);--bdg:rgba(232,184,75,0.25);
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+
+#deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5% 7%;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 12.5%,rgba(255,255,255,0.008) 12.5%,rgba(255,255,255,0.008) calc(12.5% + 1px));pointer-events:none}
+
+#ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(10,14,26,0.92);border:1px solid var(--bdr);border-radius:40px;padding:10px 22px;z-index:9999;backdrop-filter:blur(10px)}
+#ctrl button{background:none;border:1px solid var(--bdr);color:var(--t2);font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:all .15s}
+#ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .3s;z-index:9999}
+
+.sh{display:flex;align-items:center;gap:3%;margin-bottom:4%;flex-shrink:0}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(16px,2.4vw,30px);font-weight:600;color:var(--t1);white-space:nowrap}
+.al{flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+.pn{position:absolute;bottom:3%;right:7%;font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3)}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t3);margin-bottom:4%;line-height:1.6;flex-shrink:0}
+
+.c1{color:var(--blue)}.c2{color:var(--purple)}.c3{color:var(--teal)}.c4{color:var(--gold)}.c5{color:var(--coral)}
+.b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}.b4{background:var(--gold)}.b5{background:var(--coral)}
+
+/* COVER */
+.cover{justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 75% 55% at 82% 50%,#1a2a4a,var(--bg) 70%)}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:4px;color:var(--gold);margin-bottom:2%}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:2%}
+.cover h1 span{color:var(--gold)}
+.c-sub{font-size:clamp(12px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:5%;max-width:48%;line-height:1.75}
+.ctag{display:inline-block;border:1px solid var(--bdg);color:var(--gold);font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-right:8px;margin-bottom:8px}
+.orb{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:50%;opacity:.1}
+.orb circle{fill:none;stroke:var(--blue);stroke-width:1}
+
+/* 5-col grid */
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;flex:1}
+.pc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5% 4%;position:relative}
+.pb{position:absolute;top:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0}
+.pi{font-size:clamp(18px,2vw,26px);margin-bottom:8%;display:block}
+.pp{font-size:clamp(9px,0.85vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.pn2{font-family:'Noto Serif SC',serif;font-size:clamp(11px,1.2vw,15px);font-weight:600;color:var(--t1);margin-bottom:10%;line-height:1.4}
+.pkw{font-size:clamp(9px,0.95vw,12px);color:var(--t3);line-height:2.1}
+
+/* 2-col */
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%;display:flex;flex-direction:column}
+.ty{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-2px;margin-bottom:2%}
+.th{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:4%;line-height:1.4}
+.tp{list-style:none}
+.tp li{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3% 0 3% 6%;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tp li:last-child{border-bottom:none}
+.tp li::before{content:'';position:absolute;left:0;top:1em;width:5px;height:1px;background:var(--t3)}
+.ts{margin-top:auto;padding-top:4%;font-size:clamp(9px,0.9vw,11px);color:var(--gold);font-style:italic;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06)}
+
+/* 3-col */
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;flex:1}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%}
+.cl{font-size:clamp(8px,0.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.ct{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.35vw,16px);font-weight:600;margin-bottom:5%;line-height:1.4}
+.cb{font-size:clamp(10px,1.1vw,13px);color:var(--t2);line-height:1.75}
+.cb p{margin-bottom:8%}.cb p:last-child{margin-bottom:0}
+.tr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5%}
+.tg{font-size:clamp(9px,0.85vw,11px);padding:2px 8px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--bdr)}
+
+/* table */
+.ew{flex:1;overflow:hidden}
+.et{width:100%;border-collapse:collapse}
+.et th{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);text-align:left;padding:2.4%;border-bottom:1px solid var(--bdr);font-weight:400}
+.et td{font-size:clamp(10px,1.05vw,13px);color:var(--t2);padding:2.4%;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.6}
+.et tr:last-child td{border-bottom:none}
+.et td:first-child{color:var(--t1);font-weight:500}
+
+/* mainline */
+.ml{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0;margin:3% 0 4%}
+.mn{background:var(--card);border:1px solid var(--bdr);border-radius:3px;padding:2% 3%;font-size:clamp(10px,1.1vw,13px);color:var(--t1);white-space:nowrap}
+.ma{color:var(--gold);font-size:clamp(12px,1.4vw,16px);padding:0 1%}
+
+/* loop diagram */
+.lp{display:flex;justify-content:center;align-items:center;flex:1;gap:0}
+.lp-node{background:var(--card);border:1px solid var(--bdr);border-radius:50%;width:clamp(110px,12vw,160px);height:clamp(110px,12vw,160px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2%;text-align:center}
+.lp-node .il{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.lp-node .it{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.3vw,16px);color:var(--t1);font-weight:600;line-height:1.3}
+.lp-arrow{font-size:clamp(20px,2.5vw,32px);color:var(--gold);padding:0 2%}
+
+/* concl */
+.concl{justify-content:center;background:radial-gradient(ellipse 65% 55% at 30% 50%,#0f1f3d,var(--bg) 70%)}
+.cq{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.8vw,22px);font-weight:400;line-height:1.9;color:var(--t1);max-width:75%;margin:0 auto 5%;text-align:center}
+.cq em{color:var(--gold);font-style:normal}
+.ctags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xtag{font-size:clamp(9px,1vw,12px);padding:5px 16px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr);color:var(--t2)}
+
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<div id="hint">← → 或点击按钮翻页</div>
+
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide cover active">
+  <div class="c-eye">LESSON 12 &nbsp;|&nbsp; AI AGENT ARCHITECTURE</div>
+  <h1>AI Agent <span>架构与设计模式</span></h1>
+  <p class="c-sub">从单轮问答到自主执行：解构 Agent 的感知—规划—行动闭环，<br>掌握 ReAct、Plan-Execute、多智能体协作的核心范式</p>
+  <div>
+    <span class="ctag">ReAct</span><span class="ctag">Plan-and-Execute</span><span class="ctag">Reflection</span>
+    <span class="ctag">Multi-Agent</span><span class="ctag">Tool Use</span><span class="ctag">Memory</span>
+  </div>
+  <svg class="orb" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="110"/>
+    <circle cx="300" cy="300" r="190"/>
+    <circle cx="300" cy="300" r="265"/>
+    <circle cx="300" cy="300" r="295" stroke-dasharray="4 8"/>
+  </svg>
+  <div class="pn">01 / 10</div>
+</div>
+
+<!-- S02 What is an Agent -->
+<div class="slide">
+  <div class="sh"><span class="sn">02</span><h2>什么是 AI Agent</h2><div class="al"></div></div>
+  <p class="si">AI Agent 是以 LLM 为大脑，结合记忆、规划与工具调用，能够自主完成多步骤任务的智能系统。其本质是把"被动应答"转变为"主动执行"。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">CORE 1 · 感知</div>
+      <div class="ct c1">Perception</div>
+      <div class="cb">
+        <p>接收来自用户、环境、文档、API 的多源输入，理解任务目标与上下文约束。</p>
+        <p>多模态感知支持文字、图像、语音、表格等输入形式。</p>
+      </div>
+      <div class="tr"><span class="tg">输入解析</span><span class="tg">多模态</span><span class="tg">意图理解</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">CORE 2 · 推理</div>
+      <div class="ct c2">Reasoning</div>
+      <div class="cb">
+        <p>基于 LLM 的链式思考能力，对任务进行拆解、规划、决策与反思。</p>
+        <p>包括短期工作记忆和长期向量记忆，使 Agent 具备连续学习能力。</p>
+      </div>
+      <div class="tr"><span class="tg">CoT</span><span class="tg">Planning</span><span class="tg">Memory</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">CORE 3 · 行动</div>
+      <div class="ct c3">Action</div>
+      <div class="cb">
+        <p>通过工具调用（API、代码执行、数据库、浏览器）将决策落地到现实系统。</p>
+        <p>支持闭环反馈：观察执行结果 → 修正策略 → 继续行动。</p>
+      </div>
+      <div class="tr"><span class="tg">Tool Use</span><span class="tg">Function Call</span><span class="tg">Feedback</span></div>
+    </div>
+  </div>
+  <div class="pn">02 / 10</div>
+</div>
+
+<!-- S03 Agent Loop -->
+<div class="slide">
+  <div class="sh"><span class="sn">03</span><h2>Agent 核心闭环：感知—思考—行动</h2><div class="al"></div></div>
+  <p class="si">所有主流 Agent 框架都建立在"Observe → Think → Act → Reflect"这个迭代循环之上，每一轮迭代逐步逼近目标。</p>
+  <div class="lp">
+    <div class="lp-node"><div class="il">STEP 1</div><div class="it c1">Observe<br>观察</div></div>
+    <div class="lp-arrow">→</div>
+    <div class="lp-node"><div class="il">STEP 2</div><div class="it c2">Think<br>思考</div></div>
+    <div class="lp-arrow">→</div>
+    <div class="lp-node"><div class="il">STEP 3</div><div class="it c3">Act<br>行动</div></div>
+    <div class="lp-arrow">→</div>
+    <div class="lp-node"><div class="il">STEP 4</div><div class="it c4">Reflect<br>反思</div></div>
+    <div class="lp-arrow">↺</div>
+  </div>
+  <div class="cg3" style="margin-top:3%">
+    <div class="cc"><div class="cl">关键能力</div><div class="cb"><p>每一步都需要 LLM 决定"下一步做什么"，而不是固定执行流程。</p></div></div>
+    <div class="cc"><div class="cl">终止条件</div><div class="cb"><p>当达到目标、超过最大迭代次数、或人工介入时终止循环。</p></div></div>
+    <div class="cc"><div class="cl">异常处理</div><div class="cb"><p>需具备失败重试、降级策略和人工兜底机制，防止死循环。</p></div></div>
+  </div>
+  <div class="pn">03 / 10</div>
+</div>
+
+<!-- S04 ReAct -->
+<div class="slide">
+  <div class="sh"><span class="sn">04</span><h2>设计模式 · ReAct（Reasoning + Acting）</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c1">ReAct</div>
+      <div class="th">推理与行动交错的最经典范式</div>
+      <ul class="tp">
+        <li>每一轮交替输出 Thought（思考）→ Action（动作）→ Observation（观察）</li>
+        <li>思考过程显式呈现，可解释性强，便于调试和审计</li>
+        <li>原生支持工具调用，是 LangChain、LlamaIndex 等框架的默认模式</li>
+        <li>适合开放式问答、信息检索、轻量任务自动化</li>
+        <li>缺点：长任务下容易走偏，Token 消耗较高</li>
+      </ul>
+      <div class="ts">关键词：Thought-Action-Observation 循环 · 显式推理 · 强可解释性</div>
+    </div>
+    <div class="tc">
+      <div class="ty c2">Reflection</div>
+      <div class="th">基于反思自我修正的进阶模式</div>
+      <ul class="tp">
+        <li>在 ReAct 之上增加"自我评估"环节，对每轮结果打分</li>
+        <li>检测到错误或低质输出时主动修正、重试或换路径</li>
+        <li>显著提升长链路任务的成功率，降低幻觉</li>
+        <li>典型代表：Reflexion、Self-Refine、CRITIC</li>
+        <li>代价：迭代次数增加，需要平衡成本与质量</li>
+      </ul>
+      <div class="ts">关键词：自我评估 · 错误修正 · Reflexion · Self-Refine</div>
+    </div>
+  </div>
+  <div class="pn">04 / 10</div>
+</div>
+
+<!-- S05 Plan-and-Execute -->
+<div class="slide">
+  <div class="sh"><span class="sn">05</span><h2>设计模式 · Plan-and-Execute</h2><div class="al"></div></div>
+  <p class="si">先全局规划，再分步执行——更适合复杂、多步骤、长链路任务。规划与执行解耦，使 Agent 具备"先想清楚、再动手"的能力。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">阶段 1</div>
+      <div class="ct c1">Planner（规划器）</div>
+      <div class="cb">
+        <p>由强大的"思考型"模型（如 o1、Claude Opus）生成高层任务计划。</p>
+        <p>把目标拆解为有序的子任务列表，明确每步的输入输出。</p>
+      </div>
+      <div class="tr"><span class="tg">任务拆解</span><span class="tg">DAG</span><span class="tg">长程规划</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">阶段 2</div>
+      <div class="ct c2">Executor（执行器）</div>
+      <div class="cb">
+        <p>由轻量"快速型"模型按计划逐步执行，调用工具完成每个子任务。</p>
+        <p>降低成本：规划用大模型，执行用小模型，性价比显著提升。</p>
+      </div>
+      <div class="tr"><span class="tg">工具调用</span><span class="tg">小模型</span><span class="tg">成本优化</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">阶段 3</div>
+      <div class="ct c3">Replanner（重规划器）</div>
+      <div class="cb">
+        <p>当执行结果偏离预期或遇到新信息时，触发重新规划。</p>
+        <p>使 Agent 具备动态适应能力，应对真实世界的不确定性。</p>
+      </div>
+      <div class="tr"><span class="tg">动态调整</span><span class="tg">异常处理</span><span class="tg">自适应</span></div>
+    </div>
+  </div>
+  <div class="pn">05 / 10</div>
+</div>
+
+<!-- S06 Multi-Agent -->
+<div class="slide">
+  <div class="sh"><span class="sn">06</span><h2>多智能体协作（Multi-Agent System）</h2><div class="al"></div></div>
+  <p class="si">单一 Agent 难以胜任所有任务，引入"角色分工 + 协作通信"，让多个 Agent 形成虚拟团队，复杂任务分而治之。</p>
+  <div class="pg">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">●</span><div class="pp">ROLE 1</div><div class="pn2">协调者<br>Orchestrator</div><div class="pkw">总指挥<br>任务分配<br>结果汇总<br>仲裁冲突</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">●</span><div class="pp">ROLE 2</div><div class="pn2">研究员<br>Researcher</div><div class="pkw">信息搜集<br>资料分析<br>RAG 检索<br>引用整理</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">●</span><div class="pp">ROLE 3</div><div class="pn2">执行者<br>Worker</div><div class="pkw">代码编写<br>API 调用<br>数据处理<br>实际操作</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">●</span><div class="pp">ROLE 4</div><div class="pn2">审核员<br>Reviewer</div><div class="pkw">质量评估<br>错误检查<br>合规审查<br>意见反馈</div></div>
+    <div class="pc"><div class="pb b5"></div><span class="pi c5">●</span><div class="pp">ROLE 5</div><div class="pn2">人类<br>Human-in-Loop</div><div class="pkw">关键决策<br>授权确认<br>异常兜底<br>价值对齐</div></div>
+  </div>
+  <div class="pn">06 / 10</div>
+</div>
+
+<!-- S07 Memory -->
+<div class="slide">
+  <div class="sh"><span class="sn">07</span><h2>Agent 的记忆系统</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c3">短期</div>
+      <div class="th">工作记忆 · Working Memory</div>
+      <ul class="tp">
+        <li>当前会话上下文窗口内保存的对话和中间状态</li>
+        <li>受限于模型的最大上下文长度（如 200K Token）</li>
+        <li>需配合摘要、压缩、滑动窗口等技术管理</li>
+        <li>过长会导致"中间信息丢失"和注意力稀释</li>
+        <li>关键技巧：把核心目标和约束放在开头与结尾</li>
+      </ul>
+      <div class="ts">技术要点：上下文压缩 · 摘要总结 · 关键信息锚定</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">长期</div>
+      <div class="th">持久记忆 · Long-term Memory</div>
+      <ul class="tp">
+        <li>用户偏好、历史交互、领域知识等需要跨会话保留的信息</li>
+        <li>常用方案：向量数据库 + 语义检索（Embedding）</li>
+        <li>可分为情景记忆、语义记忆、程序性记忆</li>
+        <li>需要定期清洗、合并、消歧，避免记忆膨胀和冲突</li>
+        <li>典型框架：Mem0、Letta（MemGPT）、Zep</li>
+      </ul>
+      <div class="ts">技术要点：向量存储 · 检索召回 · 记忆遗忘机制</div>
+    </div>
+  </div>
+  <div class="pn">07 / 10</div>
+</div>
+
+<!-- S08 Tools -->
+<div class="slide">
+  <div class="sh"><span class="sn">08</span><h2>工具调用与 Function Calling</h2><div class="al"></div></div>
+  <p class="si">工具调用是 Agent 与现实世界连接的桥梁。从硬编码到 MCP 协议，工具生态正在快速标准化。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">第一代</div>
+      <div class="ct c1">Function Calling</div>
+      <div class="cb">
+        <p>OpenAI 首创的标准化工具调用接口，模型输出结构化 JSON 调用参数。</p>
+        <p>支持并行调用多个函数，是企业内部 Agent 的常见集成方式。</p>
+      </div>
+      <div class="tr"><span class="tg">JSON Schema</span><span class="tg">并行调用</span><span class="tg">类型安全</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">第二代</div>
+      <div class="ct c2">MCP 协议</div>
+      <div class="cb">
+        <p>Model Context Protocol，由 Anthropic 提出的开放协议，统一 Agent 与外部工具/数据源的连接方式。</p>
+        <p>类比 USB-C：一次接入，跨模型跨厂商通用，避免重复开发。</p>
+      </div>
+      <div class="tr"><span class="tg">MCP</span><span class="tg">开放协议</span><span class="tg">即插即用</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">第三代</div>
+      <div class="ct c3">Computer Use</div>
+      <div class="cb">
+        <p>Agent 直接操作浏览器、桌面应用，通过截图与 GUI 交互完成任务。</p>
+        <p>突破 API 限制，理论上可操作任何软件，但成本与稳定性仍待提升。</p>
+      </div>
+      <div class="tr"><span class="tg">GUI 操作</span><span class="tg">视觉理解</span><span class="tg">通用控制</span></div>
+    </div>
+  </div>
+  <div class="pn">08 / 10</div>
+</div>
+
+<!-- S09 Comparison -->
+<div class="slide">
+  <div class="sh"><span class="sn">09</span><h2>主流 Agent 设计模式对比</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:14%">模式</th>
+          <th style="width:24%">核心机制</th>
+          <th style="width:22%">优势</th>
+          <th style="width:20%">劣势</th>
+          <th style="width:20%">适用场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ReAct</td><td>思考与动作交替循环</td><td>简单直观、可解释强</td><td>长任务易走偏</td><td>问答、检索、轻量任务</td></tr>
+        <tr><td>Plan-and-Execute</td><td>先全局规划再分步执行</td><td>结构清晰、成本可控</td><td>规划僵硬，难应对突变</td><td>多步骤、可预测任务</td></tr>
+        <tr><td>Reflection</td><td>执行后自我评估修正</td><td>质量更高、错误更少</td><td>迭代次数多、成本高</td><td>代码生成、写作精修</td></tr>
+        <tr><td>Multi-Agent</td><td>多角色分工协作</td><td>能力互补、可并行</td><td>通信开销大、调试难</td><td>研究、产品开发等复杂场景</td></tr>
+        <tr><td>Workflow</td><td>预定义流程 + LLM 节点</td><td>稳定可控、易于监控</td><td>灵活性弱、不够"智能"</td><td>企业自动化、合规流程</td></tr>
+        <tr><td>Hybrid</td><td>多种模式组合编排</td><td>适应复杂业务</td><td>架构复杂、维护成本高</td><td>大型 Agent 平台</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">09 / 10</div>
+</div>
+
+<!-- S10 CONCLUSION -->
+<div class="slide concl">
+  <div class="sh" style="justify-content:center;margin-bottom:4%"><span class="sn">10</span><h2>总结</h2><div class="al" style="flex:none;width:60px"></div></div>
+  <p class="cq">Agent 的本质是把 LLM 从<em>"语言生成器"</em>升级为<em>"任务执行者"</em>。掌握 ReAct、Plan-Execute、Reflection、Multi-Agent 四大设计模式，理解记忆系统与工具生态的演进路径，是构建生产级 AI 应用的<em>核心能力地图</em>。</p>
+  <div class="ctags">
+    <span class="xtag">感知—思考—行动—反思</span>
+    <span class="xtag">显式推理 vs 全局规划</span>
+    <span class="xtag">单 Agent vs 多 Agent</span>
+    <span class="xtag">短期记忆 vs 长期记忆</span>
+    <span class="xtag">Function Call · MCP · Computer Use</span>
+  </div>
+  <div class="pn">10 / 10</div>
+</div>
+
+</div><!-- /deck -->
+
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 10</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 10;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RLHF 与模型对齐</title>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#e8b84b;--blue:#4a9eff;--teal:#2dd4bf;--purple:#a78bfa;--coral:#f97066;--bg:#0a0e1a;--card:#111827;--t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;--bdr:rgba(255,255,255,0.08);--bdg:rgba(232,184,75,0.25)}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+#deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5% 7%;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 12.5%,rgba(255,255,255,0.008) 12.5%,rgba(255,255,255,0.008) calc(12.5% + 1px));pointer-events:none}
+#ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(10,14,26,0.92);border:1px solid var(--bdr);border-radius:40px;padding:10px 22px;z-index:9999;backdrop-filter:blur(10px)}
+#ctrl button{background:none;border:1px solid var(--bdr);color:var(--t2);font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:all .15s}
+#ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .3s;z-index:9999}
+.sh{display:flex;align-items:center;gap:3%;margin-bottom:4%;flex-shrink:0}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(16px,2.4vw,30px);font-weight:600;color:var(--t1);white-space:nowrap}
+.al{flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+.pn{position:absolute;bottom:3%;right:7%;font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3)}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t3);margin-bottom:4%;line-height:1.6;flex-shrink:0}
+.c1{color:var(--blue)}.c2{color:var(--purple)}.c3{color:var(--teal)}.c4{color:var(--gold)}.c5{color:var(--coral)}
+.b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}.b4{background:var(--gold)}.b5{background:var(--coral)}
+.cover{justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 75% 55% at 82% 50%,#1a2a4a,var(--bg) 70%)}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:4px;color:var(--gold);margin-bottom:2%}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:2%}
+.cover h1 span{color:var(--gold)}
+.c-sub{font-size:clamp(12px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:5%;max-width:48%;line-height:1.75}
+.ctag{display:inline-block;border:1px solid var(--bdg);color:var(--gold);font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-right:8px;margin-bottom:8px}
+.orb{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:50%;opacity:.1}
+.orb circle{fill:none;stroke:var(--blue);stroke-width:1}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:2%;flex:1}
+.pc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5% 4%;position:relative}
+.pb{position:absolute;top:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0}
+.pi{font-size:clamp(18px,2vw,26px);margin-bottom:8%;display:block}
+.pp{font-size:clamp(9px,0.85vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.pn2{font-family:'Noto Serif SC',serif;font-size:clamp(11px,1.2vw,15px);font-weight:600;color:var(--t1);margin-bottom:10%;line-height:1.4}
+.pkw{font-size:clamp(9px,0.95vw,12px);color:var(--t3);line-height:2.1}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%;display:flex;flex-direction:column}
+.ty{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-2px;margin-bottom:2%}
+.th{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:4%;line-height:1.4}
+.tp{list-style:none}
+.tp li{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3% 0 3% 6%;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tp li:last-child{border-bottom:none}
+.tp li::before{content:'';position:absolute;left:0;top:1em;width:5px;height:1px;background:var(--t3)}
+.ts{margin-top:auto;padding-top:4%;font-size:clamp(9px,0.9vw,11px);color:var(--gold);font-style:italic;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06)}
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;flex:1}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%}
+.cl{font-size:clamp(8px,0.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.ct{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.35vw,16px);font-weight:600;margin-bottom:5%;line-height:1.4}
+.cb{font-size:clamp(10px,1.1vw,13px);color:var(--t2);line-height:1.75}
+.cb p{margin-bottom:8%}.cb p:last-child{margin-bottom:0}
+.tr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5%}
+.tg{font-size:clamp(9px,0.85vw,11px);padding:2px 8px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--bdr)}
+.ew{flex:1;overflow:hidden}
+.et{width:100%;border-collapse:collapse}
+.et th{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);text-align:left;padding:2.4%;border-bottom:1px solid var(--bdr);font-weight:400}
+.et td{font-size:clamp(10px,1.05vw,13px);color:var(--t2);padding:2.4%;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.6}
+.et tr:last-child td{border-bottom:none}
+.et td:first-child{color:var(--t1);font-weight:500}
+.ml{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0;margin:3% 0 4%}
+.mn{background:var(--card);border:1px solid var(--bdr);border-radius:3px;padding:2% 3%;font-size:clamp(10px,1.1vw,13px);color:var(--t1);white-space:nowrap}
+.ma{color:var(--gold);font-size:clamp(12px,1.4vw,16px);padding:0 1%}
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:2%;margin-top:3%}
+.ic{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:4%}
+.il{font-size:clamp(8px,0.8vw,10px);letter-spacing:2px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.it{font-size:clamp(10px,1.05vw,12px);color:var(--t2);line-height:1.7}
+.concl{justify-content:center;background:radial-gradient(ellipse 65% 55% at 30% 50%,#0f1f3d,var(--bg) 70%)}
+.cq{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.8vw,22px);font-weight:400;line-height:1.9;color:var(--t1);max-width:75%;margin:0 auto 5%;text-align:center}
+.cq em{color:var(--gold);font-style:normal}
+.ctags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xtag{font-size:clamp(9px,1vw,12px);padding:5px 16px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr);color:var(--t2)}
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="hint">← → 或点击按钮翻页</div>
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide cover active">
+  <div class="c-eye">LESSON 14 &nbsp;|&nbsp; ALIGNMENT &amp; RLHF</div>
+  <h1>RLHF <span>与模型对齐</span></h1>
+  <p class="c-sub">让大模型从"会说话"变得"懂事"：理解 SFT、RLHF、DPO、<br>Constitutional AI 的对齐思想与技术演进</p>
+  <div>
+    <span class="ctag">SFT</span><span class="ctag">Reward Model</span><span class="ctag">PPO</span>
+    <span class="ctag">DPO</span><span class="ctag">RLAIF</span><span class="ctag">Constitutional AI</span>
+  </div>
+  <svg class="orb" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="110"/>
+    <circle cx="300" cy="300" r="190"/>
+    <circle cx="300" cy="300" r="265"/>
+    <circle cx="300" cy="300" r="295" stroke-dasharray="4 8"/>
+  </svg>
+  <div class="pn">01 / 10</div>
+</div>
+
+<!-- S02 What is alignment -->
+<div class="slide">
+  <div class="sh"><span class="sn">02</span><h2>什么是模型对齐（Alignment）</h2><div class="al"></div></div>
+  <p class="si">"对齐"是让模型的行为符合人类价值观与指令意图。预训练只让模型"知道很多"，对齐才让它"愿意帮人、不说错话、不做坏事"。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">三个维度</div>
+      <div class="ct c1">Helpful（有用）</div>
+      <div class="cb">
+        <p>真正解决用户提出的问题，理解隐含意图，给出可操作的回答。</p>
+        <p>避免"答非所问"、过度免责、空话套话。</p>
+      </div>
+      <div class="tr"><span class="tg">理解意图</span><span class="tg">实用</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">三个维度</div>
+      <div class="ct c2">Honest（诚实）</div>
+      <div class="cb">
+        <p>不编造事实、坦承不知道、引用可靠来源、明确表达不确定性。</p>
+        <p>降低幻觉是当前对齐研究的核心难题之一。</p>
+      </div>
+      <div class="tr"><span class="tg">反幻觉</span><span class="tg">不确定性</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">三个维度</div>
+      <div class="ct c3">Harmless（无害）</div>
+      <div class="cb">
+        <p>不输出违法、危险、歧视、隐私泄露等有害内容；遵守政策与法规。</p>
+        <p>三者经常需要权衡，比如"诚实但可能伤害"的内容。</p>
+      </div>
+      <div class="tr"><span class="tg">安全</span><span class="tg">合规</span></div>
+    </div>
+  </div>
+  <div class="pn">02 / 10</div>
+</div>
+
+<!-- S03 Three Stages -->
+<div class="slide">
+  <div class="sh"><span class="sn">03</span><h2>对齐技术的三阶段管线</h2><div class="al"></div></div>
+  <p class="si">从原始预训练模型到可用的 ChatGPT 级助手，需要"指令微调 → 奖励建模 → 强化学习"三阶段递进训练。</p>
+  <div class="ml">
+    <span class="mn">预训练 Pre-training</span><span class="ma">→</span>
+    <span class="mn">SFT 监督微调</span><span class="ma">→</span>
+    <span class="mn">RM 奖励模型</span><span class="ma">→</span>
+    <span class="mn">RLHF 强化学习</span><span class="ma">→</span>
+    <span class="mn">部署评估</span>
+  </div>
+  <div class="ig">
+    <div class="ic"><div class="il">阶段 0</div><div class="it">海量无监督语料预训练，建立基础语言能力（GPT、LLaMA 等）</div></div>
+    <div class="ic"><div class="il">阶段 1</div><div class="it">人类编写"问—答"对，监督微调让模型学会按指令回答</div></div>
+    <div class="ic"><div class="il">阶段 2</div><div class="it">人类对模型多个回答打分，训练 RM 学会"什么样的回答更好"</div></div>
+    <div class="ic"><div class="il">阶段 3</div><div class="it">用 RM 作为奖励信号，PPO 等算法持续优化策略模型</div></div>
+  </div>
+  <div class="pn">03 / 10</div>
+</div>
+
+<!-- S04 SFT -->
+<div class="slide">
+  <div class="sh"><span class="sn">04</span><h2>第一步 · SFT 监督微调</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c1">SFT</div>
+      <div class="th">Supervised Fine-Tuning</div>
+      <ul class="tp">
+        <li>人类编写高质量"指令 + 示范回答"数据集（数千到百万级）</li>
+        <li>用标准的下一个词预测目标做监督学习</li>
+        <li>让基础模型学会"按指令格式作答"，是对齐的起点</li>
+        <li>数据质量比数量更关键——"少而精"远胜"多而杂"</li>
+        <li>常用数据集：FLAN、Alpaca、ShareGPT、WildChat</li>
+      </ul>
+      <div class="ts">关键洞察：好数据比好算法更稀缺</div>
+    </div>
+    <div class="tc">
+      <div class="ty c2">局限</div>
+      <div class="th">为什么 SFT 还不够</div>
+      <ul class="tp">
+        <li>只能模仿示范，无法学会"什么不要做"</li>
+        <li>难以从负例中学习，对偏好的细微差异不敏感</li>
+        <li>遇到训练分布外的问题容易胡说八道</li>
+        <li>人写"标准答案"成本高，难以覆盖多样场景</li>
+        <li>需要后续 RLHF 进一步优化偏好与安全性</li>
+      </ul>
+      <div class="ts">SFT 是必要起点，但不是终点</div>
+    </div>
+  </div>
+  <div class="pn">04 / 10</div>
+</div>
+
+<!-- S05 RLHF -->
+<div class="slide">
+  <div class="sh"><span class="sn">05</span><h2>第二步 · RLHF 强化学习人类反馈</h2><div class="al"></div></div>
+  <p class="si">RLHF 是 ChatGPT 引爆全球的关键技术。核心思想：把"人类的偏好"转化为"奖励信号"，让模型在持续试错中变得更受欢迎。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">第 1 步</div>
+      <div class="ct c1">收集偏好数据</div>
+      <div class="cb">
+        <p>对同一问题让模型生成多个回答，由人类标注员两两比较，选出更好的一个。</p>
+        <p>得到大量 (Prompt, Chosen, Rejected) 三元组数据。</p>
+      </div>
+      <div class="tr"><span class="tg">人类排序</span><span class="tg">配对偏好</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">第 2 步</div>
+      <div class="ct c2">训练奖励模型 RM</div>
+      <div class="cb">
+        <p>训练一个回归模型对任意"问—答"打分，使被选中的答案分数高于被拒绝的。</p>
+        <p>RM 本质是"人类偏好的近似器"，质量直接决定 RLHF 上限。</p>
+      </div>
+      <div class="tr"><span class="tg">Bradley-Terry</span><span class="tg">打分器</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">第 3 步</div>
+      <div class="ct c3">PPO 强化学习</div>
+      <div class="cb">
+        <p>用 RM 作为环境奖励，PPO 算法更新策略模型，让其生成更高分的回答。</p>
+        <p>同时加入 KL 散度惩罚，防止模型偏离原始能力（"忘了怎么说话"）。</p>
+      </div>
+      <div class="tr"><span class="tg">PPO</span><span class="tg">KL 约束</span><span class="tg">在线学习</span></div>
+    </div>
+  </div>
+  <div class="pn">05 / 10</div>
+</div>
+
+<!-- S06 DPO -->
+<div class="slide">
+  <div class="sh"><span class="sn">06</span><h2>RLHF 的简化方案 · DPO</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c4">DPO</div>
+      <div class="th">Direct Preference Optimization</div>
+      <ul class="tp">
+        <li>2023 年提出的 RLHF 替代方案，跳过 RM 与 PPO 阶段</li>
+        <li>直接用偏好数据闭式优化策略模型，训练流程显著简化</li>
+        <li>效果在多数任务上与 RLHF 接近，部分场景甚至更稳定</li>
+        <li>无需在线采样，训练成本和工程复杂度大幅降低</li>
+        <li>已成为开源社区训练对齐模型的主流选择</li>
+      </ul>
+      <div class="ts">"用一个 loss 替代整套 RLHF 管线"</div>
+    </div>
+    <div class="tc">
+      <div class="ty c5">演进</div>
+      <div class="th">DPO 之后的家族成员</div>
+      <ul class="tp">
+        <li>IPO：解决 DPO 在偏好饱和时的梯度问题，训练更稳健</li>
+        <li>KTO：仅需"好/坏"二元标签即可，对数据要求更低</li>
+        <li>ORPO：将 SFT 与偏好优化合二为一，单阶段完成对齐</li>
+        <li>SimPO：用长度归一化消除长度偏置，更精炼的目标函数</li>
+        <li>各类变体的共同方向：更少的数据、更稳的训练、更好的泛化</li>
+      </ul>
+      <div class="ts">关键词：IPO · KTO · ORPO · SimPO</div>
+    </div>
+  </div>
+  <div class="pn">06 / 10</div>
+</div>
+
+<!-- S07 Constitutional AI -->
+<div class="slide">
+  <div class="sh"><span class="sn">07</span><h2>Anthropic 的 Constitutional AI</h2><div class="al"></div></div>
+  <p class="si">Constitutional AI（CAI）是 Anthropic 提出的对齐范式：用"一部宪法"（一组明文原则）替代隐性的人类偏好，并让 AI 帮助标注 AI。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">原则 1</div>
+      <div class="ct c1">明文价值观</div>
+      <div class="cb">
+        <p>把希望模型遵守的原则（有益、无害、诚实、尊重隐私等）显式写下来。</p>
+        <p>训练目标变得透明可审计，便于跨团队、跨文化复核。</p>
+      </div>
+      <div class="tr"><span class="tg">显式价值</span><span class="tg">可审计</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">原则 2</div>
+      <div class="ct c2">AI 自我批评</div>
+      <div class="cb">
+        <p>让模型针对自己的回答按宪法逐条批评、修订，生成更好的版本。</p>
+        <p>大量减少对人工标注员的依赖，提高标注扩展性。</p>
+      </div>
+      <div class="tr"><span class="tg">Self-Critique</span><span class="tg">Self-Revise</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">原则 3</div>
+      <div class="ct c3">RLAIF</div>
+      <div class="cb">
+        <p>用 AI 生成偏好数据替代人类，再做 RLHF（即 Reinforcement Learning from AI Feedback）。</p>
+        <p>显著降低对齐成本，但需精心设计提示与采样防止"AI 自嗨"。</p>
+      </div>
+      <div class="tr"><span class="tg">RLAIF</span><span class="tg">扩展标注</span></div>
+    </div>
+  </div>
+  <div class="pn">07 / 10</div>
+</div>
+
+<!-- S08 Comparison -->
+<div class="slide">
+  <div class="sh"><span class="sn">08</span><h2>主流对齐方法对比</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:14%">方法</th>
+          <th style="width:18%">数据需求</th>
+          <th style="width:18%">训练复杂度</th>
+          <th style="width:25%">优势</th>
+          <th style="width:25%">局限</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SFT</td><td>指令-回答示范</td><td>低</td><td>简单稳定，对齐起点</td><td>无法学会"不要做什么"</td></tr>
+        <tr><td>RLHF (PPO)</td><td>人类偏好排序</td><td>非常高</td><td>效果上限高、生态成熟</td><td>训练不稳定、成本高</td></tr>
+        <tr><td>DPO</td><td>偏好对（chosen/rejected）</td><td>中等</td><td>无需 RM 与在线采样</td><td>对偏好数据质量敏感</td></tr>
+        <tr><td>KTO</td><td>二元好坏标签</td><td>低</td><td>数据收集成本最低</td><td>表达力略弱于成对偏好</td></tr>
+        <tr><td>RLAIF / CAI</td><td>明文宪法 + AI 反馈</td><td>中等</td><td>可扩展性强，价值显式</td><td>依赖强裁判模型</td></tr>
+        <tr><td>Self-Play / Iterative</td><td>模型自生成对抗</td><td>高</td><td>突破人类标注上限</td><td>易"模型崩塌"，需谨慎设计</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">08 / 10</div>
+</div>
+
+<!-- S09 Open Problems -->
+<div class="slide">
+  <div class="sh"><span class="sn">09</span><h2>对齐研究的开放问题</h2><div class="al"></div></div>
+  <div class="pg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">⬡</span><div class="pp">CHALLENGE 1</div><div class="pn2">奖励模型黑客</div><div class="pkw">Reward Hacking<br>过拟合 RM<br>讨好分数<br>偏离真实意图</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">⬡</span><div class="pp">CHALLENGE 2</div><div class="pn2">规模带来的偏差</div><div class="pkw">Sycophancy<br>逢迎用户<br>立场摇摆<br>真理 vs 受欢迎</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">⬡</span><div class="pp">CHALLENGE 3</div><div class="pn2">弱监督困境</div><div class="pkw">Weak-to-Strong<br>当模型超过人类<br>谁来打分？<br>超级对齐难题</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">⬡</span><div class="pp">CHALLENGE 4</div><div class="pn2">可解释与可控</div><div class="pkw">Interpretability<br>电路可视化<br>行为可预测<br>越狱防御</div></div>
+  </div>
+  <div class="pn">09 / 10</div>
+</div>
+
+<!-- S10 CONCLUSION -->
+<div class="slide concl">
+  <div class="sh" style="justify-content:center;margin-bottom:4%"><span class="sn">10</span><h2>总结</h2><div class="al" style="flex:none;width:60px"></div></div>
+  <p class="cq">对齐让大模型从<em>"博学但任性"</em>转变为<em>"博学且可信"</em>。从 SFT 到 RLHF、从 DPO 到 Constitutional AI，每一次技术迭代都是为了在有用、诚实、无害之间寻找<em>更好的平衡</em>。可信 AI 的未来，建立在对齐研究的持续突破之上。</p>
+  <div class="ctags">
+    <span class="xtag">Helpful · Honest · Harmless</span>
+    <span class="xtag">SFT 起点</span>
+    <span class="xtag">RLHF 经典</span>
+    <span class="xtag">DPO 简化</span>
+    <span class="xtag">CAI 显式价值观</span>
+    <span class="xtag">超级对齐 终极挑战</span>
+  </div>
+  <div class="pn">10 / 10</div>
+</div>
+
+</div>
+
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 10</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 10;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

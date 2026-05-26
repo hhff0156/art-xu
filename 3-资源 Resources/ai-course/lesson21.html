@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>一人公司OS系统 — AI员工全自动为你工作赚钱</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <style>
+    :root{--bg:#000;--sf:#1c1c1e;--br:rgba(255,255,255,.08);--wh:#f5f5f7;--bl:#0071e3;--bll:#2997ff;--gn:#30d158;--pu:#bf5af2;--or:#ff9f0a;--te:#5ac8fa;}
+    .reveal-viewport{background:var(--bg);}
+    .reveal{font-family:-apple-system,'Helvetica Neue','PingFang SC','Hiragino Sans GB',Arial,sans-serif;font-size:34px;color:var(--wh);}
+    .reveal .slides{text-align:left;}
+    .reveal section{height:100%;padding:0;}
+    .reveal h1,.reveal h2,.reveal h3{font-family:-apple-system,'Helvetica Neue','PingFang SC',sans-serif;letter-spacing:-.02em;text-transform:none;color:var(--wh);margin:0;}
+    .reveal h1{font-size:3.4em;font-weight:800;line-height:1.05;}
+    .reveal h2{font-size:2em;font-weight:700;line-height:1.1;}
+    .sw{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:52px 72px;box-sizing:border-box;}
+    .sw-bt{justify-content:space-between;padding-top:64px;}
+    .sw-ct{align-items:center;text-align:center;}
+    .gt-bp{background:linear-gradient(135deg,#fff 0%,#6e9ef7 45%,#bf5af2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .gt-bg{background:linear-gradient(135deg,#2997ff 0%,#30d158 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .gt-og{background:linear-gradient(135deg,#ff9f0a 0%,#bf5af2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .lbl{font-size:.36em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bll);margin-bottom:18px;}
+    .dv{width:44px;height:3px;background:linear-gradient(90deg,var(--bl),var(--pu));border-radius:2px;margin:20px 0 24px;}
+    .gl{height:1px;width:100%;background:linear-gradient(90deg,transparent,rgba(0,113,227,.55),transparent);margin:20px 0;}
+    .card{background:var(--sf);border:1px solid var(--br);border-radius:18px;padding:26px 30px;}
+    .c-bl{border-color:rgba(0,113,227,.28);background:rgba(0,113,227,.04);}
+    .c-gn{border-color:rgba(48,209,88,.28);background:rgba(48,209,88,.04);}
+    .c-pu{border-color:rgba(191,90,242,.28);background:rgba(191,90,242,.04);}
+    .c-or{border-color:rgba(255,159,10,.28);background:rgba(255,159,10,.04);}
+    .c-te{border-color:rgba(90,200,250,.28);background:rgba(90,200,250,.04);}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+    .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .gc{display:grid;gap:13px;}
+    .tag{display:inline-block;padding:5px 14px;border-radius:100px;font-size:.38em;font-weight:600;letter-spacing:.02em;}
+    .t-bl{background:rgba(0,113,227,.18);color:#2997ff;border:1px solid rgba(0,113,227,.28);}
+    .t-gn{background:rgba(48,209,88,.15);color:#30d158;border:1px solid rgba(48,209,88,.25);}
+    .t-pu{background:rgba(191,90,242,.15);color:#bf5af2;border:1px solid rgba(191,90,242,.25);}
+    .t-or{background:rgba(255,159,10,.15);color:#ff9f0a;border:1px solid rgba(255,159,10,.25);}
+    .t-te{background:rgba(90,200,250,.15);color:#5ac8fa;border:1px solid rgba(90,200,250,.25);}
+    .bt{font-size:.50em;color:rgba(255,255,255,.74);line-height:1.65;}
+    .bt2{font-size:.44em;color:rgba(255,255,255,.70);line-height:1.7;}
+    .bt3{font-size:.40em;color:rgba(255,255,255,.65);line-height:1.75;}
+    .rc{display:flex;align-items:flex-start;gap:20px;padding:20px 26px;}
+    .nb{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.50em;font-weight:800;flex-shrink:0;margin-top:2px;}
+    .sr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+    .sr:last-child{border-bottom:none;}
+    .reveal .progress{background:rgba(255,255,255,.05);color:var(--bll);height:2px;}
+    .reveal .slide-number{background:transparent;font-size:13px;color:rgba(255,255,255,.25);right:20px;bottom:16px;}
+    .reveal .controls button{color:rgba(255,255,255,.3);}
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 01 封面 -->
+<section data-background-color="#000">
+  <div class="sw sw-bt">
+    <div class="lbl" style="color:rgba(255,255,255,.3)">OPC · AI员工 · 新工作范式</div>
+    <div>
+      <h1 class="gt-bp" style="margin-bottom:28px;font-size:3.2em;">
+        一人公司OS<br>系统再次升级
+      </h1>
+      <p class="bt" style="font-size:.60em;color:rgba(255,255,255,.55);max-width:620px;line-height:1.7;">
+        打造 AI 员工全自动为你工作赚钱<br>
+        AI 时代人人必须学会的新工作范式 · 让你的单位时间价值翻倍
+      </p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <span class="tag t-bl">一人公司 OPC</span>
+      <span class="tag t-gn">AI员工团队</span>
+      <span class="tag t-pu">全自动工作流</span>
+      <span class="tag t-or">时间价值倍增</span>
+      <span class="tag t-te">五大变现模式</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02 什么是OPC -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心概念 · What is OPC</div>
+    <h2 style="margin-bottom:6px;">什么是 <span class="gt-bg">一人公司（OPC）</span>？</h2>
+    <div class="dv"></div>
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="card c-bl">
+        <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:12px;">🏢 传统公司模型</div>
+        <div class="bt2" style="line-height:2.1;">
+          10人团队 → 28天 → 一个项目<br>
+          高固定成本 · 沟通损耗大<br>
+          扩展需大量招人<br>
+          利润被人力成本蚕食
+        </div>
+      </div>
+      <div class="card c-gn">
+        <div style="font-size:.46em;font-weight:700;color:var(--gn);margin-bottom:12px;">⚡ OPC 新模型</div>
+        <div class="bt2" style="line-height:2.1;">
+          1人 + AI团队 → 更短周期 → 同等产出<br>
+          极低边际成本 · 零沟通损耗<br>
+          AI员工7×24小时工作<br>
+          利润率远超传统模式
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,rgba(0,113,227,.08),rgba(48,209,88,.06));border-color:rgba(255,255,255,.1);padding:20px 28px;">
+      <div class="bt2" style="text-align:center;">
+        🧠 <strong style="color:white;">OPC 公式：</strong>
+        核心创始人（你）
+        <span style="color:var(--bll);">+ AI 智能体集群</span>
+        <span style="color:var(--gn);">+ 极少量辅助人员</span>
+        = <strong style="color:white;">高效运转的公司</strong>
+      </div>
+    </div>
+    <div class="bt3" style="margin-top:16px;padding-left:4px;color:rgba(255,255,255,.4);">
+      清华大学沈阳团队研究报告：OPC 可实现传统团队 3-6 倍的开发效率，单人可管理多个并行项目
+    </div>
+  </div>
+</section>
+
+<!-- 03 AI时代的范式转变 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">时代背景 · Paradigm Shift</div>
+    <h2 style="margin-bottom:20px;">新 <span class="gt-bp">工作范式</span>的三大支柱</h2>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card c-bl" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2em;margin-bottom:12px;">🧠</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--bll);margin-bottom:10px;">人类负责</div>
+        <div class="bt3" style="line-height:2.">
+          战略方向<br>创意决策<br>关系建立<br>价值判断
+        </div>
+        <div style="margin-top:12px;" class="tag t-bl">一人脑</div>
+      </div>
+      <div class="card c-gn" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2em;margin-bottom:12px;">🤖</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--gn);margin-bottom:10px;">AI员工负责</div>
+        <div class="bt3" style="line-height:2.">
+          编码开发<br>设计创作<br>数据处理<br>客服运营
+        </div>
+        <div style="margin-top:12px;" class="tag t-gn">AI手</div>
+      </div>
+      <div class="card c-or" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2em;margin-bottom:12px;">💰</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--or);margin-bottom:10px;">系统负责</div>
+        <div class="bt3" style="line-height:2.">
+          自动化流程<br>持续交付<br>7×24运行<br>规模化扩展
+        </div>
+        <div style="margin-top:12px;" class="tag t-or">OS</div>
+      </div>
+    </div>
+    <div class="card c-pu" style="padding:18px 26px;">
+      <div class="bt2" style="text-align:center;">
+        💡 <strong style="color:white;">单位时间价值翻倍核心逻辑：</strong>
+        你的时间只用于<span style="color:var(--pu);">高价值决策</span>，
+        执行层全部交给<span style="color:var(--gn);">AI员工</span>自动完成
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 OPC OS 架构 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">系统架构 · OS Architecture</div>
+    <h2 style="margin-bottom:20px;">一人公司 <span class="gt-bp">OS 四层架构</span></h2>
+    <div class="gc" style="gap:13px;">
+      <div class="card rc" style="padding:18px 24px;border-color:rgba(191,90,242,.22);">
+        <div style="font-size:1.4em;min-width:40px;text-align:center;">🎯</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;color:var(--pu);margin-bottom:5px;">战略层 — 你的核心职责</div>
+          <div class="bt3">产品方向 · 市场定位 · 用户需求 · 商业模式设计 · 关键合作关系</div>
+        </div>
+        <span class="tag t-pu">人类主导</span>
+      </div>
+      <div class="card rc" style="padding:18px 24px;border-color:rgba(0,113,227,.22);">
+        <div style="font-size:1.4em;min-width:40px;text-align:center;">🤖</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;color:var(--bll);margin-bottom:5px;">执行层 — AI员工团队</div>
+          <div class="bt3">Claude/Codex 开发 · Midjourney 设计 · ChatGPT 文案 · 专项 Agent 工具</div>
+        </div>
+        <span class="tag t-bl">AI主导</span>
+      </div>
+      <div class="card rc" style="padding:18px 24px;border-color:rgba(48,209,88,.22);">
+        <div style="font-size:1.4em;min-width:40px;text-align:center;">⚡</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;color:var(--gn);margin-bottom:5px;">自动化层 — 工作流引擎</div>
+          <div class="bt3">n8n / Zapier 工作流 · Automations 定时任务 · 触发器自动执行</div>
+        </div>
+        <span class="tag t-gn">系统主导</span>
+      </div>
+      <div class="card rc" style="padding:18px 24px;border-color:rgba(255,159,10,.22);">
+        <div style="font-size:1.4em;min-width:40px;text-align:center;">📊</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;color:var(--or);margin-bottom:5px;">变现层 — 收益系统</div>
+          <div class="bt3">AI工具销售 · AI内容变现 · AI服务交付 · 知识产品 · 联盟营销</div>
+        </div>
+        <span class="tag t-or">持续收入</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 AI员工团队构成 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">团队构成 · AI Team</div>
+    <h2 style="margin-bottom:20px;">你的 <span class="gt-og">AI员工团队</span></h2>
+    <div class="g2" style="gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card c-bl">
+          <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:10px;">💻 技术部门</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">Claude Code / Codex</strong> — 全栈开发<br>
+            <strong style="color:white;">OpenClaw</strong> — 多平台交付<br>
+            <strong style="color:white;">Gemini CLI</strong> — 代码生成<br>
+            <strong style="color:white;">Cursor</strong> — IDE 智能辅助
+          </div>
+        </div>
+        <div class="card c-gn">
+          <div style="font-size:.46em;font-weight:700;color:var(--gn);margin-bottom:10px;">🎨 创意部门</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">Midjourney / DALL-E</strong> — 视觉设计<br>
+            <strong style="color:white;">Sora / Runway</strong> — 视频生成<br>
+            <strong style="color:white;">Claude</strong> — 文案策划<br>
+            <strong style="color:white;">ElevenLabs</strong> — 语音合成
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card c-pu">
+          <div style="font-size:.46em;font-weight:700;color:var(--pu);margin-bottom:10px;">📊 运营部门</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">OpenClaw</strong> — 客服接待<br>
+            <strong style="color:white;">n8n</strong> — 流程自动化<br>
+            <strong style="color:white;">Coze</strong> — 业务机器人<br>
+            <strong style="color:white;">Perplexity</strong> — 市场研究
+          </div>
+        </div>
+        <div class="card c-or">
+          <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:10px;">💰 财务部门</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">Claude</strong> — 财务分析报告<br>
+            <strong style="color:white;">自动化脚本</strong> — 账务处理<br>
+            <strong style="color:white;">数据看板</strong> — 收入监控<br>
+            <strong style="color:white;">AI预测</strong> — 现金流规划
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 全自动工作流设计 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心系统 · Automation</div>
+    <h2 style="margin-bottom:20px;"><span class="gt-bg">全自动工作流</span>设计</h2>
+    <div class="gc" style="gap:13px;">
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(0,113,227,.2);">
+        <div style="font-size:1.4em;min-width:38px;text-align:center;">📥</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">输入触发层 — 任务从哪里来</div>
+          <div class="bt3">邮件/社媒消息自动捕获 · 定时触发器 · Webhook 回调 · 用户请求表单</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(191,90,242,.2);">
+        <div style="font-size:1.4em;min-width:38px;text-align:center;">🧠</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">AI 决策层 — 思考与规划</div>
+          <div class="bt3">Claude 理解任务意图 · 选择合适 AI 员工 · 拆解子任务 · 制定执行计划</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(48,209,88,.2);">
+        <div style="font-size:1.4em;min-width:38px;text-align:center;">⚙️</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">执行层 — AI员工并行工作</div>
+          <div class="bt3">多个 AI Agent 同时执行各自任务 · 工作树隔离 · 自我验证 · 迭代优化</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(255,159,10,.2);">
+        <div style="font-size:1.4em;min-width:38px;text-align:center;">📤</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">输出交付层 — 结果自动发送</div>
+          <div class="bt3">报告自动发送 · 代码自动部署 · 内容自动发布 · 你只需审批关键决策</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(48,209,88,.04);border-color:rgba(48,209,88,.18);padding:16px 24px;margin-top:4px;">
+      <div class="bt3" style="text-align:center;color:rgba(255,255,255,.7);">
+        ⚡ 目标：你每天只需 <strong style="color:white;">2小时决策</strong>，系统 <strong style="color:var(--gn);">22小时自动运转</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 单位时间价值倍增 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心价值 · Time Value</div>
+    <h2 style="margin-bottom:20px;">单位时间价值 <span class="gt-bp">倍增方程</span></h2>
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="card" style="border-color:rgba(255,255,255,.06);background:rgba(255,255,255,.02);">
+        <div style="font-size:.46em;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:14px;">❌ 传统模式</div>
+        <div style="font-size:2em;font-weight:800;color:rgba(255,255,255,.3);text-align:center;margin:16px 0;">¥500/天</div>
+        <div class="bt3" style="line-height:2.1;opacity:.6;">
+          8小时 × 1人工作<br>重复性任务占60%<br>扩展需要招人<br>收入天花板明显
+        </div>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,rgba(0,113,227,.08),rgba(48,209,88,.06));border-color:rgba(48,209,88,.25);">
+        <div style="font-size:.46em;font-weight:700;color:var(--gn);margin-bottom:14px;">✅ OPC + AI 模式</div>
+        <div style="font-size:2em;font-weight:800;color:var(--gn);text-align:center;margin:16px 0;">¥5000+/天</div>
+        <div class="bt3" style="line-height:2.1;">
+          2小时高价值决策<br>AI负责全部执行<br>多项目并行运转<br>规模化无需招人
+        </div>
+      </div>
+    </div>
+    <div class="card c-or" style="padding:18px 26px;">
+      <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:10px;">📈 价值倍增的三个杠杆</div>
+      <div class="g3" style="gap:12px;">
+        <div class="bt3" style="text-align:center;"><strong style="color:white;">杠杆1</strong><br>时间杠杆<br>AI 24小时工作</div>
+        <div class="bt3" style="text-align:center;"><strong style="color:white;">杠杆2</strong><br>复制杠杆<br>一次创建多次使用</div>
+        <div class="bt3" style="text-align:center;"><strong style="color:white;">杠杆3</strong><br>并行杠杆<br>多项目同时推进</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 五大变现模式 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">商业模式 · Revenue</div>
+    <h2 style="margin-bottom:20px;">OPC <span class="gt-og">五大变现模式</span></h2>
+    <div class="gc" style="gap:12px;">
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(0,113,227,.2);">
+        <div style="font-size:1.4em;min-width:36px;text-align:center;">🛠️</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">AI 工具销售</div>
+          <div class="bt3">开发垂直领域 SaaS 工具、Chrome 插件、API 服务，AI 负责开发和维护</div>
+        </div>
+        <span class="tag t-bl">产品</span>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(48,209,88,.2);">
+        <div style="font-size:1.4em;min-width:36px;text-align:center;">📝</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">AI 内容变现</div>
+          <div class="bt3">AI 批量生成高质量内容，通过订阅制、广告、打赏、知识付费实现收益</div>
+        </div>
+        <span class="tag t-gn">内容</span>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(191,90,242,.2);">
+        <div style="font-size:1.4em;min-width:36px;text-align:center;">🤝</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">AI 服务交付</div>
+          <div class="bt3">以一人团队承接以往需多人完成的项目，用 AI 提升交付速度和质量</div>
+        </div>
+        <span class="tag t-pu">服务</span>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(255,159,10,.2);">
+        <div style="font-size:1.4em;min-width:36px;text-align:center;">📚</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">AI 知识产品</div>
+          <div class="bt3">将 AI 应用经验打包成课程、模板、Prompt 工具包，持续被动收入</div>
+        </div>
+        <span class="tag t-or">知识</span>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(90,200,250,.2);">
+        <div style="font-size:1.4em;min-width:36px;text-align:center;">🔗</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">AI 价值重组</div>
+          <div class="bt3">连接供需两端，用 AI 做信息整合和撮合，赚取中间价值和佣金</div>
+        </div>
+        <span class="tag t-te">生态</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 核心工具选择 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">工具矩阵 · Tool Stack</div>
+    <h2 style="margin-bottom:20px;">OPC <span class="gt-bg">核心工具栈</span></h2>
+    <div class="g2" style="gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card c-bl">
+          <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:12px;">🧠 智能大脑</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">Claude Opus 4.5</strong> — 复杂推理决策<br>
+            <strong style="color:white;">GPT-5</strong> — 创意文本生成<br>
+            <strong style="color:white;">Gemini Ultra</strong> — 多模态任务
+          </div>
+        </div>
+        <div class="card c-pu">
+          <div style="font-size:.46em;font-weight:700;color:var(--pu);margin-bottom:12px;">🔧 开发执行</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">Claude Code / Codex</strong> — AI编程<br>
+            <strong style="color:white;">OpenClaw</strong> — 多渠道部署<br>
+            <strong style="color:white;">Cursor</strong> — 智能IDE
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card c-gn">
+          <div style="font-size:.46em;font-weight:700;color:var(--gn);margin-bottom:12px;">⚡ 自动化引擎</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">n8n</strong> — 开源工作流自动化<br>
+            <strong style="color:white;">Coze</strong> — AI机器人平台<br>
+            <strong style="color:white;">Claude Cowork</strong> — 文件自动处理
+          </div>
+        </div>
+        <div class="card c-or">
+          <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:12px;">📊 数据洞察</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">Perplexity</strong> — 实时市场研究<br>
+            <strong style="color:white;">Claude</strong> — 数据分析报告<br>
+            <strong style="color:white;">自动化看板</strong> — 业务监控
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 OPC 系统搭建步骤 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">行动计划 · Action Plan</div>
+    <h2 style="margin-bottom:6px;">四阶段 <span class="gt-bp">搭建路径</span></h2>
+    <div class="dv"></div>
+    <div class="gc" style="gap:14px;">
+      <div class="card" style="display:flex;gap:20px;align-items:center;padding:18px 24px;border-color:rgba(0,113,227,.2);">
+        <div class="nb" style="background:var(--bl);color:#fff;">01</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">定位阶段（第1-2周）— 找到你的利基市场</div>
+          <div class="bt3">确定细分领域、目标用户、核心价值主张；用 AI 快速做市场调研和竞品分析</div>
+        </div>
+        <span class="tag t-bl">定位</span>
+      </div>
+      <div class="card" style="display:flex;gap:20px;align-items:center;padding:18px 24px;border-color:rgba(48,209,88,.2);">
+        <div class="nb" style="background:var(--gn);color:#000;">02</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">组建阶段（第3-4周）— 招募你的AI员工</div>
+          <div class="bt3">选择并配置各类 AI 工具，建立工作流程，用 AGENTS.md 规范 AI 员工的行为</div>
+        </div>
+        <span class="tag t-gn">组建</span>
+      </div>
+      <div class="card" style="display:flex;gap:20px;align-items:center;padding:18px 24px;border-color:rgba(191,90,242,.2);">
+        <div class="nb" style="background:var(--pu);color:#fff;">03</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">自动化阶段（第5-6周）— 构建自动运转的系统</div>
+          <div class="bt3">配置触发器和工作流，让 AI 员工自主处理 80% 的日常任务，你专注 20% 高价值工作</div>
+        </div>
+        <span class="tag t-pu">自动化</span>
+      </div>
+      <div class="card" style="display:flex;gap:20px;align-items:center;padding:18px 24px;border-color:rgba(255,159,10,.2);">
+        <div class="nb" style="background:var(--or);color:#000;">04</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">变现阶段（第7周+）— 开启多元收入流</div>
+          <div class="bt3">激活五大变现模式，持续优化系统效率，逐步扩大规模，建立可持续的个人商业生态</div>
+        </div>
+        <span class="tag t-or">变现</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 实战案例 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">实战验证 · Case Studies</div>
+    <h2 style="margin-bottom:20px;">OPC <span class="gt-bp">实战案例</span></h2>
+    <div class="g2" style="gap:16px;">
+      <div class="card c-bl">
+        <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:14px;">🎬 视频内容创业者</div>
+        <div class="bt2" style="line-height:1.9;">
+          <div class="sr"><span>团队规模</span><span style="color:white;">1人 + AI</span></div>
+          <div class="sr"><span>月产出</span><span style="color:white;">30+ 篇内容</span></div>
+          <div class="sr"><span>月收入</span><span style="color:var(--gn);">¥35,000+</span></div>
+          <div class="sr" style="border:none;"><span>核心工具</span><span style="color:white;">Claude+Runway+AI剪辑</span></div>
+        </div>
+      </div>
+      <div class="card c-gn">
+        <div style="font-size:.46em;font-weight:700;color:var(--gn);margin-bottom:14px;">💻 独立软件开发者</div>
+        <div class="bt2" style="line-height:1.9;">
+          <div class="sr"><span>团队规模</span><span style="color:white;">1人 + AI</span></div>
+          <div class="sr"><span>产品数量</span><span style="color:white;">3个 SaaS</span></div>
+          <div class="sr"><span>月收入</span><span style="color:var(--gn);">¥80,000+</span></div>
+          <div class="sr" style="border:none;"><span>核心工具</span><span style="color:white;">Codex+Cursor+Claude</span></div>
+        </div>
+      </div>
+      <div class="card c-pu">
+        <div style="font-size:.46em;font-weight:700;color:var(--pu);margin-bottom:14px;">🎨 AI 设计服务商</div>
+        <div class="bt2" style="line-height:1.9;">
+          <div class="sr"><span>团队规模</span><span style="color:white;">1人 + AI</span></div>
+          <div class="sr"><span>客户数量</span><span style="color:white;">15+ 企业客户</span></div>
+          <div class="sr"><span>月收入</span><span style="color:var(--gn);">¥50,000+</span></div>
+          <div class="sr" style="border:none;"><span>核心工具</span><span style="color:white;">MJ+Claude+Figma AI</span></div>
+        </div>
+      </div>
+      <div class="card c-or">
+        <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:14px;">📱 OpenAI 内部案例</div>
+        <div class="bt2" style="line-height:1.9;">
+          <div class="sr"><span>项目</span><span style="color:white;">Sora Android App</span></div>
+          <div class="sr"><span>团队</span><span style="color:white;">4人 + AI</span></div>
+          <div class="sr"><span>周期</span><span style="color:var(--gn);">28天完成</span></div>
+          <div class="sr" style="border:none;"><span>传统需要</span><span style="color:rgba(255,255,255,.5);">6-12个月</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 避坑指南 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">风险提示 · Pitfalls</div>
+    <h2 style="margin-bottom:20px;">OPC <span class="gt-bp">常见误区</span>与对策</h2>
+    <div class="gc" style="gap:13px;">
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="font-size:1.3em;min-width:30px;">⚠️</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">误区1：过度依赖 AI，丧失判断力</div>
+          <div class="bt3"><strong style="color:var(--gn);">对策：</strong>AI负责执行，你负责决策。核心价值观、战略方向始终由人把控</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="font-size:1.3em;min-width:30px;">⚠️</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">误区2：什么都想自动化，系统过于复杂</div>
+          <div class="bt3"><strong style="color:var(--gn);">对策：</strong>先从最高频、最耗时的任务开始，逐步扩展，避免过度工程化</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="font-size:1.3em;min-width:30px;">⚠️</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">误区3：追逐工具，忽略商业本质</div>
+          <div class="bt3"><strong style="color:var(--gn);">对策：</strong>工具是手段，解决真实用户痛点才是核心。先验证需求，再搭建系统</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="font-size:1.3em;min-width:30px;">⚠️</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">误区4：期待立即暴富，缺乏耐心</div>
+          <div class="bt3"><strong style="color:var(--gn);">对策：</strong>OPC 是长期系统工程，前6周投入建设，之后才能享受复利效果</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 完整系统总览 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">系统总览 · System Overview</div>
+    <h2 style="margin-bottom:20px;">一人公司OS <span class="gt-bp">完整蓝图</span></h2>
+    <div class="g4" style="margin-bottom:16px;">
+      <div class="card c-pu" style="text-align:center;padding:18px 10px;">
+        <div style="font-size:1.4em;margin-bottom:8px;">🎯</div>
+        <div style="font-size:.42em;font-weight:700;color:var(--pu);margin-bottom:8px;">战略层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2;">定位<br>决策<br>关系</div>
+      </div>
+      <div class="card c-bl" style="text-align:center;padding:18px 10px;">
+        <div style="font-size:1.4em;margin-bottom:8px;">🤖</div>
+        <div style="font-size:.42em;font-weight:700;color:var(--bll);margin-bottom:8px;">执行层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2;">AI员工<br>并行工作<br>自我验证</div>
+      </div>
+      <div class="card c-gn" style="text-align:center;padding:18px 10px;">
+        <div style="font-size:1.4em;margin-bottom:8px;">⚡</div>
+        <div style="font-size:.42em;font-weight:700;color:var(--gn);margin-bottom:8px;">自动化层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2;">工作流<br>触发器<br>7×24运行</div>
+      </div>
+      <div class="card c-or" style="text-align:center;padding:18px 10px;">
+        <div style="font-size:1.4em;margin-bottom:8px;">💰</div>
+        <div style="font-size:.42em;font-weight:700;color:var(--or);margin-bottom:8px;">变现层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2;">五大模式<br>被动收入<br>持续增长</div>
+      </div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,rgba(0,113,227,.08),rgba(191,90,242,.08));border-color:rgba(255,255,255,.1);padding:20px 28px;">
+      <div class="bt" style="font-size:.46em;text-align:center;line-height:1.8;">
+        <strong style="color:white;">终极目标：</strong>
+        你的时间 × <span style="color:var(--bll);">AI 的执行力</span> × <span style="color:var(--gn);">系统的复利</span> =
+        <span style="color:var(--or);">单位时间价值无限放大</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 结语 -->
+<section data-background-color="#000">
+  <div class="sw sw-ct" style="justify-content:center;">
+    <div style="max-width:820px;text-align:center;">
+      <div class="lbl" style="text-align:center;color:rgba(255,255,255,.3);margin-bottom:36px;">
+        一人 · AI员工团队 · 无限可能
+      </div>
+      <h1 class="gt-bp" style="font-size:3em;margin-bottom:28px;line-height:1.1;">
+        AI 时代<br>人人都能建一人公司
+      </h1>
+      <div class="gl" style="width:200px;margin:0 auto 30px;"></div>
+      <p class="bt" style="font-size:.54em;color:rgba(255,255,255,.5);line-height:1.8;text-align:center;">
+        这不只是关于效率的提升<br>
+        这是关于<strong style="color:rgba(255,255,255,.8);">你如何在 AI 时代重新定义自己的价值</strong>
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:40px;flex-wrap:wrap;">
+        <span class="tag t-bl">明确你的利基定位</span>
+        <span class="tag t-gn">组建你的AI员工团队</span>
+        <span class="tag t-pu">构建自动化系统</span>
+        <span class="tag t-or">开启多元变现</span>
+      </div>
+      <div style="margin-top:44px;font-size:.33em;color:rgba(255,255,255,.2);letter-spacing:.04em;">
+        基于 OPC 一人公司研究与实践整理 · 2025–2026
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script>
+Reveal.initialize({hash:true,controls:true,controlsTutorial:false,progress:true,center:false,slideNumber:'c/t',transition:'fade',transitionSpeed:'slow',backgroundTransition:'fade',width:1280,height:720,margin:0,minScale:.2,maxScale:2});
+</script>
+</body></html>

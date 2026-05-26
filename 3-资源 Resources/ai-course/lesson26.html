@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Claude Code 从入门到精通</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/reveal.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#000000;--near-black:#1D1D1F;--white:#FFFFFF;
+  --bg:#FFFFFF;--bg2:#F5F5F7;--bg3:#EBEBED;
+  --label:#1D1D1F;--label2:#3C3C43;--label3:rgba(60,60,67,.5);
+  --sep:rgba(60,60,67,.12);
+  --blue:#0071E3;--green:#34C759;--orange:#FF9500;--red:#FF3B30;--purple:#AF52DE;
+  --blue-bg:#EAF2FD;--green-bg:#EDF9F0;--orange-bg:#FFF5E6;--red-bg:#FFF1F0;--purple-bg:#F5EEFF;
+  --sh1:0 1px 4px rgba(0,0,0,.06),0 0 1px rgba(0,0,0,.04);
+  --sh2:0 4px 20px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+  --sh3:0 12px 40px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.05);
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:24px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono","Fira Code",Monaco,Consolas,monospace;
+}
+html,body,.reveal{background:#000;font-family:var(--font);}
+.reveal .slides{font-family:var(--font);}
+.reveal .slides section{padding:0!important;overflow:hidden;}
+.reveal .progress{height:2px;color:var(--blue);}
+.reveal .controls{color:var(--blue);}
+.reveal .slide-number{font-family:var(--font);font-size:13px;color:rgba(255,255,255,.4);background:transparent;bottom:20px;right:24px;}
+
+/* ═══════════════════════════════════════════════════
+   DARK SLIDES
+═══════════════════════════════════════════════════ */
+.dk{
+  background:#000;
+  display:flex!important;flex-direction:column;
+  align-items:center;justify-content:center;
+  width:100%;height:900px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.dk::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 70% at 50% 0%,rgba(0,113,227,.12) 0%,transparent 60%),
+             radial-gradient(ellipse 60% 50% at 80% 100%,rgba(175,82,222,.08) 0%,transparent 50%);
+  pointer-events:none;
+}
+
+/* Cover */
+.cv-tag{color:rgba(255,255,255,.4);font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;margin-bottom:28px;}
+.cv-title{color:#fff;font-size:68px;font-weight:700;line-height:1.04;letter-spacing:-2.5px;margin-bottom:20px;}
+.cv-title em{color:var(--blue);font-style:normal;}
+.cv-sub{color:rgba(255,255,255,.55);font-size:19px;font-weight:400;line-height:1.5;max-width:520px;margin:0 auto;}
+.cv-line{width:48px;height:2px;background:var(--blue);border-radius:1px;margin:36px auto 0;}
+
+/* Section dividers */
+.sec-n{position:absolute;font-size:200px;font-weight:800;color:rgba(255,255,255,.04);line-height:1;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;letter-spacing:-8px;}
+.sec-tag{color:rgba(255,255,255,.35);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;position:relative;}
+.sec-title{color:#fff;font-size:52px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;position:relative;}
+.sec-title em{color:var(--blue);font-style:normal;}
+.sec-sub{color:rgba(255,255,255,.42);font-size:16px;font-weight:400;margin-top:14px;position:relative;}
+
+/* Close */
+.cl-title{color:#fff;font-size:54px;font-weight:700;letter-spacing:-2px;line-height:1.1;position:relative;}
+.cl-sub{color:rgba(255,255,255,.45);font-size:18px;margin-top:14px;font-weight:400;position:relative;}
+.cl-row{display:flex;gap:12px;margin-top:44px;position:relative;}
+.cl-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:20px 28px;min-width:158px;text-align:center;backdrop-filter:blur(12px);}
+.cl-label{color:rgba(255,255,255,.35);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;}
+.cl-val{color:#fff;font-size:16px;font-weight:600;}
+
+/* ═══════════════════════════════════════════════════
+   LIGHT CONTENT SLIDES
+═══════════════════════════════════════════════════ */
+.lt{
+  background:var(--bg);
+  display:flex!important;flex-direction:column;
+  width:100%;height:900px;
+  padding:52px 72px 44px;
+}
+.lt.bg2{background:var(--bg2);}
+
+/* Slide header */
+.sh{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--sep);flex-shrink:0;}
+.sey{color:var(--blue);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:7px;}
+.st2{color:var(--label);font-size:36px;font-weight:700;letter-spacing:-0.8px;line-height:1.1;}
+.sb{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;}
+
+/* Mind map slide */
+.mm-slide{
+  background:var(--bg);
+  display:flex!important;flex-direction:column;
+  width:100%;height:900px;padding:32px 56px 20px;
+}
+.mm-ey{color:var(--blue);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.mm-t{color:var(--label);font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:14px;}
+.mm-b{flex:1;min-height:0;display:flex;align-items:center;}
+
+/* ═══════════════════════════════════════════════════
+   DESIGN COMPONENTS
+═══════════════════════════════════════════════════ */
+
+/* Cards */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.g1c{display:grid;grid-template-columns:1fr;gap:10px;}
+.card{background:var(--bg2);border-radius:var(--r-md);padding:18px 20px;display:flex;flex-direction:column;gap:7px;}
+.card.blue{background:linear-gradient(150deg,#0071E3,#0A84FF);color:#fff;}
+.card.green{background:linear-gradient(150deg,#34C759,#30D158);color:#fff;}
+.card.orange{background:linear-gradient(150deg,#FF9500,#FF9F0A);color:#fff;}
+.card.red{background:linear-gradient(150deg,#FF3B30,#FF453A);color:#fff;}
+.card.purple{background:linear-gradient(150deg,#AF52DE,#BF5AF2);color:#fff;}
+.card.dark{background:#1C1C1E;color:#fff;}
+.card.outline{background:#fff;border:1.5px solid var(--sep);box-shadow:var(--sh1);}
+.card.outline-red{background:#fff;border:1.5px solid #FFCDD2;}
+.card.tint-red{background:#FFF5F5;border:1px solid rgba(255,59,48,.15);}
+.card.tint-blue{background:var(--blue-bg);border:1px solid rgba(0,113,227,.12);}
+.card.tint-green{background:var(--green-bg);border:1px solid rgba(52,199,89,.12);}
+.card.tint-orange{background:var(--orange-bg);border:1px solid rgba(255,149,0,.15);}
+
+.ci{font-size:26px;line-height:1;margin-bottom:3px;}
+.cn{font-size:22px;font-weight:800;opacity:.18;line-height:1;}
+.cl2{font-size:13.5px;font-weight:700;letter-spacing:-.1px;}
+.cd{font-size:12px;opacity:.72;line-height:1.55;}
+.card.blue .cd,.card.green .cd,.card.orange .cd,.card.red .cd,.card.purple .cd,.card.dark .cd{opacity:.8;}
+
+/* Highlight boxes */
+.hb{border-left:3px solid var(--blue);background:var(--blue-bg);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:13px 18px;}
+.hb.gn{border-color:var(--green);background:var(--green-bg);}
+.hb.og{border-color:var(--orange);background:var(--orange-bg);}
+.hb.rd{border-color:var(--red);background:var(--red-bg);}
+.hb.pu{border-color:var(--purple);background:var(--purple-bg);}
+.hl2{font-size:9.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:4px;}
+.hb.gn .hl2{color:#1A8738;}.hb.og .hl2{color:#BF5A00;}.hb.rd .hl2{color:#C0392B;}.hb.pu .hl2{color:#7B2D8B;}
+.ht2{font-size:12.5px;color:var(--label);line-height:1.6;}
+
+/* Code */
+.code{background:#1C1C1E;border-radius:var(--r-md);padding:18px 22px;font-family:var(--mono);font-size:12.5px;color:#E5E5EA;line-height:1.75;overflow:auto;}
+.kw{color:#64D2FF;}.str{color:#FF8C00;}.cmt{color:#636366;font-style:italic;}.fn{color:#B5D68C;}
+
+/* Two/three column layouts */
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;}
+.thr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;flex:1;}
+.row{display:flex;gap:14px;align-items:stretch;}
+
+/* Compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;}
+.cbad{background:#FFF5F5;border-radius:var(--r-md);padding:18px;border:1px solid rgba(255,59,48,.12);}
+.cgood{background:var(--green-bg);border-radius:var(--r-md);padding:18px;border:1px solid rgba(52,199,89,.12);}
+.clb{font-size:9.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.cbad .clb{color:#C0392B;}.cgood .clb{color:#1A8738;}
+.ci2{font-size:12px;line-height:1.6;color:var(--label);padding:5px 0;border-bottom:1px solid rgba(0,0,0,.05);}
+.ci2:last-child{border-bottom:none;}
+
+/* Layer model */
+.lm{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center;}
+.ly{border-radius:var(--r-md);padding:16px 22px;display:flex;align-items:center;gap:16px;}
+.ly-icon{font-size:28px;flex-shrink:0;}
+.ly-body{flex:1;}
+.ly-name{font-size:15px;font-weight:700;margin-bottom:3px;}
+.ly-desc{font-size:12px;line-height:1.5;opacity:.75;}
+.ly-tags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+.ly-tag{border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:600;}
+.ly-roi{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;min-width:72px;text-align:right;flex-shrink:0;}
+
+/* TAOR */
+.taor{display:flex;align-items:center;justify-content:center;gap:0;flex:0 0 auto;}
+.tn{width:148px;height:148px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--sh3);}
+.tn-l{font-size:48px;font-weight:800;color:#fff;line-height:1;}
+.tn-w{font-size:12px;color:rgba(255,255,255,.8);margin-top:2px;font-weight:500;}
+.taor-arr{font-size:20px;color:#C7C7CC;flex-shrink:0;margin:0 8px;}
+
+/* Flow */
+.flow{display:flex;align-items:stretch;flex:1;gap:3px;}
+.fs{flex:1;background:var(--bg2);border-radius:var(--r-md);padding:18px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;}
+.fs::after{content:'→';position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-size:16px;color:#C7C7CC;z-index:2;}
+.fs:last-child::after{display:none;}
+.fs-n{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;}
+.fs-i{font-size:24px;margin:5px 0;}
+.fs-t{font-size:12px;font-weight:700;color:var(--label);margin-bottom:4px;}
+.fs-d{font-size:10.5px;color:var(--label3);line-height:1.4;}
+
+/* Table */
+.atp{width:100%;border-collapse:collapse;font-size:12.5px;}
+.atp th{background:#1C1C1E;color:#fff;padding:9px 14px;text-align:left;font-weight:600;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;}
+.atp td{padding:9px 14px;border-bottom:1px solid var(--sep);color:var(--label);vertical-align:top;}
+.atp tr:last-child td{border-bottom:none;}
+.atp tr:nth-child(even) td{background:#FAFAFA;}
+code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:1px 6px;border-radius:5px;color:var(--label);}
+
+/* Row item */
+.ri{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--bg2);border-radius:var(--r-sm);}
+.ri-icon{font-size:20px;flex-shrink:0;}
+.ri-label{font-size:13px;font-weight:600;color:var(--label);}
+.ri-desc{font-size:11px;color:var(--label3);}
+
+/* Inline text */
+p,li{font-size:13.5px;color:var(--label);line-height:1.65;margin:0;}
+ul{padding-left:18px;}
+li{margin:3px 0;}
+strong{font-weight:700;}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ──────── 1. COVER ──────── -->
+<section class="dk">
+  <div class="cv-tag">完整学习指南 · 2024 – 2026</div>
+  <h1 class="cv-title">Claude Code<br><em>从入门到精通</em></h1>
+  <p class="cv-sub">掌握 AI 编程新范式，构建属于自己的 AI 工作团队</p>
+  <div class="cv-line"></div>
+</section>
+
+<!-- ──────── 2. MIND MAP 1 ──────── -->
+<section class="mm-slide">
+  <div class="mm-ey">思维导图 01 · 知识全景</div>
+  <div class="mm-t">Claude Code 完整知识体系</div>
+  <div class="mm-b"><svg viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+<defs>
+<filter id="fa" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.14)"/></filter>
+<filter id="fca" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="rgba(0,0,0,0.22)"/></filter>
+</defs>
+<path d="M500,295 C500.0,295 500.0,150 500,150" fill="none" stroke="#0071E3" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M500,150 C456.0,150 456.0,76 412,76" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,150 C500.0,150 500.0,56 500,56" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,150 C544.0,150 544.0,76 588,76" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C579.0,295 579.0,260 658,260" fill="none" stroke="#34C759" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M658,260 C689.0,260 689.0,184 720,184" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M658,260 C708.0,260 708.0,250 758,250" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M658,260 C705.0,260 705.0,320 752,320" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C550.0,295 550.0,430 600,430" fill="none" stroke="#FF9500" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M600,430 C641.0,430 641.0,454 682,454" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M600,430 C625.0,430 625.0,514 650,514" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M600,430 C594.0,430 594.0,532 588,532" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C450.0,295 450.0,430 400,430" fill="none" stroke="#FF3B30" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M400,430 C406.0,430 406.0,532 412,532" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M400,430 C375.0,430 375.0,514 350,514" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M400,430 C359.0,430 359.0,454 318,454" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C421.0,295 421.0,260 342,260" fill="none" stroke="#AF52DE" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M342,260 C295.0,260 295.0,320 248,320" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M342,260 C292.0,260 292.0,250 242,250" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M342,260 C311.0,260 311.0,184 280,184" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<rect x="376" y="63" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fa)"/>
+<text x="412" y="80.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">为什么选择</text>
+<rect x="464" y="43" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fa)"/>
+<text x="500" y="60.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">10分钟安装</text>
+<rect x="552" y="63" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fa)"/>
+<text x="588" y="80.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">首个项目</text>
+<rect x="684" y="171" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fa)"/>
+<text x="720" y="188.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">工作流</text>
+<rect x="716" y="237" width="83" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fa)"/>
+<text x="758" y="254.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">CLAUDE.md</text>
+<rect x="716" y="307" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fa)"/>
+<text x="752" y="324.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">对话技巧</text>
+<rect x="630" y="441" width="104" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fa)"/>
+<text x="682" y="458.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">Skills/Hooks</text>
+<rect x="614" y="501" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fa)"/>
+<text x="650" y="518.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">MCP生态</text>
+<rect x="552" y="519" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fa)"/>
+<text x="588" y="536.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">多Agent</text>
+<rect x="374" y="519" width="76" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fa)"/>
+<text x="412" y="536.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">Chrome扩展</text>
+<rect x="314" y="501" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fa)"/>
+<text x="350" y="518.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">内容自动化</text>
+<rect x="276" y="441" width="83" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fa)"/>
+<text x="318" y="458.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">App Store</text>
+<rect x="212" y="307" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fa)"/>
+<text x="248" y="324.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">心智模型</text>
+<rect x="206" y="237" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fa)"/>
+<text x="242" y="254.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">避坑指南</text>
+<rect x="244" y="171" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fa)"/>
+<text x="280" y="188.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">未来趋势</text>
+<rect x="455" y="130" width="90" height="40" rx="20" fill="#0071E3" filter="url(#fa)"/>
+<text x="500" y="155" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">起步</text>
+<rect x="613" y="240" width="90" height="40" rx="20" fill="#34C759" filter="url(#fa)"/>
+<text x="658" y="265" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">核心能力</text>
+<rect x="555" y="410" width="90" height="40" rx="20" fill="#FF9500" filter="url(#fa)"/>
+<text x="600" y="435" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">进阶实战</text>
+<rect x="355" y="410" width="90" height="40" rx="20" fill="#FF3B30" filter="url(#fa)"/>
+<text x="400" y="435" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">实战项目</text>
+<rect x="297" y="240" width="90" height="40" rx="20" fill="#AF52DE" filter="url(#fa)"/>
+<text x="342" y="265" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">精通心法</text>
+<circle cx="500" cy="295" r="54" fill="#000000" filter="url(#fca)"/>
+<text x="500" y="287" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Claude Code</text>
+<text x="500" y="306" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11" font-weight="400" fill="rgba(255,255,255,0.6)">精通之路</text>
+</svg></div>
+</section>
+
+<!-- ──────── 3. MIND MAP 2 ──────── -->
+<section class="mm-slide">
+  <div class="mm-ey">思维导图 02 · 技术体系</div>
+  <div class="mm-t">核心工具与技术架构</div>
+  <div class="mm-b"><svg viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+<defs>
+<filter id="fb" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.14)"/></filter>
+<filter id="fcb" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="rgba(0,0,0,0.22)"/></filter>
+</defs>
+<path d="M500,295 C500.0,295 500.0,150 500,150" fill="none" stroke="#0071E3" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M500,150 C456.0,150 456.0,76 412,76" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,150 C500.0,150 500.0,56 500,56" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,150 C544.0,150 544.0,76 588,76" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C579.0,295 579.0,260 658,260" fill="none" stroke="#34C759" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M658,260 C689.0,260 689.0,184 720,184" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M658,260 C708.0,260 708.0,250 758,250" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M658,260 C705.0,260 705.0,320 752,320" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C550.0,295 550.0,430 600,430" fill="none" stroke="#FF9500" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M600,430 C641.0,430 641.0,454 682,454" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M600,430 C625.0,430 625.0,514 650,514" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M600,430 C594.0,430 594.0,532 588,532" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C450.0,295 450.0,430 400,430" fill="none" stroke="#FF3B30" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M400,430 C406.0,430 406.0,532 412,532" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M400,430 C375.0,430 375.0,514 350,514" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M400,430 C359.0,430 359.0,454 318,454" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C421.0,295 421.0,260 342,260" fill="none" stroke="#AF52DE" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M342,260 C295.0,260 295.0,320 248,320" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M342,260 C292.0,260 292.0,250 242,250" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M342,260 C311.0,260 311.0,184 280,184" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<rect x="376" y="63" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fb)"/>
+<text x="412" y="80.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">Read</text>
+<rect x="464" y="43" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fb)"/>
+<text x="500" y="60.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">Write</text>
+<rect x="526" y="63" width="125" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fb)"/>
+<text x="588" y="80.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">Execute/Connect</text>
+<rect x="678" y="171" width="83" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fb)"/>
+<text x="720" y="188.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">Plan Mode</text>
+<rect x="716" y="237" width="83" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fb)"/>
+<text x="758" y="254.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">Auto Mode</text>
+<rect x="700" y="307" width="104" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fb)"/>
+<text x="752" y="324.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">YOLO / Voice</text>
+<rect x="640" y="441" width="83" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fb)"/>
+<text x="682" y="458.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">CLAUDE.md</text>
+<rect x="614" y="501" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fb)"/>
+<text x="650" y="518.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">Skills</text>
+<rect x="540" y="519" width="97" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fb)"/>
+<text x="588" y="536.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">Auto Memory</text>
+<rect x="376" y="519" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fb)"/>
+<text x="412" y="536.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">Hooks</text>
+<rect x="314" y="501" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fb)"/>
+<text x="350" y="518.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">MCP 服务器</text>
+<rect x="282" y="441" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fb)"/>
+<text x="318" y="458.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">插件市场</text>
+<rect x="186" y="307" width="125" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fb)"/>
+<text x="248" y="324.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">/clear /compact</text>
+<rect x="186" y="237" width="111" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fb)"/>
+<text x="242" y="254.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">/review /fork</text>
+<rect x="238" y="171" width="83" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fb)"/>
+<text x="280" y="188.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">Shift+Tab</text>
+<rect x="455" y="130" width="90" height="40" rx="20" fill="#0071E3" filter="url(#fb)"/>
+<text x="500" y="155" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">四大工具</text>
+<rect x="613" y="240" width="90" height="40" rx="20" fill="#34C759" filter="url(#fb)"/>
+<text x="658" y="265" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">工作模式</text>
+<rect x="555" y="410" width="90" height="40" rx="20" fill="#FF9500" filter="url(#fb)"/>
+<text x="600" y="435" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">记忆系统</text>
+<rect x="355" y="410" width="90" height="40" rx="20" fill="#FF3B30" filter="url(#fb)"/>
+<text x="400" y="435" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">扩展生态</text>
+<rect x="297" y="240" width="90" height="40" rx="20" fill="#AF52DE" filter="url(#fb)"/>
+<text x="342" y="265" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">命令系统</text>
+<circle cx="500" cy="295" r="54" fill="#000000" filter="url(#fcb)"/>
+<text x="500" y="287" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Claude Code</text>
+<text x="500" y="306" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11" font-weight="400" fill="rgba(255,255,255,0.6)">技术体系</text>
+</svg></div>
+</section>
+
+<!-- ──────── 4. MIND MAP 3 ──────── -->
+<section class="mm-slide">
+  <div class="mm-ey">思维导图 03 · 实践路径</div>
+  <div class="mm-t">从入门到精通的最佳实践</div>
+  <div class="mm-b"><svg viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+<defs>
+<filter id="fc" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.14)"/></filter>
+<filter id="fcc" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="rgba(0,0,0,0.22)"/></filter>
+</defs>
+<path d="M500,295 C500.0,295 500.0,150 500,150" fill="none" stroke="#0071E3" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M500,150 C456.0,150 456.0,76 412,76" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,150 C500.0,150 500.0,56 500,56" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,150 C544.0,150 544.0,76 588,76" fill="none" stroke="#0071E3" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C579.0,295 579.0,260 658,260" fill="none" stroke="#34C759" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M658,260 C689.0,260 689.0,184 720,184" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M658,260 C708.0,260 708.0,250 758,250" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M658,260 C705.0,260 705.0,320 752,320" fill="none" stroke="#34C759" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C550.0,295 550.0,430 600,430" fill="none" stroke="#FF9500" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M600,430 C641.0,430 641.0,454 682,454" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M600,430 C625.0,430 625.0,514 650,514" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M600,430 C594.0,430 594.0,532 588,532" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C450.0,295 450.0,430 400,430" fill="none" stroke="#FF3B30" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M400,430 C406.0,430 406.0,532 412,532" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M400,430 C375.0,430 375.0,514 350,514" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M400,430 C359.0,430 359.0,454 318,454" fill="none" stroke="#FF3B30" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M500,295 C421.0,295 421.0,260 342,260" fill="none" stroke="#AF52DE" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M342,260 C295.0,260 295.0,320 248,320" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M342,260 C292.0,260 292.0,250 242,250" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<path d="M342,260 C311.0,260 311.0,184 280,184" fill="none" stroke="#AF52DE" stroke-width="1.4" stroke-opacity="0.32" stroke-linecap="round"/>
+<rect x="376" y="63" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fc)"/>
+<text x="412" y="80.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">具体描述</text>
+<rect x="455" y="43" width="90" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fc)"/>
+<text x="500" y="60.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">分阶段Session</text>
+<rect x="546" y="63" width="83" height="26" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" filter="url(#fc)"/>
+<text x="588" y="80.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#0071E3">定期 /clear</text>
+<rect x="684" y="171" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fc)"/>
+<text x="720" y="188.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">3条规则起步</text>
+<rect x="722" y="237" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fc)"/>
+<text x="758" y="254.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">从错误中成长</text>
+<rect x="716" y="307" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#34C759" stroke-width="1.5" filter="url(#fc)"/>
+<text x="752" y="324.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#34C759">保持200行内</text>
+<rect x="646" y="441" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fc)"/>
+<text x="682" y="458.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">需求 → 设计</text>
+<rect x="614" y="501" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fc)"/>
+<text x="650" y="518.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">模块验证</text>
+<rect x="552" y="519" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF9500" stroke-width="1.5" filter="url(#fc)"/>
+<text x="588" y="536.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF9500">5–8小时成品</text>
+<rect x="374" y="519" width="76" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fc)"/>
+<text x="412" y="536.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">AI执行 人决策</text>
+<rect x="314" y="501" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fc)"/>
+<text x="350" y="518.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">验证每个模块</text>
+<rect x="282" y="441" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#FF3B30" stroke-width="1.5" filter="url(#fc)"/>
+<text x="318" y="458.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#FF3B30">防需求蔓延</text>
+<rect x="212" y="307" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fc)"/>
+<text x="248" y="324.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">三层价值</text>
+<rect x="206" y="237" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fc)"/>
+<text x="242" y="254.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">TAOR循环</text>
+<rect x="244" y="171" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#AF52DE" stroke-width="1.5" filter="url(#fc)"/>
+<text x="280" y="188.5" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11.5" font-weight="600" fill="#AF52DE">复利投资</text>
+<rect x="455" y="130" width="90" height="40" rx="20" fill="#0071E3" filter="url(#fc)"/>
+<text x="500" y="155" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">上下文管理</text>
+<rect x="613" y="240" width="90" height="40" rx="20" fill="#34C759" filter="url(#fc)"/>
+<text x="658" y="265" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">记忆工程</text>
+<rect x="555" y="410" width="90" height="40" rx="20" fill="#FF9500" filter="url(#fc)"/>
+<text x="600" y="435" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">产品开发</text>
+<rect x="355" y="410" width="90" height="40" rx="20" fill="#FF3B30" filter="url(#fc)"/>
+<text x="400" y="435" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">避坑策略</text>
+<rect x="297" y="240" width="90" height="40" rx="20" fill="#AF52DE" filter="url(#fc)"/>
+<text x="342" y="265" text-anchor="middle" dominant-baseline="auto" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">心智模型</text>
+<circle cx="500" cy="295" r="54" fill="#000000" filter="url(#fcc)"/>
+<text x="500" y="287" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Claude Code</text>
+<text x="500" y="306" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,sans-serif" font-size="11" font-weight="400" fill="rgba(255,255,255,0.6)">最佳实践</text>
+</svg></div>
+</section>
+
+<!-- ──────── SEC 01 ──────── -->
+<section class="dk">
+  <div class="sec-n">01</div>
+  <div class="sec-tag">Section One</div>
+  <h2 class="sec-title">为什么选择<br><em>Claude Code</em></h2>
+  <p class="sec-sub">从 Copilot 到 Agentic — 范式的根本转变</p>
+</section>
+
+<!-- ──────── 5. WHY ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">为什么选择 · Section 01</div><h2 class="st2">从代码补全到 AI 协作团队</h2></div>
+  <div class="sb">
+    <div class="g3" style="flex:0 0 auto;">
+      <div class="card blue"><div class="ci">🤖</div><div class="cl2">Copilot 时代 (2021–23)</div><div class="cd">编辑器内自动补全。人写代码，AI辅助。平均会话4分钟，多文件工作仅34%。</div></div>
+      <div class="card dark"><div class="ci">⚡️</div><div class="cl2">Agentic 时代 (2024+)</div><div class="cd">自主多步执行，跨越多文件。人定目标，AI执行。平均会话23分钟，多文件78%。</div></div>
+      <div class="card green"><div class="ci">🚀</div><div class="cl2">Claude Code 优势</div><div class="cd">复杂任务44%市场份额。非程序员也能构建真实产品。产品判断力取代编码能力。</div></div>
+    </div>
+    <div class="g2" style="flex:1;">
+      <div class="hb gn"><div class="hl2">企业验证</div><div class="ht2">Rakuten 开发周期 <strong>24天 → 5天</strong><br>Zapier <strong>97%工程师</strong>每日使用<br>花叔：3年零手写代码，App Store #1</div></div>
+      <div class="hb og"><div class="hl2">核心洞察</div><div class="ht2">Claude Code 不是 IDE 插件，是你的 <strong>AI 工作伙伴</strong>。产品判断力 &gt; 编码能力。AI 解决执行层，人负责方向与策略。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SEC 02 ──────── -->
+<section class="dk">
+  <div class="sec-n">02</div>
+  <div class="sec-tag">Section Two</div>
+  <h2 class="sec-title">核心<em>概念</em></h2>
+  <p class="sec-sub">TAOR 循环 · 三层价值模型</p>
+</section>
+
+<!-- ──────── 6. TAOR ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">核心概念 · Section 02</div><h2 class="st2">TAOR 循环：Agent 运作原理</h2></div>
+  <div class="sb">
+    <div class="taor" style="margin:8px 0;">
+      <div class="tn" style="background:linear-gradient(145deg,#0071E3,#0A84FF);"><div class="tn-l">T</div><div class="tn-w">Think 思考</div></div>
+      <div class="taor-arr">→</div>
+      <div class="tn" style="background:linear-gradient(145deg,#34C759,#30D158);"><div class="tn-l">A</div><div class="tn-w">Act 行动</div></div>
+      <div class="taor-arr">→</div>
+      <div class="tn" style="background:linear-gradient(145deg,#FF9500,#FF9F0A);"><div class="tn-l">O</div><div class="tn-w">Observe 观察</div></div>
+      <div class="taor-arr">→</div>
+      <div class="tn" style="background:linear-gradient(145deg,#FF3B30,#FF453A);"><div class="tn-l">R</div><div class="tn-w">Repeat 重复</div></div>
+    </div>
+    <div class="g4" style="flex:0 0 auto;">
+      <div class="card tint-blue"><div class="cl2" style="color:var(--blue);">Think 分析</div><div class="cd">分析当前状态，决定下一步行动方向</div></div>
+      <div class="card tint-green"><div class="cl2" style="color:#1A8738;">Act 调用</div><div class="cd">调用工具：Read / Write / Execute / Connect</div></div>
+      <div class="card tint-orange"><div class="cl2" style="color:#BF5A00;">Observe 解析</div><div class="cd">读取工具返回结果，评估任务是否完成</div></div>
+      <div class="card tint-red"><div class="cl2" style="color:#C0392B;">Repeat 调整</div><div class="cd">未完成则根据观察调整策略继续循环</div></div>
+    </div>
+    <div class="hb"><div class="hl2">技术栈</div><div class="ht2">Bun 运行时 · React + Ink 终端 UI · TypeScript · Zod v4 · <strong>785 KB 单二进制</strong> · 40+ 工具均归属四大原语</div></div>
+  </div>
+</section>
+
+<!-- ──────── 7. THREE LAYER ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">核心概念 · Section 02</div><h2 class="st2">三层价值模型：投入产出策略</h2></div>
+  <div class="sb">
+    <div class="lm">
+      <div class="ly" style="background:linear-gradient(135deg,#EAF2FD,#D8EAFB);">
+        <div class="ly-icon">🗣️</div>
+        <div class="ly-body"><div class="ly-name" style="color:var(--blue);">Prompt 层（对话层）</div><div class="ly-desc" style="color:#333;">你在终端输入的每一句话。一次性投入，效益不叠加。优化提示词只作用于当次会话。</div><div class="ly-tags"><span class="ly-tag" style="background:#C5DEF8;color:var(--blue);">指令优化</span><span class="ly-tag" style="background:#C5DEF8;color:var(--blue);">具体描述</span></div></div>
+        <div class="ly-roi" style="color:var(--blue);">一次性 ROI</div>
+      </div>
+      <div class="ly" style="background:linear-gradient(135deg,#EDF9F0,#D8F5E2);">
+        <div class="ly-icon">📋</div>
+        <div class="ly-body"><div class="ly-name" style="color:#1A8738;">Context 层（上下文层）</div><div class="ly-desc" style="color:#333;">Claude 每次会话自动加载的信息。复利式积累，越用越顺手。规则一次写入，持久生效。</div><div class="ly-tags"><span class="ly-tag" style="background:#C0EED0;color:#1A8738;">CLAUDE.md</span><span class="ly-tag" style="background:#C0EED0;color:#1A8738;">项目结构</span><span class="ly-tag" style="background:#C0EED0;color:#1A8738;">Git 历史</span></div></div>
+        <div class="ly-roi" style="color:#1A8738;">复利 ROI</div>
+      </div>
+      <div class="ly" style="background:linear-gradient(135deg,#FFF5E6,#FFE8C0);">
+        <div class="ly-icon">⚙️</div>
+        <div class="ly-body"><div class="ly-name" style="color:#BF5A00;">Harness 层（自动化层）</div><div class="ly-desc" style="color:#333;">你构建的自动化工作流环境。指数级增益，一劳永逸。每次会话都从更高起点出发。</div><div class="ly-tags"><span class="ly-tag" style="background:#FFD8A0;color:#BF5A00;">Skills</span><span class="ly-tag" style="background:#FFD8A0;color:#BF5A00;">Hooks</span><span class="ly-tag" style="background:#FFD8A0;color:#BF5A00;">MCP</span><span class="ly-tag" style="background:#FFD8A0;color:#BF5A00;">Agent Teams</span></div></div>
+        <div class="ly-roi" style="color:#BF5A00;">指数级 ROI</div>
+      </div>
+    </div>
+    <div class="hb og"><div class="hl2">核心策略</div><div class="ht2">大多数人只优化 <strong>Prompt 层</strong>（一次性）。高手投资 <strong>Context 和 Harness 层</strong>（复利），让每次会话都站在更高的起点。</div></div>
+  </div>
+</section>
+
+<!-- ──────── SEC 03 ──────── -->
+<section class="dk">
+  <div class="sec-n">03</div>
+  <div class="sec-tag">Section Three</div>
+  <h2 class="sec-title">安装与<em>配置</em></h2>
+  <p class="sec-sub">10 分钟完成环境搭建</p>
+</section>
+
+<!-- ──────── 8. INSTALL ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">安装配置 · Section 03</div><h2 class="st2">多平台安装 · 五大使用环境</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="code"><span class="cmt"># macOS / Linux 推荐</span>
+<span class="kw">curl</span> -fsSL https://claude.ai/install.sh | bash
+
+<span class="cmt"># Homebrew</span>
+<span class="kw">brew</span> install --cask claude-code
+
+<span class="cmt"># Windows</span>
+<span class="kw">winget</span> install Anthropic.ClaudeCode</div>
+        <div class="hb gn"><div class="hl2">套餐选择</div><div class="ht2">Pro $20/月 &nbsp;·&nbsp; Max 5× $100/月 &nbsp;·&nbsp; Max 20× $200/月 &nbsp;·&nbsp; API 按量计费</div></div>
+      </div>
+      <div class="g1c">
+        <div class="ri"><div class="ri-icon">⌨️</div><div><div class="ri-label">终端 CLI</div><div class="ri-desc">最完整功能，推荐使用</div></div></div>
+        <div class="ri"><div class="ri-icon">📝</div><div><div class="ri-label">VS Code 扩展</div><div class="ri-desc">编辑器内集成</div></div></div>
+        <div class="ri"><div class="ri-icon">🖥️</div><div><div class="ri-label">桌面应用</div><div class="ri-desc">macOS / Windows 客户端</div></div></div>
+        <div class="ri"><div class="ri-icon">🌐</div><div><div class="ri-label">Web 版 (claude.ai/code)</div><div class="ri-desc">浏览器中使用</div></div></div>
+        <div class="ri"><div class="ri-icon">🔧</div><div><div class="ri-label">JetBrains 插件</div><div class="ri-desc">IDEA / PyCharm 等集成</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SEC 04 ──────── -->
+<section class="dk">
+  <div class="sec-n">04</div>
+  <div class="sec-tag">Section Four</div>
+  <h2 class="sec-title">核心<em>工作流</em></h2>
+  <p class="sec-sub">Plan Mode · Auto Mode · 会话管理 · 并行开发</p>
+</section>
+
+<!-- ──────── 9. PLAN / AUTO ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">核心工作流 · Section 04</div><h2 class="st2">Plan Mode vs Auto Mode</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div style="background:var(--blue-bg);border:1px solid rgba(0,113,227,.12);border-radius:var(--r-lg);padding:22px 26px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <span style="background:var(--blue);color:#fff;border-radius:7px;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:.5px;">Shift+Tab × 2</span>
+          <strong style="color:var(--blue);font-size:16px;">Plan Mode</strong>
+        </div>
+        <ul style="color:var(--label);"><li>先讨论，不直接修改代码</li><li>Claude 给出方案，等待确认</li><li>适合架构级决策和多文件变更</li><li>复杂任务先 Plan，2–3 轮对齐后执行</li><li>新建重要功能的标准起手式</li></ul>
+      </div>
+      <div style="background:var(--green-bg);border:1px solid rgba(52,199,89,.12);border-radius:var(--r-lg);padding:22px 26px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <span style="background:var(--green);color:#fff;border-radius:7px;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:.5px;">Shift+Tab × 1</span>
+          <strong style="color:#1A8738;font-size:16px;">Auto Mode</strong>
+        </div>
+        <ul style="color:var(--label);"><li>ML 分类器评估操作风险</li><li>低风险操作自动执行</li><li>高风险操作需确认（双层防御）</li><li>误判率仅 0.4%（快速+深度推理）</li><li>/permissions 设置白名单信任命令</li></ul>
+      </div>
+    </div>
+    <div class="g3" style="flex:0 0 auto;">
+      <div class="hb"><div class="hl2">权限管理</div><div class="ht2">/permissions 白名单，存入 .claude/settings.json 版本化</div></div>
+      <div class="hb gn"><div class="hl2">YOLO 模式</div><div class="ht2">信任环境几乎全部自动执行，适合 CI/CD 场景</div></div>
+      <div class="hb og"><div class="hl2">三层权限体系</div><div class="ht2">Interactive → Auto (ML判断) → YOLO（全自动）</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 10. SESSION MGMT ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">核心工作流 · Section 04</div><h2 class="st2">会话管理：清洁上下文的艺术</h2></div>
+  <div class="sb">
+    <div class="g3" style="flex:0 0 auto;">
+      <div class="card dark"><div class="cl2">/clear</div><div class="cd">清空对话，保持目录。新任务必用，切换话题首选。</div></div>
+      <div class="card dark"><div class="cl2">/compact [focus]</div><div class="cd">智能压缩历史，保留关键信息。阶段切换时使用。</div></div>
+      <div class="card dark"><div class="cl2">/btw</div><div class="cd">旁白问题，不污染主上下文。快速确认细节首选。</div></div>
+      <div class="card dark"><div class="cl2">/rewind &nbsp;(Esc×2)</div><div class="cd">回滚到上一个检查点，撤销错误操作或代码变更。</div></div>
+      <div class="card dark"><div class="cl2">/fork</div><div class="cd">创建并行探索分支，不影响主线。A/B 方案对比用。</div></div>
+      <div class="card dark"><div class="cl2">/context &nbsp;/cost</div><div class="cd">查看 Token 消耗分布和成本统计，精准管控资源。</div></div>
+    </div>
+    <div class="hb rd"><div class="hl2">黄金法则</div><div class="ht2">新任务 = 先 <strong>/clear</strong>。连续出错超 2 次 = <strong>/clear 重来</strong>。不依赖 /compact（有损且不透明），优先用 /clear。</div></div>
+  </div>
+</section>
+
+<!-- ──────── 11. WORKTREES ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">核心工作流 · Section 04</div><h2 class="st2">Git Worktrees · 并行开发的基础</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="code"><span class="cmt"># 创建隔离开发环境</span>
+<span class="kw">claude</span> -/worktree
+
+<span class="cmt"># 后台运行</span>
+<span class="kw">claude</span> -/worktree -/tmux
+
+<span class="cmt"># 非交互批处理</span>
+<span class="kw">claude</span> -p <span class="str">"将 X 迁移到 Y"</span>
+
+<span class="cmt"># 并行处理文件列表</span>
+<span class="kw">for</span> f in $(cat list.txt); <span class="kw">do</span>
+  claude -p <span class="str">"处理任务"</span> &amp;
+<span class="kw">done</span></div>
+      </div>
+      <div class="g1c">
+        <div class="card"><div class="cl2">🌿 &nbsp;独立分支隔离</div><div class="cd">同一仓库，多个独立分支，无冲突并行开发</div></div>
+        <div class="card"><div class="cl2">⚡️ &nbsp;真正并行化</div><div class="cd">多个 Claude 实例同时工作，效率成倍提升</div></div>
+        <div class="card"><div class="cl2">🔒 &nbsp;环境完全隔离</div><div class="cd">每个 Worktree 有独立依赖、环境变量和配置</div></div>
+        <div class="card"><div class="cl2">🔀 &nbsp;正常 Git 合并</div><div class="cd">通过标准 git merge / PR 流程整合各分支成果</div></div>
+      </div>
+    </div>
+    <div class="hb gn"><div class="hl2">思维转变</div><div class="ht2">停止思考「我来做这个」，开始思考「<strong>我的 AI 团队来做这个</strong>」。从单打独斗到团队作战。</div></div>
+  </div>
+</section>
+
+<!-- ──────── SEC 05 ──────── -->
+<section class="dk">
+  <div class="sec-n">05</div>
+  <div class="sec-tag">Section Five</div>
+  <h2 class="sec-title">CLAUDE.md<br><em>记忆系统</em></h2>
+  <p class="sec-sub">给 AI 一张永不遗忘的地图</p>
+</section>
+
+<!-- ──────── 12. CLAUDE.md STRUCTURE ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">记忆系统 · Section 05</div><h2 class="st2">CLAUDE.md 分层架构</h2></div>
+  <div class="sb">
+    <div class="lm">
+      <div class="ly" style="background:linear-gradient(135deg,#F3E8FF,#EDD5FF);">
+        <div class="ly-icon">🌍</div>
+        <div class="ly-body"><div class="ly-name" style="color:var(--purple);">全局用户偏好 &nbsp;<code>~/.claude/CLAUDE.md</code></div><div class="ly-desc" style="color:#333;">跨所有项目的个人习惯、风格偏好、工具偏好，对个人所有项目生效</div></div>
+        <div class="ly-roi" style="color:var(--purple);">个人规则</div>
+      </div>
+      <div class="ly" style="background:linear-gradient(135deg,#EAF2FD,#D8EAFB);">
+        <div class="ly-icon">📁</div>
+        <div class="ly-body"><div class="ly-name" style="color:var(--blue);">项目团队规则 &nbsp;<code>./CLAUDE.md</code>&nbsp; （提交到 Git）</div><div class="ly-desc" style="color:#333;">项目架构、代码风格、测试规范、开发环境注意事项，团队共享</div></div>
+        <div class="ly-roi" style="color:var(--blue);">团队共享</div>
+      </div>
+      <div class="ly" style="background:linear-gradient(135deg,#EDF9F0,#D8F5E2);">
+        <div class="ly-icon">📂</div>
+        <div class="ly-body"><div class="ly-name" style="color:#1A8738;">子模块专属规则 &nbsp;<code>./src/CLAUDE.md</code>&nbsp; （目录专属）</div><div class="ly-desc" style="color:#333;">特定子目录的专属约定和注意事项，精准生效于该目录范围内</div></div>
+        <div class="ly-roi" style="color:#1A8738;">局部精准</div>
+      </div>
+    </div>
+    <div class="hb"><div class="hl2">自动记忆</div><div class="ht2">Claude 自动在 <code>CLAUDE.local.md</code> 记录学到的个人偏好，持久化跨会话记忆，与手写 CLAUDE.md 并行工作。</div></div>
+  </div>
+</section>
+
+<!-- ──────── 13. WHAT TO WRITE ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">记忆系统 · Section 05</div><h2 class="st2">写什么，不写什么</h2></div>
+  <div class="sb">
+    <div class="cmp" style="flex:1;">
+      <div class="cgood"><div class="clb">✅ &nbsp;应该写</div>
+        <div class="ci2">非显而易见的 Bash 命令（自定义构建脚本）</div>
+        <div class="ci2">偏离默认的代码风格约定</div>
+        <div class="ci2">测试命令和框架偏好</div>
+        <div class="ci2">项目架构决策和理由</div>
+        <div class="ci2">开发环境已知坑和解决方案</div>
+        <div class="ci2">禁止安装的依赖、禁止修改的文件</div>
+      </div>
+      <div class="cbad"><div class="clb">❌ &nbsp;不该写</div>
+        <div class="ci2">Claude 能从代码读到的信息（这是 React 项目）</div>
+        <div class="ci2">标准语言 / 框架约定</div>
+        <div class="ci2">频繁变化的信息</div>
+        <div class="ci2">逐文件功能描述</div>
+        <div class="ci2">笼统建议（「遵循最佳实践」）</div>
+        <div class="ci2">只说「不要 X」但没提替代方案</div>
+      </div>
+    </div>
+    <div class="g3" style="flex:0 0 auto;">
+      <div class="hb"><div class="hl2">起步策略</div><div class="ht2">从 <strong>3–5 条规则</strong>开始，保持 200 行以内</div></div>
+      <div class="hb gn"><div class="hl2">成长策略</div><div class="ht2">Claude 犯错 → <strong>加规则</strong> → 永远不再犯</div></div>
+      <div class="hb og"><div class="hl2">质量要求</div><div class="ht2">每条规则代表一个<strong>真实踩过的坑</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 14. TEMPLATE ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">记忆系统 · Section 05</div><h2 class="st2">CLAUDE.md 实战模板（Next.js 项目）</h2></div>
+  <div class="sb">
+    <div class="code" style="flex:1;"><span class="cmt"># MyApp</span>
+
+<span class="cmt">## 技术栈</span>
+- Next.js 15 + TypeScript + Tailwind CSS
+- PostgreSQL + Drizzle ORM + NextAuth + Zustand（<span class="str">不用 Redux</span>）
+
+<span class="cmt">## 开发命令</span>
+- 启动：<span class="kw">pnpm dev</span>  ｜  测试：<span class="kw">pnpm test</span>  ｜  类型检查：<span class="kw">pnpm typecheck</span>
+
+<span class="cmt">## 代码风格</span>
+- 函数组件，<span class="str">永远不用</span>类组件
+- 样式只用 Tailwind，<span class="str">不创建</span> CSS 文件
+- 数据获取用 Server Components，<span class="str">不用</span> useEffect
+
+<span class="cmt">## 已知陷阱</span>
+- Drizzle 迁移后必须运行 <span class="kw">pnpm db:generate</span>
+- 环境变量修改后必须重启开发服务器
+- better-auth 会话检查放在 middleware，<span class="str">不放</span>页面组件
+
+<span class="cmt">## 禁止事项</span>
+- <span class="str">不得</span>未经批准安装新依赖
+- <span class="str">不得</span>修改 drizzle.config.ts
+- <span class="str">不得</span>在客户端组件中直接调用数据库</div>
+  </div>
+</section>
+
+<!-- ──────── SEC 06 ──────── -->
+<section class="dk">
+  <div class="sec-n">06</div>
+  <div class="sec-tag">Section Six</div>
+  <h2 class="sec-title">高效<em>对话技巧</em></h2>
+  <p class="sec-sub">具体 · 引用 · 描述症状</p>
+</section>
+
+<!-- ──────── 15. THREE PRINCIPLES ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">对话技巧 · Section 06</div><h2 class="st2">三大核心原则</h2></div>
+  <div class="sb">
+    <div class="g3" style="flex:0 0 auto;">
+      <div class="card blue"><div class="cn">01</div><div class="cl2">Concrete 具体</div><div class="cd">指定文件路径、路由、精确行为。不说「加个搜索」，说「在 src/components/Header.tsx 的导航栏加 Fuse.js 模糊搜索」</div></div>
+      <div class="card green"><div class="cn">02</div><div class="cl2">Reference 引用</div><div class="cd">指向代码库中已有的模式让 Claude 参考复制。「样式参考已有的 FilterDropdown 组件」比「让它好看」有效 100 倍</div></div>
+      <div class="card orange"><div class="cn">03</div><div class="cl2">Symptoms 症状</div><div class="cd">描述出了什么问题，不是你认为哪里坏了。告诉 Claude 现象，让它诊断根因，避免方向性错误</div></div>
+    </div>
+    <div class="cmp" style="flex:1;">
+      <div class="cbad"><div class="clb">❌ &nbsp;低效对话</div>
+        <div class="ci2">「加个搜索功能」</div>
+        <div class="ci2">「API 坏了，帮我看看」</div>
+        <div class="ci2">「优化一下性能」</div>
+      </div>
+      <div class="cgood"><div class="clb">✅ &nbsp;高效对话</div>
+        <div class="ci2">「在 src/components/Header.tsx 导航栏加 Fuse.js 模糊搜索，样式参考 FilterDropdown」</div>
+        <div class="ci2">「POST /api/orders 在 quantity&gt;100 时返回 500，检查 src/api/orders.ts 的输入验证」</div>
+        <div class="ci2">「首页加载 4 秒，Dashboard 一次性拉取所有用户，改为 20 条分页加载」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 16. CONTEXT ENG ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">对话技巧 · Section 06</div><h2 class="st2">上下文工程 · 精准投喂信息</h2></div>
+  <div class="sb">
+    <div class="hb rd" style="flex:0 0 auto;"><div class="hl2">核心误区</div><div class="ht2">上下文 ≠ 越多越好。信息过多会<strong>降低性能</strong>。精准上下文才是关键。用 /context 查看哪些信息占用最多 Token。</div></div>
+    <div class="tc" style="flex:1;margin-top:4px;">
+      <div class="g1c">
+        <div class="card"><div class="cl2">📁 &nbsp;引用具体文件</div><div class="cd"><code>@src/utils/auth.ts</code> — 只传递相关文件，不是整个项目</div></div>
+        <div class="card"><div class="cl2">📸 &nbsp;截图代替文字</div><div class="cd">UI 问题粘贴截图，Claude 能看到视觉并做精准 CSS 修改</div></div>
+        <div class="card"><div class="cl2">📋 &nbsp;管道输入数据</div><div class="cd"><code>cat error.log | claude</code> — 传递相关数据而非描述</div></div>
+        <div class="card"><div class="cl2">🔗 &nbsp;分享 URL</div><div class="cd">分享 API 文档链接而非复制全文，省 Token 更精准</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="hb"><div class="hl2">让 Claude 先采访你</div><div class="ht2">大型功能前，让 Claude 先问你：「在写代码之前，请先问我问题」，它会询问用户、功能、约束、参考案例，生成 <strong>SPEC.md</strong>，再开新会话用 SPEC 执行。</div></div>
+        <div class="hb gn"><div class="hl2">Claude 作为架构师</div><div class="ht2">「这个项目的日志系统怎么工作的？」<br>「useAuth hook 的调用链是什么？」<br>「为什么有两个数据库文件？」<br>利用 Claude 加速团队 onboarding。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SEC 07 ──────── -->
+<section class="dk">
+  <div class="sec-n">07</div>
+  <div class="sec-tag">Section Seven</div>
+  <h2 class="sec-title">扩展<em>生态</em></h2>
+  <p class="sec-sub">Skills · Hooks · MCP 构建指数级工作流</p>
+</section>
+
+<!-- ──────── 17. SKILLS ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">扩展生态 · Section 07</div><h2 class="st2">Skills：可复用的 Markdown 指令包</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="hb"><div class="hl2">位置 &amp; 触发</div><div class="ht2">存放在 <code>.claude/skills/名称/SKILL.md</code><br>上下文自动触发，或 <code>/skill-name</code> 命令手动调用</div></div>
+        <div class="hb gn"><div class="hl2">两种类型</div><div class="ht2"><strong>知识型</strong>：API 规范、编码风格文档<br><strong>工作流型</strong>：带检查点的标准流程</div></div>
+        <div class="hb og"><div class="hl2">核心价值</div><div class="ht2">把经验编码进系统，而非依赖对话记忆。一次写好，永远可用，可社区分享复用。</div></div>
+      </div>
+      <div class="code"><span class="cmt"># 27+ Skills 示例（花叔配置）</span>
+
+/proofreading   → <span class="str">三遍内容审核</span>
+/research       → <span class="str">结构化研究 + 增量保存</span>
+/topic-gen      → <span class="str">生成 3–4 个内容方向</span>
+/weekly-report  → <span class="str">自动生成周报</span>
+/article-edit   → <span class="str">完整文章工作流</span>
+/feishu         → <span class="str">飞书文档创建 &amp; 分享</span>
+/image-upload   → <span class="str">AI 图像生成 + 上传图床</span>
+/batch          → <span class="str">并行批处理文件</span>
+
+<span class="cmt"># 禁用自动触发</span>
+disable-model-invocation: true</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 18. HOOKS & MCP ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">扩展生态 · Section 07</div><h2 class="st2">Hooks · MCP：自动化与外部连接</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="color:var(--blue);font-size:15px;font-weight:700;">⚓ &nbsp;Hooks 钩子系统</div>
+        <div class="hb"><div class="hl2">本质</div><div class="ht2">不是建议，是<strong>强制执行</strong>的生命周期钩子。配置于 <code>.claude/settings.json</code>，无论 Claude 意图如何都会执行。</div></div>
+        <div class="g1c">
+          <div class="card" style="padding:12px 16px;"><div class="cl2" style="font-size:12.5px;">PreToolUse</div><div class="cd">Claude 调用任何工具前触发</div></div>
+          <div class="card" style="padding:12px 16px;"><div class="cl2" style="font-size:12.5px;">PostToolUse</div><div class="cd">工具执行后触发（如自动格式化）</div></div>
+          <div class="card" style="padding:12px 16px;"><div class="cl2" style="font-size:12.5px;">Stop / PostCompact</div><div class="cd">会话结束 / 压缩后触发自动化任务</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="color:var(--green);font-size:15px;font-weight:700;">🔌 &nbsp;MCP 外部连接</div>
+        <div class="hb gn"><div class="hl2">Model Context Protocol</div><div class="ht2">让 Claude 连接数据库、API、外部服务</div></div>
+        <div class="code" style="font-size:12px;"><span class="cmt"># 安装 MCP 连接器</span>
+<span class="kw">claude</span> mcp add slack
+<span class="kw">claude</span> mcp add github
+<span class="kw">claude</span> mcp add figma
+<span class="cmt"># 配置于项目根 .mcp.json</span></div>
+        <div class="g2" style="gap:8px;">
+          <div class="card" style="padding:10px 12px;"><div class="cl2" style="font-size:12px;">Slack</div></div>
+          <div class="card" style="padding:10px 12px;"><div class="cl2" style="font-size:12px;">Sentry</div></div>
+          <div class="card" style="padding:10px 12px;"><div class="cl2" style="font-size:12px;">Figma</div></div>
+          <div class="card" style="padding:10px 12px;"><div class="cl2" style="font-size:12px;">GitHub</div></div>
+        </div>
+        <div class="hb og"><div class="hl2">注意</div><div class="ht2">多 MCP 消耗约 15% 上下文。按需启用，不用就关。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SEC 08 ──────── -->
+<section class="dk">
+  <div class="sec-n">08</div>
+  <div class="sec-tag">Section Eight</div>
+  <h2 class="sec-title">多智能体<em>协作</em></h2>
+  <p class="sec-sub">Subagents · Agent Teams · 并行批处理</p>
+</section>
+
+<!-- ──────── 19. MULTI-AGENT ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">多智能体 · Section 08</div><h2 class="st2">Subagents · Agent Teams 协作模式</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="color:var(--blue);font-size:14px;font-weight:700;">🤖 &nbsp;Subagents 专家团队</div>
+        <div class="hb"><div class="hl2">定义</div><div class="ht2">在 <code>.claude/agents/*.md</code> 定义。独立上下文窗口，解决上下文碎片化。可设只读权限。</div></div>
+        <div class="g1c">
+          <div class="card"><div class="cl2">✍️ &nbsp;写作 / 审查模式</div><div class="cd">一个 Agent 写代码，另一个专门审查，互不干扰上下文</div></div>
+          <div class="card"><div class="cl2">🧪 &nbsp;TDD 模式</div><div class="cd">一个写测试，一个写实现，测试驱动开发自动化</div></div>
+          <div class="card"><div class="cl2">🔬 &nbsp;研究 → 实现模式</div><div class="cd">研究→综合→实现→验证，四阶段自动流转</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="color:var(--orange);font-size:14px;font-weight:700;">⚡️ &nbsp;并行批处理</div>
+        <div class="code" style="font-size:12px;"><span class="cmt"># 批量处理 50 个文件</span>
+<span class="kw">claude</span> <span class="str">"/batch 将所有 pages/
+目录下的组件从类组件
+迁移到函数组件"</span>
+
+<span class="cmt"># 流程：计划→确认→并行执行</span>
+<span class="cmt"># 效果：3天 → 2小时</span></div>
+        <div class="hb og"><div class="hl2">多 Agent 管理规则</div><div class="ht2">• 每 15–20 分钟检查一次进度<br>• 每个 Agent 明确角色分工<br>• Git 分支隔离各自工作<br>• Agent 卡住 → 重启不硬撑<br>• Agent Teams 消耗约 <strong>7 倍上下文</strong></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SEC 09 ──────── -->
+<section class="dk">
+  <div class="sec-n">09</div>
+  <div class="sec-tag">Section Nine</div>
+  <h2 class="sec-title">从零构建<em>完整产品</em></h2>
+  <p class="sec-sub">六阶段产品开发方法论</p>
+</section>
+
+<!-- ──────── 20. SIX PHASES ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">完整产品 · Section 09</div><h2 class="st2">六阶段产品开发：5–8 小时出完整产品</h2></div>
+  <div class="sb">
+    <div class="flow" style="flex:1;gap:4px;">
+      <div class="fs"><div class="fs-n">Phase 0</div><div class="fs-i">🎯</div><div class="fs-t">需求澄清</div><div class="fs-d">让 Claude 先采访你<br>生成 SPEC.md<br>30 分钟</div></div>
+      <div class="fs"><div class="fs-n">Phase 1</div><div class="fs-i">⚙️</div><div class="fs-t">项目初始化</div><div class="fs-d">创建框架 + 依赖<br>立即写 CLAUDE.md<br>30 分钟</div></div>
+      <div class="fs"><div class="fs-n">Phase 2</div><div class="fs-i">🏗️</div><div class="fs-t">核心开发</div><div class="fs-d">Plan 先讨论<br>模块化验证<br>2–4 小时</div></div>
+      <div class="fs"><div class="fs-n">Phase 3</div><div class="fs-i">🎨</div><div class="fs-t">UI 打磨</div><div class="fs-d">截图反馈<br>批量修改<br>1–2 小时</div></div>
+      <div class="fs"><div class="fs-n">Phase 4</div><div class="fs-i">🔌</div><div class="fs-t">扩展集成</div><div class="fs-d">Skills / MCP<br>外部服务<br>30–60 分钟</div></div>
+      <div class="fs"><div class="fs-n">Phase 5</div><div class="fs-i">🚀</div><div class="fs-t">部署上线</div><div class="fs-d">Vercel + CI/CD<br>端到端测试<br>1–2 小时</div></div>
+    </div>
+    <div class="g3" style="flex:0 0 auto;margin-top:12px;">
+      <div class="hb rd"><div class="hl2">Phase 0 最关键</div><div class="ht2">先采访 → 生成 SPEC.md → <strong>新会话</strong>执行</div></div>
+      <div class="hb"><div class="hl2">Phase 2 最耗时</div><div class="ht2">先 Plan 讨论，每个模块完成立即测试验证</div></div>
+      <div class="hb gn"><div class="hl2">Phase 3 最直觉</div><div class="ht2">截图 + 批量反馈比文字描述精准 10 倍</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 21. PRODUCT PITFALLS ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">完整产品 · Section 09</div><h2 class="st2">产品开发六大陷阱</h2></div>
+  <div class="sb">
+    <div class="g3" style="flex:1;">
+      <div class="card"><div class="ci">📋</div><div class="cl2">需求蔓延</div><div class="cd">把 SPEC.md 作为锚点，中途不扩大范围。AI 执行力强，很容易走偏方向。</div></div>
+      <div class="card"><div class="ci">🌊</div><div class="cl2">上下文污染</div><div class="cd">按阶段分成多个会话，不要用单一超长 Session 完成全部开发。</div></div>
+      <div class="card"><div class="ci">🧪</div><div class="cl2">跳过验证</div><div class="cd">每个模块完成后立即测试，不要等全部完成才发现问题。</div></div>
+      <div class="card"><div class="ci">🔑</div><div class="cl2">环境变量混乱</div><div class="cd">在 CLAUDE.md 中预先列出所有 env vars，部署前统一核查。</div></div>
+      <div class="card"><div class="ci">🤖</div><div class="cl2">过度依赖 AI</div><div class="cd">AI 执行层，人决策层。不要自动接受 Claude 的「最佳实践」。</div></div>
+      <div class="card"><div class="ci">🐘</div><div class="cl2">单一超长会话</div><div class="cd">按功能 / 层级分割会话，不要一个 Session 覆盖整个产品开发。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SEC 10 ──────── -->
+<section class="dk">
+  <div class="sec-n">10</div>
+  <div class="sec-tag">Section Ten</div>
+  <h2 class="sec-title">常见<em>陷阱</em></h2>
+  <p class="sec-sub">AI 编程失效边界与防御策略</p>
+</section>
+
+<!-- ──────── 22. AI PITFALLS ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">常见陷阱 · Section 10</div><h2 class="st2">四大核心风险</h2></div>
+  <div class="sb">
+    <div class="g2" style="flex:1;">
+      <div class="card tint-red">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:22px;">🧠</span><div class="cl2" style="color:#C0392B;font-size:14px;">遗忘问题</div></div>
+        <div class="cd" style="color:var(--label);">上下文压缩是有损的，早期需求会从长对话消失。<br><br><strong>防御：</strong>关键规则写进 CLAUDE.md（每次会话重新加载）。</div>
+      </div>
+      <div class="card tint-red">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:22px;">😰</span><div class="cl2" style="color:#C0392B;font-size:14px;">自信幻觉</div></div>
+        <div class="cd" style="color:var(--label);">Claude 不说「我不确定」，错误答案和正确答案同样自信。<br><br><strong>防御：</strong>时效性信息（数据/价格/时间）必须 WebSearch 验证。</div>
+      </div>
+      <div class="card tint-red">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:22px;">💰</span><div class="cl2" style="color:#C0392B;font-size:14px;">Token 焦虑</div></div>
+        <div class="cd" style="color:var(--label);">Agent Teams = 7 倍上下文。多 MCP = 15% 描述开销。单次长会话可达 $2–5。<br><br><strong>防御：</strong>用 /cost /context 监控，任务拆分成会话批次。</div>
+      </div>
+      <div class="card tint-red">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:22px;">🤖</span><div class="cl2" style="color:#C0392B;font-size:14px;">脱离引导</div></div>
+        <div class="cd" style="color:var(--label);">模糊请求 → 创意性解读。「优化这个页面」→ 重写全部 CSS。<br><br><strong>防御：</strong>明确目标文件，指定测试通过条件，限制修改范围。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 23. AI BOUNDARIES ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">常见陷阱 · Section 10</div><h2 class="st2">Claude 真正的能力边界</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="color:#C0392B;font-size:14px;font-weight:700;margin-bottom:4px;">⛔ &nbsp;Claude 力不从心的事</div>
+        <div class="cbad" style="padding:12px 16px;"><div class="ci2" style="border:none;">像素级 UI 微调（文字描述 ≠ 像素）</div></div>
+        <div class="cbad" style="padding:12px 16px;"><div class="ci2" style="border:none;">跨会话一致性（无 CLAUDE.md 则风格漂移）</div></div>
+        <div class="cbad" style="padding:12px 16px;"><div class="ci2" style="border:none;">审美判断（能执行设计，不能判断好坏）</div></div>
+        <div class="cbad" style="padding:12px 16px;"><div class="ci2" style="border:none;">实时信息（训练数据有约 3 个月滞后）</div></div>
+        <div class="cbad" style="padding:12px 16px;"><div class="ci2" style="border:none;">极限性能优化（深度 profiling 需人工）</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="hb og"><div class="hl2">正确心智模型</div><div class="ht2">把 Claude 当作一个<strong>极度勤奋但偶尔粗心的初级工程师</strong>：<br>• 快速、服从，但会犯错<br>• 需要监督和方向指引<br>• 擅长执行，不擅长策略<br>• 不会主动说「这个方案行不通」<br>• 不会读空气和理解组织动态</div></div>
+        <div class="hb gn"><div class="hl2">健康人机关系</div><div class="ht2"><strong>AI 负责：</strong>代码执行、文件操作、格式化、搜索<br><strong>你负责：</strong>方向决策、架构判断、问题定义<br><br>80% 工作需要人类判断，不是自动化。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SEC 11 ──────── -->
+<section class="dk">
+  <div class="sec-n">11</div>
+  <div class="sec-tag">Section Eleven</div>
+  <h2 class="sec-title">命令<em>速查</em></h2>
+  <p class="sec-sub">斜杠命令 · 键盘快捷键 · CLI 标志</p>
+</section>
+
+<!-- ──────── 24. COMMANDS ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">命令速查 · Section 11</div><h2 class="st2">关键斜杠命令全览</h2></div>
+  <div class="sb">
+    <div class="thr" style="flex:1;">
+      <div>
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">🗂 &nbsp;上下文管理</div>
+        <table class="atp"><tr><td><code>/clear</code></td><td>清空对话，留在目录</td></tr><tr><td><code>/compact</code></td><td>智能压缩历史</td></tr><tr><td><code>/context</code></td><td>查看 Token 消耗分布</td></tr><tr><td><code>/cost</code></td><td>查看费用统计</td></tr><tr><td><code>/btw</code></td><td>旁白不污染上下文</td></tr></table>
+      </div>
+      <div>
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:10px;">🔒 &nbsp;安全与探索</div>
+        <table class="atp"><tr><td><code>/rewind</code></td><td>回滚到检查点</td></tr><tr><td><code>/fork</code></td><td>并行探索分支</td></tr><tr><td><code>/permissions</code></td><td>工具白名单管理</td></tr><tr><td><code>/review</code></td><td>自动代码审计</td></tr><tr><td><code>/security-review</code></td><td>安全漏洞扫描</td></tr></table>
+      </div>
+      <div>
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;">⚙️ &nbsp;配置与工具</div>
+        <table class="atp"><tr><td><code>/model</code></td><td>切换 Sonnet / Opus</td></tr><tr><td><code>/effort</code></td><td>调整推理深度</td></tr><tr><td><code>/init</code></td><td>生成 CLAUDE.md 模板</td></tr><tr><td><code>/doctor</code></td><td>自动诊断环境</td></tr><tr><td><code>/simplify</code></td><td>三角度代码优化</td></tr></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 25. SHORTCUTS ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">命令速查 · Section 11</div><h2 class="st2">键盘快捷键 · CLI 启动标志</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div>
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">⌨️ &nbsp;键盘快捷键</div>
+        <table class="atp"><tr><th>快捷键</th><th>功能</th></tr><tr><td><code>Shift+Tab</code></td><td>循环切换权限模式</td></tr><tr><td><code>Ctrl+G</code></td><td>外部编辑器编辑提示词</td></tr><tr><td><code>Ctrl+C</code></td><td>取消当前操作</td></tr><tr><td><code>Space（长按）</code></td><td>语音输入（20+ 语言）</td></tr><tr><td><code>Esc × 2</code></td><td>回滚（同 /rewind）</td></tr></table>
+      </div>
+      <div class="code" style="font-size:12.5px;"><span class="cmt"># 非交互模式（执行后退出）</span>
+<span class="kw">claude</span> -p <span class="str">"查询内容"</span>
+
+<span class="cmt"># 继续上次会话</span>
+<span class="kw">claude</span> -c
+
+<span class="cmt"># 恢复指定历史会话</span>
+<span class="kw">claude</span> -r <span class="str">"会话名称"</span>
+
+<span class="cmt"># 隔离 Git Worktree</span>
+<span class="kw">claude</span> -/worktree
+
+<span class="cmt"># 指定模型</span>
+<span class="kw">claude</span> -/model opus
+
+<span class="cmt"># 设置预算上限 (USD)</span>
+<span class="kw">claude</span> -/max-budget-usd 5</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SEC 12 ──────── -->
+<section class="dk">
+  <div class="sec-n">12</div>
+  <div class="sec-tag">Section Twelve</div>
+  <h2 class="sec-title">心智模型<br><em>与未来趋势</em></h2>
+  <p class="sec-sub">从工具使用者到 AI 团队指挥官</p>
+</section>
+
+<!-- ──────── 26. MENTAL MODELS ──────── -->
+<section class="lt">
+  <div class="sh"><div class="sey">心智模型 · Section 12</div><h2 class="st2">五大核心洞见</h2></div>
+  <div class="sb">
+    <div class="g1c" style="flex:1;">
+      <div class="hb" style="border-left-width:4px;"><div class="hl2">01 · Claude Code 不是插件，是队友</div><div class="ht2">它是会自主思考、执行、调整的 AI 工作伙伴，不是代码补全工具。与它协作的方式根本不同于传统 IDE。</div></div>
+      <div class="hb gn" style="border-left-width:4px;"><div class="hl2">02 · 产品判断力 &gt; 编码能力</div><div class="ht2">AI 解决了执行层。现在最稀缺的是：定义正确问题的能力、判断什么值得构建的能力。</div></div>
+      <div class="hb og" style="border-left-width:4px;"><div class="hl2">03 · CLAUDE.md + Harness = 复利回报</div><div class="ht2">投资上下文层和自动化层，而非一遍遍优化提示词。每次会话都站在更高的起点上。</div></div>
+      <div class="hb pu" style="border-left-width:4px;"><div class="hl2">04 · 验证 &gt; 优化</div><div class="ht2">每完成一个模块就测试，不要等到全部完成。越早发现问题，修复成本越低。</div></div>
+      <div class="hb rd" style="border-left-width:4px;"><div class="hl2">05 · 小而聚焦的会话胜过巨型会话</div><div class="ht2">按功能、按阶段分割会话。上下文的纯粹性比连续性更重要。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 27. FUTURE ──────── -->
+<section class="lt bg2">
+  <div class="sh"><div class="sey">未来趋势 · Section 12</div><h2 class="st2">行业正在发生的根本性转变</h2></div>
+  <div class="sb">
+    <div class="tc" style="flex:1;">
+      <div>
+        <div style="color:var(--blue);font-size:14px;font-weight:700;margin-bottom:12px;">📊 &nbsp;已观察到的变化</div>
+        <div class="g1c">
+          <div class="card"><div class="cl2">多文件工作占比</div><div class="cd">34% → <strong>78%</strong>（2 年内）</div></div>
+          <div class="card"><div class="cl2">平均会话时长</div><div class="cd">4 分钟 → <strong>23 分钟</strong></div></div>
+          <div class="card"><div class="cl2">企业采用加速</div><div class="cd">Zapier 97% 工程师日常使用</div></div>
+          <div class="card"><div class="cl2">问题的转变</div><div class="cd">「我怎么写这个？」→「这个写得对吗？」</div></div>
+        </div>
+      </div>
+      <div>
+        <div style="color:var(--green);font-size:14px;font-weight:700;margin-bottom:12px;">🔮 &nbsp;代码库中发现的未来功能</div>
+        <div class="g1c">
+          <div class="card"><div class="cl2">👁️ &nbsp;KAIROS</div><div class="cd">常驻后台助手，Webhook 触发，始终在线</div></div>
+          <div class="card"><div class="cl2">🧠 &nbsp;ULTRAPLAN</div><div class="cd">复杂规划卸载到云端，支持 30 分钟深度推理</div></div>
+          <div class="card"><div class="cl2">🎯 &nbsp;Coordinator Mode</div><div class="cd">四阶段自动编排：研究→综合→实现→验证</div></div>
+        </div>
+        <div class="hb" style="margin-top:8px;"><div class="hl2">最重要的转变</div><div class="ht2">CLI 工具成为行业标准 · <strong>非程序员正在构建真实软件</strong> · 代码不再是瓶颈 · 平台化生态加速形成</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 28. CLOSE ──────── -->
+<section class="dk">
+  <div class="cl-title">开始构建<br>你的 AI 工作团队</div>
+  <p class="cl-sub">从今天写下第一个 CLAUDE.md 开始</p>
+  <div class="cl-row">
+    <div class="cl-card"><div class="cl-label">第一步</div><div class="cl-val">安装 Claude Code</div></div>
+    <div class="cl-card"><div class="cl-label">第二步</div><div class="cl-val">写 3 条规则</div></div>
+    <div class="cl-card"><div class="cl-label">第三步</div><div class="cl-val">构建第一个 Skill</div></div>
+    <div class="cl-card"><div class="cl-label">目标</div><div class="cl-val">5–8h 出产品</div></div>
+  </div>
+</section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/reveal.min.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  history: true,
+  progress: true,
+  controls: true,
+  controlsLayout: 'bottom-right',
+  center: false,
+  transition: 'fade',
+  transitionSpeed: 'fast',
+  backgroundTransition: 'fade',
+  width: 1440,
+  height: 900,
+  margin: 0.04,
+  minScale: 0.1,
+  maxScale: 3.0,
+  slideNumber: 'c/t',
+  navigationMode: 'linear',
+  disableLayout: false,
+  autoPlayMedia: false,
+});
+</script>
+</body>
+</html>

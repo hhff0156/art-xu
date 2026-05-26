@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 算力与基础设施</title>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#e8b84b;--blue:#4a9eff;--teal:#2dd4bf;--purple:#a78bfa;--coral:#f97066;--bg:#0a0e1a;--card:#111827;--t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;--bdr:rgba(255,255,255,0.08);--bdg:rgba(232,184,75,0.25)}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+#deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5% 7%;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 12.5%,rgba(255,255,255,0.008) 12.5%,rgba(255,255,255,0.008) calc(12.5% + 1px));pointer-events:none}
+#ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(10,14,26,0.92);border:1px solid var(--bdr);border-radius:40px;padding:10px 22px;z-index:9999;backdrop-filter:blur(10px)}
+#ctrl button{background:none;border:1px solid var(--bdr);color:var(--t2);font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:all .15s}
+#ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .3s;z-index:9999}
+.sh{display:flex;align-items:center;gap:3%;margin-bottom:4%;flex-shrink:0}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(16px,2.4vw,30px);font-weight:600;color:var(--t1);white-space:nowrap}
+.al{flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+.pn{position:absolute;bottom:3%;right:7%;font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3)}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t3);margin-bottom:4%;line-height:1.6;flex-shrink:0}
+.c1{color:var(--blue)}.c2{color:var(--purple)}.c3{color:var(--teal)}.c4{color:var(--gold)}.c5{color:var(--coral)}
+.b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}.b4{background:var(--gold)}.b5{background:var(--coral)}
+.cover{justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 75% 55% at 82% 50%,#1a2a4a,var(--bg) 70%)}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:4px;color:var(--gold);margin-bottom:2%}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:2%}
+.cover h1 span{color:var(--gold)}
+.c-sub{font-size:clamp(12px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:5%;max-width:48%;line-height:1.75}
+.ctag{display:inline-block;border:1px solid var(--bdg);color:var(--gold);font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-right:8px;margin-bottom:8px}
+.orb{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:50%;opacity:.1}
+.orb circle{fill:none;stroke:var(--blue);stroke-width:1}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;flex:1}
+.pc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5% 4%;position:relative}
+.pb{position:absolute;top:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0}
+.pi{font-size:clamp(18px,2vw,26px);margin-bottom:8%;display:block}
+.pp{font-size:clamp(9px,0.85vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.pn2{font-family:'Noto Serif SC',serif;font-size:clamp(11px,1.2vw,15px);font-weight:600;color:var(--t1);margin-bottom:10%;line-height:1.4}
+.pkw{font-size:clamp(9px,0.95vw,12px);color:var(--t3);line-height:2.1}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%;display:flex;flex-direction:column}
+.ty{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-2px;margin-bottom:2%}
+.th{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:4%;line-height:1.4}
+.tp{list-style:none}
+.tp li{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3% 0 3% 6%;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tp li:last-child{border-bottom:none}
+.tp li::before{content:'';position:absolute;left:0;top:1em;width:5px;height:1px;background:var(--t3)}
+.ts{margin-top:auto;padding-top:4%;font-size:clamp(9px,0.9vw,11px);color:var(--gold);font-style:italic;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06)}
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;flex:1}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%}
+.cl{font-size:clamp(8px,0.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.ct{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.35vw,16px);font-weight:600;margin-bottom:5%;line-height:1.4}
+.cb{font-size:clamp(10px,1.1vw,13px);color:var(--t2);line-height:1.75}
+.cb p{margin-bottom:8%}.cb p:last-child{margin-bottom:0}
+.tr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5%}
+.tg{font-size:clamp(9px,0.85vw,11px);padding:2px 8px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--bdr)}
+.ew{flex:1;overflow:hidden}
+.et{width:100%;border-collapse:collapse}
+.et th{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);text-align:left;padding:2.4%;border-bottom:1px solid var(--bdr);font-weight:400}
+.et td{font-size:clamp(10px,1.05vw,13px);color:var(--t2);padding:2.4%;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.6}
+.et tr:last-child td{border-bottom:none}
+.et td:first-child{color:var(--t1);font-weight:500}
+.concl{justify-content:center;background:radial-gradient(ellipse 65% 55% at 30% 50%,#0f1f3d,var(--bg) 70%)}
+.cq{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.8vw,22px);font-weight:400;line-height:1.9;color:var(--t1);max-width:75%;margin:0 auto 5%;text-align:center}
+.cq em{color:var(--gold);font-style:normal}
+.ctags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xtag{font-size:clamp(9px,1vw,12px);padding:5px 16px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr);color:var(--t2)}
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="hint">← → 或点击按钮翻页</div>
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide cover active">
+  <div class="c-eye">LESSON 17 &nbsp;|&nbsp; AI INFRASTRUCTURE</div>
+  <h1>AI 算力 <span>与基础设施</span></h1>
+  <p class="c-sub">从单卡到万卡集群、从训练到推理：拆解大模型背后的<br>硬件、软件与系统全景</p>
+  <div>
+    <span class="ctag">GPU</span><span class="ctag">NVLink</span><span class="ctag">推理优化</span>
+    <span class="ctag">量化</span><span class="ctag">蒸馏</span><span class="ctag">边缘部署</span>
+  </div>
+  <svg class="orb" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="110"/>
+    <circle cx="300" cy="300" r="190"/>
+    <circle cx="300" cy="300" r="265"/>
+    <circle cx="300" cy="300" r="295" stroke-dasharray="4 8"/>
+  </svg>
+  <div class="pn">01 / 10</div>
+</div>
+
+<!-- S02 The Stack -->
+<div class="slide">
+  <div class="sh"><span class="sn">02</span><h2>AI 基础设施全栈视图</h2><div class="al"></div></div>
+  <p class="si">大模型时代的"AI 工厂"自上而下分为五层：从硬件、网络、系统软件，到训练框架与推理服务，每一层都关系到性能、成本与可用性。</p>
+  <div class="pg">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">L5</span><div class="pp">应用层</div><div class="pn2">推理服务 / Agent 平台</div><div class="pkw">vLLM<br>SGLang<br>Triton<br>API 网关</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">L4</span><div class="pp">训练框架</div><div class="pn2">分布式训练栈</div><div class="pkw">PyTorch<br>DeepSpeed<br>Megatron-LM<br>FSDP</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">L3</span><div class="pp">系统软件</div><div class="pn2">编排与调度</div><div class="pkw">Kubernetes<br>Slurm<br>Ray<br>容器化</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">L2</span><div class="pp">网络与存储</div><div class="pn2">高速互联</div><div class="pkw">NVLink<br>InfiniBand<br>RoCE<br>对象/并行存储</div></div>
+    <div class="pc"><div class="pb b5"></div><span class="pi c5">L1</span><div class="pp">硬件</div><div class="pn2">加速器</div><div class="pkw">GPU<br>TPU<br>NPU<br>专用 ASIC</div></div>
+  </div>
+  <div class="pn">02 / 10</div>
+</div>
+
+<!-- S03 Hardware -->
+<div class="slide">
+  <div class="sh"><span class="sn">03</span><h2>主流 AI 加速硬件对比</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:14%">类型</th>
+          <th style="width:18%">代表产品</th>
+          <th style="width:18%">提供方</th>
+          <th style="width:25%">特点</th>
+          <th style="width:25%">典型用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>训练 GPU</td><td>NVIDIA H100 / H200 / B200</td><td>NVIDIA</td><td>HBM3e 大显存、NVLink 高带宽</td><td>大模型预训练 / 微调</td></tr>
+        <tr><td>训练 TPU</td><td>Google TPU v5p / v6e</td><td>Google Cloud</td><td>专为大规模分布式训练优化</td><td>Gemini 等谷歌系训练</td></tr>
+        <tr><td>训练 ASIC</td><td>AWS Trainium / Anthropic 云上集群</td><td>AWS</td><td>云原生集成、性价比突出</td><td>云上训练与推理</td></tr>
+        <tr><td>推理 GPU</td><td>NVIDIA L40S / A10G / RTX</td><td>NVIDIA</td><td>性价比好、INT8/FP8 支持</td><td>在线推理、Serving</td></tr>
+        <tr><td>国产芯片</td><td>华为昇腾 / 寒武纪 / 燧原 / 摩尔线程</td><td>多家厂商</td><td>自主可控、生态持续完善</td><td>国内训练与政企推理</td></tr>
+        <tr><td>端侧 NPU</td><td>Apple Neural Engine / 高通 Hexagon / 昇腾310</td><td>Apple/高通/华为</td><td>低功耗、本地隐私</td><td>手机、PC、边缘设备</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">03 / 10</div>
+</div>
+
+<!-- S04 Distributed Training -->
+<div class="slide">
+  <div class="sh"><span class="sn">04</span><h2>分布式训练：从单卡到万卡</h2><div class="al"></div></div>
+  <p class="si">单张 GPU 装不下千亿模型，必须用并行策略把模型与数据切到多张卡。三大并行维度组合，构成现代大模型训练的基本套路。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">维度 1</div>
+      <div class="ct c1">数据并行（DP）</div>
+      <div class="cb">
+        <p>每张卡持有完整模型副本，处理不同的数据 batch，再聚合梯度。</p>
+        <p>FSDP / ZeRO 把优化器状态、梯度、参数也切片，显著省显存。</p>
+      </div>
+      <div class="tr"><span class="tg">DP</span><span class="tg">FSDP</span><span class="tg">ZeRO-3</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">维度 2</div>
+      <div class="ct c2">张量并行（TP）</div>
+      <div class="cb">
+        <p>把单层内部的矩阵切到多张卡，并行计算后通过 All-Reduce 同步。</p>
+        <p>对网络带宽要求极高，通常限制在单机内（NVLink 内）使用。</p>
+      </div>
+      <div class="tr"><span class="tg">TP</span><span class="tg">All-Reduce</span><span class="tg">机内</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">维度 3</div>
+      <div class="ct c3">流水并行（PP）</div>
+      <div class="cb">
+        <p>把不同层切到不同卡，像工厂流水线般传递激活值。</p>
+        <p>3D 并行 = DP × TP × PP，配合专家并行支撑万卡训练。</p>
+      </div>
+      <div class="tr"><span class="tg">PP</span><span class="tg">3D 并行</span><span class="tg">EP</span></div>
+    </div>
+  </div>
+  <div class="pn">04 / 10</div>
+</div>
+
+<!-- S05 Inference Optimization -->
+<div class="slide">
+  <div class="sh"><span class="sn">05</span><h2>推理优化的关键技术</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c1">显存</div>
+      <div class="th">KV Cache 与连续批处理</div>
+      <ul class="tp">
+        <li>大模型推理瓶颈不是算力，而是显存带宽与 KV Cache 占用</li>
+        <li>vLLM 的 PagedAttention 把 KV Cache 像虚拟内存一样按页管理</li>
+        <li>Continuous Batching 动态拼接请求，吞吐量提升 5—10 倍</li>
+        <li>Prefix Caching 让相同前缀（系统提示）只算一次</li>
+        <li>Speculative Decoding 用小模型起草、大模型验证，提升解码速度</li>
+      </ul>
+      <div class="ts">代表系统：vLLM、SGLang、TensorRT-LLM</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">精度</div>
+      <div class="th">量化与压缩</div>
+      <ul class="tp">
+        <li>权重量化：FP16 → INT8 / INT4 / NF4，显存与带宽显著下降</li>
+        <li>权重 + 激活联合量化：W8A8、W4A16 等多种组合</li>
+        <li>FP8 训练与推理：H100 起原生支持，精度损失更小</li>
+        <li>稀疏化（剪枝）：Structured Sparsity 在硬件上能直接加速</li>
+        <li>典型方案：GPTQ、AWQ、SmoothQuant、bitsandbytes、TensorRT-LLM</li>
+      </ul>
+      <div class="ts">能用 INT4 就别用 FP16，能合并就别拆分</div>
+    </div>
+  </div>
+  <div class="pn">05 / 10</div>
+</div>
+
+<!-- S06 Distillation -->
+<div class="slide">
+  <div class="sh"><span class="sn">06</span><h2>知识蒸馏：让小模型学会大模型的本事</h2><div class="al"></div></div>
+  <p class="si">蒸馏（Distillation）的核心思想：让一个"学生模型"模仿"教师模型"的行为，把大模型的能力压缩进小模型。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">方式 1</div>
+      <div class="ct c1">输出蒸馏</div>
+      <div class="cb">
+        <p>用教师模型的输出（软标签 / 概率分布）作为学生的训练目标。</p>
+        <p>简单直接，是最常见的蒸馏方式，应用于通用文本生成。</p>
+      </div>
+      <div class="tr"><span class="tg">软标签</span><span class="tg">KD Loss</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">方式 2</div>
+      <div class="ct c2">推理蒸馏</div>
+      <div class="cb">
+        <p>把强推理模型的链式思考（CoT）作为训练数据，蒸馏到小模型。</p>
+        <p>DeepSeek-R1 系列用 R1 生成的推理数据蒸馏出大量小模型。</p>
+      </div>
+      <div class="tr"><span class="tg">CoT 蒸馏</span><span class="tg">推理增强</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">方式 3</div>
+      <div class="ct c3">特征蒸馏</div>
+      <div class="cb">
+        <p>对齐教师与学生的中间层表征、注意力分布或隐状态。</p>
+        <p>压缩比更高，但实现复杂，对同架构同 tokenizer 要求高。</p>
+      </div>
+      <div class="tr"><span class="tg">特征对齐</span><span class="tg">中间层</span></div>
+    </div>
+  </div>
+  <div class="pn">06 / 10</div>
+</div>
+
+<!-- S07 Edge Deployment -->
+<div class="slide">
+  <div class="sh"><span class="sn">07</span><h2>端侧与边缘部署</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c3">为什么端侧</div>
+      <div class="th">本地推理的核心价值</div>
+      <ul class="tp">
+        <li>隐私保护：敏感数据不出设备，符合合规与零信任要求</li>
+        <li>离线可用：弱网/无网环境下仍能使用 AI 助手</li>
+        <li>极低延迟：交互体感"零等待"，适合实时场景</li>
+        <li>成本极低：单次推理无云端 Token 消耗</li>
+        <li>用户独占算力：不受云端限流影响</li>
+      </ul>
+      <div class="ts">Apple Intelligence、Phi-3、Gemini Nano 等已规模化部署</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">关键技术</div>
+      <div class="th">让大模型跑进手机</div>
+      <ul class="tp">
+        <li>SLM（Small Language Model）：1B—3B 参数为主流端侧规模</li>
+        <li>专门优化：MoE 路由、滑动窗口注意力、分组查询注意力（GQA）</li>
+        <li>模型权重量化：4-bit、3-bit 甚至 2-bit 端侧推理</li>
+        <li>专用 NPU：Apple ANE、高通 Hexagon、华为达芬奇</li>
+        <li>端云协同：简单任务端侧、复杂任务上云，统一体验</li>
+      </ul>
+      <div class="ts">SLM + NPU + 量化 = 端侧 AI 三件套</div>
+    </div>
+  </div>
+  <div class="pn">07 / 10</div>
+</div>
+
+<!-- S08 Cost Economics -->
+<div class="slide">
+  <div class="sh"><span class="sn">08</span><h2>AI 成本经济学</h2><div class="al"></div></div>
+  <p class="si">大模型成本由"训练 + 推理 + 数据 + 人才"四部分构成。从单位 Token 价格看，过去两年下降了 100—1000 倍，并仍在快速下行。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">训练成本</div>
+      <div class="ct c1">CapEx 一次性投入</div>
+      <div class="cb">
+        <p>千亿模型预训练成本数百万到上亿美元，集中在 GPU 集群租赁/采购。</p>
+        <p>开源基础模型 + LoRA 微调，可以把企业的训练成本降低 1—2 个数量级。</p>
+      </div>
+      <div class="tr"><span class="tg">硬件折旧</span><span class="tg">电力</span><span class="tg">数据</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">推理成本</div>
+      <div class="ct c2">OpEx 长期支出</div>
+      <div class="cb">
+        <p>推理是规模化后的主要成本，按 Token 计费。每百万输入/输出 Token 单价是核心成本指标。</p>
+        <p>可通过模型选择、缓存、批处理、压缩 Prompt、改用小模型等手段优化。</p>
+      </div>
+      <div class="tr"><span class="tg">每 Token 单价</span><span class="tg">缓存</span><span class="tg">分级</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">隐性成本</div>
+      <div class="ct c3">人才与运维</div>
+      <div class="cb">
+        <p>AI 工程师、Prompt 工程师、数据工程师、平台运维构成人力成本。</p>
+        <p>基础设施、监控、合规审查、安全护栏均需要持续投入。</p>
+      </div>
+      <div class="tr"><span class="tg">人力</span><span class="tg">运维</span><span class="tg">合规</span></div>
+    </div>
+  </div>
+  <div class="pn">08 / 10</div>
+</div>
+
+<!-- S09 Trends -->
+<div class="slide">
+  <div class="sh"><span class="sn">09</span><h2>算力与基础设施未来趋势</h2><div class="al"></div></div>
+  <div class="pg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">①</span><div class="pp">趋势 1</div><div class="pn2">推理算力反超训练</div><div class="pkw">推理需求爆发<br>训练 vs 推理 1:N<br>专用推理芯片<br>编译器优化</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">②</span><div class="pp">趋势 2</div><div class="pn2">小而强模型崛起</div><div class="pkw">SLM 大爆发<br>蒸馏成主流<br>端云协同<br>专用化模型</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">③</span><div class="pp">趋势 3</div><div class="pn2">绿色 AI</div><div class="pkw">能耗压力<br>液冷数据中心<br>核电与新能源<br>碳排放披露</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">④</span><div class="pp">趋势 4</div><div class="pn2">国产化替代</div><div class="pkw">出口管制<br>昇腾生态<br>软件兼容层<br>主权 AI 算力</div></div>
+  </div>
+  <div class="pn">09 / 10</div>
+</div>
+
+<!-- S10 CONCLUSION -->
+<div class="slide concl">
+  <div class="sh" style="justify-content:center;margin-bottom:4%"><span class="sn">10</span><h2>总结</h2><div class="al" style="flex:none;width:60px"></div></div>
+  <p class="cq">算力是 AI 的<em>"工业革命级生产资料"</em>。从万卡训练集群到口袋里的 NPU，从 FP16 到 4-bit，整个产业都在用<em>系统工程</em>把"理论上能做"变成"可负担可规模化的能做"。理解硬件—网络—系统—框架—服务的全栈关系，是 AI 战略落地的<em>必修课</em>。</p>
+  <div class="ctags">
+    <span class="xtag">五层基础设施</span>
+    <span class="xtag">3D 并行</span>
+    <span class="xtag">vLLM · KV Cache</span>
+    <span class="xtag">量化 · 蒸馏</span>
+    <span class="xtag">端侧 SLM</span>
+    <span class="xtag">绿色 + 主权 AI</span>
+  </div>
+  <div class="pn">10 / 10</div>
+</div>
+
+</div>
+
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 10</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 10;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

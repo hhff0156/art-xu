@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>项目文件结构说明｜Reveal.js Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- Reveal.js Core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <!-- Reveal.js Theme Base -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+  <style>
+    :root {
+      --apple-bg: #f5f5f7;
+      --apple-bg-dark: #0b0b0f;
+      --apple-card: rgba(255, 255, 255, 0.76);
+      --apple-card-dark: rgba(28, 28, 32, 0.78);
+      --apple-text: #1d1d1f;
+      --apple-text-muted: #6e6e73;
+      --apple-blue: #0071e3;
+      --apple-blue-soft: #e8f2ff;
+      --apple-green: #34c759;
+      --apple-orange: #ff9500;
+      --apple-red: #ff3b30;
+      --apple-purple: #af52de;
+      --apple-border: rgba(0, 0, 0, 0.08);
+      --apple-shadow: 0 24px 80px rgba(0, 0, 0, 0.12);
+      --apple-radius-xl: 32px;
+      --apple-radius-lg: 24px;
+      --apple-radius-md: 18px;
+      --slide-max-width: 1180px;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(0, 113, 227, 0.12), transparent 32%),
+        radial-gradient(circle at 90% 20%, rgba(175, 82, 222, 0.12), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(52, 199, 89, 0.10), transparent 34%),
+        var(--apple-bg);
+      color: var(--apple-text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        "PingFang SC",
+        "Hiragino Sans GB",
+        "Microsoft YaHei",
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .reveal {
+      color: var(--apple-text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    .reveal .slides {
+      text-align: left;
+    }
+    .reveal section {
+      width: min(92vw, var(--slide-max-width));
+      height: min(86vh, 760px);
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 60px);
+      border-radius: var(--apple-radius-xl);
+      background: var(--apple-card);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--apple-shadow);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      overflow: hidden;
+    }
+    .reveal section.clean {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .reveal h1,
+    .reveal h2,
+    .reveal h3,
+    .reveal p,
+    .reveal li,
+    .reveal td,
+    .reveal th {
+      letter-spacing: -0.02em;
+    }
+    .reveal h1 {
+      font-size: clamp(2.7rem, 7vw, 6.2rem);
+      line-height: 0.95;
+      font-weight: 800;
+      color: var(--apple-text);
+      margin: 0 0 24px;
+    }
+    .reveal h2 {
+      font-size: clamp(2rem, 4.6vw, 4.2rem);
+      line-height: 1.03;
+      font-weight: 780;
+      color: var(--apple-text);
+      margin: 0 0 22px;
+    }
+    .reveal h3 {
+      font-size: clamp(1.25rem, 2vw, 1.8rem);
+      line-height: 1.2;
+      font-weight: 720;
+      color: var(--apple-text);
+      margin: 0 0 14px;
+    }
+    .reveal p {
+      font-size: clamp(1rem, 1.5vw, 1.32rem);
+      line-height: 1.48;
+      color: var(--apple-text-muted);
+      margin: 0 0 16px;
+    }
+    .reveal ul,
+    .reveal ol {
+      margin: 0;
+      padding-left: 1.15em;
+    }
+    .reveal li {
+      font-size: clamp(0.96rem, 1.35vw, 1.18rem);
+      line-height: 1.55;
+      color: var(--apple-text-muted);
+      margin: 7px 0;
+    }
+    .reveal strong {
+      color: var(--apple-text);
+      font-weight: 720;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      margin-bottom: 20px;
+      border-radius: 999px;
+      background: rgba(0, 113, 227, 0.10);
+      color: var(--apple-blue);
+      font-size: clamp(0.78rem, 1vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      max-width: 760px;
+      font-size: clamp(1.15rem, 1.9vw, 1.6rem) !important;
+      line-height: 1.42 !important;
+      color: var(--apple-text-muted) !important;
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      height: 100%;
+    }
+    .hero-card {
+      border-radius: var(--apple-radius-xl);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(245, 245, 247, 0.72));
+      border: 1px solid rgba(255,255,255,0.86);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.10);
+      padding: clamp(24px, 4vw, 42px);
+    }
+    .finder-list {
+      display: grid;
+      gap: 10px;
+    }
+    .finder-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(0,0,0,0.04);
+      color: var(--apple-text);
+      font-size: clamp(0.85rem, 1.15vw, 1rem);
+      font-weight: 600;
+    }
+    .finder-icon {
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      font-size: 15px;
+      flex: 0 0 auto;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 24px);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 22px);
+    }
+    .card {
+      padding: clamp(18px, 2.4vw, 28px);
+      border-radius: var(--apple-radius-lg);
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.055);
+    }
+    .card.compact {
+      padding: clamp(14px, 1.8vw, 22px);
+    }
+    .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-badge {
+      width: 38px;
+      height: 38px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 13px;
+      font-size: 19px;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      flex: 0 0 auto;
+    }
+    .blue { color: var(--apple-blue); }
+    .green { color: var(--apple-green); }
+    .orange { color: var(--apple-orange); }
+    .purple { color: var(--apple-purple); }
+    .red { color: var(--apple-red); }
+    .soft-blue { background: rgba(0, 113, 227, 0.10); color: var(--apple-blue); }
+    .soft-green { background: rgba(52, 199, 89, 0.12); color: var(--apple-green); }
+    .soft-orange { background: rgba(255, 149, 0, 0.13); color: var(--apple-orange); }
+    .soft-purple { background: rgba(175, 82, 222, 0.12); color: var(--apple-purple); }
+    .soft-red { background: rgba(255, 59, 48, 0.11); color: var(--apple-red); }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .pill {
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(0,0,0,0.06);
+      color: var(--apple-text-muted);
+      font-size: clamp(0.78rem, 1vw, 0.94rem);
+      font-weight: 650;
+    }
+    .code-block {
+      font-family:
+        "SF Mono",
+        ui-monospace,
+        Menlo,
+        Monaco,
+        Consolas,
+        "Liberation Mono",
+        monospace;
+      font-size: clamp(0.75rem, 1.1vw, 1rem);
+      line-height: 1.58;
+      padding: clamp(18px, 2.5vw, 28px);
+      border-radius: var(--apple-radius-lg);
+      background: #111114;
+      color: #f5f5f7;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+      overflow: auto;
+      max-height: 46vh;
+      white-space: pre;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 28px;
+    }
+    .flow-step {
+      position: relative;
+      min-height: 118px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.74);
+      border: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flow-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--apple-blue);
+      font-size: 24px;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .flow-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      background: var(--apple-blue);
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 750;
+    }
+    .flow-label {
+      font-size: clamp(0.84rem, 1.08vw, 1rem);
+      font-weight: 720;
+      color: var(--apple-text);
+      margin-top: 18px;
+    }
+    table.apple-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.74);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.045);
+    }
+    table.apple-table th,
+    table.apple-table td {
+      padding: clamp(12px, 1.5vw, 18px);
+      font-size: clamp(0.76rem, 1.06vw, 0.98rem);
+      line-height: 1.42;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      vertical-align: top;
+      text-align: left;
+    }
+    table.apple-table th {
+      color: var(--apple-text);
+      font-weight: 780;
+      background: rgba(245,245,247,0.9);
+    }
+    table.apple-table td {
+      color: var(--apple-text-muted);
+      font-weight: 520;
+    }
+    table.apple-table tr:last-child td {
+      border-bottom: none;
+    }
+    .highlight {
+      padding: clamp(22px, 3vw, 34px);
+      border-radius: var(--apple-radius-lg);
+      background:
+        linear-gradient(135deg, rgba(0, 113, 227, 0.12), rgba(175, 82, 222, 0.10)),
+        rgba(255,255,255,0.70);
+      border: 1px solid rgba(255,255,255,0.76);
+    }
+    .big-quote {
+      font-size: clamp(1.45rem, 2.8vw, 2.6rem);
+      line-height: 1.18;
+      font-weight: 780;
+      color: var(--apple-text);
+      letter-spacing: -0.04em;
+    }
+    .caption {
+      margin-top: 16px;
+      font-size: clamp(0.86rem, 1.1vw, 1rem) !important;
+      color: var(--apple-text-muted) !important;
+    }
+    .split-title {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(24px, 4vw, 54px);
+      align-items: start;
+      height: 100%;
+    }
+    .scroll-area {
+      overflow: auto;
+      max-height: 56vh;
+      padding-right: 4px;
+    }
+    .mini-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--apple-blue);
+      font-size: clamp(0.76rem, 0.9vw, 0.9rem);
+      font-weight: 760;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .footer-note {
+      position: absolute;
+      left: clamp(28px, 4vw, 60px);
+      bottom: clamp(20px, 3vw, 36px);
+      color: var(--apple-text-muted);
+      font-size: clamp(0.72rem, 0.92vw, 0.88rem);
+      font-weight: 560;
+    }
+    .reveal .progress {
+      color: var(--apple-blue);
+      height: 4px;
+    }
+    .reveal .controls {
+      color: var(--apple-blue);
+    }
+    .reveal .slide-number {
+      color: var(--apple-text-muted);
+      background: rgba(255,255,255,0.72);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      backdrop-filter: blur(12px);
+    }
+    @media (max-width: 980px) {
+      .reveal section {
+        height: auto;
+        min-height: 86vh;
+        overflow-y: auto;
+      }
+      .hero-layout,
+      .split-title,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .flow {
+        grid-template-columns: 1fr;
+      }
+      .flow-step:not(:last-child)::after {
+        content: "↓";
+        right: 50%;
+        top: auto;
+        bottom: -22px;
+        transform: translateX(50%);
+      }
+      .flow-step {
+        min-height: 92px;
+      }
+      .scroll-area {
+        max-height: none;
+      }
+      table.apple-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 560px) {
+      .reveal section {
+        width: 94vw;
+        min-height: 88vh;
+        padding: 24px;
+        border-radius: 26px;
+      }
+      .pill-row {
+        gap: 8px;
+      }
+      .finder-item {
+        padding: 9px 11px;
+      }
+      .footer-note {
+        position: static;
+        margin-top: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+    <!-- Session 01 -->
+    <section class="clean" data-background-gradient="linear-gradient(135deg, #f5f5f7 0%, #ffffff 46%, #e8f2ff 100%)">
+      <div class="hero-layout">
+        <div>
+          <div class="eyebrow">PROJECT STRUCTURE GUIDE</div>
+          <h1>项目文件结构说明</h1>
+          <p class="subtitle">
+            以一个典型的 <strong>Vite + 前端源码 + 后端目录 + Tailwind CSS</strong> 项目为例，
+            快速理解每个文件和目录的作用。
+          </p>
+          <div class="pill-row">
+            <span class="pill">前端源码</span>
+            <span class="pill">后端服务</span>
+            <span class="pill">依赖管理</span>
+            <span class="pill">构建配置</span>
+            <span class="pill">项目文档</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="finder-list">
+            <div class="finder-item"><span class="finder-icon">📄</span> ARCHITECTURE.md</div>
+            <div class="finder-item"><span class="finder-icon">📁</span> backend</div>
+            <div class="finder-item"><span class="finder-icon">📄</span> CLAUDE.md</div>
+            <div class="finder-item"><span class="finder-icon">📁</span> dist</div>
+            <div class="finder-item"><span class="finder-icon">🌐</span> index.html</div>
+            <div class="finder-item"><span class="finder-icon">📦</span> package.json</div>
+            <div class="finder-item"><span class="finder-icon">📁</span> src</div>
+            <div class="finder-item"><span class="finder-icon">⚙️</span> vite.config.js</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 02 -->
+    <section>
+      <div class="eyebrow">SESSION 02</div>
+      <h2>整体分类：先看大图</h2>
+      <p>
+        这类项目通常可以分成五大类：源码、后端、构建、依赖、文档。
+        理清分类后，再看单个文件就会轻松很多。
+      </p>
+      <div class="grid-3" style="margin-top: 28px;">
+        <div class="card compact">
+          <h3><span class="icon-badge soft-blue">💻</span>前端源码</h3>
+          <ul>
+            <li><strong>src</strong></li>
+            <li><strong>index.html</strong></li>
+            <li>页面、组件、样式、交互逻辑</li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-green">🧩</span>后端服务</h3>
+          <ul>
+            <li><strong>backend</strong></li>
+            <li>API 接口</li>
+            <li>数据库与业务处理</li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-orange">📦</span>依赖管理</h3>
+          <ul>
+            <li><strong>package.json</strong></li>
+            <li><strong>package-lock.json</strong></li>
+            <li><strong>node_modules</strong></li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-purple">⚙️</span>构建配置</h3>
+          <ul>
+            <li><strong>vite.config.js</strong></li>
+            <li><strong>tailwind.config.js</strong></li>
+            <li><strong>postcss.config.js</strong></li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-red">📚</span>项目文档</h3>
+          <ul>
+            <li><strong>README.md</strong></li>
+            <li><strong>ARCHITECTURE.md</strong></li>
+            <li><strong>CLAUDE.md</strong></li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-blue">🚀</span>部署产物</h3>
+          <ul>
+            <li><strong>dist</strong></li>
+            <li>打包后的文件</li>
+            <li>用于线上部署</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 03 -->
+    <section>
+      <div class="eyebrow">SESSION 03</div>
+      <h2>前端入口：index.html 与 src</h2>
+      <p>
+        浏览器首先加载 <strong>index.html</strong>，然后通过它进入 <strong>src</strong> 中的前端应用代码。
+      </p>
+      <div class="grid-2" style="margin-top: 30px;">
+        <div class="card">
+          <h3><span class="icon-badge soft-blue">🌐</span>index.html</h3>
+          <ul>
+            <li>前端项目的 HTML 入口文件</li>
+            <li>提供页面基础结构</li>
+            <li>通常包含挂载节点，例如 <strong>root</strong> 或 <strong>app</strong></li>
+            <li>引入 <strong>src/main.js</strong>、<strong>main.jsx</strong> 或 <strong>main.tsx</strong></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="icon-badge soft-green">📁</span>src</h3>
+          <ul>
+            <li>前端源码核心目录</li>
+            <li>存放页面、组件、样式、工具函数</li>
+            <li>通常包含 <strong>App</strong>、<strong>components</strong>、<strong>pages</strong></li>
+            <li>前端业务开发主要在这里完成</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top: 30px;">
+        <div class="big-quote">
+          index.html 是入口门厅，src 是真正的房间布局。
+        </div>
+        <p class="caption">
+          修改页面结构、交互逻辑、组件内容时，重点查看 src 目录。
+        </p>
+      </div>
+    </section>
+
+    <!-- Session 04 -->
+    <section>
+      <div class="eyebrow">SESSION 04</div>
+      <h2>src 目录通常包含什么？</h2>
+      <p>
+        不同项目的 src 结构略有差异，但大多数现代前端项目都会包含这些常见模块。
+      </p>
+      <div class="grid-2" style="margin-top: 28px;">
+        <div class="code-block">src/
+├── main.js / main.jsx / main.tsx
+├── App.jsx / App.vue
+├── components/
+├── pages/
+├── assets/
+├── styles/
+├── router/
+├── store/
+├── utils/
+└── services/ 或 api/</div>
+        <div class="card">
+          <h3><span class="icon-badge soft-purple">🧠</span>核心理解</h3>
+          <ul>
+            <li><strong>main</strong>：应用启动入口</li>
+            <li><strong>App</strong>：根组件</li>
+            <li><strong>components</strong>：可复用组件</li>
+            <li><strong>pages</strong>：页面级组件</li>
+            <li><strong>api/services</strong>：后端接口请求封装</li>
+            <li><strong>utils</strong>：通用工具函数</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 05 -->
+    <section>
+      <div class="eyebrow">SESSION 05</div>
+      <h2>后端目录：backend</h2>
+      <p>
+        如果项目包含后端服务，那么 <strong>backend</strong> 通常负责数据处理、接口返回、业务规则和数据库操作。
+      </p>
+      <div class="grid-2" style="margin-top: 30px;">
+        <div class="card">
+          <h3><span class="icon-badge soft-green">🛠</span>主要职责</h3>
+          <ul>
+            <li>提供 API 接口</li>
+            <li>处理用户登录、权限、认证</li>
+            <li>连接和操作数据库</li>
+            <li>处理文件上传、数据校验</li>
+            <li>调用第三方服务</li>
+          </ul>
+        </div>
+        <div class="code-block">backend/
+├── server.js
+├── routes/
+├── controllers/
+├── services/
+├── models/
+└── database/</div>
+      </div>
+      <div class="highlight" style="margin-top: 30px;">
+        <div class="big-quote">
+          src 负责"看得见的页面"，backend 负责"看不见的数据和规则"。
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 06 -->
+    <section>
+      <div class="eyebrow">SESSION 06</div>
+      <h2>依赖管理：package.json 一组文件</h2>
+      <p>
+        Node.js 项目通常依靠 <strong>package.json</strong> 管理项目命令和依赖。
+        它就像项目的说明书加控制台。
+      </p>
+      <div class="grid-3" style="margin-top: 28px;">
+        <div class="card compact">
+          <h3><span class="icon-badge soft-blue">📦</span>package.json</h3>
+          <ul>
+            <li>项目名称和版本</li>
+            <li>启动、构建、测试脚本</li>
+            <li>dependencies</li>
+            <li>devDependencies</li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-orange">🔒</span>package-lock.json</h3>
+          <ul>
+            <li>锁定依赖精确版本</li>
+            <li>保证多人安装结果一致</li>
+            <li>提升构建稳定性</li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-purple">📁</span>node_modules</h3>
+          <ul>
+            <li>第三方依赖安装目录</li>
+            <li>由 npm install 自动生成</li>
+            <li>通常不手动修改</li>
+          </ul>
+        </div>
+      </div>
+      <div class="code-block" style="margin-top: 28px;">npm install       # 安装依赖
+npm run dev       # 启动开发环境
+npm run build     # 打包生产版本
+npm run preview   # 预览打包结果</div>
+    </section>
+
+    <!-- Session 07 -->
+    <section>
+      <div class="eyebrow">SESSION 07</div>
+      <h2>构建配置：Vite、Tailwind 与 PostCSS</h2>
+      <p>
+        这些配置文件决定项目如何运行、如何打包，以及样式如何被处理。
+      </p>
+      <div class="grid-3" style="margin-top: 30px;">
+        <div class="card compact">
+          <h3><span class="icon-badge soft-blue">⚡</span>vite.config.js</h3>
+          <ul>
+            <li>配置 Vite 构建工具</li>
+            <li>设置开发服务器端口</li>
+            <li>配置路径别名</li>
+            <li>设置 API 代理</li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-purple">🎨</span>tailwind.config.js</h3>
+          <ul>
+            <li>配置 Tailwind CSS</li>
+            <li>指定扫描文件范围</li>
+            <li>扩展颜色、字体、间距</li>
+            <li>管理设计系统</li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-orange">🧪</span>postcss.config.js</h3>
+          <ul>
+            <li>CSS 后处理配置</li>
+            <li>配合 Tailwind 生成样式</li>
+            <li>自动添加浏览器前缀</li>
+            <li>接入 CSS 插件</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top: 30px;">
+        <div class="big-quote">
+          vite 管运行和打包，tailwind 管样式规则，postcss 管 CSS 加工。
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 08 -->
+    <section>
+      <div class="eyebrow">SESSION 08</div>
+      <h2>构建产物：dist</h2>
+      <p>
+        当执行构建命令后，源码会被打包成浏览器可直接访问的静态文件，通常输出到 <strong>dist</strong>。
+      </p>
+      <div class="grid-2" style="margin-top: 30px;">
+        <div class="card">
+          <h3><span class="icon-badge soft-green">🚀</span>dist 的作用</h3>
+          <ul>
+            <li>存放生产环境构建结果</li>
+            <li>用于部署上线</li>
+            <li>可放到 Nginx、Vercel、Netlify 等平台</li>
+            <li>通常由 <strong>npm run build</strong> 自动生成</li>
+          </ul>
+        </div>
+        <div class="code-block">dist/
+├── index.html
+└── assets/
+    ├── index-xxxx.js
+    └── index-xxxx.css</div>
+      </div>
+      <div class="highlight" style="margin-top: 30px;">
+        <div class="big-quote">
+          dist 是结果，不是源头。
+        </div>
+        <p class="caption">
+          日常开发时通常不要直接修改 dist，而是修改 src 后重新打包。
+        </p>
+      </div>
+    </section>
+
+    <!-- Session 09 -->
+    <section>
+      <div class="eyebrow">SESSION 09</div>
+      <h2>项目文档：README、架构与 AI 协作说明</h2>
+      <p>
+        文档类文件帮助开发者快速理解项目背景、运行方式、技术架构和协作规范。
+      </p>
+      <div class="grid-3" style="margin-top: 30px;">
+        <div class="card compact">
+          <h3><span class="icon-badge soft-blue">📘</span>README.md</h3>
+          <ul>
+            <li>项目介绍</li>
+            <li>安装与启动方式</li>
+            <li>构建和部署说明</li>
+            <li>常见问题</li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-green">🏗</span>ARCHITECTURE.md</h3>
+          <ul>
+            <li>整体架构说明</li>
+            <li>模块划分</li>
+            <li>前后端交互方式</li>
+            <li>技术选型原因</li>
+          </ul>
+        </div>
+        <div class="card compact">
+          <h3><span class="icon-badge soft-purple">🤖</span>CLAUDE.md</h3>
+          <ul>
+            <li>AI 编程助手规则</li>
+            <li>编码规范</li>
+            <li>项目注意事项</li>
+            <li>常用开发命令</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 10 -->
+    <section>
+      <div class="eyebrow">SESSION 10</div>
+      <h2>任务目录：tasks</h2>
+      <p>
+        <strong>tasks</strong> 目录通常用于记录需求拆解、开发计划、Bug 修复任务或迭代安排。
+        它不是所有项目都有，但在团队协作或 AI 协作项目中很常见。
+      </p>
+      <div class="grid-2" style="margin-top: 30px;">
+        <div class="card">
+          <h3><span class="icon-badge soft-orange">📝</span>可能包含</h3>
+          <ul>
+            <li>需求清单</li>
+            <li>功能开发计划</li>
+            <li>Bug 修复记录</li>
+            <li>产品 Roadmap</li>
+            <li>AI 任务提示词或执行说明</li>
+          </ul>
+        </div>
+        <div class="code-block">tasks/
+├── 001-login-feature.md
+├── 002-dashboard-layout.md
+├── bugfix-api-error.md
+└── roadmap.md</div>
+      </div>
+      <div class="highlight" style="margin-top: 30px;">
+        <div class="big-quote">
+          tasks 记录"接下来要做什么"，让开发过程更有秩序。
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 11 -->
+    <section>
+      <div class="eyebrow">SESSION 11</div>
+      <h2>项目运行链路</h2>
+      <p>
+        下面是一个典型 Vite 前端项目从启动到页面运行的过程。
+      </p>
+      <div class="flow">
+        <div class="flow-step">
+          <span class="flow-number">1</span>
+          <div class="flow-label">package.json</div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-number">2</span>
+          <div class="flow-label">npm run dev</div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-number">3</span>
+          <div class="flow-label">vite.config.js</div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-number">4</span>
+          <div class="flow-label">index.html</div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-number">5</span>
+          <div class="flow-label">src 应用代码</div>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top: 36px;">
+        <div class="big-quote">
+          package.json 发号施令，Vite 负责启动，index.html 引入应用，src 负责真正的业务。
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 12 -->
+    <section>
+      <div class="eyebrow">SESSION 12</div>
+      <h2>项目打包与部署链路</h2>
+      <p>
+        开发完成后，项目会通过构建命令生成 dist，再将 dist 部署到服务器或托管平台。
+      </p>
+      <div class="flow">
+        <div class="flow-step">
+          <span class="flow-number">1</span>
+          <div class="flow-label">src 源码</div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-number">2</span>
+          <div class="flow-label">npm run build</div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-number">3</span>
+          <div class="flow-label">Vite 构建</div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-number">4</span>
+          <div class="flow-label">dist 文件</div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-number">5</span>
+          <div class="flow-label">部署上线</div>
+        </div>
+      </div>
+      <div class="code-block" style="margin-top: 34px;">npm run build
+# 生成 dist 目录
+npm run preview
+# 本地预览打包结果</div>
+    </section>
+
+    <!-- Session 13 -->
+    <section>
+      <div class="eyebrow">SESSION 13</div>
+      <h2>新接手项目时，先看哪些文件？</h2>
+      <p>
+        不要一上来就扎进所有代码。按优先级阅读，可以更快建立全局理解。
+      </p>
+      <div class="scroll-area" style="margin-top: 26px;">
+        <table class="apple-table">
+          <thead>
+            <tr>
+              <th>优先级</th>
+              <th>文件 / 目录</th>
+              <th>为什么先看它</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>README.md</td>
+              <td>了解项目用途、安装方式和启动命令</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>package.json</td>
+              <td>查看依赖、脚本、开发命令</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>src</td>
+              <td>查看前端页面和业务逻辑</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>backend</td>
+              <td>查看后端接口和数据处理逻辑</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td>vite.config.js</td>
+              <td>了解开发服务器、构建和代理配置</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td>ARCHITECTURE.md</td>
+              <td>理解整体架构设计</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Session 14 -->
+    <section>
+      <div class="eyebrow">SESSION 14</div>
+      <h2>文件作用速查表</h2>
+      <p>
+        下面是一张快速记忆表，适合在开发时作为项目目录地图使用。
+      </p>
+      <div class="scroll-area" style="margin-top: 26px;">
+        <table class="apple-table">
+          <thead>
+            <tr>
+              <th>文件 / 目录</th>
+              <th>类型</th>
+              <th>一句话作用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ARCHITECTURE.md</td>
+              <td>文档</td>
+              <td>说明项目整体架构和模块关系</td>
+            </tr>
+            <tr>
+              <td>backend</td>
+              <td>后端</td>
+              <td>存放服务端接口、数据库和业务逻辑</td>
+            </tr>
+            <tr>
+              <td>CLAUDE.md</td>
+              <td>AI 协作文档</td>
+              <td>给 AI 编程助手的项目规则说明</td>
+            </tr>
+            <tr>
+              <td>dist</td>
+              <td>构建产物</td>
+              <td>打包后的上线文件</td>
+            </tr>
+            <tr>
+              <td>index.html</td>
+              <td>前端入口</td>
+              <td>浏览器加载应用的 HTML 入口</td>
+            </tr>
+            <tr>
+              <td>node_modules</td>
+              <td>依赖目录</td>
+              <td>存放 npm 下载的第三方依赖</td>
+            </tr>
+            <tr>
+              <td>package.json</td>
+              <td>项目配置</td>
+              <td>管理依赖、命令和项目信息</td>
+            </tr>
+            <tr>
+              <td>src</td>
+              <td>前端源码</td>
+              <td>存放页面、组件、样式和业务逻辑</td>
+            </tr>
+            <tr>
+              <td>vite.config.js</td>
+              <td>构建配置</td>
+              <td>配置 Vite 开发和打包行为</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Session 15 -->
+    <section>
+      <div class="eyebrow">SESSION 15</div>
+      <h2>核心记忆法</h2>
+      <div class="grid-2" style="margin-top: 34px;">
+        <div class="highlight">
+          <div class="big-quote">
+            src 写前端，backend 写后端，package.json 管命令和依赖。
+          </div>
+          <p class="caption">
+            这是理解这类项目最重要的一句话。
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="icon-badge soft-blue">✅</span>再补三句</h3>
+          <ul>
+            <li><strong>vite.config.js</strong>：控制开发和构建环境</li>
+            <li><strong>dist</strong>：最终打包部署结果</li>
+            <li><strong>README.md</strong>：新手入门第一站</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">
+        Project Structure Guide · Reveal.js · Apple-inspired responsive design
+      </div>
+    </section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    center: true,
+    slideNumber: true,
+    transition: "slide",
+    backgroundTransition: "fade",
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 1.5,
+    keyboard: true,
+    touch: true
+  });
+</script>
+</body>
+</html>

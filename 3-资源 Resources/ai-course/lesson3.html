@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI 对产业与商业模式的影响｜企业 AI 应用场景与案例</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif}
+
+/* ── Slide engine ──────────────────────────────── */
+.deck{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(40px,5vh,72px) clamp(28px,7vw,110px) clamp(56px,7vh,88px);opacity:0;transform:translateX(36px);transition:opacity .46s cubic-bezier(.4,0,.2,1),transform .46s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto;z-index:2}
+.slide.center{align-items:center;text-align:center}
+
+/* ── Backgrounds ───────────────────────────────── */
+.bg-cover{background:radial-gradient(ellipse 90% 70% at 50% 28%,#0a1828 0%,#000 68%)}
+.bg-dark{background:#000}
+.bg-blue{background:radial-gradient(ellipse 75% 65% at 30% 45%,#050e1c 0%,#000 68%)}
+.bg-green{background:radial-gradient(ellipse 70% 60% at 65% 40%,#061409 0%,#000 68%)}
+.bg-mid{background:linear-gradient(155deg,#080d18 0%,#000 100%)}
+
+/* ── Typography ────────────────────────────────── */
+.eyebrow{font-size:clamp(12px,1.2vw,15px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6e6e73;margin-bottom:clamp(12px,1.8vh,20px);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.eyebrow::before{content:"";display:block;width:24px;height:2px;background:linear-gradient(90deg,#2997ff,#bf5af2);border-radius:2px;flex-shrink:0}
+.eyebrow-blue{color:#2997ff}
+
+h1{font-size:clamp(38px,5.8vw,80px);line-height:1.05;font-weight:700;letter-spacing:-.044em;color:#f5f5f7;max-width:960px}
+h2{font-size:clamp(26px,3.8vw,54px);line-height:1.1;font-weight:700;letter-spacing:-.036em;color:#f5f5f7;max-width:1020px;margin-bottom:clamp(14px,2vh,22px)}
+h3{font-size:clamp(15px,1.5vw,20px);font-weight:600;letter-spacing:-.01em;color:#f5f5f7;margin-bottom:6px}
+p.lead{font-size:clamp(16px,1.6vw,22px);line-height:1.6;color:#a1a1a6;max-width:860px;margin-top:clamp(10px,1.5vh,16px)}
+p.body{font-size:clamp(14px,1.3vw,18px);line-height:1.65;color:#86868b}
+
+.grad{background:linear-gradient(95deg,#2997ff 10%,#bf5af2 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-green{background:linear-gradient(95deg,#30d158,#34c759);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-orange{background:linear-gradient(95deg,#ff9f0a,#ff6b00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.blue{color:#2997ff}.purple{color:#bf5af2}.green{color:#30d158}
+.orange{color:#ff9f0a}.red{color:#ff453a}.silver{color:#8e8e93}
+
+/* ── Cards ─────────────────────────────────────── */
+.cards{display:grid;gap:clamp(10px,1.2vw,16px);width:100%;margin-top:clamp(16px,2.5vh,28px)}
+.c1{grid-template-columns:1fr}
+.c2{grid-template-columns:repeat(2,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.c5{grid-template-columns:repeat(5,1fr)}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:clamp(14px,1.5vw,20px);padding:clamp(16px,1.8vw,24px)}
+.card.blue-c{background:rgba(41,151,255,.07);border-color:rgba(41,151,255,.22)}
+.card.green-c{background:rgba(48,209,88,.07);border-color:rgba(48,209,88,.22)}
+.card.warn-c{background:rgba(255,159,10,.07);border-color:rgba(255,159,10,.22)}
+.card.danger-c{background:rgba(255,69,58,.07);border-color:rgba(255,69,58,.22)}
+.card.purple-c{background:rgba(191,90,242,.07);border-color:rgba(191,90,242,.22)}
+.card h3{color:#f5f5f7}
+.card p{font-size:clamp(13px,1.2vw,16px);color:#86868b;line-height:1.5;margin:0}
+.card .num{font-size:clamp(28px,3vw,40px);font-weight:700;background:linear-gradient(135deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;line-height:1}
+.card.span2{grid-column:1/-1}
+
+/* ── Statement / Quote ─────────────────────────── */
+.statement{padding:clamp(20px,2.5vw,34px);border-radius:clamp(14px,1.5vw,22px);max-width:1020px}
+.statement.blue-s{background:rgba(41,151,255,.07);border:1px solid rgba(41,151,255,.2)}
+.statement.green-s{background:rgba(48,209,88,.07);border:1px solid rgba(48,209,88,.2)}
+.statement.orange-s{background:rgba(255,159,10,.07);border:1px solid rgba(255,159,10,.2)}
+.big-quote{font-size:clamp(22px,3vw,42px);line-height:1.38;font-weight:600;letter-spacing:-.032em;color:#f5f5f7}
+
+/* ── Note ──────────────────────────────────────── */
+.note{margin-top:clamp(14px,2vh,22px);padding:clamp(14px,1.5vw,20px) clamp(16px,1.8vw,26px);border-radius:clamp(10px,1vw,14px);background:rgba(41,151,255,.07);border-left:3px solid #2997ff;font-size:clamp(13px,1.2vw,17px);color:#a1a1a6;line-height:1.55;max-width:1060px}
+.note.warn{background:rgba(255,159,10,.07);border-left-color:#ff9f0a}
+.note.green{background:rgba(48,209,88,.07);border-left-color:#30d158}
+
+/* ── Flow ──────────────────────────────────────── */
+.flow{display:flex;align-items:stretch;gap:0;width:100%;margin-top:clamp(14px,2vh,24px)}
+.flow-step{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:clamp(12px,1.2vw,16px);padding:clamp(14px,1.5vw,20px) clamp(10px,1vw,14px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.flow-arrow{display:flex;align-items:center;color:#2997ff;font-size:clamp(16px,1.5vw,20px);padding:0 clamp(4px,.5vw,8px);flex-shrink:0}
+.flow-title{font-size:clamp(12px,1.1vw,15px);font-weight:600;color:#f5f5f7;margin-bottom:4px;line-height:1.3}
+.flow-desc{font-size:clamp(11px,1vw,13px);color:#6e6e73;line-height:1.3}
+.flow-row{display:flex;flex-direction:column;gap:clamp(8px,1vh,12px);width:100%;margin-top:clamp(14px,2vh,22px)}
+
+/* ── Table ─────────────────────────────────────── */
+.apple-table{width:100%;border-collapse:collapse;margin-top:clamp(14px,2vh,24px)}
+.apple-table th{padding:clamp(9px,1vh,13px) clamp(12px,1.2vw,16px);font-size:clamp(11px,1vw,13px);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6e6e73;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}
+.apple-table td{padding:clamp(12px,1.4vh,16px) clamp(12px,1.2vw,16px);font-size:clamp(13px,1.2vw,16px);color:#a1a1a6;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:top;line-height:1.45}
+.apple-table tr:last-child td{border-bottom:none}
+.apple-table td:first-child{color:#f5f5f7;font-weight:500;white-space:nowrap}
+.apple-table td strong{color:#f5f5f7;font-weight:500}
+
+/* ── Split ─────────────────────────────────────── */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.5vw,36px);align-items:center;width:100%}
+.split.wide{grid-template-columns:1.2fr .8fr}
+.split.narrow{grid-template-columns:.8fr 1.2fr}
+
+/* ── Vis panel ─────────────────────────────────── */
+.vis-panel{border-radius:clamp(16px,1.8vw,26px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);padding:clamp(18px,2vw,28px);display:flex;align-items:center;justify-content:center;min-height:clamp(200px,28vh,340px)}
+
+/* ── Pills ─────────────────────────────────────── */
+.pills{display:flex;flex-wrap:wrap;gap:clamp(6px,.8vw,10px);margin-top:clamp(14px,2vh,22px)}
+.pill{display:inline-flex;align-items:center;background:rgba(41,151,255,.1);border:1px solid rgba(41,151,255,.25);border-radius:999px;padding:clamp(5px,.6vh,8px) clamp(12px,1.2vw,16px);font-size:clamp(12px,1.1vw,15px);color:#6cb4f5}
+.pill.green{background:rgba(48,209,88,.1);border-color:rgba(48,209,88,.25);color:#86efac}
+.pill.orange{background:rgba(255,159,10,.1);border-color:rgba(255,159,10,.25);color:#fcd34d}
+
+/* ── Cover badge ───────────────────────────────── */
+.cover-badge{display:inline-block;background:rgba(41,151,255,.12);border:1px solid rgba(41,151,255,.28);border-radius:999px;padding:clamp(5px,.7vh,8px) clamp(14px,1.4vw,18px);font-size:clamp(12px,1.1vw,14px);font-weight:500;color:#6cb4f5;margin-bottom:clamp(16px,2.5vh,26px)}
+
+/* ── List ──────────────────────────────────────── */
+ul.clean{list-style:none;padding:0;margin:clamp(8px,1vh,12px) 0 0}
+ul.clean li{font-size:clamp(13px,1.2vw,16px);color:#86868b;padding:clamp(5px,.7vh,8px) 0;border-bottom:1px solid rgba(255,255,255,.055);display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"—";color:#3d3d3f;flex-shrink:0;margin-top:1px}
+
+/* ── Big icon ──────────────────────────────────── */
+.big-icon{font-size:clamp(32px,3.5vw,48px);line-height:1;margin-bottom:clamp(8px,1vh,14px);display:block}
+
+/* ── Sentence list ─────────────────────────────── */
+.sentence-list{display:flex;flex-direction:column;gap:clamp(8px,1vh,12px);margin-top:clamp(16px,2.5vh,26px);max-width:1000px;width:100%}
+.sentence-item{padding:clamp(14px,1.6vh,20px) clamp(16px,1.8vw,24px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(10px,1vw,14px);font-size:clamp(14px,1.3vw,18px);color:#a1a1a6;line-height:1.5;display:flex;gap:14px}
+.sentence-item strong{color:#f5f5f7;flex-shrink:0}
+
+/* ── Matrix (2×2) ──────────────────────────────── */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,16px);margin-top:clamp(16px,2vh,26px);width:100%}
+.quadrant{border-radius:clamp(14px,1.5vw,20px);padding:clamp(16px,1.8vw,24px);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.quadrant.q-green{background:rgba(48,209,88,.07);border-color:rgba(48,209,88,.25)}
+.quadrant.q-blue{background:rgba(41,151,255,.07);border-color:rgba(41,151,255,.25)}
+.quadrant.q-orange{background:rgba(255,159,10,.07);border-color:rgba(255,159,10,.25)}
+.quadrant.q-red{background:rgba(255,69,58,.07);border-color:rgba(255,69,58,.25)}
+.quadrant h3{font-size:clamp(14px,1.3vw,18px)}
+.quadrant p{font-size:clamp(12px,1.1vw,15px);color:#86868b;line-height:1.5;margin-top:6px}
+
+/* ── Nav chrome ────────────────────────────────── */
+.toolbar{position:fixed;top:18px;right:20px;z-index:30;display:flex;gap:8px}
+.toolbar button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f5f5f7;border-radius:999px;padding:7px 13px;font-size:12px;cursor:pointer;font-family:inherit;backdrop-filter:blur(20px);transition:background .2s}
+.toolbar button:hover{background:rgba(41,151,255,.18)}
+.footer-bar{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(28px,7vw,110px);z-index:10;pointer-events:none}
+.footer-label{font-size:11px;color:#3d3d3f;letter-spacing:.03em}
+.pg-num{font-size:11px;color:#3d3d3f}
+.progress-line{position:fixed;bottom:0;left:0;height:1.5px;background:linear-gradient(90deg,#2997ff,#bf5af2,#30d158);transition:width .3s ease;z-index:30}
+
+/* ── Responsive ────────────────────────────────── */
+@media(max-width:960px){
+  .c3,.c4,.c5{grid-template-columns:repeat(2,1fr)}
+  .split,.split.wide,.split.narrow{grid-template-columns:1fr}
+  .matrix{grid-template-columns:1fr}
+  .flow{flex-wrap:wrap}
+  .flow-step{min-width:clamp(100px,40%,200px)}
+}
+@media(max-width:600px){
+  .c2,.c3,.c4,.c5{grid-template-columns:1fr}
+  .toolbar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="prevSlide()">← 上一页</button>
+  <button onclick="nextSlide()">下一页 →</button>
+  <button onclick="toggleFS()">全屏</button>
+  <button onclick="dlHTML()">下载</button>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ① 封面 -->
+<section class="slide bg-cover center active">
+  <div class="cover-badge">高管 AI 培训课程 · 第三 & 四课</div>
+  <h1>AI 对产业与商业模式的影响<br/><span class="grad">企业 AI 应用场景与案例</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(14px,2vh,24px) auto 0;max-width:760px">从"认知理解"走向"业务判断"，建立行业影响判断与场景优先级框架</p>
+  <div class="pills" style="justify-content:center;margin-top:clamp(16px,2.5vh,28px)">
+    <span class="pill">产业影响</span>
+    <span class="pill">商业模式</span>
+    <span class="pill">价值链重构</span>
+    <span class="pill">场景落地</span>
+  </div>
+</section>
+
+<!-- ② 总体设计 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">总体设计</div>
+  <h2>从 <span class="blue">"AI 是什么"</span> 走向 <span class="blue">"企业如何判断与行动"</span></h2>
+  <div class="cards c2">
+    <div class="card blue-c">
+      <div class="num">03</div>
+      <h3>AI 对产业与商业模式的影响</h3>
+      <p>建立产业视角与竞争判断，看清 AI 如何重构价值链、客户体验和行业门槛。</p>
+    </div>
+    <div class="card purple-c">
+      <div class="num">04</div>
+      <h3>企业 AI 应用场景与案例</h3>
+      <p>建立场景筛选与落地思维，识别本企业优先落地的 AI 场景。</p>
+    </div>
+  </div>
+  <div class="note">这两节课的核心不是做趋势展示，而是帮助高管形成判断能力：哪些变化是战略级的，哪些场景值得优先投入。</div>
+</section>
+
+<!-- ③ 逻辑关系 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">两节课的逻辑关系</div>
+  <h2>先看行业怎么变，<span class="blue">再看企业从哪里开始</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>课程</th><th>解决的问题</th><th>核心逻辑</th></tr></thead>
+    <tbody>
+      <tr><td>第三课</td><td>AI 会如何改变竞争格局？</td><td>从产业、价值链、客户体验、组织能力和行业门槛看 AI 的结构性影响。</td></tr>
+      <tr><td>第四课</td><td>企业到底从哪里开始用 AI？</td><td>从高频、高价值、知识密集、流程清晰、风险可控的场景切入。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ④ 课程提醒 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eyebrow-blue">课程提醒</div>
+  <h2>避免讲成 "AI 趋势报告"，<br/>也避免讲成 <span class="red">"工具展示课"</span></h2>
+  <div class="statement blue-s" style="margin-top:clamp(20px,3vh,32px)">
+    <p class="big-quote" style="text-align:center">真正重要的是让高管判断：<br/><span class="grad">哪些变化是战略级的，哪些场景是值得优先投入的。</span></p>
+  </div>
+</section>
+
+<!-- ── 第三课 分隔 ── -->
+<section class="slide bg-cover center">
+  <div class="cover-badge">第三课</div>
+  <h1>AI 对产业与商业模式的<span class="grad">影响</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(16px,2.5vh,26px) auto 0;max-width:700px">课程主题：AI 会如何改变竞争格局？</p>
+  <div class="statement blue-s" style="margin-top:clamp(18px,2.5vh,28px)">
+    <p class="big-quote" style="text-align:center;font-size:clamp(18px,2.2vw,32px)">AI 带来的真正变化不是单点提效，<br/>而是重构企业价值链、客户体验、组织能力和行业门槛。</p>
+  </div>
+</section>
+
+<!-- ⑥ 第三课目标 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">第三课目标</div>
+  <h2>本课结束后，高管应形成<span class="blue">四个判断</span></h2>
+  <div class="cards c4">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>判断行业冲击方向</h3>
+      <p>看清 AI 会先改变研发、营销、销售、服务、运营还是供应链哪个环节。</p>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>理解价值链重构</h3>
+      <p>不再只把 AI 看成办公提效工具，而是理解其对端到端流程的影响。</p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>理解客户体验变化</h3>
+      <p>客户会越来越期待更快、更准、更个性化、更主动的服务。</p>
+    </div>
+    <div class="card">
+      <div class="num">04</div>
+      <h3>识别竞争优势来源</h3>
+      <p>未来竞争更依赖数据资产、模型应用能力、流程智能化和组织学习速度。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ AI 是竞争变量 -->
+<section class="slide bg-blue center">
+  <div class="eyebrow eyebrow-blue">开场</div>
+  <h2>AI 不是效率工具，<br/>而是<span class="grad">竞争变量</span></h2>
+  <div class="statement blue-s" style="margin-top:clamp(20px,3vh,32px)">
+    <p class="big-quote" style="text-align:center">企业不只是多了一个工具，<br/>而是可能面临新的产品形态、新的服务体验、<br/>新的成本结构和新的竞争对手。</p>
+  </div>
+</section>
+
+<!-- ⑧ 提效 → 竞争 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">战略问题</div>
+  <h2>高管需要从 <span class="silver">"提效问题"</span> 升级到 <span class="blue">"竞争问题"</span></h2>
+  <div class="cards c2">
+    <div class="card">
+      <h3 style="color:#6e6e73">很多企业一开始会问</h3>
+      <ul class="clean">
+        <li>AI 能不能帮我们少招几个人？</li>
+        <li>AI 能不能帮员工写材料快一点？</li>
+        <li>AI 能不能做一些自动化任务？</li>
+      </ul>
+    </div>
+    <div class="card blue-c">
+      <h3>真正更大的问题是</h3>
+      <ul class="clean">
+        <li>AI 会不会改变客户选择我们的理由？</li>
+        <li>AI 会不会改变行业的成本结构？</li>
+        <li>AI 会不会让新竞争者更快进入市场？</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ 三层影响 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">三层影响</div>
+  <h2>AI 对企业的影响有<span class="blue">三个层次</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>个人效率层</h3>
+      <p>员工写作、总结、分析更快。</p>
+    </div>
+    <div class="card blue-c">
+      <div class="num">02</div>
+      <h3>流程重构层</h3>
+      <p>销售、客服、研发、运营流程被重新设计。</p>
+    </div>
+    <div class="card purple-c">
+      <div class="num">03</div>
+      <h3>商业模式层</h3>
+      <p>产品、服务、定价、交付方式发生变化。</p>
+    </div>
+  </div>
+  <div class="note">AI 的第一层价值是提效，第二层价值是重构流程，第三层价值是改变竞争规则。</div>
+</section>
+
+<!-- ⑩ 六个变量 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">高管关注点</div>
+  <h2>高管应关注的不是单个工具，<br/>而是<span class="blue">六个变量</span></h2>
+  <div class="cards c3">
+    <div class="card"><h3>成本结构</h3><p>哪些成本可能被 AI 重写？</p></div>
+    <div class="card"><h3>客户体验</h3><p>客户期待是否被重新拉高？</p></div>
+    <div class="card"><h3>交付速度</h3><p>方案、产品、服务能否更快交付？</p></div>
+    <div class="card warn-c"><h3>行业门槛</h3><p>进入门槛降低，还是新能力门槛升高？</p></div>
+    <div class="card warn-c"><h3>组织能力</h3><p>员工是否具备人机协同能力？</p></div>
+    <div class="card danger-c"><h3>竞争对手</h3><p>对手是否正在用 AI 改变打法？</p></div>
+  </div>
+</section>
+
+<!-- ⑪ 三类环节 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">价值链重构</div>
+  <h2>AI 会优先进入<span class="blue">三类环节</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <span class="big-icon">📚</span>
+      <h3>信息密度高</h3>
+      <p>存在大量文档、数据、知识、沟通记录，需要快速处理和提炼。</p>
+    </div>
+    <div class="card">
+      <span class="big-icon">🔁</span>
+      <h3>重复频率高</h3>
+      <p>每天都在发生，人工耗时明显，适合 AI 承担初步处理。</p>
+    </div>
+    <div class="card">
+      <span class="big-icon">🧭</span>
+      <h3>判断规则相对清晰</h3>
+      <p>有一定经验规律，可以被总结、辅助、复用和规模化推广。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑫ 价值链地图 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">价值链地图</div>
+  <h2>企业价值链中的 <span class="blue">AI 切入点</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>价值链环节</th><th>AI 可切入点</th><th>主要价值</th></tr></thead>
+    <tbody>
+      <tr><td>战略与市场</td><td>行业研究、竞品分析、趋势摘要</td><td>提升信息处理速度</td></tr>
+      <tr><td>产品研发</td><td>需求分析、原型设计、代码辅助、测试用例</td><td>缩短研发周期</td></tr>
+      <tr><td>营销</td><td>内容生成、用户洞察、广告创意、投放复盘</td><td>降低内容成本，提高转化</td></tr>
+      <tr><td>销售</td><td>客户画像、拜访准备、话术建议、商机评分</td><td>提高销售效率和成交率</td></tr>
+      <tr><td>客服</td><td>智能问答、工单分类、投诉分析、质检</td><td>降低服务成本，提升响应速度</td></tr>
+      <tr><td>运营</td><td>流程自动化、异常预警、报表解读</td><td>提升运营效率</td></tr>
+      <tr><td>供应链</td><td>需求预测、库存优化、供应商评估</td><td>降低库存和波动风险</td></tr>
+      <tr><td>财务 / 法务</td><td>报表解读、合同初审、异常识别</td><td>提升分析和风控能力</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ⑬ 智能层 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eyebrow-blue">关键理解</div>
+  <h2>AI 会从点状工具，逐步变成<br/><span class="grad">企业价值链的智能层</span></h2>
+  <div class="statement blue-s" style="margin-top:clamp(18px,2.5vh,28px)">
+    <p class="big-quote" style="text-align:center">它不是只出现在某个部门，<br/>而是嵌入信息处理、客户响应、流程协同和经营决策。</p>
+  </div>
+</section>
+
+<!-- ⑭ 三层重构 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">重构层次</div>
+  <h2>价值链重构的<span class="blue">三个层次</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>任务提效</h3>
+      <p style="margin-bottom:10px">AI 帮员工更快完成某个任务。</p>
+      <ul class="clean">
+        <li>写客户邮件</li><li>总结会议纪要</li><li>提炼报告要点</li><li>生成培训大纲</li>
+      </ul>
+    </div>
+    <div class="card blue-c">
+      <div class="num">02</div>
+      <h3>岗位增强</h3>
+      <p style="margin-bottom:10px">AI 改变一个岗位的工作方式。</p>
+      <ul class="clean">
+        <li>销售基于客户画像跟进</li><li>客服处理复杂问题</li><li>HR 聚焦人才判断和组织匹配</li>
+      </ul>
+    </div>
+    <div class="card purple-c">
+      <div class="num">03</div>
+      <h3>流程重构</h3>
+      <p style="margin-bottom:10px">AI 改变端到端业务流程。</p>
+      <ul class="clean">
+        <li>识别意图</li><li>调取数据</li><li>生成方案</li><li>形成跟进任务</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑮ 端到端示例 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">端到端示例</div>
+  <h2>客户咨询流程如何被 AI <span class="blue">重构</span></h2>
+  <div class="flow-row">
+    <div class="flow">
+      <div class="flow-step"><div class="flow-title">客户咨询</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">AI 自动识别意图</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">调取客户历史记录</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">生成推荐方案</div></div>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-title">人工确认关键承诺</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">自动形成跟进任务</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">持续追踪客户反馈</div></div>
+    </div>
+  </div>
+  <div class="note">真正的 AI 转型，不是让每个员工多用一个工具，而是重新设计"人、AI、流程、数据、责任"之间的关系。</div>
+</section>
+
+<!-- ⑯ 客户体验 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">客户体验</div>
+  <h2>AI 如何<span class="blue">重塑客户体验</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>变化方向</th><th>过去的客户体验</th><th>AI 时代的客户体验</th></tr></thead>
+    <tbody>
+      <tr><td>响应速度</td><td>等人工回复、等客服排队</td><td><span class="green">实时响应、即时反馈</span></td></tr>
+      <tr><td>服务内容</td><td>标准化话术和固定方案</td><td><span class="green">个性化推荐和定制化解释</span></td></tr>
+      <tr><td>服务方式</td><td>客户主动咨询</td><td><span class="green">企业主动提醒、主动服务</span></td></tr>
+      <tr><td>服务连续性</td><td>每次沟通重新开始</td><td><span class="green">记住客户历史、持续理解需求</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ⑰ 智能导购案例 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">案例方向一</div>
+  <h2>智能导购：降低选择成本，<span class="green">提高转化率</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <h3 style="color:#6e6e73">过去</h3>
+      <ul class="clean"><li>客户自己搜索产品</li><li>看参数、看评价</li><li>问客服，等待回复</li></ul>
+    </div>
+    <div class="card blue-c">
+      <h3>AI 改造后</h3>
+      <ul class="clean"><li>AI 理解客户需求</li><li>对比产品差异</li><li>推荐适合方案</li><li>解释为什么适合</li><li>引导下单或转人工顾问</li></ul>
+    </div>
+    <div class="card green-c">
+      <h3>价值</h3>
+      <ul class="clean"><li>降低选择成本</li><li>提高转化率</li><li>提升客户满意度</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑱ 智能客服案例 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">案例方向二</div>
+  <h2>智能客服：从<span class="silver">回答问题</span>到<span class="blue">发现问题</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <h3 style="color:#6e6e73">过去</h3>
+      <ul class="clean"><li>客户等待人工</li><li>重复描述问题</li><li>客服手动查知识库</li></ul>
+    </div>
+    <div class="card blue-c">
+      <h3>AI 改造后</h3>
+      <ul class="clean"><li>AI 自动识别问题</li><li>基于知识库回答</li><li>判断是否升级人工</li><li>自动生成工单</li><li>汇总投诉热点</li></ul>
+    </div>
+    <div class="card green-c">
+      <h3>价值</h3>
+      <ul class="clean"><li>降低客服成本</li><li>提升响应速度</li><li>发现产品和服务问题</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑲ B2B 客户经营案例 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">案例方向三</div>
+  <h2>B2B 客户经营：<span class="blue">让组织沉淀客户知识</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <h3 style="color:#6e6e73">过去</h3>
+      <ul class="clean"><li>销售靠个人经验维护客户</li><li>客户资料分散</li><li>拜访记录不完整</li></ul>
+    </div>
+    <div class="card blue-c">
+      <h3>AI 改造后</h3>
+      <ul class="clean"><li>AI 整理客户画像</li><li>分析客户采购变化</li><li>提醒潜在流失风险</li><li>生成拜访建议</li><li>推荐交叉销售机会</li></ul>
+    </div>
+    <div class="card green-c">
+      <h3>价值</h3>
+      <ul class="clean"><li>提升大客户经营质量</li><li>降低对单个销售经验的依赖</li><li>让组织沉淀客户知识</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑳ 客户预期变化 -->
+<section class="slide bg-green center">
+  <div class="eyebrow eyebrow-blue">客户预期变化</div>
+  <h2>当行业里有企业用 AI 拉高体验，<br/>传统服务速度就会显得<span class="red">越来越慢</span></h2>
+  <div class="pills" style="justify-content:center;margin-top:clamp(20px,3vh,32px)">
+    <span class="pill green">更快的反馈</span>
+    <span class="pill green">更懂我的推荐</span>
+    <span class="pill green">更少重复沟通</span>
+    <span class="pill green">更主动的服务</span>
+    <span class="pill green">更一致的体验</span>
+  </div>
+</section>
+
+<!-- ㉑ 商业模式四类影响 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">商业模式</div>
+  <h2>AI 对商业模式的<span class="blue">四类影响</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>影响类型</th><th>含义</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td>产品智能化</td><td>原有产品加入智能交互与推荐能力</td><td>智能硬件、智能软件、智能设备</td></tr>
+      <tr><td>服务自动化</td><td>部分服务由 AI 自动完成或辅助完成</td><td>智能客服、智能投顾、智能培训助手</td></tr>
+      <tr><td>交付个性化</td><td>根据客户差异自动生成方案</td><td>个性化教育、个性化营销、个性化健康管理</td></tr>
+      <tr><td>决策数据化</td><td>用 AI 辅助经营和业务决策</td><td>智能风控、经营分析、需求预测</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉒ 双重影响 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">行业门槛</div>
+  <h2>AI 对行业门槛有<span class="blue">双重影响</span></h2>
+  <div class="cards c2">
+    <div class="card green-c">
+      <h3 class="green">一方面：降低某些门槛</h3>
+      <ul class="clean">
+        <li>小团队也能生成高质量内容</li>
+        <li>初创企业能更快开发产品原型</li>
+        <li>非专业人员也能做数据分析初稿</li>
+        <li>中小企业也能拥有类似"顾问助手"的能力</li>
+      </ul>
+    </div>
+    <div class="card warn-c">
+      <h3 class="orange">另一方面：抬高新的门槛</h3>
+      <ul class="clean">
+        <li>数据资产</li>
+        <li>场景深度</li>
+        <li>模型应用能力</li>
+        <li>组织学习速度</li>
+        <li>风险治理能力</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ㉓ 新的竞争门槛 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">新的竞争门槛</div>
+  <h2>长期领先依赖<span class="blue">更深的系统能力</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>新门槛</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>数据资产</td><td>企业是否有高质量、可治理、可使用的数据。</td></tr>
+      <tr><td>场景深度</td><td>是否理解行业真实业务流程和痛点。</td></tr>
+      <tr><td>模型应用能力</td><td>是否能把模型嵌入业务，而不是只用通用聊天工具。</td></tr>
+      <tr><td>组织学习速度</td><td>员工和管理层能否快速适应人机协同。</td></tr>
+      <tr><td>风险治理能力</td><td>是否能在合规、安全和责任可控前提下规模应用。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉔ 关键结论 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eyebrow-blue">关键结论</div>
+  <h2>AI 会降低 <span class="green">"工具使用门槛"</span>，<br/>但会抬高 <span class="grad">"系统性组织能力门槛"</span></h2>
+  <div class="statement blue-s" style="margin-top:clamp(18px,2.5vh,28px)">
+    <p class="big-quote" style="text-align:center">真正的差距，不在于谁先用了一个工具，<br/>而在于谁能把 AI 变成<span class="blue">组织能力</span>。</p>
+  </div>
+</section>
+
+<!-- ㉕ 行业判断五问 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">行业判断框架</div>
+  <h2>AI 行业冲击<span class="blue">五问</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>问题</th><th>判断目的</th></tr></thead>
+    <tbody>
+      <tr><td>我们行业中哪些环节最依赖知识、经验和沟通？</td><td>判断 AI 最先切入的位置</td></tr>
+      <tr><td>客户最不满意的体验是什么？</td><td>判断 AI 改善客户体验的机会</td></tr>
+      <tr><td>我们是否拥有可被 AI 利用的数据和知识资产？</td><td>判断企业 AI 基础</td></tr>
+      <tr><td>新竞争者是否可能用 AI 降低成本或提升体验？</td><td>判断竞争威胁</td></tr>
+      <tr><td>我们的组织是否具备快速试点和复制能力？</td><td>判断转型速度</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉖ 第三课收束 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eyebrow-blue">第三课收束</div>
+  <h2>AI 对产业的影响，<br/><span class="orange">不是平均发生的</span></h2>
+  <div class="statement orange-s" style="margin-top:clamp(16px,2.5vh,26px)">
+    <p class="big-quote" style="text-align:center">它会优先冲击那些<span class="orange">信息密集、知识密集、</span><br/><span class="orange">服务体验差异大、流程可数字化</span>的环节。</p>
+  </div>
+  <p class="lead" style="text-align:center;margin:clamp(14px,2vh,22px) auto 0">高管要做的，是提前识别本行业价值链中最容易被 AI 改写的位置。</p>
+</section>
+
+<!-- ── 第四课 分隔 ── -->
+<section class="slide bg-cover center">
+  <div class="cover-badge">第四课</div>
+  <h1>企业 AI 应用场景与<span class="grad">案例</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(14px,2vh,22px) auto 0;max-width:700px">课程主题：企业到底从哪里开始用 AI？</p>
+  <div class="statement blue-s" style="margin-top:clamp(16px,2.5vh,26px)">
+    <p class="big-quote" style="text-align:center;font-size:clamp(16px,2vw,28px)">AI 落地应优先选择<span class="blue">高频、高价值、知识密集、流程清晰</span>的场景，<br/>而不是盲目追逐炫酷应用。</p>
+  </div>
+</section>
+
+<!-- ㉘ 第四课目标 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">第四课目标</div>
+  <h2>本课结束后，高管应掌握<span class="blue">四项能力</span></h2>
+  <div class="cards c4">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>识别高价值场景</h3>
+      <p>从业务痛点出发，而不是从工具功能出发。</p>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>掌握筛选标准</h3>
+      <p>用高频、高价值、知识密集、流程清晰、风险可控等标准筛选试点。</p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>理解部门案例</h3>
+      <p>看懂 AI 在销售、客服、营销、研发、管理等场景中的价值。</p>
+    </div>
+    <div class="card">
+      <div class="num">04</div>
+      <h3>形成优先级思路</h3>
+      <p>判断哪些场景先做、后做，哪些场景不适合贸然做。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ㉙ 常见误区 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">常见误区</div>
+  <h2>很多企业一上来<span class="red">问错了问题</span></h2>
+  <div class="cards c2">
+    <div class="card danger-c">
+      <h3 class="red">常见问题</h3>
+      <ul class="clean">
+        <li>哪个 AI 工具最好？</li>
+        <li>要不要私有化部署？</li>
+        <li>要不要训练自己的大模型？</li>
+        <li>员工是不是都要学提示词？</li>
+        <li>是否要马上做一个企业版 ChatGPT？</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>问题本身不一定错</h3>
+      <p style="margin-bottom:10px">但顺序错了。</p>
+      <p>企业落地 AI，不能先从工具和技术概念出发，而要先从业务痛点、流程场景和价值验证出发。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ㉚ 正确问题 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">正确问题</div>
+  <h2>企业更应该先问<span class="blue">这些问题</span></h2>
+  <div class="cards c2">
+    <div class="card">
+      <ul class="clean">
+        <li>我们最消耗人力的重复性知识工作在哪里？</li>
+        <li>哪些流程响应慢、质量不稳定？</li>
+        <li>哪些岗位依赖大量经验，但经验没有沉淀？</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="clean">
+        <li>哪些客户体验痛点可以被智能化改善？</li>
+        <li>哪些场景错误成本低、可以快速试点？</li>
+        <li>哪些数据和知识材料已经具备基础？</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">AI 落地不是先问"有什么工具"，而是先问"哪个业务问题值得被 AI 重新做一遍"。</div>
+</section>
+
+<!-- ㉛ 工具思维 → 场景思维 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">核心转变</div>
+  <h2>从 <span class="silver">"工具思维"</span> 转向 <span class="blue">"场景思维"</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>错误起点</th><th>正确起点</th></tr></thead>
+    <tbody>
+      <tr><td style="color:#ff453a">从工具出发</td><td><span class="green">从业务痛点出发</span></td></tr>
+      <tr><td style="color:#ff453a">从技术概念出发</td><td><span class="green">从流程场景出发</span></td></tr>
+      <tr><td style="color:#ff453a">从炫酷演示出发</td><td><span class="green">从可衡量价值出发</span></td></tr>
+      <tr><td style="color:#ff453a">从全面替代人出发</td><td><span class="green">从人机协同出发</span></td></tr>
+      <tr><td style="color:#ff453a">从一次性项目出发</td><td><span class="green">从持续迭代出发</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉜ 六大标准 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">筛选标准</div>
+  <h2>AI 高价值场景的<span class="blue">六大标准</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>筛选标准</th><th>含义</th><th>判断问题</th></tr></thead>
+    <tbody>
+      <tr><td>高频</td><td>经常发生，使用频次高</td><td>这个任务每天、每周是否大量发生？</td></tr>
+      <tr><td>高价值</td><td>对效率、成本、收入或体验影响大</td><td>做好后是否能明显创造价值？</td></tr>
+      <tr><td>知识密集</td><td>依赖文档、经验、规则、语言和判断</td><td>是否涉及大量文字、资料、经验？</td></tr>
+      <tr><td>流程清晰</td><td>输入、处理、输出相对明确</td><td>是否能描述标准流程？</td></tr>
+      <tr><td>数据可得</td><td>有可用资料、知识库、历史记录</td><td>AI 是否有足够上下文？</td></tr>
+      <tr><td>风险可控</td><td>错误成本低或可人工复核</td><td>出错是否可发现、可纠正？</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉝ 不建议优先做 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">不建议优先做</div>
+  <h2>这些场景<span class="red">不适合一开始贸然推进</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>场景类型</th><th>不建议原因</th></tr></thead>
+    <tbody>
+      <tr><td>责任极高的最终决策</td><td>错误成本高，责任难界定。</td></tr>
+      <tr><td>流程尚未标准化的业务</td><td>AI 难以稳定复制混乱流程。</td></tr>
+      <tr><td>数据严重缺失或质量很差</td><td>AI 没有可靠上下文。</td></tr>
+      <tr><td>需要大量线下感知和复杂操作的任务</td><td>当前通用 AI 不一定适合。</td></tr>
+      <tr><td>涉及敏感合规且无审核机制的任务</td><td>安全和合规风险高。</td></tr>
+      <tr><td>只为展示炫技的项目</td><td>容易变成样板工程，难以产生业务价值。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉞ 场景筛选口诀 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eyebrow-blue">场景筛选口诀</div>
+  <h2>高频优先，高痛点优先</h2>
+  <div class="statement green-s" style="margin-top:clamp(20px,3vh,32px)">
+    <p class="big-quote" style="text-align:center"><span class="grad-green">资料充分优先，风险可控优先；<br/>流程清楚优先，能被复核优先。</span></p>
+  </div>
+</section>
+
+<!-- ㉟ 场景地图 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">场景地图</div>
+  <h2>企业 AI <span class="blue">场景总览</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>部门 / 环节</th><th>典型 AI 场景</th><th>价值体现</th><th>优先级</th></tr></thead>
+    <tbody>
+      <tr><td>高管办公</td><td>会议纪要、报告摘要、发言稿、经营分析初稿</td><td>节省信息处理时间</td><td><span class="green">高</span></td></tr>
+      <tr><td>市场营销</td><td>文案生成、活动策划、用户洞察、竞品分析</td><td>降低内容成本，提高效率</td><td><span class="green">高</span></td></tr>
+      <tr><td>销售</td><td>客户画像、拜访提纲、话术建议、商机评分</td><td>提升跟进质量和成交率</td><td><span class="green">高</span></td></tr>
+      <tr><td>客服</td><td>智能问答、工单分类、质检、投诉分析</td><td>降本增效，提升响应速度</td><td><span class="green">高</span></td></tr>
+      <tr><td>人力资源</td><td>招聘筛选、培训内容、员工问答、绩效材料</td><td>提升 HR 服务效率</td><td><span class="orange">中高</span></td></tr>
+      <tr><td>法务合规</td><td>合同初审、条款比对、制度问答、合规提示</td><td>提升风险识别效率</td><td><span class="orange">中高</span></td></tr>
+      <tr><td>研发产品</td><td>需求分析、代码辅助、测试用例、产品文档</td><td>缩短研发周期</td><td><span class="orange">中高</span></td></tr>
+      <tr><td>财务 / 供应链</td><td>报表解释、预算分析、需求预测、库存分析</td><td>提升分析效率和风控能力</td><td><span class="silver">中</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㊱ 不用从训练大模型开始 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eyebrow-blue">落地起点</div>
+  <h2>大多数企业不需要从<br/><span class="red">"训练大模型"</span>开始</h2>
+  <div class="statement blue-s" style="margin-top:clamp(18px,2.5vh,28px)">
+    <p class="big-quote" style="text-align:center">更现实的路径是：<br/>先从<span class="blue">部门级、高频、可复核</span>的场景开始。</p>
+  </div>
+</section>
+
+<!-- ㊲ 三层推进 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">落地难度分层</div>
+  <h2>企业 AI 应用可以<span class="blue">分三层推进</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>个人效率型场景</h3>
+      <ul class="clean" style="margin-bottom:10px">
+        <li>写邮件、写报告</li><li>做总结、做翻译</li><li>做会议纪要</li><li>生成培训材料</li>
+      </ul>
+      <p>见效快、成本低、风险相对可控。</p>
+    </div>
+    <div class="card blue-c">
+      <div class="num">02</div>
+      <h3>部门协同型场景</h3>
+      <ul class="clean" style="margin-bottom:10px">
+        <li>销售助手</li><li>客服知识库</li><li>HR 员工问答</li><li>法务合同初审</li><li>市场内容工厂</li>
+      </ul>
+      <p>需要部门负责人参与、知识沉淀和流程梳理。</p>
+    </div>
+    <div class="card purple-c">
+      <div class="num">03</div>
+      <h3>业务流程型场景</h3>
+      <ul class="clean" style="margin-bottom:10px">
+        <li>客户咨询到销售跟进智能化</li><li>用户反馈到产品需求自动分析</li><li>合同起草到审批流转智能辅助</li>
+      </ul>
+      <p>战略价值更高，落地难度更大。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ㊳ 不能止步于个人效率 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eyebrow-blue">管理启示</div>
+  <h2>AI 应用可以从个人效率开始，<br/>但不能<span class="orange">止步于个人效率</span></h2>
+  <div class="statement blue-s" style="margin-top:clamp(18px,2.5vh,28px)">
+    <p class="big-quote" style="text-align:center">真正的企业级价值，<br/>来自<span class="blue">部门流程和跨部门流程</span>的智能化。</p>
+  </div>
+</section>
+
+<!-- ㊴ 销售助手案例 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">案例一</div>
+  <h2>销售助手：让<span class="silver">普通销售</span>更接近<span class="green">优秀销售</span></h2>
+  <div class="cards c2">
+    <div class="card danger-c">
+      <h3>原有痛点</h3>
+      <ul class="clean">
+        <li>销售拜访前准备不充分</li>
+        <li>客户资料分散在多处</li>
+        <li>销售话术依赖个人经验</li>
+        <li>客户跟进记录不完整</li>
+        <li>新销售成长周期长</li>
+        <li>优秀销售经验难以沉淀</li>
+      </ul>
+    </div>
+    <div class="card green-c">
+      <h3>价值体现</h3>
+      <ul class="clean">
+        <li>提高拜访准备质量</li>
+        <li>缩短新销售成长周期</li>
+        <li>提升客户跟进一致性</li>
+        <li>沉淀优秀销售经验</li>
+        <li>提高商机转化率</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">销售 AI 的价值不是替代销售，而是让普通销售更接近优秀销售的工作方式。</div>
+</section>
+
+<!-- ㊵ 销售助手流程 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">销售助手流程</div>
+  <h2>AI 如何嵌入<span class="blue">销售工作流</span></h2>
+  <div class="flow-row">
+    <div class="flow">
+      <div class="flow-step"><div class="flow-title">客户资料汇总</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">AI 生成客户画像</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">AI 生成拜访提纲</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">销售进行客户沟通</div></div>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-title">AI 生成纪要和行动项</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">AI 推荐下一步动作</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">CRM 自动更新关键信息</div></div>
+    </div>
+  </div>
+  <div class="note warn">风险控制：AI 只能给建议，不能自动承诺价格、交付、合同条款；对外发送内容需人工审核。</div>
+</section>
+
+<!-- ㊶ 智能客服案例 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">案例二</div>
+  <h2>智能客服与知识库：让服务<span class="blue">更准确、更一致</span></h2>
+  <div class="cards c2">
+    <div class="card danger-c">
+      <h3>原有痛点</h3>
+      <ul class="clean">
+        <li>重复问题占用大量人工</li>
+        <li>客服回答口径不统一</li>
+        <li>新客服培训周期长</li>
+        <li>知识库更新慢、查询难</li>
+        <li>投诉热点不能及时反馈</li>
+      </ul>
+    </div>
+    <div class="card green-c">
+      <h3>价值体现</h3>
+      <ul class="clean">
+        <li>降低重复咨询成本</li>
+        <li>提升响应速度</li>
+        <li>提高服务一致性</li>
+        <li>缩短新客服培训时间</li>
+        <li>反向推动产品和流程改进</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">客服 AI 的核心不是让机器人"装成人"，而是让客户更快得到准确、一致、可追踪的服务。</div>
+</section>
+
+<!-- ㊷ 客服知识库流程 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">客服知识库流程</div>
+  <h2>AI 如何嵌入<span class="blue">客服工作流</span></h2>
+  <div class="flow-row">
+    <div class="flow">
+      <div class="flow-step"><div class="flow-title">客户提问</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">AI 识别问题类型</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">调用企业知识库</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">生成标准化回答</div></div>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-title">复杂问题转人工</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">自动生成工单标签</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-title">汇总问题趋势和投诉热点</div></div>
+    </div>
+  </div>
+  <div class="note warn">风险控制：高风险问题必须转人工；AI 回答必须基于企业知识库；定期抽检回答准确率。</div>
+</section>
+
+<!-- ㊸ 营销内容工厂案例 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">案例三</div>
+  <h2>市场营销内容工厂：提高<span class="blue">创意测试与迭代速度</span></h2>
+  <div class="cards c2">
+    <div class="card danger-c">
+      <h3>原有痛点</h3>
+      <ul class="clean">
+        <li>内容生产压力大</li>
+        <li>创意产出不稳定</li>
+        <li>同一主题需适配多个渠道</li>
+        <li>活动复盘耗时</li>
+        <li>用户洞察依赖人工分析</li>
+      </ul>
+    </div>
+    <div class="card green-c">
+      <h3>价值体现</h3>
+      <ul class="clean">
+        <li>降低内容生产成本</li>
+        <li>提高创意测试速度</li>
+        <li>支持多渠道内容适配</li>
+        <li>加快活动复盘</li>
+        <li>提升营销响应速度</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">营销 AI 的价值不是一次生成完美文案，而是让内容创意、测试和迭代速度大幅提升。</div>
+</section>
+
+<!-- ㊹ 课程总结 -->
+<section class="slide bg-cover">
+  <div class="eyebrow eyebrow-blue">关键收束</div>
+  <h2>高管判断 AI 落地的<span class="blue">五句话</span></h2>
+  <div class="sentence-list">
+    <div class="sentence-item"><strong>1.</strong> AI 不是点状工具，而是企业价值链的智能层。</div>
+    <div class="sentence-item"><strong>2.</strong> 竞争的真正差距，在于谁能把 AI 变成组织能力。</div>
+    <div class="sentence-item"><strong>3.</strong> 落地要从高频、高价值、知识密集、流程清晰的场景开始。</div>
+    <div class="sentence-item"><strong>4.</strong> 从个人效率起步，但终点是部门流程和跨部门流程的智能化。</div>
+    <div class="sentence-item"><strong>5.</strong> 人机协同的核心是：AI 生成初稿，人负责判断和责任。</div>
+  </div>
+</section>
+
+</main>
+
+<div class="footer-bar">
+  <div class="footer-label">AI 对产业与商业模式的影响｜企业 AI 应用场景与案例</div>
+  <div class="pg-num" id="pgNum">1 / 46</div>
+</div>
+<div class="progress-line" id="bar"></div>
+
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const pgNum=document.getElementById('pgNum');
+const bar=document.getElementById('bar');
+let cur=0;
+function show(i){
+  if(i<0)i=0;if(i>=slides.length)i=slides.length-1;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  pgNum.textContent=`${cur+1} / ${slides.length}`;
+  bar.style.width=`${((cur+1)/slides.length)*100}%`;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function nextSlide(){show(cur+1)}
+function prevSlide(){show(cur-1)}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+function dlHTML(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+  a.download='第三四课-AI产业影响与落地场景-Apple风格.html';a.click();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextSlide()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide()}
+  if(e.key==='Home'){e.preventDefault();show(0)}
+  if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+  if(e.key.toLowerCase()==='f')toggleFS();
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('.toolbar'))return;
+  e.clientX>window.innerWidth*.6?nextSlide():e.clientX<window.innerWidth*.22?prevSlide():null;
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].screenX;if(Math.abs(d)>50)d>0?nextSlide():prevSlide()},{passive:true});
+const h=parseInt(location.hash.replace('#',''));
+if(!isNaN(h))show(h-1);
+</script>
+</body>
+</html>
