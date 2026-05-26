@@ -72,6 +72,16 @@ __pycache__/
 # 例外:README.md 描述本目录用途,应进 git 让团队看见
 !**/_live/README.md
 
+# --- Feishu polling-bot 收件箱(daemon 每次飞书发图就 append,本机自动产物) ---
+# 未来其他成员若也跑 polling-bot,扩成 glob:20_Members/*/Drafts/_feishu-inbox.md
+20_Members/marx/Drafts/_feishu-inbox.md
+
+# --- Feishu polling-bot 下载的图(本机自动产物,跟 inbox 一起不进 git) ---
+20_Members/marx/attachments/feishu-*.webp
+20_Members/marx/attachments/feishu-*.jpg
+20_Members/marx/attachments/feishu-*.png
+20_Members/marx/attachments/feishu-*.gif
+
 # --- 凭据 / 密钥(2026-05-24 加强) ---
 # 详细治理见 [[平台-档-2026-SEC 敏感内容治理]]
 *.pem
