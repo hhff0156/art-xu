@@ -65,6 +65,13 @@ __pycache__/
 *.pyc
 *.pyo
 
+# --- agent 实时过程笔记(zara-style 流式写盘,完成后才归档进 git) ---
+# 详见 [[20_Members/marx/Drafts/vault-适配zara设计-改造提案-20260526]] §1.1
+# 完成的 *.session.md 由 agent 归档到 logs/ 或 Drafts/ 主目录,那时进 git
+**/_live/
+# 例外:README.md 描述本目录用途,应进 git 让团队看见
+!**/_live/README.md
+
 # --- 凭据 / 密钥(2026-05-24 加强) ---
 # 详细治理见 [[平台-档-2026-SEC 敏感内容治理]]
 *.pem
