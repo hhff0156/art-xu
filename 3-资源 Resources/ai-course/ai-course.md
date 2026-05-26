@@ -43,5 +43,5 @@ aliases: [AI 课程, courseware-all]
 | 30 | [[lesson30.html]] | 创始人行动手册 · The Founder's Playbook |
 | 31 | [[lesson31.html]] | AI 关键人物图谱 · 时间线 × 人物线 × 爱恨情仇 |
 | 32 | [[lesson32.html]] | AI builder 谈未来工作形态-对话框还是 agent 编队 |
-| 33 | [[lesson33.html]] | PARA 结构解读 · 团队沟通版 |
-| 34 | [[lesson34.html]] | PARA 结构解读 · 团队沟通版 |
+| 33 | [[lesson33.html]] | PARA 结构解读 · 团队沟通版 · 精简版（三步决策法 + 团队三坑） |
+| 34 | [[lesson34.html]] | PARA 结构解读 · 团队沟通版 · 详细版（PARA 四节展开 + 常见错误） |
