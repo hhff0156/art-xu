@@ -4,8 +4,8 @@
   "title": "分析RUNBOOK-agent-behind-proxy文档助力openclaw配置",
   "titleGenerationStatus": "success",
   "createdAt": 1779765211021,
-  "updatedAt": 1779765405633,
-  "lastResponseAt": 1779765405633,
+  "updatedAt": 1779765800525,
+  "lastResponseAt": 1779765754791,
   "sessionId": "2c46b507-a134-40cc-8011-40633a901a4b",
   "providerState": {
     "providerSessionId": "2c46b507-a134-40cc-8011-40633a901a4b"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 16346,
-    "cacheReadInputTokens": 37631,
+    "cacheCreationInputTokens": 15137,
+    "cacheReadInputTokens": 66595,
     "contextWindow": 1000000,
-    "contextTokens": 53978,
-    "percentage": 5,
+    "contextTokens": 81733,
+    "percentage": 8,
     "contextWindowIsAuthoritative": true
   }
 }

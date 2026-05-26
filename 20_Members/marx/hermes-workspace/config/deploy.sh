@@ -70,11 +70,13 @@ ok "SOUL.md 可读,$SOUL_SIZE bytes"
 # === Step 2: 装 Hermes gateway 为 launchd service ===
 info "Step 2: 装 Hermes gateway 为 launchd service"
 
+# 注意:hermes gateway status 的"未运行"输出含 "not running",所以不能用 grep "running"
+# 用更精确的判断:✗ = 没跑;✓ = 在跑
 GATEWAY_STATUS=$("$HERMES_BIN" gateway status 2>&1 || true)
-if echo "$GATEWAY_STATUS" | grep -qi "running\|active"; then
+if echo "$GATEWAY_STATUS" | grep -q "✓\|is running"; then
   ok "Hermes gateway 已经在跑,跳过安装"
-elif echo "$GATEWAY_STATUS" | grep -qi "installed.*not running\|stopped"; then
-  info "gateway 已装但没跑,启动..."
+elif launchctl list 2>/dev/null | grep -qi hermes; then
+  info "launchd 已注册但 gateway 没跑,启动..."
   "$HERMES_BIN" gateway start || fail "gateway start 失败"
   ok "gateway 已启动"
 else
@@ -89,7 +91,7 @@ sleep 2
 
 for i in $(seq 1 15); do
   STATUS=$("$HERMES_BIN" gateway status 2>&1 || true)
-  if echo "$STATUS" | grep -qiE "running|active|✓"; then
+  if echo "$STATUS" | grep -q "✓\|is running"; then
     ok "gateway 就绪 (${i}s)"
     break
   fi
