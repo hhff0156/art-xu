@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779800867112-te1kx7iux",
+  "providerId": "claude",
+  "title": "Obsidian AI工作流综合治理工具与方法论",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779800867112,
+  "updatedAt": 1779801985037,
+  "lastResponseAt": 1779801955460,
+  "sessionId": "9b04393c-5c4d-4a52-8e63-a3ff1c41a7cb",
+  "providerState": {
+    "providerSessionId": "9b04393c-5c4d-4a52-8e63-a3ff1c41a7cb"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 3304,
+    "cacheReadInputTokens": 145752,
+    "contextWindow": 1000000,
+    "contextTokens": 149057,
+    "percentage": 15,
+    "contextWindowIsAuthoritative": true
+  }
+}

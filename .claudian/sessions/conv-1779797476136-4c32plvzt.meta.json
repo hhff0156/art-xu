@@ -4,20 +4,20 @@
   "title": "飞书图片传输至Claudian工作流方案",
   "titleGenerationStatus": "success",
   "createdAt": 1779797476136,
-  "updatedAt": 1779800004317,
-  "lastResponseAt": 1779800004317,
+  "updatedAt": 1779804272898,
+  "lastResponseAt": 1779804033831,
   "sessionId": "a62a77f7-3bd0-40f0-bc18-16b6a7b1ea3b",
   "providerState": {
     "providerSessionId": "a62a77f7-3bd0-40f0-bc18-16b6a7b1ea3b"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 6,
-    "cacheCreationInputTokens": 527,
-    "cacheReadInputTokens": 123382,
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 3173,
+    "cacheReadInputTokens": 258734,
     "contextWindow": 1000000,
-    "contextTokens": 123915,
-    "percentage": 12,
+    "contextTokens": 261908,
+    "percentage": 26,
     "contextWindowIsAuthoritative": true
   }
 }

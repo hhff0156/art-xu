@@ -4,20 +4,20 @@
   "title": "Optimize Hermes AI learning loop and persistent...",
   "titleGenerationStatus": "success",
   "createdAt": 1779797405390,
-  "updatedAt": 1779799453136,
-  "lastResponseAt": 1779799453136,
+  "updatedAt": 1779802243941,
+  "lastResponseAt": 1779802230887,
   "sessionId": "7bd56668-4a5a-4079-9f93-852e3110a0f8",
   "providerState": {
     "providerSessionId": "7bd56668-4a5a-4079-9f93-852e3110a0f8"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 1,
-    "cacheCreationInputTokens": 3398,
-    "cacheReadInputTokens": 123998,
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 1975,
+    "cacheReadInputTokens": 243470,
     "contextWindow": 1000000,
-    "contextTokens": 127397,
-    "percentage": 13,
+    "contextTokens": 245451,
+    "percentage": 25,
     "contextWindowIsAuthoritative": true
   }
 }

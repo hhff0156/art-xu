@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779801562500-2pfs6wd6y",
+  "providerId": "claude",
+  "title": "探索openclaw与Hermes管理监控方案",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779801562501,
+  "updatedAt": 1779804267630,
+  "lastResponseAt": 1779804123772,
+  "sessionId": "f2607dbe-27aa-4ea0-826e-6c3b95133ad4",
+  "providerState": {
+    "providerSessionId": "f2607dbe-27aa-4ea0-826e-6c3b95133ad4"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2724,
+    "cacheReadInputTokens": 197965,
+    "contextWindow": 1000000,
+    "contextTokens": 200690,
+    "percentage": 20,
+    "contextWindowIsAuthoritative": true
+  }
+}

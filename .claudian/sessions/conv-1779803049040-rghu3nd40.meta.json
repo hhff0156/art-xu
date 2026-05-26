@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779803049040-rghu3nd40",
+  "providerId": "claude",
+  "title": "Explain Hermes Kanban multi-agent collaboration",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779803049041,
+  "updatedAt": 1779803674980,
+  "lastResponseAt": 1779803130044,
+  "sessionId": "8f55d13d-4cf0-4eab-b50d-55f3ff3bfc40",
+  "providerState": {
+    "providerSessionId": "8f55d13d-4cf0-4eab-b50d-55f3ff3bfc40"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 8233,
+    "cacheReadInputTokens": 50019,
+    "contextWindow": 1000000,
+    "contextTokens": 58253,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}
