@@ -1,0 +1,99 @@
+# Team-shared Claude Code Skills
+
+> 本目录的 skill 是**团队共享**的 —— 跟随 vault git 走，所有团队成员 clone vault 后 Claude Code 自动加载。
+>
+> 这些 skill 与每个成员各自 `~/.claude/skills/` 下的私人 skill **并存**，团队 skill 优先级由 Claude Code 框架决定（一般两者都能触发）。
+
+---
+
+## 当前清单
+
+| Skill | 来源 | License | 触发词 | 大小 |
+|---|---|---|---|---|
+| `mermaid-visualizer` | marx 自写 | MIT | "画图" / "流程图" / "mermaid" / "可视化" | 24K |
+| `obsidian-canvas-creator` | marx 自写 | MIT | "做个 canvas" / "mind map" / "思维导图" | 48K |
+| `excalidraw-diagram` | marx 自写 | MIT | "Excalidraw" / "画图" / "动画图" / "diagram" | 20K |
+| `obsidian-md-to-html` | marx 自写 | MIT | "导出为 HTML" / "转 html" / "可分享网页" / "可打印版" | 96K |
+| `obsidian-md-to-revealjs` | marx 自写 | MIT | "做成幻灯片" / "演示文稿" / "slide deck" / "投屏" | 40K |
+| `tutor` | marx 自写 | MIT | "quiz me" / "test me" / "let's study" / "/tutor" | 12K |
+| `tutor-setup` | marx 自写 | MIT | StudyVault 初始化（自动检测 CWD） | 40K |
+| `pm-gantt-chart` | 原已存在 | （见目录内 LICENSE 如有） | "横道图" / "甘特图" / "项目排期" / "拍摄日历" | — |
+
+---
+
+## 与 marx 工具栈的关系
+
+部分 skill 在 [[CLAUDE.md]] §5 "工具偏好" 里被钦点为团队唯一指定路径：
+
+- **任何"做 HTML"** → `obsidian-md-to-html`（阅读/打印）或 `obsidian-md-to-revealjs`（演示）
+- **任何文本→图** → `mermaid-visualizer` / `obsidian-canvas-creator` / `excalidraw-diagram` 按场景选
+
+请遵循 [[CLAUDE.md]] §5 的硬性约定（**不要直接手写 HTML**）。
+
+---
+
+## 不在本目录的 skill（团队成员可能想找）
+
+| Skill | 在哪 | 怎么拿 |
+|---|---|---|
+| Claude Code 内置（`init` / `review` / `run` / `verify` / `loop` / `schedule` / `code-review` / `security-review` 等） | host 本机 | 装 Claude Code 自带 |
+| Obsidian Claude 插件（`obsidian:*` 系列） | host 本机 | 装 Obsidian Claude 插件自带 |
+| `follow-builders`（AI builders digest） | github.com/zarazhangrui/follow-builders | 各自 `git clone` 拿最新 feed（vault 不入，避免体积污染 + feed 滞后） |
+| `scholar-skill`（学术研究） | host 本机（按需） | 各自从原仓库装；marx 自己标"建议跳过"，团队优先级低 |
+| 你自己写的 skill | 你的 `~/.claude/skills/` | 私人，不入 vault；想团队共享走本目录的 PR 流程（见下） |
+
+---
+
+## 改这个目录的规则（重要）
+
+按 [[CLAUDE.md]] §0 写权限规则：
+
+- ✅ **任何人读** —— 团队共享资产，所有成员都该看
+- ⚠️ **任何 AI 写要先确认** —— 包括 Claudian、OpenClaw 等；不允许 AI 自动改 / 加 / 删 skill
+- ✅ **想加新 skill / 改现有 skill**：先在自己的 `20_Members/{你}/Drafts/` 起草提案 → review → 由 marx 或具有 maintainer 权限的成员手动 Move
+
+为什么这么严：
+
+- skill 是 Claude Code 加载行为的一部分，错误或恶意 skill 会被所有团队成员的 AI 触发
+- 改 skill 比改普通笔记影响大得多
+
+---
+
+## skill 触发原理（给团队成员的简短科普）
+
+Claude Code 加载本目录所有 `<skill-name>/SKILL.md`，把 description 喂给模型。当用户消息匹配 description 的关键词时，模型主动调用 Skill 工具加载完整 SKILL.md。
+
+所以：
+
+- **不需要**手动启用 / 配置
+- **不会**因为团队 skill 多就拖慢响应（只有真用到才加载完整内容）
+- 想知道当前会话能调用哪些 skill：问 Claude "你现在有哪些 skill 可用"
+
+---
+
+## 添加新 skill 的最小可行 checklist（给未来贡献者）
+
+1. skill 目录至少含 `SKILL.md`（frontmatter 必须有 `name` + `description`）
+2. 加 `LICENSE` 文件（推荐 MIT，与本目录其他 skill 一致）
+3. 如有第三方代码：保留原 LICENSE + 标 source attribution
+4. 不含 secrets / token / 绝对路径 / 个人 cache（参考 [[20_Members/marx/Drafts/team-claude-skills-入选提案/00-提案]] §3 cleanup 命令）
+5. 在本 README 表格里加一行
+6. 起一个 `20_Members/{你}/Drafts/<skill-name>-入选提案.md` 解释为啥团队需要
+7. 走 review + Move 流程
+
+---
+
+## 关联
+
+- 入选历史：[[20_Members/marx/Drafts/team-claude-skills-入选提案/00-提案]]
+- 上游审计：[[20_Members/marx/Drafts/claude-code-skills-redistribute-清单-20260526]]
+- 团队治理：[[CLAUDE.md]] §0 / §2.1 / §5
+- 选用方法论：[[20_Members/marx/Drafts/agent-setup-templates/05-skills-选用方法论]]
+
+---
+
+## 变更记录
+
+| 日期 | 改动 | 操作人 |
+|---|---|---|
+| 2026-05-26 | 首次共享：7 个 marx 自写 MIT skill + 原已存在的 pm-gantt-chart | marx |

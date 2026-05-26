@@ -4,20 +4,20 @@
   "title": "Integrate Hermes using OpenClaw workflow",
   "titleGenerationStatus": "success",
   "createdAt": 1779764728737,
-  "updatedAt": 1779768659843,
-  "lastResponseAt": 1779768659843,
+  "updatedAt": 1779769860455,
+  "lastResponseAt": 1779769305416,
   "sessionId": "85b988a7-3b9c-47ac-8640-78900536d1cd",
   "providerState": {
     "providerSessionId": "85b988a7-3b9c-47ac-8640-78900536d1cd"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 6,
-    "cacheCreationInputTokens": 673,
-    "cacheReadInputTokens": 215419,
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1791,
+    "cacheReadInputTokens": 293043,
     "contextWindow": 1000000,
-    "contextTokens": 216098,
-    "percentage": 22,
+    "contextTokens": 294835,
+    "percentage": 29,
     "contextWindowIsAuthoritative": true
   }
 }

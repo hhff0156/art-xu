@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779769523615-zdklows7k",
+  "providerId": "claude",
+  "title": "解答Vault集成openclaw和Hermes的团队共享问题",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779769523616,
+  "updatedAt": 1779771761372,
+  "lastResponseAt": 1779771628618,
+  "sessionId": "c6be9775-a13c-4322-9f84-059359bf50d6",
+  "providerState": {
+    "providerSessionId": "c6be9775-a13c-4322-9f84-059359bf50d6"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1204,
+    "cacheReadInputTokens": 195052,
+    "contextWindow": 1000000,
+    "contextTokens": 196257,
+    "percentage": 20,
+    "contextWindowIsAuthoritative": true
+  }
+}
