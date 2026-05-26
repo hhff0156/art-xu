@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779799543468-qvlppde5j",
+  "providerId": "claude",
+  "title": "解释Git推送后是否记录变动历史",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779799543468,
+  "updatedAt": 1779800230317,
+  "lastResponseAt": 1779800230317,
+  "sessionId": "90393429-ecc8-4ebb-af22-f677c126651c",
+  "providerState": {
+    "providerSessionId": "90393429-ecc8-4ebb-af22-f677c126651c"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 653,
+    "cacheReadInputTokens": 57467,
+    "contextWindow": 1000000,
+    "contextTokens": 58121,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}
