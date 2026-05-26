@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779807556358-ila1pih5u",
+  "providerId": "claude",
+  "title": "Explain cron command syntax and usage",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779807556358,
+  "updatedAt": 1779807569360,
+  "lastResponseAt": 1779807569360,
+  "sessionId": "9174b457-3848-4056-85f9-7c4ab2dc9983",
+  "providerState": {
+    "providerSessionId": "9174b457-3848-4056-85f9-7c4ab2dc9983"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 3,
+    "cacheCreationInputTokens": 21667,
+    "cacheReadInputTokens": 0,
+    "contextWindow": 200000,
+    "contextTokens": 21670,
+    "percentage": 11,
+    "contextWindowIsAuthoritative": true
+  }
+}

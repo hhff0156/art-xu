@@ -4,8 +4,8 @@
   "title": "Explore Hermes Agent gates in IDB creative work...",
   "titleGenerationStatus": "success",
   "createdAt": 1779802845359,
-  "updatedAt": 1779804559921,
-  "lastResponseAt": 1779804559921,
+  "updatedAt": 1779807109092,
+  "lastResponseAt": 1779807109092,
   "sessionId": "f25ec2ab-5e5a-4f2f-aa9f-8554f9eaee90",
   "providerState": {
     "providerSessionId": "f25ec2ab-5e5a-4f2f-aa9f-8554f9eaee90",
@@ -147,11 +147,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 648,
-    "cacheReadInputTokens": 150784,
+    "cacheCreationInputTokens": 8230,
+    "cacheReadInputTokens": 161960,
     "contextWindow": 1000000,
-    "contextTokens": 151433,
-    "percentage": 15,
+    "contextTokens": 170191,
+    "percentage": 17,
     "contextWindowIsAuthoritative": true
   }
 }
