@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779781656844-g9jk5otsl",
+  "providerId": "claude",
+  "title": "Explain vault skills classification and managem...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779781656845,
+  "updatedAt": 1779781967536,
+  "lastResponseAt": 1779781967536,
+  "sessionId": "bfa06965-cdd1-4af8-89a2-9825bc1d6fcd",
+  "providerState": {
+    "providerSessionId": "bfa06965-cdd1-4af8-89a2-9825bc1d6fcd"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2717,
+    "cacheReadInputTokens": 47444,
+    "contextWindow": 1000000,
+    "contextTokens": 50162,
+    "percentage": 5,
+    "contextWindowIsAuthoritative": true
+  }
+}

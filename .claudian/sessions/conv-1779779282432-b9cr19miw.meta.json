@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779779282432-b9cr19miw",
+  "providerId": "claude",
+  "title": "检查 Obsidian Vault 结构整洁度",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779779282432,
+  "updatedAt": 1779781599887,
+  "lastResponseAt": 1779781599887,
+  "sessionId": "331a8601-5c40-439b-baf7-00957d510a05",
+  "providerState": {
+    "providerSessionId": "331a8601-5c40-439b-baf7-00957d510a05"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 795,
+    "cacheReadInputTokens": 130063,
+    "contextWindow": 1000000,
+    "contextTokens": 130859,
+    "percentage": 13,
+    "contextWindowIsAuthoritative": true
+  }
+}
