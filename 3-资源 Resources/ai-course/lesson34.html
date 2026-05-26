@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARA 结构解读 · 团队沟通版</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A4A;
+    --ink-mute: #8A8A8A;
+    --line: #D8D2C6;
+    --line-soft: #E8E3D8;
+    --paper: #FFFFFF;
+
+    --c-project: #C73E1D;
+    --c-project-bg: #FBE8E2;
+    --c-area: #1B5E5E;
+    --c-area-bg: #DCEBE8;
+    --c-resource: #B8860B;
+    --c-resource-bg: #F8EDD0;
+    --c-archive: #5A5A5A;
+    --c-archive-bg: #E5E2DC;
+  }
+
+  /* Reveal base override */
+  .reveal {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--ink);
+    font-size: 22px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .reveal .slides {
+    text-align: left;
+  }
+
+  .reveal .slides section {
+    padding: 40px 60px;
+    height: 100%;
+  }
+
+  body.reveal-viewport {
+    background: var(--bg) !important;
+  }
+
+  .reveal-viewport {
+    background: var(--bg) !important;
+  }
+
+  /* Typography */
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+    color: var(--ink);
+    text-transform: none;
+    text-shadow: none;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin: 0 0 20px 0;
+  }
+
+  .reveal h1 {
+    font-size: 68px;
+    font-weight: 700;
+  }
+
+  .reveal h1 .accent {
+    color: var(--c-project);
+    font-style: italic;
+  }
+
+  .reveal h2 {
+    font-size: 46px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .reveal h3 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .reveal p {
+    font-size: 22px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 16px 0;
+  }
+
+  .reveal .eyebrow {
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 14px;
+    color: var(--ink-mute);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .reveal .subtitle {
+    font-size: 22px;
+    color: var(--ink-soft);
+    max-width: 900px;
+    line-height: 1.6;
+  }
+
+  .reveal strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* === SLIDE 1 · COVER === */
+  .cover {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .cover .meta-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 1px;
+  }
+
+  .cover .divider {
+    width: 80px;
+    height: 3px;
+    background: var(--c-project);
+    margin: 20px 0;
+  }
+
+  /* === SLIDE · CORE IDEA === */
+  .center-slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .center-slide h2 {
+    font-size: 56px;
+    max-width: 1000px;
+  }
+
+  .center-slide .lead-quote {
+    font-family: Georgia, "Songti SC", serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--ink-soft);
+    border-left: 4px solid var(--ink);
+    padding: 16px 32px;
+    margin: 24px 0;
+    text-align: left;
+    max-width: 900px;
+  }
+
+  .center-slide .source {
+    display: block;
+    font-size: 16px;
+    color: var(--ink-mute);
+    font-style: normal;
+    margin-top: 12px;
+    font-family: -apple-system, sans-serif;
+  }
+
+  /* === SLIDE · OVERVIEW (Four cards) === */
+  .four-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .mini-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 22px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mini-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--ac);
+  }
+
+  .mini-card.p { --ac: var(--c-project); }
+  .mini-card.a { --ac: var(--c-area); }
+  .mini-card.r { --ac: var(--c-resource); }
+  .mini-card.x { --ac: var(--c-archive); }
+
+  .mini-card .head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .mini-card .letter {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--ac);
+    line-height: 1;
+  }
+
+  .mini-card .name {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .mini-card .en {
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .mini-card .desc {
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* === SLIDE · DETAIL (single letter) === */
+  .detail-slide {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 60px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .detail-slide .big-letter {
+    font-family: Georgia, serif;
+    font-size: 320px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.8;
+    color: var(--ac);
+  }
+
+  .detail-slide.p { --ac: var(--c-project); --bg-acc: var(--c-project-bg); }
+  .detail-slide.a { --ac: var(--c-area); --bg-acc: var(--c-area-bg); }
+  .detail-slide.r { --ac: var(--c-resource); --bg-acc: var(--c-resource-bg); }
+  .detail-slide.x { --ac: var(--c-archive); --bg-acc: var(--c-archive-bg); }
+
+  .detail-slide .right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .detail-slide .cat-name {
+    font-family: Georgia, "Songti SC", serif;
+    font-size: 52px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .detail-slide .cat-en {
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 14px;
+    color: var(--ac);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .detail-slide .definition {
+    font-size: 22px;
+    line-height: 1.6;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detail-slide .definition strong {
+    background: var(--ac);
+    color: var(--paper);
+    padding: 2px 8px;
+  }
+
+  .detail-slide .attrs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  .detail-slide .attr-item .label {
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .detail-slide .attr-item .value {
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .detail-slide .examples {
+    background: var(--bg-acc);
+    padding: 14px 18px;
+    margin-top: 8px;
+    border-left: 3px solid var(--ac);
+  }
+
+  .detail-slide .examples .label {
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 11px;
+    color: var(--ac);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .detail-slide .examples .ex {
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  /* === SLIDE · TABLE === */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 16px;
+  }
+
+  .compare-table th {
+    background: #F4F0E8;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--ink);
+    font-size: 14px;
+  }
+
+  .compare-table th:first-child {
+    width: 140px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .compare-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+
+  .compare-table td:first-child {
+    background: #FAF7F2;
+    font-weight: 600;
+    color: var(--ink-soft);
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .pill.p { background: var(--c-project-bg); color: var(--c-project); }
+  .pill.a { background: var(--c-area-bg); color: var(--c-area); }
+  .pill.r { background: var(--c-resource-bg); color: var(--c-resource); }
+  .pill.x { background: var(--c-archive-bg); color: var(--c-archive); }
+
+  /* === SLIDE · DIAGRAM === */
+  .diagram-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 24px;
+    margin-top: 8px;
+  }
+
+  .diagram-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* === SLIDE · DECISION === */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .decision-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+  }
+
+  .decision-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .decision-card .num {
+    background: var(--ink);
+    color: var(--paper);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    flex-shrink: 0;
+  }
+
+  .decision-card .q {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .decision-card .answer {
+    display: flex;
+    gap: 12px;
+    font-size: 15px;
+    padding: 8px 12px;
+    background: #FAF7F2;
+    border-left: 3px solid var(--c);
+    margin-bottom: 6px;
+  }
+
+  .decision-card .answer.p { --c: var(--c-project); }
+  .decision-card .answer.a { --c: var(--c-area); }
+  .decision-card .answer.r { --c: var(--c-resource); }
+  .decision-card .answer.x { --c: var(--c-archive); }
+
+  .decision-card .answer .lbl {
+    font-weight: 700;
+    color: var(--c);
+    width: 56px;
+    flex-shrink: 0;
+  }
+
+  .decision-card.highlight {
+    background: #F4F0E8;
+  }
+
+  .decision-card.highlight code {
+    background: #FBE8E2;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-family: "SF Mono", Consolas, monospace;
+  }
+
+  .decision-card.highlight ul {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding-left: 18px;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  /* === SLIDE · PITFALLS === */
+  .pitfalls-box {
+    background: #FBF6EC;
+    border: 1px solid var(--c-resource);
+    border-left-width: 4px;
+    padding: 24px 32px;
+    margin-top: 12px;
+  }
+
+  .pitfall {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .pitfall:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .pitfall .wrong {
+    color: var(--c-project);
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 19px;
+  }
+
+  .pitfall .right {
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .pitfall .right strong {
+    color: var(--c-area);
+  }
+
+  /* === SLIDE · SUMMARY === */
+  .summary-slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .summary-slide .big-line {
+    font-family: Georgia, "Songti SC", serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 32px 0;
+  }
+
+  .summary-slide .big-line .l {
+    font-style: italic;
+  }
+
+  .summary-slide .big-line .l.p { color: var(--c-project); }
+  .summary-slide .big-line .l.a { color: var(--c-area); }
+  .summary-slide .big-line .l.r { color: var(--c-resource); }
+  .summary-slide .big-line .l.x { color: var(--c-archive); }
+
+  .summary-slide .tagline {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--ink-soft);
+    margin-top: 24px;
+  }
+
+  /* Section title chip */
+  .section-chip {
+    display: inline-block;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  /* Reveal controls/progress styling */
+  .reveal .progress {
+    color: var(--c-project);
+    height: 3px;
+  }
+
+  .reveal .controls {
+    color: var(--ink-mute);
+  }
+
+  .reveal .slide-number {
+    background: transparent;
+    color: var(--ink-mute);
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 13px;
+  }
+
+  /* Page indicator badge */
+  .page-badge {
+    position: absolute;
+    top: 30px;
+    right: 60px;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============== SLIDE 1 · COVER ============== -->
+    <section class="cover">
+      <div class="eyebrow">— A Framework for Organizing Knowledge —</div>
+      <h1>PARA 结构<span class="accent">解读</span></h1>
+      <div class="divider"></div>
+      <p class="subtitle">
+        一份给团队的可视化说明。PARA 不是按"主题"分类,而是按"可执行性"组织——这是它和传统文件夹结构最根本的区别,也是团队最容易混淆的地方。
+      </p>
+      <div class="meta-row">
+        <span>FRAMEWORK · TIAGO FORTE</span>
+        <span>VERSION · V1.0</span>
+        <span>FOR · 团队内部沟通</span>
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 2 · CORE IDEA ============== -->
+    <section class="center-slide">
+      <div class="page-badge">01 · CORE IDEA</div>
+      <div class="section-chip">— 核心思想 —</div>
+      <h2>不是按"主题"分<br>是按"行动距离"分</h2>
+      <div class="lead-quote">
+        "Organize information based on how actionable it is, not what topic it belongs to."
+        <span class="source">— Tiago Forte, Building a Second Brain</span>
+      </div>
+      <p style="max-width: 900px; text-align: center; color: var(--ink-soft); font-size: 20px;">
+        判断一条笔记的归属,看的不是它"讲什么",<br>而是它"什么时候会被你用到"。
+      </p>
+    </section>
+
+    <!-- ============== SLIDE 3 · OVERVIEW ============== -->
+    <section>
+      <div class="page-badge">02 · OVERVIEW</div>
+      <div class="section-chip">— 四个环节 ·  The Four Categories —</div>
+      <h2>P · A · R · A 各是什么</h2>
+
+      <div class="four-grid">
+        <div class="mini-card p">
+          <div class="head">
+            <div class="letter">P</div>
+            <div class="name">项目</div>
+          </div>
+          <div class="en">PROJECTS · 短期 · 有截止</div>
+          <p class="desc">有明确目标 + 有截止日期的一次性努力。完成即归档。</p>
+        </div>
+
+        <div class="mini-card a">
+          <div class="head">
+            <div class="letter">A</div>
+            <div class="name">领域</div>
+          </div>
+          <div class="en">AREAS · 长期 · 需维持</div>
+          <p class="desc">需要长期承担的责任,没有终点,要持续维护到某个标准。</p>
+        </div>
+
+        <div class="mini-card r">
+          <div class="head">
+            <div class="letter">R</div>
+            <div class="name">资源</div>
+          </div>
+          <div class="en">RESOURCES · 兴趣 · 参考用</div>
+          <p class="desc">感兴趣的主题或可能有用的参考资料,未来的"备用弹药"。</p>
+        </div>
+
+        <div class="mini-card x">
+          <div class="head">
+            <div class="letter">A</div>
+            <div class="name">归档</div>
+          </div>
+          <div class="en">ARCHIVES · 已完成 · 已停用</div>
+          <p class="desc">前三类里已经不活跃的东西。不是删除——是"冷藏",未来可复用。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 4 · P 项目 ============== -->
+    <section>
+      <div class="page-badge">03 · DETAIL</div>
+      <div class="detail-slide p">
+        <div class="big-letter">P</div>
+        <div class="right">
+          <div class="cat-en">PROJECTS · 短期 · 有截止</div>
+          <h2 class="cat-name">项目</h2>
+          <div class="definition">
+            <strong>有明确目标</strong>且<strong>有截止日期</strong>的一次性努力。完成后即可勾掉、归档。
+          </div>
+          <div class="attrs">
+            <div class="attr-item">
+              <div class="label">TIMELINE</div>
+              <div class="value">有明确开始/结束</div>
+            </div>
+            <div class="attr-item">
+              <div class="label">OUTCOME</div>
+              <div class="value">可勾选的具体成果</div>
+            </div>
+            <div class="attr-item">
+              <div class="label">QUESTION</div>
+              <div class="value">"什么时候算完成?"</div>
+            </div>
+          </div>
+          <div class="examples">
+            <div class="label">EXAMPLES</div>
+            <div class="ex">银河遗纪超 canon 拆分 v1.0 · 评审 IDB 文档 · 季度 OKR 撰写 · 上线某个功能</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 5 · A 领域 ============== -->
+    <section>
+      <div class="page-badge">04 · DETAIL</div>
+      <div class="detail-slide a">
+        <div class="big-letter">A</div>
+        <div class="right">
+          <div class="cat-en">AREAS · 长期 · 需维持</div>
+          <h2 class="cat-name">领域</h2>
+          <div class="definition">
+            <strong>需要长期承担的责任</strong>,没有终点,要持续维护到一个"标准"。
+          </div>
+          <div class="attrs">
+            <div class="attr-item">
+              <div class="label">TIMELINE</div>
+              <div class="value">持续 · 无终点</div>
+            </div>
+            <div class="attr-item">
+              <div class="label">OUTCOME</div>
+              <div class="value">维持某种标准</div>
+            </div>
+            <div class="attr-item">
+              <div class="label">QUESTION</div>
+              <div class="value">"为什么承担责任?"</div>
+            </div>
+          </div>
+          <div class="examples">
+            <div class="label">EXAMPLES</div>
+            <div class="ex">团队管理 · 产品设计规范 · 个人健康 · 财务 · 跨故事世界观维护</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 6 · R 资源 ============== -->
+    <section>
+      <div class="page-badge">05 · DETAIL</div>
+      <div class="detail-slide r">
+        <div class="big-letter">R</div>
+        <div class="right">
+          <div class="cat-en">RESOURCES · 兴趣 · 参考用</div>
+          <h2 class="cat-name">资源</h2>
+          <div class="definition">
+            <strong>感兴趣的主题或可能有用的参考资料</strong>。不为某个具体任务服务,是未来的"备用弹药"。
+          </div>
+          <div class="attrs">
+            <div class="attr-item">
+              <div class="label">TIMELINE</div>
+              <div class="value">无时限</div>
+            </div>
+            <div class="attr-item">
+              <div class="label">OUTCOME</div>
+              <div class="value">知识储备 / 灵感库</div>
+            </div>
+            <div class="attr-item">
+              <div class="label">QUESTION</div>
+              <div class="value">"以后可能用到?"</div>
+            </div>
+          </div>
+          <div class="examples">
+            <div class="label">EXAMPLES</div>
+            <div class="ex">AI 论文剪藏 · 设计灵感图库 · 行业研究 · 写作技巧合集</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 7 · A 归档 ============== -->
+    <section>
+      <div class="page-badge">06 · DETAIL</div>
+      <div class="detail-slide x">
+        <div class="big-letter">A</div>
+        <div class="right">
+          <div class="cat-en">ARCHIVES · 已完成 · 已停用</div>
+          <h2 class="cat-name">归档</h2>
+          <div class="definition">
+            <strong>前三类里已经不活跃的所有东西</strong>。不是删除——是"冷藏",未来可能复用。
+          </div>
+          <div class="attrs">
+            <div class="attr-item">
+              <div class="label">TIMELINE</div>
+              <div class="value">已完成 / 已暂停</div>
+            </div>
+            <div class="attr-item">
+              <div class="label">OUTCOME</div>
+              <div class="value">记录历史 · 备查</div>
+            </div>
+            <div class="attr-item">
+              <div class="label">QUESTION</div>
+              <div class="value">"目前用不上了?"</div>
+            </div>
+          </div>
+          <div class="examples">
+            <div class="label">EXAMPLES</div>
+            <div class="ex">已完成项目 · 离职/卸任的领域 · 不再关注的研究方向</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 8 · SPECTRUM ============== -->
+    <section>
+      <div class="page-badge">07 · BY ACTIONABILITY</div>
+      <div class="section-chip">— 第一视角 · 可执行性 —</div>
+      <h2>可执行性光谱</h2>
+      <p style="font-size: 19px; color: var(--ink-soft); max-width: 900px;">
+        理解 PARA 最关键的一张图——从左到右,"<strong>行动距离</strong>"逐渐拉远。问自己:它离"我下周要动手的事"有多近?
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="spectrumGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#C73E1D" stop-opacity="0.15"/>
+              <stop offset="33%" stop-color="#1B5E5E" stop-opacity="0.15"/>
+              <stop offset="66%" stop-color="#B8860B" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#5A5A5A" stop-opacity="0.15"/>
+            </linearGradient>
+          </defs>
+
+          <text x="80" y="30" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#8A8A8A">最"动手"</text>
+          <text x="820" y="30" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#8A8A8A" text-anchor="end">最"参考"</text>
+
+          <rect x="50" y="50" width="800" height="50" fill="url(#spectrumGrad)" stroke="#D8D2C6" stroke-width="1"/>
+
+          <line x1="60" y1="75" x2="840" y2="75" stroke="#1A1A1A" stroke-width="1.5"/>
+          <polygon points="840,75 832,71 832,79" fill="#1A1A1A"/>
+
+          <line x1="150" y1="50" x2="150" y2="100" stroke="#1A1A1A" stroke-width="1"/>
+          <line x1="350" y1="50" x2="350" y2="100" stroke="#1A1A1A" stroke-width="1"/>
+          <line x1="550" y1="50" x2="550" y2="100" stroke="#1A1A1A" stroke-width="1"/>
+          <line x1="750" y1="50" x2="750" y2="100" stroke="#1A1A1A" stroke-width="1"/>
+
+          <text x="150" y="42" font-family="Georgia, serif" font-style="italic" font-size="26" font-weight="700" fill="#C73E1D" text-anchor="middle">P</text>
+          <text x="350" y="42" font-family="Georgia, serif" font-style="italic" font-size="26" font-weight="700" fill="#1B5E5E" text-anchor="middle">A</text>
+          <text x="550" y="42" font-family="Georgia, serif" font-style="italic" font-size="26" font-weight="700" fill="#B8860B" text-anchor="middle">R</text>
+          <text x="750" y="42" font-family="Georgia, serif" font-style="italic" font-size="26" font-weight="700" fill="#5A5A5A" text-anchor="middle">A</text>
+
+          <text x="150" y="128" font-size="18" font-weight="700" fill="#1A1A1A" text-anchor="middle">项目</text>
+          <text x="150" y="150" font-size="13" fill="#4A4A4A" text-anchor="middle">本周/本月推进</text>
+
+          <text x="350" y="128" font-size="18" font-weight="700" fill="#1A1A1A" text-anchor="middle">领域</text>
+          <text x="350" y="150" font-size="13" fill="#4A4A4A" text-anchor="middle">长期持续维护</text>
+
+          <text x="550" y="128" font-size="18" font-weight="700" fill="#1A1A1A" text-anchor="middle">资源</text>
+          <text x="550" y="150" font-size="13" fill="#4A4A4A" text-anchor="middle">将来可能用到</text>
+
+          <text x="750" y="128" font-size="18" font-weight="700" fill="#1A1A1A" text-anchor="middle">归档</text>
+          <text x="750" y="150" font-size="13" fill="#4A4A4A" text-anchor="middle">当前用不上</text>
+
+          <text x="150" y="185" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#8A8A8A" text-anchor="middle">"现在"</text>
+          <text x="350" y="185" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#8A8A8A" text-anchor="middle">"一直"</text>
+          <text x="550" y="185" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#8A8A8A" text-anchor="middle">"将来"</text>
+          <text x="750" y="185" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#8A8A8A" text-anchor="middle">"过去"</text>
+
+          <line x1="50" y1="220" x2="850" y2="220" stroke="#D8D2C6" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="450" y="248" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#4A4A4A" text-anchor="middle">
+            判断标准:这条信息距离"动手做事"有多近?
+          </text>
+          <text x="450" y="268" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#8A8A8A" text-anchor="middle">
+            —— 越近越靠前,越远越靠后 ——
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 9 · COMPARISON TABLE ============== -->
+    <section>
+      <div class="page-badge">08 · BY ATTRIBUTE</div>
+      <div class="section-chip">— 第二视角 · 属性对照 —</div>
+      <h2>四象限属性对照</h2>
+      <p style="font-size: 18px; color: var(--ink-soft);">
+        团队最容易混的两组:<strong>项目 vs 领域</strong>(都"在做")· <strong>资源 vs 归档</strong>(都"没在做")。
+      </p>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th><span class="pill p">P 项目</span></th>
+            <th><span class="pill a">A 领域</span></th>
+            <th><span class="pill r">R 资源</span></th>
+            <th><span class="pill x">X 归档</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>有截止日期</td>
+            <td>✓ 必须有</td>
+            <td>✗ 无终点</td>
+            <td>✗ 无</td>
+            <td>— 已停止</td>
+          </tr>
+          <tr>
+            <td>有明确成果</td>
+            <td>✓ 可勾掉</td>
+            <td>✗ 维持标准</td>
+            <td>✗ 仅参考</td>
+            <td>— 已交付</td>
+          </tr>
+          <tr>
+            <td>当前在投入</td>
+            <td>✓ 主动推进</td>
+            <td>✓ 持续维护</td>
+            <td>✗ 被动收藏</td>
+            <td>✗ 暂停</td>
+          </tr>
+          <tr>
+            <td>团队感知度</td>
+            <td>高 · 需对齐</td>
+            <td>高 · 需共识</td>
+            <td>中 · 共享库</td>
+            <td>低 · 仅备查</td>
+          </tr>
+          <tr>
+            <td>核心提问</td>
+            <td>什么时候完成?</td>
+            <td>维持什么标准?</td>
+            <td>归到哪个主题?</td>
+            <td>什么时候停的?</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============== SLIDE 10 · FLOW DIAGRAM ============== -->
+    <section>
+      <div class="page-badge">09 · BY FLOW</div>
+      <div class="section-chip">— 第三视角 · 流转关系 —</div>
+      <h2>四者之间的流转关系</h2>
+      <p style="font-size: 18px; color: var(--ink-soft);">
+        PARA 不是静态分类——一条笔记会随状态变化在四个区之间流动。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#C73E1D"/>
+            </marker>
+            <marker id="arrow-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#1B5E5E"/>
+            </marker>
+            <marker id="arrow-r2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#B8860B"/>
+            </marker>
+            <marker id="arrow-x2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#5A5A5A"/>
+            </marker>
+          </defs>
+
+          <text x="450" y="30" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#8A8A8A" text-anchor="middle">活跃区(Active)</text>
+          <line x1="50" y1="40" x2="850" y2="40" stroke="#D8D2C6" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <rect x="100" y="80" width="200" height="100" rx="6" fill="#FBE8E2" stroke="#C73E1D" stroke-width="2"/>
+          <text x="200" y="115" font-family="Georgia, serif" font-style="italic" font-size="32" font-weight="700" fill="#C73E1D" text-anchor="middle">P</text>
+          <text x="200" y="145" font-size="18" font-weight="700" fill="#1A1A1A" text-anchor="middle">项目 Projects</text>
+          <text x="200" y="165" font-size="13" fill="#4A4A4A" text-anchor="middle">短期 · 有截止</text>
+
+          <rect x="600" y="80" width="200" height="100" rx="6" fill="#DCEBE8" stroke="#1B5E5E" stroke-width="2"/>
+          <text x="700" y="115" font-family="Georgia, serif" font-style="italic" font-size="32" font-weight="700" fill="#1B5E5E" text-anchor="middle">A</text>
+          <text x="700" y="145" font-size="18" font-weight="700" fill="#1A1A1A" text-anchor="middle">领域 Areas</text>
+          <text x="700" y="165" font-size="13" fill="#4A4A4A" text-anchor="middle">长期 · 需维持</text>
+
+          <path d="M 300 115 Q 450 115 600 115" fill="none" stroke="#C73E1D" stroke-width="1.5" marker-end="url(#arrow-p2)"/>
+          <text x="450" y="105" font-size="13" fill="#C73E1D" text-anchor="middle" font-style="italic">项目推进领域</text>
+
+          <path d="M 600 145 Q 450 145 300 145" fill="none" stroke="#1B5E5E" stroke-width="1.5" marker-end="url(#arrow-a2)" stroke-dasharray="4,3"/>
+          <text x="450" y="170" font-size="13" fill="#1B5E5E" text-anchor="middle" font-style="italic">领域催生项目</text>
+
+          <text x="450" y="240" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#8A8A8A" text-anchor="middle">非活跃区(Inactive)</text>
+          <line x1="50" y1="250" x2="850" y2="250" stroke="#D8D2C6" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <rect x="100" y="290" width="200" height="100" rx="6" fill="#F8EDD0" stroke="#B8860B" stroke-width="2"/>
+          <text x="200" y="325" font-family="Georgia, serif" font-style="italic" font-size="32" font-weight="700" fill="#B8860B" text-anchor="middle">R</text>
+          <text x="200" y="355" font-size="18" font-weight="700" fill="#1A1A1A" text-anchor="middle">资源 Resources</text>
+          <text x="200" y="375" font-size="13" fill="#4A4A4A" text-anchor="middle">参考 · 备用</text>
+
+          <rect x="600" y="290" width="200" height="100" rx="6" fill="#E5E2DC" stroke="#5A5A5A" stroke-width="2"/>
+          <text x="700" y="325" font-family="Georgia, serif" font-style="italic" font-size="32" font-weight="700" fill="#5A5A5A" text-anchor="middle">A</text>
+          <text x="700" y="355" font-size="18" font-weight="700" fill="#1A1A1A" text-anchor="middle">归档 Archives</text>
+          <text x="700" y="375" font-size="13" fill="#4A4A4A" text-anchor="middle">冷藏 · 备查</text>
+
+          <path d="M 200 180 Q 200 235 350 290 Q 500 320 600 340" fill="none" stroke="#5A5A5A" stroke-width="1.5" marker-end="url(#arrow-x2)"/>
+          <text x="370" y="245" font-size="13" fill="#5A5A5A" font-style="italic">完成→归档</text>
+
+          <path d="M 700 180 Q 700 235 700 290" fill="none" stroke="#5A5A5A" stroke-width="1.5" marker-end="url(#arrow-x2)"/>
+          <text x="715" y="240" font-size="13" fill="#5A5A5A" font-style="italic">停止→归档</text>
+
+          <path d="M 200 290 Q 200 235 200 180" fill="none" stroke="#B8860B" stroke-width="1.5" marker-end="url(#arrow-r2)" stroke-dasharray="4,3"/>
+          <text x="120" y="240" font-size="13" fill="#B8860B" font-style="italic">调用资源</text>
+
+          <path d="M 300 320 Q 450 320 600 320" fill="none" stroke="#B8860B" stroke-width="1.5" marker-end="url(#arrow-r2)" stroke-dasharray="4,3"/>
+          <text x="450" y="310" font-size="13" fill="#B8860B" text-anchor="middle" font-style="italic">滋养领域</text>
+
+          <path d="M 600 380 Q 450 420 300 380" fill="none" stroke="#5A5A5A" stroke-width="1" marker-end="url(#arrow-x2)" stroke-dasharray="2,3" opacity="0.7"/>
+          <text x="450" y="440" font-size="12" fill="#8A8A8A" text-anchor="middle" font-style="italic">需要时可"复活"回任何区</text>
+
+          <g transform="translate(50, 460)">
+            <line x1="0" y1="0" x2="30" y2="0" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="36" y="4" font-size="12" fill="#4A4A4A">主要流向</text>
+            <line x1="130" y1="0" x2="160" y2="0" stroke="#1A1A1A" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="166" y="4" font-size="12" fill="#4A4A4A">辅助/反向</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 11 · DECISION TREE ============== -->
+    <section>
+      <div class="page-badge">10 · DECISION TREE</div>
+      <div class="section-chip">— 实用工具 · 三步决策法 —</div>
+      <h2>这条笔记应该放哪?</h2>
+      <p style="font-size: 18px; color: var(--ink-soft);">
+        按顺序问下面三个问题——一定能落到唯一的区。
+      </p>
+
+      <div class="decision-grid">
+
+        <div class="decision-card">
+          <h3><span class="num">1</span>有具体截止日期吗?</h3>
+          <p class="q">"这件事什么时候算做完?"</p>
+          <div class="answer p">
+            <span class="lbl">是 →</span>
+            <span>放进 <strong>项目 P</strong>(有终点的努力)</span>
+          </div>
+          <div class="answer a">
+            <span class="lbl">否 →</span>
+            <span>继续问下一题</span>
+          </div>
+        </div>
+
+        <div class="decision-card">
+          <h3><span class="num">2</span>需长期维持某标准吗?</h3>
+          <p class="q">"我是不是持续对这件事负责?"</p>
+          <div class="answer a">
+            <span class="lbl">是 →</span>
+            <span>放进 <strong>领域 A</strong>(长期责任)</span>
+          </div>
+          <div class="answer r">
+            <span class="lbl">否 →</span>
+            <span>继续问下一题</span>
+          </div>
+        </div>
+
+        <div class="decision-card">
+          <h3><span class="num">3</span>当前还在用 / 关注吗?</h3>
+          <p class="q">"未来还可能用到这个吗?"</p>
+          <div class="answer r">
+            <span class="lbl">是 →</span>
+            <span>放进 <strong>资源 R</strong>(知识储备)</span>
+          </div>
+          <div class="answer x">
+            <span class="lbl">否 →</span>
+            <span>放进 <strong>归档 X</strong>(冷藏)</span>
+          </div>
+        </div>
+
+        <div class="decision-card highlight">
+          <h3 style="color: var(--ink);">💡 套用到你的例子</h3>
+          <p style="font-size: 14px; color: var(--ink-soft); margin-bottom: 10px;">
+            <strong>"银河遗纪超canon拆分"</strong> 现位于 <code>1-项目 Projects</code>,完全正确——
+          </p>
+          <ul>
+            <li>有版本号 v1.0(暗示有终点)</li>
+            <li>有"执行清单"性质(可勾掉)</li>
+            <li>服务于上游"跨故事维护"领域</li>
+            <li>完成后应迁到 <code style="background:#E5E2DC;">4-归档</code></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 12 · PITFALLS ============== -->
+    <section>
+      <div class="page-badge">11 · PITFALLS</div>
+      <div class="section-chip">— 避坑指南 · 团队最易踩 —</div>
+      <h2>三个最常见的错误</h2>
+
+      <div class="pitfalls-box">
+
+        <div class="pitfall">
+          <div class="wrong">✗ 错误 1:把"领域"当成"项目"装</div>
+          <div class="right">
+            ✓ <strong>正解:</strong>"团队管理"不是项目(没有终点),应是领域。但"Q3 团队绩效复盘"是项目(有终点)。
+            <strong>区分点:能不能在日历上画一个 deadline?</strong>
+          </div>
+        </div>
+
+        <div class="pitfall">
+          <div class="wrong">✗ 错误 2:用"主题"组织"资源"区</div>
+          <div class="right">
+            ✓ <strong>正解:</strong>资源区不是"我的兴趣分类",而是"未来可能调用的素材库"。
+            如果一个主题三年都不会被任何项目/领域用到,它该去归档,不该占着资源区。
+          </div>
+        </div>
+
+        <div class="pitfall">
+          <div class="wrong">✗ 错误 3:把"归档"当"垃圾桶"</div>
+          <div class="right">
+            ✓ <strong>正解:</strong>归档 ≠ 删除。归档是"已交付的成果博物馆",是团队的资产。
+            <strong>项目结束 → 归档,而不是删除</strong>——未来类似项目可直接复用历史经验。
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============== SLIDE 13 · SUMMARY ============== -->
+    <section class="summary-slide">
+      <div class="page-badge">12 · TAKEAWAY</div>
+      <div class="section-chip">— 一句话总结 · 带回团队 —</div>
+
+      <div class="big-line">
+        <span class="l p">P</span> 是要做的<br>
+        <span class="l a">A</span> 是要守的<br>
+        <span class="l r">R</span> 是要存的<br>
+        <span class="l x">A</span> 是要冷藏的
+      </div>
+
+      <div class="tagline">
+        判断时不问"这讲什么",而问"我对它要做什么"。
+      </div>
+
+      <div style="margin-top: 60px; font-family: 'SF Mono', monospace; font-size: 12px; color: var(--ink-mute); letter-spacing: 2px;">
+        — END · 基于 TIAGO FORTE《BUILDING A SECOND BRAIN》—
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    controls: true,
+    progress: true,
+    center: false,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    keyboard: true,
+    overview: true,
+    touch: true,
+  });
+</script>
+
+</body>
+</html>

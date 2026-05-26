@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>企业 AI 知识库建设与 AI 化转型方案</title>
+<link rel="preconnect" href="https://fonts.googleapis.cn">
+<link href="https://fonts.googleapis.cn/css2?display=swap&family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   DESIGN SYSTEM — Obsidian Terminal × Editorial
+   深黑 + 冷青 + 琥珀数字 + 等宽代码质感
+   灵感：Bloomberg Terminal × Nature Journal
+═══════════════════════════════════════════════════ */
+:root {
+  --ink:       #0b0d11;
+  --ink2:      #12151c;
+  --ink3:      #1a1f2e;
+  --surface:   #1e2333;
+  --lift:      #252b3d;
+  --lift2:     #2c3348;
+  --hair:      rgba(255,255,255,0.07);
+  --hair2:     rgba(255,255,255,0.12);
+  --cyan:      #00c8d4;
+  --cyan-d:    rgba(0,200,212,0.12);
+  --cyan-g:    rgba(0,200,212,0.25);
+  --amber:     #f5a623;
+  --amber-d:   rgba(245,166,35,0.12);
+  --green:     #00d97e;
+  --green-d:   rgba(0,217,126,0.10);
+  --red:       #ff5c5c;
+  --red-d:     rgba(255,92,92,0.10);
+  --purple:    #a78bfa;
+  --purple-d:  rgba(167,139,250,0.12);
+  --t1:  #e8eaf0;
+  --t2:  #8b90a0;
+  --t3:  rgba(255,255,255,0.28);
+  --t4:  rgba(255,255,255,0.14);
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  --serif: 'Noto Serif SC', serif;
+  --sans: 'Noto Sans SC', system-ui, sans-serif;
+  --r1: 8px;
+  --r2: 14px;
+  --r3: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--ink);
+  color: var(--t1);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE ─────────────────────────────── */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: .6;
+}
+
+/* ── GLOBAL AMBIENT ────────────────────────────── */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 70vw 50vh at 15% 8%,  rgba(0,200,212,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50vw 40vh at 90% 90%, rgba(245,166,35,.06) 0%, transparent 55%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── LAYOUT ────────────────────────────────────── */
+.wrapper {
+  position: relative; z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ── TOPBAR ────────────────────────────────────── */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 52px;
+  background: rgba(11,13,17,.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--hair);
+  display: flex; align-items: center;
+  padding: 0 32px;
+}
+.topbar-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px; font-weight: 500;
+  color: var(--cyan);
+  letter-spacing: .08em;
+}
+.topbar-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.topbar-nav {
+  margin-left: auto;
+  display: flex; gap: 4px;
+}
+.tnav-item {
+  font-size: 11.5px; font-weight: 500;
+  color: var(--t3);
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color .2s, background .2s;
+}
+.tnav-item:hover { color: var(--t1); background: var(--hair); }
+
+/* ── HERO ──────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 0 80px;
+  position: relative; overflow: hidden;
+}
+
+/* Animated grid lines */
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,200,212,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,212,.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 80%);
+}
+
+/* Corner decoration */
+.hero-corner {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 10px; color: var(--t4);
+  letter-spacing: .05em;
+}
+.hero-corner.tl { top: 80px; left: 0; }
+.hero-corner.tr { top: 80px; right: 0; text-align: right; }
+.hero-corner.bl { bottom: 40px; left: 0; }
+.hero-corner.br { bottom: 40px; right: 0; text-align: right; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px; font-weight: 500;
+  color: var(--cyan); letter-spacing: .18em; text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+  content: "> ";
+  color: var(--t4);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 6.2rem);
+  font-weight: 700; line-height: 1.06;
+  letter-spacing: -.03em; margin-bottom: 10px;
+}
+.hero-title .line1 { color: var(--t1); display: block; }
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--cyan), rgba(167,139,250,.9));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-weight: 300; line-height: 1.8;
+  color: var(--t2); max-width: 620px;
+  margin-top: 20px; margin-bottom: 44px;
+}
+
+/* Stat pills row */
+.hero-stats {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.hstat {
+  background: var(--ink2);
+  border: 1px solid var(--hair2);
+  border-radius: var(--r1);
+  padding: 10px 18px;
+  display: flex; flex-direction: column;
+}
+.hstat-num {
+  font-family: var(--mono);
+  font-size: 1.5rem; font-weight: 500;
+  color: var(--amber); line-height: 1;
+  margin-bottom: 3px;
+}
+.hstat-label {
+  font-size: 11px; color: var(--t3);
+  letter-spacing: .05em;
+}
+
+/* CTA row */
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--cyan); color: #000;
+  border: none; border-radius: var(--r1);
+  padding: 12px 24px;
+  font-family: var(--sans); font-size: 14px; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  transition: all .22s cubic-bezier(.22,.61,.36,1);
+  letter-spacing: .02em;
+}
+.btn-primary:hover { background: #00e5f5; transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,200,212,.35); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--t2);
+  border: 1px solid var(--hair2); border-radius: var(--r1);
+  padding: 12px 24px;
+  font-family: var(--sans); font-size: 14px; font-weight: 500;
+  cursor: pointer; text-decoration: none;
+  transition: all .22s;
+}
+.btn-ghost:hover { color: var(--t1); border-color: var(--hair2); background: var(--hair); }
+
+/* ── SECTION COMMON ────────────────────────────── */
+section { padding: 100px 0; }
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 10.5px; font-weight: 500;
+  color: var(--t4); letter-spacing: .2em; text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::before { content: "//"; color: var(--cyan); }
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+  font-weight: 700; letter-spacing: -.025em;
+  color: var(--t1); margin-bottom: 14px; line-height: 1.15;
+}
+
+.section-desc {
+  font-size: clamp(.95rem, 1.2vw, 1.08rem);
+  color: var(--t2); line-height: 1.8;
+  max-width: 700px; margin-bottom: 52px;
+}
+
+/* ── DIVIDER ───────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hair2) 20%, var(--hair2) 80%, transparent);
+  margin: 0;
+}
+
+/* ── PHASE TIMELINE ────────────────────────────── */
+.phase-timeline {
+  position: relative;
+  padding-left: 48px;
+}
+.phase-timeline::before {
+  content: "";
+  position: absolute; left: 15px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--cyan), var(--purple), var(--amber));
+  opacity: .3;
+}
+
+.phase-item {
+  position: relative;
+  margin-bottom: 48px;
+}
+.phase-item:last-child { margin-bottom: 0; }
+
+.phase-dot {
+  position: absolute; left: -40px; top: 4px;
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--cyan);
+  background: var(--ink);
+  box-shadow: 0 0 12px rgba(0,200,212,.4);
+}
+.phase-dot.amber  { border-color: var(--amber);  box-shadow: 0 0 12px rgba(245,166,35,.4); }
+.phase-dot.green  { border-color: var(--green);  box-shadow: 0 0 12px rgba(0,217,126,.4); }
+.phase-dot.purple { border-color: var(--purple); box-shadow: 0 0 12px rgba(167,139,250,.4); }
+.phase-dot.red    { border-color: var(--red);    box-shadow: 0 0 12px rgba(255,92,92,.4); }
+
+.phase-header {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 18px;
+}
+.phase-num {
+  font-family: var(--mono);
+  font-size: .75rem; font-weight: 500;
+  color: var(--t4); letter-spacing: .1em;
+  padding-top: 4px; flex-shrink: 0;
+}
+.phase-title-wrap {}
+.phase-title {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-weight: 700; color: var(--t1);
+  letter-spacing: -.015em; line-height: 1.2;
+  margin-bottom: 4px;
+}
+.phase-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 10px; border-radius: 4px;
+}
+.tag-cyan   { background: var(--cyan-d);   color: var(--cyan);   border: 1px solid rgba(0,200,212,.2); }
+.tag-amber  { background: var(--amber-d);  color: var(--amber);  border: 1px solid rgba(245,166,35,.2); }
+.tag-green  { background: var(--green-d);  color: var(--green);  border: 1px solid rgba(0,217,126,.2); }
+.tag-purple { background: var(--purple-d); color: var(--purple); border: 1px solid rgba(167,139,250,.2); }
+.tag-red    { background: var(--red-d);    color: var(--red);    border: 1px solid rgba(255,92,92,.2); }
+
+.phase-body {
+  background: var(--ink2);
+  border: 1px solid var(--hair);
+  border-radius: var(--r2);
+  padding: 24px 26px;
+}
+.phase-desc { font-size: .96rem; color: var(--t2); line-height: 1.78; margin-bottom: 20px; }
+
+.steps-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.step-card {
+  background: var(--ink3);
+  border: 1px solid var(--hair);
+  border-radius: var(--r1);
+  padding: 14px 16px;
+  transition: border-color .2s, background .2s;
+}
+.step-card:hover { border-color: var(--hair2); background: var(--surface); }
+.step-icon {
+  font-size: 18px; margin-bottom: 8px; display: block; line-height: 1;
+}
+.step-name {
+  font-size: 13px; font-weight: 600; color: var(--t1);
+  margin-bottom: 5px; line-height: 1.3;
+}
+.step-desc {
+  font-size: 11.5px; color: var(--t3); line-height: 1.6;
+}
+
+/* deliverables row */
+.deliverables {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.deliv-label {
+  font-family: var(--mono);
+  font-size: 10px; color: var(--t4);
+  letter-spacing: .12em; text-transform: uppercase;
+  margin-right: 4px;
+}
+.deliv-item {
+  font-family: var(--mono);
+  font-size: 11px; color: var(--cyan);
+  background: var(--cyan-d); border: 1px solid rgba(0,200,212,.15);
+  border-radius: 4px; padding: 3px 9px;
+}
+
+/* ── ARCHITECTURE DIAGRAM ──────────────────────── */
+.arch-diagram {
+  background: var(--ink2);
+  border: 1px solid var(--hair);
+  border-radius: var(--r3);
+  padding: 36px;
+  overflow: hidden;
+  position: relative;
+}
+.arch-diagram::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 20%, rgba(0,200,212,.04) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Layers */
+.arch-layer {
+  display: flex; align-items: stretch; gap: 12px;
+  margin-bottom: 12px;
+}
+.arch-layer:last-child { margin-bottom: 0; }
+
+.layer-label {
+  writing-mode: vertical-rl; text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 500;
+  color: var(--t4); letter-spacing: .12em; text-transform: uppercase;
+  flex-shrink: 0; width: 22px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.layer-nodes {
+  flex: 1;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+
+.arch-node {
+  flex: 1; min-width: 120px;
+  background: var(--ink3);
+  border: 1px solid var(--hair);
+  border-radius: var(--r1);
+  padding: 12px 14px;
+  text-align: center;
+  transition: border-color .2s, transform .25s;
+}
+.arch-node:hover { border-color: var(--hair2); transform: translateY(-2px); }
+.arch-node-icon { font-size: 20px; margin-bottom: 6px; display: block; }
+.arch-node-name { font-size: 12px; font-weight: 600; color: var(--t1); margin-bottom: 3px; }
+.arch-node-sub  { font-size: 10px; color: var(--t3); line-height: 1.5; }
+
+/* color-coded layer borders */
+.arch-layer.layer-app    .arch-node { border-top: 2px solid var(--cyan); }
+.arch-layer.layer-engine .arch-node { border-top: 2px solid var(--purple); }
+.arch-layer.layer-data   .arch-node { border-top: 2px solid var(--amber); }
+.arch-layer.layer-infra  .arch-node { border-top: 2px solid var(--green); }
+
+.arch-connector {
+  display: flex; align-items: center; justify-content: center;
+  height: 20px; color: var(--t4); font-size: 12px;
+  margin: 2px 0 2px 34px;
+  gap: 8px;
+}
+.arch-connector span { font-family: var(--mono); font-size: 10px; color: var(--t4); letter-spacing: .1em; }
+
+/* ── CARD GRIDS ────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.info-card {
+  background: var(--ink2);
+  border: 1px solid var(--hair);
+  border-radius: var(--r2);
+  padding: 22px 24px;
+  transition: border-color .2s, transform .28s cubic-bezier(.22,.61,.36,1);
+  position: relative; overflow: hidden;
+}
+.info-card::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  border-radius: 2px 2px 0 0;
+}
+.info-card.cv::before  { background: linear-gradient(90deg, var(--cyan), transparent 80%); }
+.info-card.am::before  { background: linear-gradient(90deg, var(--amber), transparent 80%); }
+.info-card.gn::before  { background: linear-gradient(90deg, var(--green), transparent 80%); }
+.info-card.pp::before  { background: linear-gradient(90deg, var(--purple), transparent 80%); }
+.info-card.rd::before  { background: linear-gradient(90deg, var(--red), transparent 80%); }
+
+.info-card:hover { border-color: var(--hair2); transform: translateY(-2px); }
+
+.ic-icon  { font-size: 24px; margin-bottom: 12px; display: block; line-height: 1; }
+.ic-title { font-size: 15px; font-weight: 600; color: var(--t1); margin-bottom: 8px; letter-spacing: -.01em; }
+.ic-body  { font-size: 13px; color: var(--t2); line-height: 1.7; }
+.ic-list  { list-style: none; padding: 0; margin-top: 12px; }
+.ic-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 12.5px; color: var(--t2); line-height: 1.5;
+  display: flex; gap: 8px;
+}
+.ic-list li::before { content: "—"; color: var(--t4); flex-shrink: 0; }
+.ic-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+/* ── COMPARISON TABLE ──────────────────────────── */
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13.5px;
+}
+.compare-table thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--t3);
+  border-bottom: 1px solid var(--hair2);
+  background: var(--ink2);
+}
+.compare-table thead th:first-child { border-radius: var(--r1) 0 0 0; }
+.compare-table thead th:last-child  { border-radius: 0 var(--r1) 0 0; }
+.compare-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--t2); line-height: 1.55;
+  vertical-align: top;
+  background: var(--ink2);
+}
+.compare-table tbody td:first-child { color: var(--t1); font-weight: 500; }
+.compare-table tbody tr:hover td { background: var(--ink3); }
+.compare-table tbody tr:last-child td { border-bottom: none; }
+.compare-table tbody tr:last-child td:first-child { border-radius: 0 0 0 var(--r1); }
+.compare-table tbody tr:last-child td:last-child  { border-radius: 0 0 var(--r1) 0; }
+
+.ct-good { color: var(--green); font-weight: 600; }
+.ct-warn { color: var(--amber); font-weight: 600; }
+.ct-bad  { color: var(--red);   font-weight: 600; }
+
+/* ── METRIC GRID ───────────────────────────────── */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.metric-card {
+  background: var(--ink2);
+  border: 1px solid var(--hair);
+  border-radius: var(--r2);
+  padding: 20px 18px;
+  text-align: center;
+}
+.metric-num {
+  font-family: var(--mono);
+  font-size: 2rem; font-weight: 500;
+  color: var(--amber); line-height: 1;
+  margin-bottom: 6px;
+}
+.metric-name { font-size: 13px; color: var(--t2); line-height: 1.4; }
+.metric-badge {
+  display: inline-block; margin-top: 8px;
+  font-family: var(--mono); font-size: 10px;
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--green-d); color: var(--green);
+  border: 1px solid rgba(0,217,126,.2);
+}
+
+/* ── RISK MATRIX ───────────────────────────────── */
+.risk-row {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.risk-row:last-child { border-bottom: none; }
+.risk-level {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 4px;
+  min-width: 52px; text-align: center;
+}
+.rl-high   { background: var(--red-d);    color: var(--red);    border: 1px solid rgba(255,92,92,.2); }
+.rl-medium { background: var(--amber-d);  color: var(--amber);  border: 1px solid rgba(245,166,35,.2); }
+.rl-low    { background: var(--green-d);  color: var(--green);  border: 1px solid rgba(0,217,126,.2); }
+.risk-name { font-size: 13.5px; font-weight: 600; color: var(--t1); margin-bottom: 4px; }
+.risk-mitigation { font-size: 12.5px; color: var(--t2); line-height: 1.6; }
+
+/* ── CODE BLOCK ────────────────────────────────── */
+.code-block {
+  background: var(--ink);
+  border: 1px solid var(--hair2);
+  border-radius: var(--r1);
+  padding: 18px 20px;
+  font-family: var(--mono);
+  font-size: 12.5px; line-height: 1.7;
+  overflow-x: auto;
+  position: relative;
+}
+.code-block::before {
+  content: attr(data-lang);
+  position: absolute; top: 8px; right: 12px;
+  font-size: 10px; color: var(--t4);
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.co { color: var(--cyan); }
+.cs { color: var(--t2); }
+.ck { color: var(--amber); }
+.cv2 { color: var(--purple); }
+.cm { color: var(--t3); }
+
+/* ── QUOTE ─────────────────────────────────────── */
+.blockquote {
+  margin: 28px 0;
+  padding: 18px 22px 18px 26px;
+  border-radius: var(--r1);
+  background: rgba(0,200,212,.04);
+  border: 1px solid rgba(0,200,212,.12);
+  position: relative;
+}
+.blockquote::before {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--cyan); border-radius: 3px 0 0 3px;
+}
+.blockquote p { font-size: 1rem; color: rgba(255,255,255,.65); line-height: 1.78; font-style: italic; }
+.blockquote cite { display: block; margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--t4); font-style: normal; }
+
+/* ── ROI SECTION ───────────────────────────────── */
+.roi-bar {
+  margin-bottom: 16px;
+}
+.roi-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 7px;
+}
+.roi-label { font-size: 13.5px; font-weight: 500; color: var(--t1); }
+.roi-val   { font-family: var(--mono); font-size: 13px; color: var(--amber); }
+.roi-track {
+  height: 6px; background: var(--ink3); border-radius: 3px; overflow: hidden;
+}
+.roi-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  transition: width 1.2s cubic-bezier(.22,.61,.36,1);
+}
+
+/* ── SCROLL REVEAL ─────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: .08s; }
+.reveal.d2 { transition-delay: .16s; }
+.reveal.d3 { transition-delay: .24s; }
+.reveal.d4 { transition-delay: .32s; }
+.reveal.d5 { transition-delay: .40s; }
+
+/* ── FOOTER ────────────────────────────────────── */
+.site-footer {
+  border-top: 1px solid var(--hair);
+  padding: 40px 0 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-brand {
+  font-family: var(--mono); font-size: 12px;
+  color: var(--t4); letter-spacing: .08em;
+}
+.footer-note { font-size: 12px; color: var(--t4); }
+
+/* ── SCROLLBAR ─────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--lift); }
+
+/* ── RESPONSIVE ────────────────────────────────── */
+@media (max-width: 768px) {
+  .wrapper { padding: 0 18px; }
+  .topbar { padding: 0 18px; }
+  .topbar-nav { display: none; }
+  section { padding: 70px 0; }
+  .arch-layer { flex-direction: column; }
+  .layer-label { writing-mode: horizontal-tb; transform: none; width: auto; }
+  .hero-stats { gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR ───────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-dot"></div>
+    企业 AI 知识库 · 转型方案
+  </div>
+  <nav class="topbar-nav">
+    <a class="tnav-item" href="#phase">实施阶段</a>
+    <a class="tnav-item" href="#arch">技术架构</a>
+    <a class="tnav-item" href="#deploy">部署方案</a>
+    <a class="tnav-item" href="#kpi">ROI 指标</a>
+    <a class="tnav-item" href="#risk">风险管控</a>
+    <a class="tnav-item" href="#llm" style="color:var(--cyan)">大模型选型 ★</a>
+    <a class="tnav-item" href="#embed" style="color:var(--cyan)">Embedding ★</a>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="hero" style="padding-top:140px">
+  <div class="wrapper">
+    <div class="hero-grid"></div>
+    <div class="hero-corner tl">
+      INIT_DATE: 2025<br>
+      DOC_TYPE: ENTERPRISE_AI<br>
+      STATUS: ACTIVE
+    </div>
+    <div class="hero-corner tr">
+      VER: 2.0<br>
+      SCOPE: FULL_STACK<br>
+      LANG: ZH-CN
+    </div>
+
+    <div class="reveal">
+      <div class="hero-eyebrow">Enterprise Knowledge Intelligence</div>
+      <h1 class="hero-title">
+        <span class="line1">企业 AI 知识库建设</span>
+        <span class="line2">完整转型方案</span>
+      </h1>
+      <p class="hero-sub">
+        从战略规划到技术落地，涵盖知识采集、模型集成、RAG 架构、安全合规与持续运营的企业级 AI 化转型全链路方案。
+      </p>
+    </div>
+
+    <div class="hero-stats reveal d1">
+      <div class="hstat">
+        <span class="hstat-num">6</span>
+        <span class="hstat-label">核心实施阶段</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">30+</span>
+        <span class="hstat-label">关键动作节点</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">40%↑</span>
+        <span class="hstat-label">效率平均提升</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">3–6</span>
+        <span class="hstat-label">月 ROI 回收期</span>
+      </div>
+    </div>
+
+    <div class="hero-cta reveal d2">
+      <a class="btn-primary" href="#phase">查看实施路线 →</a>
+      <a class="btn-ghost" href="#arch">技术架构概览</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     PHASE 1–6  实施路线
+═══════════════════════════════════════════════ -->
+<section id="phase">
+  <div class="wrapper">
+    <div class="section-label reveal">实施路线</div>
+    <h2 class="section-title reveal">六阶段落地流程</h2>
+    <p class="section-desc reveal">按照"诊断 → 规划 → 建设 → 集成 → 试运行 → 规模化"的闭环路径推进，每阶段均有明确交付物和验收标准。</p>
+
+    <div class="phase-timeline">
+
+      <!-- ── PHASE 1 ── -->
+      <div class="phase-item reveal">
+        <div class="phase-dot"></div>
+        <div class="phase-header">
+          <div class="phase-num">PHASE 01</div>
+          <div class="phase-title-wrap">
+            <div class="phase-title">现状诊断与需求梳理</div>
+            <span class="phase-tag tag-cyan">周期：2–4 周</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <p class="phase-desc">全面摸排企业现有知识资产、业务流程与痛点，识别 AI 知识库的优先切入场景，形成可量化的需求清单与 ROI 预测。</p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-icon">🔍</span>
+              <div class="step-name">知识资产盘点</div>
+              <div class="step-desc">清查文档、手册、流程图、FAQ、历史案例、BI 报表等存量知识，标注质量与覆盖度</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🗺️</span>
+              <div class="step-name">业务场景地图</div>
+              <div class="step-desc">与各部门访谈，绘制高频知识调用场景（客服、销售、研发、HR、法务等）及价值优先级矩阵</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">📊</span>
+              <div class="step-name">技术基线评估</div>
+              <div class="step-desc">评估现有 IT 基础设施、数据治理成熟度、安全合规要求和人才储备情况</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">💰</span>
+              <div class="step-name">ROI 预测建模</div>
+              <div class="step-desc">量化"搜索时间节省"、"问题解决时效"、"决策支持覆盖"等核心指标的潜在收益</div>
+            </div>
+          </div>
+          <div class="deliverables">
+            <span class="deliv-label">交付物</span>
+            <span class="deliv-item">知识资产清单</span>
+            <span class="deliv-item">场景优先级矩阵</span>
+            <span class="deliv-item">技术适配性报告</span>
+            <span class="deliv-item">ROI 预测模型</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PHASE 2 ── -->
+      <div class="phase-item reveal">
+        <div class="phase-dot amber"></div>
+        <div class="phase-header">
+          <div class="phase-num">PHASE 02</div>
+          <div class="phase-title-wrap">
+            <div class="phase-title">知识治理与数据准备</div>
+            <span class="phase-tag tag-amber">周期：4–8 周</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <p class="phase-desc">知识库的核心竞争力来自数据质量。本阶段完成知识的清洗、分类、标注与向量化，为 RAG 检索奠定高质量的语料基础。</p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-icon">🧹</span>
+              <div class="step-name">知识清洗与去重</div>
+              <div class="step-desc">去除过时、冗余、错误内容；统一格式规范（Markdown/HTML/PDF 统一解析流水线）</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🏷️</span>
+              <div class="step-name">分类体系构建</div>
+              <div class="step-desc">设计二级或三级知识分类树（产品线 → 功能模块 → 具体主题），添加元数据标签</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">✂️</span>
+              <div class="step-name">智能分块策略</div>
+              <div class="step-desc">按语义边界切分（≤512 Token），保留上下文窗口，避免跨段落截断导致语义损失</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🔢</span>
+              <div class="step-name">向量化与索引</div>
+              <div class="step-desc">使用 2026 年最新 Embedding 模型（BGE-M3 / Qwen3-Embedding 私有化；Voyage-3.5 / Gemini Embedding 2 云端）生成语义向量，支持密集+稀疏双路向量写入</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🔄</span>
+              <div class="step-name">更新同步机制</div>
+              <div class="step-desc">设计知识版本管理和增量更新流水线，确保知识库与源系统（Confluence、SharePoint、飞书等）实时同步</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🔐</span>
+              <div class="step-name">权限分级标注</div>
+              <div class="step-desc">为每条知识记录设置访问权限级别（公开/内部/保密/绝密），映射到 RBAC 角色体系</div>
+            </div>
+          </div>
+          <div class="deliverables">
+            <span class="deliv-label">交付物</span>
+            <span class="deliv-item">知识分类体系</span>
+            <span class="deliv-item">数据清洗流水线</span>
+            <span class="deliv-item">向量索引库</span>
+            <span class="deliv-item">权限映射表</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PHASE 3 ── -->
+      <div class="phase-item reveal">
+        <div class="phase-dot" style="border-color:var(--purple);box-shadow:0 0 12px rgba(167,139,250,.4)"></div>
+        <div class="phase-header">
+          <div class="phase-num">PHASE 03</div>
+          <div class="phase-title-wrap">
+            <div class="phase-title">RAG 系统架构搭建</div>
+            <span class="phase-tag tag-purple">周期：6–10 周</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <p class="phase-desc">构建检索增强生成（RAG）核心引擎，实现"精准检索 + 大模型生成"的闭环。这是 AI 知识库区别于传统搜索的技术核心。</p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-icon">🗄️</span>
+              <div class="step-name">向量数据库选型</div>
+              <div class="step-desc">Milvus（百万级私有部署）/ Weaviate（混合搜索）/ PGVector（PostgreSQL 集成）/ Pinecone（云托管）</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🧠</span>
+              <div class="step-name">LLM 接入与路由</div>
+              <div class="step-desc">接入 GPT-5.5、Claude Sonnet 4.6 / Opus 4.7、DeepSeek-V4-Pro / Flash、Gemini 2.5 Pro 等；设计三层模型路由策略（高频轻量→V4-Flash，均衡→Sonnet 4.6，复杂推理→Opus 4.7 / o3）</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🔎</span>
+              <div class="step-name">混合检索引擎</div>
+              <div class="step-desc">向量相似度搜索（语义）+ BM25 关键词搜索（精确）+ 知识图谱（关系推理）三路融合，RRF 重排序</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">📝</span>
+              <div class="step-name">Prompt 工程体系</div>
+              <div class="step-desc">构建企业级 Prompt 模板库：角色设定、任务描述、输出格式、溯源引用、拒绝规则等</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🔗</span>
+              <div class="step-name">上下文管理</div>
+              <div class="step-desc">多轮对话上下文压缩与摘要策略，防止 Token 溢出；实现跨会话的用户记忆持久化</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">📎</span>
+              <div class="step-name">来源引用追踪</div>
+              <div class="step-desc">每条生成结果均附原始文档片段与置信度分数，支持一键溯源，解决"幻觉"信任问题</div>
+            </div>
+          </div>
+          <div class="deliverables">
+            <span class="deliv-label">交付物</span>
+            <span class="deliv-item">RAG 引擎</span>
+            <span class="deliv-item">Prompt 模板库</span>
+            <span class="deliv-item">API 接口文档</span>
+            <span class="deliv-item">检索评估基准</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PHASE 4 ── -->
+      <div class="phase-item reveal">
+        <div class="phase-dot green"></div>
+        <div class="phase-header">
+          <div class="phase-num">PHASE 04</div>
+          <div class="phase-title-wrap">
+            <div class="phase-title">业务系统集成与应用开发</div>
+            <span class="phase-tag tag-green">周期：4–8 周</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <p class="phase-desc">将 AI 知识库能力嵌入员工日常使用的业务系统，而非单独入口。降低使用门槛，最大化知识流转效率。</p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-icon">💬</span>
+              <div class="step-name">智能问答助手</div>
+              <div class="step-desc">Web/APP/企业微信/钉钉/飞书 多端 AI 助手，支持自然语言问答、文件解析、多模态输入</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🎯</span>
+              <div class="step-name">CRM/ERP 嵌入</div>
+              <div class="step-desc">在销售、客服、采购等业务流中内嵌 AI 辅助建议，实现"在哪用、在哪答"的无缝体验</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🛠️</span>
+              <div class="step-name">开发者 Copilot</div>
+              <div class="step-desc">接入 IDE 插件（VS Code/JetBrains），基于内部代码库和技术文档提供上下文感知代码建议</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">📈</span>
+              <div class="step-name">报表智能解读</div>
+              <div class="step-desc">对接 BI 系统（Tableau/Power BI/帆软），自然语言查询数据、自动生成分析报告</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">📋</span>
+              <div class="step-name">流程自动化 Agent</div>
+              <div class="step-desc">构建多步骤 AI Agent：审批意见生成、合同摘要、会议纪要、邮件起草等高频场景自动化</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🌐</span>
+              <div class="step-name">多语言支持</div>
+              <div class="step-desc">面向跨国业务场景，配置中英日韩等多语言知识库及自动翻译与检索联动</div>
+            </div>
+          </div>
+          <div class="deliverables">
+            <span class="deliv-label">交付物</span>
+            <span class="deliv-item">各端 AI 助手</span>
+            <span class="deliv-item">集成适配器</span>
+            <span class="deliv-item">Agent 工作流</span>
+            <span class="deliv-item">用户手册</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PHASE 5 ── -->
+      <div class="phase-item reveal">
+        <div class="phase-dot red"></div>
+        <div class="phase-header">
+          <div class="phase-num">PHASE 05</div>
+          <div class="phase-title-wrap">
+            <div class="phase-title">试点运行与质量优化</div>
+            <span class="phase-tag tag-red">周期：4–6 周</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <p class="phase-desc">选取 1–2 个高价值业务单元开展受控试点，收集真实反馈并基于数据驱动系统性优化，再推广至全公司。</p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-icon">🧪</span>
+              <div class="step-name">试点部门选择</div>
+              <div class="step-desc">优先选择知识密集型、高频查询、量化指标清晰的部门（如客服中心、销售团队、法务部）</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">📉</span>
+              <div class="step-name">RAGAS 评估</div>
+              <div class="step-desc">使用 Faithfulness、Answer Relevance、Context Precision 等指标系统评估 RAG 质量，建立评估基准</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">👍</span>
+              <div class="step-name">用户反馈收集</div>
+              <div class="step-desc">在每次 AI 回答后收集点踩/点赞、修正建议，构建人工标注数据集用于后续 Fine-Tuning</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">⚙️</span>
+              <div class="step-name">检索策略调优</div>
+              <div class="step-desc">优化 Top-K 召回数量、相似度阈值、重排序权重；针对低分 Case 进行分块策略和 Prompt 迭代</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🎓</span>
+              <div class="step-name">员工培训赋能</div>
+              <div class="step-desc">设计"AI 素养"课程：如何提问、如何验证结果、如何反馈错误，建立人机协作习惯</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">📊</span>
+              <div class="step-name">A/B 对比实验</div>
+              <div class="step-desc">与传统查询方式进行对比，量化时间节省、准确率提升、员工满意度差异</div>
+            </div>
+          </div>
+          <div class="deliverables">
+            <span class="deliv-label">交付物</span>
+            <span class="deliv-item">评估报告</span>
+            <span class="deliv-item">优化迭代记录</span>
+            <span class="deliv-item">培训材料</span>
+            <span class="deliv-item">推广可行性分析</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PHASE 6 ── -->
+      <div class="phase-item reveal">
+        <div class="phase-dot" style="border-color:var(--green);box-shadow:0 0 12px rgba(0,217,126,.4)"></div>
+        <div class="phase-header">
+          <div class="phase-num">PHASE 06</div>
+          <div class="phase-title-wrap">
+            <div class="phase-title">规模化推广与持续运营</div>
+            <span class="phase-tag tag-green">长期运营</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <p class="phase-desc">将试点验证的最佳实践推广至全组织，建立知识库的持续运营机制，让 AI 知识库成为企业的"第二大脑"。</p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-icon">🚀</span>
+              <div class="step-name">全公司铺开</div>
+              <div class="step-desc">分批次向全员开放，配合部门 KOL 内训、使用指南、FAQ 降低推广阻力</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🔧</span>
+              <div class="step-name">MLOps 运营体系</div>
+              <div class="step-desc">建立知识库健康度仪表盘：召回率、响应延迟、错误率、用户活跃度持续监控</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">📚</span>
+              <div class="step-name">知识贡献激励</div>
+              <div class="step-desc">建立员工知识贡献机制（积分/荣誉榜），将知识沉淀纳入绩效体系，激励隐性知识显性化</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🤖</span>
+              <div class="step-name">模型持续迭代</div>
+              <div class="step-desc">基于积累的人工标注数据进行 Fine-Tuning 或 RLHF，提升领域适配性；跟进基础模型升级</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🌱</span>
+              <div class="step-name">生态扩展</div>
+              <div class="step-desc">扩展至供应链伙伴、外部客户门户；探索行业知识图谱共建与 AI Agent 协同自治</div>
+            </div>
+            <div class="step-card">
+              <span class="step-icon">🏛️</span>
+              <div class="step-name">AI 治理委员会</div>
+              <div class="step-desc">成立跨部门 AI 治理委员会，制定使用规范、数据伦理准则、合规审计制度</div>
+            </div>
+          </div>
+          <div class="deliverables">
+            <span class="deliv-label">交付物</span>
+            <span class="deliv-item">运营仪表盘</span>
+            <span class="deliv-item">知识贡献体系</span>
+            <span class="deliv-item">治理规范文件</span>
+            <span class="deliv-item">年度迭代路线图</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /phase-timeline -->
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     ARCHITECTURE
+═══════════════════════════════════════════════ -->
+<section id="arch">
+  <div class="wrapper">
+    <div class="section-label reveal">技术架构</div>
+    <h2 class="section-title reveal">四层参考架构</h2>
+    <p class="section-desc reveal">基于云原生 + 私有化混合部署设计，支持从 SaaS 快速启动到全量自主可控的平滑迁移路径。</p>
+
+    <div class="arch-diagram reveal">
+      <!-- Application Layer -->
+      <div class="arch-layer layer-app">
+        <div class="layer-label" style="color:var(--cyan)">应用层</div>
+        <div class="layer-nodes">
+          <div class="arch-node"><span class="arch-node-icon">💬</span><div class="arch-node-name">智能问答</div><div class="arch-node-sub">Web / App / IM</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🤖</span><div class="arch-node-name">AI Agent</div><div class="arch-node-sub">多步骤自动化</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🔌</span><div class="arch-node-name">业务系统嵌入</div><div class="arch-node-sub">CRM / ERP / IDE</div></div>
+          <div class="arch-node"><span class="arch-node-icon">📊</span><div class="arch-node-name">分析报表</div><div class="arch-node-sub">BI 自然语言查询</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🌐</span><div class="arch-node-name">客户门户</div><div class="arch-node-sub">外部知识服务</div></div>
+        </div>
+      </div>
+
+      <div class="arch-connector"><span>↕ API Gateway · Auth · Rate Limiting · Logging</span></div>
+
+      <!-- Engine Layer -->
+      <div class="arch-layer layer-engine">
+        <div class="layer-label" style="color:var(--purple)">引擎层</div>
+        <div class="layer-nodes">
+          <div class="arch-node"><span class="arch-node-icon">🧠</span><div class="arch-node-name">LLM 路由器</div><div class="arch-node-sub">GPT / Claude / 通义 / 文心</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🔎</span><div class="arch-node-name">混合检索</div><div class="arch-node-sub">向量 + BM25 + 图谱</div></div>
+          <div class="arch-node"><span class="arch-node-icon">📝</span><div class="arch-node-name">Prompt 引擎</div><div class="arch-node-sub">模板 / 压缩 / 溯源</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🔄</span><div class="arch-node-name">Re-Ranker</div><div class="arch-node-sub">BGE-Reranker / Cross-Encoder</div></div>
+        </div>
+      </div>
+
+      <div class="arch-connector"><span>↕ ETL Pipeline · 增量同步 · 向量化 · 分块</span></div>
+
+      <!-- Data Layer -->
+      <div class="arch-layer layer-data">
+        <div class="layer-label" style="color:var(--amber)">数据层</div>
+        <div class="layer-nodes">
+          <div class="arch-node"><span class="arch-node-icon">🗄️</span><div class="arch-node-name">向量数据库</div><div class="arch-node-sub">Milvus / Weaviate</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🕸️</span><div class="arch-node-name">知识图谱</div><div class="arch-node-sub">Neo4j / NebulaGraph</div></div>
+          <div class="arch-node"><span class="arch-node-icon">📦</span><div class="arch-node-name">文档存储</div><div class="arch-node-sub">对象存储 / MinIO</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🗂️</span><div class="arch-node-name">元数据库</div><div class="arch-node-sub">PostgreSQL / MySQL</div></div>
+          <div class="arch-node"><span class="arch-node-icon">⚡</span><div class="arch-node-name">缓存层</div><div class="arch-node-sub">Redis · 语义缓存</div></div>
+        </div>
+      </div>
+
+      <div class="arch-connector"><span>↕ 数据源适配器 · 权限过滤 · 版本管理</span></div>
+
+      <!-- Infra Layer -->
+      <div class="arch-layer layer-infra">
+        <div class="layer-label" style="color:var(--green)">基础层</div>
+        <div class="layer-nodes">
+          <div class="arch-node"><span class="arch-node-icon">☁️</span><div class="arch-node-name">企业知识源</div><div class="arch-node-sub">Confluence / 飞书 / 钉钉</div></div>
+          <div class="arch-node"><span class="arch-node-icon">📂</span><div class="arch-node-name">文件系统</div><div class="arch-node-sub">SharePoint / NAS</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🔐</span><div class="arch-node-name">IAM / SSO</div><div class="arch-node-sub">RBAC 权限管控</div></div>
+          <div class="arch-node"><span class="arch-node-icon">🛡️</span><div class="arch-node-name">安全审计</div><div class="arch-node-sub">DLP · 内容过滤</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code sample -->
+    <div class="blockquote reveal" style="margin-top:40px">
+      <p>核心检索流程：用户查询 → Query Rewrite → 并行向量检索 + BM25 → Reciprocal Rank Fusion 重排序 → Context 注入 Prompt → LLM 生成 → 来源标注 → 结果返回</p>
+      <cite>— RAG Pipeline Architecture (2024 Best Practice)</cite>
+    </div>
+
+    <div class="code-block reveal" data-lang="python" style="margin-top:20px">
+      <span class="co">async def</span> <span class="ck">rag_query</span>(query: <span class="cv2">str</span>, user_ctx: <span class="cv2">UserContext</span>) -&gt; <span class="cv2">RAGResponse</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># 1. 查询改写（扩展语义、消歧）</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;rewritten = <span class="ck">await</span> query_rewriter.<span class="co">rewrite</span>(query)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># 2. 并行检索（向量 + 关键词 + 图谱）</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;results = <span class="ck">await</span> asyncio.<span class="co">gather</span>(<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector_db.<span class="co">search</span>(rewritten, top_k=<span class="ck">20</span>, filter=user_ctx.permissions),<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bm25_index.<span class="co">search</span>(rewritten, top_k=<span class="ck">20</span>),<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># 3. 融合重排序</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;fused = reranker.<span class="co">rrf_merge</span>(*results, top_k=<span class="ck">5</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># 4. 生成并附溯源</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="co">return</span> <span class="ck">await</span> llm_router.<span class="co">generate</span>(query, context=fused, cite=<span class="ck">True</span>)
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     DEPLOYMENT OPTIONS
+═══════════════════════════════════════════════ -->
+<section id="deploy">
+  <div class="wrapper">
+    <div class="section-label reveal">部署方案</div>
+    <h2 class="section-title reveal">三种部署模式对比</h2>
+    <p class="section-desc reveal">根据数据敏感度、IT 能力与预算规模，选择最适合当前阶段的部署模式，并规划平滑升级路径。</p>
+
+    <div class="card-grid" style="margin-bottom:40px">
+      <div class="info-card cv reveal d1">
+        <span class="ic-icon">☁️</span>
+        <div class="ic-title">SaaS 云托管模式</div>
+        <div class="ic-body">适合中小企业快速启动，通过 API 调用商业大模型与向量数据库服务，无需自建运维团队。</div>
+        <ul class="ic-list">
+          <li>启动周期：2–4 周即可上线</li>
+          <li>技术门槛：低，开箱即用</li>
+          <li>成本结构：按用量付费，前期投入低</li>
+          <li>数据安全：依赖服务商合规协议</li>
+          <li>代表方案：Dify / Coze / 企业微信 AI</li>
+        </ul>
+      </div>
+      <div class="info-card am reveal d2">
+        <span class="ic-icon">🏗️</span>
+        <div class="ic-title">混合部署模式</div>
+        <div class="ic-body">主流中大型企业首选。敏感数据私有化存储，非敏感场景调用云端模型，兼顾安全与成本。</div>
+        <ul class="ic-list">
+          <li>启动周期：6–10 周完成核心建设</li>
+          <li>技术门槛：中等，需要 DevOps 团队</li>
+          <li>成本结构：私有硬件 + 云 API 费用</li>
+          <li>数据安全：核心数据不出内网</li>
+          <li>代表方案：私有向量库 + 云端 LLM API</li>
+        </ul>
+      </div>
+      <div class="info-card pp reveal d3">
+        <span class="ic-icon">🏛️</span>
+        <div class="ic-title">全量私有化部署</div>
+        <div class="ic-body">适合金融、政府、军工等高合规要求行业。全链路自主可控，本地推理，数据零出境。</div>
+        <ul class="ic-list">
+          <li>启动周期：12–20 周，含硬件采购</li>
+          <li>技术门槛：高，需 AI 基础设施团队</li>
+          <li>成本结构：GPU 服务器 + 开源模型</li>
+          <li>数据安全：最高级别，物理隔离</li>
+          <li>代表方案：DeepSeek-V4-Pro（开源） / Llama 4 / Qwen3-235B + Milvus 私有集群，vLLM 加速推理</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>SaaS 云托管</th>
+            <th>混合部署</th>
+            <th>全量私有化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>启动速度</td>
+            <td><span class="ct-good">极快（2–4 周）</span></td>
+            <td><span class="ct-warn">中等（6–10 周）</span></td>
+            <td><span class="ct-bad">慢（12–20 周）</span></td>
+          </tr>
+          <tr>
+            <td>数据安全性</td>
+            <td><span class="ct-warn">依赖云服务商</span></td>
+            <td><span class="ct-good">核心数据本地</span></td>
+            <td><span class="ct-good">最高，完全自控</span></td>
+          </tr>
+          <tr>
+            <td>总拥有成本 (3年)</td>
+            <td><span class="ct-bad">高（随规模线性增长）</span></td>
+            <td><span class="ct-warn">中等</span></td>
+            <td><span class="ct-warn">前高后低（摊销后）</span></td>
+          </tr>
+          <tr>
+            <td>模型能力上限</td>
+            <td><span class="ct-good">最新 SOTA 模型</span></td>
+            <td><span class="ct-good">混用 SOTA + 私有</span></td>
+            <td><span class="ct-warn">受本地硬件限制</span></td>
+          </tr>
+          <tr>
+            <td>合规适配性</td>
+            <td><span class="ct-warn">需评估数据出境</span></td>
+            <td><span class="ct-good">可满足大部分合规</span></td>
+            <td><span class="ct-good">金融/政务级合规</span></td>
+          </tr>
+          <tr>
+            <td>运维复杂度</td>
+            <td><span class="ct-good">极低（托管运维）</span></td>
+            <td><span class="ct-warn">中等</span></td>
+            <td><span class="ct-bad">高（需专业团队）</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     ROI & KPI
+═══════════════════════════════════════════════ -->
+<section id="kpi">
+  <div class="wrapper">
+    <div class="section-label reveal">ROI 与 KPI</div>
+    <h2 class="section-title reveal">量化收益与评估指标</h2>
+    <p class="section-desc reveal">AI 知识库的价值必须被量化，才能获得管理层持续支持。以下为可测量的核心指标体系。</p>
+
+    <div class="metric-grid reveal" style="margin-bottom:48px">
+      <div class="metric-card">
+        <div class="metric-num">60%</div>
+        <div class="metric-name">知识检索时间平均缩短</div>
+        <span class="metric-badge">↑ 效率</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">40%</div>
+        <div class="metric-name">新员工 Onboarding 周期压缩</div>
+        <span class="metric-badge">↑ 效率</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">35%</div>
+        <div class="metric-name">客服重复问题自动解答率</div>
+        <span class="metric-badge">↑ 质量</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">3–6月</div>
+        <div class="metric-name">典型企业 ROI 回收周期</div>
+        <span class="metric-badge">↑ 财务</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">92%</div>
+        <div class="metric-name">RAG 回答准确率基准目标</div>
+        <span class="metric-badge">↑ 质量</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">&lt;2s</div>
+        <div class="metric-name">平均响应延迟 SLA 目标</div>
+        <span class="metric-badge">↑ 体验</span>
+      </div>
+    </div>
+
+    <div class="section-label reveal" style="margin-bottom:16px">ROI 价值维度分布</div>
+    <div style="max-width:680px" class="reveal">
+      <div class="roi-bar"><div class="roi-header"><span class="roi-label">员工生产力提升（减少信息检索摩擦）</span><span class="roi-val">+45%</span></div><div class="roi-track"><div class="roi-fill" style="width:45%"></div></div></div>
+      <div class="roi-bar"><div class="roi-header"><span class="roi-label">知识传递速度（新人培训 / 跨部门协作）</span><span class="roi-val">+38%</span></div><div class="roi-track"><div class="roi-fill" style="width:38%"></div></div></div>
+      <div class="roi-bar"><div class="roi-header"><span class="roi-label">客户满意度（问题解决时效 / 一次解决率）</span><span class="roi-val">+32%</span></div><div class="roi-track"><div class="roi-fill" style="width:32%"></div></div></div>
+      <div class="roi-bar"><div class="roi-header"><span class="roi-label">决策质量（数据驱动 / 减少信息盲区）</span><span class="roi-val">+28%</span></div><div class="roi-track"><div class="roi-fill" style="width:28%"></div></div></div>
+      <div class="roi-bar"><div class="roi-header"><span class="roi-label">合规与风险管控（知识一致性 / 审计追溯）</span><span class="roi-val">+22%</span></div><div class="roi-track"><div class="roi-fill" style="width:22%"></div></div></div>
+      <div class="roi-bar"><div class="roi-header"><span class="roi-label">IT 支持成本降低（自助化 / 减少工单）</span><span class="roi-val">+18%</span></div><div class="roi-track"><div class="roi-fill" style="width:18%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     RISK
+═══════════════════════════════════════════════ -->
+<section id="risk">
+  <div class="wrapper">
+    <div class="section-label reveal">风险管控</div>
+    <h2 class="section-title reveal">主要风险与应对策略</h2>
+    <p class="section-desc reveal">AI 知识库建设中最常见的失败原因，往往不是技术问题，而是数据质量、组织变革和治理缺失。</p>
+
+    <div class="g2 reveal" style="gap:20px">
+      <div>
+        <div class="risk-row">
+          <div class="risk-level rl-high">高</div>
+          <div>
+            <div class="risk-name">知识幻觉与错误引用</div>
+            <div class="risk-mitigation">强制开启溯源引用；设置置信度阈值，低于阈值转人工；建立定期人工抽检机制；对高风险领域（法律、财务）叠加人工审核流</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-level rl-high">高</div>
+          <div>
+            <div class="risk-name">数据安全与权限泄露</div>
+            <div class="risk-mitigation">实现细粒度 RBAC 权限过滤（检索结果按角色过滤）；敏感字段脱敏；全链路操作日志审计；定期开展红队测试</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-level rl-medium">中</div>
+          <div>
+            <div class="risk-name">知识库知识陈旧失效</div>
+            <div class="risk-mitigation">建立知识有效期标签；源系统变更自动触发增量更新；设置知识健康度评分（访问量、正确率、更新时间）定期预警</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-level rl-medium">中</div>
+          <div>
+            <div class="risk-name">员工抵触与使用率不足</div>
+            <div class="risk-mitigation">从核心痛点场景切入，早期快速见效；设置使用激励机制；将 AI 工具深度嵌入现有工作流，降低使用摩擦</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="risk-row">
+          <div class="risk-level rl-medium">中</div>
+          <div>
+            <div class="risk-name">检索召回率不足</div>
+            <div class="risk-mitigation">优化分块策略和 Embedding 模型选型；引入混合检索（向量 + BM25）；针对低召回 Query 建立人工扩充机制；引入知识图谱补充长尾查询</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-level rl-medium">中</div>
+          <div>
+            <div class="risk-name">大模型供应商依赖风险</div>
+            <div class="risk-mitigation">设计模型路由层，支持多模型切换；保留私有模型备份方案；合同中明确 SLA 与数据权属条款；定期开展模型切换演练</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-level rl-low">低</div>
+          <div>
+            <div class="risk-name">合规与版权争议</div>
+            <div class="risk-mitigation">明确只使用企业自有授权知识作为知识库来源；建立内容来源溯源链路；咨询法务团队制定 AI 使用规范</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-level rl-low">低</div>
+          <div>
+            <div class="risk-name">成本超支</div>
+            <div class="risk-mitigation">设置 Token 使用量告警与封顶机制；引入语义缓存（相似问题复用结果）；按场景选择轻量级 / 重量级模型组合</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     LLM MATRIX 2026
+═══════════════════════════════════════════════ -->
+<section id="llm">
+  <div class="wrapper">
+    <div class="section-label reveal">大模型选型 · 2026 年 5 月最新</div>
+    <h2 class="section-title reveal">主流大模型选型矩阵</h2>
+    <p class="section-desc reveal">
+      2026 年大模型竞争已进入"场景化专用"阶段。没有万能模型——选型核心逻辑是：<strong style="color:var(--cyan)">场景 × 成本 × 合规</strong> 三维权衡。以下数据来自 2026 年 4–5 月 公开 Benchmark 与 API 文档。
+    </p>
+
+    <!-- Tier 1：国际旗舰闭源 -->
+    <div class="section-label reveal" style="margin-bottom:16px; margin-top:0;">国际旗舰闭源模型</div>
+
+    <div style="overflow-x:auto;" class="reveal">
+      <table class="compare-table" style="min-width:860px;">
+        <thead>
+          <tr>
+            <th style="min-width:180px">模型</th>
+            <th>厂商</th>
+            <th>上下文窗口</th>
+            <th>SWE-bench</th>
+            <th>API 价格 (输入/输出 / 1M Tokens)</th>
+            <th>知识库场景推荐用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="color:var(--cyan);font-weight:700">GPT-5.5</span> <span style="font-size:11px;color:var(--t3)">2026.04</span></td>
+            <td>OpenAI</td>
+            <td><span class="ct-good">1M Token</span></td>
+            <td>~75%+</td>
+            <td>$5 / $30<br><span style="font-size:11px;color:var(--t3)">Pro 版 $30/$180</span></td>
+            <td>复杂 Agent 工作流、多步骤推理、计算机使用</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--cyan);font-weight:700">Claude Opus 4.7</span> <span style="font-size:11px;color:var(--t3)">2026.04</span></td>
+            <td>Anthropic</td>
+            <td><span class="ct-good">1M Token</span></td>
+            <td><span class="ct-good">87.6%</span> <span style="font-size:11px;color:var(--green)">↑ 最高</span></td>
+            <td>$15 / $75<br><span style="font-size:11px;color:var(--t3)">Sonnet 4.6 $3/$15</span></td>
+            <td>Agent 编程、Computer Use、代码知识库首选</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--cyan);font-weight:700">Claude Sonnet 4.6</span> <span style="font-size:11px;color:var(--t3)">2026.03</span></td>
+            <td>Anthropic</td>
+            <td><span class="ct-good">1M Token</span></td>
+            <td>72.7%</td>
+            <td>$3 / $15</td>
+            <td>均衡旗舰，企业知识问答综合首选，性价比最优</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--cyan);font-weight:700">Gemini 2.5 Pro</span> <span style="font-size:11px;color:var(--t3)">持续更新</span></td>
+            <td>Google</td>
+            <td><span class="ct-good">1M Token</span></td>
+            <td>63.8%</td>
+            <td>$1.25 / $10<br><span style="font-size:11px;color:var(--green)">↑ 最便宜旗舰</span></td>
+            <td>大规模长文档处理、Google Workspace 深度集成</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--cyan);font-weight:700">GPT-4.1</span> <span style="font-size:11px;color:var(--t3)">2026 Q1</span></td>
+            <td>OpenAI</td>
+            <td><span class="ct-good">1M Token</span></td>
+            <td>74.9%</td>
+            <td>$2 / $8</td>
+            <td>指令遵循强化版，API 批量调用性价比优</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--purple);font-weight:700">Grok 4 / 4.3</span> <span style="font-size:11px;color:var(--t3)">2026 Q1</span></td>
+            <td>xAI</td>
+            <td>128K</td>
+            <td><span class="ct-good">75%</span> <span style="font-size:11px;color:var(--green)">↑ 代码最强</span></td>
+            <td>$2 / $15<br><span style="font-size:11px;color:var(--t3)">Heavy $300/月</span></td>
+            <td>代码知识库、实时 X 数据集成、深度搜索场景</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--purple);font-weight:700">o3 / o4-mini</span></td>
+            <td>OpenAI</td>
+            <td>200K</td>
+            <td>–</td>
+            <td>$10 / $40<br><span style="font-size:11px;color:var(--t3)">按思考 Token 计</span></td>
+            <td>推理密集型任务：合同审查、数学分析、科研知识库</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tier 2：国产模型 -->
+    <div class="section-label reveal" style="margin-top:48px; margin-bottom:16px;">国产大模型（2026 年第一梯队）</div>
+
+    <div style="overflow-x:auto;" class="reveal">
+      <table class="compare-table" style="min-width:860px;">
+        <thead>
+          <tr>
+            <th style="min-width:200px">模型</th>
+            <th>厂商</th>
+            <th>架构 / 特点</th>
+            <th>上下文</th>
+            <th>API 价格 (¥ / 1M Token)</th>
+            <th>企业知识库推荐场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="color:var(--amber);font-weight:700">DeepSeek-V4-Pro</span> <span style="font-size:11px;color:var(--t3)">2026.04.24 开源</span></td>
+            <td>深度求索</td>
+            <td>MoE + DSA2 稀疏注意力 · FP4 精度 · 多模态</td>
+            <td><span class="ct-good">1M Token ★</span></td>
+            <td><span class="ct-good">¥2 / ¥8</span></td>
+            <td>开源私有化首选，Agent Coding 优于 Sonnet 4.5，私有化成本最低</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--amber);font-weight:700">DeepSeek-V4-Flash</span> <span style="font-size:11px;color:var(--t3)">2026.04.24 开源</span></td>
+            <td>深度求索</td>
+            <td>轻量版 V4 · 推理成本更低</td>
+            <td><span class="ct-good">1M Token</span></td>
+            <td><span class="ct-good">¥0.5 / ¥2</span></td>
+            <td>高频调用场景（客服、FAQ）、低延迟实时问答</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--amber);font-weight:700">DeepSeek-V3.2</span> <span style="font-size:11px;color:var(--t3)">2025.12 正式版</span></td>
+            <td>深度求索</td>
+            <td>671B MoE · DSA 稀疏注意力 · FP8</td>
+            <td>128K</td>
+            <td>¥0.28 / ¥1.12<br><span style="font-size:11px;color:var(--green)">缓存后 ¥0.028</span></td>
+            <td>高并发企业 API 调用，中文理解全球断层第一</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--amber);font-weight:700">DeepSeek-R1</span> <span style="font-size:11px;color:var(--t3)">推理特化</span></td>
+            <td>深度求索</td>
+            <td>强化学习推理 · 可验证思维链</td>
+            <td>128K</td>
+            <td>¥4 / ¥16</td>
+            <td>法务合规审查、复杂逻辑推断、科研文档分析</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--green);font-weight:700">Qwen3-Max-Thinking</span> <span style="font-size:11px;color:var(--t3)">2026.01</span></td>
+            <td>阿里 / Qwen 团队</td>
+            <td>Hybrid-Attention MoE · Thinker-Talker 双模块</td>
+            <td>256K</td>
+            <td>¥3 / ¥12</td>
+            <td>推理能力媲美 GPT-5.5 Thinking，阿里云生态优先</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--green);font-weight:700">Qwen3.6-Max-Preview</span> <span style="font-size:11px;color:var(--t3)">2026.04</span></td>
+            <td>阿里 / Qwen 团队</td>
+            <td>最新旗舰 · 全模态</td>
+            <td>256K</td>
+            <td>¥4 / ¥16</td>
+            <td>国内企业全能选手，多模态文档解析场景</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--green);font-weight:700">Qwen-Flash</span></td>
+            <td>阿里 / Qwen 团队</td>
+            <td>超轻量 · 高并发</td>
+            <td><span class="ct-good">1M Token</span></td>
+            <td><span class="ct-good">¥0.05 / ¥0.40</span></td>
+            <td>最经济的 1M 上下文模型，批量文档处理、轻量问答</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--purple);font-weight:700">Doubao-Seed-1.6</span> <span style="font-size:11px;color:var(--t3)">2026.04</span></td>
+            <td>字节 / 豆包</td>
+            <td>Seed 架构 · Thinking 版可选</td>
+            <td>256K</td>
+            <td>¥2 / ¥8</td>
+            <td>教育、K12、内容创作知识库，飞书生态深度整合</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--purple);font-weight:700">Kimi K2.5</span> <span style="font-size:11px;color:var(--t3)">2026.04 开源</span></td>
+            <td>月之暗面</td>
+            <td>超长上下文专精</td>
+            <td><span class="ct-good">1M Token</span></td>
+            <td>¥1 / ¥4</td>
+            <td>超长文档处理首选（财报、法规、技术手册），OpenRouter 全球前三</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--purple);font-weight:700">GLM-4.5V</span> <span style="font-size:11px;color:var(--t3)">2026.04</span></td>
+            <td>智谱 AI</td>
+            <td>多模态混合推理</td>
+            <td>128K</td>
+            <td>¥3 / ¥12</td>
+            <td>图文混合知识库、视觉文档理解、金融图表解读</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--t2);font-weight:600">文心 4.5（ERNIE 4.5）</span></td>
+            <td>百度</td>
+            <td>知识图谱融合 · 中文权威榜前列</td>
+            <td>128K</td>
+            <td>¥2 / ¥8</td>
+            <td>政务、医疗、金融合规知识库，百度生态深度整合</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 开源私有化模型 -->
+    <div class="section-label reveal" style="margin-top:48px; margin-bottom:16px;">开源 / 私有化部署模型</div>
+    <div class="card-grid reveal" style="margin-bottom:0">
+      <div class="info-card am">
+        <span class="ic-icon">🔓</span>
+        <div class="ic-title">DeepSeek-V4-Pro / Flash</div>
+        <div class="ic-body">2026.04.24 完全开源，支持 1M 上下文，DSA2 稀疏注意力使推理显存需求大幅降低，FP4 精度可在国产 GPU 上运行。私有化部署性价比当前最高。</div>
+        <ul class="ic-list">
+          <li>Pro 版 Agent Coding 优于 Claude Sonnet 4.5</li>
+          <li>Flash 版推理成本与 V3 持平但能力大幅提升</li>
+          <li>支持华为昇腾、国产 GPU，合规友好</li>
+          <li>MIT 开源，可完整私有化</li>
+        </ul>
+      </div>
+      <div class="info-card cv">
+        <span class="ic-icon">🦙</span>
+        <div class="ic-title">Llama 4（Meta）</div>
+        <div class="ic-body">Meta 最新开源旗舰，Scout（17B）/ Maverick（17B-MoE）/ Behemoth（2T 训练中）三款，社区微调版本超 10 万，覆盖从手机到数据中心。</div>
+        <ul class="ic-list">
+          <li>Scout 17B：消费级 GPU 可运行，4090 可本地部署</li>
+          <li>Maverick：MoE 架构，同等效果激活参数更少</li>
+          <li>HuggingFace 生态最完善，微调生态丰富</li>
+          <li>企业知识库微调（LoRA / QLoRA）首选</li>
+        </ul>
+      </div>
+      <div class="info-card gn">
+        <span class="ic-icon">🔷</span>
+        <div class="ic-title">Qwen3 系列（阿里开源）</div>
+        <div class="ic-body">Qwen3 全系列开源，从 0.6B 到 235B MoE，涵盖语言、代码、数学、多模态全场景，中文理解能力在开源模型中领先，同时兼容 OpenAI API 格式。</div>
+        <ul class="ic-list">
+          <li>Qwen3-235B-A22B：MoE 旗舰，激活 22B，推理高效</li>
+          <li>Qwen3-32B：单卡 A100 可推理，企业私有化平衡点</li>
+          <li>Qwen3-Embedding：配套向量化，中文 RAG 组合最优</li>
+          <li>vLLM / Ollama / llama.cpp 全平台支持</li>
+        </ul>
+      </div>
+      <div class="info-card pp">
+        <span class="ic-icon">🌬️</span>
+        <div class="ic-title">Mistral Large 2 · Mixtral</div>
+        <div class="ic-body">法国 Mistral AI 开源旗舰，稀疏 MoE 架构（675B / A41B），256K 上下文，性能位于开源前列，欧盟数据合规友好，GDPR 要求场景首选。</div>
+        <ul class="ic-list">
+          <li>Mixtral 8x22B：开源综合能力强，欧洲企业合规首选</li>
+          <li>Codestral：代码专项，支持 90+ 编程语言</li>
+          <li>Apache 2.0 开源，完整商业化授权</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 模型路由策略 -->
+    <div class="blockquote reveal" style="margin-top:40px">
+      <p><strong style="color:var(--t1)">2026 年企业知识库大模型路由策略：</strong>日常通用问答 → DeepSeek-V4-Flash / Qwen-Flash（低成本高并发）→ 中等复杂查询 → Claude Sonnet 4.6 / DeepSeek-V4-Pro（均衡旗舰）→ 高难度推理任务 → Claude Opus 4.7 / GPT-5.5 / o3（能力天花板）。三层路由策略可降低 60–70% 整体 API 成本，同时保证复杂任务质量。</p>
+      <cite>— 基于 2026 年 5 月公开 Benchmark 与 API 定价数据整理</cite>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     EMBEDDING MODELS 2026
+═══════════════════════════════════════════════ -->
+<section id="embed">
+  <div class="wrapper">
+    <div class="section-label reveal">Embedding 模型 · 2026 年最新</div>
+    <h2 class="section-title reveal">向量化模型选型</h2>
+    <p class="section-desc reveal">Embedding 模型是 RAG 召回质量的核心决定因素。2026 年最优方案已全面走向<strong style="color:var(--cyan)">多语言 × 多模态 × 大窗口</strong>三合一。</p>
+
+    <div style="overflow-x:auto;" class="reveal">
+      <table class="compare-table" style="min-width:900px;">
+        <thead>
+          <tr>
+            <th>模型</th>
+            <th>厂商</th>
+            <th>MTEB 分</th>
+            <th>最大 Token</th>
+            <th>多语言</th>
+            <th>价格</th>
+            <th>推荐场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="color:var(--cyan);font-weight:700">Gemini Embedding 2</span></td>
+            <td>Google</td>
+            <td><span class="ct-good">最高跨语言 0.997</span></td>
+            <td>–</td>
+            <td><span class="ct-good">✓ 最强</span></td>
+            <td>免费额度 / 按量</td>
+            <td>跨语言检索全球最优，多语言企业知识库首选</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--cyan);font-weight:700">Voyage AI voyage-3.5-large</span></td>
+            <td>Voyage AI</td>
+            <td>领先 MTEB</td>
+            <td>32K</td>
+            <td>✓</td>
+            <td>$0.06/1M Token</td>
+            <td>生产规模 RAG 召回质量最高，英文专业文档首选</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--amber);font-weight:700">text-embedding-3-large</span></td>
+            <td>OpenAI</td>
+            <td>强（MTEB 前列）</td>
+            <td>8K</td>
+            <td>部分</td>
+            <td>$0.13/1M Token</td>
+            <td>默认安全选项，OpenAI 生态无缝衔接，通用性最佳</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--amber);font-weight:700">Cohere embed-v4.0</span></td>
+            <td>Cohere</td>
+            <td>强</td>
+            <td>512</td>
+            <td>✓</td>
+            <td>$0.10/1M Token</td>
+            <td>配合 Cohere Rerank v3 使用效果最佳，混合检索利器</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--green);font-weight:700">BAAI BGE-M3</span></td>
+            <td>智源 BAAI</td>
+            <td>强（中文领先）</td>
+            <td>8K</td>
+            <td><span class="ct-good">✓ 中文最优</span></td>
+            <td>开源免费</td>
+            <td>中文企业知识库私有化部署首选，Dense+Sparse+ColBERT 三合一</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--green);font-weight:700">Qwen3-Embedding</span></td>
+            <td>阿里 / Qwen</td>
+            <td>强（中文跨模态）</td>
+            <td>32K</td>
+            <td><span class="ct-good">✓ 跨模态</span></td>
+            <td>开源免费 / 阿里云按量</td>
+            <td>与 Qwen3 模型配套，图文混合检索、中文多模态场景</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--green);font-weight:700">Jina Embeddings v4</span></td>
+            <td>Jina AI</td>
+            <td>71.7 MTEB v2</td>
+            <td><span class="ct-good">8K（晚分块）</span></td>
+            <td>✓ 30+ 语言</td>
+            <td>$0.02/1M Token</td>
+            <td>最高性价比，长文档 RAG（图表 / 表格 / 扫描件），自托管友好</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--purple);font-weight:700">NVIDIA NV-Embed-v2</span></td>
+            <td>NVIDIA</td>
+            <td><span class="ct-good">MTEB 榜顶级</span></td>
+            <td>32K</td>
+            <td>部分</td>
+            <td>开源 / 需 GPU</td>
+            <td>私有化高精度场景，NVIDIA GPU 加速效果最佳</td>
+          </tr>
+          <tr>
+            <td><span style="color:var(--t2);font-weight:600">Nomic Embed v2</span></td>
+            <td>Nomic AI</td>
+            <td>良好</td>
+            <td>8K</td>
+            <td>部分</td>
+            <td>开源 / $0.01/1M</td>
+            <td>低成本开源自托管，小规模知识库快速上线</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="blockquote reveal" style="margin-top:28px">
+      <p><strong style="color:var(--t1)">2026 私有化 Embedding 组合推荐：</strong>中文企业 → BGE-M3（密集）+ SPLADE（稀疏）+ Qwen3-Embedding（跨模态）三路并联，RRF 融合重排序，可实现当前最优中文 RAG 召回效果。国际化多语言企业 → Gemini Embedding 2 或 Jina v4 作为主路，配合 Voyage-3.5 做重排序二次筛选。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     TOOLCHAIN
+═══════════════════════════════════════════════ -->
+<section>
+  <div class="wrapper">
+    <div class="section-label reveal">完整工具栈</div>
+    <h2 class="section-title reveal">技术选型参考（非模型部分）</h2>
+    <p class="section-desc reveal">大模型与 Embedding 之外，其余工具层的选型同样决定系统可靠性。</p>
+
+    <div class="card-grid">
+      <div class="info-card am reveal d1">
+        <span class="ic-icon">🗄️</span>
+        <div class="ic-title">向量数据库</div>
+        <ul class="ic-list">
+          <li>Milvus 2.x（大规模私有化首选，支持稀疏+密集混合）</li>
+          <li>Weaviate（混合搜索友好，内置 BM25 + 向量）</li>
+          <li>Qdrant（高性能轻量，Rust 实现，低延迟）</li>
+          <li>PGVector（PostgreSQL 扩展，现有 PG 生态直接用）</li>
+          <li>Pinecone（云托管 Serverless，零运维）</li>
+          <li>Chroma（本地开发 / 原型验证首选）</li>
+        </ul>
+      </div>
+      <div class="info-card gn reveal d2">
+        <span class="ic-icon">🛠️</span>
+        <div class="ic-title">RAG 框架</div>
+        <ul class="ic-list">
+          <li>LangChain 0.3+（生态最成熟，LCEL 链式编排）</li>
+          <li>LlamaIndex（知识库场景专精，节点管道体系）</li>
+          <li>Dify 1.x（低代码可视化，企业快速上线）</li>
+          <li>RAGFlow（国产全流程，支持复杂 PDF 解析）</li>
+          <li>Haystack 2.x（企业级生产，模块化清晰）</li>
+          <li>OpenClaw / Glean（国内 Agent 生态新兴平台）</li>
+        </ul>
+      </div>
+      <div class="info-card rd reveal d3">
+        <span class="ic-icon">📊</span>
+        <div class="ic-title">评估与监控</div>
+        <ul class="ic-list">
+          <li>RAGAS 0.2（Faithfulness / Relevance / Precision 标准框架）</li>
+          <li>LangSmith（LangChain 官方追踪调试，可视化 Trace）</li>
+          <li>Langfuse（开源成本 / 质量监控仪表盘）</li>
+          <li>Phoenix / Arize（LLM 可观测性，漂移检测）</li>
+          <li>TruLens（多维度 RAG 评估，TruEra 出品）</li>
+          <li>Prometheus + Grafana（底层基础设施监控）</li>
+        </ul>
+      </div>
+      <div class="info-card cv reveal d1">
+        <span class="ic-icon">🔄</span>
+        <div class="ic-title">文档解析与 ETL</div>
+        <ul class="ic-list">
+          <li>MinerU 1.x（PDF 高精度解析，国产领先）</li>
+          <li>Unstructured.io（多格式全能：PDF/PPT/Excel/HTML）</li>
+          <li>Docling（IBM 开源，表格 / 公式识别强）</li>
+          <li>DeepSeek-OCR 2（扫描件 OCR，成本极低）</li>
+          <li>Marker（学术 PDF 解析特化）</li>
+          <li>Apache Airflow / Prefect（ETL 管道调度）</li>
+        </ul>
+      </div>
+      <div class="info-card pp reveal d2">
+        <span class="ic-icon">⚡</span>
+        <div class="ic-title">推理加速与部署</div>
+        <ul class="ic-list">
+          <li>vLLM 0.6+（PagedAttention，吞吐量最强）</li>
+          <li>Ollama（本地一键部署，开发者友好）</li>
+          <li>llama.cpp（CPU 推理，边缘设备部署）</li>
+          <li>TensorRT-LLM（NVIDIA GPU 极致加速）</li>
+          <li>SGLang（结构化生成加速，RAG 输出格式化）</li>
+          <li>MindIE（华为昇腾推理框架，国产 GPU 首选）</li>
+        </ul>
+      </div>
+      <div class="info-card am reveal d3">
+        <span class="ic-icon">🤖</span>
+        <div class="ic-title">Agent 编排框架</div>
+        <ul class="ic-list">
+          <li>LangGraph（有状态多 Agent，最成熟）</li>
+          <li>AutoGen 0.4（微软，多 Agent 对话编排）</li>
+          <li>CrewAI（角色化 Agent 团队）</li>
+          <li>Agno（轻量高性能，取代旧版 Phidata）</li>
+          <li>Claude 原生 Computer Use（操作系统级 Agent）</li>
+          <li>OpenAI Agents SDK（GPT-5.5 原生工具调用）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer style="padding:0 0 20px">
+  <div class="wrapper">
+    <div class="site-footer">
+      <div class="footer-brand">
+        // ENTERPRISE_AI_KB · v3.0 · 2026.05
+      </div>
+      <div class="footer-note">
+        数据基于 2026 年 5 月公开 Benchmark 与官方 API 文档，价格随市场变化，请以官方最新报价为准
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ROI bar animation on scroll
+const roiFills = document.querySelectorAll('.roi-fill');
+const roiObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const w = e.target.style.width;
+      e.target.style.width = '0';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => { e.target.style.width = w; });
+      });
+      roiObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+roiFills.forEach(el => { const w = el.style.width; el.style.width = '0'; roiObs.observe(el); });
+</script>
+</body>
+</html>

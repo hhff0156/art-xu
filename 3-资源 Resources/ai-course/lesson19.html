@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGI 与 AI 未来展望</title>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#e8b84b;--blue:#4a9eff;--teal:#2dd4bf;--purple:#a78bfa;--coral:#f97066;--bg:#0a0e1a;--card:#111827;--t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;--bdr:rgba(255,255,255,0.08);--bdg:rgba(232,184,75,0.25)}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+#deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5% 7%;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 12.5%,rgba(255,255,255,0.008) 12.5%,rgba(255,255,255,0.008) calc(12.5% + 1px));pointer-events:none}
+#ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(10,14,26,0.92);border:1px solid var(--bdr);border-radius:40px;padding:10px 22px;z-index:9999;backdrop-filter:blur(10px)}
+#ctrl button{background:none;border:1px solid var(--bdr);color:var(--t2);font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:all .15s}
+#ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .3s;z-index:9999}
+.sh{display:flex;align-items:center;gap:3%;margin-bottom:4%;flex-shrink:0}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(16px,2.4vw,30px);font-weight:600;color:var(--t1);white-space:nowrap}
+.al{flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+.pn{position:absolute;bottom:3%;right:7%;font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3)}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t3);margin-bottom:4%;line-height:1.6;flex-shrink:0}
+.c1{color:var(--blue)}.c2{color:var(--purple)}.c3{color:var(--teal)}.c4{color:var(--gold)}.c5{color:var(--coral)}
+.b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}.b4{background:var(--gold)}.b5{background:var(--coral)}
+.cover{justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 75% 55% at 82% 50%,#1a2a4a,var(--bg) 70%)}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:4px;color:var(--gold);margin-bottom:2%}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:2%}
+.cover h1 span{color:var(--gold)}
+.c-sub{font-size:clamp(12px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:5%;max-width:48%;line-height:1.75}
+.ctag{display:inline-block;border:1px solid var(--bdg);color:var(--gold);font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-right:8px;margin-bottom:8px}
+.orb{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:50%;opacity:.1}
+.orb circle{fill:none;stroke:var(--blue);stroke-width:1}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;flex:1}
+.pc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5% 4%;position:relative}
+.pb{position:absolute;top:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0}
+.pi{font-size:clamp(18px,2vw,26px);margin-bottom:8%;display:block}
+.pp{font-size:clamp(9px,0.85vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.pn2{font-family:'Noto Serif SC',serif;font-size:clamp(11px,1.2vw,15px);font-weight:600;color:var(--t1);margin-bottom:10%;line-height:1.4}
+.pkw{font-size:clamp(9px,0.95vw,12px);color:var(--t3);line-height:2.1}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%;display:flex;flex-direction:column}
+.ty{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-2px;margin-bottom:2%}
+.th{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:4%;line-height:1.4}
+.tp{list-style:none}
+.tp li{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3% 0 3% 6%;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tp li:last-child{border-bottom:none}
+.tp li::before{content:'';position:absolute;left:0;top:1em;width:5px;height:1px;background:var(--t3)}
+.ts{margin-top:auto;padding-top:4%;font-size:clamp(9px,0.9vw,11px);color:var(--gold);font-style:italic;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06)}
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;flex:1}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%}
+.cl{font-size:clamp(8px,0.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.ct{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.35vw,16px);font-weight:600;margin-bottom:5%;line-height:1.4}
+.cb{font-size:clamp(10px,1.1vw,13px);color:var(--t2);line-height:1.75}
+.cb p{margin-bottom:8%}.cb p:last-child{margin-bottom:0}
+.tr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5%}
+.tg{font-size:clamp(9px,0.85vw,11px);padding:2px 8px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--bdr)}
+.ew{flex:1;overflow:hidden}
+.et{width:100%;border-collapse:collapse}
+.et th{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);text-align:left;padding:2.4%;border-bottom:1px solid var(--bdr);font-weight:400}
+.et td{font-size:clamp(10px,1.05vw,13px);color:var(--t2);padding:2.4%;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.6}
+.et tr:last-child td{border-bottom:none}
+.et td:first-child{color:var(--t1);font-weight:500}
+.ml{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0;margin:3% 0 4%}
+.mn{background:var(--card);border:1px solid var(--bdr);border-radius:3px;padding:2% 3%;font-size:clamp(10px,1.1vw,13px);color:var(--t1);white-space:nowrap}
+.ma{color:var(--gold);font-size:clamp(12px,1.4vw,16px);padding:0 1%}
+.concl{justify-content:center;background:radial-gradient(ellipse 65% 55% at 30% 50%,#0f1f3d,var(--bg) 70%)}
+.cq{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.8vw,22px);font-weight:400;line-height:1.9;color:var(--t1);max-width:75%;margin:0 auto 5%;text-align:center}
+.cq em{color:var(--gold);font-style:normal}
+.ctags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xtag{font-size:clamp(9px,1vw,12px);padding:5px 16px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr);color:var(--t2)}
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="hint">← → 或点击按钮翻页</div>
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide cover active">
+  <div class="c-eye">LESSON 19 &nbsp;|&nbsp; AGI &amp; FUTURE OUTLOOK</div>
+  <h1>AGI 与 <span>AI 未来展望</span></h1>
+  <p class="c-sub">从 LLM 到 AGI、从工具到伙伴：理解 AI 演进的<br>路线、不确定性与可能图景</p>
+  <div>
+    <span class="ctag">AGI 定义</span><span class="ctag">Scaling Law</span><span class="ctag">L1—L5 等级</span>
+    <span class="ctag">超级对齐</span><span class="ctag">具身智能</span><span class="ctag">人机共生</span>
+  </div>
+  <svg class="orb" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="110"/>
+    <circle cx="300" cy="300" r="190"/>
+    <circle cx="300" cy="300" r="265"/>
+    <circle cx="300" cy="300" r="295" stroke-dasharray="4 8"/>
+  </svg>
+  <div class="pn">01 / 10</div>
+</div>
+
+<!-- S02 What is AGI -->
+<div class="slide">
+  <div class="sh"><span class="sn">02</span><h2>什么是 AGI（通用人工智能）</h2><div class="al"></div></div>
+  <p class="si">AGI 没有统一定义。不同机构、研究者、监管者给出的标准各不相同——这正是当前讨论激烈、共识匮乏的原因。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">视角 1</div>
+      <div class="ct c1">能力派定义</div>
+      <div class="cb">
+        <p>能像人类一样在多数有经济价值的认知任务上达到人类水平及以上。</p>
+        <p>OpenAI 章程采用类似口径，强调"广度 + 经济价值"。</p>
+      </div>
+      <div class="tr"><span class="tg">广覆盖</span><span class="tg">经济价值</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">视角 2</div>
+      <div class="ct c2">行为派定义</div>
+      <div class="cb">
+        <p>能在新颖、未训练过的任务上表现良好——具备"举一反三"能力。</p>
+        <p>对应"零样本/少样本泛化能力"和"开放任务自主完成"。</p>
+      </div>
+      <div class="tr"><span class="tg">泛化</span><span class="tg">新任务</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">视角 3</div>
+      <div class="ct c3">认知派定义</div>
+      <div class="cb">
+        <p>具备类人的世界模型、长期规划、自主目标、情感与意识等内在结构。</p>
+        <p>这一派定义最严格，目前争议也最大。</p>
+      </div>
+      <div class="tr"><span class="tg">世界模型</span><span class="tg">意识</span></div>
+    </div>
+  </div>
+  <div class="pn">02 / 10</div>
+</div>
+
+<!-- S03 AGI Levels -->
+<div class="slide">
+  <div class="sh"><span class="sn">03</span><h2>AI 能力的五级阶梯</h2><div class="al"></div></div>
+  <p class="si">DeepMind / OpenAI 等机构提出了 AI 能力分级框架。把"AGI"从一个二元判断变为"渐进谱系"，更易讨论与监管。</p>
+  <div class="pg">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">L1</span><div class="pp">Emerging</div><div class="pn2">初现智能</div><div class="pkw">单任务<br>不及未受训人类<br>早期 NLP<br>狭义 AI</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">L2</span><div class="pp">Competent</div><div class="pn2">合格水平</div><div class="pkw">多数任务<br>达到平均人类<br>当前主流 LLM<br>广义助手</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">L3</span><div class="pp">Expert</div><div class="pn2">专家水平</div><div class="pkw">超越多数人类<br>领域专精<br>科研、编程顶尖<br>近期方向</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">L4</span><div class="pp">Virtuoso</div><div class="pn2">大师水平</div><div class="pkw">超越 99% 人类<br>类世界冠军<br>科学发现<br>未来 5—10 年</div></div>
+    <div class="pc"><div class="pb b5"></div><span class="pi c5">L5</span><div class="pp">ASI</div><div class="pn2">超级智能</div><div class="pkw">超越所有人类<br>认知大跃迁<br>需超级对齐<br>不确定时间</div></div>
+  </div>
+  <div class="pn">03 / 10</div>
+</div>
+
+<!-- S04 Scaling Law -->
+<div class="slide">
+  <div class="sh"><span class="sn">04</span><h2>Scaling Law 规模定律</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c1">第一代</div>
+      <div class="th">参数 × 数据 × 算力</div>
+      <ul class="tp">
+        <li>OpenAI、DeepMind 发现：损失函数随参数、数据、算力按幂律下降</li>
+        <li>Chinchilla 定律：参数与数据应同比例增长，过去多数模型"参数过剩、数据不足"</li>
+        <li>规模定律预测了 GPT-3 → GPT-4 的能力跃迁</li>
+        <li>"涌现能力"：某些能力在达到一定规模后才突然出现</li>
+        <li>是"大力出奇迹"派的理论支柱</li>
+      </ul>
+      <div class="ts">质变源于量变 —— 但成本也指数上升</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">新维度</div>
+      <div class="th">推理时间扩展（Test-time Scaling）</div>
+      <ul class="tp">
+        <li>2024 年 OpenAI o1 验证：推理阶段多花算力，效果显著提升</li>
+        <li>"思考越久、答案越好"——CoT、搜索、自我反思都吃推理算力</li>
+        <li>把 Scaling 从"训练单点"扩展为"训练 + 推理"双引擎</li>
+        <li>训练 Scaling 边际递减后，推理 Scaling 成为新增长点</li>
+        <li>预示"按思考深度计费"的新商业模式</li>
+      </ul>
+      <div class="ts">从"模型大就好"到"思考深就好"</div>
+    </div>
+  </div>
+  <div class="pn">04 / 10</div>
+</div>
+
+<!-- S05 Bottlenecks -->
+<div class="slide">
+  <div class="sh"><span class="sn">05</span><h2>通往 AGI 的核心瓶颈</h2><div class="al"></div></div>
+  <div class="pg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">①</span><div class="pp">瓶颈 1</div><div class="pn2">数据墙</div><div class="pkw">高质量语料趋紧<br>合成数据风险<br>多模态稀缺<br>领域闭门数据</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">②</span><div class="pp">瓶颈 2</div><div class="pn2">推理与规划</div><div class="pkw">长程规划弱<br>因果推理不足<br>世界模型缺失<br>抽象迁移难</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">③</span><div class="pp">瓶颈 3</div><div class="pn2">具身与现实</div><div class="pkw">物理直觉差<br>动作—感知闭环<br>少样本学习<br>真实环境</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">④</span><div class="pp">瓶颈 4</div><div class="pn2">能耗与算力</div><div class="pkw">单次训练耗电<br>晶圆产能<br>电网压力<br>绿电供给</div></div>
+  </div>
+  <div class="pn">05 / 10</div>
+</div>
+
+<!-- S06 Embodied AI -->
+<div class="slide">
+  <div class="sh"><span class="sn">06</span><h2>具身智能：从"屏幕里的脑"到"现实里的身体"</h2><div class="al"></div></div>
+  <p class="si">真正的通用智能需要与物理世界交互。具身智能（Embodied AI）正在让大模型从"语言世界的居民"成为"物理世界的居民"。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">方向 1</div>
+      <div class="ct c1">VLA 模型</div>
+      <div class="cb">
+        <p>Vision-Language-Action：一个模型同时理解视觉、语言、动作。</p>
+        <p>代表：Google RT-2、Figure 02、Tesla Optimus、Physical Intelligence π0。</p>
+      </div>
+      <div class="tr"><span class="tg">VLA</span><span class="tg">机器人大脑</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">方向 2</div>
+      <div class="ct c2">世界模型</div>
+      <div class="cb">
+        <p>训练模型预测世界未来：Sora、Genie、Cosmos 等视频/3D 世界模型。</p>
+        <p>为具身体提供"想象 + 模拟"的内在环境，加速学习。</p>
+      </div>
+      <div class="tr"><span class="tg">Sora</span><span class="tg">Genie</span><span class="tg">仿真</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">方向 3</div>
+      <div class="ct c3">人形机器人</div>
+      <div class="cb">
+        <p>硬件本体快速进步：电机、电池、传感器成本下降，量产临近。</p>
+        <p>结合大模型的"通用大脑"，2026 起进入工业试点与家用试水阶段。</p>
+      </div>
+      <div class="tr"><span class="tg">Humanoid</span><span class="tg">量产</span><span class="tg">工业试点</span></div>
+    </div>
+  </div>
+  <div class="pn">06 / 10</div>
+</div>
+
+<!-- S07 Superalignment -->
+<div class="slide">
+  <div class="sh"><span class="sn">07</span><h2>超级对齐：当 AI 比人类更聪明</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c5">问题</div>
+      <div class="th">弱监督下的对齐难题</div>
+      <ul class="tp">
+        <li>当模型能力超过人类标注员，人类还能可靠地"打分"吗？</li>
+        <li>RLHF 的有效性建立在"人类比模型懂"的前提之上</li>
+        <li>未来需要新的对齐方法，不再依赖人类做最终裁判</li>
+        <li>典型挑战：欺骗性对齐、价值漂移、目标走样</li>
+        <li>这正是 OpenAI、Anthropic 等机构投入"超级对齐"研究的原因</li>
+      </ul>
+      <div class="ts">"如何让我们没法亲自验证的超级智能仍然安全"</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">方向</div>
+      <div class="th">研究中的探索路径</div>
+      <ul class="tp">
+        <li>可扩展监督（Scalable Oversight）：用 AI 协助人类监督更强 AI</li>
+        <li>辩论与多智能体审查（Debate / Recursive Reward Modeling）</li>
+        <li>Weak-to-Strong：用弱模型监督训练更强模型，研究"能力外推"</li>
+        <li>机制可解释性（Mechanistic Interpretability）：理解模型内部</li>
+        <li>红队 + 沙盒 + 部署门控：大规模工程化保障措施</li>
+      </ul>
+      <div class="ts">超级对齐 = 安全的工程 + 价值的工程</div>
+    </div>
+  </div>
+  <div class="pn">07 / 10</div>
+</div>
+
+<!-- S08 Society Impact -->
+<div class="slide">
+  <div class="sh"><span class="sn">08</span><h2>社会影响：可能的图景</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:14%">维度</th>
+          <th style="width:30%">乐观图景</th>
+          <th style="width:30%">谨慎图景</th>
+          <th style="width:26%">关键变量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>就业结构</td><td>AI 接管重复劳动，人类聚焦创造与关系</td><td>白领大规模冲击、再培训不及时</td><td>教育体系、社会保障</td></tr>
+        <tr><td>科研突破</td><td>药物、材料、能源大幅加速</td><td>研究同质化、依赖大模型供应商</td><td>开源生态、算力分布</td></tr>
+        <tr><td>教育公平</td><td>每人拥有"专属一对一教师"</td><td>分层加剧、技能空心化</td><td>课程改革、AI 素养</td></tr>
+        <tr><td>信息生态</td><td>个性化、跨语言知识民主化</td><td>深伪泛滥、信息茧房加剧</td><td>内容标识、平台治理</td></tr>
+        <tr><td>权力结构</td><td>AI 普惠中小企业与个人</td><td>少数巨头掌控基础模型</td><td>反垄断、主权 AI、开源</td></tr>
+        <tr><td>地缘政治</td><td>共同治理、协作研究</td><td>军备竞赛、出口管制升级</td><td>国际机制、信任建立</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">08 / 10</div>
+</div>
+
+<!-- S09 Personal Strategy -->
+<div class="slide">
+  <div class="sh"><span class="sn">09</span><h2>个人与组织的应对策略</h2><div class="al"></div></div>
+  <p class="si">面对不确定的未来，最稳健的策略不是"押注某个时间点"，而是"提升与 AI 协作的元能力"。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">个人</div>
+      <div class="ct c1">学会"驾驶"而非"对抗"</div>
+      <div class="cb">
+        <p>把 AI 作为思考、学习、创造的杠杆，建立稳定的工作流。</p>
+        <p>保留并强化"提问—判断—决策—关系"等 AI 替代不了的能力。</p>
+      </div>
+      <div class="tr"><span class="tg">AI 素养</span><span class="tg">提问力</span><span class="tg">判断力</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">组织</div>
+      <div class="ct c2">从工具采购到能力重塑</div>
+      <div class="cb">
+        <p>把 AI 作为基础设施，重塑流程、岗位、决策机制，而非简单"装个助手"。</p>
+        <p>建立 AI 治理框架，平衡效率、安全、伦理与员工发展。</p>
+      </div>
+      <div class="tr"><span class="tg">流程再造</span><span class="tg">组织进化</span><span class="tg">治理</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">社会</div>
+      <div class="ct c3">共同设计 AI 的边界</div>
+      <div class="cb">
+        <p>政府、行业、学界、公众共同参与规则制定，避免少数主体单方主导。</p>
+        <p>持续投入安全研究、教育公平与社会保障的现代化升级。</p>
+      </div>
+      <div class="tr"><span class="tg">多方治理</span><span class="tg">教育公平</span><span class="tg">公共投入</span></div>
+    </div>
+  </div>
+  <div class="pn">09 / 10</div>
+</div>
+
+<!-- S10 CONCLUSION -->
+<div class="slide concl">
+  <div class="sh" style="justify-content:center;margin-bottom:4%"><span class="sn">10</span><h2>总结</h2><div class="al" style="flex:none;width:60px"></div></div>
+  <p class="cq">AGI 不是一个<em>"日期"</em>，而是一段<em>"渐进过程"</em>。从 LLM 到 Agent，从屏幕到具身，从能力到安全，每一步都在拓展"机器能做"与"人类愿意让机器做"的边界。我们不必被"奇点"叙事裹挟，但也不应低估持续复利的力量——<em>提前理解，谨慎拥抱</em>。</p>
+  <div class="ctags">
+    <span class="xtag">L1—L5 五级阶梯</span>
+    <span class="xtag">Scaling × 推理扩展</span>
+    <span class="xtag">具身智能</span>
+    <span class="xtag">超级对齐</span>
+    <span class="xtag">人机共生</span>
+    <span class="xtag">提前理解 谨慎拥抱</span>
+  </div>
+  <div class="pn">10 / 10</div>
+</div>
+
+</div>
+
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 10</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 10;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

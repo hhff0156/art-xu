@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Coding 与墨家思想的共通之处｜东方工程理性 × 当代技术伦理</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif}
+
+/* ── Engine ──────────────────────────────────── */
+.deck{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(36px,5vh,68px) clamp(28px,7vw,110px) clamp(52px,6vh,80px);opacity:0;transform:translateX(32px);transition:opacity .46s cubic-bezier(.4,0,.2,1),transform .46s cubic-bezier(.4,0,.2,1);pointer-events:none;overflow-y:auto}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto;z-index:2}
+.slide.center{align-items:center;text-align:center}
+
+/* ── Backgrounds (Apple Keynote style) ──────────── */
+.bg-cover{background:radial-gradient(ellipse 90% 70% at 50% 25%,#0a1828 0%,#000 70%)}
+.bg-dark{background:#000}
+.bg-blue{background:radial-gradient(ellipse 75% 65% at 28% 45%,#050e1c 0%,#000 68%)}
+.bg-mid{background:linear-gradient(155deg,#07101c 0%,#000 100%)}
+.bg-green{background:radial-gradient(ellipse 70% 60% at 65% 42%,#061410 0%,#000 68%)}
+.bg-purple{background:radial-gradient(ellipse 70% 60% at 55% 38%,#0d0820 0%,#000 68%)}
+.bg-warm{background:radial-gradient(ellipse 70% 60% at 35% 40%,#1a0e05 0%,#000 70%)}
+
+/* ── Typography ──────────────────────────────── */
+.eyebrow{font-size:clamp(11px,1.1vw,14px);font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#6e6e73;margin-bottom:clamp(12px,1.8vh,20px);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.eyebrow::before{content:"";display:block;width:24px;height:2px;background:linear-gradient(90deg,#2997ff,#bf5af2);border-radius:2px;flex-shrink:0}
+.eyebrow-blue{color:#2997ff}
+.eyebrow-green{color:#30d158}
+.eyebrow-purple{color:#bf5af2}
+.eyebrow-orange{color:#ff9f0a}
+
+h1{font-size:clamp(40px,6vw,84px);line-height:1.04;font-weight:700;letter-spacing:-.044em;color:#f5f5f7;max-width:1100px}
+h2{font-size:clamp(26px,3.8vw,54px);line-height:1.09;font-weight:700;letter-spacing:-.036em;color:#f5f5f7;max-width:1100px;margin-bottom:clamp(14px,2vh,22px)}
+h3{font-size:clamp(14px,1.4vw,19px);font-weight:600;letter-spacing:-.01em;color:#f5f5f7;margin-bottom:6px}
+p.lead{font-size:clamp(15px,1.5vw,21px);line-height:1.62;color:#a1a1a6;max-width:920px;margin-top:clamp(10px,1.5vh,16px)}
+
+.grad{background:linear-gradient(95deg,#2997ff 10%,#bf5af2 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-green{background:linear-gradient(95deg,#30d158,#34c759);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-warm{background:linear-gradient(95deg,#ff9f0a,#ff6b00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-purple{background:linear-gradient(95deg,#bf5af2,#ff375f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.blue{color:#2997ff}.purple{color:#bf5af2}.green{color:#30d158}
+.orange{color:#ff9f0a}.red{color:#ff453a}.silver{color:#8e8e93}
+
+/* ── Cards ───────────────────────────────────── */
+.cards{display:grid;gap:clamp(10px,1.2vw,15px);width:100%;margin-top:clamp(16px,2.5vh,26px)}
+.c1{grid-template-columns:1fr}
+.c2{grid-template-columns:repeat(2,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.c5{grid-template-columns:repeat(5,1fr)}
+.c6{grid-template-columns:repeat(3,1fr)}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:clamp(14px,1.4vw,20px);padding:clamp(16px,1.8vw,24px)}
+.card.blue-c{background:rgba(41,151,255,.07);border-color:rgba(41,151,255,.22)}
+.card.green-c{background:rgba(48,209,88,.07);border-color:rgba(48,209,88,.22)}
+.card.warn-c{background:rgba(255,159,10,.07);border-color:rgba(255,159,10,.22)}
+.card.danger-c{background:rgba(255,69,58,.07);border-color:rgba(255,69,58,.22)}
+.card.purple-c{background:rgba(191,90,242,.07);border-color:rgba(191,90,242,.22)}
+.card.ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.07)}
+.card h3{color:#f5f5f7}
+.card p{font-size:clamp(13px,1.2vw,16px);color:#86868b;line-height:1.5;margin:0}
+.card .num{font-size:clamp(28px,2.8vw,38px);font-weight:700;background:linear-gradient(135deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;line-height:1}
+.card .ch-label{font-size:clamp(20px,2vw,28px);font-weight:700;color:#f5f5f7;margin-bottom:6px;letter-spacing:.04em;line-height:1}
+.card.span2{grid-column:1/-1}
+.card-center{text-align:center}
+
+/* ── Statement ───────────────────────────────── */
+.statement{padding:clamp(20px,2.5vw,32px);border-radius:clamp(14px,1.5vw,22px);max-width:1080px}
+.statement.blue-s{background:rgba(41,151,255,.07);border:1px solid rgba(41,151,255,.2)}
+.statement.green-s{background:rgba(48,209,88,.07);border:1px solid rgba(48,209,88,.2)}
+.statement.purple-s{background:rgba(191,90,242,.07);border:1px solid rgba(191,90,242,.2)}
+.statement.warm-s{background:rgba(255,159,10,.07);border:1px solid rgba(255,159,10,.2)}
+.statement.neutral{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.big-quote{font-size:clamp(20px,2.8vw,40px);line-height:1.4;font-weight:600;letter-spacing:-.03em;color:#f5f5f7}
+
+/* ── Note ────────────────────────────────────── */
+.note{margin-top:clamp(14px,2vh,22px);padding:clamp(14px,1.5vw,20px) clamp(16px,1.8vw,26px);border-radius:clamp(10px,1vw,14px);background:rgba(41,151,255,.07);border-left:3px solid #2997ff;font-size:clamp(13px,1.2vw,16px);color:#a1a1a6;line-height:1.55;max-width:1100px}
+.note.green{background:rgba(48,209,88,.07);border-left-color:#30d158}
+.note.orange{background:rgba(255,159,10,.07);border-left-color:#ff9f0a}
+.note.purple{background:rgba(191,90,242,.07);border-left-color:#bf5af2}
+
+/* ── Flow ────────────────────────────────────── */
+.flow{display:flex;align-items:stretch;width:100%;margin-top:clamp(14px,2vh,24px)}
+.flow-step{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:clamp(12px,1.2vw,16px);padding:clamp(14px,1.6vw,20px) clamp(10px,1vw,14px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.flow-arrow{display:flex;align-items:center;color:#2997ff;font-size:clamp(14px,1.4vw,18px);padding:0 clamp(4px,.6vw,10px);flex-shrink:0}
+.flow-title{font-size:clamp(12px,1.1vw,14px);font-weight:600;color:#f5f5f7;margin-bottom:4px;line-height:1.3}
+
+/* ── Table ───────────────────────────────────── */
+.apple-table{width:100%;border-collapse:collapse;margin-top:clamp(14px,2vh,22px)}
+.apple-table th{padding:clamp(9px,1vh,12px) clamp(12px,1.2vw,16px);font-size:clamp(10px,1vw,12px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6e6e73;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}
+.apple-table td{padding:clamp(11px,1.3vh,15px) clamp(12px,1.2vw,16px);font-size:clamp(13px,1.2vw,16px);color:#a1a1a6;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:top;line-height:1.45}
+.apple-table tr:last-child td{border-bottom:none}
+.apple-table td:first-child{color:#f5f5f7;font-weight:500;white-space:nowrap}
+.apple-table .highlight-row td{color:#f5f5f7}
+.apple-table .highlight-row td:first-child{color:#2997ff}
+
+/* ── Split ───────────────────────────────────── */
+.split{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(20px,2.8vw,36px);align-items:center;width:100%}
+
+/* ── Vis panel ───────────────────────────────── */
+.vis-panel{border-radius:clamp(18px,2vw,28px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);padding:clamp(20px,2.2vw,32px);display:flex;align-items:center;justify-content:center;min-height:clamp(220px,32vh,360px)}
+
+/* ── Pills / Tags ────────────────────────────── */
+.pills{display:flex;flex-wrap:wrap;gap:clamp(6px,.8vw,10px);margin-top:clamp(14px,2vh,22px)}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:clamp(5px,.6vh,8px) clamp(12px,1.2vw,16px);font-size:clamp(12px,1.1vw,15px)}
+.pill.blue{background:rgba(41,151,255,.1);border:1px solid rgba(41,151,255,.25);color:#6cb4f5}
+.pill.green{background:rgba(48,209,88,.1);border:1px solid rgba(48,209,88,.25);color:#86efac}
+.pill.purple{background:rgba(191,90,242,.1);border:1px solid rgba(191,90,242,.25);color:#d8b4fe}
+.pill.orange{background:rgba(255,159,10,.1);border:1px solid rgba(255,159,10,.25);color:#fdba74}
+.pill.gray{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#a1a1a6}
+
+/* ── Cover badge ─────────────────────────────── */
+.cover-badge{display:inline-block;background:rgba(41,151,255,.12);border:1px solid rgba(41,151,255,.28);border-radius:999px;padding:clamp(5px,.6vh,8px) clamp(14px,1.4vw,18px);font-size:clamp(12px,1.1vw,14px);font-weight:500;color:#6cb4f5;margin-bottom:clamp(16px,2.5vh,26px)}
+
+/* ── Icon ────────────────────────────────────── */
+.big-icon{font-size:clamp(32px,3.5vw,52px);line-height:1;margin-bottom:clamp(8px,1vh,14px);display:block}
+
+/* ── List ────────────────────────────────────── */
+ul.clean{list-style:none;padding:0;margin:clamp(8px,1vh,12px) 0 0}
+ul.clean li{font-size:clamp(13px,1.2vw,16px);color:#86868b;padding:clamp(5px,.7vh,8px) 0;border-bottom:1px solid rgba(255,255,255,.055);display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"—";color:#3d3d3f;flex-shrink:0;margin-top:1px}
+
+/* ── Sentence list ───────────────────────────── */
+.sentence-list{display:flex;flex-direction:column;gap:clamp(8px,1vh,11px);margin-top:clamp(16px,2.5vh,26px);max-width:1000px;width:100%}
+.sentence-item{padding:clamp(14px,1.6vh,20px) clamp(16px,1.8vw,24px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(10px,1vw,14px);font-size:clamp(14px,1.3vw,18px);color:#a1a1a6;line-height:1.5;display:flex;gap:14px}
+.sentence-item strong{color:#f5f5f7;flex-shrink:0}
+
+/* ── Six-card grid for Mojia evaluation framework ── */
+.icon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,14px);margin-top:clamp(16px,2.5vh,26px);width:100%}
+.icon-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(14px,1.4vw,20px);padding:clamp(16px,1.8vw,24px) clamp(12px,1.2vw,16px);text-align:center}
+.icon-card h3{font-size:clamp(16px,1.5vw,22px);margin-bottom:6px}
+.icon-card p{font-size:clamp(12px,1.1vw,15px);color:#86868b;line-height:1.5;margin-top:6px}
+.icon-card .ch-num{font-size:clamp(26px,2.4vw,32px);font-weight:700;color:#f5f5f7;letter-spacing:.04em;margin-bottom:4px;line-height:1}
+
+/* ── Nav chrome ──────────────────────────────── */
+.toolbar{position:fixed;top:16px;right:20px;z-index:30;display:flex;gap:7px}
+.toolbar button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f5f5f7;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:inherit;backdrop-filter:blur(20px);transition:background .2s}
+.toolbar button:hover{background:rgba(41,151,255,.18)}
+.footer-bar{position:fixed;left:0;right:0;bottom:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(28px,7vw,110px);z-index:10;pointer-events:none}
+.footer-label{font-size:11px;color:#3d3d3f;letter-spacing:.03em}
+.pg-num{font-size:11px;color:#3d3d3f}
+.progress-line{position:fixed;bottom:0;left:0;height:1.5px;background:linear-gradient(90deg,#2997ff,#bf5af2,#30d158);transition:width .32s ease;z-index:30}
+
+/* ── Responsive ──────────────────────────────── */
+@media(max-width:960px){
+  .c3,.c4,.c5,.c6{grid-template-columns:repeat(2,1fr)}
+  .icon-grid{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .flow{flex-wrap:wrap;gap:8px}
+  .flow-arrow{transform:rotate(90deg);width:100%;justify-content:center;padding:4px 0}
+  .flow-step{min-width:clamp(100px,38%,180px);flex:1 1 40%}
+}
+@media(max-width:600px){
+  .c2,.c3,.c4,.c5,.c6{grid-template-columns:1fr}
+  .icon-grid{grid-template-columns:1fr}
+  .toolbar{display:none}
+  .apple-table th,.apple-table td{padding:8px 10px;font-size:12px}
+  .footer-bar{padding:0 20px;height:40px}
+  .footer-label{font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="prevSlide()">← 上一页</button>
+  <button onclick="nextSlide()">下一页 →</button>
+  <button onclick="toggleFS()">全屏</button>
+  <button onclick="dlHTML()">下载</button>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ① 封面 -->
+<section class="slide bg-cover center">
+  <div class="cover-badge">主题报告 · 东方思想 × 当代技术</div>
+  <h1>AI Coding 与<br><span class="grad">墨家思想</span>的共通之处</h1>
+  <p class="lead" style="text-align:center;margin:clamp(14px,2vh,22px) auto 0;max-width:780px">从兼爱、尚贤、节用、非攻、三表法出发<br>理解人工智能时代的技术伦理、工程精神与社会价值</p>
+  <div class="pills" style="justify-content:center;margin-top:clamp(18px,2.5vh,28px)">
+    <span class="pill blue">技术普惠</span>
+    <span class="pill blue">工程理性</span>
+    <span class="pill blue">公共利益</span>
+    <span class="pill blue">可验证性</span>
+  </div>
+</section>
+
+<!-- ② 核心观点 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eyebrow-blue">核心观点</div>
+  <h2>技术应当<span class="grad">有用、有度、可验证</span><br>并服务更多人</h2>
+  <p class="lead" style="text-align:center;margin:0 auto">AI Coding 与墨家思想的共通点，不只是二者都重视技术。</p>
+  <div class="statement green-s" style="margin-top:clamp(20px,3vh,32px)">
+    <p class="big-quote" style="text-align:center">好的 AI，不只是更像人，<br>而是更能<span class="grad-green">帮助人、节省人力、减少伤害、扩大公平</span>，<br>并经得起实践验证。</p>
+  </div>
+</section>
+
+<!-- ③ 三个共通维度 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">共通维度</div>
+  <h2>从三个层面看二者的<span class="blue">深层共鸣</span></h2>
+  <div class="cards c3">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>从目标看</h3>
+      <p>二者都关注"利天下"——即提高整体社会效益，让技术服务于公共利益。</p>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>从方法看</h3>
+      <p>二者都重视规则、验证、效率和实践结果，反对空谈而强调可操作性。</p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>从伦理看</h3>
+      <p>二者都提醒我们，技术能力必须受到价值约束，强大不等于正当。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 总体对应关系 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">总体对应</div>
+  <h2>墨家思想 × <span class="blue">AI Coding</span> 对应关系图</h2>
+  <p class="lead">墨家思想可视为古代中国的"工程理性"传统，AI coding 则是当代技术生产方式的代表。</p>
+  <table class="apple-table">
+    <thead><tr><th>墨家思想</th><th>核心含义</th><th>AI / AI Coding 对应点</th></tr></thead>
+    <tbody>
+      <tr class="highlight-row"><td>兼爱</td><td>普遍关怀，扩大受益范围</td><td>AI 普惠化，降低技术门槛</td></tr>
+      <tr><td>尚贤</td><td>任人唯能，不唯出身</td><td>重视解决问题能力，弱化学历背景</td></tr>
+      <tr class="highlight-row"><td>节用</td><td>反浪费，重效率</td><td>自动化重复劳动，提升开发效率</td></tr>
+      <tr><td>三表法</td><td>以依据、经验和效果验证判断</td><td>测试、评估、上线反馈、可复现</td></tr>
+      <tr class="highlight-row"><td>非攻</td><td>反对不义伤害</td><td>AI 安全、反滥用、限制攻击性用途</td></tr>
+      <tr><td>尚同</td><td>统一规则，协同治理</td><td>工程规范、协议标准、模型治理</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ⑤ 利天下 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-green">利天下</div>
+  <h2>技术的<span class="grad-green">实用主义方向</span></h2>
+  <p class="lead">墨家判断一项制度或技术是否值得提倡，关键看它能否增加公共利益、减少社会损耗。AI coding 的价值也主要体现在现实效率提升上。</p>
+  <div class="cards c2" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card green-c">
+      <div class="ch-label">墨家视角</div>
+      <ul class="clean">
+        <li>兴天下之利，除天下之害</li>
+        <li>反对空谈，强调实际效果</li>
+        <li>技术与制度应服务民众生活</li>
+      </ul>
+    </div>
+    <div class="card blue-c">
+      <div class="ch-label">AI Coding 视角</div>
+      <ul class="clean">
+        <li>提高软件开发效率</li>
+        <li>减少重复劳动和低价值劳动</li>
+        <li>帮助更多人把想法变成产品</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note green">归纳：AI 的价值不在于炫技，而在于能否解决真实问题。</div>
+</section>
+
+<!-- ⑥ 兼爱 - 普惠 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">兼爱</div>
+  <h2>AI 普惠化与<span class="blue">能力扩散</span></h2>
+  <p class="lead">墨家的"兼爱"强调超越狭隘群体利益，关注更广泛的人群。AI coding 正在让软件创造能力从专业程序员扩散到更多普通人。</p>
+  <div class="sentence-list">
+    <div class="sentence-item"><strong>降低门槛</strong>非科班用户也可以借助 AI 构建原型、脚本和应用。</div>
+    <div class="sentence-item"><strong>扩大参与</strong>设计师、产品经理、学生、小企业主都能参与技术创造。</div>
+    <div class="sentence-item"><strong>促进普惠</strong>教育、医疗、政务、无障碍等领域都能从 AI 中受益。</div>
+  </div>
+  <div class="statement blue-s" style="margin-top:clamp(16px,2vh,22px)">
+    <p style="font-size:clamp(15px,1.5vw,20px);line-height:1.55;color:#f5f5f7">从墨家角度看，技术不应只属于少数精英，而应成为更多人<span class="blue">可使用、可理解、可受益</span>的公共能力。</p>
+  </div>
+</section>
+
+<!-- ⑦ 尚贤 - 能力优先 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">尚贤</div>
+  <h2>从身份导向到<span class="blue">能力导向</span></h2>
+  <p class="lead">墨家反对以血统、门第决定人的位置，强调"尚贤使能"。AI coding 也在改变技术行业的人才评价方式。</p>
+  <div class="cards c2">
+    <div class="card ghost">
+      <div class="ch-label silver">过去更强调</div>
+      <ul class="clean">
+        <li>科班背景</li>
+        <li>语法熟练度</li>
+        <li>框架经验</li>
+        <li>公司履历</li>
+      </ul>
+    </div>
+    <div class="card blue-c">
+      <div class="ch-label blue">AI 时代更强调</div>
+      <ul class="clean">
+        <li>问题定义能力</li>
+        <li>任务拆解能力</li>
+        <li>判断 AI 输出质量的能力</li>
+        <li>测试、验证和系统整合能力</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">归纳：AI coding 让"会解决问题"比"只会写代码"更重要。</div>
+</section>
+
+<!-- ⑧ 节用 - 降本增效 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-orange">节用</div>
+  <h2>减少浪费与<span class="grad-warm">重复劳动</span></h2>
+  <p class="lead">墨家的"节用"并不是简单节省，而是反对把资源消耗在低效、虚饰和无实际收益的事情上。</p>
+  <table class="apple-table">
+    <thead><tr><th>重复劳动类型</th><th>AI Coding 的作用</th><th>墨家式理解</th></tr></thead>
+    <tbody>
+      <tr><td>样板代码</td><td>自动生成基础结构</td><td>减少低价值手工劳动</td></tr>
+      <tr class="highlight-row"><td>单元测试</td><td>辅助生成测试用例</td><td>提高可靠性，降低返工</td></tr>
+      <tr><td>文档撰写</td><td>生成接口说明和使用示例</td><td>提升协作效率</td></tr>
+      <tr class="highlight-row"><td>遗留代码理解</td><td>解释逻辑、辅助重构</td><td>节省维护成本</td></tr>
+    </tbody>
+  </table>
+  <div class="note orange">墨家式 AI 使用方式："少一点噱头，多一点有用"。</div>
+</section>
+
+<!-- ⑨ 三表法 - 可验证性 -->
+<section class="slide bg-purple">
+  <div class="eyebrow eyebrow-purple">三表法</div>
+  <h2>AI 输出必须<span class="grad-purple">接受验证</span></h2>
+  <p class="lead">墨家强调判断一种主张不能只看辞藻，而要看依据、经验和实际效果。这与 AI coding 中的测试、评估和可复现精神高度一致。</p>
+  <table class="apple-table">
+    <thead><tr><th>墨家三表思路</th><th>AI Coding 对应做法</th><th>核心目的</th></tr></thead>
+    <tbody>
+      <tr class="highlight-row"><td>有本之者</td><td>检查需求、文档、上下文和已有代码</td><td>确认输出有依据</td></tr>
+      <tr class="highlight-row"><td>有原之者</td><td>运行测试、查看日志、收集反馈</td><td>确认结果经得起实践检验</td></tr>
+      <tr class="highlight-row"><td>有用之者</td><td>观察上线效果、性能、安全性和用户体验</td><td>确认真正产生价值</td></tr>
+    </tbody>
+  </table>
+  <div class="statement purple-s" style="margin-top:clamp(14px,2vh,22px)">
+    <p style="font-size:clamp(15px,1.5vw,20px);line-height:1.55;color:#f5f5f7;text-align:center">AI 生成代码不等于代码正确。<br>真正可靠的工程实践，必须经过<span class="purple">测试、审查和验证</span>。</p>
+  </div>
+</section>
+
+<!-- ⑩ 非攻 - AI 安全 -->
+<section class="slide bg-warm">
+  <div class="eyebrow eyebrow-orange">非攻</div>
+  <h2>AI 技术的<span class="grad-warm">伦理边界</span></h2>
+  <p class="lead">墨家主张"非攻"，反对不义伤害。在 AI 时代，这可以转化为对技术滥用、攻击性应用和社会风险的警惕。</p>
+  <div class="cards c2">
+    <div class="card green-c">
+      <div class="ch-label green">AI 的正向用途</div>
+      <ul class="clean">
+        <li>漏洞检测与修复</li>
+        <li>反诈骗与风险识别</li>
+        <li>医疗辅助与教育普惠</li>
+        <li>灾害预警与公共服务</li>
+      </ul>
+    </div>
+    <div class="card danger-c">
+      <div class="ch-label red">AI 的风险用途</div>
+      <ul class="clean">
+        <li>自动化网络攻击</li>
+        <li>深度伪造与诈骗</li>
+        <li>舆论操控</li>
+        <li>隐私侵犯与大规模监控</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note orange">技术强大不自动等于正当，关键在于它<strong style="color:#f5f5f7">保护人还是伤害人</strong>。</div>
+</section>
+
+<!-- ⑪ 尚同 - 工程治理 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">尚同</div>
+  <h2>复杂系统需要<span class="blue">共同规则</span></h2>
+  <p class="lead">墨家的"尚同"强调统一标准和行动秩序。在 AI coding 与现代软件工程中，这体现为规范、协议、审计和治理体系。</p>
+  <div class="cards c5">
+    <div class="card blue-c card-center"><h3>代码规范</h3><p>统一风格、结构和质量标准</p></div>
+    <div class="card blue-c card-center"><h3>接口标准</h3><p>统一 API、数据格式和服务协议</p></div>
+    <div class="card blue-c card-center"><h3>安全治理</h3><p>明确权限、日志、审计和责任边界</p></div>
+    <div class="card blue-c card-center"><h3>模型治理</h3><p>管理模型调用、数据输入与输出风险</p></div>
+    <div class="card blue-c card-center"><h3>人机协作</h3><p>明确 AI 自动 vs 人工审查的边界</p></div>
+  </div>
+  <div class="statement blue-s" style="margin-top:clamp(14px,2vh,22px)">
+    <p style="font-size:clamp(15px,1.5vw,20px);line-height:1.55;color:#f5f5f7;text-align:center">协作越复杂，越需要共同标准；<br>自动化越强，越需要<span class="blue">治理边界</span>。</p>
+  </div>
+</section>
+
+<!-- ⑫ 墨家逻辑与计算思维 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">名辩之学</div>
+  <h2>墨家逻辑与<span class="blue">现代计算思维</span></h2>
+  <p class="lead">墨家后期发展出名辩、分类、推理等逻辑思想。这与编程中的概念定义、类型系统、模块边界和形式化规则有相似之处。</p>
+  <div class="split" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card ghost">
+      <div class="ch-label silver">墨家逻辑关注</div>
+      <ul class="clean">
+        <li>名与实的关系</li>
+        <li>概念分类</li>
+        <li>同异判断</li>
+        <li>因果与规则</li>
+      </ul>
+    </div>
+    <div class="card blue-c">
+      <div class="ch-label blue">编程思维关注</div>
+      <ul class="clean">
+        <li>变量命名</li>
+        <li>函数职责</li>
+        <li>类型约束</li>
+        <li>接口契约</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">需求越清楚，概念越稳定，AI coding 的输出越可靠。</div>
+</section>
+
+<!-- ⑬ 关键差异 -->
+<section class="slide bg-warm">
+  <div class="eyebrow eyebrow-orange">关键差异</div>
+  <h2>AI 不天然等于<span class="grad-warm">墨家理想</span></h2>
+  <p class="lead">尽管 AI coding 与墨家思想有许多相通之处，但二者不能简单等同。AI 是工具，墨家是带有明确价值目标的思想体系。</p>
+  <table class="apple-table">
+    <thead><tr><th>差异点</th><th>具体表现</th><th>启示</th></tr></thead>
+    <tbody>
+      <tr><td>AI 没有天然伦理目标</td><td>既可用于公益，也可用于欺骗、操控和伤害</td><td>需要人类价值约束</td></tr>
+      <tr class="highlight-row"><td>AI 可能高耗能</td><td>大模型训练和推理消耗大量算力与电力</td><td>需要绿色 AI 和高效部署</td></tr>
+      <tr><td>AI 可能放大攻击能力</td><td>自动化攻击、恶意代码、深伪诈骗等风险上升</td><td>需要安全治理和使用边界</td></tr>
+      <tr class="highlight-row"><td>AI 可能制造低质信息</td><td>批量生成无意义内容，增加信息噪音</td><td>应强调真实价值而非数量堆积</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ⑭ 归纳模型 - 墨家视角下的好AI -->
+<section class="slide bg-dark">
+  <div class="eyebrow eyebrow-blue">归纳模型</div>
+  <h2>墨家视角下的<span class="grad">好 AI</span></h2>
+  <p class="lead">如果用墨家思想来评价 AI coding 和 AI 发展，可以形成一个简明的判断模型——六字法则。</p>
+  <div class="icon-grid">
+    <div class="icon-card">
+      <div class="ch-num blue">有用</div>
+      <h3>是否真正解决问题？</h3>
+      <p>而不是制造概念噱头</p>
+    </div>
+    <div class="icon-card">
+      <div class="ch-num green">普惠</div>
+      <h3>是否让更多人受益？</h3>
+      <p>而不是只强化少数人的优势</p>
+    </div>
+    <div class="icon-card">
+      <div class="ch-num orange">节制</div>
+      <h3>是否减少浪费？</h3>
+      <p>而不是消耗资源制造低价值产出</p>
+    </div>
+    <div class="icon-card">
+      <div class="ch-num purple">可证</div>
+      <h3>是否经得起检验？</h3>
+      <p>测试、审查、反馈和效果验证</p>
+    </div>
+    <div class="icon-card">
+      <div class="ch-num red">不害</div>
+      <h3>是否避免伤害？</h3>
+      <p>不被用于攻击、欺骗和控制</p>
+    </div>
+    <div class="icon-card">
+      <div class="ch-num blue">可治</div>
+      <h3>是否清晰可治理？</h3>
+      <p>有规范、责任、权限和机制</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑮ 总结金句 -->
+<section class="slide bg-cover center active">
+  <div class="eyebrow eyebrow-blue">最"墨家"的地方</div>
+  <h2>把技术变成<br><span class="grad">可用、可验证、可普惠</span>的公共能力</h2>
+  <div class="statement blue-s" style="margin-top:clamp(20px,3vh,32px)">
+    <p class="big-quote" style="text-align:center">从墨家视角看，AI 的最高价值不是"更聪明"或"更炫酷"，<br>而是能否帮助人类<span class="grad">减少无效劳动、扩大公平机会、降低社会成本</span>，<br>并避免技术伤害。</p>
+  </div>
+  <div class="pills" style="justify-content:center;margin-top:clamp(20px,3vh,28px)">
+    <span class="pill blue">利人</span>
+    <span class="pill green">节用</span>
+    <span class="pill purple">可证</span>
+    <span class="pill orange">非攻</span>
+    <span class="pill blue">可治</span>
+  </div>
+</section>
+
+<!-- ⑯ 五句话收束 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eyebrow-blue">关键收束</div>
+  <h2>读懂 AI 与墨家共通的<span class="blue">五句话</span></h2>
+  <div class="sentence-list">
+    <div class="sentence-item"><strong>1.</strong> 好的 AI，应当利人、节用、可证、非攻、可治。</div>
+    <div class="sentence-item"><strong>2.</strong> 兼爱即普惠：让技术从少数精英扩散到更多普通人。</div>
+    <div class="sentence-item"><strong>3.</strong> 三表法即工程纪律：依据、经验、效果，缺一不可。</div>
+    <div class="sentence-item"><strong>4.</strong> 非攻即伦理边界：技术强大不自动等于正当。</div>
+    <div class="sentence-item"><strong>5.</strong> 尚同即治理：自动化越强，越需要规则与责任。</div>
+  </div>
+</section>
+
+<!-- ⑰ 结束页 -->
+<section class="slide bg-cover center">
+  <div class="cover-badge">谢谢观看</div>
+  <h1>以<span class="grad">墨家</span>观<span class="grad-green">AI</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(14px,2vh,22px) auto 0;max-width:780px">技术越强，越需要<span class="blue">公共价值</span>、<span class="green">工程理性</span>与<span class="orange">伦理边界</span>。</p>
+</section>
+
+</main>
+
+<div class="footer-bar">
+  <div class="footer-label">AI Coding 与墨家思想的共通之处</div>
+  <div class="pg-num" id="pgNum">15 / 17</div>
+</div>
+<div class="progress-line" id="bar" style="width: 88.2353%;"></div>
+
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const pgNum=document.getElementById('pgNum');
+const bar=document.getElementById('bar');
+let cur=0;
+function show(i){
+  if(i<0)i=0;if(i>=slides.length)i=slides.length-1;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop=0;
+  pgNum.textContent=`${cur+1} / ${slides.length}`;
+  bar.style.width=`${((cur+1)/slides.length)*100}%`;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function nextSlide(){show(cur+1)}
+function prevSlide(){show(cur-1)}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+function dlHTML(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+  a.download='墨家与AI-Apple风格.html';a.click();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextSlide()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide()}
+  if(e.key==='Home'){e.preventDefault();show(0)}
+  if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+  if(e.key.toLowerCase()==='f')toggleFS();
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('.toolbar'))return;
+  if(e.target.closest('a,button'))return;
+  e.clientX>window.innerWidth*.6?nextSlide():e.clientX<window.innerWidth*.22?prevSlide():null;
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].screenX;if(Math.abs(d)>50)d>0?nextSlide():prevSlide()},{passive:true});
+const h=parseInt(location.hash.replace('#',''));
+if(!isNaN(h))show(h-1);
+</script>
+
+
+</body></html>

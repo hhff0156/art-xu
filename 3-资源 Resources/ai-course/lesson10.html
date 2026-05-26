@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw 与 Hermes Agent｜两种持久化 AI 智能体的范式之争</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif}
+
+/* ── Engine ──────────────────────────── */
+.deck{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(32px,4.5vh,64px) clamp(28px,7vw,108px) clamp(48px,5.5vh,72px);opacity:0;transform:translateX(32px);transition:opacity .44s cubic-bezier(.4,0,.2,1),transform .44s cubic-bezier(.4,0,.2,1);pointer-events:none;overflow-y:auto}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto;z-index:2}
+.slide.center{align-items:center;text-align:center}
+
+/* ── Backgrounds (Apple Keynote) ─────── */
+.bg-cover{background:radial-gradient(ellipse 90% 70% at 50% 25%,#0a1828 0%,#000 70%)}
+.bg-dark{background:#000}
+.bg-blue{background:radial-gradient(ellipse 75% 65% at 28% 45%,#050e1c 0%,#000 68%)}
+.bg-teal{background:radial-gradient(ellipse 70% 60% at 60% 40%,#031414 0%,#000 68%)}
+.bg-purple{background:radial-gradient(ellipse 70% 60% at 55% 38%,#0d0820 0%,#000 68%)}
+.bg-warm{background:radial-gradient(ellipse 70% 60% at 35% 40%,#1a0e05 0%,#000 70%)}
+.bg-vs{background:radial-gradient(ellipse 50% 65% at 25% 50%,#050e1c 0%,#000 60%),radial-gradient(ellipse 50% 65% at 75% 50%,#0d0820 0%,#000 60%)}
+.bg-end{background:radial-gradient(ellipse 80% 70% at 45% 30%,#0a1828 0%,#000 70%)}
+
+/* ── Eyebrow ─────────────────────────── */
+.eyebrow{font-size:clamp(10px,1vw,13px);font-weight:600;letter-spacing:.13em;text-transform:uppercase;margin-bottom:clamp(10px,1.6vh,18px);display:flex;align-items:center;gap:9px;flex-shrink:0;color:#6e6e73}
+.eyebrow::before{content:"";display:block;width:22px;height:2px;border-radius:2px;flex-shrink:0}
+.eb-blue::before{background:linear-gradient(90deg,#2997ff,#bf5af2)}.eb-blue{color:#2997ff}
+.eb-teal::before{background:linear-gradient(90deg,#5ac8f5,#30d158)}.eb-teal{color:#5ac8f5}
+.eb-green::before{background:linear-gradient(90deg,#30d158,#34c759)}.eb-green{color:#30d158}
+.eb-orange::before{background:linear-gradient(90deg,#ff9f0a,#ff6b00)}.eb-orange{color:#ff9f0a}
+.eb-red::before{background:linear-gradient(90deg,#ff453a,#ff9f0a)}.eb-red{color:#ff453a}
+.eb-purple::before{background:linear-gradient(90deg,#bf5af2,#ff375f)}.eb-purple{color:#bf5af2}
+
+/* ── Typography ──────────────────────── */
+h1{font-size:clamp(38px,5.8vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.044em;color:#f5f5f7;max-width:1100px}
+h2{font-size:clamp(24px,3.5vw,50px);line-height:1.09;font-weight:700;letter-spacing:-.036em;color:#f5f5f7;max-width:1100px;margin-bottom:clamp(12px,1.8vh,20px)}
+h3{font-size:clamp(13px,1.32vw,18px);font-weight:600;letter-spacing:-.01em;color:#f5f5f7;margin-bottom:5px}
+p.lead{font-size:clamp(14px,1.45vw,20px);line-height:1.62;color:#a1a1a6;max-width:920px;margin-top:clamp(8px,1.3vh,14px)}
+
+.grad{background:linear-gradient(95deg,#2997ff 10%,#bf5af2 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-teal{background:linear-gradient(95deg,#5ac8f5,#30d158);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-purple{background:linear-gradient(95deg,#bf5af2,#ff375f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-warm{background:linear-gradient(95deg,#ff9f0a,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-orange{background:linear-gradient(95deg,#ff9f0a,#ff6b00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.blue{color:#2997ff}.teal{color:#5ac8f5}.green{color:#30d158}
+.orange{color:#ff9f0a}.red{color:#ff453a}.silver{color:#8e8e93}.purple{color:#bf5af2}
+
+/* ── Cards ───────────────────────────── */
+.cards{display:grid;gap:clamp(9px,1vw,13px);width:100%;margin-top:clamp(12px,2vh,22px)}
+.c2{grid-template-columns:repeat(2,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.c5{grid-template-columns:repeat(5,1fr)}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:clamp(13px,1.3vw,18px);padding:clamp(14px,1.6vw,22px)}
+.card.blue-c{background:rgba(41,151,255,.07);border-color:rgba(41,151,255,.22)}
+.card.teal-c{background:rgba(90,200,245,.07);border-color:rgba(90,200,245,.22)}
+.card.green-c{background:rgba(48,209,88,.07);border-color:rgba(48,209,88,.22)}
+.card.warn-c{background:rgba(255,159,10,.07);border-color:rgba(255,159,10,.22)}
+.card.danger-c{background:rgba(255,69,58,.07);border-color:rgba(255,69,58,.22)}
+.card.purple-c{background:rgba(191,90,242,.07);border-color:rgba(191,90,242,.22)}
+.card.ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
+.card h3{color:#f5f5f7}
+.card p{font-size:clamp(12px,1.1vw,15px);color:#86868b;line-height:1.5;margin:0}
+.card .num{font-size:clamp(24px,2.5vw,34px);font-weight:700;background:linear-gradient(135deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:7px;line-height:1}
+.card.span2{grid-column:1/-1}
+.card-center{text-align:center}
+
+/* ── Big VS Cards (for product comparison) ── */
+.vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,1.6vw,24px);width:100%;margin-top:clamp(14px,2vh,22px);align-items:stretch}
+.vs-card{padding:clamp(20px,2.2vw,32px);border-radius:clamp(16px,1.6vw,22px);display:flex;flex-direction:column;gap:clamp(8px,1vh,12px)}
+.vs-card.left{background:linear-gradient(155deg,rgba(41,151,255,.1) 0%,rgba(41,151,255,.03) 100%);border:1px solid rgba(41,151,255,.25)}
+.vs-card.right{background:linear-gradient(155deg,rgba(191,90,242,.1) 0%,rgba(191,90,242,.03) 100%);border:1px solid rgba(191,90,242,.25)}
+.vs-card .vs-name{font-size:clamp(22px,2.4vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.vs-card .vs-tagline{font-size:clamp(12px,1.1vw,15px);color:#a1a1a6;line-height:1.5}
+.vs-card ul{list-style:none;padding:0;margin:clamp(6px,1vh,10px) 0 0}
+.vs-card ul li{font-size:clamp(12px,1.15vw,16px);color:#86868b;padding:clamp(4px,.6vh,7px) 0;border-bottom:1px solid rgba(255,255,255,.06);line-height:1.45;display:flex;align-items:flex-start;gap:8px}
+.vs-card ul li:last-child{border-bottom:none}
+.vs-card ul li::before{content:"—";color:#3d3d3f;flex-shrink:0;margin-top:1px}
+.vs-divider{display:flex;align-items:center;justify-content:center;font-size:clamp(20px,2.4vw,32px);font-weight:800;letter-spacing:-.02em;color:#3d3d3f;padding:0 clamp(2px,.4vw,8px);writing-mode:vertical-rl;transform:rotate(180deg)}
+.vs-divider span{background:linear-gradient(180deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;transform:rotate(180deg);writing-mode:horizontal-tb;display:inline-block}
+
+/* ── Statement ───────────────────────── */
+.statement{padding:clamp(18px,2.2vw,30px);border-radius:clamp(13px,1.4vw,20px);max-width:1080px}
+.st-blue{background:rgba(41,151,255,.07);border:1px solid rgba(41,151,255,.2)}
+.st-teal{background:rgba(90,200,245,.07);border:1px solid rgba(90,200,245,.2)}
+.st-green{background:rgba(48,209,88,.07);border:1px solid rgba(48,209,88,.2)}
+.st-orange{background:rgba(255,159,10,.07);border:1px solid rgba(255,159,10,.2)}
+.st-purple{background:rgba(191,90,242,.07);border:1px solid rgba(191,90,242,.2)}
+.st-neutral{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.big-quote{font-size:clamp(18px,2.5vw,36px);line-height:1.42;font-weight:600;letter-spacing:-.03em;color:#f5f5f7}
+
+/* ── Note ────────────────────────────── */
+.note{margin-top:clamp(12px,1.8vh,20px);padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,22px);border-radius:clamp(9px,.9vw,13px);font-size:clamp(12px,1.1vw,15px);color:#a1a1a6;line-height:1.55;max-width:1100px;background:rgba(41,151,255,.06);border-left:3px solid #2997ff}
+.note.green{background:rgba(48,209,88,.07);border-left-color:#30d158}
+.note.orange{background:rgba(255,159,10,.07);border-left-color:#ff9f0a}
+.note.purple{background:rgba(191,90,242,.07);border-left-color:#bf5af2}
+.note.red{background:rgba(255,69,58,.07);border-left-color:#ff453a}
+
+/* ── Flow ────────────────────────────── */
+.flow{display:flex;align-items:stretch;width:100%;margin-top:clamp(12px,2vh,22px)}
+.flow-step{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:clamp(11px,1.1vw,15px);padding:clamp(12px,1.4vw,18px) clamp(9px,.9vw,12px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.flow-step.accent{background:rgba(48,209,88,.07);border-color:rgba(48,209,88,.25)}
+.flow-arrow{display:flex;align-items:center;color:#2997ff;font-size:clamp(13px,1.3vw,17px);padding:0 clamp(3px,.5vw,8px);flex-shrink:0}
+.flow-title{font-size:clamp(11px,1.05vw,14px);font-weight:600;color:#f5f5f7;margin-bottom:3px;line-height:1.3}
+.flow-step p{font-size:clamp(10px,.95vw,12px);color:#86868b;line-height:1.4;margin:0}
+
+/* ── Table ───────────────────────────── */
+.apple-table{width:100%;border-collapse:collapse;margin-top:clamp(12px,1.8vh,20px)}
+.apple-table th{padding:clamp(8px,.9vh,11px) clamp(10px,1.1vw,15px);font-size:clamp(9px,.95vw,11px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6e6e73;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}
+.apple-table td{padding:clamp(10px,1.2vh,14px) clamp(10px,1.1vw,15px);font-size:clamp(12px,1.15vw,15px);color:#a1a1a6;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:top;line-height:1.45}
+.apple-table tr:last-child td{border-bottom:none}
+.apple-table td:first-child{color:#f5f5f7;font-weight:500;white-space:nowrap}
+.apple-table .highlight-row td{color:#f5f5f7}
+.apple-table .highlight-row td:first-child{color:#2997ff}
+.apple-table .openclaw-col{color:#6cb4f5}
+.apple-table .hermes-col{color:#d8b4fe}
+
+/* ── Stat row ────────────────────────── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,16px);width:100%;margin-top:clamp(12px,2vh,20px)}
+.stat-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(11px,1.1vw,15px);padding:clamp(14px,1.6vw,22px);text-align:left}
+.stat-num{font-size:clamp(28px,3.4vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-bottom:clamp(4px,.6vh,8px);background:linear-gradient(135deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-num.warm{background:linear-gradient(135deg,#ff9f0a,#ff453a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-num.green-g{background:linear-gradient(135deg,#30d158,#5ac8f5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-num.purple-g{background:linear-gradient(135deg,#bf5af2,#ff375f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:clamp(11px,1.05vw,14px);color:#86868b;line-height:1.4}
+
+/* ── Pills ───────────────────────────── */
+.pills{display:flex;flex-wrap:wrap;gap:clamp(5px,.7vw,9px);margin-top:clamp(12px,1.8vh,20px)}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:clamp(4px,.5vh,7px) clamp(11px,1.1vw,15px);font-size:clamp(11px,1.05vw,14px)}
+.pill.blue{background:rgba(41,151,255,.1);border:1px solid rgba(41,151,255,.25);color:#6cb4f5}
+.pill.teal{background:rgba(90,200,245,.1);border:1px solid rgba(90,200,245,.25);color:#7dd3fc}
+.pill.green{background:rgba(48,209,88,.1);border:1px solid rgba(48,209,88,.25);color:#86efac}
+.pill.purple{background:rgba(191,90,242,.1);border:1px solid rgba(191,90,242,.25);color:#d8b4fe}
+.pill.orange{background:rgba(255,159,10,.1);border:1px solid rgba(255,159,10,.25);color:#fdba74}
+.pill.red{background:rgba(255,69,58,.1);border:1px solid rgba(255,69,58,.25);color:#fca5a5}
+.pill.gray{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#a1a1a6}
+
+/* ── Cover badge ─────────────────────── */
+.cover-badge{display:inline-block;background:rgba(41,151,255,.12);border:1px solid rgba(41,151,255,.28);border-radius:999px;padding:clamp(4px,.5vh,7px) clamp(13px,1.3vw,17px);font-size:clamp(11px,1.05vw,14px);font-weight:500;color:#6cb4f5;margin-bottom:clamp(14px,2.2vh,24px)}
+
+/* ── Sentence list ───────────────────── */
+.sentence-list{display:flex;flex-direction:column;gap:clamp(7px,.9vh,10px);margin-top:clamp(14px,2.2vh,22px);max-width:1000px;width:100%}
+.sentence-item{padding:clamp(12px,1.4vh,18px) clamp(14px,1.6vw,22px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(9px,.9vw,13px);font-size:clamp(13px,1.25vw,17px);color:#a1a1a6;line-height:1.5;display:flex;gap:13px}
+.sentence-item strong{color:#f5f5f7;flex-shrink:0}
+
+/* ── Split ───────────────────────────── */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,22px);width:100%;margin-top:clamp(12px,2vh,20px)}
+
+/* ── Pros/Cons ───────────────────────── */
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,16px);width:100%;margin-top:clamp(12px,2vh,20px)}
+.pc-block{padding:clamp(14px,1.6vw,22px);border-radius:clamp(11px,1.1vw,15px)}
+.pc-block.pros{background:rgba(48,209,88,.06);border:1px solid rgba(48,209,88,.2)}
+.pc-block.cons{background:rgba(255,69,58,.06);border:1px solid rgba(255,69,58,.2)}
+.pc-label{font-size:clamp(11px,1.05vw,14px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:clamp(6px,.9vh,10px)}
+.pc-block.pros .pc-label{color:#30d158}
+.pc-block.cons .pc-label{color:#ff453a}
+.pc-block ul{list-style:none;padding:0;margin:0}
+.pc-block ul li{font-size:clamp(12px,1.15vw,15px);color:#a1a1a6;padding:clamp(4px,.5vh,7px) 0;line-height:1.45;display:flex;gap:8px}
+.pc-block ul li::before{content:"—";color:#3d3d3f;flex-shrink:0}
+
+/* ── Big number cards ────────────────── */
+.big-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px);width:100%;margin-top:clamp(14px,2.2vh,22px)}
+.big-stat{padding:clamp(18px,2vw,28px);border-radius:clamp(13px,1.3vw,18px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.big-stat .v{font-size:clamp(34px,4.4vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:clamp(6px,.9vh,10px)}
+.big-stat .l{font-size:clamp(12px,1.15vw,16px);color:#86868b;line-height:1.5}
+.big-stat.blue .v{background:linear-gradient(135deg,#2997ff,#5ac8f5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.big-stat.purple .v{background:linear-gradient(135deg,#bf5af2,#ff375f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.big-stat.warm .v{background:linear-gradient(135deg,#ff9f0a,#ff453a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── Code block ──────────────────────── */
+.code-block{background:rgba(15,23,42,.9);border:1px solid rgba(90,200,245,.2);border-radius:clamp(11px,1.1vw,15px);padding:clamp(12px,1.4vw,20px);font-size:clamp(11px,1.05vw,14px);color:#bae6fd;line-height:1.7;white-space:pre-wrap;font-family:"SF Mono","Fira Code",Menlo,monospace;margin-top:clamp(10px,1.4vh,16px);overflow-x:auto}
+.code-block .comment{color:#64748b}
+.code-block .cmd{color:#86efac}
+
+/* ── Nav chrome ──────────────────────── */
+.toolbar{position:fixed;top:16px;right:20px;z-index:30;display:flex;gap:7px}
+.toolbar button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f5f5f7;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:inherit;backdrop-filter:blur(20px);transition:background .2s}
+.toolbar button:hover{background:rgba(41,151,255,.18)}
+.footer-bar{position:fixed;left:0;right:0;bottom:0;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(28px,7vw,108px);z-index:10;pointer-events:none}
+.footer-label{font-size:11px;color:#3d3d3f;letter-spacing:.03em}
+.pg-num{font-size:11px;color:#3d3d3f}
+.progress-line{position:fixed;bottom:0;left:0;height:1.5px;background:linear-gradient(90deg,#2997ff,#bf5af2,#30d158);transition:width .32s ease;z-index:30}
+
+/* ── Responsive ──────────────────────── */
+@media(max-width:960px){
+  .c3,.c4,.c5{grid-template-columns:repeat(2,1fr)}
+  .vs-grid{grid-template-columns:1fr;gap:14px}
+  .vs-divider{writing-mode:horizontal-tb;transform:none;padding:6px 0}
+  .vs-divider span{transform:none}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .big-stats{grid-template-columns:1fr}
+  .split,.pros-cons{grid-template-columns:1fr}
+  .flow{flex-wrap:wrap;gap:8px}
+  .flow-arrow{transform:rotate(90deg);width:100%;justify-content:center;padding:4px 0}
+  .flow-step{flex:1 1 40%;min-width:120px}
+}
+@media(max-width:600px){
+  .c2,.c3,.c4,.c5{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr}
+  .toolbar{display:none}
+  .apple-table th,.apple-table td{padding:8px 10px;font-size:12px}
+  .footer-bar{padding:0 20px;height:40px}
+  .footer-label{font-size:10px}
+  h1{font-size:36px}h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="prevSlide()">← 上一页</button>
+  <button onclick="nextSlide()">下一页 →</button>
+  <button onclick="toggleFS()">全屏</button>
+  <button onclick="dlHTML()">下载</button>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ① 封面 -->
+<section class="slide bg-cover center">
+  <div class="cover-badge">开源 AI 智能体 · 范式之争 · 2026</div>
+  <h1><span class="grad-teal">OpenClaw</span> 与 <span class="grad-purple">Hermes</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(14px,2vh,22px) auto 0;max-width:820px">两个开源智能体框架，正在重新定义 AI 助手的<br>"会话型工具"到"持久化运行时"的演进路径</p>
+  <div class="pills" style="justify-content:center;margin-top:clamp(18px,2.5vh,28px)">
+    <span class="pill teal">多通道编排</span>
+    <span class="pill purple">学习闭环</span>
+    <span class="pill blue">持久化记忆</span>
+    <span class="pill green">技能库</span>
+  </div>
+</section>
+
+<!-- ② 核心问题 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eb-blue">问题起点</div>
+  <h2>每一次会话<br>都从<span class="grad">"零"</span>开始</h2>
+  <p class="lead" style="text-align:center;margin:0 auto">花一下午教会 AI 你的代码风格、命名习惯、部署流水线和遗留数据库 schema。会话一结束——这一切都没了。</p>
+  <div class="statement st-orange" style="margin-top:clamp(20px,3vh,32px)">
+    <p class="big-quote" style="text-align:center">"上下文反复丢失"已经成为 AI 辅助开发中<br><span class="grad-orange">最持久的摩擦点</span>。</p>
+  </div>
+</section>
+
+<!-- ③ 范式分裂 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eb-blue">范式演进</div>
+  <h2>AI 智能体生态正在<span class="blue">分裂为两个物种</span></h2>
+  <p class="lead">类似从无状态容器到带持久卷、长生命周期进程、学习循环的演进——OpenClaw 与 Hermes 都在把 AI 助手从"会话工具"推向"持久化 Agent 运行时"。</p>
+  <div class="cards c2" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card ghost">
+      <div class="num" style="background:linear-gradient(135deg,#8e8e93,#6e6e73);-webkit-background-clip:text;-webkit-text-fill-color:transparent">01</div>
+      <h3>会话型 AI 工具</h3>
+      <p>每次启动都是干净的容器；快速、一次性、无上下文。Claude Code、Cursor、Codex 等都属于此类。</p>
+    </div>
+    <div class="card blue-c">
+      <div class="num">02</div>
+      <h3>持久化 Agent 运行时</h3>
+      <p>常驻运行、跨会话学习、跨平台触达。OpenClaw 与 Hermes 是这条路径上最具代表性的两个实践。</p>
+    </div>
+  </div>
+  <div class="note">注：Claude Code 已加入自动写盘的会话记忆，Cursor 维护工作区上下文。但 OpenClaw 与 Hermes 在架构野心上走得更远——从设计之初就是为持久化而生。</div>
+</section>
+
+<!-- ④ 两位主角登场 -->
+<section class="slide bg-vs center">
+  <div class="eyebrow eb-blue">两位主角</div>
+  <h2>同一个问题，<span class="grad">两种答卷</span></h2>
+  <div class="vs-grid">
+    <div class="vs-card left">
+      <div class="vs-name teal">OpenClaw</div>
+      <div class="vs-tagline">"runs anywhere. uses anything"</div>
+      <ul>
+        <li>2025 年末由奥地利开发者 Peter Steinberger 发起</li>
+        <li>原名 Clawdbot，源自 Claude Code 代码库</li>
+        <li>2026 年 4 月初已超过 345,000 GitHub Stars</li>
+        <li>定位：多通道编排器 + 最大技能生态</li>
+      </ul>
+    </div>
+    <div class="vs-divider"><span>VS</span></div>
+    <div class="vs-card right">
+      <div class="vs-name purple">Hermes Agent</div>
+      <div class="vs-tagline">"the agent that grows with you"</div>
+      <ul>
+        <li>由 Nous Research 出品的开源 Agent 框架</li>
+        <li>10 周突破 110k Stars，2026 年增速最快</li>
+        <li>核心理念：每次任务后进入"反思阶段"</li>
+        <li>定位：执行专家 + 自学习闭环</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:clamp(14px,2vh,22px)">两者都是开源、自托管、模型无关；不同在于——一个追求<span class="teal">广度</span>，一个追求<span class="purple">深度</span>。</div>
+</section>
+
+<!-- ⑤ 数字概览 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">数字盘点</div>
+  <h2>把两个项目放在<span class="grad">同一张表上</span></h2>
+  <p class="lead">截至 2026 年 4 月初的公开数据。</p>
+  <div class="stat-row" style="grid-template-columns:repeat(4,1fr)">
+    <div class="stat-item"><div class="stat-num">345k+</div><div class="stat-label">OpenClaw GitHub Stars</div></div>
+    <div class="stat-item"><div class="stat-num purple-g">110k</div><div class="stat-label">Hermes 10 周 Stars</div></div>
+    <div class="stat-item"><div class="stat-num green-g">13,000+</div><div class="stat-label">ClawHub 社区技能</div></div>
+    <div class="stat-item"><div class="stat-num warm">24</div><div class="stat-label">OpenClaw 集成的消息平台</div></div>
+  </div>
+  <div class="stat-row" style="margin-top:clamp(10px,1.5vh,16px)">
+    <div class="stat-item"><div class="stat-num">$0.30</div><div class="stat-label">Hermes 单复杂任务典型成本</div></div>
+    <div class="stat-item"><div class="stat-num warm">9 CVE</div><div class="stat-label">OpenClaw 4 天内安全事件</div></div>
+    <div class="stat-item"><div class="stat-num warm">12%</div><div class="stat-label">ClawHub 抽样恶意技能比例</div></div>
+    <div class="stat-item"><div class="stat-num purple-g">200+</div><div class="stat-label">Hermes 通过 OpenRouter 支持模型</div></div>
+  </div>
+  <div class="note orange">数字背后的张力：OpenClaw 用规模换覆盖面，但生态蔓延也带来供应链风险；Hermes 用深度换可信度，但生态更小。</div>
+</section>
+
+<!-- ⑥ OpenClaw 架构 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eb-teal">OpenClaw · 架构</div>
+  <h2>多通道、多代理、<span class="grad-teal">最大生态</span></h2>
+  <p class="lead">OpenClaw 把"覆盖面"做到极致——更多集成、更多通道、更多社区技能，是任何其他开源 Agent 框架都没匹配上的差异化。</p>
+  <div class="cards c3">
+    <div class="card teal-c">
+      <h3 class="teal">多通道网关</h3>
+      <p>Telegram、Slack、Discord、WhatsApp、Signal、邮件……一个网关进程，通吃 24 个消息平台。</p>
+    </div>
+    <div class="card teal-c">
+      <h3 class="teal">多代理架构</h3>
+      <p>每个 Agent 拥有独立通道、机器人身份和 persona。5–10 Agent 并行编排是用户留下来的核心理由。</p>
+    </div>
+    <div class="card teal-c">
+      <h3 class="teal">确定性 Cron</h3>
+      <p>在 LLM 工具普遍"飘忽"的环境里，OpenClaw 的定时调度是"我能信任它一定会触发"的稀有特性。</p>
+    </div>
+  </div>
+  <div class="note">"OpenClaw 易上手，难精通；其他爪子难上手，永远精通不了。它们总缺 OpenClaw 早就内建好的某个功能子集。"</div>
+</section>
+
+<!-- ⑦ Hermes 架构 -->
+<section class="slide bg-purple">
+  <div class="eyebrow eb-purple">Hermes · 架构</div>
+  <h2>每完成一个任务，<span class="grad-purple">都让 Agent 变得更好一点</span></h2>
+  <p class="lead">大多数 Agent 框架都遵循一个固定循环：接收任务 → 规划 → 执行 → 返回。会话结束，什么都不留下。Hermes 在执行之后多加了一层。</p>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-title purple">接收任务</div><p>解析输入与意图</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title purple">规划</div><p>查询已有技能库</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title purple">执行</div><p>调用工具完成</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step accent"><div class="flow-title green">反思阶段</div><p>分析自身表现</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step accent"><div class="flow-title green">提取技能</div><p>沉淀为可复用模板</p></div>
+  </div>
+  <div class="statement st-purple" style="margin-top:clamp(14px,2vh,22px)">
+    <p style="font-size:clamp(15px,1.5vw,20px);line-height:1.55;color:#f5f5f7;text-align:center">下一次类似任务到来，Agent <span class="purple">查询自己的技能库</span>，<br>而不是从零开始推理。</p>
+  </div>
+</section>
+
+<!-- ⑧ Hermes 三大支柱 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-purple">Hermes · 三大支柱</div>
+  <h2>持久化、技能化、<span class="grad-purple">自训练</span></h2>
+  <div class="cards c3">
+    <div class="card purple-c">
+      <div class="num" style="background:linear-gradient(135deg,#bf5af2,#ff375f);-webkit-background-clip:text;-webkit-text-fill-color:transparent">01</div>
+      <h3>持久化记忆</h3>
+      <p>基于 SQLite 的 FTS5 全文搜索 + LLM 摘要；Agent 自己策展记忆并定期 nudge，能召回数周前的对话——不是用户手动维护的 CLAUDE.md。</p>
+    </div>
+    <div class="card purple-c">
+      <div class="num" style="background:linear-gradient(135deg,#bf5af2,#ff375f);-webkit-background-clip:text;-webkit-text-fill-color:transparent">02</div>
+      <h3>自主技能创建</h3>
+      <p>完成复杂任务后，Agent 自己写出结构化技能文档——记录流程、坑点和验证步骤，遵循开放的 agentskills.io 标准，可在多平台移植。</p>
+    </div>
+    <div class="card purple-c">
+      <div class="num" style="background:linear-gradient(135deg,#bf5af2,#ff375f);-webkit-background-clip:text;-webkit-text-fill-color:transparent">03</div>
+      <h3>自训练循环</h3>
+      <p>集成 Nous Research 自家的 Atropos 强化学习框架，可以批量生成轨迹并训练 Agent 行为本身。</p>
+    </div>
+  </div>
+  <div class="note purple">这不是"在会话型工具上贴一层记忆"，而是从地基开始就为持续运行、持续学习而设计。</div>
+</section>
+
+<!-- ⑨ 五维对比表 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">关键差异</div>
+  <h2>五个维度看<span class="blue">本质区别</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>维度</th><th class="openclaw-col" style="color:#6cb4f5">OpenClaw</th><th class="hermes-col" style="color:#d8b4fe">Hermes Agent</th></tr></thead>
+    <tbody>
+      <tr class="highlight-row"><td>设计目标</td><td>多通道编排 + 最广覆盖</td><td>单任务深耕 + 学习累积</td></tr>
+      <tr><td>核心抽象</td><td>多 Agent + 通道 + 技能市场</td><td>记忆 + 技能 + 用户模型</td></tr>
+      <tr class="highlight-row"><td>记忆机制</td><td>偏弱，依赖外部插件补齐</td><td>FTS5 + LLM 摘要，原生策展</td></tr>
+      <tr><td>技能来源</td><td>ClawHub 社区上传 (13k+)</td><td>Agent 完成任务后自动生成</td></tr>
+      <tr class="highlight-row"><td>典型用法</td><td>跨平台机器人编排器</td><td>重复性工作流的执行专家</td></tr>
+      <tr><td>上手难度</td><td>易上手、难精通；更新频繁不稳</td><td>更易设置、默认配置更合理</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ⑩ OpenClaw 优劣 -->
+<section class="slide bg-teal active">
+  <div class="eyebrow eb-teal">OpenClaw · 取舍</div>
+  <h2>规模带来覆盖，<span class="grad-teal">也带来代价</span></h2>
+  <div class="pros-cons">
+    <div class="pc-block pros">
+      <div class="pc-label">优势</div>
+      <ul>
+        <li>最广的通道集成与社区技能库</li>
+        <li>多 Agent 架构，跨 Telegram / Slack / Discord 同时运行</li>
+        <li>确定性 Cron 调度，自动化工作流可信任</li>
+        <li>320k+ 社区，迭代速度与贡献者长期来看是优势</li>
+      </ul>
+    </div>
+    <div class="pc-block cons">
+      <div class="pc-label">代价</div>
+      <ul>
+        <li>2026 年 3 月四天九个 CVE，含 CVSS 9.9 高危</li>
+        <li>ClawHub 抽样审计：2,857 条中 341 条恶意，约 12%</li>
+        <li>每次更新都带来更多 bug，记忆失效频发</li>
+        <li>设置复杂度高，"易上手难精通"是常态</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note red">最高赞批评："每一次更新都比之前出更多 bug 和问题。" —— 305 赞，整个社区最被认同的痛点。</div>
+</section>
+
+<!-- ⑪ Hermes 优劣 -->
+<section class="slide bg-purple">
+  <div class="eyebrow eb-purple">Hermes · 取舍</div>
+  <h2>深度带来可信，<span class="grad-purple">也带来运维</span></h2>
+  <div class="pros-cons">
+    <div class="pc-block pros">
+      <div class="pc-label">优势</div>
+      <ul>
+        <li>开箱即用的更强默认记忆与跨会话回忆</li>
+        <li>自学习技能库，重复任务越用越准</li>
+        <li>Honcho 辩证用户建模：长期"懂你"</li>
+        <li>$5 VPS 即可运行，单复杂任务约 $0.30 成本</li>
+      </ul>
+    </div>
+    <div class="pc-block cons">
+      <div class="pc-label">代价</div>
+      <ul>
+        <li>自评估并不总可靠，进化方向可能"悄悄走偏"</li>
+        <li>手动编辑的技能可能被自动学习覆盖</li>
+        <li>集成生态更小，连邮件/数据库/外部 API 都要自建</li>
+        <li>需自托管，技能存储与学习循环都是运维负担</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note purple">技巧不在于"进化得更快"，而在于"<span style="color:#f5f5f7">进化的同时不要悄悄变得很奇怪</span>"。</div>
+</section>
+
+<!-- ⑫ 决策树 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eb-blue">决策框架</div>
+  <h2>什么时候选谁？<span class="blue">一眼判断</span></h2>
+  <div class="vs-grid">
+    <div class="vs-card left">
+      <div class="vs-name teal">选 OpenClaw 如果你需要</div>
+      <ul>
+        <li>多通道集成（Telegram + Slack + Discord 并发）</li>
+        <li>多 Agent 编排，每个 Agent 一种身份</li>
+        <li>确定性 Cron 调度的自动化工作流</li>
+        <li>访问最大的社区技能生态</li>
+        <li>愿意承担设置复杂度与更新不稳定</li>
+      </ul>
+    </div>
+    <div class="vs-divider"><span>VS</span></div>
+    <div class="vs-card right">
+      <div class="vs-name purple">选 Hermes 如果你想要</div>
+      <ul>
+        <li>更简单的初始设置与更合理默认</li>
+        <li>开箱可用的强记忆与跨会话上下文</li>
+        <li>重复性工作流的自学习技能</li>
+        <li>接受自评估不可靠，手动编辑可能被覆盖</li>
+        <li>愿意为更小的集成生态自建胶水层</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑬ 共存方案 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-green">第三种答案</div>
+  <h2>不二选一：<span class="grad-teal">两者并用</span></h2>
+  <p class="lead">Reddit 社区里最被验证的搭配——OpenClaw 当编排器，Hermes 当执行专家。两者通过 ACP 协议互通。</p>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-title teal">用户输入</div><p>来自 Telegram 或 Slack</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step accent"><div class="flow-title green">OpenClaw</div><p>规划 / 拆解 / 排程</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step accent"><div class="flow-title green">Hermes</div><p>快速可重复执行</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title teal">回流</div><p>结果与技能沉淀</p></div>
+  </div>
+  <div class="statement st-green" style="margin-top:clamp(14px,2vh,22px)">
+    <p class="big-quote" style="text-align:center">"我花三周想替换 OpenClaw。<br>更好的方案是 <span class="grad-teal">OpenClaw + Hermes</span>。"</p>
+  </div>
+  <div class="note green">对复杂场景而言，这不是妥协——而是两个工具单独都难达到的最强架构。</div>
+</section>
+
+<!-- ⑭ 成本警示 -->
+<section class="slide bg-warm">
+  <div class="eyebrow eb-orange">成本盲区</div>
+  <h2>Token 成本是<span class="grad-warm">大多数人低估的事</span></h2>
+  <p class="lead">Reddit 上反复出现的"震惊"——大多数用户没意识到运行一个自主 Agent 会有多贵。</p>
+  <div class="statement st-orange" style="margin-top:clamp(14px,2vh,22px)">
+    <p style="font-size:clamp(15px,1.6vw,22px);line-height:1.5;color:#f5f5f7;text-align:center">"你没有配错——你只是发现了任何 LLM 包装器最贵的一个特性：<br><span class="grad-warm">每条消息都把整段历史一起发出去。</span>"</p>
+  </div>
+  <div class="cards c2" style="margin-top:clamp(14px,2vh,22px)">
+    <div class="card green-c">
+      <h3 class="green">省钱推荐</h3>
+      <p>Qwen 3.5/3.6（OpenRouter 上免费）、GLM-5.1（年费 $30–36）、Kimi K2.5——日常自动化"够用"，价格只要旗舰模型一个零头。</p>
+    </div>
+    <div class="card danger-c">
+      <h3 class="red">反向推荐</h3>
+      <p>GPT 5.4 Mini（工具调用差）、推理类模型（会犹豫到底要不要调工具，自己说服自己别调）、MiniMax 2.5（便宜但难用，2.7 才有改善）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑮ 安装与上手 -->
+<section class="slide bg-blue">
+  <div class="eyebrow eb-teal">上手 60 秒</div>
+  <h2>从零到第一个<span class="grad-teal">运行的 Agent</span></h2>
+  <div class="split">
+    <div>
+      <h3 class="teal" style="font-size:clamp(16px,1.6vw,22px);margin-bottom:8px">Hermes Agent</h3>
+      <div class="code-block"><span class="comment"># 安装</span>
+pip install hermes-agent
+<span class="comment"># 或从源码</span>
+git clone https://github.com/<span class="cmd">NousResearch/hermes-agent</span>
+cd hermes-agent &amp;&amp; pip install -e .
+
+<span class="comment"># 初始化工作区</span>
+hermes init ~/my-hermes-workspace
+cd ~/my-hermes-workspace
+hermes setup   <span class="comment"># 一键引导</span></div>
+    </div>
+    <div>
+      <h3 class="purple" style="font-size:clamp(16px,1.6vw,22px);margin-bottom:8px">关键命令</h3>
+      <div class="code-block"><span class="cmd">hermes</span>          <span class="comment"># 进入交互式 CLI</span>
+<span class="cmd">hermes model</span>    <span class="comment"># 切换 LLM 提供商</span>
+<span class="cmd">hermes tools</span>    <span class="comment"># 配置启用的工具</span>
+<span class="cmd">hermes gateway</span>  <span class="comment"># 启动消息网关</span>
+<span class="cmd">hermes claw migrate</span>  <span class="comment"># 从 OpenClaw 迁移</span>
+<span class="cmd">hermes doctor</span>   <span class="comment"># 体检诊断问题</span></div>
+    </div>
+  </div>
+  <div class="note">Hermes 同时提供 TUI 终端界面和消息网关——CLI、Telegram、Discord、Slack、WhatsApp、Signal、邮件，从同一个网关进程统一对话。Windows 用户请走 WSL2。</div>
+</section>
+
+<!-- ⑯ 学习闭环深解 -->
+<section class="slide bg-purple">
+  <div class="eyebrow eb-purple">机制深解</div>
+  <h2>Hermes 的<span class="grad-purple">"反思阶段"</span>到底做了什么</h2>
+  <div class="cards c2">
+    <div class="card purple-c">
+      <h3 class="purple">技能创建（Skill Creation）</h3>
+      <p>当结果成功且方法非平凡时，Hermes 把推理模式抽取为一条命名、结构化的"技能"模板：当上下文长这样时，这种方法可行。可简单（偏好的输出格式），可复杂（多步推理策略）。</p>
+    </div>
+    <div class="card purple-c">
+      <h3 class="purple">技能进化（Skill Improvement）</h3>
+      <p>遇到相似情境时，Hermes 拿新结果与已有技能比较。如果新做法持续更优，技能被更新；如果用户偏好随时间漂移，技能也会随之调整——这是"使用中持续提升"的实操。</p>
+    </div>
+    <div class="card purple-c">
+      <h3 class="purple">用户建模（User Modeling）</h3>
+      <p>跨会话，Hermes 构建"你"的画像——你怎么工作、偏好什么、之前已经决定过什么。让 Agent 不再每次都问同样的问题。</p>
+    </div>
+    <div class="card purple-c">
+      <h3 class="purple">RL 训练（可选）</h3>
+      <p>对接 Atropos + Tinker API，把真实 Agent 轨迹批量喂给 RL 训练管线，对工具调用模型做微调——这是其他 Agent 框架几乎没有的能力。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑰ 风险与现实 -->
+<section class="slide bg-warm">
+  <div class="eyebrow eb-red">现实主义</div>
+  <h2>开源 Agent 框架的<span class="grad-orange">三个真实痛点</span></h2>
+  <div class="cards c3">
+    <div class="card danger-c">
+      <h3 class="red">更新不稳定</h3>
+      <p>OpenClaw 用户最一致的抱怨——每次更新带来更多 bug。整个 subreddit 最高赞的批评帖正是这一条。</p>
+    </div>
+    <div class="card warn-c">
+      <h3 class="orange">记忆与回归失效</h3>
+      <p>Hermes 自动学习存在反向风险：手动改的技能会被覆盖；自评估有时把"奇怪的新做法"误判为"更优"。</p>
+    </div>
+    <div class="card warn-c">
+      <h3 class="orange">设置复杂度</h3>
+      <p>OpenClaw 通道多但每个都要单独配置；Hermes 自托管要管理技能存储、用户模型与学习循环——都是真实的运维工作。</p>
+    </div>
+  </div>
+  <div class="note red">"和 OpenClaw 折腾教会我的关于 LLM 和 vibe coding 的东西，比其他任何东西都多——最大启发是：LLM 不是为可预测和可靠设计的，而常规代码是。"</div>
+</section>
+
+<!-- ⑱ 集成层缺口 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">系统级缺口</div>
+  <h2>开源 Agent 框架最难解决的<span class="blue">那一层</span></h2>
+  <p class="lead">Hermes 把推理、技能学习、用户建模都做得不错。但把 Agent 接到真实世界——发邮件、查数据库、生成图片、调用外部 API——仍需要框架之上大量的基础设施工作。</p>
+  <div class="sentence-list">
+    <div class="sentence-item"><strong>1.</strong> Hermes-plugins：目标管理、Agent 间桥接、模型选择与成本控制（4 个核心运维插件）。</div>
+    <div class="sentence-item"><strong>2.</strong> Mnemo-Hermes：在 FTS5 之上叠 pgvector 向量检索，5 个工具+会话启动钩子，全部本地运行。</div>
+    <div class="sentence-item"><strong>3.</strong> SkillClaw：从真实会话数据自动进化、去重、改进技能库；原生 ~/.hermes/skills 集成。</div>
+    <div class="sentence-item"><strong>4.</strong> Clarvia / AEO 评分：Agent 体验优化（Agent Experience Optimization）打分 MCP 工具。</div>
+  </div>
+  <div class="note">真正的护城河不在框架本身，而在<span style="color:#f5f5f7">框架之上的生态</span>——记忆、技能、模型、网关、监控、治理，这才是 Agent 时代的"操作系统层"。</div>
+</section>
+
+<!-- ⑲ 思考题 -->
+<section class="slide bg-dark center">
+  <div class="eyebrow eb-blue">思考题</div>
+  <h2>更深的问题：<span class="grad">Agent 该不该有"记忆"</span>？</h2>
+  <div class="statement st-blue" style="margin-top:clamp(20px,3vh,32px)">
+    <p class="big-quote" style="text-align:center">让 Agent 越用越懂你，<br>是产品力，<br>还是<span class="grad">隐私债务</span>与<span class="grad">行为锁定</span>的开始？</p>
+  </div>
+  <p class="lead" style="text-align:center;margin:clamp(16px,2.5vh,26px) auto 0">这个问题，OpenClaw 用"社区生态分担"回答，Hermes 用"用户自托管+开放标准"回答。但两个答案都还在演化中。</p>
+</section>
+
+<!-- ⑳ 五句话收束 -->
+<section class="slide bg-end">
+  <div class="eyebrow eb-blue">关键收束</div>
+  <h2>看懂 OpenClaw vs Hermes 的<span class="blue">五句话</span></h2>
+  <div class="sentence-list">
+    <div class="sentence-item"><strong>1.</strong> AI 助手正在从"会话工具"演进为"持久化运行时"，OpenClaw 与 Hermes 是两条最具代表性的路径。</div>
+    <div class="sentence-item"><strong>2.</strong> OpenClaw 用规模换覆盖：最广通道、最大技能库；代价是更新不稳与供应链风险。</div>
+    <div class="sentence-item"><strong>3.</strong> Hermes 用深度换可信：反思 → 技能 → 用户建模；代价是自评估不可靠与生态较小。</div>
+    <div class="sentence-item"><strong>4.</strong> 最强架构往往不是二选一，而是 OpenClaw 编排 + Hermes 执行，通过 ACP 协议互通。</div>
+    <div class="sentence-item"><strong>5.</strong> Token 成本与持续运维，才是大多数人真正低估的两件事。</div>
+  </div>
+</section>
+
+<!-- ㉑ 结束 -->
+<section class="slide bg-cover center">
+  <div class="cover-badge">谢谢观看</div>
+  <h1>从<span class="grad-teal">爪</span>到<span class="grad-purple">使</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(14px,2vh,22px) auto 0;max-width:820px">两个开源项目，<span class="teal">广度</span>与<span class="purple">深度</span>各执一端；<br>真正的 Agent 时代，正在它们之间被定义。</p>
+  <div class="pills" style="justify-content:center;margin-top:clamp(20px,3vh,28px)">
+    <span class="pill teal">github.com/Gitlawb/openclaude</span>
+    <span class="pill purple">github.com/NousResearch/hermes-agent</span>
+  </div>
+</section>
+
+</main>
+
+<div class="footer-bar">
+  <div class="footer-label">OpenClaw 与 Hermes Agent · 两种持久化 AI 智能体的范式之争</div>
+  <div class="pg-num" id="pgNum">10 / 21</div>
+</div>
+<div class="progress-line" id="bar" style="width: 47.619%;"></div>
+
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const pgNum=document.getElementById('pgNum');
+const bar=document.getElementById('bar');
+let cur=0;
+function show(i){
+  if(i<0)i=0;if(i>=slides.length)i=slides.length-1;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop=0;
+  pgNum.textContent=`${cur+1} / ${slides.length}`;
+  bar.style.width=`${((cur+1)/slides.length)*100}%`;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function nextSlide(){show(cur+1)}
+function prevSlide(){show(cur-1)}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+function dlHTML(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+  a.download='OpenClaw-与-Hermes-Apple风格.html';a.click();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextSlide()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide()}
+  if(e.key==='Home'){e.preventDefault();show(0)}
+  if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+  if(e.key.toLowerCase()==='f')toggleFS();
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('.toolbar'))return;
+  if(e.target.closest('a,button'))return;
+  e.clientX>window.innerWidth*.6?nextSlide():e.clientX<window.innerWidth*.22?prevSlide():null;
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].screenX;if(Math.abs(d)>50)d>0?nextSlide():prevSlide()},{passive:true});
+const h=parseInt(location.hash.replace('#',''));
+if(!isNaN(h))show(h-1);
+</script>
+
+
+</body></html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Claude Agent Skills 完整教学 — AI时代的真正玩法</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <style>
+    :root {
+      --bg:#000; --sf:#1c1c1e; --sf2:#2c2c2e;
+      --br:rgba(255,255,255,.08); --wh:#f5f5f7;
+      --bl:#0071e3; --bll:#2997ff;
+      --gn:#30d158; --pu:#bf5af2;
+      --or:#ff9f0a; --te:#5ac8fa;
+    }
+    .reveal-viewport{background:var(--bg);}
+    .reveal{font-family:-apple-system,'Helvetica Neue','PingFang SC','Hiragino Sans GB',Arial,sans-serif;font-size:34px;color:var(--wh);}
+    .reveal .slides{text-align:left;}
+    .reveal section{height:100%;padding:0;}
+    .reveal h1,.reveal h2,.reveal h3{font-family:-apple-system,'Helvetica Neue','PingFang SC',sans-serif;letter-spacing:-.02em;text-transform:none;color:var(--wh);margin:0;}
+    .reveal h1{font-size:3.4em;font-weight:800;line-height:1.05;}
+    .reveal h2{font-size:2em;font-weight:700;line-height:1.1;}
+    .sw{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:52px 72px;box-sizing:border-box;}
+    .sw-bt{justify-content:space-between;padding-top:64px;}
+    .sw-ct{align-items:center;text-align:center;}
+    .gt-bp{background:linear-gradient(135deg,#fff 0%,#6e9ef7 45%,#bf5af2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .gt-bg{background:linear-gradient(135deg,#2997ff 0%,#30d158 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .gt-og{background:linear-gradient(135deg,#ff9f0a 0%,#30d158 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .lbl{font-size:.36em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bll);margin-bottom:18px;}
+    .dv{width:44px;height:3px;background:linear-gradient(90deg,var(--bl),var(--pu));border-radius:2px;margin:20px 0 24px;}
+    .gl{height:1px;width:100%;background:linear-gradient(90deg,transparent,rgba(0,113,227,.55),transparent);margin:20px 0;}
+    .card{background:var(--sf);border:1px solid var(--br);border-radius:18px;padding:26px 30px;}
+    .c-bl{border-color:rgba(0,113,227,.28);background:rgba(0,113,227,.04);}
+    .c-gn{border-color:rgba(48,209,88,.28);background:rgba(48,209,88,.04);}
+    .c-pu{border-color:rgba(191,90,242,.28);background:rgba(191,90,242,.04);}
+    .c-or{border-color:rgba(255,159,10,.28);background:rgba(255,159,10,.04);}
+    .c-te{border-color:rgba(90,200,250,.28);background:rgba(90,200,250,.04);}
+    .c-cd{background:#0a0a0a;border-color:rgba(255,255,255,.06);}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+    .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .gc{display:grid;gap:13px;}
+    .tag{display:inline-block;padding:5px 14px;border-radius:100px;font-size:.38em;font-weight:600;letter-spacing:.02em;}
+    .t-bl{background:rgba(0,113,227,.18);color:#2997ff;border:1px solid rgba(0,113,227,.28);}
+    .t-gn{background:rgba(48,209,88,.15);color:#30d158;border:1px solid rgba(48,209,88,.25);}
+    .t-pu{background:rgba(191,90,242,.15);color:#bf5af2;border:1px solid rgba(191,90,242,.25);}
+    .t-or{background:rgba(255,159,10,.15);color:#ff9f0a;border:1px solid rgba(255,159,10,.25);}
+    .t-te{background:rgba(90,200,250,.15);color:#5ac8fa;border:1px solid rgba(90,200,250,.25);}
+    .bt{font-size:.50em;color:rgba(255,255,255,.74);line-height:1.65;}
+    .bt2{font-size:.44em;color:rgba(255,255,255,.70);line-height:1.7;}
+    .bt3{font-size:.40em;color:rgba(255,255,255,.65);line-height:1.75;}
+    .rc{display:flex;align-items:flex-start;gap:20px;padding:20px 26px;}
+    .nb{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.50em;font-weight:800;flex-shrink:0;margin-top:2px;}
+    .sr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+    .sr:last-child{border-bottom:none;}
+    .mono{font-family:'SF Mono','Fira Code','Courier New',monospace;}
+    .reveal .progress{background:rgba(255,255,255,.05);color:var(--bll);height:2px;}
+    .reveal .slide-number{background:transparent;font-size:13px;color:rgba(255,255,255,.25);right:20px;bottom:16px;}
+    .reveal .controls button{color:rgba(255,255,255,.3);}
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 01 封面 -->
+<section data-background-color="#000">
+  <div class="sw sw-bt">
+    <div class="lbl" style="color:rgba(255,255,255,.3)">Claude · Agent Skills · 完整教学</div>
+    <div>
+      <h1 class="gt-bp" style="margin-bottom:28px;font-size:3.4em;">
+        长出来的技能<br>才是你的技能
+      </h1>
+      <p class="bt" style="font-size:.60em;color:rgba(255,255,255,.55);max-width:600px;line-height:1.7;">
+        Agent Skills 完整教学 · 从入门到精通<br>
+        你还在用旧版 AI 机器人吗？Agent 时代的真正玩法大公开
+      </p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <span class="tag t-bl">Agent Skills</span>
+      <span class="tag t-gn">SKILL.md</span>
+      <span class="tag t-pu">按需加载</span>
+      <span class="tag t-or">可复用工作流</span>
+      <span class="tag t-te">跨平台兼容</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02 旧时代 vs 新时代 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">时代背景 · Context</div>
+    <h2 style="margin-bottom:6px;">旧版 AI 机器人 <span class="gt-bp">已经过时了</span></h2>
+    <div class="dv"></div>
+    <div class="g2" style="margin-bottom:18px;">
+      <div class="card" style="opacity:.65;">
+        <div style="font-size:1.8em;margin-bottom:12px;">🤖</div>
+        <div style="font-size:.50em;font-weight:700;margin-bottom:10px;">旧版模式</div>
+        <div class="bt2" style="line-height:2.1;">
+          · 每次从零开始对话<br>
+          · 没有记忆与专业知识<br>
+          · 反复复制粘贴 Prompt<br>
+          · 无法连接工具和系统<br>
+          · 单步响应，无法自主执行
+        </div>
+      </div>
+      <div class="card c-gn">
+        <div style="font-size:1.8em;margin-bottom:12px;">⚡</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--gn);margin-bottom:10px;">Agent Skills 时代</div>
+        <div class="bt2" style="line-height:2.1;">
+          · 专业工作流预封装<br>
+          · 领域专家知识内置<br>
+          · 一次安装，持续生效<br>
+          · 按需加载，轻量高效<br>
+          · 自主执行复杂多步任务
+        </div>
+      </div>
+    </div>
+    <div class="card c-bl" style="padding:18px 26px;">
+      <div class="bt2" style="text-align:center;">
+        💡 <strong style="color:white;">核心洞察：</strong>
+        Skills 让 Claude 从「通用助手」进化为「领域专家」—
+        <strong style="color:var(--bll);">长出来的技能才是真正属于你的技能</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 什么是 Agent Skills -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心定义 · Definition</div>
+    <h2 style="margin-bottom:20px;">什么是 <span class="gt-bg">Agent Skills</span>？</h2>
+    <div class="g2" style="gap:20px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card c-bl">
+          <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:10px;">📦 本质定义</div>
+          <div class="bt2">
+            Skill 是一个文件夹，包含
+            <strong style="color:white;">SKILL.md 说明文件</strong>
+            以及可选的脚本、模板等资源，打包了某一领域的专业知识和工作流程
+          </div>
+        </div>
+        <div class="card c-or">
+          <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:10px;">⚡ 按需加载机制</div>
+          <div class="bt2">
+            当任务匹配 Skill 的描述时，Claude 才载入完整指令。
+            平时只记住一个简短描述，保持<strong style="color:white;">轻量且专注</strong>
+          </div>
+        </div>
+      </div>
+      <div class="card c-pu" style="display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:.46em;font-weight:700;color:var(--pu);margin-bottom:18px;">🎯 Skills 的三重价值</div>
+        <div class="bt" style="font-size:.47em;line-height:2.3;">
+          <div style="margin-bottom:8px;">✦ <strong style="color:white;">标准化</strong> — 工作流SOP化，结果可预期</div>
+          <div class="gl" style="margin:8px 0;opacity:.4;"></div>
+          <div style="margin-bottom:8px;">✦ <strong style="color:white;">可复用</strong> — 一次制作，跨项目使用</div>
+          <div class="gl" style="margin:8px 0;opacity:.4;"></div>
+          <div style="margin-bottom:8px;">✦ <strong style="color:white;">可分享</strong> — 团队共享，社区共建</div>
+          <div class="gl" style="margin:8px 0;opacity:.4;"></div>
+          <div>✦ <strong style="color:white;">可扩展</strong> — 如同 AI 世界的 npm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Skills 三层架构 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心架构 · Architecture</div>
+    <h2 style="margin-bottom:20px;">Skills <span class="gt-bp">三层架构</span></h2>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card c-bl" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2em;margin-bottom:12px;">📄</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--bll);margin-bottom:12px;">指令层</div>
+        <div class="bt3" style="line-height:2.1;">
+          <strong style="color:white;">SKILL.md</strong><br>
+          任务描述<br>
+          触发条件<br>
+          执行步骤<br>
+          输出格式
+        </div>
+      </div>
+      <div class="card c-gn" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2em;margin-bottom:12px;">📁</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--gn);margin-bottom:12px;">资源层</div>
+        <div class="bt3" style="line-height:2.1;">
+          模板文件<br>
+          示例代码<br>
+          配置文件<br>
+          数据参考
+        </div>
+      </div>
+      <div class="card c-pu" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2em;margin-bottom:12px;">⚙️</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--pu);margin-bottom:12px;">脚本层（可选）</div>
+        <div class="bt3" style="line-height:2.1;">
+          Shell 脚本<br>
+          Python 工具<br>
+          自动化程序<br>
+          外部 API 调用
+        </div>
+      </div>
+    </div>
+    <div class="card c-cd mono" style="font-size:.38em;line-height:1.9;">
+      <div style="color:rgba(255,255,255,.35);margin-bottom:8px;"># Skill 文件夹结构</div>
+      <div><span style="color:var(--gn);">my-skill/</span></div>
+      <div style="color:rgba(255,255,255,.7);">├── <span style="color:var(--bll);">SKILL.md</span>          # 核心指令文件（必需）</div>
+      <div style="color:rgba(255,255,255,.7);">├── templates/          # 模板资源（可选）</div>
+      <div style="color:rgba(255,255,255,.7);">├── examples/           # 示例文件（可选）</div>
+      <div style="color:rgba(255,255,255,.7);">└── scripts/            # 执行脚本（可选）</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SKILL.md 解析 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心文件 · SKILL.md</div>
+    <h2 style="margin-bottom:20px;"><span class="mono" style="color:var(--gn);font-size:.85em;">SKILL.md</span> <span class="gt-bg">完整解析</span></h2>
+    <div class="g2" style="gap:20px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card c-bl">
+          <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:10px;">🏷️ 必填字段</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            <strong style="color:white;">name</strong>：技能名称，简短唯一<br>
+            <strong style="color:white;">description</strong>：触发判断依据（最关键）<br>
+            <strong style="color:white;">type</strong>：技能分类标签
+          </div>
+        </div>
+        <div class="card c-or">
+          <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:10px;">📋 技能内容体</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            执行步骤说明<br>输入/输出定义<br>注意事项<br>示例与参考
+          </div>
+        </div>
+      </div>
+      <div class="card c-cd mono" style="font-size:.36em;line-height:1.95;">
+        <div style="color:rgba(255,255,255,.35);margin-bottom:8px;">---  # SKILL.md frontmatter</div>
+        <div><span style="color:var(--bll);">name:</span> <span style="color:rgba(255,255,255,.8);">code-review-pro</span></div>
+        <div><span style="color:var(--bll);">description:</span> <span style="color:rgba(255,255,255,.8);">专业代码审查，</span></div>
+        <div style="color:rgba(255,255,255,.8);">  检查安全、性能、可维护性</div>
+        <div><span style="color:var(--bll);">type:</span> <span style="color:rgba(255,255,255,.8);">code-quality</span></div>
+        <div style="color:rgba(255,255,255,.35);">---</div>
+        <br>
+        <div><span style="color:var(--gn);"># 代码审查技能</span></div>
+        <br>
+        <div><span style="color:var(--pu);">## 触发场景</span></div>
+        <div style="color:rgba(255,255,255,.7);">- 用户请求代码审查</div>
+        <div style="color:rgba(255,255,255,.7);">- PR 合并前检查</div>
+        <br>
+        <div><span style="color:var(--or);">## 执行步骤</span></div>
+        <div style="color:rgba(255,255,255,.7);">1. 检查安全漏洞</div>
+        <div style="color:rgba(255,255,255,.7);">2. 分析性能问题</div>
+        <div style="color:rgba(255,255,255,.7);">3. 评估可读性</div>
+        <div style="color:rgba(255,255,255,.7);">4. 给出改进建议</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 如何安装 Skills -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">入门指南 · Installation</div>
+    <h2 style="margin-bottom:6px;">三步 <span class="gt-og">安装 Skills</span></h2>
+    <div class="dv"></div>
+    <div class="gc" style="gap:16px;">
+      <div class="card rc">
+        <div class="nb" style="background:var(--bl);color:#fff;">01</div>
+        <div>
+          <div style="font-size:.52em;font-weight:700;margin-bottom:8px;">从官方 SkillsHub 浏览安装</div>
+          <div class="bt2">
+            访问 <strong style="color:white;" class="mono">skillsmp.com</strong> 或 <strong style="color:white;" class="mono">github.com/awesome-agent-skills</strong>，
+            搜索所需技能，一键安装到 Claude Code/Codex 环境
+          </div>
+        </div>
+      </div>
+      <div class="card rc">
+        <div class="nb" style="background:var(--gn);color:#000;">02</div>
+        <div>
+          <div style="font-size:.52em;font-weight:700;margin-bottom:8px;">命令行快速安装</div>
+          <div class="bt2">
+            通过 clawhub / claude skill 命令安装：
+            <span class="mono" style="color:var(--gn);font-size:.9em;">clawhub install code-review</span>，
+            自动下载并配置到当前项目
+          </div>
+        </div>
+      </div>
+      <div class="card rc">
+        <div class="nb" style="background:var(--pu);color:#fff;">03</div>
+        <div>
+          <div style="font-size:.52em;font-weight:700;margin-bottom:8px;">自定义创建 & 团队共享</div>
+          <div class="bt2">
+            在项目 <strong style="color:white;" class="mono">.claude/skills/</strong> 目录新建文件夹 + SKILL.md，
+            即可创建专属技能；通过 Git 仓库与团队共享
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bt3" style="margin-top:16px;padding-left:2px;color:rgba(255,255,255,.4);">
+      💡 Skills 安装后无需重启，Claude 会在下次对话中自动识别并按需加载
+    </div>
+  </div>
+</section>
+
+<!-- 07 官方技能库生态 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">生态系统 · Ecosystem</div>
+    <h2 style="margin-bottom:20px;">官方 <span class="gt-bp">技能库生态</span></h2>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card c-bl">
+        <div style="font-size:1.5em;margin-bottom:10px;">💻</div>
+        <div style="font-size:.50em;font-weight:700;margin-bottom:10px;">开发类 Skills</div>
+        <div class="bt3" style="line-height:2.">
+          代码审查<br>单元测试生成<br>Bug 修复助手<br>PR 自动生成<br>文档注释
+        </div>
+      </div>
+      <div class="card c-gn">
+        <div style="font-size:1.5em;margin-bottom:10px;">📊</div>
+        <div style="font-size:.50em;font-weight:700;margin-bottom:10px;">业务类 Skills</div>
+        <div class="bt3" style="line-height:2.">
+          数据分析报告<br>营销文案生成<br>SEO 优化<br>竞品调研<br>财务建模
+        </div>
+      </div>
+      <div class="card c-pu">
+        <div style="font-size:1.5em;margin-bottom:10px;">🎨</div>
+        <div style="font-size:.50em;font-weight:700;margin-bottom:10px;">创意类 Skills</div>
+        <div class="bt3" style="line-height:2.">
+          技术写作<br>演示文稿制作<br>视频脚本<br>社媒内容<br>品牌策略
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02);padding:18px 26px;">
+      <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:12px;">🌐 兼容平台</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span class="tag t-bl">Claude Code</span>
+        <span class="tag t-gn">OpenAI Codex</span>
+        <span class="tag t-pu">Gemini CLI</span>
+        <span class="tag t-or">Cursor</span>
+        <span class="tag t-te">GitHub Copilot</span>
+        <span class="tag t-bl">Antigravity</span>
+        <span class="tag t-gn">OpenCode</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 自定义技能创建 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">进阶实践 · Custom Skills</div>
+    <h2 style="margin-bottom:20px;">创建 <span class="gt-bg">专属技能</span>的四步法</h2>
+    <div class="gc" style="gap:13px;">
+      <div class="card rc" style="padding:18px 24px;">
+        <div style="color:var(--bll);font-size:1.5em;min-width:36px;">①</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">明确职责范围 — 一个 Skill 专注一件事</div>
+          <div class="bt3">避免"万能技能"陷阱，将大任务拆分为多个专项 Skill，每个 Skill 有清晰的边界和输入输出</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:18px 24px;">
+        <div style="color:var(--gn);font-size:1.5em;min-width:36px;">②</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">撰写精准 description — 这是触发的关键</div>
+          <div class="bt3">description 字段决定 Claude 是否加载此 Skill，需准确描述触发场景，避免过宽或过窄的描述</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:18px 24px;">
+        <div style="color:var(--pu);font-size:1.5em;min-width:36px;">③</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">编写具体执行步骤 — 步骤越明确越可靠</div>
+          <div class="bt3">用编号列表描述每个执行步骤，包含检查点和条件判断，让 Claude 知道什么情况下做什么</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:18px 24px;">
+        <div style="color:var(--or);font-size:1.5em;min-width:36px;">④</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">测试验证 & 迭代优化 — 持续改进</div>
+          <div class="bt3">通过真实任务测试 Skill 的触发准确率和执行质量，根据反馈持续修改 SKILL.md 内容</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Skills 与 Automations 组合 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">高级用法 · Advanced</div>
+    <h2 style="margin-bottom:20px;"><span class="gt-bp">Skills × Automations</span> 组合威力</h2>
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="card c-bl">
+        <div style="font-size:1.6em;margin-bottom:12px;">🔧</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--bll);margin-bottom:12px;">单独使用 Skills</div>
+        <div class="bt2" style="line-height:1.85;">
+          手动触发，按需调用<br>
+          适合：一次性任务<br>
+          代码审查、文档生成<br>
+          <span style="color:rgba(255,255,255,.4);">人工 → Skills → 结果</span>
+        </div>
+      </div>
+      <div class="card c-gn">
+        <div style="font-size:1.6em;margin-bottom:12px;">⚡</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--gn);margin-bottom:12px;">Skills + Automations</div>
+        <div class="bt2" style="line-height:1.85;">
+          定时/事件自动触发<br>
+          适合：持续性工作流<br>
+          每日报告、Issue 监控<br>
+          <span style="color:rgba(255,255,255,.4);">触发器 → Skills → 自动输出</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.06);padding:20px 28px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <div class="tag t-or">每日 9:00</div>
+        <div style="color:var(--or);font-size:1.2em;">→</div>
+        <div class="tag t-pu">Automation 触发</div>
+        <div style="color:var(--pu);font-size:1.2em;">→</div>
+        <div class="tag t-bl">日报 Skill</div>
+        <div style="color:var(--bll);font-size:1.2em;">+</div>
+        <div class="tag t-bl">分析 Skill</div>
+        <div style="color:var(--gn);font-size:1.2em;">→</div>
+        <div class="tag t-gn">自动发送报告</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 技能设计最佳实践 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">最佳实践 · Best Practices</div>
+    <h2 style="margin-bottom:20px;">Skills <span class="gt-bp">设计原则</span></h2>
+    <div class="gc" style="gap:12px;">
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--bll);font-size:1.2em;min-width:28px;">🎯</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">职责单一，边界清晰</div>
+          <div class="bt3">每个 Skill 只做一件事。"代码审查 + 文档生成"应拆成两个 Skill</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--gn);font-size:1.2em;min-width:28px;">📝</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">description 要精准，避免过于宽泛</div>
+          <div class="bt3">描述太宽泛会导致误触发，太窄则无法触发。测试 10 条真实指令验证准确率</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--pu);font-size:1.2em;min-width:28px;">🔢</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">步骤具体化，包含条件判断</div>
+          <div class="bt3">用"如果…则…"结构描述异常处理，让 Skill 在不同情况下都能正确响应</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--or);font-size:1.2em;min-width:28px;">📦</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">从 2-3 个核心用例出发设计</div>
+          <div class="bt3">先解决最常见的场景，验证后再扩展边缘案例，避免过度设计</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--te);font-size:1.2em;min-width:28px;">🔄</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">版本化管理，持续迭代</div>
+          <div class="bt3">用 Git 追踪 Skill 变更，每次修改后记录改进效果，建立团队 Skill 改进文化</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 实战场景 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">实战应用 · Use Cases</div>
+    <h2 style="margin-bottom:20px;">五大 <span class="gt-og">实战场景</span></h2>
+    <div class="g2" style="gap:14px;">
+      <div class="card c-bl">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div style="font-size:1.6em;">👨‍💻</div>
+          <div style="font-size:.50em;font-weight:700;color:var(--bll);">工程师日常开发</div>
+        </div>
+        <div class="bt3" style="line-height:1.9;">代码审查 Skill + 测试生成 Skill<br>PR 描述 Skill + Bug 分析 Skill<br><strong style="color:white;">节省每天 2-3 小时重复工作</strong></div>
+      </div>
+      <div class="card c-gn">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div style="font-size:1.6em;">✍️</div>
+          <div style="font-size:.50em;font-weight:700;color:var(--gn);">内容创作者</div>
+        </div>
+        <div class="bt3" style="line-height:1.9;">爆款标题 Skill + SEO 优化 Skill<br>多平台改写 Skill + 脚本生成 Skill<br><strong style="color:white;">内容产出效率提升 5x</strong></div>
+      </div>
+      <div class="card c-pu">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div style="font-size:1.6em;">📊</div>
+          <div style="font-size:.50em;font-weight:700;color:var(--pu);">数据分析师</div>
+        </div>
+        <div class="bt3" style="line-height:1.9;">数据解读 Skill + 可视化建议 Skill<br>报告生成 Skill + 异常检测 Skill<br><strong style="color:white;">报告生成从天级→小时级</strong></div>
+      </div>
+      <div class="card c-or">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div style="font-size:1.6em;">🏢</div>
+          <div style="font-size:.50em;font-weight:700;color:var(--or);">一人公司创始人</div>
+        </div>
+        <div class="bt3" style="line-height:1.9;">客户邮件 Skill + 提案撰写 Skill<br>项目管理 Skill + 财务分析 Skill<br><strong style="color:white;">一人 = 整个团队的效率</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Skills 进化路线图 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">进化路线 · Roadmap</div>
+    <h2 style="margin-bottom:20px;">你的 Skills <span class="gt-bp">成长路径</span></h2>
+    <div class="gc" style="gap:14px;">
+      <div class="card" style="display:flex;gap:20px;align-items:center;padding:20px 26px;border-color:rgba(0,113,227,.2);">
+        <div style="background:var(--bl);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:.45em;font-weight:800;flex-shrink:0;">第1周</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:4px;">安装 5 个官方 Skills，感受提效</div>
+          <div class="bt3">从代码审查、文档生成等常用 Skill 开始，每天使用并观察效果</div>
+        </div>
+        <span class="tag t-bl">入门</span>
+      </div>
+      <div class="card" style="display:flex;gap:20px;align-items:center;padding:20px 26px;border-color:rgba(48,209,88,.2);">
+        <div style="background:var(--gn);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:.45em;font-weight:800;flex-shrink:0;color:#000;">第2周</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:4px;">创建第一个自定义 Skill</div>
+          <div class="bt3">针对你最频繁的工作任务，从零编写 SKILL.md，测试并迭代</div>
+        </div>
+        <span class="tag t-gn">进阶</span>
+      </div>
+      <div class="card" style="display:flex;gap:20px;align-items:center;padding:20px 26px;border-color:rgba(191,90,242,.2);">
+        <div style="background:var(--pu);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:.45em;font-weight:800;flex-shrink:0;">第3周</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:4px;">构建 Skills 库 & 配合 Automations</div>
+          <div class="bt3">组合多个 Skills，与定时任务结合，打造全自动工作流系统</div>
+        </div>
+        <span class="tag t-pu">精通</span>
+      </div>
+      <div class="card" style="display:flex;gap:20px;align-items:center;padding:20px 26px;border-color:rgba(255,159,10,.2);">
+        <div style="background:var(--or);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:.45em;font-weight:800;flex-shrink:0;color:#000;">第4周</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em;font-weight:700;margin-bottom:4px;">开源分享，构建个人 Skills 品牌</div>
+          <div class="bt3">将成熟的 Skill 开源到社区，建立技术影响力，甚至商业化</div>
+        </div>
+        <span class="tag t-or">专家</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 完整框架总结 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">框架总结 · Framework</div>
+    <h2 style="margin-bottom:20px;">Agent Skills <span class="gt-bp">完整体系</span></h2>
+    <div class="g4" style="margin-bottom:16px;">
+      <div class="card c-bl" style="text-align:center;padding:20px 12px;">
+        <div style="font-size:1.5em;margin-bottom:8px;">📄</div>
+        <div style="font-size:.43em;font-weight:700;color:var(--bll);margin-bottom:8px;">定义层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2;">SKILL.md<br>name/desc<br>type/steps<br>输入输出</div>
+      </div>
+      <div class="card c-gn" style="text-align:center;padding:20px 12px;">
+        <div style="font-size:1.5em;margin-bottom:8px;">📦</div>
+        <div style="font-size:.43em;font-weight:700;color:var(--gn);margin-bottom:8px;">封装层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2;">资源文件<br>模板<br>脚本<br>配置</div>
+      </div>
+      <div class="card c-pu" style="text-align:center;padding:20px 12px;">
+        <div style="font-size:1.5em;margin-bottom:8px;">⚡</div>
+        <div style="font-size:.43em;font-weight:700;color:var(--pu);margin-bottom:8px;">加载层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2;">按需触发<br>描述匹配<br>上下文注入<br>动态激活</div>
+      </div>
+      <div class="card c-or" style="text-align:center;padding:20px 12px;">
+        <div style="font-size:1.5em;margin-bottom:8px;">🔄</div>
+        <div style="font-size:.43em;font-weight:700;color:var(--or);margin-bottom:8px;">协作层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2;">Automations<br>Subagents<br>MCP 工具<br>跨平台</div>
+      </div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,rgba(0,113,227,.08),rgba(191,90,242,.08));border-color:rgba(255,255,255,.1);padding:20px 28px;">
+      <div class="bt" style="font-size:.46em;text-align:center;line-height:1.8;">
+        <strong style="color:white;">核心理念：</strong>
+        Prompt 是一次性的，<span style="color:var(--bll);">Skills 是可积累的资产</span> —
+        每一个 Skill 都是你在 AI 时代建立的<span style="color:var(--gn);">专业壁垒</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 结语 -->
+<section data-background-color="#000">
+  <div class="sw sw-ct" style="justify-content:center;">
+    <div style="max-width:820px;text-align:center;">
+      <div class="lbl" style="text-align:center;color:rgba(255,255,255,.3);margin-bottom:36px;">
+        安装技能 · 创造技能 · 成为技能
+      </div>
+      <h1 class="gt-bp" style="font-size:3em;margin-bottom:28px;line-height:1.1;">
+        让 Skills 成为<br>你的核心竞争力
+      </h1>
+      <div class="gl" style="width:200px;margin:0 auto 30px;"></div>
+      <p class="bt" style="font-size:.54em;color:rgba(255,255,255,.5);line-height:1.8;text-align:center;">
+        在 AI 时代，<strong style="color:rgba(255,255,255,.8);">会用工具的人</strong>赢不过
+        <strong style="color:rgba(255,255,255,.8);">会创造技能的人</strong>
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:40px;flex-wrap:wrap;">
+        <span class="tag t-bl">github.com/awesome-agent-skills</span>
+        <span class="tag t-gn">skillsmp.com</span>
+        <span class="tag t-pu">创建你的第一个 SKILL.md</span>
+      </div>
+      <div style="margin-top:44px;font-size:.33em;color:rgba(255,255,255,.2);letter-spacing:.04em;">
+        基于 Claude Agent Skills 官方文档与社区实践整理 · 2025–2026
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script>
+Reveal.initialize({hash:true,controls:true,controlsTutorial:false,progress:true,center:false,slideNumber:'c/t',transition:'fade',transitionSpeed:'slow',backgroundTransition:'fade',width:1280,height:720,margin:0,minScale:.2,maxScale:2});
+</script>
+</body></html>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Claude Cowork 完整教学 — 快速打造你的AI员工</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <style>
+    :root{--bg:#000;--sf:#1c1c1e;--br:rgba(255,255,255,.08);--wh:#f5f5f7;--bl:#0071e3;--bll:#2997ff;--gn:#30d158;--pu:#bf5af2;--or:#ff9f0a;--te:#5ac8fa;}
+    .reveal-viewport{background:var(--bg);}
+    .reveal{font-family:-apple-system,'Helvetica Neue','PingFang SC','Hiragino Sans GB',Arial,sans-serif;font-size:34px;color:var(--wh);}
+    .reveal .slides{text-align:left;}
+    .reveal section{height:100%;padding:0;}
+    .reveal h1,.reveal h2{font-family:-apple-system,'Helvetica Neue','PingFang SC',sans-serif;letter-spacing:-.02em;text-transform:none;color:var(--wh);margin:0;}
+    .reveal h1{font-size:3.4em;font-weight:800;line-height:1.05;}
+    .reveal h2{font-size:2em;font-weight:700;line-height:1.1;}
+    .sw{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:52px 72px;box-sizing:border-box;}
+    .sw-bt{justify-content:space-between;padding-top:64px;}
+    .sw-ct{align-items:center;text-align:center;}
+    .gt-bp{background:linear-gradient(135deg,#fff 0%,#6e9ef7 45%,#bf5af2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .gt-bg{background:linear-gradient(135deg,#2997ff 0%,#30d158 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .gt-og{background:linear-gradient(135deg,#ff9f0a 0%,#30d158 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .lbl{font-size:.36em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bll);margin-bottom:18px;}
+    .dv{width:44px;height:3px;background:linear-gradient(90deg,var(--bl),var(--pu));border-radius:2px;margin:20px 0 24px;}
+    .gl{height:1px;width:100%;background:linear-gradient(90deg,transparent,rgba(0,113,227,.55),transparent);margin:18px 0;}
+    .card{background:var(--sf);border:1px solid var(--br);border-radius:18px;padding:26px 30px;}
+    .c-bl{border-color:rgba(0,113,227,.28);background:rgba(0,113,227,.04);}
+    .c-gn{border-color:rgba(48,209,88,.28);background:rgba(48,209,88,.04);}
+    .c-pu{border-color:rgba(191,90,242,.28);background:rgba(191,90,242,.04);}
+    .c-or{border-color:rgba(255,159,10,.28);background:rgba(255,159,10,.04);}
+    .c-te{border-color:rgba(90,200,250,.28);background:rgba(90,200,250,.04);}
+    .c-cd{background:#0a0a0a;border-color:rgba(255,255,255,.06);}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+    .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .gc{display:grid;gap:13px;}
+    .tag{display:inline-block;padding:5px 14px;border-radius:100px;font-size:.38em;font-weight:600;}
+    .t-bl{background:rgba(0,113,227,.18);color:#2997ff;border:1px solid rgba(0,113,227,.28);}
+    .t-gn{background:rgba(48,209,88,.15);color:#30d158;border:1px solid rgba(48,209,88,.25);}
+    .t-pu{background:rgba(191,90,242,.15);color:#bf5af2;border:1px solid rgba(191,90,242,.25);}
+    .t-or{background:rgba(255,159,10,.15);color:#ff9f0a;border:1px solid rgba(255,159,10,.25);}
+    .t-te{background:rgba(90,200,250,.15);color:#5ac8fa;border:1px solid rgba(90,200,250,.25);}
+    .bt{font-size:.50em;color:rgba(255,255,255,.74);line-height:1.65;}
+    .bt2{font-size:.44em;color:rgba(255,255,255,.70);line-height:1.7;}
+    .bt3{font-size:.40em;color:rgba(255,255,255,.65);line-height:1.75;}
+    .rc{display:flex;align-items:flex-start;gap:20px;padding:20px 26px;}
+    .nb{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.50em;font-weight:800;flex-shrink:0;margin-top:2px;}
+    .sr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+    .sr:last-child{border-bottom:none;}
+    .mono{font-family:'SF Mono','Fira Code','Courier New',monospace;}
+    .reveal .progress{background:rgba(255,255,255,.05);color:var(--bll);height:2px;}
+    .reveal .slide-number{background:transparent;font-size:13px;color:rgba(255,255,255,.25);right:20px;bottom:16px;}
+    .reveal .controls button{color:rgba(255,255,255,.3);}
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 01 封面 -->
+<section data-background-color="#000">
+  <div class="sw sw-bt">
+    <div class="lbl" style="color:rgba(255,255,255,.3)">Anthropic · Claude Cowork · 完整教学</div>
+    <div>
+      <h1 class="gt-bp" style="margin-bottom:28px;font-size:3.3em;">
+        Claude Cowork<br>快速打造你的AI员工
+      </h1>
+      <p class="bt" style="font-size:.60em;color:rgba(255,255,255,.55);max-width:620px;line-height:1.7;">
+        从入门到进阶的完整指南<br>
+        自动生成内容 · 构建网页 · 设计工作流 · 轻松上手
+      </p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <span class="tag t-bl">文件自动化</span>
+      <span class="tag t-gn">内容生成</span>
+      <span class="tag t-pu">Skills插件</span>
+      <span class="tag t-or">工作流</span>
+      <span class="tag t-te">零代码上手</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02 什么是 Claude Cowork -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心定义 · What is Cowork</div>
+    <h2 style="margin-bottom:6px;">什么是 <span class="gt-bg">Claude Cowork</span>？</h2>
+    <div class="dv"></div>
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="card c-bl">
+        <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:12px;">🖥️ 产品定位</div>
+        <div class="bt2" style="line-height:1.9;">
+          Anthropic 推出的<strong style="color:white;">桌面应用</strong>，
+          授权 AI 访问你的本地文件夹，
+          在沙箱环境中<strong style="color:white;">自主执行</strong>
+          文件整理、数据分析、报告生成等复杂任务
+        </div>
+      </div>
+      <div class="card c-gn">
+        <div style="font-size:.46em;font-weight:700;color:var(--gn);margin-bottom:12px;">🎯 核心定位</div>
+        <div class="bt2" style="line-height:1.9;">
+          <strong style="color:white;">大众版的 Claude Code</strong><br>
+          无需写代码，只需打字说话<br>
+          普通人也能让 AI 帮你干活<br>
+          从「聊天工具」升级为「执行工具」
+        </div>
+      </div>
+    </div>
+    <div class="card c-pu" style="padding:18px 26px;">
+      <div class="bt2" style="text-align:center;">
+        💡 <strong style="color:white;">核心价值：</strong>
+        你只需会打字 → 用中文告诉 Claude 想做什么 →
+        <strong style="color:var(--pu);">AI 自动完成从研究、整理、合成到输出的全流程</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Cowork vs Claude Code -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">产品对比 · Cowork vs Code</div>
+    <h2 style="margin-bottom:20px;"><span class="gt-bp">Cowork vs Claude Code</span></h2>
+    <div class="g2" style="gap:20px;">
+      <div class="card" style="border-color:rgba(90,200,250,.25);">
+        <div style="font-size:.46em;font-weight:700;color:var(--te);margin-bottom:14px;">🖥️ Claude Cowork</div>
+        <div class="bt2" style="line-height:2.1;font-size:.43em;">
+          <div style="margin-bottom:8px;">· <strong style="color:white;">图形界面</strong>，无需命令行</div>
+          <div style="margin-bottom:8px;">· 面向<strong style="color:white;">普通非技术用户</strong></div>
+          <div style="margin-bottom:8px;">· 专注<strong style="color:white;">知识工作自动化</strong></div>
+          <div style="margin-bottom:8px;">· 文档 / 表格 / 演示 / 邮件</div>
+          <div style="margin-bottom:8px;">· Skills + Plugins + Connectors</div>
+          <div>· 桌面应用，本地文件访问</div>
+        </div>
+      </div>
+      <div class="card c-bl">
+        <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:14px;">💻 Claude Code</div>
+        <div class="bt2" style="line-height:2.1;font-size:.43em;">
+          <div style="margin-bottom:8px;">· <strong style="color:white;">命令行界面</strong>（Terminal）</div>
+          <div style="margin-bottom:8px;">· 面向<strong style="color:white;">开发者和工程师</strong></div>
+          <div style="margin-bottom:8px;">· 专注<strong style="color:white;">软件开发和编码</strong></div>
+          <div style="margin-bottom:8px;">· 代码 / 测试 / PR / 部署</div>
+          <div style="margin-bottom:8px;">· Agent Skills + MCP</div>
+          <div>· 云端沙盒 + 本地环境</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.06);padding:16px 24px;margin-top:4px;">
+      <div class="bt3" style="text-align:center;">
+        ✦ 两者底层共用 Claude 模型 · Skills 系统互通 · 适用场景互补
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 四大核心权限 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心能力 · Permissions</div>
+    <h2 style="margin-bottom:20px;">授权后的 <span class="gt-bp">四大核心能力</span></h2>
+    <div class="g2" style="gap:16px;">
+      <div class="card c-bl">
+        <div style="font-size:1.6em;margin-bottom:12px;">👁️</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--bll);margin-bottom:10px;">读取</div>
+        <div class="bt2">理解文件内容，分析 PDF、Excel、Word、图片等各类格式，提取关键信息</div>
+      </div>
+      <div class="card c-gn">
+        <div style="font-size:1.6em;margin-bottom:12px;">✏️</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--gn);margin-bottom:10px;">编辑</div>
+        <div class="bt2">修改现有文档，在指定范围内改写内容、格式化数据、更新信息</div>
+      </div>
+      <div class="card c-pu">
+        <div style="font-size:1.6em;margin-bottom:12px;">✨</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--pu);margin-bottom:10px;">创建</div>
+        <div class="bt2">从零生成新文件，包括报告、演示文稿、电子表格、代码脚本等</div>
+      </div>
+      <div class="card c-or">
+        <div style="font-size:1.6em;margin-bottom:12px;">📁</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--or);margin-bottom:10px;">整理</div>
+        <div class="bt2">移动文件、批量重命名、按规则分类、清理重复内容，自动管理文件夹结构</div>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(48,209,88,.04);border-color:rgba(48,209,88,.18);padding:16px 24px;margin-top:6px;">
+      <div class="bt3" style="text-align:center;color:rgba(255,255,255,.7);">
+        🔒 所有操作在你授权的文件夹范围内进行，每次关键操作前会向你<strong style="color:white;">确认并汇报</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 内容自动生成 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心场景1 · Content Generation</div>
+    <h2 style="margin-bottom:20px;"><span class="gt-bg">内容自动生成</span>能力</h2>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card c-bl">
+        <div style="font-size:1.4em;margin-bottom:10px;">📝</div>
+        <div style="font-size:.50em;font-weight:700;margin-bottom:10px;">文字内容</div>
+        <div class="bt3" style="line-height:2.">
+          技术文档<br>营销文案<br>报告摘要<br>邮件草稿<br>会议纪要
+        </div>
+      </div>
+      <div class="card c-gn">
+        <div style="font-size:1.4em;margin-bottom:10px;">📊</div>
+        <div style="font-size:.50em;font-weight:700;margin-bottom:10px;">数据内容</div>
+        <div class="bt3" style="line-height:2.">
+          Excel 公式<br>数据清洗<br>图表分析<br>财务建模<br>数据可视化
+        </div>
+      </div>
+      <div class="card c-pu">
+        <div style="font-size:1.4em;margin-bottom:10px;">🎨</div>
+        <div style="font-size:.50em;font-weight:700;margin-bottom:10px;">演示内容</div>
+        <div class="bt3" style="line-height:2.">
+          PPT 结构设计<br>Reveal.js 幻灯片<br>HTML 页面<br>可视化报告<br>品牌素材
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:18px 26px;background:rgba(255,255,255,.02);">
+      <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:12px;">⚡ 实战示例</div>
+      <div class="g2" style="gap:10px;">
+        <div class="bt3" style="font-size:.42em;">📸 从报销截图 → 自动生成带公式的 Excel 表格</div>
+        <div class="bt3" style="font-size:.42em;">📂 从多份合同 → 自动提取关键条款汇总表</div>
+        <div class="bt3" style="font-size:.42em;">📹 从视频录音 → 自动生成会议纪要 + 行动清单</div>
+        <div class="bt3" style="font-size:.42em;">🌐 从竞品网站 → 自动生成竞品分析报告</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 网页开发能力 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心场景2 · Web Development</div>
+    <h2 style="margin-bottom:20px;"><span class="gt-og">网页开发</span>能力</h2>
+    <div class="g2" style="gap:20px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card c-gn">
+          <div style="font-size:.46em;font-weight:700;color:var(--gn);margin-bottom:10px;">🌐 可以生成什么</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            Landing Page · 产品展示页<br>
+            React 组件 · Vue 页面<br>
+            数据 Dashboard · 图表<br>
+            HTML 演示文稿 · 互动页面<br>
+            表单 · 计算器 · 小工具
+          </div>
+        </div>
+        <div class="card c-or">
+          <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:10px;">🔧 支持的技术栈</div>
+          <div class="bt2" style="line-height:2.1;font-size:.43em;">
+            HTML / CSS / JavaScript<br>
+            React / Vue / Tailwind<br>
+            Reveal.js / Chart.js<br>
+            Python / Node.js 脚本<br>
+            Markdown → 静态网站
+          </div>
+        </div>
+      </div>
+      <div class="card c-pu" style="display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:.46em;font-weight:700;color:var(--pu);margin-bottom:16px;">💡 网页自动化流程</div>
+        <div class="bt" style="font-size:.44em;line-height:2.3;">
+          <div>① 你用自然语言描述需求</div>
+          <div class="gl" style="margin:6px 0;opacity:.3;"></div>
+          <div>② Cowork 分析需求并规划结构</div>
+          <div class="gl" style="margin:6px 0;opacity:.3;"></div>
+          <div>③ 生成完整可运行的代码</div>
+          <div class="gl" style="margin:6px 0;opacity:.3;"></div>
+          <div>④ 自动测试 · 修复问题</div>
+          <div class="gl" style="margin:6px 0;opacity:.3;"></div>
+          <div>⑤ 保存到你指定的文件夹</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 工作流自动化 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">核心场景3 · Workflow</div>
+    <h2 style="margin-bottom:20px;"><span class="gt-bp">工作流</span>自动化闭环</h2>
+    <div class="gc" style="gap:13px;">
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(0,113,227,.2);">
+        <div class="nb" style="background:var(--bl);color:#fff;font-size:.42em;">规划</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">扫描文件夹，制定执行计划</div>
+          <div class="bt3">Claude 理解你的文件结构，分析任务范围，制定详细的操作计划并向你展示</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(48,209,88,.2);">
+        <div class="nb" style="background:var(--gn);color:#000;font-size:.42em;">确认</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">等待你确认，可修改方案</div>
+          <div class="bt3">在执行前展示计划，你可以调整范围、修改步骤，确保方向正确后再开始</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(191,90,242,.2);">
+        <div class="nb" style="background:var(--pu);color:#fff;font-size:.42em;">执行</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">自主执行，实时汇报进度</div>
+          <div class="bt3">逐步执行任务，遇到不确定的操作会暂停询问，避免误操作，全程透明</div>
+        </div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;border-color:rgba(255,159,10,.2);">
+        <div class="nb" style="background:var(--or);color:#000;font-size:.42em;">汇报</div>
+        <div>
+          <div style="font-size:.50em;font-weight:700;margin-bottom:5px;">完成汇报，交付成果</div>
+          <div class="bt3">任务完成后提供详细汇报：做了什么、结果如何、有哪些需要人工审查的地方</div>
+        </div>
+      </div>
+    </div>
+    <div class="bt3" style="margin-top:14px;padding-left:2px;color:rgba(255,255,255,.38);">
+      💡 这个闭环设计确保 AI 执行的每一步都在你的掌控之内，同时最大化自动化效率
+    </div>
+  </div>
+</section>
+
+<!-- 08 Skills 技能系统 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">扩展系统 · Skills</div>
+    <h2 style="margin-bottom:20px;">Skills <span class="gt-bg">技能系统</span></h2>
+    <div class="g2" style="gap:20px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card c-bl">
+          <div style="font-size:.46em;font-weight:700;color:var(--bll);margin-bottom:10px;">📦 Skill 是什么？</div>
+          <div class="bt2">
+            一个带说明书（SKILL.md）的文件夹，
+            封装了特定工作流的<strong style="color:white;">专业知识与操作步骤</strong>，
+            Claude 只在需要时才加载
+          </div>
+        </div>
+        <div class="card c-gn">
+          <div style="font-size:.46em;font-weight:700;color:var(--gn);margin-bottom:10px;">🔌 如何获取 Skills？</div>
+          <div class="bt2" style="font-size:.43em;line-height:2.1;">
+            · Cowork 内置官方 Skills<br>
+            · 插件市场一键安装<br>
+            · GitHub 社区下载<br>
+            · 自己创建专属 Skill
+          </div>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.06);">
+        <div style="font-size:.46em;font-weight:700;margin-bottom:14px;">🎯 高频 Skills 推荐</div>
+        <div class="bt2" style="font-size:.42em;">
+          <div class="sr"><span>📊 Excel 数据处理</span><span class="tag t-bl" style="font-size:.8em;">高频</span></div>
+          <div class="sr"><span>📝 会议纪要生成</span><span class="tag t-bl" style="font-size:.8em;">高频</span></div>
+          <div class="sr"><span>🌐 网页快速搭建</span><span class="tag t-gn" style="font-size:.8em;">热门</span></div>
+          <div class="sr"><span>📂 文件批量整理</span><span class="tag t-gn" style="font-size:.8em;">热门</span></div>
+          <div class="sr"><span>✉️ 邮件智能回复</span><span class="tag t-pu" style="font-size:.8em;">进阶</span></div>
+          <div class="sr"><span>📋 提案文档生成</span><span class="tag t-pu" style="font-size:.8em;">进阶</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Plugins 插件体系 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">插件生态 · Plugins</div>
+    <h2 style="margin-bottom:20px;">Plugins <span class="gt-bp">插件体系</span></h2>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card c-pu" style="text-align:center;padding:24px 14px;">
+        <div style="font-size:1.6em;margin-bottom:12px;">🧠</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--pu);margin-bottom:10px;">Skills</div>
+        <div class="bt3" style="line-height:2.">
+          封装领域专业知识<br>定义工作流步骤<br>按需加载激活<br>AI 自动执行
+        </div>
+      </div>
+      <div class="card c-bl" style="text-align:center;padding:24px 14px;">
+        <div style="font-size:1.6em;margin-bottom:12px;">⌨️</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--bll);margin-bottom:10px;">Commands</div>
+        <div class="bt3" style="line-height:2.">
+          斜杠命令手动触发<br>即时执行明确操作<br>/generate /summarize<br>/analyze /format
+        </div>
+      </div>
+      <div class="card c-gn" style="text-align:center;padding:24px 14px;">
+        <div style="font-size:1.6em;margin-bottom:12px;">🔗</div>
+        <div style="font-size:.50em;font-weight:700;color:var(--gn);margin-bottom:10px;">Connectors</div>
+        <div class="bt3" style="line-height:2.">
+          连接外部工具<br>Slack / Notion<br>Google Drive<br>第三方 API
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02);padding:18px 26px;">
+      <div style="font-size:.46em;font-weight:700;color:var(--or);margin-bottom:10px;">🌐 插件安装方式</div>
+      <div class="bt3" style="line-height:2.2;">
+        所有组件均为 <strong style="color:white;">Markdown + JSON 文件形式</strong>，无需写代码 →
+        在 Cowork 界面直接搜索安装 → 安装后通过斜杠命令或自动触发使用
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 实用场景 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">实战应用 · Use Cases</div>
+    <h2 style="margin-bottom:20px;">十大 <span class="gt-og">实用场景</span></h2>
+    <div class="g2" style="gap:14px;">
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(0,113,227,.2);">
+          <div style="font-size:1.2em;min-width:28px;">📂</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">批量整理下载文件夹</div>
+            <div class="bt3">按类型/日期/项目自动分类数百个文件</div>
+          </div>
+        </div>
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(48,209,88,.2);">
+          <div style="font-size:1.2em;min-width:28px;">💰</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">报销单自动生成 Excel</div>
+            <div class="bt3">扫描收据截图 → 自动汇总带公式的报销表</div>
+          </div>
+        </div>
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(191,90,242,.2);">
+          <div style="font-size:1.2em;min-width:28px;">📄</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">批量更新提案文件</div>
+            <div class="bt3">修改客户名称、金额等变量，批量生成定制版本</div>
+          </div>
+        </div>
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(255,159,10,.2);">
+          <div style="font-size:1.2em;min-width:28px;">📊</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">数据分析报告自动化</div>
+            <div class="bt3">读取 CSV → 分析趋势 → 生成可视化报告</div>
+          </div>
+        </div>
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(90,200,250,.2);">
+          <div style="font-size:1.2em;min-width:28px;">🌐</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">自动抓取网页数据</div>
+            <div class="bt3">批量收集竞品价格、评论等公开信息</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(0,113,227,.2);">
+          <div style="font-size:1.2em;min-width:28px;">🎬</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">会议录音 → 纪要</div>
+            <div class="bt3">自动转录、提取要点和行动项</div>
+          </div>
+        </div>
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(48,209,88,.2);">
+          <div style="font-size:1.2em;min-width:28px;">📮</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">智能邮件批量处理</div>
+            <div class="bt3">读取邮件 → 分类优先级 → 生成回复草稿</div>
+          </div>
+        </div>
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(191,90,242,.2);">
+          <div style="font-size:1.2em;min-width:28px;">🖥️</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">自动化 Web 测试</div>
+            <div class="bt3">控制浏览器，填写表单，检测网页变化</div>
+          </div>
+        </div>
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(255,159,10,.2);">
+          <div style="font-size:1.2em;min-width:28px;">🎯</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">演示文稿批量生成</div>
+            <div class="bt3">输入主题 → 自动生成完整 PPT/HTML 演示</div>
+          </div>
+        </div>
+        <div class="card rc" style="padding:14px 20px;border-color:rgba(90,200,250,.2);">
+          <div style="font-size:1.2em;min-width:28px;">🔍</div>
+          <div>
+            <div style="font-size:.48em;font-weight:700;margin-bottom:3px;">深度研究自动化</div>
+            <div class="bt3">搜索→整合→分析→输出完整研究报告</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 快速入门 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">入门指南 · Quick Start</div>
+    <h2 style="margin-bottom:6px;">五步 <span class="gt-bg">快速上手</span></h2>
+    <div class="dv"></div>
+    <div class="gc" style="gap:13px;">
+      <div class="card rc" style="padding:16px 22px;">
+        <div class="nb" style="background:var(--bl);color:#fff;">01</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">下载并安装 Claude 桌面应用</div>
+        <div class="bt3">访问 claude.ai，下载 macOS 或 Windows 版本，登录你的 Claude 账号</div></div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div class="nb" style="background:var(--gn);color:#000;">02</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">开启 Cowork 模式，授权文件夹</div>
+        <div class="bt3">在设置中开启 Cowork，选择你想让 Claude 访问的工作文件夹（可随时撤销）</div></div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div class="nb" style="background:var(--pu);color:#fff;">03</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">安装适合你的 Skills 插件</div>
+        <div class="bt3">从插件库选择 2-3 个最常用场景的 Skill，一键安装，无需配置</div></div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div class="nb" style="background:var(--or);color:#000;">04</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">用中文描述你想做的事</div>
+        <div class="bt3">"帮我把 Downloads 文件夹里的图片按日期分类" — 就这么简单，Claude 会制定计划并询问确认</div></div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div class="nb" style="background:var(--te);color:#000;">05</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">审查结果，持续迭代优化</div>
+        <div class="bt3">检查 Claude 的执行结果，给予反馈，逐步建立你专属的自动化工作系统</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 最佳实践 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">进阶技巧 · Best Practices</div>
+    <h2 style="margin-bottom:20px;">Cowork <span class="gt-bp">最佳实践</span></h2>
+    <div class="gc" style="gap:12px;">
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--bll);font-size:1.2em;min-width:28px;">🎯</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">描述要具体，说清楚范围和预期结果</div>
+        <div class="bt3">❌ "帮我整理文件" → ✅ "把 Desktop 里超过30天未修改的 .docx 文件移到 Archive 文件夹"</div></div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--gn);font-size:1.2em;min-width:28px;">📋</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">先从小任务开始，建立信任后扩展范围</div>
+        <div class="bt3">第一次让 Claude 整理一个小文件夹，确认结果正确后再授权更大的工作区</div></div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--pu);font-size:1.2em;min-width:28px;">🔄</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">重复任务创建 Skill，一次配置长期受益</div>
+        <div class="bt3">把每周都要做的报告、每月的数据汇总制作成 Skill，自动触发，永久使用</div></div>
+      </div>
+      <div class="card rc" style="padding:16px 22px;">
+        <div style="color:var(--or);font-size:1.2em;min-width:28px;">💾</div>
+        <div><div style="font-size:.50em;font-weight:700;margin-bottom:4px;">重要操作前备份，养成良好习惯</div>
+        <div class="bt3">Cowork 执行前会确认，但对重要文件仍建议先备份再让 AI 操作</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 完整框架 -->
+<section data-background-color="#000">
+  <div class="sw">
+    <div class="lbl">框架总结 · Framework</div>
+    <h2 style="margin-bottom:20px;">Claude Cowork <span class="gt-bp">完整体系</span></h2>
+    <div class="g4" style="margin-bottom:16px;">
+      <div class="card c-bl" style="text-align:center;padding:18px 10px;">
+        <div style="font-size:1.4em;margin-bottom:8px;">🔑</div>
+        <div style="font-size:.42em;font-weight:700;color:var(--bll);margin-bottom:8px;">权限层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2.1;">读取<br>编辑<br>创建<br>整理</div>
+      </div>
+      <div class="card c-gn" style="text-align:center;padding:18px 10px;">
+        <div style="font-size:1.4em;margin-bottom:8px;">🔄</div>
+        <div style="font-size:.42em;font-weight:700;color:var(--gn);margin-bottom:8px;">流程层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2.1;">规划<br>确认<br>执行<br>汇报</div>
+      </div>
+      <div class="card c-pu" style="text-align:center;padding:18px 10px;">
+        <div style="font-size:1.4em;margin-bottom:8px;">🔧</div>
+        <div style="font-size:.42em;font-weight:700;color:var(--pu);margin-bottom:8px;">扩展层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2.1;">Skills<br>Commands<br>Connectors<br>Plugins</div>
+      </div>
+      <div class="card c-or" style="text-align:center;padding:18px 10px;">
+        <div style="font-size:1.4em;margin-bottom:8px;">🎯</div>
+        <div style="font-size:.42em;font-weight:700;color:var(--or);margin-bottom:8px;">应用层</div>
+        <div class="bt3" style="font-size:.36em;line-height:2.1;">内容生成<br>网页开发<br>数据处理<br>流程自动化</div>
+      </div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,rgba(0,113,227,.08),rgba(191,90,242,.08));border-color:rgba(255,255,255,.1);padding:20px 28px;">
+      <div class="bt" style="font-size:.46em;text-align:center;line-height:1.8;">
+        <strong style="color:white;">核心理念：</strong>
+        AI 从「对话助手」进化为「<span style="color:var(--bll);">执行工具</span>」—
+        Cowork 让每个人都能拥有<span style="color:var(--gn);">24小时不休的 AI 员工</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 结语 -->
+<section data-background-color="#000">
+  <div class="sw sw-ct" style="justify-content:center;">
+    <div style="max-width:820px;text-align:center;">
+      <div class="lbl" style="text-align:center;color:rgba(255,255,255,.3);margin-bottom:36px;">
+        描述需求 · AI自动执行 · 持续优化
+      </div>
+      <h1 class="gt-bp" style="font-size:3em;margin-bottom:28px;line-height:1.1;">
+        让 AI 员工<br>替你干活
+      </h1>
+      <div class="gl" style="width:200px;margin:0 auto 30px;"></div>
+      <p class="bt" style="font-size:.54em;color:rgba(255,255,255,.5);line-height:1.8;text-align:center;">
+        不需要会编程，不需要学命令行<br>
+        只需要<strong style="color:rgba(255,255,255,.8);">清楚描述你想要什么结果</strong>
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:40px;flex-wrap:wrap;">
+        <span class="tag t-bl">claude.ai 下载桌面应用</span>
+        <span class="tag t-gn">授权你的工作文件夹</span>
+        <span class="tag t-pu">安装第一个 Skill</span>
+      </div>
+      <div style="margin-top:44px;font-size:.33em;color:rgba(255,255,255,.2);letter-spacing:.04em;">
+        基于 Claude Cowork 官方文档与社区教程整理 · 2025–2026
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script>
+Reveal.initialize({hash:true,controls:true,controlsTutorial:false,progress:true,center:false,slideNumber:'c/t',transition:'fade',transitionSpeed:'slow',backgroundTransition:'fade',width:1280,height:720,margin:0,minScale:.2,maxScale:2});
+</script>
+</body></html>

@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>大模型应用完整心智模型 v2</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<style>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   APPLE DESIGN SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root{
+  --b:#0071e3;--b2:#32ade6;--b3:#e8f0fb;
+  --dk:#1d1d1f;--md:#424245;--gy:#6e6e73;--lg:#aeaeb2;
+  --wh:#fff;--f5:#f5f5f7;--bd:#d2d2d7;
+  --gr:#30d158;--or:#ff9f0a;--rd:#ff3b30;
+  --pu:#bf5af2;--in:#5856d6;--tl:#32ade6;
+  --rS:8px;--rM:12px;--rL:18px;--rXL:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+.reveal{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;
+  background:#fff;color:var(--dk);
+}
+.reveal .slides section{
+  height:100%;padding:0;text-align:left;
+  display:flex!important;flex-direction:column;
+  box-sizing:border-box;overflow:hidden;
+}
+.reveal h1,.reveal h2,.reveal h3{
+  font-family:inherit;letter-spacing:-.025em;
+  text-transform:none;color:var(--dk);margin:0;line-height:1.05;
+}
+.reveal .progress{height:2px;background:rgba(0,0,0,.04)}
+.reveal .progress span{background:var(--b)}
+.reveal .slide-number{background:transparent;color:var(--lg);font-size:11px;font-family:inherit}
+.reveal .controls button{color:rgba(0,0,0,.2)}
+.reveal .controls button:hover{color:var(--b)}
+
+/* ━━━ Slide wrapper ━━━ */
+.W{
+  width:100%;height:100%;
+  padding:4vh 5.5vw;
+  display:flex;flex-direction:column;
+  background:#fff;overflow:hidden;
+}
+/* ━━━ Type scale ━━━ */
+.STAG{font-size:clamp(9px,1vw,12px);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--b);margin-bottom:.5vh}
+.STITLE{font-size:clamp(20px,3vw,44px);font-weight:700;color:var(--dk);line-height:1.08;margin-bottom:.35vh}
+.SSUB{font-size:clamp(11px,1.35vw,17px);color:var(--gy);margin-bottom:2.5vh;line-height:1.5}
+.DIV{width:32px;height:3px;background:var(--b);border-radius:2px;margin-bottom:2.5vh}
+
+/* ━━━ Layout ━━━ */
+.R{display:flex;flex:1;gap:2vw;min-height:0}
+.C{display:flex;flex-direction:column;gap:1.2vh}
+.G2{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw;flex:1;min-height:0}
+.G3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2vw;flex:1;min-height:0}
+.G4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1vw;flex:1;min-height:0}
+.G2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.2vw;flex:1;min-height:0}
+.G3x2{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.2vw;flex:1;min-height:0}
+.F1{flex:1;min-height:0}
+
+/* ━━━ Cards ━━━ */
+.CARD{
+  background:var(--f5);border-radius:var(--rL);
+  padding:2vh 1.6vw;border:1px solid var(--bd);
+  display:flex;flex-direction:column;gap:.7vh;
+}
+.CICON{font-size:clamp(16px,2.2vw,28px);line-height:1}
+.CTITLE{font-size:clamp(12px,1.5vw,18px);font-weight:700;color:var(--dk);line-height:1.2}
+.CDESC{font-size:clamp(9px,1.05vw,12px);color:var(--gy);line-height:1.5}
+.CTAGS{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:.4vh}
+
+/* ━━━ Tags ━━━ */
+.T{font-size:clamp(8px,.85vw,10px);font-weight:600;padding:2px 7px;border-radius:100px;white-space:nowrap;background:rgba(0,113,227,.1);color:var(--b)}
+.Tg{background:rgba(48,209,88,.12);color:#1a7a38}
+.To{background:rgba(255,159,10,.12);color:#a85e00}
+.Tp{background:rgba(191,90,242,.12);color:#7c2f9e}
+.Ti{background:rgba(88,86,214,.12);color:#4240a8}
+.Tt{background:rgba(50,173,230,.12);color:#0a6ea8}
+.CHIP{font-size:clamp(8px,.9vw,11px);font-weight:500;padding:3px 8px;border-radius:100px;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.07);color:var(--dk);white-space:nowrap}
+
+/* ━━━ Callout ━━━ */
+.CL{
+  background:rgba(0,113,227,.05);
+  border:1px solid rgba(0,113,227,.12);
+  border-left:3px solid var(--b);
+  border-radius:var(--rS);
+  padding:1.2vh 1.4vw;
+  font-size:clamp(9px,1.1vw,13px);color:var(--md);line-height:1.6
+}
+.CLg{background:rgba(48,209,88,.05);border-color:rgba(48,209,88,.15);border-left-color:#30d158}
+.CLo{background:rgba(255,159,10,.05);border-color:rgba(255,159,10,.15);border-left-color:#ff9f0a}
+.CLp{background:rgba(191,90,242,.05);border-color:rgba(191,90,242,.15);border-left-color:#bf5af2}
+
+/* ━━━ Dark panel ━━━ */
+.DP{
+  background:var(--dk);border-radius:var(--rL);
+  padding:2vh 1.8vw;display:flex;flex-direction:column;gap:1vh;
+}
+.DPLBL{font-size:clamp(8px,.9vw,11px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.DR{padding:.7vh 1.2vw;border-radius:6px;font-size:clamp(9px,1.05vw,12px);color:rgba(255,255,255,.7)}
+.DRb{background:rgba(0,113,227,.14);border:1px solid rgba(0,113,227,.22)}
+.DRg{background:rgba(48,209,88,.12);border:1px solid rgba(48,209,88,.2)}
+.DRp{background:rgba(191,90,242,.12);border:1px solid rgba(191,90,242,.2)}
+.DRo{background:rgba(255,159,10,.12);border:1px solid rgba(255,159,10,.2)}
+.DRn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.DLH{font-size:clamp(8px,.9vw,10px);font-weight:600;margin-bottom:2px}
+.DLHb{color:rgba(0,113,227,.75)} .DLHg{color:rgba(48,209,88,.75)}
+.DLHp{color:rgba(191,90,242,.75)} .DLHo{color:rgba(255,159,10,.75)}
+.DLHn{color:rgba(255,255,255,.35)}
+.DARR{text-align:center;color:rgba(255,255,255,.15);font-size:.8em;padding:1px 0}
+
+/* ━━━ Info item ━━━ */
+.II{display:flex;gap:1.1vw;align-items:flex-start;padding:1.2vh 1.3vw;background:var(--f5);border-radius:var(--rM);border:1px solid var(--bd)}
+.IICO{width:clamp(30px,3.2vw,40px);height:clamp(30px,3.2vw,40px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(13px,1.6vw,18px);flex-shrink:0}
+.IIT{font-size:clamp(11px,1.25vw,15px);font-weight:700;color:var(--dk);margin-bottom:2px}
+.IID{font-size:clamp(9px,1.05vw,12px);color:var(--gy);line-height:1.5}
+
+/* ━━━ Step item ━━━ */
+.SI{display:flex;align-items:center;gap:.9vw;padding:.8vh 1.1vw;background:#fff;border-radius:var(--rS);border:1px solid var(--bd)}
+.SII{font-size:clamp(12px,1.4vw,17px)}
+.SIT{font-size:clamp(9px,1.05vw,12px);font-weight:600;color:var(--dk)}
+
+/* ━━━ Map row ━━━ */
+.MR{display:flex;gap:.6vw;align-items:center;padding:.5vh .8vw;border-radius:4px}
+.MF{font-size:clamp(9px,1vw,12px);color:var(--gy)}
+.MA{color:var(--b)}
+.MT{font-size:clamp(9px,1vw,12px);font-weight:600}
+
+/* ━━━ Helpers ━━━ */
+.BLb{color:var(--b);font-weight:600}
+.BLg{color:#1a7a38;font-weight:600}
+.BLo{color:#a85e00;font-weight:600}
+.BLp{color:#7c2f9e;font-weight:600}
+.BLi{color:#4240a8;font-weight:600}
+.MONO{font-family:'SF Mono','Menlo',monospace}
+.SMALL{font-size:clamp(8px,.9vw,11px);color:var(--gy)}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TITLE SLIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.TS{background:linear-gradient(140deg,#111113 0%,#1d1d1f 55%,#050505 100%)!important;justify-content:center!important;align-items:flex-start;padding:7vh 8vw!important}
+.TBADGE{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:5px 14px;font-size:clamp(9px,.95vw,12px);color:rgba(255,255,255,.5);letter-spacing:.06em;font-weight:500;margin-bottom:2.5vh}
+.TS h1{font-size:clamp(30px,5.2vw,76px);font-weight:700;color:#fff;line-height:1.04;margin-bottom:2vh;letter-spacing:-.03em}
+.TACCENT{background:linear-gradient(120deg,#0071e3,#32ade6 50%,#5856d6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.TLINE{font-size:clamp(12px,1.6vw,21px);color:rgba(255,255,255,.42);font-weight:400;max-width:540px;line-height:1.55;margin-bottom:4vh}
+.TMETA{display:flex;gap:2.5vw;flex-wrap:wrap}
+.TMI{display:flex;flex-direction:column;gap:3px}
+.TMLBL{font-size:clamp(8px,.85vw,10px);color:rgba(255,255,255,.28);letter-spacing:.07em;text-transform:uppercase}
+.TMVAL{font-size:clamp(10px,1.1vw,13px);color:rgba(255,255,255,.58);font-weight:500}
+
+/* ━━━ SVG viewbox scale fix ━━━ */
+svg{width:100%;height:100%}
+</style>
+</head>
+<body style="margin:0;background:#000">
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════════════════════════════════════
+  S1  TITLE
+═══════════════════════════════════════════ -->
+<section>
+<div class="W TS">
+  <div class="TBADGE">🧠 心智模型 · Mental Model</div>
+  <h1>大模型应用<br><span class="TACCENT">完整心智模型</span></h1>
+  <p class="TLINE">从 API 调用到完整产品栈<br>六层架构 · Skills × Hooks 两条横切轴 · 多模态全景解析</p>
+  <div class="TMETA">
+    <div class="TMI"><span class="TMLBL">架构层级</span><span class="TMVAL">6 层完整体系</span></div>
+    <div class="TMI"><span class="TMLBL">工具覆盖</span><span class="TMVAL">Claude Code · Codex · VS Code · Coze · GitHub</span></div>
+    <div class="TMI"><span class="TMLBL">多模态</span><span class="TMVAL">文本 · 图像 · 视频(Seedance) · 音频</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S2  LLM 调用六要素
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">起点 · 基础认知</div>
+  <h2 class="STITLE">一次 LLM 调用的完整结构</h2>
+  <p class="SSUB">「大模型应用不只是调 API」— 六个输入维度 + 输出链路 + Hooks 横切拦截</p>
+  <div class="DIV"></div>
+
+  <!-- SVG diagram: 6 inputs → LLM → output chain + Hooks lane -->
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <div style="flex:0 0 58%;min-height:0;">
+      <svg viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <defs>
+          <linearGradient id="gLLM" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0071e3"/>
+            <stop offset="100%" stop-color="#5856d6"/>
+          </linearGradient>
+          <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#0071e3"/>
+          </marker>
+          <marker id="arrGray" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#6e6e73"/>
+          </marker>
+        </defs>
+        <!-- Left inputs -->
+        <!-- System Prompt -->
+        <rect x="2" y="10" width="155" height="38" rx="9" fill="rgba(0,113,227,.08)" stroke="rgba(0,113,227,.22)" stroke-width="1.2"/>
+        <text x="12" y="26" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#0071e3">SYSTEM PROMPT</text>
+        <text x="12" y="41" font-family="-apple-system,sans-serif" font-size="9" fill="#424245">角色定义 · 行为规则 · 能力边界</text>
+        <!-- Context -->
+        <rect x="2" y="58" width="155" height="38" rx="9" fill="rgba(48,209,88,.08)" stroke="rgba(48,209,88,.22)" stroke-width="1.2"/>
+        <text x="12" y="74" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#1a7a38">CONTEXT</text>
+        <text x="12" y="89" font-family="-apple-system,sans-serif" font-size="9" fill="#424245">RAG检索 · 对话历史 · 用户数据</text>
+        <!-- User Prompt -->
+        <rect x="2" y="106" width="155" height="38" rx="9" fill="rgba(255,159,10,.08)" stroke="rgba(255,159,10,.22)" stroke-width="1.2"/>
+        <text x="12" y="122" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#a85e00">USER PROMPT</text>
+        <text x="12" y="137" font-family="-apple-system,sans-serif" font-size="9" fill="#424245">当前意图 · 即时输入</text>
+        <!-- Tools / Skills (合并:Skills 是 Tools 语义升级) -->
+        <rect x="2" y="154" width="155" height="38" rx="9" fill="rgba(191,90,242,.08)" stroke="rgba(191,90,242,.22)" stroke-width="1.2"/>
+        <text x="12" y="170" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#7c2f9e">TOOLS / SKILLS</text>
+        <text x="12" y="185" font-family="-apple-system,sans-serif" font-size="9" fill="#424245">原子操作 + 语义化能力包</text>
+        <!-- Harness -->
+        <rect x="2" y="202" width="155" height="38" rx="9" fill="rgba(88,86,214,.08)" stroke="rgba(88,86,214,.22)" stroke-width="1.2"/>
+        <text x="12" y="218" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#4240a8">HARNESS</text>
+        <text x="12" y="233" font-family="-apple-system,sans-serif" font-size="9" fill="#424245">编排 · 路由 · 工具调度</text>
+        <!-- Memory -->
+        <rect x="2" y="250" width="155" height="38" rx="9" fill="rgba(50,173,230,.08)" stroke="rgba(50,173,230,.22)" stroke-width="1.2"/>
+        <text x="12" y="266" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#0a6ea8">MEMORY</text>
+        <text x="12" y="281" font-family="-apple-system,sans-serif" font-size="9" fill="#424245">跨轮状态 · 持久化记忆</text>
+
+        <!-- arrows to LLM -->
+        <line x1="158" y1="29" x2="213" y2="120" stroke="#0071e3" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr)" opacity=".5"/>
+        <line x1="158" y1="77" x2="213" y2="132" stroke="#30d158" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr)" opacity=".5"/>
+        <line x1="158" y1="125" x2="213" y2="145" stroke="#ff9f0a" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr)" opacity=".5"/>
+        <line x1="158" y1="173" x2="213" y2="158" stroke="#bf5af2" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr)" opacity=".5"/>
+        <line x1="158" y1="221" x2="213" y2="172" stroke="#5856d6" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr)" opacity=".5"/>
+        <line x1="158" y1="269" x2="213" y2="185" stroke="#32ade6" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr)" opacity=".5"/>
+
+        <!-- LLM box -->
+        <rect x="215" y="110" width="98" height="80" rx="14" fill="url(#gLLM)"/>
+        <text x="264" y="148" font-family="-apple-system,sans-serif" font-size="13" font-weight="800" fill="white" text-anchor="middle">LLM</text>
+        <text x="264" y="165" font-family="-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,.7)" text-anchor="middle">推理核心</text>
+
+        <!-- Output chain -->
+        <line x1="314" y1="150" x2="340" y2="150" stroke="var(--dk)" stroke-width="1.5" marker-end="url(#arrGray)" opacity=".4"/>
+        <!-- Output -->
+        <rect x="342" y="130" width="68" height="26" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="376" y="146" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="var(--dk)" text-anchor="middle">Output</text>
+        <!-- Parse -->
+        <line x1="376" y1="156" x2="376" y2="172" stroke="var(--gy)" stroke-width="1.2" opacity=".4" marker-end="url(#arrGray)"/>
+        <rect x="342" y="174" width="68" height="26" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="376" y="190" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="var(--dk)" text-anchor="middle">Parse</text>
+        <!-- Route -->
+        <line x1="376" y1="200" x2="376" y2="216" stroke="var(--gy)" stroke-width="1.2" opacity=".4" marker-end="url(#arrGray)"/>
+        <rect x="342" y="218" width="68" height="26" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="376" y="234" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="var(--dk)" text-anchor="middle">Route</text>
+        <!-- Loop or Return -->
+        <line x1="376" y1="244" x2="376" y2="258" stroke="var(--gy)" stroke-width="1.2" opacity=".4" marker-end="url(#arrGray)"/>
+        <rect x="336" y="260" width="80" height="22" rx="6" fill="rgba(0,113,227,.08)" stroke="rgba(0,113,227,.18)" stroke-width="1"/>
+        <text x="376" y="275" font-family="-apple-system,sans-serif" font-size="8" font-weight="700" fill="#0071e3" text-anchor="middle">Loop | Return</text>
+
+        <!-- ━━━ Hooks 拦截带 (右侧) ━━━ -->
+        <!-- Hooks lane background -->
+        <rect x="425" y="105" width="112" height="180" rx="10" fill="rgba(255,159,10,.04)" stroke="rgba(255,159,10,.18)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="481" y="120" font-family="-apple-system,sans-serif" font-size="9" font-weight="800" fill="#a85e00" text-anchor="middle">🪝 HOOKS</text>
+        <text x="481" y="131" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">生命周期拦截</text>
+
+        <!-- Hook 1: PreToolUse - aligned with Route -->
+        <line x1="410" y1="229" x2="430" y2="229" stroke="rgba(255,159,10,.5)" stroke-width="1" stroke-dasharray="2,2"/>
+        <rect x="430" y="216" width="105" height="26" rx="6" fill="rgba(255,159,10,.12)" stroke="rgba(255,159,10,.3)" stroke-width="1"/>
+        <text x="482" y="227" font-family="-apple-system,sans-serif" font-size="8" font-weight="700" fill="#a85e00" text-anchor="middle">PreToolUse</text>
+        <text x="482" y="237" font-family="-apple-system,sans-serif" font-size="7" fill="#6e6e73" text-anchor="middle">权限/脱敏/限速</text>
+
+        <!-- Hook 2: PostToolUse - aligned between Route and Loop -->
+        <line x1="410" y1="252" x2="430" y2="252" stroke="rgba(255,159,10,.5)" stroke-width="1" stroke-dasharray="2,2"/>
+        <rect x="430" y="247" width="105" height="22" rx="6" fill="rgba(255,159,10,.12)" stroke="rgba(255,159,10,.3)" stroke-width="1"/>
+        <text x="482" y="257" font-family="-apple-system,sans-serif" font-size="8" font-weight="700" fill="#a85e00" text-anchor="middle">PostToolUse</text>
+        <text x="482" y="266" font-family="-apple-system,sans-serif" font-size="7" fill="#6e6e73" text-anchor="middle">审计/日志</text>
+
+        <!-- Hook 3: Stop - aligned with Loop|Return -->
+        <line x1="416" y1="271" x2="430" y2="275" stroke="rgba(255,159,10,.5)" stroke-width="1" stroke-dasharray="2,2"/>
+        <rect x="430" y="273" width="105" height="11" rx="5" fill="rgba(255,159,10,.12)" stroke="rgba(255,159,10,.3)" stroke-width="1"/>
+        <text x="482" y="282" font-family="-apple-system,sans-serif" font-size="7.5" font-weight="700" fill="#a85e00" text-anchor="middle">Stop · UserPromptSubmit</text>
+
+        <!-- Hook label: above hooks pointing to chain -->
+        <text x="481" y="145" font-family="-apple-system,sans-serif" font-size="7" fill="#a85e00" text-anchor="middle" opacity=".7">在生命周期每个</text>
+        <text x="481" y="155" font-family="-apple-system,sans-serif" font-size="7" fill="#a85e00" text-anchor="middle" opacity=".7">关键点切入执行</text>
+        <text x="481" y="172" font-family="-apple-system,sans-serif" font-size="7" fill="#6e6e73" text-anchor="middle">↓ 拦截 ↓</text>
+
+        <!-- Output 输出文本提示 -->
+        <text x="376" y="105" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle" opacity=".75">生命周期链</text>
+        <!-- Loop arrow back -->
+        <path d="M336 275 Q295 290 280 240 Q265 195 215 185" stroke="#0071e3" stroke-width="1.3" fill="none" stroke-dasharray="5,3" marker-end="url(#arr)" opacity=".4"/>
+        <text x="288" y="307" font-family="-apple-system,sans-serif" font-size="8" fill="#0071e3" text-anchor="middle" opacity=".7">Agent Loop 🔁</text>
+      </svg>
+    </div>
+    <div class="C F1">
+      <div class="CL"><strong>简化心智模型：</strong>LLM + Prompt → Output<br>足够概念沟通，但无法指导实际工程架构</div>
+      <div class="CL CLg" style="margin-top:.5vh"><strong>完整心智模型：</strong>六要素 × 分层栈 × Agent Loop × 横切机制<br>才能指导部署决策、框架选型和 Agent 设计</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.7vh;padding:1.5vh 1.3vw;background:var(--f5);border-radius:var(--rL);border:1px solid var(--bd);">
+        <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--dk);margin-bottom:.3vh">六要素速查 + 两条横切轴</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5vh">
+          <div class="SMALL">📋 <strong>System Prompt</strong> — 角色/规则</div>
+          <div class="SMALL">🔄 <strong>Context</strong> — RAG/历史</div>
+          <div class="SMALL">💬 <strong>User Prompt</strong> — 当前意图</div>
+          <div class="SMALL">🔧 <strong>Tools</strong> — 原子能力</div>
+          <div class="SMALL">⚙️ <strong>Harness</strong> — 工程编排</div>
+          <div class="SMALL">🧩 <strong>Memory</strong> — 跨轮状态</div>
+        </div>
+        <div style="height:1px;background:var(--bd);margin:.3vh 0"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5vh">
+          <div class="SMALL"><span style="color:#7c2f9e;font-weight:700">🎯 Skills</span> — Tools 语义升级<br><span style="color:var(--lg);font-size:.85em">(包装多 Tool 为能力包)</span></div>
+          <div class="SMALL"><span style="color:#a85e00;font-weight:700">🪝 Hooks</span> — 生命周期拦截<br><span style="color:var(--lg);font-size:.85em">(横切 Loop 各阶段)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S3  完整六层架构
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">架构总览</div>
+  <h2 class="STITLE">完整六层架构</h2>
+  <p class="SSUB">从用户界面到物理算力 — 每一层职责边界清晰，不可混淆</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2.5vw;align-items:stretch;">
+    <!-- SVG layer pyramid -->
+    <div style="flex:0 0 44%;min-height:0;">
+      <svg viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <!-- Layer 0 - Product -->
+        <rect x="10" y="8" width="360" height="50" rx="10" fill="rgba(0,113,227,.1)" stroke="rgba(0,113,227,.3)" stroke-width="1.5"/>
+        <text x="22" y="30" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" fill="#0071e3">0</text>
+        <text x="40" y="30" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#1d1d1f">产品层</text>
+        <text x="40" y="46" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73">即梦 · Higgsfield · 小云雀 · Claude Code · Codex</text>
+        <rect x="278" y="18" width="80" height="18" rx="9" fill="rgba(0,113,227,.15)"/>
+        <text x="318" y="30" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#0071e3" text-anchor="middle">面向用户</text>
+
+        <!-- Layer 1 - Agent -->
+        <rect x="10" y="68" width="360" height="50" rx="10" fill="rgba(191,90,242,.1)" stroke="rgba(191,90,242,.3)" stroke-width="1.5"/>
+        <text x="22" y="90" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" fill="#bf5af2">1</text>
+        <text x="40" y="90" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#1d1d1f">Agent 层</text>
+        <text x="40" y="106" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73">自主Loop · Skills调度 · 多步任务拆解 · 终止条件判断</text>
+        <rect x="270" y="78" width="88" height="18" rx="9" fill="rgba(191,90,242,.15)"/>
+        <text x="314" y="90" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#bf5af2" text-anchor="middle">自主决策</text>
+
+        <!-- Layer 2 - Harness -->
+        <rect x="10" y="128" width="360" height="50" rx="10" fill="rgba(88,86,214,.1)" stroke="rgba(88,86,214,.3)" stroke-width="1.5"/>
+        <text x="22" y="150" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" fill="#5856d6">2</text>
+        <text x="40" y="150" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#1d1d1f">Harness 层</text>
+        <text x="40" y="166" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73">Open Claw · Coze · LangChain · VS Code+插件 · Dify</text>
+        <rect x="270" y="138" width="88" height="18" rx="9" fill="rgba(88,86,214,.15)"/>
+        <text x="314" y="150" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#5856d6" text-anchor="middle">工程编排</text>
+
+        <!-- Layer 3 - Model -->
+        <rect x="10" y="188" width="360" height="50" rx="10" fill="rgba(48,209,88,.1)" stroke="rgba(48,209,88,.3)" stroke-width="1.5"/>
+        <text x="22" y="210" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" fill="#1a7a38">3</text>
+        <text x="40" y="210" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#1d1d1f">模型层</text>
+        <text x="40" y="226" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73">文本LLM · 视频(Seedance) · 图像(Flux) · 音频(Whisper)</text>
+        <rect x="270" y="198" width="88" height="18" rx="9" fill="rgba(48,209,88,.15)"/>
+        <text x="314" y="210" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#1a7a38" text-anchor="middle">多模态并列</text>
+
+        <!-- Layer 4 - Infra -->
+        <rect x="10" y="248" width="360" height="50" rx="10" fill="rgba(255,159,10,.1)" stroke="rgba(255,159,10,.3)" stroke-width="1.5"/>
+        <text x="22" y="270" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" fill="#a85e00">4</text>
+        <text x="40" y="270" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#1d1d1f">基础设施层</text>
+        <text x="40" y="286" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73">Mac Mini · GPU集群 · GitHub仓库 · VS Code本体 · 云服务器</text>
+        <rect x="270" y="258" width="88" height="18" rx="9" fill="rgba(255,159,10,.15)"/>
+        <text x="314" y="270" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#a85e00" text-anchor="middle">算力/存储</text>
+
+        <!-- Connector arrows -->
+        <line x1="185" y1="58" x2="185" y2="68" stroke="#d2d2d7" stroke-width="1.5" opacity=".6"/>
+        <line x1="185" y1="118" x2="185" y2="128" stroke="#d2d2d7" stroke-width="1.5" opacity=".6"/>
+        <line x1="185" y1="178" x2="185" y2="188" stroke="#d2d2d7" stroke-width="1.5" opacity=".6"/>
+        <line x1="185" y1="238" x2="185" y2="248" stroke="#d2d2d7" stroke-width="1.5" opacity=".6"/>
+      </svg>
+    </div>
+
+    <!-- Right: summary callouts -->
+    <div class="C F1">
+      <div class="CL"><strong>核心规律：</strong>上层调用下层，下层为上层提供能力</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.8vh;">
+        <div style="padding:1.1vh 1.2vw;background:rgba(0,113,227,.06);border-radius:var(--rM);border:1px solid rgba(0,113,227,.14);display:flex;align-items:center;gap:.8vw">
+          <span style="font-size:1.3em">🎯</span>
+          <div><div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:#0071e3">第0层产品层</div><div class="SMALL">即梦/Claude Code 是产品，壁垒在产品体验</div></div>
+        </div>
+        <div style="padding:1.1vh 1.2vw;background:rgba(191,90,242,.06);border-radius:var(--rM);border:1px solid rgba(191,90,242,.14);display:flex;align-items:center;gap:.8vw">
+          <span style="font-size:1.3em">🔄</span>
+          <div><div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:#bf5af2">第1层Agent层</div><div class="SMALL">运行模式，不是组件 = Harness + Loop + 自主决策</div></div>
+        </div>
+        <div style="padding:1.1vh 1.2vw;background:rgba(88,86,214,.06);border-radius:var(--rM);border:1px solid rgba(88,86,214,.14);display:flex;align-items:center;gap:.8vw">
+          <span style="font-size:1.3em">⚙️</span>
+          <div><div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:#5856d6">第2层Harness层</div><div class="SMALL">Coze/Open Claw 是可视化 vs 代码级两种形态</div></div>
+        </div>
+        <div style="padding:1.1vh 1.2vw;background:rgba(48,209,88,.06);border-radius:var(--rM);border:1px solid rgba(48,209,88,.14);display:flex;align-items:center;gap:.8vw">
+          <span style="font-size:1.3em">🎬</span>
+          <div><div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:#1a7a38">第3层模型层</div><div class="SMALL">四种模态并列，seedance 与文本 LLM 平级</div></div>
+        </div>
+        <div style="padding:1.1vh 1.2vw;background:rgba(255,159,10,.06);border-radius:var(--rM);border:1px solid rgba(255,159,10,.14);display:flex;align-items:center;gap:.8vw">
+          <span style="font-size:1.3em">🍎</span>
+          <div><div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:#a85e00">第4层基础设施</div><div class="SMALL">Mac Mini 单机可承载完整私有化栈</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S4  产品层
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">第 0 层</div>
+  <h2 class="STITLE">产品层 · 面向最终用户</h2>
+  <p class="SSUB">这一层是用户真正看见和使用的界面 — 核心壁垒是产品体验，而非模型本身</p>
+  <div class="DIV"></div>
+  <div class="G3x2">
+    <div class="CARD">
+      <div class="CICON">🎬</div><div class="CTITLE">即梦</div>
+      <div class="CDESC">字节跳动旗下图像/视频生成产品，面向内容创作者，调用 seedance 等视频模型</div>
+      <div class="CTAGS"><span class="T">视频生成</span><span class="T Tg">字节系</span><span class="T">第0层</span></div>
+    </div>
+    <div class="CARD">
+      <div class="CICON">🎥</div><div class="CTITLE">Higgsfield</div>
+      <div class="CDESC">独立视频生成平台，专注高质量创意视频，内部同样调用视频生成模型</div>
+      <div class="CTAGS"><span class="T">视频生成</span><span class="T Tp">独立产品</span><span class="T">第0层</span></div>
+    </div>
+    <div class="CARD">
+      <div class="CICON">🐦</div><div class="CTITLE">小云雀</div>
+      <div class="CDESC">基于字节云雀(Skylark)基座 LLM 构建的 AI 对话助手，产品层封装了底层模型</div>
+      <div class="CTAGS"><span class="T">对话助手</span><span class="T Tg">字节系</span><span class="T">第0层</span></div>
+    </div>
+    <div class="CARD" style="background:linear-gradient(135deg,rgba(0,113,227,.06),rgba(50,173,230,.02))">
+      <div class="CICON">💻</div><div class="CTITLE">Claude Code</div>
+      <div class="CDESC">Anthropic 编程 Agent 产品，终端运行直接操控本地文件系统，内嵌 Agent Loop</div>
+      <div class="CTAGS"><span class="T">编程Agent</span><span class="T To">跨0+1层</span><span class="T">Anthropic</span></div>
+    </div>
+    <div class="CARD" style="background:linear-gradient(135deg,rgba(48,209,88,.05),rgba(48,209,88,.01))">
+      <div class="CICON">🤖</div><div class="CTITLE">Codex（新版）</div>
+      <div class="CDESC">OpenAI 云端编程 Agent，在隔离沙箱环境中自主执行代码任务，同为 Agent 产品</div>
+      <div class="CTAGS"><span class="T">编程Agent</span><span class="T To">跨0+1层</span><span class="T">OpenAI</span></div>
+    </div>
+    <div class="CARD">
+      <div class="CICON">💡</div><div class="CTITLE">核心认知</div>
+      <div class="CDESC" style="line-height:1.7">产品层的护城河在于用户体验、工程整合与运营生态，<strong>产品 ≠ 模型</strong></div>
+      <div class="CTAGS"><span class="T Tp">产品 ≠ 模型</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S5  Agent层 + Loop图
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">第 1 层</div>
+  <h2 class="STITLE">Agent 层 · 自主循环决策</h2>
+  <p class="SSUB">Agent 是「运行模式」不是组件 — = Harness + Loop机制 + 自主决策能力</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <!-- SVG: Agent Loop circle diagram -->
+    <div style="flex:0 0 48%;min-height:0;">
+      <svg viewBox="0 0 340 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <defs>
+          <marker id="marr" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0,9 3.5,0 7" fill="#bf5af2"/>
+          </marker>
+          <marker id="marrG" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0,9 3.5,0 7" fill="#30d158"/>
+          </marker>
+          <marker id="marrR" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0,9 3.5,0 7" fill="#ff3b30"/>
+          </marker>
+        </defs>
+
+        <!-- Center label -->
+        <circle cx="170" cy="155" r="40" fill="rgba(191,90,242,.12)" stroke="rgba(191,90,242,.3)" stroke-width="1.5"/>
+        <text x="170" y="151" font-family="-apple-system,sans-serif" font-size="13" font-weight="800" fill="#bf5af2" text-anchor="middle">Agent</text>
+        <text x="170" y="167" font-family="-apple-system,sans-serif" font-size="9" fill="#7c2f9e" text-anchor="middle">自主循环</text>
+
+        <!-- Step 1: 感知意图 - top -->
+        <rect x="106" y="10" width="128" height="34" rx="10" fill="rgba(0,113,227,.1)" stroke="rgba(0,113,227,.25)" stroke-width="1.3"/>
+        <text x="170" y="24" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#0071e3" text-anchor="middle">① 感知用户意图</text>
+        <text x="170" y="37" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">解析 · 明确目标</text>
+
+        <!-- Step 2: 拆解子任务 - right -->
+        <rect x="263" y="90" width="72" height="44" rx="10" fill="rgba(255,159,10,.1)" stroke="rgba(255,159,10,.25)" stroke-width="1.3"/>
+        <text x="299" y="107" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#a85e00" text-anchor="middle">② 拆解</text>
+        <text x="299" y="120" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">子任务</text>
+        <text x="299" y="131" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">序列</text>
+
+        <!-- Step 3: 调用Skills/Tools - right-bottom -->
+        <rect x="252" y="198" width="80" height="44" rx="10" fill="rgba(191,90,242,.1)" stroke="rgba(191,90,242,.25)" stroke-width="1.3"/>
+        <text x="292" y="215" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#7c2f9e" text-anchor="middle">③ 调用</text>
+        <text x="292" y="228" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">Skills/Tools</text>
+        <text x="292" y="239" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">执行操作</text>
+
+        <!-- Step 4: 评估结果 - bottom -->
+        <rect x="106" y="264" width="128" height="34" rx="10" fill="rgba(50,173,230,.1)" stroke="rgba(50,173,230,.25)" stroke-width="1.3"/>
+        <text x="170" y="278" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#0a6ea8" text-anchor="middle">④ 评估执行结果</text>
+        <text x="170" y="291" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">完成? → Return ｜ 继续? → Loop</text>
+
+        <!-- Step 5: Return/Loop - left -->
+        <rect x="5" y="198" width="72" height="44" rx="10" fill="rgba(48,209,88,.1)" stroke="rgba(48,209,88,.25)" stroke-width="1.3"/>
+        <text x="41" y="215" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1a7a38" text-anchor="middle">⑤ 决策</text>
+        <text x="41" y="228" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">Loop 或</text>
+        <text x="41" y="239" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">Return</text>
+
+        <!-- Loop back -->
+        <rect x="5" y="90" width="72" height="44" rx="10" fill="rgba(88,86,214,.1)" stroke="rgba(88,86,214,.25)" stroke-width="1.3"/>
+        <text x="41" y="107" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#4240a8" text-anchor="middle">⑥ 状态</text>
+        <text x="41" y="120" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">Memory</text>
+        <text x="41" y="131" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">更新</text>
+
+        <!-- Arrows around the loop -->
+        <path d="M170 44 Q205 50 240 100" stroke="#bf5af2" stroke-width="1.5" fill="none" marker-end="url(#marr)"/>
+        <path d="M280 134 Q290 165 272 198" stroke="#bf5af2" stroke-width="1.5" fill="none" marker-end="url(#marr)"/>
+        <path d="M252 230 Q210 258 192 264" stroke="#bf5af2" stroke-width="1.5" fill="none" marker-end="url(#marr)"/>
+        <path d="M148 264 Q96 260 77 242" stroke="#bf5af2" stroke-width="1.5" fill="none" marker-end="url(#marr)"/>
+        <path d="M41 198 Q20 165 41 134" stroke="#bf5af2" stroke-width="1.5" fill="none" marker-end="url(#marr)"/>
+        <path d="M77 100 Q110 60 130 44" stroke="#bf5af2" stroke-width="1.5" fill="none" marker-end="url(#marr)"/>
+
+        <!-- Return arrow (exit) -->
+        <path d="M78 220 Q-10 230 -20 310" stroke="#30d158" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#marrG)" opacity=".6"/>
+        <text x="-15" y="305" font-family="-apple-system,sans-serif" font-size="8" fill="#1a7a38" opacity=".7">Return</text>
+      </svg>
+    </div>
+
+    <div class="C F1">
+      <div class="CL CLp"><strong>Agent = Harness + Loop + 自主决策</strong><br>不是组件，是整个栈的运转模式</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.7vh;">
+        <div style="padding:1.2vh 1.3vw;background:var(--f5);border-radius:var(--rL);border:1px solid var(--bd);">
+          <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--dk);margin-bottom:.8vh">🆚 普通模式 vs Agent 模式</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8vw">
+            <div style="padding:.8vh 1vw;background:var(--bd);border-radius:var(--rM);opacity:.8">
+              <div style="font-size:clamp(9px,1vw,12px);font-weight:700;color:var(--gy);margin-bottom:3px">普通模式</div>
+              <div class="MONO SMALL" style="color:var(--md)">问 → 答 → 结束</div>
+              <div class="SMALL" style="margin-top:3px">无自主决策，一次性</div>
+            </div>
+            <div style="padding:.8vh 1vw;background:rgba(191,90,242,.08);border-radius:var(--rM);border:1px solid rgba(191,90,242,.15)">
+              <div style="font-size:clamp(9px,1vw,12px);font-weight:700;color:#7c2f9e;margin-bottom:3px">Agent 模式</div>
+              <div class="MONO SMALL" style="color:var(--md)">意图→拆解→Loop→Return</div>
+              <div class="SMALL" style="margin-top:3px;color:#7c2f9e">自主循环至完成</div>
+            </div>
+          </div>
+        </div>
+        <!-- Claude Code example -->
+        <div style="padding:1.2vh 1.3vw;flex:1;background:var(--dk);border-radius:var(--rL);display:flex;flex-direction:column;gap:.6vh">
+          <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:rgba(255,255,255,.85);margin-bottom:.3vh">Claude Code 实际 Loop</div>
+          <div class="DR DRb"><div class="DLH DLHb">READ</div>读取目标文件 → 塞入 Context</div>
+          <div class="DR" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)"><div class="DLH DLHn">EDIT</div>按需修改代码逻辑</div>
+          <div class="DR DRp"><div class="DLH DLHp">RUN</div>执行代码 / 运行测试</div>
+          <div style="padding:.6vh 1.2vw;border-radius:5px;background:rgba(255,59,48,.1);border:1px solid rgba(255,59,48,.2);font-size:clamp(9px,1vw,12px);color:rgba(255,255,255,.7)">
+            <span style="color:rgba(255,59,48,.9);font-weight:700">ERROR</span> → 报错分析 → 继续 Loop 🔁
+          </div>
+          <div style="padding:.6vh 1.2vw;border-radius:5px;background:rgba(48,209,88,.12);border:1px solid rgba(48,209,88,.2);font-size:clamp(9px,1vw,12px);color:rgba(48,209,88,.9);font-weight:700">
+            ✅ 测试通过 → Return 返回用户
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S6  Skills vs Tools
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">第 1 层 · 能力体系</div>
+  <h2 class="STITLE">Skills vs Tools · 两个层次</h2>
+  <p class="SSUB">Tools 是原子操作；Skills 是语义化能力包，内部自动调用多个 Tools</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <!-- SVG hierarchy diagram -->
+    <div style="flex:0 0 46%;min-height:0;">
+      <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <defs>
+          <marker id="tArr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#aeaeb2"/>
+          </marker>
+        </defs>
+        <!-- Agent selects by semantic matching -->
+        <rect x="110" y="5" width="140" height="36" rx="10" fill="rgba(191,90,242,.15)" stroke="rgba(191,90,242,.3)" stroke-width="1.5"/>
+        <text x="180" y="20" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" fill="#7c2f9e" text-anchor="middle">🤖 Agent</text>
+        <text x="180" y="33" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">语义匹配 → 选择 Skill</text>
+
+        <!-- Skills layer -->
+        <line x1="180" y1="41" x2="180" y2="58" stroke="#d2d2d7" stroke-width="1.2"/>
+        <!-- ResearchSkill -->
+        <rect x="8" y="60" width="106" height="36" rx="9" fill="rgba(0,113,227,.1)" stroke="rgba(0,113,227,.25)" stroke-width="1.3"/>
+        <text x="61" y="74" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#0071e3" text-anchor="middle">ResearchSkill</text>
+        <text x="61" y="87" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">调研 · 分析 · 引用</text>
+        <!-- EmailSkill -->
+        <rect x="127" y="60" width="106" height="36" rx="9" fill="rgba(48,209,88,.1)" stroke="rgba(48,209,88,.25)" stroke-width="1.3"/>
+        <text x="180" y="74" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1a7a38" text-anchor="middle">EmailSkill</text>
+        <text x="180" y="87" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">读取 · 撰写 · 发送</text>
+        <!-- CodeSkill -->
+        <rect x="246" y="60" width="106" height="36" rx="9" fill="rgba(255,159,10,.1)" stroke="rgba(255,159,10,.25)" stroke-width="1.3"/>
+        <text x="299" y="74" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#a85e00" text-anchor="middle">CodeSkill</text>
+        <text x="299" y="87" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">读取 · 修改 · 测试</text>
+
+        <!-- Connectors Agent → Skills -->
+        <line x1="140" y1="41" x2="80" y2="60" stroke="#d2d2d7" stroke-width="1.2"/>
+        <line x1="180" y1="41" x2="180" y2="60" stroke="#d2d2d7" stroke-width="1.2"/>
+        <line x1="220" y1="41" x2="270" y2="60" stroke="#d2d2d7" stroke-width="1.2"/>
+
+        <!-- Skills label -->
+        <text x="180" y="112" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73" text-anchor="middle">▲ Skills 层 — 语义化能力包</text>
+        <line x1="20" y1="118" x2="340" y2="118" stroke="#d2d2d7" stroke-width="1" stroke-dasharray="4,3"/>
+
+        <!-- Tools layer label -->
+        <text x="180" y="133" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73" text-anchor="middle">▼ Tools 层 — 原子操作单元</text>
+
+        <!-- Tool boxes - row 1 -->
+        <rect x="8" y="142" width="78" height="30" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="47" y="155" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="600" fill="#424245" text-anchor="middle">web_search</text>
+        <text x="47" y="165" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">(query)</text>
+
+        <rect x="94" y="142" width="78" height="30" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="133" y="155" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="600" fill="#424245" text-anchor="middle">run_python</text>
+        <text x="133" y="165" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">(code)</text>
+
+        <rect x="180" y="142" width="78" height="30" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="219" y="155" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="600" fill="#424245" text-anchor="middle">read_file</text>
+        <text x="219" y="165" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">(path)</text>
+
+        <rect x="266" y="142" width="78" height="30" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="305" y="155" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="600" fill="#424245" text-anchor="middle">call_api</text>
+        <text x="305" y="165" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">(url, body)</text>
+
+        <!-- Tools row 2 -->
+        <rect x="8" y="182" width="78" height="30" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="47" y="195" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="600" fill="#424245" text-anchor="middle">write_file</text>
+        <text x="47" y="205" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">(path, data)</text>
+
+        <rect x="94" y="182" width="78" height="30" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="133" y="195" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="600" fill="#424245" text-anchor="middle">send_email</text>
+        <text x="133" y="205" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">(to, body)</text>
+
+        <rect x="180" y="182" width="78" height="30" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="219" y="195" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="600" fill="#424245" text-anchor="middle">summarize</text>
+        <text x="219" y="205" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">(text)</text>
+
+        <rect x="266" y="182" width="78" height="30" rx="7" fill="var(--f5)" stroke="var(--bd)" stroke-width="1"/>
+        <text x="305" y="195" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="600" fill="#424245" text-anchor="middle">bash</text>
+        <text x="305" y="205" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">(command)</text>
+
+        <!-- Skills → Tools connectors -->
+        <line x1="61" y1="96" x2="47" y2="142" stroke="rgba(0,113,227,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+        <line x1="61" y1="96" x2="133" y2="142" stroke="rgba(0,113,227,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+        <line x1="61" y1="96" x2="219" y2="142" stroke="rgba(0,113,227,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+
+        <line x1="180" y1="96" x2="133" y2="182" stroke="rgba(48,209,88,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+        <line x1="180" y1="96" x2="219" y2="182" stroke="rgba(48,209,88,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+        <line x1="180" y1="96" x2="133" y2="142" stroke="rgba(48,209,88,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+
+        <line x1="299" y1="96" x2="47" y2="142" stroke="rgba(255,159,10,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+        <line x1="299" y1="96" x2="219" y2="142" stroke="rgba(255,159,10,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+        <line x1="299" y1="96" x2="305" y2="142" stroke="rgba(255,159,10,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+        <line x1="299" y1="96" x2="305" y2="182" stroke="rgba(255,159,10,.25)" stroke-width="1.2" marker-end="url(#tArr)"/>
+
+        <!-- Key insight -->
+        <rect x="20" y="225" width="320" height="50" rx="10" fill="rgba(191,90,242,.07)" stroke="rgba(191,90,242,.2)" stroke-width="1.2"/>
+        <text x="180" y="243" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#7c2f9e" text-anchor="middle">用户说「帮我调研竞品」</text>
+        <text x="180" y="257" font-family="-apple-system,sans-serif" font-size="9" fill="#424245" text-anchor="middle">→ Agent 语义匹配 ResearchSkill</text>
+        <text x="180" y="270" font-family="-apple-system,sans-serif" font-size="9" fill="#424245" text-anchor="middle">→ 内部自动调用 web_search + summarize + cite</text>
+      </svg>
+    </div>
+
+    <div class="C F1">
+      <div style="padding:1.5vh 1.3vw;background:rgba(0,113,227,.05);border-radius:var(--rL);border:1px solid rgba(0,113,227,.12)">
+        <div style="font-size:clamp(10px,1.1vw,14px);font-weight:800;color:var(--b);margin-bottom:.8vh">🔧 Tools 的特征</div>
+        <div style="display:flex;flex-direction:column;gap:.4vh">
+          <div class="SMALL">✓ 单一职责，粒度细</div>
+          <div class="SMALL">✓ 直接执行，无状态</div>
+          <div class="SMALL">✓ 开发者显式注册</div>
+          <div class="SMALL">✓ 精确函数调用语法</div>
+        </div>
+      </div>
+      <div style="padding:1.5vh 1.3vw;background:rgba(191,90,242,.05);border-radius:var(--rL);border:1px solid rgba(191,90,242,.12)">
+        <div style="font-size:clamp(10px,1.1vw,14px);font-weight:800;color:#bf5af2;margin-bottom:.8vh">🎯 Skills 的特征</div>
+        <div style="display:flex;flex-direction:column;gap:.4vh">
+          <div class="SMALL">✓ 语义化命名</div>
+          <div class="SMALL">✓ Agent 通过意图匹配选择</div>
+          <div class="SMALL">✓ 内部组合多个 Tools</div>
+          <div class="SMALL">✓ 能力可复用、可组合</div>
+        </div>
+      </div>
+      <div class="CL CLp" style="flex:1;display:flex;align-items:center">
+        <div><strong>升级关系：</strong>Skills 是 Tools 的「语义升级版」，把多个原子操作打包成高层能力，让 Agent 可以用自然语言意图来调用</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S6.5  Hooks · 生命周期钩子 (新增)
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">第 1+2 层 · 横切机制</div>
+  <h2 class="STITLE">Hooks · 生命周期钩子</h2>
+  <p class="SSUB">在 Agent Loop 的关键节点切入执行 — 不改核心逻辑，实现安全、审计、控制</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <!-- SVG: Agent Loop with hook points -->
+    <div style="flex:0 0 46%;min-height:0;">
+      <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <defs>
+          <marker id="hArr" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0,9 3.5,0 7" fill="#a85e00"/>
+          </marker>
+          <marker id="hArrP" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0,9 3.5,0 7" fill="#7c2f9e"/>
+          </marker>
+        </defs>
+
+        <!-- Central Loop -->
+        <rect x="100" y="135" width="160" height="50" rx="12" fill="rgba(191,90,242,.1)" stroke="rgba(191,90,242,.3)" stroke-width="1.5"/>
+        <text x="180" y="155" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" fill="#7c2f9e" text-anchor="middle">Agent Loop 主流程</text>
+        <text x="180" y="172" font-family="-apple-system,sans-serif" font-size="9" fill="#424245" text-anchor="middle">Input → LLM → Parse → Tool → Loop</text>
+
+        <!-- Hook 1: UserPromptSubmit (left side, top) -->
+        <rect x="8" y="22" width="130" height="42" rx="10" fill="rgba(255,159,10,.1)" stroke="rgba(255,159,10,.28)" stroke-width="1.3"/>
+        <text x="73" y="38" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#a85e00" text-anchor="middle">🪝 UserPromptSubmit</text>
+        <text x="73" y="51" font-family="-apple-system,sans-serif" font-size="7.5" fill="#424245" text-anchor="middle">用户输入提交时触发</text>
+        <text x="73" y="60" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">敏感词过滤 · 输入预处理</text>
+        <path d="M120 64 Q140 95 130 135" stroke="#a85e00" stroke-width="1.3" fill="none" stroke-dasharray="3,2" marker-end="url(#hArr)" opacity=".65"/>
+
+        <!-- Hook 2: PreToolUse (top right) -->
+        <rect x="222" y="22" width="130" height="42" rx="10" fill="rgba(255,159,10,.1)" stroke="rgba(255,159,10,.28)" stroke-width="1.3"/>
+        <text x="287" y="38" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#a85e00" text-anchor="middle">🪝 PreToolUse</text>
+        <text x="287" y="51" font-family="-apple-system,sans-serif" font-size="7.5" fill="#424245" text-anchor="middle">工具执行前触发</text>
+        <text x="287" y="60" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">权限校验 · 参数检查 · 拒绝</text>
+        <path d="M240 64 Q220 95 230 135" stroke="#a85e00" stroke-width="1.3" fill="none" stroke-dasharray="3,2" marker-end="url(#hArr)" opacity=".65"/>
+
+        <!-- Hook 3: PostToolUse (bottom right) -->
+        <rect x="222" y="255" width="130" height="42" rx="10" fill="rgba(255,159,10,.1)" stroke="rgba(255,159,10,.28)" stroke-width="1.3"/>
+        <text x="287" y="271" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#a85e00" text-anchor="middle">🪝 PostToolUse</text>
+        <text x="287" y="284" font-family="-apple-system,sans-serif" font-size="7.5" fill="#424245" text-anchor="middle">工具执行后触发</text>
+        <text x="287" y="293" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">结果审计 · 日志 · 数据脱敏</text>
+        <path d="M230 255 Q220 225 240 185" stroke="#a85e00" stroke-width="1.3" fill="none" stroke-dasharray="3,2" marker-end="url(#hArr)" opacity=".65"/>
+
+        <!-- Hook 4: Stop (bottom left) -->
+        <rect x="8" y="255" width="130" height="42" rx="10" fill="rgba(255,159,10,.1)" stroke="rgba(255,159,10,.28)" stroke-width="1.3"/>
+        <text x="73" y="271" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#a85e00" text-anchor="middle">🪝 Stop</text>
+        <text x="73" y="284" font-family="-apple-system,sans-serif" font-size="7.5" fill="#424245" text-anchor="middle">Agent 完成返回前触发</text>
+        <text x="73" y="293" font-family="-apple-system,sans-serif" font-size="7.5" fill="#6e6e73" text-anchor="middle">最终校验 · 总结 · 通知</text>
+        <path d="M130 255 Q140 225 120 185" stroke="#a85e00" stroke-width="1.3" fill="none" stroke-dasharray="3,2" marker-end="url(#hArr)" opacity=".65"/>
+
+        <!-- Hook 5: Notification (center left, on chain side) -->
+        <rect x="6" y="135" width="74" height="50" rx="9" fill="rgba(50,173,230,.08)" stroke="rgba(50,173,230,.25)" stroke-width="1.2"/>
+        <text x="43" y="151" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="700" fill="#0a6ea8" text-anchor="middle">🪝 Notification</text>
+        <text x="43" y="163" font-family="-apple-system,sans-serif" font-size="7" fill="#424245" text-anchor="middle">异步事件</text>
+        <text x="43" y="173" font-family="-apple-system,sans-serif" font-size="7" fill="#6e6e73" text-anchor="middle">进度推送</text>
+        <path d="M80 160 L98 160" stroke="#0a6ea8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#hArr)" opacity=".55"/>
+
+        <!-- bottom legend -->
+        <text x="180" y="318" font-family="-apple-system,sans-serif" font-size="8" fill="#aeaeb2" text-anchor="middle">━ 钩子在每个生命周期事件上挂载执行 ━</text>
+      </svg>
+    </div>
+
+    <div class="C F1">
+      <div class="CL CLo">
+        <strong>Hooks 的本质：</strong>不修改核心 Loop，在<strong>关键事件</strong>挂载副作用——读、改、阻断都行
+      </div>
+
+      <!-- Skills vs Hooks 对照 -->
+      <div style="padding:1.3vh 1.3vw;background:var(--f5);border-radius:var(--rL);border:1px solid var(--bd)">
+        <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--dk);margin-bottom:.7vh">🆚 Skills 与 Hooks · 两条正交轴</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8vw">
+          <div style="padding:.8vh 1vw;background:rgba(191,90,242,.08);border-radius:var(--rM);border:1px solid rgba(191,90,242,.15)">
+            <div style="font-size:clamp(9px,1vw,12px);font-weight:700;color:#7c2f9e;margin-bottom:3px">🎯 Skills · 能力维度</div>
+            <div class="SMALL" style="color:var(--md)">Agent <strong>主动选择</strong>调用</div>
+            <div class="SMALL" style="color:var(--gy);margin-top:2px">扩展「做什么」</div>
+          </div>
+          <div style="padding:.8vh 1vw;background:rgba(255,159,10,.08);border-radius:var(--rM);border:1px solid rgba(255,159,10,.18)">
+            <div style="font-size:clamp(9px,1vw,12px);font-weight:700;color:#a85e00;margin-bottom:3px">🪝 Hooks · 流程维度</div>
+            <div class="SMALL" style="color:var(--md)">框架<strong>自动触发</strong>执行</div>
+            <div class="SMALL" style="color:var(--gy);margin-top:2px">控制「怎么做」</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 典型用例 -->
+      <div class="F1 DP">
+        <div class="DPLBL">Hook 典型用例</div>
+        <div class="DR DRo"><div class="DLH DLHo">🔒 安全</div>PreToolUse 阻止危险命令（rm -rf · 越权写入）</div>
+        <div class="DR DRb"><div class="DLH DLHb">📋 审计</div>PostToolUse 写入日志、合规追溯</div>
+        <div class="DR DRp"><div class="DLH DLHp">🧼 脱敏</div>对工具输出做 PII / 密钥屏蔽</div>
+        <div class="DR DRg"><div class="DLH DLHg">⚡ 控制</div>限速、配额、超时打断</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S7  Harness层
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">第 2 层</div>
+  <h2 class="STITLE">Harness 层 · 工程编排框架</h2>
+  <p class="SSUB">连接模型与能力的胶水层 — 代码级和可视化两种形态</p>
+  <div class="DIV"></div>
+  <div class="G3" style="flex:1;min-height:0">
+    <!-- Open Claw -->
+    <div class="CARD" style="background:linear-gradient(150deg,rgba(0,113,227,.07),rgba(50,173,230,.02))">
+      <div style="display:flex;justify-content:space-between"><div class="CICON">🦅</div><span class="T">代码级</span></div>
+      <div class="CTITLE">Open Claw</div>
+      <div class="CDESC">开发者深度定制，代码优先，灵活性最高</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.4vh;margin-top:.6vh">
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(0,113,227,.07);border-radius:4px;color:var(--md)">管理 System Prompt 模板</div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(0,113,227,.07);border-radius:4px;color:var(--md)">注册 Skills/Tools 路由</div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(0,113,227,.07);border-radius:4px;color:var(--md)">维护 Memory 读写时机</div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(0,113,227,.07);border-radius:4px;color:var(--md)">控制 Loop 终止条件</div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(255,159,10,.08);border-radius:4px;color:#a85e00;font-weight:600">🪝 Hooks 自定义代码挂载</div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(0,113,227,.07);border-radius:4px;color:var(--md)">对接底层模型 API</div>
+      </div>
+      <div class="CTAGS"><span class="T Tp">Mac Mini 上运行</span><span class="T">开发者友好</span></div>
+    </div>
+    <!-- Coze -->
+    <div class="CARD" style="background:linear-gradient(150deg,rgba(255,159,10,.07),rgba(255,159,10,.01))">
+      <div style="display:flex;justify-content:space-between"><div class="CICON">🤖</div><span class="T To">可视化</span></div>
+      <div class="CTITLE">Coze</div>
+      <div class="CDESC">字节出品，无代码/低代码搭建 Agent 平台</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.4vh;margin-top:.6vh">
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(255,159,10,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">人设/提示词</span><span style="font-weight:700;color:#a85e00">→ System Prompt</span></div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(255,159,10,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">知识库</span><span style="font-weight:700;color:#a85e00">→ Context/RAG</span></div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(255,159,10,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">插件</span><span style="font-weight:700;color:#a85e00">→ Tools</span></div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(255,159,10,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">工作流</span><span style="font-weight:700;color:#a85e00">→ Route 路由</span></div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(255,159,10,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">长期记忆</span><span style="font-weight:700;color:#a85e00">→ Memory</span></div>
+      </div>
+      <div class="CTAGS"><span class="T Tg">业务人员友好</span><span class="T">字节出品</span></div>
+    </div>
+    <!-- VS Code + plugin -->
+    <div class="CARD" style="background:linear-gradient(150deg,rgba(88,86,214,.07),rgba(88,86,214,.01))">
+      <div style="display:flex;justify-content:space-between"><div class="CICON">💻</div><span class="T Ti">进化型</span></div>
+      <div class="CTITLE">VS Code + AI插件</div>
+      <div class="CDESC">装上 AI 插件后从 IDE 进化为 Harness 界面层</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.4vh;margin-top:.6vh">
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(88,86,214,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">当前文件</span><span style="font-weight:700;color:#4240a8">→ Context</span></div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(88,86,214,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">选中代码</span><span style="font-weight:700;color:#4240a8">→ User Prompt</span></div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(88,86,214,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">工作区文件</span><span style="font-weight:700;color:#4240a8">→ RAG 数据源</span></div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(88,86,214,.08);border-radius:4px;display:flex;justify-content:space-between"><span style="color:var(--gy)">终端</span><span style="font-weight:700;color:#4240a8">→ Tool 执行</span></div>
+        <div style="font-size:clamp(8px,.95vw,11px);padding:.4vh .8vw;background:rgba(88,86,214,.08);border-radius:4px;color:#4240a8;font-weight:600;text-align:center">「AI 的眼睛和手」</div>
+      </div>
+      <div class="CTAGS"><span class="T Ti">Copilot/Continue/Cline</span></div>
+    </div>
+  </div>
+  <div class="CL" style="margin-top:1.2vh">
+    <strong>关键区别：</strong>Coze 让业务人员通过拖拽配置 Harness；Open Claw 让开发者代码精细控制；VS Code 是人类开发者与 AI 协作的 Harness 界面
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S8  模型层 · 四大模态
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">第 3 层</div>
+  <h2 class="STITLE">模型层 · 四大模态并列</h2>
+  <p class="SSUB">各模型按模态细分，并列共存于第3层，由 Harness 层按需调度</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;align-items:stretch;">
+    <!-- SVG modality diagram -->
+    <div style="flex:0 0 42%;min-height:0;">
+      <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <!-- Harness calls -->
+        <rect x="90" y="5" width="140" height="30" rx="9" fill="rgba(88,86,214,.12)" stroke="rgba(88,86,214,.25)" stroke-width="1.3"/>
+        <text x="160" y="24" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#5856d6" text-anchor="middle">⚙️ Harness 层调用</text>
+
+        <line x1="80" y1="35" x2="60" y2="80" stroke="#d2d2d7" stroke-width="1.2"/>
+        <line x1="120" y1="35" x2="110" y2="80" stroke="#d2d2d7" stroke-width="1.2"/>
+        <line x1="200" y1="35" x2="210" y2="80" stroke="#d2d2d7" stroke-width="1.2"/>
+        <line x1="240" y1="35" x2="262" y2="80" stroke="#d2d2d7" stroke-width="1.2"/>
+
+        <!-- Text LLM -->
+        <rect x="8" y="80" width="130" height="88" rx="12" fill="rgba(0,113,227,.09)" stroke="rgba(0,113,227,.25)" stroke-width="1.5"/>
+        <text x="73" y="103" font-family="-apple-system,sans-serif" font-size="22" text-anchor="middle">📝</text>
+        <text x="73" y="122" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0071e3" text-anchor="middle">文本 LLM</text>
+        <text x="73" y="136" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle">Claude · GPT-4o · Llama</text>
+        <text x="73" y="148" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle">Gemini · 云雀基座</text>
+        <rect x="26" y="156" width="94" height="6" rx="3" fill="rgba(0,113,227,.15)"/>
+
+        <!-- Video -->
+        <rect x="180" y="80" width="130" height="88" rx="12" fill="rgba(255,159,10,.09)" stroke="rgba(255,159,10,.25)" stroke-width="1.5"/>
+        <text x="245" y="103" font-family="-apple-system,sans-serif" font-size="22" text-anchor="middle">🎬</text>
+        <text x="245" y="122" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#a85e00" text-anchor="middle">视频生成</text>
+        <text x="245" y="136" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle">seedance-2-0 · Sora</text>
+        <text x="245" y="148" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle">Runway · Kling</text>
+        <rect x="198" y="156" width="94" height="6" rx="3" fill="rgba(255,159,10,.2)"/>
+
+        <!-- Image -->
+        <rect x="8" y="196" width="130" height="88" rx="12" fill="rgba(191,90,242,.09)" stroke="rgba(191,90,242,.25)" stroke-width="1.5"/>
+        <text x="73" y="219" font-family="-apple-system,sans-serif" font-size="22" text-anchor="middle">🖼️</text>
+        <text x="73" y="238" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#7c2f9e" text-anchor="middle">图像生成</text>
+        <text x="73" y="252" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle">Flux · SDXL · DALL-E 3</text>
+        <text x="73" y="264" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle">Ideogram · Midjourney</text>
+        <rect x="26" y="272" width="94" height="6" rx="3" fill="rgba(191,90,242,.2)"/>
+
+        <!-- Audio -->
+        <rect x="180" y="196" width="130" height="88" rx="12" fill="rgba(48,209,88,.09)" stroke="rgba(48,209,88,.25)" stroke-width="1.5"/>
+        <text x="245" y="219" font-family="-apple-system,sans-serif" font-size="22" text-anchor="middle">🎵</text>
+        <text x="245" y="238" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1a7a38" text-anchor="middle">音频模型</text>
+        <text x="245" y="252" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle">Whisper · CosyVoice</text>
+        <text x="245" y="264" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle">ElevenLabs · Suno</text>
+        <rect x="198" y="272" width="94" height="6" rx="3" fill="rgba(48,209,88,.2)"/>
+
+        <!-- PARALLEL label -->
+        <text x="160" y="295" font-family="-apple-system,sans-serif" font-size="8.5" fill="#aeaeb2" text-anchor="middle">← 四大模态并列共存，不互相替代 →</text>
+      </svg>
+    </div>
+
+    <div class="C F1">
+      <div class="CL CLo"><strong>关键认知：</strong>四种模态的模型并列位于第3层，各司其职，由上层 Harness 按业务需求选择调用</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.8vh">
+        <div class="II">
+          <div class="IICO" style="background:rgba(0,113,227,.1)">📝</div>
+          <div>
+            <div class="IIT">文本 LLM — 智能核心</div>
+            <div class="IID">理解、推理、生成自然语言。整个技术栈的智能引擎，其他模型仍依赖文本 LLM 来理解指令</div>
+          </div>
+        </div>
+        <div class="II">
+          <div class="IICO" style="background:rgba(255,159,10,.1)">🎬</div>
+          <div>
+            <div class="IIT">视频生成 — 计算最密集</div>
+            <div class="IID">需 GPU 集群，无法在 Mac Mini 本地运行。seedance-2-0、Sora、Runway 均在此层</div>
+          </div>
+        </div>
+        <div class="II">
+          <div class="IICO" style="background:rgba(191,90,242,.1)">🖼️</div>
+          <div>
+            <div class="IIT">图像生成 — 扩散模型主流</div>
+            <div class="IID">文生图、图生图。Flux/SDXL 可在 Mac Mini 本地运行 (较小版本)</div>
+          </div>
+        </div>
+        <div class="II">
+          <div class="IICO" style="background:rgba(48,209,88,.1)">🎵</div>
+          <div>
+            <div class="IIT">音频模型 — ASR + TTS + 音乐</div>
+            <div class="IID">语音识别、语音合成、音乐生成，Whisper 可在 Mac Mini 流畅运行</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S9  doubao-seedance-2-0 定位
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">多模态模型 · 精确定位</div>
+  <h2 class="STITLE">doubao-seedance-2-0</h2>
+  <p class="SSUB">视频生成专项模型 — 在六层架构中的精确位置与调用链路</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <div style="flex:0 0 46%;min-height:0;">
+      <svg viewBox="0 0 320 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <!-- Title -->
+        <text x="160" y="16" font-family="-apple-system,sans-serif" font-size="10" fill="#6e6e73" text-anchor="middle">六层架构中的精确位置</text>
+        <!-- Layer 0: Product -->
+        <rect x="10" y="24" width="300" height="40" rx="9" fill="rgba(0,113,227,.06)" stroke="rgba(0,113,227,.15)" stroke-width="1.2"/>
+        <text x="22" y="40" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#0071e3">第0层 产品层</text>
+        <text x="22" y="55" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73">即梦 / Higgsfield — 视频生成产品界面</text>
+        <text x="292" y="47" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="end">用户触点</text>
+        <!-- arrow -->
+        <line x1="160" y1="64" x2="160" y2="76" stroke="#d2d2d7" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="175" y="73" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73">API 调用</text>
+
+        <!-- Layer 2: Harness -->
+        <rect x="10" y="78" width="300" height="40" rx="9" fill="rgba(88,86,214,.06)" stroke="rgba(88,86,214,.15)" stroke-width="1.2"/>
+        <text x="22" y="94" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#5856d6">第2层 Harness 层</text>
+        <text x="22" y="109" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73">Open Claw / Coze — 编排调用逻辑</text>
+        <text x="292" y="101" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="end">工程编排</text>
+        <!-- arrow -->
+        <line x1="160" y1="118" x2="160" y2="130" stroke="#d2d2d7" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="175" y="127" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73">模型调用</text>
+
+        <!-- Layer 3: Model - HIGHLIGHTED -->
+        <rect x="10" y="132" width="300" height="68" rx="9" fill="rgba(255,159,10,.12)" stroke="rgba(255,159,10,.4)" stroke-width="2"/>
+        <!-- Pin marker -->
+        <circle cx="22" cy="158" r="8" fill="#ff9f0a"/>
+        <text x="22" y="162" font-family="-apple-system,sans-serif" font-size="9" font-weight="900" fill="white" text-anchor="middle">📍</text>
+        <text x="36" y="150" font-family="-apple-system,sans-serif" font-size="9" font-weight="800" fill="#a85e00">第3层 模型层 ← 正是这里</text>
+        <rect x="36" y="155" width="250" height="26" rx="7" fill="rgba(255,159,10,.15)" stroke="rgba(255,159,10,.3)" stroke-width="1"/>
+        <text x="161" y="168" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" fill="#ff9f0a" text-anchor="middle">doubao-seedance-2-0</text>
+        <text x="161" y="178" font-family="-apple-system,sans-serif" font-size="8" fill="#a85e00" text-anchor="middle">视频生成专项模型 · 与文本LLM并列 · ByteDance</text>
+        <!-- Other models in same layer -->
+        <text x="36" y="195" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73">同层：Claude(文本) · Flux(图像) · Whisper(音频) · Sora(视频)</text>
+        <!-- arrow -->
+        <line x1="160" y1="200" x2="160" y2="212" stroke="#d2d2d7" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="175" y="209" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73">依赖算力</text>
+
+        <!-- Layer 4: Infra -->
+        <rect x="10" y="214" width="300" height="40" rx="9" fill="rgba(255,59,48,.06)" stroke="rgba(255,59,48,.15)" stroke-width="1.2"/>
+        <text x="22" y="230" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#c02219">第4层 基础设施层</text>
+        <text x="22" y="245" font-family="-apple-system,sans-serif" font-size="9" fill="#6e6e73">GPU 集群 / H100 云服务器 — 视频生成必需</text>
+
+        <!-- Key note -->
+        <rect x="10" y="268" width="300" height="35" rx="9" fill="rgba(191,90,242,.07)" stroke="rgba(191,90,242,.18)" stroke-width="1"/>
+        <text x="160" y="281" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#7c2f9e" text-anchor="middle">⚠️ 无法在 Mac Mini 本地运行</text>
+        <text x="160" y="295" font-family="-apple-system,sans-serif" font-size="8.5" fill="#424245" text-anchor="middle">视频生成是计算密集型，需专用 GPU 算力</text>
+      </svg>
+    </div>
+
+    <div class="C F1">
+      <div class="II">
+        <div class="IICO" style="background:rgba(255,159,10,.1)">🎬</div>
+        <div><div class="IIT">模型类型</div><div class="IID">视频生成专项，与文本 LLM <strong>并列</strong>于第3层，各有专属应用场景，不互相替代</div></div>
+      </div>
+      <div class="II">
+        <div class="IICO" style="background:rgba(0,113,227,.1)">🔗</div>
+        <div><div class="IIT">调用关系</div><div class="IID">即梦等产品（第0层）→ Harness 编排（第2层）→ seedance API（第3层）</div></div>
+      </div>
+      <div class="II">
+        <div class="IICO" style="background:rgba(255,59,48,.1)">⚡</div>
+        <div><div class="IIT">算力需求</div><div class="IID">视频生成计算密集，<strong>无法在 Mac Mini 本地运行</strong>，需要 A100/H100 GPU 集群</div></div>
+      </div>
+      <div class="II">
+        <div class="IICO" style="background:rgba(191,90,242,.1)">🏷️</div>
+        <div><div class="IIT">记忆口诀</div><div class="IID">即梦/Higgsfield 是产品（第0层），seedance 是模型（第3层），中间隔着 Harness 编排层</div></div>
+      </div>
+      <div class="CL CLo F1" style="align-items:center;display:flex">
+        <div><strong>Codex 原始模型（2021）</strong>也在第3层，是<strong>代码专项文本LLM</strong>，不是视频，与 seedance 同层但模态不同</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S10  基础设施层 + Mac Mini栈
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">第 4 层</div>
+  <h2 class="STITLE">基础设施层 · Mac Mini 完整栈</h2>
+  <p class="SSUB">Apple Silicon 统一内存架构 — 单机可承载从算力到产品的完整私有化栈</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <div style="flex:0 0 44%;min-height:0;">
+      <svg viewBox="0 0 300 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <!-- Mac Mini shape -->
+        <rect x="60" y="225" width="180" height="70" rx="12" fill="#1d1d1f"/>
+        <rect x="70" y="235" width="160" height="50" rx="9" fill="#2c2c2e"/>
+        <text x="150" y="253" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" fill="rgba(255,255,255,.85)" text-anchor="middle">🍎 Mac Mini</text>
+        <text x="150" y="268" font-family="-apple-system,sans-serif" font-size="8.5" fill="rgba(255,255,255,.5)" text-anchor="middle">Apple M4 Pro · 统一内存架构</text>
+        <text x="150" y="280" font-family="-apple-system,sans-serif" font-size="8" fill="rgba(255,255,255,.35)" text-anchor="middle">最高 128GB 统一内存</text>
+
+        <!-- Stack rising from Mac Mini -->
+        <!-- Layer: Infra -->
+        <rect x="30" y="192" width="240" height="30" rx="8" fill="rgba(255,159,10,.12)" stroke="rgba(255,159,10,.3)" stroke-width="1.3"/>
+        <text x="150" y="208" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#a85e00" text-anchor="middle">第4层 · Apple M 芯片算力</text>
+
+        <!-- connector -->
+        <line x1="150" y1="192" x2="150" y2="180" stroke="#d2d2d7" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+        <!-- Layer: Model running -->
+        <rect x="30" y="148" width="240" height="30" rx="8" fill="rgba(48,209,88,.1)" stroke="rgba(48,209,88,.28)" stroke-width="1.3"/>
+        <text x="150" y="160" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1a7a38" text-anchor="middle">第3层 · 模型运行</text>
+        <text x="150" y="173" font-family="-apple-system,sans-serif" font-size="8.5" fill="#6e6e73" text-anchor="middle">Ollama / llama.cpp (70B 量化)</text>
+
+        <line x1="150" y1="148" x2="150" y2="136" stroke="#d2d2d7" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+        <!-- Layer: Memory -->
+        <rect x="42" y="104" width="216" height="30" rx="8" fill="rgba(50,173,230,.1)" stroke="rgba(50,173,230,.28)" stroke-width="1.3"/>
+        <text x="150" y="116" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#0a6ea8" text-anchor="middle">Memory 层</text>
+        <text x="150" y="129" font-family="-apple-system,sans-serif" font-size="8.5" fill="#6e6e73" text-anchor="middle">Chroma / SQLite 向量数据库</text>
+
+        <line x1="150" y1="104" x2="150" y2="92" stroke="#d2d2d7" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+        <!-- Layer: Harness -->
+        <rect x="42" y="60" width="216" height="30" rx="8" fill="rgba(88,86,214,.1)" stroke="rgba(88,86,214,.28)" stroke-width="1.3"/>
+        <text x="150" y="72" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#4240a8" text-anchor="middle">第2层 · Harness</text>
+        <text x="150" y="85" font-family="-apple-system,sans-serif" font-size="8.5" fill="#6e6e73" text-anchor="middle">Open Claw 框架进程</text>
+
+        <line x1="150" y1="60" x2="150" y2="48" stroke="#d2d2d7" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+        <!-- Layer: Product/Agent -->
+        <rect x="54" y="16" width="192" height="30" rx="8" fill="rgba(0,113,227,.1)" stroke="rgba(0,113,227,.28)" stroke-width="1.3"/>
+        <text x="150" y="28" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#0071e3" text-anchor="middle">第0+1层 · 产品/Agent</text>
+        <text x="150" y="41" font-family="-apple-system,sans-serif" font-size="8.5" fill="#6e6e73" text-anchor="middle">Open Claw + 自定义界面/API</text>
+
+        <!-- Side label -->
+        <text x="14" y="140" font-family="-apple-system,sans-serif" font-size="8" fill="#6e6e73" text-anchor="middle" transform="rotate(-90, 14, 140)">单机承载完整栈</text>
+      </svg>
+    </div>
+
+    <div class="C F1">
+      <div class="G2" style="flex:none;">
+        <div class="CARD">
+          <div class="CICON">🍎</div><div class="CTITLE">Mac Mini</div>
+          <div class="CDESC">统一内存架构，CPU/GPU/NPU 共享内存，适合私有化全栈</div>
+          <div class="CTAGS"><span class="T Tg">本地私有化</span><span class="T">第4层</span></div>
+        </div>
+        <div class="CARD">
+          <div class="CICON">⚡</div><div class="CTITLE">GPU 集群</div>
+          <div class="CDESC">A100/H100，视频生成必需，承载大规模模型推理</div>
+          <div class="CTAGS"><span class="T To">视频生成必需</span><span class="T">第4层</span></div>
+        </div>
+      </div>
+      <div class="CL CLg" style="flex:none">
+        <strong>Mac Mini 能跑什么：</strong>70B 量化文本LLM · 小图像模型 · Whisper 音频 · Open Claw Harness · 向量数据库<br>
+        <strong>不能跑：</strong>doubao-seedance-2-0 视频生成（需 GPU 集群）
+      </div>
+      <div class="F1 DP">
+        <div class="DPLBL">Mac Mini 私有化完整栈详情</div>
+        <div class="DR DRb"><div class="DLH DLHb">产品/Agent 层</div>Open Claw 进程 + 自定义 REST API</div>
+        <div class="DR DRp"><div class="DLH DLHp">Harness 层</div>Open Claw 编排框架</div>
+        <div class="DR DRg"><div class="DLH DLHg">模型层</div>Ollama + llama.cpp + Whisper</div>
+        <div class="DR DRn"><div class="DLH" style="color:rgba(50,173,230,.7)">Memory 层</div>Chroma 向量库 + SQLite</div>
+        <div class="DR DRo"><div class="DLH DLHo">基础算力</div>Apple M4 Pro · 统一内存 (UMA)</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S11  Claude Code & Codex 解析
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">工具解析 · 编程 Agent</div>
+  <h2 class="STITLE">Claude Code & Codex</h2>
+  <p class="SSUB">同时跨越产品层与 Agent 层的编程 Agent 产品 — 注意新旧 Codex 的层级差异</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <div class="F1 DP">
+      <div class="DPLBL">内部结构解剖（两者共同）</div>
+      <div class="DR DRb"><div class="DLH DLHb">System Prompt</div>编程专家角色定义 + 操作安全规则 + 代码风格规范</div>
+      <div class="DR DRg"><div class="DLH DLHg">Context</div>项目代码库（工具动态读入，非一次性传入）</div>
+      <div class="DR DRp"><div class="DLH DLHp">Tools / Skills</div>bash执行 · 文件读写 · grep搜索 · web查询 · git操作</div>
+      <div class="DR DRo"><div class="DLH DLHo">Memory</div>单 session 对话历史（无默认跨 session 持久化）</div>
+      <div class="DR DRn"><div class="DLH DLHn">Loop 机制</div>运行代码 → 看报错 → 分析 → 修改 → 再运行 → 直到通过</div>
+      <div style="height:.5vh"/>
+      <div style="padding:.8vh 1.2vw;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;display:flex;gap:.8vw;align-items:center">
+        <span style="font-size:1.2em">📍</span>
+        <span style="font-size:clamp(9px,1vw,12px);color:rgba(255,255,255,.6)">层级：<span style="color:rgba(0,113,227,.8);font-weight:700">第0层产品</span> + <span style="color:rgba(191,90,242,.8);font-weight:700">第1层Agent</span> = 两层合一</span>
+      </div>
+    </div>
+
+    <div class="C F1">
+      <div class="G2" style="flex:none;">
+        <div style="padding:1.5vh 1.3vw;background:rgba(0,113,227,.07);border-radius:var(--rL);border:1px solid rgba(0,113,227,.15);text-align:center">
+          <div style="font-size:clamp(22px,3vw,34px);margin-bottom:.5vh">🖥️</div>
+          <div style="font-size:clamp(12px,1.4vw,16px);font-weight:700;color:var(--dk)">Claude Code</div>
+          <div class="SMALL" style="color:var(--b);font-weight:600;margin:.2vh 0">Anthropic 出品</div>
+          <div class="SMALL">终端运行 · 本地文件系统</div>
+          <div class="T" style="display:inline-block;margin-top:.6vh">Mac Mini 可用</div>
+        </div>
+        <div style="padding:1.5vh 1.3vw;background:rgba(48,209,88,.07);border-radius:var(--rL);border:1px solid rgba(48,209,88,.15);text-align:center">
+          <div style="font-size:clamp(22px,3vw,34px);margin-bottom:.5vh">☁️</div>
+          <div style="font-size:clamp(12px,1.4vw,16px);font-weight:700;color:var(--dk)">Codex（新版）</div>
+          <div class="SMALL" style="color:#1a7a38;font-weight:600;margin:.2vh 0">OpenAI 出品</div>
+          <div class="SMALL">云端沙箱 · 隔离执行</div>
+          <div class="T Tg" style="display:inline-block;margin-top:.6vh">云端隔离</div>
+        </div>
+      </div>
+
+      <!-- Codex disambiguation -->
+      <div style="padding:1.3vh 1.3vw;background:var(--f5);border-radius:var(--rL);border:1px solid var(--bd);">
+        <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--dk);margin-bottom:.7vh">⚠️ Codex 双重含义必须区分</div>
+        <div style="display:flex;flex-direction:column;gap:.4vh">
+          <div style="padding:.5vh .8vw;background:rgba(191,90,242,.08);border-radius:4px;font-size:clamp(8px,.95vw,11px)"><span class="BLp">Codex Agent（2025新版）</span> → 第0+1层，云端编程 Agent 产品</div>
+          <div style="padding:.5vh .8vw;background:rgba(48,209,88,.08);border-radius:4px;font-size:clamp(8px,.95vw,11px)"><span class="BLg">Codex 原始模型（2021旧版）</span> → 第3层，代码专项 LLM，已并入 GPT-4</div>
+        </div>
+      </div>
+
+      <div class="CL CLg F1" style="align-items:center;display:flex">
+        <div><strong>GitHub Copilot</strong> 是另一个编程 AI 产品，同属第0层，背后调用 OpenAI 模型，与 Claude Code / Codex 平行竞争</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S12  VS Code 层级进化
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">工具解析 · VS Code</div>
+  <h2 class="STITLE">VS Code · 因插件而跨层</h2>
+  <p class="SSUB">同一个 IDE，有无 AI 插件，居于完全不同的层级</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;align-items:stretch;">
+    <!-- Before state -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:1vh;">
+      <div style="font-size:clamp(9px,1vw,12px);font-weight:700;color:var(--gy);text-transform:uppercase;letter-spacing:.07em;text-align:center">无 AI 插件</div>
+      <div style="flex:1;padding:2vh 1.5vw;background:var(--f5);border-radius:var(--rL);border:1px solid var(--bd);display:flex;flex-direction:column;gap:1vh;">
+        <div style="font-size:clamp(22px,3.5vw,44px);text-align:center;padding:.5vh 0">💻</div>
+        <div style="text-align:center">
+          <div style="font-size:clamp(15px,1.9vw,24px);font-weight:800;color:var(--dk)">第 4 层</div>
+          <div style="font-size:clamp(10px,1.15vw,14px);color:var(--gy)">基础设施 / IDE 工具</div>
+        </div>
+        <div style="height:1px;background:var(--bd)"></div>
+        <div style="display:flex;flex-direction:column;gap:.5vh">
+          <div class="SMALL">✓ 代码编辑与语法高亮</div>
+          <div class="SMALL">✓ 调试工具集成</div>
+          <div class="SMALL">✓ Git 版本管理</div>
+          <div class="SMALL">✓ 插件扩展系统</div>
+          <div class="SMALL" style="color:var(--lg)">✗ 与 AI 技术栈无关</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow -->
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8vh;flex-shrink:0">
+      <div style="font-size:clamp(20px,2.5vw,32px)">🔌</div>
+      <div style="font-size:clamp(9px,1vw,12px);color:var(--b);font-weight:700;text-align:center;max-width:60px">装上 AI 插件</div>
+      <div style="font-size:clamp(18px,2.5vw,28px);color:var(--b)">→</div>
+    </div>
+
+    <!-- After state -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:1vh;">
+      <div style="font-size:clamp(9px,1vw,12px);font-weight:700;color:var(--b);text-transform:uppercase;letter-spacing:.07em;text-align:center">装上 AI 插件后</div>
+      <div style="flex:1;padding:2vh 1.5vw;background:rgba(88,86,214,.07);border-radius:var(--rL);border:1.5px solid rgba(88,86,214,.2);display:flex;flex-direction:column;gap:1vh;">
+        <div style="font-size:clamp(22px,3.5vw,44px);text-align:center;padding:.5vh 0">🧠</div>
+        <div style="text-align:center">
+          <div style="font-size:clamp(15px,1.9vw,24px);font-weight:800;color:#5856d6">第 2 层</div>
+          <div style="font-size:clamp(10px,1.15vw,14px);color:#7c2f9e">Harness 界面层</div>
+        </div>
+        <div style="height:1px;background:rgba(88,86,214,.15)"></div>
+        <div style="display:flex;flex-direction:column;gap:.4vh">
+          <div class="MR" style="background:rgba(88,86,214,.07)"><span class="MF">当前文件</span><span class="MA">→</span><span class="MT BLi">Context</span></div>
+          <div class="MR" style="background:rgba(88,86,214,.07)"><span class="MF">选中代码</span><span class="MA">→</span><span class="MT BLi">User Prompt</span></div>
+          <div class="MR" style="background:rgba(88,86,214,.07)"><span class="MF">工作区文件</span><span class="MA">→</span><span class="MT BLi">RAG 数据源</span></div>
+          <div class="MR" style="background:rgba(88,86,214,.07)"><span class="MF">终端</span><span class="MA">→</span><span class="MT BLi">Tool 执行环境</span></div>
+        </div>
+        <div style="text-align:center;font-size:clamp(9px,1vw,12px);color:#7c2f9e;font-weight:700;padding:.5vh 0">「AI 的眼睛和手」</div>
+      </div>
+    </div>
+
+    <!-- Plugins list -->
+    <div style="flex:none;width:18%;display:flex;flex-direction:column;gap:1vh;">
+      <div style="font-size:clamp(9px,1vw,12px);font-weight:700;color:var(--gy);text-transform:uppercase;letter-spacing:.07em;text-align:center">支持插件</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.8vh;padding:1.5vh 1vw;background:var(--f5);border-radius:var(--rL);border:1px solid var(--bd);">
+        <div style="padding:.6vh .8vw;background:#fff;border-radius:6px;border:1px solid var(--bd);text-align:center">
+          <div style="font-size:clamp(9px,1.05vw,12px);font-weight:700;color:var(--dk)">GitHub</div>
+          <div style="font-size:clamp(9px,1.05vw,12px);font-weight:700;color:var(--dk)">Copilot</div>
+          <div class="SMALL" style="margin-top:2px">OpenAI</div>
+        </div>
+        <div style="padding:.6vh .8vw;background:#fff;border-radius:6px;border:1px solid var(--bd);text-align:center">
+          <div style="font-size:clamp(9px,1.05vw,12px);font-weight:700;color:var(--dk)">Continue</div>
+          <div class="SMALL">多模型</div>
+        </div>
+        <div style="padding:.6vh .8vw;background:#fff;border-radius:6px;border:1px solid var(--bd);text-align:center">
+          <div style="font-size:clamp(9px,1.05vw,12px);font-weight:700;color:var(--dk)">Cline</div>
+          <div class="SMALL">Agent</div>
+        </div>
+        <div style="padding:.6vh .8vw;background:#fff;border-radius:6px;border:1px solid var(--bd);text-align:center">
+          <div style="font-size:clamp(9px,1.05vw,12px);font-weight:700;color:var(--dk)">Cursor</div>
+          <div class="SMALL">Fork版</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S13  GitHub 三重身份
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">工具解析 · GitHub</div>
+  <h2 class="STITLE">GitHub · 三重身份</h2>
+  <p class="SSUB">同一个平台，在 AI 技术栈中同时扮演三种截然不同的角色</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <!-- SVG venn-style diagram -->
+    <div style="flex:0 0 44%;min-height:0;">
+      <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <!-- GitHub center logo -->
+        <circle cx="160" cy="145" r="34" fill="#1d1d1f"/>
+        <text x="160" y="140" font-family="-apple-system,sans-serif" font-size="18" text-anchor="middle">🐙</text>
+        <text x="160" y="157" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="rgba(255,255,255,.8)" text-anchor="middle">GitHub</text>
+
+        <!-- Identity 1: Infrastructure (top) -->
+        <path d="M110 118 Q80 70 105 35 Q130 5 155 25 Q175 42 162 115" fill="rgba(255,159,10,.12)" stroke="rgba(255,159,10,.4)" stroke-width="1.5"/>
+        <text x="130" y="52" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#a85e00" text-anchor="middle">① 基础设施</text>
+        <text x="130" y="66" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">第4层</text>
+        <text x="130" y="78" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">代码仓库</text>
+        <text x="130" y="89" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">Issue/PR</text>
+
+        <!-- Identity 2: Context (bottom-left) -->
+        <path d="M131 176 Q75 195 62 230 Q55 260 85 275 Q115 285 140 262 Q158 242 159 179" fill="rgba(48,209,88,.12)" stroke="rgba(48,209,88,.4)" stroke-width="1.5"/>
+        <text x="95" y="220" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1a7a38" text-anchor="middle">② Context</text>
+        <text x="95" y="234" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">数据源</text>
+        <text x="95" y="247" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">RAG 输入</text>
+        <text x="95" y="259" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">Agent 读 repo</text>
+
+        <!-- Identity 3: Tool executor (bottom-right) -->
+        <path d="M190 179 Q210 242 234 265 Q258 285 280 268 Q302 248 285 215 Q268 188 213 175" fill="rgba(191,90,242,.12)" stroke="rgba(191,90,242,.4)" stroke-width="1.5"/>
+        <text x="238" y="215" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#7c2f9e" text-anchor="middle">③ Tool</text>
+        <text x="238" y="228" font-family="-apple-system,sans-serif" font-size="8.5" font-weight="700" fill="#7c2f9e" text-anchor="middle">执行环境</text>
+        <text x="238" y="243" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">Actions CI</text>
+        <text x="238" y="255" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">Agent→PR→测试</text>
+
+        <!-- Copilot note (separate, top right) -->
+        <rect x="196" y="10" width="115" height="56" rx="9" fill="rgba(0,113,227,.08)" stroke="rgba(0,113,227,.22)" stroke-width="1.3"/>
+        <text x="254" y="26" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#0071e3" text-anchor="middle">GitHub Copilot</text>
+        <text x="254" y="40" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">是独立的第0层产品</text>
+        <text x="254" y="52" font-family="-apple-system,sans-serif" font-size="8" fill="#424245" text-anchor="middle">调用 OpenAI 模型</text>
+        <line x1="196" y1="38" x2="183" y2="118" stroke="rgba(0,113,227,.3)" stroke-width="1" stroke-dasharray="4,2"/>
+      </svg>
+    </div>
+
+    <div class="C F1">
+      <div style="padding:1.2vh 1.3vw;background:rgba(255,159,10,.07);border-radius:var(--rL);border:1px solid rgba(255,159,10,.2)">
+        <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:#a85e00;margin-bottom:.5vh">🏗️ 身份① — 基础设施 (第4层)</div>
+        <div class="SMALL">代码仓库存储 · Issue/PR 管理 · 版本控制 · Agent 的「操作对象」</div>
+      </div>
+      <div style="padding:1.2vh 1.3vw;background:rgba(48,209,88,.07);border-radius:var(--rL);border:1px solid rgba(48,209,88,.2)">
+        <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:#1a7a38;margin-bottom:.5vh">📚 身份② — Context 数据源 (第3层 RAG 输入)</div>
+        <div class="SMALL">Agent 读取 repo 代码塞入 Context → 生成文档/分析代码库/跨库搜索</div>
+      </div>
+      <div style="padding:1.2vh 1.3vw;background:rgba(191,90,242,.07);border-radius:var(--rL);border:1px solid rgba(191,90,242,.2)">
+        <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:#7c2f9e;margin-bottom:.5vh">⚙️ 身份③ — Tool 执行环境 (第1层 Skills)</div>
+        <div class="SMALL">Agent 改完代码自动提 PR → 触发 GitHub Actions CI → 看测试结果 → 继续修复</div>
+      </div>
+      <div style="padding:1.2vh 1.3vw;background:rgba(0,113,227,.07);border-radius:var(--rL);border:1px solid rgba(0,113,227,.2)">
+        <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--b);margin-bottom:.5vh">🎯 GitHub Copilot — 第0层产品（独立）</div>
+        <div class="SMALL">背后调用 OpenAI 模型，是独立的 AI 编程助手产品，与 GitHub 本体层级不同</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S14  完整公式
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">总结 · 完整公式</div>
+  <h2 class="STITLE">完整心智模型公式</h2>
+  <p class="SSUB">将所有层级与组件整合为一个可操作的统一认知框架</p>
+  <div class="DIV"></div>
+
+  <div style="flex:1;min-height:0;display:flex;gap:2vw;">
+    <!-- Left: formula -->
+    <div class="F1 DP">
+      <div class="DPLBL">最终大模型应用产品</div>
+      <div style="font-size:clamp(10px,1.1vw,13px);color:rgba(255,255,255,.4);font-family:'SF Mono',monospace;margin-bottom:.5vh">即梦 / Higgsfield / Claude Code / 小云雀</div>
+      <div style="display:flex;flex-direction:column;gap:.6vh;flex:1">
+        <div style="display:flex;align-items:center;gap:1.2vw">
+          <span style="font-size:clamp(12px,1.5vw,18px);color:rgba(255,255,255,.2);width:2vw;text-align:center">=</span>
+          <div class="DR DRb F1"><span style="color:rgba(0,113,227,.85);font-weight:700">产品层 UI</span> + 业务逻辑</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.2vw">
+          <span style="font-size:clamp(12px,1.5vw,18px);color:rgba(255,255,255,.2);width:2vw;text-align:center">×</span>
+          <div class="DR DRp F1"><span style="color:rgba(191,90,242,.85);font-weight:700">Agent</span>（自主 Loop + Skills 调度 + 终止判断）</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.2vw">
+          <span style="font-size:clamp(12px,1.5vw,18px);color:rgba(255,255,255,.2);width:2vw;text-align:center">×</span>
+          <div class="DR F1" style="background:rgba(88,86,214,.12);border:1px solid rgba(88,86,214,.2)"><span style="color:rgba(88,86,214,.9);font-weight:700">Harness</span>（Open Claw / Coze 编排路由）</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.2vw">
+          <span style="font-size:clamp(12px,1.5vw,18px);color:rgba(255,255,255,.2);width:2vw;text-align:center">×</span>
+          <div class="DR DRg F1"><span style="color:rgba(48,209,88,.8);font-weight:700">[文本LLM + 视频(seedance-2-0) + 图像(Flux) + 音频(Whisper)]</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.2vw">
+          <span style="font-size:clamp(12px,1.5vw,18px);color:rgba(255,255,255,.2);width:2vw;text-align:center">×</span>
+          <div class="DR DRn F1"><span style="color:rgba(50,173,230,.8);font-weight:700">Memory</span> + <span style="color:rgba(191,90,242,.8);font-weight:700">Tools/Skills</span> + <span style="color:rgba(255,159,10,.85);font-weight:700">Hooks</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.2vw">
+          <span style="font-size:clamp(12px,1.5vw,18px);color:rgba(255,255,255,.2);width:2vw;text-align:center">×</span>
+          <div class="DR DRo F1"><span style="color:rgba(255,159,10,.85);font-weight:700">基础设施</span>（Mac Mini / GPU集群 / GitHub仓库）</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.2vw">
+          <span style="font-size:clamp(12px,1.5vw,18px);color:rgba(255,255,255,.2);width:2vw;text-align:center">→</span>
+          <div class="DR DRn F1 MONO" style="font-size:clamp(8px,.95vw,12px);color:rgba(255,255,255,.45)">Output → Parse → Route → [Loop 🔁 | Return ✅]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: tool mapping -->
+    <div class="C F1">
+      <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--dk)">工具 → 层级 快速对照</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.6vh">
+        <div class="MR" style="background:rgba(0,113,227,.07);border-radius:var(--rM);padding:.8vh 1vw"><span class="MF" style="min-width:120px;font-weight:600;color:var(--dk)">即梦 / Higgsfield</span><span class="MA">→</span><span class="MT"><span class="T" style="font-size:clamp(8px,.9vw,11px)">第0层 产品</span></span></div>
+        <div class="MR" style="background:rgba(191,90,242,.07);border-radius:var(--rM);padding:.8vh 1vw"><span class="MF" style="min-width:120px;font-weight:600;color:var(--dk)">Claude Code / Codex新</span><span class="MA">→</span><span class="MT"><span class="T To" style="font-size:clamp(8px,.9vw,11px)">第0+1层</span></span></div>
+        <div class="MR" style="background:rgba(255,159,10,.07);border-radius:var(--rM);padding:.8vh 1vw"><span class="MF" style="min-width:120px;font-weight:600;color:var(--dk)">Coze</span><span class="MA">→</span><span class="MT"><span class="T Ti" style="font-size:clamp(8px,.9vw,11px)">第2层 Harness</span></span></div>
+        <div class="MR" style="background:rgba(88,86,214,.07);border-radius:var(--rM);padding:.8vh 1vw"><span class="MF" style="min-width:120px;font-weight:600;color:var(--dk)">VS Code + 插件</span><span class="MA">→</span><span class="MT"><span class="T Ti" style="font-size:clamp(8px,.9vw,11px)">第4→2层跨越</span></span></div>
+        <div class="MR" style="background:rgba(48,209,88,.07);border-radius:var(--rM);padding:.8vh 1vw"><span class="MF" style="min-width:120px;font-weight:600;color:var(--dk)">doubao-seedance-2-0</span><span class="MA">→</span><span class="MT"><span class="T Tg" style="font-size:clamp(8px,.9vw,11px)">第3层 模型</span></span></div>
+        <div class="MR" style="background:rgba(255,159,10,.07);border-radius:var(--rM);padding:.8vh 1vw"><span class="MF" style="min-width:120px;font-weight:600;color:var(--dk)">GitHub</span><span class="MA">→</span><span class="MT"><span class="T To" style="font-size:clamp(8px,.9vw,11px)">第4+3+1 三重身份</span></span></div>
+        <div class="MR" style="background:rgba(0,113,227,.07);border-radius:var(--rM);padding:.8vh 1vw"><span class="MF" style="min-width:120px;font-weight:600;color:var(--dk)">Mac Mini</span><span class="MA">→</span><span class="MT"><span class="T" style="font-size:clamp(8px,.9vw,11px)">第4层 完整栈承载</span></span></div>
+        <div class="MR" style="background:rgba(0,113,227,.07);border-radius:var(--rM);padding:.8vh 1vw"><span class="MF" style="min-width:120px;font-weight:600;color:var(--dk)">Codex 原始模型(2021)</span><span class="MA">→</span><span class="MT"><span class="T Tg" style="font-size:clamp(8px,.9vw,11px)">第3层 代码LLM</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  S16  七大核心结论
+═══════════════════════════════════════════ -->
+<section>
+<div class="W">
+  <div class="STAG">核心结论</div>
+  <h2 class="STITLE">七条关键认知</h2>
+  <p class="SSUB">掌握这七点，就掌握了大模型应用完整技术栈的核心脉络</p>
+  <div class="DIV"></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4, 1fr);gap:.9vw;flex:1;min-height:0">
+    <div class="CARD" style="flex-direction:row;align-items:flex-start;gap:1vw;padding:1.3vh 1.3vw">
+      <div class="IICO" style="background:rgba(0,113,227,.1);flex-shrink:0">🏗️</div>
+      <div>
+        <div class="IIT" style="font-size:clamp(11px,1.25vw,15px)">产品 ≠ 模型</div>
+        <div class="IID">即梦在第0层，seedance在第3层，中间隔着 Harness 编排，核心壁垒是产品体验</div>
+      </div>
+    </div>
+    <div class="CARD" style="flex-direction:row;align-items:flex-start;gap:1vw;padding:1.3vh 1.3vw">
+      <div class="IICO" style="background:rgba(191,90,242,.1);flex-shrink:0">🔄</div>
+      <div>
+        <div class="IIT" style="font-size:clamp(11px,1.25vw,15px)">Agent 是运行模式，不是组件</div>
+        <div class="IID">= Harness + Loop + 自主决策，是让整个栈自主运转的机制</div>
+      </div>
+    </div>
+    <div class="CARD" style="flex-direction:row;align-items:flex-start;gap:1vw;padding:1.3vh 1.3vw">
+      <div class="IICO" style="background:rgba(48,209,88,.1);flex-shrink:0">🎯</div>
+      <div>
+        <div class="IIT" style="font-size:clamp(11px,1.25vw,15px)">Skills 是 Tools 的语义升级</div>
+        <div class="IID">Tools 是原子操作，Skills 是能力包，Agent 通过语义意图匹配 Skills</div>
+      </div>
+    </div>
+    <div class="CARD" style="flex-direction:row;align-items:flex-start;gap:1vw;padding:1.3vh 1.3vw;background:linear-gradient(135deg,rgba(255,159,10,.07),rgba(255,159,10,.01))">
+      <div class="IICO" style="background:rgba(255,159,10,.15);flex-shrink:0">🪝</div>
+      <div>
+        <div class="IIT" style="font-size:clamp(11px,1.25vw,15px)">Hooks 是流程拦截，与 Skills 正交</div>
+        <div class="IID">Skills 扩展「能做什么」，Hooks 控制「怎么做」；前者 Agent 主选，后者框架自动触发</div>
+      </div>
+    </div>
+    <div class="CARD" style="flex-direction:row;align-items:flex-start;gap:1vw;padding:1.3vh 1.3vw">
+      <div class="IICO" style="background:rgba(255,159,10,.1);flex-shrink:0">🎬</div>
+      <div>
+        <div class="IIT" style="font-size:clamp(11px,1.25vw,15px)">多模态模型并列于第3层</div>
+        <div class="IID">seedance(视频) · Flux(图像) · Whisper(音频) 与文本LLM平行，各有专属场景</div>
+      </div>
+    </div>
+    <div class="CARD" style="flex-direction:row;align-items:flex-start;gap:1vw;padding:1.3vh 1.3vw">
+      <div class="IICO" style="background:rgba(88,86,214,.1);flex-shrink:0">⚡</div>
+      <div>
+        <div class="IIT" style="font-size:clamp(11px,1.25vw,15px)">工具因插件跨层</div>
+        <div class="IID">VS Code 本体第4层，装AI插件升至第2层；GitHub 同时有三种层级身份</div>
+      </div>
+    </div>
+    <div class="CARD" style="flex-direction:row;align-items:flex-start;gap:1vw;padding:1.3vh 1.3vw">
+      <div class="IICO" style="background:rgba(50,173,230,.1);flex-shrink:0">🍎</div>
+      <div>
+        <div class="IIT" style="font-size:clamp(11px,1.25vw,15px)">Mac Mini 可承载完整私有化栈</div>
+        <div class="IID">Apple Silicon 统一内存架构，单机从算力到产品，视频生成除外</div>
+      </div>
+    </div>
+    <!-- 第8格：完整公式速查 -->
+    <div class="CARD" style="flex-direction:row;align-items:center;gap:1vw;padding:1.3vh 1.3vw;background:linear-gradient(135deg,rgba(0,113,227,.06),rgba(88,86,214,.04));border:1px solid rgba(0,113,227,.18)">
+      <div class="IICO" style="background:rgba(0,113,227,.15);flex-shrink:0">🧭</div>
+      <div>
+        <div class="IIT" style="font-size:clamp(11px,1.25vw,15px);color:var(--b)">完整公式 · 一行记忆</div>
+        <div class="IID MONO" style="font-family:'SF Mono',monospace;font-size:clamp(8.5px,.95vw,11px)">产品 × Agent × Harness × 模型 × (Memory+Skills+Hooks) × 基础设施</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({
+  hash:true,width:'100%',height:'100%',margin:0,
+  minScale:.08,maxScale:2.5,
+  controls:true,controlsTutorial:false,controlsLayout:'bottom-right',
+  progress:true,slideNumber:'c/t',
+  transition:'fade',transitionSpeed:'fast',
+  backgroundTransition:'fade',
+  center:false,touch:true,loop:false,
+  keyboard:true,fragments:false,help:true,
+  mouseWheel:false,disableLayout:false
+});
+</script>
+</body>
+</html>

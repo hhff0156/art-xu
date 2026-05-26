@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI builder 谈未来工作形态-对话框还是 agent 编队</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+<style>
+/* ============================================================
+ * obsidian-md-to-revealjs · 中文演示稿主题
+ *
+ * 参考: PARA 结构解读-reveal.html 的精装样式 (米色调 + 4 色 accent +
+ *      衬线标题 + 无衬线正文)
+ *
+ * 命名空间: 全部样式都在 .reveal 选择器下,不会影响其它非 reveal 页面。
+ * 可直接复制 :root 变量并改色,得到自己的主题。
+ * ========================================================== */
+
+:root {
+  /* Neutral palette */
+  --bg: #FAF7F2;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #8A8A8A;
+  --line: #D8D2C6;
+  --line-soft: #E8E3D8;
+  --paper: #FFFFFF;
+
+  /* 4-color accent palette (semantic-neutral, 仅作"调色板序号 1-4")
+   * 1 红 / 2 绿 / 3 金 / 4 灰 — 区分度高,中文演示友好。 */
+  --c-1: #C73E1D; --c-1-bg: #FBE8E2;
+  --c-2: #1B5E5E; --c-2-bg: #DCEBE8;
+  --c-3: #B8860B; --c-3-bg: #F8EDD0;
+  --c-4: #5A5A5A; --c-4-bg: #E5E2DC;
+
+  /* Aliases (与参考 PARA 风格一致,方便迁移已有调色) */
+  --c-project:  var(--c-1); --c-project-bg:  var(--c-1-bg);
+  --c-area:     var(--c-2); --c-area-bg:     var(--c-2-bg);
+  --c-resource: var(--c-3); --c-resource-bg: var(--c-3-bg);
+  --c-archive:  var(--c-4); --c-archive-bg:  var(--c-4-bg);
+}
+
+/* ===== Reveal viewport background ===== */
+
+body.reveal-viewport,
+.reveal-viewport {
+  background: var(--bg) !important;
+}
+
+/* ===== Reveal base ===== */
+
+.reveal {
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0 0 18px 0;
+  border: none;
+}
+.reveal h1 { font-size: 60px; font-weight: 700; }
+.reveal h1 .accent { color: var(--c-1); font-style: italic; }
+.reveal h2 { font-size: 42px; font-weight: 700; }
+.reveal h3 { font-size: 26px; font-weight: 700; color: var(--ink); }
+.reveal h4 { font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+
+.reveal p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.reveal ul, .reveal ol {
+  font-size: 19px;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  margin: 0 0 12px 0;
+  display: block;
+}
+.reveal li { margin: 4px 0; }
+.reveal li.task { list-style: none; margin-left: -1.4em; }
+.reveal li.task input { margin-right: 6px; transform: translateY(1px); }
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); font-style: italic; }
+
+.reveal a {
+  color: var(--c-2);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--c-2);
+}
+.reveal a:hover { color: var(--c-1); border-bottom-color: var(--c-1); }
+
+/* ===== Decorative bits ===== */
+
+.reveal .eyebrow {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reveal .section-chip {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reveal .page-badge {
+  position: absolute;
+  top: 24px;
+  right: 50px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.reveal .divider {
+  width: 80px;
+  height: 3px;
+  background: var(--c-1);
+  margin: 18px 0;
+}
+
+.reveal .subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 920px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.reveal .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+}
+
+/* ===== Slide layouts ===== */
+
+.reveal section.deck-cover,
+.reveal section.source-cover,
+.reveal section.summary-slide,
+.reveal section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal section.deck-cover h1 { font-size: 64px; }
+
+.reveal section.source-cover .src-path {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+.reveal section.center-slide { align-items: center; text-align: center; }
+.reveal section.center-slide .subtitle { max-width: 900px; text-align: center; }
+
+/* ===== Tables ===== */
+
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  margin: 10px 0;
+  box-shadow: none;
+}
+
+.reveal table.md-table th,
+.reveal table th {
+  background: #F4F0E8;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.reveal table.md-table td,
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--ink);
+  border-left: none;
+  border-right: none;
+}
+
+.reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Code blocks ===== */
+
+.reveal code {
+  font-family: "SF Mono", Consolas, monospace;
+  background: #F4F0E8;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.reveal pre {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow: auto;
+  max-height: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reveal pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* ===== Blockquote ===== */
+
+.reveal blockquote {
+  margin: 12px 0;
+  padding: 10px 18px;
+  background: #F4F0E8;
+  border-left: 3px solid var(--ink-mute);
+  color: var(--ink-soft);
+  font-style: normal;
+  width: auto;
+  box-shadow: none;
+  font-size: 18px;
+}
+.reveal blockquote p:first-child { margin-top: 0; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout (Obsidian > [!type] title) ===== */
+
+.reveal .callout {
+  margin: 14px 0;
+  border-left: 4px solid var(--c-4);
+  background: var(--c-4-bg);
+  padding: 14px 20px;
+  border-radius: 0 4px 4px 0;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.reveal .callout-icon::before { content: "📌"; }
+.reveal .callout-body > p:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+.reveal .callout-body p,
+.reveal .callout-body li { font-size: 17px; line-height: 1.6; }
+
+.reveal .callout-note,
+.reveal .callout-info,
+.reveal .callout-tip,
+.reveal .callout-hint,
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary,
+.reveal .callout-todo        { background: var(--c-2-bg); border-color: var(--c-2); }
+.reveal .callout-warning,
+.reveal .callout-caution     { background: var(--c-3-bg); border-color: var(--c-3); }
+.reveal .callout-important,
+.reveal .callout-danger      { background: var(--c-1-bg); border-color: var(--c-1); }
+.reveal .callout-quote,
+.reveal .callout-cite {
+  background: var(--paper);
+  border-color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.reveal .callout-note     .callout-icon::before,
+.reveal .callout-info     .callout-icon::before { content: "ℹ️"; }
+.reveal .callout-tip      .callout-icon::before,
+.reveal .callout-hint     .callout-icon::before { content: "💡"; }
+.reveal .callout-warning  .callout-icon::before,
+.reveal .callout-caution  .callout-icon::before { content: "⚠️"; }
+.reveal .callout-important .callout-icon::before,
+.reveal .callout-danger    .callout-icon::before { content: "❗"; }
+.reveal .callout-quote    .callout-icon::before,
+.reveal .callout-cite     .callout-icon::before { content: "❝"; }
+.reveal .callout-example  .callout-icon::before { content: "📘"; }
+.reveal .callout-abstract .callout-icon::before,
+.reveal .callout-summary  .callout-icon::before { content: "📄"; }
+.reveal .callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Wikilink chip ===== */
+
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--c-2-bg);
+  color: var(--c-2);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.reveal .wl:hover { border-color: var(--c-2); }
+.reveal .wl.wl-broken {
+  background: var(--c-1-bg);
+  color: var(--c-1);
+  cursor: help;
+  border-style: dashed;
+}
+
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--c-3-bg);
+  color: var(--c-3);
+  font-size: 0.92em;
+}
+
+/* ===== Frontmatter (compact on source-cover) ===== */
+
+.reveal details.frontmatter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter summary {
+  cursor: pointer;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter table.fm-table {
+  margin: 8px 0 0;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+.reveal details.frontmatter table.fm-table th,
+.reveal details.frontmatter table.fm-table td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 8px;
+}
+.reveal details.frontmatter table.fm-table th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  width: 130px;
+}
+
+/* ===== Tag chip ===== */
+
+.reveal .tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 2px 2px 2px 0;
+  border-radius: 10px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ===== Reveal controls / progress / slide number ===== */
+
+.reveal .progress {
+  color: var(--c-1);
+  height: 3px;
+}
+.reveal .controls { color: var(--ink-mute); }
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink-mute);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ===== Scrollable slide (for long content) ===== */
+
+.reveal section[data-state="scrollable"],
+.reveal section.scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section[data-state="scrollable"]::-webkit-scrollbar,
+.reveal section.scrollable::-webkit-scrollbar { width: 6px; }
+.reveal section[data-state="scrollable"]::-webkit-scrollbar-thumb,
+.reveal section.scrollable::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 3px;
+}
+
+/* ===== Hr ===== */
+
+.reveal hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* ===== Mermaid ===== */
+
+.reveal pre.mermaid {
+  background: var(--paper);
+  text-align: center;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  padding: 16px;
+  white-space: normal;
+  overflow: visible;
+  max-height: none;
+}
+.reveal pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== Print to PDF ===== */
+@media print {
+  .reveal section { padding: 36px 48px; }
+  .reveal pre, .reveal table, .reveal .callout { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<section class="source-cover" id="sec-ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">COVER</div><h2>AI builder 谈未来工作形态-对话框还是 agent 编队</h2><div class="src-path">📄 2-领域 Areas/AI 工作流治理/AI builder 谈未来工作形态-对话框还是 agent 编队.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>文档类型</th><td>议题综述</td></tr><tr><th>领域</th><td>AI 工作流治理</td></tr><tr><th>议题</th><td>未来工作形态</td></tr><tr><th>版本</th><td>v1.0</td></tr><tr><th>状态</th><td>草稿</td></tr><tr><th>创建</th><td>2026-05-25</td></tr><tr><th>最后更新</th><td>2026-05-25</td></tr><tr><th>maintainer</th><td><span class="tag">@marx</span> <span class="tag">@claude</span></td></tr><tr><th>sources</th><td><span class="tag">[[2026-05-21 AI Builders Digest]]</span> <span class="tag">[[2026-05-22 AI Builders Digest]]</span> <span class="tag">[[2026-05-23 AI Builders Digest]]</span> <span class="tag">[[2026-05-24 AI Builders Digest]]</span> <span class="tag">[[2026-05-25 AI Builders Digest]]</span></td></tr><tr><th>tags</th><td><span class="tag">AI-Digest</span> <span class="tag">工作形态</span> <span class="tag">agent</span> <span class="tag">chat-vs-agent</span> <span class="tag">议题综述</span></td></tr><tr><th>aliases</th><td><span class="tag">未来工作 = 与 AI 对话框操作?</span> <span class="tag">chat 框还是 agent 编队</span></td></tr></table></details><h1 id="AI-builder-谈未来工作形态-对话框还是-agent-编队">AI builder 谈未来工作形态-对话框还是 agent 编队</h1><div class="callout callout-info"><div class="callout-title"><span class="callout-icon"></span>问题</div><div class="callout-body"><p>"以后工作就是和 AI 的对话框操作了"——是否有 AI builder 说过类似论断?</p>
+<p>本文从 <span class="wl wl-broken" title="2026-05-21 AI Builders Digest">2026-05-21 AI Builders Digest</span> 到 <span class="wl wl-broken" title="2026-05-25 AI Builders Digest">2026-05-25 AI Builders Digest</span> 这 5 天 digest 里穿成一条主线,把所有相关 builder 的原话、立场与时间戳整理出来。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">01 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="一句话回答">一句话回答</h2><p><strong>有,但答案有一个细微但关键的演化:</strong></p><ul><li>把"工作 = 跟 LLM 对话框聊天"当作未来图景,<strong>已经被 2026 年 5 月的主流 AI builder 划入"旧叙事"</strong>。</li><li>他们用来替代的新叙事是 <strong>"治理一群 agent"</strong>——你不是用户,你是 8–10 个 agent 的 manager。</li><li>但 chat surface 本身没死,它升级成了 agent 编队的指挥台(典型例子: <span class="wl wl-broken" title="人物_Zara_Zhang">人物_Zara_Zhang</span> 把 Claude Code 接进飞书群)。</li></ul><p>所以严格回答提问: <strong>"对话框"这个意象方向对了一半,但它是 2025 年 11 月之前的版本; 2026 年 5 月的 builder 描述的是 "agent 编队"。</strong></p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">02 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="旧叙事-vs-新叙事-总览">旧叙事 vs 新叙事-总览</h2><table class="md-table">
+<thead><tr>
+<th>维度</th>
+<th>旧叙事 (被 builder 嫌弃)</th>
+<th>新叙事 (builder 现在的共识)</th>
+</tr></thead><tbody>
+<tr>
+<td>工作形态</td>
+<td>在 ChatGPT 对话框里 prompt</td>
+<td>governing 多个长时 agent</td>
+</tr>
+<tr>
+<td>交互模式</td>
+<td>单线程同步对话</td>
+<td>异步、并行、长 horizon</td>
+</tr>
+<tr>
+<td>你的角色</td>
+<td>"用户"</td>
+<td>8–10 个 agent 的 "manager"</td>
+</tr>
+<tr>
+<td>主入口</td>
+<td>网页 chat 窗口</td>
+<td>Slack / 飞书 / Cursor / Claude Code / IDE</td>
+</tr>
+<tr>
+<td>时间尺度</td>
+<td>一次对话 = 几分钟</td>
+<td>一个 session = 几小时到几天</td>
+</tr>
+<tr>
+<td>能力边界</td>
+<td>模型回复你的问题</td>
+<td>agent 自己 plan、执行、验收、提交 PR</td>
+</tr>
+</tbody></table><p>这张表本质是把这周 5 篇 digest 里的 7 位 builder 的发言<strong>压成一条线索</strong>——下面逐条给原话。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">03 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="Andrew-Feldman-Cerebras-CEO--最具象的画面">Andrew Feldman (Cerebras CEO)-最具象的画面</h2><p><strong>出处</strong>: <span class="wl wl-broken" title="2026-05-25 AI Builders Digest">2026-05-25 AI Builders Digest</span> / Cerebras IPO 那一集 No Priors 播客</p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>Andrew Feldman, 关于 Cerebras 自家 800 人公司里的 AI 使用</div><div class="callout-body"><p>"A small subset of engineers have rewired their work around <strong>'governing eight or ten agents seven by 24'</strong>, including a dedicated QA agent and explicit handling of where coding models go wrong, and have gone from 10x to 100x."</p></div></div><p>中文版:</p><blockquote><p>"一小部分工程师已经把工作方式改成 <strong>'同时 governing 八到十个 agent,7 × 24 不停'</strong>,包括一个专门的 QA agent,并显式处理 coding model 容易出错的地方,这些人从 10x 直接跳到了 100x。"</p></blockquote><p><strong>这是整周 digest 里最具象的画面</strong>——未来的工程师不是写代码,而是同时治理 8–10 个 agent,像 manager 看面板一样。Feldman 还坦白其他人(包括他自己)还在 "limping along",尝试把 agent 套到 CEO、CFO、市场这些岗位的真实形态上。</p><div class="callout callout-info"><div class="callout-title"><span class="callout-icon"></span>数据点</div><div class="callout-body"><p>Cerebras 工程团队月度 token 花费在 8 个月里从 &lt; $1k 涨到 $25k – $30k。这个开支曲线本身就是"工作形态正在变"的硬证据。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">04 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="Zara-Zhang-agent-的主入口是聊天工具">Zara Zhang-agent 的主入口是聊天工具</h2><p><strong>出处</strong>: <span class="wl wl-broken" title="2026-05-23 AI Builders Digest">2026-05-23 AI Builders Digest</span> / Claude Code Lark/Feishu Bridge 开源</p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>Zara Zhang 的产品判断</div><div class="callout-body"><p>"It is a concrete bet that <strong>the agent's primary surface should be your team chat tool, not a terminal</strong>."</p>
+<p>"这是一个明确的产品判断: <strong>agent 的主入口应该是团队聊天工具,而不是终端</strong>。"</p></div></div><p>她做了什么:</p><ul><li>把 <span class="wl wl-broken" title="产品_Claude_Code">产品_Claude_Code</span> 接进飞书</li><li><strong>一个群 = 一个 session</strong>(告别一堆乱糟糟的终端 tab)</li><li>手机上聊天直接调用 CC</li><li>让 CC 读取所有飞书工作上下文(聊天 / 文档 / 会议纪要)并回写文档</li><li>在评论里 @ 它就能回复</li><li>给你发<strong>带按钮的交互式卡片</strong></li></ul><p><strong>这是最贴近"以后工作就是在对话框里操作"这句话的人</strong>。但关键差别: 对话框对面<strong>不是一个 LLM</strong>,而是<strong>一组 agent</strong>,它们能并行跑、能调工具、能自己提交 PR。对话框只是指挥台。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">05 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="Zara-Zhang-IC-和-manager-角色反转">Zara Zhang-IC 和 manager 角色反转</h2><p><strong>出处</strong>: <span class="wl wl-broken" title="2026-05-22 AI Builders Digest">2026-05-22 AI Builders Digest</span></p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>Zara Zhang 关于 AI-native 团队</div><div class="callout-body"><p>"<strong>IC 应该开始用 manager 的方式思考</strong>, 学会把任务派给 agent、定标准、验收产出; 而 manager 则应该更像 IC, 亲自动手做东西, 而不是只做单纯的人员管理。"</p></div></div><p>她引用 Google I/O 一场 developer session 的 <span class="wl wl-broken" title="概念_T_shape">概念_T_shape</span> 模型,认为它不再只适用于开发者,而是适用于<strong>每一个岗位</strong>:</p><ol><li>在自己专业领域深耕</li><li>横向拓展相邻技能</li><li>叠加一层 "会用 AI"</li></ol><p><strong>这条直接定义了未来工作的内容</strong>: 你的日常 = 派活给 agent + 定 rubric + 验收产出 = manager 的工作流。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">06 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="Aaron-Levie-Box-CEO--chat-工具是旧版本">Aaron Levie (Box CEO)-chat 工具是旧版本</h2><p><strong>出处</strong>: <span class="wl wl-broken" title="2026-05-23 AI Builders Digest">2026-05-23 AI Builders Digest</span> / enterprise AI cost stratification 长贴</p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>Aaron Levie 关于 AI 工作形态的演化</div><div class="callout-body"><p>AI 已经从 <strong>"便宜小窗口的 chat 工具"</strong> 复利演化成 <strong>"贵一个数量级、能跑长时任务的 <span class="wl wl-broken" title="概念_Agent">概念_Agent</span>"</strong>。</p></div></div><p>他的进一步论断:</p><ul><li>token 单价<strong>不会</strong>收敛到一个统一低价,反而<strong>会越分越开</strong></li><li>前沿任务(coding / 科研 / 金融 / 咨询)会一直用比通用 model <strong>贵一个数量级</strong>的 frontier model</li><li>企业需要专门组建<strong>新的财务团队、采购流程和技术方案</strong>, 只为给每个任务挑性价比最高的 model</li><li>最终赢家是那些能帮客户做<strong>"任务级模型路由"</strong>的 labs 和平台</li></ul><p><strong>这条的意义</strong>: Levie 把 "chat 工具" 直接定义为 AI 的<strong>早期形态</strong>, "agent" 是它的<strong>演化继任者</strong>。如果你今天还把 "工作 = 跟 chat 框聊天" 当未来, Levie 会说你看的是去年的图景。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">07 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="Aditya-Agarwal-South-Park-Commons-GP--6-个月前的范式">Aditya Agarwal (South Park Commons GP)-6 个月前的范式</h2><p><strong>出处</strong>: <span class="wl wl-broken" title="2026-05-25 AI Builders Digest">2026-05-25 AI Builders Digest</span></p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>Aditya Agarwal 关于 chat → agent 的时间标尺</div><div class="callout-body"><p>"Six months ago, in November 2025, the dominant way to use AI was still <strong>'mostly just chat with LLMs and be so happy about it.'</strong>"</p>
+<p>"六个月前, 也就是 2025 年 11 月, 主流的 AI 用法还是 <strong>'主要就是跟 LLM 聊天, 然后觉得这就已经很神奇了'</strong>。"</p></div></div><p>他给出的对比是: 到了 2026 年 5 月, <strong>LLM 产出的代码量已经超过了人类历史上写过的所有代码总和</strong>(具体数字可争论, 但表述本身捕捉了 chat → agent 转型有多短)。</p><p><strong>这条等于给"对话框时代"打了个时间戳</strong>: 2025 年 11 月。再往后, 主流玩家已经在描述别的东西了。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">08 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="Nikunj-Kothari-FPV-Ventures--assistant-coworker-worker-三段曲线">Nikunj Kothari (FPV Ventures)-assistant → coworker → worker 三段曲线</h2><p><strong>出处</strong>: <span class="wl wl-broken" title="2026-05-21 AI Builders Digest">2026-05-21 AI Builders Digest</span></p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>Nikunj Kothari 关于工作形态的曲线</div><div class="callout-body"><p>大多数人(哪怕在 Bay Area 这种 AI-pilled 圈子)都还<strong>没真正定价 <em>assistant → coworker → autonomous worker</em> 这条曲线</strong>。</p></div></div><p>他承认 "autonomy 现在还跑不通", 但点名三个加速因子:</p><ol><li><strong>各 lab 在拼命收集 long-horizon RL 环境里的任务数据</strong></li><li><strong>各类 model harness</strong>(他点名 <code>/goal</code>、Droid Missions)能撑越来越长的任务</li><li><strong>模型对自己错误的递归纠正能力</strong></li></ol><p>他把这个阶段叫做 AI 的 <strong><em>"diffusion era"</strong></em>(不是 diffusion model 那种), 也就是要把模型扩散进所有工作流——他称之为 <strong>"the last mile of the last mile"</strong>, 大概会跑 <strong>10–20 年</strong>。</p><p><strong>这条给整张图加了时间维度</strong>: 我们今天看到的 "governing 8–10 agents" 只是曲线中间的一个点, 终点是 autonomous worker, 这条路要走 10–20 年。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">09 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="Peter-Yang-Roblox-PM--学-Codex-Claude-Code-是练习场">Peter Yang (Roblox PM)-学 Codex/Claude Code 是练习场</h2><p><strong>出处</strong>: <span class="wl wl-broken" title="2026-05-24 AI Builders Digest">2026-05-24 AI Builders Digest</span> / 员工 AI 裁员应对指南</p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>Peter Yang 给员工的训练建议</div><div class="callout-body"><p>"学习 <span class="wl wl-broken" title="产品_Codex">产品_Codex</span> 或 <span class="wl wl-broken" title="产品_Claude_Code">产品_Claude_Code</span>, <strong>它们是练习与 agent 协作的最佳训练场</strong>。即便公司不让你用, 我建议你也要自己用起来。"</p></div></div><p>他同时在做一个 solo founder 系列, 专门访谈那些用 <span class="wl wl-broken" title="概念_Agent">概念_Agent</span> 把产出提升 10 倍的人, 重点问:</p><ul><li>他们的 <strong>AI 技术栈</strong></li><li>他们<strong>端到端</strong>怎么搭</li><li>他们如何<strong>并行管理多个 agent</strong></li></ul><p><strong>这条的意义</strong>: Peter 已经把 "与 agent 协作" 当成一种<strong>可以训练、可以转化为简历竞争力的具体技能</strong>, 而不是一个抽象的 "AI 时代要懂 AI"。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">10 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="Alex-Rattray-Stainless-CEO--AI-的未来是-赛博格">Alex Rattray (Stainless CEO)-AI 的未来是"赛博格"</h2><p><strong>出处</strong>: <span class="wl wl-broken" title="2026-05-22 AI Builders Digest">2026-05-22 AI Builders Digest</span> / AI and I 播客 (Anthropic 据报道 $300M 收购 Stainless 后)</p><div class="callout callout-quote"><div class="callout-title"><span class="callout-icon"></span>Alex Rattray 的底层判断</div><div class="callout-body"><p>AI 的未来是 <strong>"赛博格"</strong>: 一半 LLM 神经网络, 一半传统 CPU 软件。<strong>模型负责决策, 确定性的代码负责执行。</strong></p></div></div><p>他的核心观点:</p><ul><li>我们花了 20 年学会怎么给 Python 开发者做好用的 SDK; 面向 LLM 我们又<strong>回到起跑线</strong></li><li>不要给模型几百个工具, 给它<strong>两个</strong>: code-execution 沙盒 + doc-search 工具</li><li>让 Claude Code 一直挂在机器上, 把客户原话、SQL、support 修复都塞进一个 Git 仓库, 形成<strong>"公司大脑"</strong></li></ul><p><strong>这条给"未来工作形态"补了底层架构</strong>: 工作不在对话框里, 也不在 agent 编队的指挥台里, 而是在 <strong>agent 自己跑的 sandbox 里</strong>——你只看结果、改规则。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">11 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="关键洞察-对话框还在-但住的是-agent-编队">关键洞察:对话框还在,但住的是 agent 编队</h2><p>把上面 7 位 builder 的发言压扁成一句话:</p><div class="callout callout-tldr"><div class="callout-title"><span class="callout-icon"></span>整张图</div><div class="callout-body"><p><strong>"对话框"这个交互形式没死, 但它的内涵被换了:</strong></p>
+<ul><li>2025 年版的对话框 = <strong>一个 LLM</strong> 和你来回聊</li><li>2026 年版的对话框 = <strong>一个 agent 编队的指挥台</strong>(Zara Zhang 的飞书 bridge 是范例)</li></ul>
+<p>你输入的不是 "请帮我写一段代码", 而是 "帮我跑一个为期 3 天的 refactor, 维护一份 scratch-log, 完成后通知我"。Andrew Feldman 公司里的那些 100x 工程师, 现在在做的就是这件事。</p></div></div></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">12 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="这件事的反主流声音">这件事的反主流声音</h2><p>不是所有 builder 都买这个叙事。digest 里也有冷静派:</p><ul><li><strong><span class="wl wl-broken" title="人物_Yann_Dubois">人物_Yann_Dubois</span></strong> (<span class="wl wl-broken" title="2026-05-23 AI Builders Digest">2026-05-23 AI Builders Digest</span> / OpenAI post-training): "我们走的路径是 from <strong>competitions</strong> to <strong>usefulness</strong> to <strong>users</strong>"——他认为现在 "感觉变天" 主要是<strong>可靠性越过阈值</strong>, 不是工作形态出现新范式; 而且 <span class="wl wl-broken" title="概念_Continual_Learning">概念_Continual_Learning</span> <strong>三年了还没攻克</strong>。</li><li><strong><span class="wl wl-broken" title="人物_Jake_Stauch">人物_Jake_Stauch</span></strong> (<span class="wl wl-broken" title="2026-05-21 AI Builders Digest">2026-05-21 AI Builders Digest</span> / Serval): "There's this big gap emerging between who wants autonomy and who wants control of these agents." 员工想要完全自主的 cloud agent, <strong>公司不想要</strong>, 这条裂痕跟当年 iPhone 撞 BlackBerry 时的 Shadow IT 一模一样。</li><li><strong><span class="wl wl-broken" title="人物_Aaron_Levie">人物_Aaron_Levie</span></strong> (<span class="wl wl-broken" title="2026-05-22 AI Builders Digest">2026-05-22 AI Builders Digest</span>): <span class="wl wl-broken" title="概念_Forward_Deployed_Engineer">概念_Forward_Deployed_Engineer</span> 不会消失, 因为模型每变一次, 上个季度的 scaffolding 就过时, <strong>客户更需要见过几百次落地的 vendor</strong>, 而不是让内部团队反复造轮子。换句话说, 工作形态升级了, 但<strong>人类专家</strong>没下岗, 反而更值钱。</li></ul><p><strong>结论</strong>: "agent 编队" 是叙事方向, 但它不是 "今天就到了" 的现实——它是 10–20 年的扩散过程(Nikunj Kothari), 而且会被组织对 control 的需求长期拖慢(Jake Stauch)。</p></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">13 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="给你的实操结论">给你的实操结论</h2><p>把上面整理出来的信号转换成可执行动作:</p><ol><li><strong>别再用 "对话框" 当未来工作的隐喻</strong>——它显得比当下 builder 共识落后半年到一年。换成 "agent 编队的指挥台"。</li><li><strong>现在就练 "manager + agent" 工作流</strong>: 找一个长周期任务(refactor / 数据清洗 / 内容生产), 用 <span class="wl wl-broken" title="产品_Claude_Code">产品_Claude_Code</span> 或 <span class="wl wl-broken" title="产品_Codex">产品_Codex</span> 跑, 记录: 我下了什么指令、agent 做了什么、我在哪里需要干预。Peter Yang 那条建议直接照搬。</li><li><strong>关注 "把 agent 接到日常 chat 工具" 的产品形态</strong>: Zara Zhang 的飞书 bridge 是模板。判断标准: 是否能让一个普通员工不开终端就用上 agent?</li><li><strong>盯 token 成本结构</strong>: Aaron Levie 的 stratification 论意味着, 未来 1–2 年企业落地 AI 的核心岗位之一是 "<strong>任务级模型路由师</strong>", 比 "prompt 工程师" 更接近真实需求。</li><li><strong>不要把这套叙事当作"今天就实现了"</strong>: Yann Dubois 和 Jake Stauch 提醒你, <strong>continual learning 没攻克 + 公司对 control 的需求</strong>, 会让 autonomy 在企业内被压回去。看赔率, 别看口号。</li></ol></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">14 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="引文索引">引文索引</h2><p>按 digest 日期排序的引述原文与出处链接:</p><table class="md-table">
+<thead><tr>
+<th>日期</th>
+<th>人物</th>
+<th>立场</th>
+<th>出处</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-05-21</td>
+<td><span class="wl wl-broken" title="人物_Nikunj_Kothari">人物_Nikunj_Kothari</span></td>
+<td>assistant → coworker → autonomous worker 是 10–20 年扩散过程</td>
+<td><a class="ext" href="https://x.com/nikunj/status/2056865808832397344" target="_blank" rel="noopener">推文</a></td>
+</tr>
+<tr>
+<td>2026-05-21</td>
+<td><span class="wl wl-broken" title="人物_Jake_Stauch">人物_Jake_Stauch</span></td>
+<td>"The product is the boundaries. The product is the controls."</td>
+<td><a class="ext" href="https://www.youtube.com/watch?v=j7ypvRUFY7M" target="_blank" rel="noopener">YouTube</a></td>
+</tr>
+<tr>
+<td>2026-05-22</td>
+<td><span class="wl wl-broken" title="人物_Zara_Zhang">人物_Zara_Zhang</span></td>
+<td>"IC 应该开始用 manager 的方式思考"</td>
+<td><a class="ext" href="https://x.com/zarazhangrui/status/2057324988009685208" target="_blank" rel="noopener">推文</a></td>
+</tr>
+<tr>
+<td>2026-05-22</td>
+<td><span class="wl wl-broken" title="人物_Aaron_Levie">人物_Aaron_Levie</span></td>
+<td>FDE 不会消失, 因为 agent 在 rewire workflow</td>
+<td><a class="ext" href="https://x.com/levie/status/2057315272156135501" target="_blank" rel="noopener">推文</a></td>
+</tr>
+<tr>
+<td>2026-05-22</td>
+<td><span class="wl wl-broken" title="人物_Alex_Rattray">人物_Alex_Rattray</span></td>
+<td>AI 的未来是赛博格 (LLM 神经网 + 确定性 CPU 代码)</td>
+<td><a class="ext" href="https://www.youtube.com/playlist?list=PLuMcoKK9mKgHtW_o9h5sGO2vXrffKHwJL" target="_blank" rel="noopener">AI and I 播客</a></td>
+</tr>
+<tr>
+<td>2026-05-23</td>
+<td><span class="wl wl-broken" title="人物_Aaron_Levie">人物_Aaron_Levie</span></td>
+<td>从"便宜 chat 工具"演化成"贵一个数量级的 long-horizon agent"</td>
+<td><a class="ext" href="https://x.com/levie/status/2057663408376516703" target="_blank" rel="noopener">推文</a></td>
+</tr>
+<tr>
+<td>2026-05-23</td>
+<td><span class="wl wl-broken" title="人物_Zara_Zhang">人物_Zara_Zhang</span></td>
+<td>"agent 的主入口应该是团队聊天工具, 而不是终端"</td>
+<td><a class="ext" href="https://x.com/zarazhangrui/status/2057710284920520906" target="_blank" rel="noopener">推文</a></td>
+</tr>
+<tr>
+<td>2026-05-23</td>
+<td><span class="wl wl-broken" title="人物_Yann_Dubois">人物_Yann_Dubois</span></td>
+<td>"from competitions to usefulness to users"; continual learning 没攻克</td>
+<td><a class="ext" href="https://www.youtube.com/watch?v=DhD1zZ8w8Mw" target="_blank" rel="noopener">MAD Podcast</a></td>
+</tr>
+<tr>
+<td>2026-05-24</td>
+<td><span class="wl wl-broken" title="人物_Peter_Yang">人物_Peter_Yang</span></td>
+<td>"学 Codex / Claude Code 是练习与 agent 协作的最佳训练场"</td>
+<td><a class="ext" href="https://x.com/petergyang/status/2057830781352034322" target="_blank" rel="noopener">推文</a></td>
+</tr>
+<tr>
+<td>2026-05-25</td>
+<td><span class="wl wl-broken" title="人物_Andrew_Feldman">人物_Andrew_Feldman</span></td>
+<td>"governing eight or ten agents seven by 24"</td>
+<td><a class="ext" href="https://www.youtube.com/watch?v=jeop9wfb9jU" target="_blank" rel="noopener">No Priors 播客</a></td>
+</tr>
+<tr>
+<td>2026-05-25</td>
+<td><span class="wl wl-broken" title="人物_Aditya_Agarwal">人物_Aditya_Agarwal</span></td>
+<td>"Six months ago... mostly just chat with LLMs" (旧范式时间戳)</td>
+<td><a class="ext" href="https://x.com/adityaag/status/2058233900464238801" target="_blank" rel="noopener">推文</a></td>
+</tr>
+</tbody></table></section>
+<section class="content-slide scrollable" data-source-slug="ai-builder-谈未来工作形态-对话框还是-agent-编队"><div class="page-badge">15 / 15 · ai-builder-谈未来工作形态-对话框还是-agent-编队</div><div class="section-chip">— AI builder 谈未来工作形态-对话框还是 agent 编队 —</div><h2 id="元信息">元信息</h2><ul><li><strong>生成路径</strong>: <span class="wl wl-broken" title="follow-builders">follow-builders</span> skill → <span class="wl wl-broken" title="3-资源 Resources/AI Digest">3-资源 Resources/AI Digest</span> 5 篇 digest → 本议题综述</li><li><strong>议题相邻</strong>: <span class="wl wl-broken" title="AI Digest 链接命名规范">AI Digest 链接命名规范</span> (本目录) / <span class="wl wl-broken" title="概念_Agent">概念_Agent</span> / <span class="wl wl-broken" title="概念_Forward_Deployed_Engineer">概念_Forward_Deployed_Engineer</span> / <span class="wl wl-broken" title="概念_T_shape">概念_T_shape</span></li><li><strong>可演化方向</strong>: 等下一周 digest 出来后, 把新的 builder 发言增量补到对应小节, 维持"5 天滚动 + 越累越厚"的形态</li></ul></section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "transitionSpeed": "default", "width": 1280, "height": 800, "margin": 0.04, "minScale": 0.2, "maxScale": 2.0, "keyboard": true, "overview": true, "touch": true});
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+    });
+    const renderMermaid = (root) => {
+      const scope = root || document;
+      const nodes = scope.querySelectorAll('pre.mermaid:not([data-processed])');
+      if (!nodes.length) return;
+      try { mermaid.run({ nodes: Array.from(nodes) }); }
+      catch (e) { console.warn('mermaid render skipped:', e); }
+    };
+    Reveal.on('ready', () => renderMermaid());
+    Reveal.on('slidechanged', e => renderMermaid(e.currentSlide));
+  }
+</script>
+</body>
+</html>

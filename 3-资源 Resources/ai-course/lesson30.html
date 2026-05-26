@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>创始人行动手册 · The Founder's Playbook</title>
+
+  <!-- Reveal.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css" />
+
+  <style>
+    /* ── Apple Design System ─────────────────────────────────────── */
+    :root {
+      --apple-bg:          #F5F5F7;
+      --apple-white:       #FFFFFF;
+      --apple-off-white:   #FBFBFD;
+      --apple-label-1:     #1D1D1F;
+      --apple-label-2:     #3D3D3F;
+      --apple-label-3:     #6E6E73;
+      --apple-label-4:     #86868B;
+      --apple-blue:        #0071E3;
+      --apple-blue-dark:   #0064C8;
+      --apple-teal:        #30A0C8;
+      --apple-green:       #34C759;
+      --apple-orange:      #FF9500;
+      --apple-red:         #FF3B30;
+      --apple-purple:      #5856D6;
+      --apple-separator:   rgba(0,0,0,0.08);
+      --apple-fill:        rgba(120,120,128,0.12);
+      --apple-radius:      18px;
+      --apple-radius-sm:   10px;
+      --apple-shadow:      0 4px 24px rgba(0,0,0,0.07);
+      --apple-shadow-lg:   0 12px 48px rgba(0,0,0,0.10);
+      font-family: -apple-system, "SF Pro Display", "SF Pro Text",
+                   "PingFang SC", "Hiragino Sans GB",
+                   "Source Han Sans SC", BlinkMacSystemFont,
+                   system-ui, sans-serif;
+    }
+
+    /* Reset reveal defaults */
+    .reveal-viewport { background: var(--apple-bg); }
+    .reveal .slides { text-align: left; }
+    .reveal section {
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    /* ── Global Typography ───────────────────────────────────────── */
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: -apple-system, "SF Pro Display", "PingFang SC",
+                   "Hiragino Sans GB", system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--apple-label-1);
+      text-transform: none;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .reveal p, .reveal li, .reveal td, .reveal th {
+      font-family: -apple-system, "SF Pro Text", "PingFang SC",
+                   "Hiragino Sans GB", system-ui, sans-serif;
+      font-size: 0.85em;
+      color: var(--apple-label-2);
+      line-height: 1.65;
+    }
+    .reveal strong { color: var(--apple-label-1); font-weight: 600; }
+    .reveal em { color: var(--apple-blue); font-style: normal; font-weight: 500; }
+    .reveal a { color: var(--apple-blue); text-decoration: none; }
+
+    /* ── Slide Wrapper ───────────────────────────────────────────── */
+    .slide-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      padding: 5% 6.5%;
+      box-sizing: border-box;
+      background: var(--apple-off-white);
+      overflow: hidden;
+    }
+    .slide-wrap.dark {
+      background: var(--apple-label-1);
+    }
+    .slide-wrap.blue {
+      background: linear-gradient(145deg, #0071E3 0%, #00479E 100%);
+    }
+    .slide-wrap.split {
+      flex-direction: row;
+      align-items: stretch;
+      padding: 0;
+    }
+
+    /* ── Chapter Badge ───────────────────────────────────────────── */
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--apple-label-4);
+      background: var(--apple-fill);
+      border: 1px solid var(--apple-separator);
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-bottom: 1.4%;
+      width: fit-content;
+    }
+    .chapter-badge.white {
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    /* ── Cover Slide ─────────────────────────────────────────────── */
+    .cover-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+      width: 100%;
+      padding: 6% 6.5%;
+      box-sizing: border-box;
+      background: var(--apple-off-white);
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-deco {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(0,113,227,0.08) 0%,
+        rgba(0,113,227,0.03) 60%,
+        transparent 100%);
+      pointer-events: none;
+    }
+    .cover-deco-2 {
+      position: absolute;
+      bottom: 80px; right: 120px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(88,86,214,0.06) 0%,
+        transparent 70%);
+      pointer-events: none;
+    }
+    .cover-eyebrow {
+      font-size: 0.68em;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--apple-blue);
+      margin-bottom: 14px;
+    }
+    .cover-title {
+      font-size: clamp(1.4em, 3.85vw, 2.52em) !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.03em !important;
+      color: var(--apple-label-1) !important;
+      line-height: 1.0 !important;
+      margin-bottom: 8px !important;
+    }
+    .cover-subtitle {
+      font-size: 1.4em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--apple-label-1);
+      margin-bottom: 24px;
+    }
+    .cover-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .cover-meta-item {
+      font-size: 0.72em;
+      color: var(--apple-label-4);
+      font-weight: 400;
+    }
+    .cover-meta-sep { color: var(--apple-separator); }
+    .cover-tag {
+      display: inline-block;
+      font-size: 0.68em;
+      font-weight: 600;
+      color: var(--apple-blue);
+      background: rgba(0,113,227,0.08);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+
+    /* ── Section Cover ───────────────────────────────────────────── */
+    .section-cover {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 6% 6.5%;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-cover h1 {
+      font-size: clamp(1.26em, 3.5vw, 2.24em) !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.03em !important;
+      line-height: 1.05 !important;
+    }
+    .section-cover.light { background: var(--apple-bg); }
+    .section-cover.light h1 { color: var(--apple-label-1) !important; }
+    .section-cover.dark-teal { background: #2C7873; }
+    .section-cover.dark-teal h1 { color: #fff !important; }
+    .section-cover.dark-lavender { background: #6B7BCC; }
+    .section-cover.dark-lavender h1 { color: #fff !important; }
+    .section-cover.dark-sage { background: #5B8E7D; }
+    .section-cover.dark-sage h1 { color: #fff !important; }
+    .section-cover.dark-peach { background: #C8927A; }
+    .section-cover.dark-peach h1 { color: #fff !important; }
+    .section-cover.dark-mist { background: #8A8A8F; }
+    .section-cover.dark-mist h1 { color: #fff !important; }
+
+    .section-num {
+      position: absolute;
+      top: 40px; right: 56px;
+      font-size: 5em;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      opacity: 0.07;
+      line-height: 1;
+      color: inherit;
+    }
+
+    /* ── Content Card ────────────────────────────────────────────── */
+    .card {
+      background: var(--apple-white);
+      border-radius: var(--apple-radius);
+      padding: 1.4% 2%;
+      box-shadow: var(--apple-shadow);
+      margin-bottom: 1%;
+    }
+    .card-title {
+      font-size: 0.78em !important;
+      font-weight: 700 !important;
+      color: var(--apple-label-3) !important;
+      letter-spacing: 0.06em !important;
+      text-transform: uppercase !important;
+      margin-bottom: 10px !important;
+    }
+    .card p { margin: 0; font-size: 0.82em; }
+
+    /* ── Highlight Box ───────────────────────────────────────────── */
+    .highlight-box {
+      background: rgba(0,113,227,0.06);
+      border-left: 3px solid var(--apple-blue);
+      border-radius: 0 var(--apple-radius-sm) var(--apple-radius-sm) 0;
+      padding: 1% 1.5%;
+      margin: 1% 0;
+    }
+    .highlight-box p { color: var(--apple-label-2); font-size: 0.83em; margin: 0; }
+    .highlight-box strong { color: var(--apple-blue); }
+
+    /* ── Callout / Quote ─────────────────────────────────────────── */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 1%;
+      background: var(--apple-white);
+      border-radius: var(--apple-radius);
+      padding: 1.2% 1.8%;
+      box-shadow: var(--apple-shadow);
+      margin: 0.8% 0;
+    }
+    .callout-icon {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.0em;
+      flex-shrink: 0;
+    }
+    .callout-icon.blue  { background: rgba(0,113,227,0.10); }
+    .callout-icon.green { background: rgba(52,199,89,0.12); }
+    .callout-icon.orange{ background: rgba(255,149,0,0.12); }
+    .callout-icon.purple{ background: rgba(88,86,214,0.12); }
+    .callout-icon.red   { background: rgba(255,59,48,0.12); }
+    .callout-body {}
+    .callout-label {
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--apple-label-4);
+      margin-bottom: 4px;
+    }
+    .callout p { margin: 0; font-size: 0.82em; }
+
+    /* ── Big Quote ───────────────────────────────────────────────── */
+    .big-quote {
+      font-size: 1.26em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--apple-label-1);
+      line-height: 1.3;
+      padding: 0;
+      margin: 0;
+    }
+    .big-quote .accent { color: var(--apple-blue); }
+
+    /* ── Two-Column ──────────────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4%;
+      margin-top: 1.5%;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.2%;
+      margin-top: 1.5%;
+    }
+
+    /* ── Pill Tags ───────────────────────────────────────────────── */
+    .pill {
+      display: inline-block;
+      font-size: 0.68em;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin: 3px;
+    }
+    .pill.blue   { background: rgba(0,113,227,0.10); color: var(--apple-blue); }
+    .pill.green  { background: rgba(52,199,89,0.12); color: #1A8F3D; }
+    .pill.orange { background: rgba(255,149,0,0.12); color: #B86800; }
+    .pill.purple { background: rgba(88,86,214,0.12); color: var(--apple-purple); }
+    .pill.gray   { background: var(--apple-fill); color: var(--apple-label-3); }
+
+    /* ── Numbered Steps ──────────────────────────────────────────── */
+    .step-list { margin: 0; padding: 0; list-style: none; }
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 10px;
+      font-size: 0.82em;
+    }
+    .step-num {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--apple-blue);
+      color: white;
+      font-weight: 700;
+      font-size: 0.7em;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Table ───────────────────────────────────────────────────── */
+    .reveal table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 14px;
+      font-size: 0.78em;
+      border-radius: var(--apple-radius-sm);
+      overflow: hidden;
+      box-shadow: var(--apple-shadow);
+    }
+    .reveal table th {
+      background: var(--apple-bg);
+      color: var(--apple-label-3);
+      font-size: 0.78em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      text-align: left;
+    }
+    .reveal table td {
+      background: var(--apple-white);
+      border-top: 1px solid var(--apple-separator);
+      padding: 9px 14px;
+      color: var(--apple-label-2);
+      font-size: 0.9em;
+    }
+    .reveal table tr:last-child td { }
+
+    /* ── Divider ─────────────────────────────────────────────────── */
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: var(--apple-blue);
+      border-radius: 2px;
+      margin: 20px 0;
+    }
+
+    /* ── Slide Title ─────────────────────────────────────────────── */
+    .slide-title {
+      font-size: clamp(0.91em, 2.1vw, 1.4em) !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.025em !important;
+      color: var(--apple-label-1) !important;
+      margin-bottom: 6px !important;
+      line-height: 1.1 !important;
+    }
+    .slide-subtitle {
+      font-size: 0.82em;
+      color: var(--apple-label-3);
+      font-weight: 400;
+      margin-bottom: 1.5%;
+      line-height: 1.5;
+    }
+
+    /* ── Status Dots ─────────────────────────────────────────────── */
+    .status-row {
+      display: flex;
+      gap: 11px;
+      flex-wrap: wrap;
+      margin: 11px 0;
+    }
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78em;
+      color: var(--apple-label-2);
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Progress Bar ────────────────────────────────────────────── */
+    .progress-track {
+      background: var(--apple-fill);
+      border-radius: 4px;
+      height: 6px;
+      margin: 8px 0 4px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--apple-blue);
+    }
+
+    /* ── TOC Slide ───────────────────────────────────────────────── */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1%;
+      margin-top: 2%;
+      flex: 1;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 1%;
+      background: var(--apple-white);
+      border-radius: var(--apple-radius-sm);
+      padding: 1.2% 1.8%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .toc-num {
+      font-size: 0.65em;
+      font-weight: 800;
+      color: var(--apple-blue);
+      opacity: 0.5;
+      width: 24px;
+      flex-shrink: 0;
+    }
+    .toc-label {
+      font-size: 0.82em;
+      font-weight: 600;
+      color: var(--apple-label-1);
+    }
+
+    /* ── Analogy Card ────────────────────────────────────────────── */
+    .analogy {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      margin-bottom: 9px;
+    }
+    .analogy-icon {
+      font-size: 1.1em;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .analogy-content {}
+    .analogy-label {
+      font-size: 0.7em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--apple-label-4);
+      margin-bottom: 2px;
+    }
+    .analogy p { font-size: 0.80em; margin: 0; }
+
+    /* ── Footer ──────────────────────────────────────────────────── */
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 1.2%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.58em;
+      color: var(--apple-label-4);
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    /* ── Global 30% Font Scale ───────────────────────────────────── */
+    .reveal { font-size: 0.7em; }
+
+    /* ── Reveal overrides ────────────────────────────────────────── */
+    .reveal .progress { background: rgba(0,0,0,0.05); }
+    .reveal .progress span { background: var(--apple-blue); }
+    .reveal .controls { color: var(--apple-blue); }
+    .reveal .slide-number {
+      background: transparent;
+      color: var(--apple-label-4);
+      font-size: 0.6em;
+    }
+    .reveal section img { border: none; box-shadow: none; }
+
+    /* Blockquote */
+    .reveal blockquote {
+      background: rgba(0,113,227,0.05);
+      border-left: 3px solid var(--apple-blue);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0;
+      box-shadow: none;
+      width: 100%;
+    }
+    .reveal blockquote p { color: var(--apple-label-2); margin: 0; font-size: 0.85em; }
+
+    /* Lists */
+    .reveal ul, .reveal ol {
+      margin-left: 0;
+      padding-left: 0;
+    }
+    .reveal ul li, .reveal ol li {
+      list-style: none;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 8px;
+      font-size: 0.82em;
+      color: var(--apple-label-2);
+    }
+    .reveal ul li::before {
+      content: '·';
+      position: absolute; left: 4px;
+      color: var(--apple-blue);
+      font-weight: 800;
+      font-size: 1.2em;
+      line-height: 1.3;
+    }
+    .reveal ol { counter-reset: li; }
+    .reveal ol li::before {
+      counter-increment: li;
+      content: counter(li);
+      position: absolute; left: 0;
+      width: 16px;
+      color: var(--apple-blue);
+      font-weight: 700;
+      font-size: 0.85em;
+    }
+
+    /* Sub-heading */
+    .sub-h {
+      font-size: 0.88em !important;
+      font-weight: 700 !important;
+      color: var(--apple-label-1) !important;
+      margin: 10px 0 6px !important;
+      letter-spacing: -0.01em !important;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ══════════════════════════════════════════════════════════════
+     SLIDE 1 · Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="cover-wrap">
+    <div class="cover-deco"></div>
+    <div class="cover-deco-2"></div>
+    <div class="cover-eyebrow">✳ Claude &nbsp;·&nbsp; Anthropic · 2026 年 5 月</div>
+    <h1 class="cover-title">The Founder's<br>Playbook</h1>
+    <div class="cover-subtitle">创始人行动手册</div>
+    <p style="font-size:0.82em; color:var(--apple-label-3); max-width:520px; line-height:1.6; margin-bottom:32px;">
+      Building an AI-Native Startup —— 在 AI 时代，创业的工作没有变，规则变了。
+    </p>
+    <div class="cover-meta">
+      <span class="cover-meta-item">横版 · 中文译本</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SLIDE 2 · TOC
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Table of Contents</div>
+    <h2 class="slide-title">目录</h2>
+    <div class="toc-grid">
+      <div class="toc-item">
+        <span class="toc-num">01</span>
+        <span class="toc-label">创业生命周期，为 2026 重新启动</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">02</span>
+        <span class="toc-label">「创始人」这件事正在改变</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">03</span>
+        <span class="toc-label">想法阶段</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">04</span>
+        <span class="toc-label">MVP 阶段</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">05</span>
+        <span class="toc-label">发布阶段</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">06</span>
+        <span class="toc-label">规模化阶段</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">07</span>
+        <span class="toc-label">工作没变，规则变了</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">08</span>
+        <span class="toc-label">Resources</span>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>The Founder's Playbook · Anthropic 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPTER 1 · Section Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-cover dark-teal">
+    <span class="section-num">01</span>
+    <div class="chapter-badge white">Chapter 1</div>
+    <h1>创业生命周期，<br>为 2026 重新启动</h1>
+  </div>
+</section>
+
+<!-- CH1 · Content A -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 1</div>
+    <h2 class="slide-title">AI 正在改写创业规则</h2>
+    <p class="slide-subtitle">从未写过一行代码的创始人，正在把生产级应用交付给用户。</p>
+
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">AI 能做什么</div>
+          <ul>
+            <li>写生产环境代码</li>
+            <li>做市场调研与竞争格局梳理</li>
+            <li>起草投资人材料</li>
+            <li>把运营流程自动化</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">最大的贡献</div>
+          <p>把「谁能开一家创业公司、谁能做出一款产品」这件事<strong>拉到了同一条起跑线上</strong>。</p>
+        </div>
+        <div style="margin-top:14px;" class="card">
+          <div class="card-title">Agentic 编程</div>
+          <p>过去需要一整支工程团队才能完成的活，压缩成了<strong>创始人一个人就能交付的体量</strong>。</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 1 · 创业生命周期，为 2026 重新启动</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH1 · Content B -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 1</div>
+    <h2 class="slide-title">旧模式 vs. 新现实</h2>
+
+    <div class="highlight-box">
+      <p><strong>传统增长曲线：</strong>验证 → 融资 → 招人 → 搭建 → 再融资 → 增长 → 继续招人 → 循环往复</p>
+    </div>
+
+    <p style="font-size:0.82em; color:var(--apple-label-3); margin:8px 0 20px;">现在，AI 打破了一个默认预期 ↓</p>
+
+    <div class="callout">
+      <div class="callout-icon blue">🔑</div>
+      <div class="callout-body">
+        <div class="callout-label">核心转变</div>
+        <p>创业生命周期里每进入一个新阶段，<strong>不再必须配上更大的团队、不同的技能组合和新一轮融资</strong>。</p>
+      </div>
+    </div>
+
+    <p style="font-size:0.82em; margin-top:20px; color:var(--apple-label-2);">
+      本手册按新现实，重新画出四个核心阶段：
+      <span class="pill blue">想法</span>
+      <span class="pill green">MVP</span>
+      <span class="pill orange">发布</span>
+      <span class="pill purple">规模化</span>
+    </p>
+    <div class="slide-footer">
+      <span>Chapter 1 · 创业生命周期，为 2026 重新启动</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPTER 2 · Section Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-cover dark-lavender">
+    <span class="section-num">02</span>
+    <div class="chapter-badge white">Chapter 2</div>
+    <h1>「创始人」这件事<br>正在改变</h1>
+  </div>
+</section>
+
+<!-- CH2 · Content A -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 2</div>
+    <h2 class="slide-title">从「个人贡献者」到「编排者」</h2>
+
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">过去</div>
+          <ul>
+            <li>技术型创始人写代码</li>
+            <li>非技术型跑业务、谈合同</li>
+            <li>大部分时间在执行模式</li>
+            <li>「能做什么」定义了你</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">2026 年</div>
+          <ul>
+            <li>非技术创始人能做生产级软件</li>
+            <li>技术创始人能产出 GTM 策略与财务模型</li>
+            <li>更像是 <strong>agent 的编排者（orchestrator）</strong></li>
+            <li>「有想法值得造」就够了</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <div class="callout-icon purple">🎯</div>
+      <div class="callout-body">
+        <div class="callout-label">最革命性的影响</div>
+        <p>把那些有领域专长但没有工程背景的创始人也解锁了出来。</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 2 · 「创始人」这件事正在改变</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH2 · Content B · 三种能力概览 -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 2</div>
+    <h2 class="slide-title">AI 为精益创业带来的三种能力</h2>
+    <p class="slide-subtitle">传统创业模型假定你必须招工程师来造、招销售来卖、招运营来跑公司。2026 年不一样了。</p>
+
+    <div class="three-col" style="margin-top:16px;">
+      <div class="card" style="text-align:center; padding:3% 2%;">
+        <div style="font-size:2em; margin-bottom:10px;">💬</div>
+        <div class="card-title">① 对话式智能与研究</div>
+        <p style="font-size:0.8em; color:var(--apple-label-3);">任何领域随叫随到的专家</p>
+      </div>
+      <div class="card" style="text-align:center; padding:3% 2%;">
+        <div style="font-size:2em; margin-bottom:10px;">⚙️</div>
+        <div class="card-title">② Agentic 编程</div>
+        <p style="font-size:0.8em; color:var(--apple-label-3);">永远在线、永不被卡住的工程师</p>
+      </div>
+      <div class="card" style="text-align:center; padding:3% 2%;">
+        <div style="font-size:2em; margin-bottom:10px;">🤖</div>
+        <div class="card-title">③ 工作流自动化</div>
+        <p style="font-size:0.8em; color:var(--apple-label-3);">随叫随到的自动化运营团队</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:18px;">
+      <p>AI 在这三个地方，能让一家只有一两个人的创业公司，<strong>像大得多的组织一样运转</strong>。</p>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 2 · 「创始人」这件事正在改变</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH2 · 能力 1：对话式智能与研究 -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 2 · 能力 ①</div>
+    <h2 class="slide-title">对话式智能与研究</h2>
+    <p class="slide-subtitle" style="font-style:italic; color:var(--apple-label-3);">类比：任何领域随叫随到的专家</p>
+
+    <div class="three-col" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-title">🔬 深度研究</div>
+        <ul style="font-size:0.82em;">
+          <li>竞品分析与竞争格局梳理</li>
+          <li>市场规模测算（TAM/SAM/SOM）</li>
+          <li>财务建模</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">📝 文档起草</div>
+        <ul style="font-size:0.82em;">
+          <li>Pitch deck（融资演示文稿）</li>
+          <li>案例研究</li>
+          <li>投资人备忘录</li>
+          <li>PRD（产品需求文档）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🧠 战略思考伙伴</div>
+        <ul style="font-size:0.82em;">
+          <li>反方代言人分析</li>
+          <li>事前剖析（pre-mortem）</li>
+          <li>情境推演</li>
+          <li>路线图优化</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:14px;">
+      <div class="callout-icon blue">💡</div>
+      <div class="callout-body">
+        <p>过去需要聘请顾问、分析师或外部专家的工作，现在可以在同一个对话窗口里完成——并且随时可以深入追问。</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 2 · 「创始人」这件事正在改变</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH2 · 能力 2：Agentic 编程 -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 2 · 能力 ②</div>
+    <h2 class="slide-title">Agentic 编程</h2>
+    <p class="slide-subtitle" style="font-style:italic; color:var(--apple-label-3);">类比：那位永远在线、永不被卡住的工程师</p>
+
+    <div class="highlight-box" style="margin-top:12px;">
+      <p>Agentic 编程工具现在让每一个有想法的创始人，都能用<strong>大白话描述自己想做什么</strong>，再指挥 AI 去生成、测试、调试、重构一份生产级代码库——速度和体量都不输一支完整的工程团队。</p>
+    </div>
+
+    <div class="two-col" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-title">对非技术型创始人的意义</div>
+        <p style="font-size:0.82em;">一个完全没有工程背景的人，能做出真正能跑起来的生产级软件，把自己的想法落地。<strong>「能造东西的人」和「有想法值得造的人」之间那堵墙，被拆掉了。</strong></p>
+      </div>
+      <div class="card">
+        <div class="card-title">对技术型创始人的意义</div>
+        <p style="font-size:0.82em;">以前需要花大量时间整合工具、平台和系统才能把想法落地。现在，<strong>Agentic 编程把过去一整支工程团队的活，压缩成了一个人就能交付的体量</strong>。</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 2 · 「创始人」这件事正在改变</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH2 · 能力 3：工作流自动化 -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 2 · 能力 ③</div>
+    <h2 class="slide-title">工作流自动化</h2>
+    <p class="slide-subtitle" style="font-style:italic; color:var(--apple-label-3);">类比：一支随叫随到的自动化运营团队</p>
+
+    <div class="callout" style="margin-top:12px;">
+      <div class="callout-icon green">⚡</div>
+      <div class="callout-body">
+        <div class="callout-label">解决什么问题</div>
+        <p>重复性的运营任务是创始人注意力的隐形消耗税。AI 工具的工作流自动化能把这笔税卸掉。</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h" style="margin-top:16px;">可以自动运行的典型任务</h3>
+    <div class="two-col">
+      <div class="card">
+        <ul style="font-size:0.84em;">
+          <li>Deal 状态一变，CRM 就自动更新</li>
+          <li>周报自己汇总，无需手动整理</li>
+          <li>产品文档跟着产品改动同步更新</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul style="font-size:0.84em;">
+          <li>客户反馈自动分类与路由</li>
+          <li>合规检查流程自动触发</li>
+          <li>数据报告按计划自动生成</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:14px;">
+      <p><strong>时机和编排，是一切。</strong> 能把研究、Agentic 编程和工作流自动化三种能力真正用起来的创始人，可以用<strong>远超团队规模所暗示的杠杆</strong>来跑一家公司。</p>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 2 · 「创始人」这件事正在改变</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPTER 3 · Section Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-cover light" style="background: #D4E8E1;">
+    <span class="section-num" style="color:#000;">03</span>
+    <div class="chapter-badge">Chapter 3</div>
+    <h1 style="color: var(--apple-label-1) !important;">想法阶段</h1>
+  </div>
+</section>
+
+<!-- CH3 · Goals -->
+<section>
+  <div class="slide-wrap" style="justify-content:flex-start; padding-top:4%;">
+    <div class="chapter-badge">Chapter 3 · 想法阶段</div>
+    <h2 class="slide-title">想法阶段的目标：以研究为导向的验证</h2>
+
+    <div class="callout" style="margin-top:1.2%;">
+      <div class="callout-icon blue">📌</div>
+      <div class="callout-body">
+        <div class="callout-label">核心纪律</div>
+        <p>在投入资源开始造之前，攒起扎实证据，证明一个真实问题确实存在，并且你提出的方案确实能解决它。<strong>证据不充分之前，不动手造。</strong></p>
+      </div>
+    </div>
+
+    <h3 class="sub-h">想法阶段就是依次回答这四个问题：</h3>
+    <ul class="step-list">
+      <li>
+        <span class="step-num">1</span>
+        <span>这个问题<strong>真实、具体、足够高频</strong>，值得围绕它做一家公司吗？</span>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <span>到底<strong>谁有这个问题</strong>？这些人能构成一个市场吗？</span>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <span>有没有人在解决？如果有，<strong>他们怎么做的，做得多好</strong>？</span>
+      </li>
+      <li>
+        <span class="step-num">4</span>
+        <span>一个真正解决这个问题的方案<strong>需要做到什么</strong>？我的想法做到了吗？</span>
+      </li>
+    </ul>
+    <div class="slide-footer">
+      <span>Chapter 3 · 想法阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH3 · Exit Criteria -->
+<section>
+  <div class="slide-wrap" style="justify-content:flex-start; padding-top:4%;">
+    <div class="chapter-badge">Chapter 3 · 想法阶段</div>
+    <h2 class="slide-title">退出标准：找到问题-方案匹配</h2>
+    <p class="slide-subtitle">当你能对以下三个问题都回答「是」，就可以离开想法阶段，进入 MVP。</p>
+
+    <div class="three-col" style="margin-top:1.2%;">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="width:20px;height:20px;border-radius:50%;background:var(--apple-blue);color:#fff;font-size:0.7em;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
+          <strong style="font-size:0.82em;">这个问题真实且具体吗？</strong>
+        </div>
+        <p style="font-size:0.78em;">你必须能精确说出谁经历这个问题、多频繁、影响多严重、目前他们怎么处理。</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="width:20px;height:20px;border-radius:50%;background:var(--apple-blue);color:#fff;font-size:0.7em;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
+          <strong style="font-size:0.82em;">你的方案对应的是真实问题吗？</strong>
+        </div>
+        <p style="font-size:0.78em;">不是你最初假设的问题，而是验证过程里浮现出来的那一个。</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="width:20px;height:20px;border-radius:50%;background:var(--apple-blue);color:#fff;font-size:0.7em;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</span>
+          <strong style="font-size:0.82em;">你有足够信号去开干吗？</strong>
+        </div>
+        <p style="font-size:0.78em;">这个阶段你永远不会有 100% 确定，但需要足够多的质性证据，让投入做 MVP 是有理有据的决定，而不是信仰行动。</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:1.5%;">
+      <p>想法阶段的退出条件是找到 <strong>问题-方案匹配（problem-solution fit）</strong>，而不是产品做了多少。</p>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 3 · 想法阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH3 · Challenges -->
+<section>
+  <div class="slide-wrap" style="justify-content:flex-start; padding-top:4%;">
+    <div class="chapter-badge">Chapter 3 · 想法阶段</div>
+    <h2 class="slide-title">三大陷阱</h2>
+
+    <div class="two-col" style="margin-top:1.2%; align-items:start;">
+      <div>
+        <div class="callout">
+          <div class="callout-icon red">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-label">陷阱 1：把「造」误当作「验证」</div>
+            <p>即便在 agentic 编程时代之前，也有 42% 的创业公司失败，是因为做了没人想要的东西。一个能跑的原型很容易被误当作「我正在解决真实问题」的证据，但它不是。<strong>对话本身，才是真正的证据。</strong></p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:1.2%;">
+          <div class="callout-icon orange">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-label">陷阱 2：过早规模化</div>
+            <p>当造东西既不费力又即时，你的执行速度可以远远超过业务真正需要的水平。这一阶段的最高指令是：<strong>让你的判断力始终走在建造之前</strong>，尤其是在建造如此快速的今天。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="callout">
+          <div class="callout-icon purple">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-label">陷阱 3：客观性丧失</div>
+            <p>让 AI 工具去找支持你既有看法的证据，它一定能找到。确认偏误（confirmation bias）现在配上了一台研究引擎。解药是同一个工具，只是方向反过来：<strong>AI 验证一个想法有多彻底，压力测试一个想法就有多彻底。</strong></p>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:1.2%;">
+          <p><strong>核心原则：</strong>这一阶段的所有工作，都要发生在让 Claude Code 写下第一行生产代码<strong>之前</strong>。</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 3 · 想法阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH3 · How Claude Helps -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 3 · 想法阶段</div>
+    <h2 class="slide-title">如何选择合适的 Claude 产品面</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>如果你要做的是…</th>
+          <th>用</th>
+          <th>为什么这样选</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>一个问题、一次改写、快速头脑风暴</td>
+          <td><strong>Chat</strong></td>
+          <td>快、对话式、无需配置</td>
+        </tr>
+        <tr>
+          <td>研究、分析，或产出成型文档</td>
+          <td><strong>Claude Cowork</strong></td>
+          <td>文件夹访问、连接器、Skills、计划任务</td>
+        </tr>
+        <tr>
+          <td>写、测，或交付软件</td>
+          <td><strong>Claude Code</strong></td>
+          <td>代码库访问、diff、git、开发环境</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:0.76em; color:var(--apple-label-4); margin-top:14px;">三者底层是同一个 Claude；变的是它周围的工作空间。</p>
+    <div class="slide-footer">
+      <span>Chapter 3 · 想法阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH3 · Workflow -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 3 · 想法阶段</div>
+    <h2 class="slide-title">想法阶段 Claude 使用路径</h2>
+
+    <div style="margin-top:8px;">
+      <div class="analogy">
+        <div class="analogy-icon">🔍</div>
+        <div class="analogy-content">
+          <div class="analogy-label">定义并压力测试问题假设</div>
+          <p>和 Claude 一起打磨，直到变成可被测试的假设。让 Claude 反过来论证，浮现负面市场信号和反证。</p>
+        </div>
+      </div>
+      <div class="analogy">
+        <div class="analogy-icon">📊</div>
+        <div class="analogy-content">
+          <div class="analogy-label">市场研究与竞争格局梳理</div>
+          <p>让 Claude 按层级绘制竞争格局：直接竞品、间接竞品、潜在收购方。构建 TAM/SAM/SOM 模型。</p>
+        </div>
+      </div>
+      <div class="analogy">
+        <div class="analogy-icon">🎤</div>
+        <div class="analogy-content">
+          <div class="analogy-label">规划并设计客户发现</div>
+          <p>用 Claude 搭访谈框架，识别诱导性问题。每完成五次访谈，让 Claude Cowork 综合笔记产出两张清单。</p>
+        </div>
+      </div>
+      <div class="analogy">
+        <div class="analogy-icon">🛠️</div>
+        <div class="analogy-content">
+          <div class="analogy-label">用 Claude Code 搭轻量原型</div>
+          <p>定义核心交互，Claude Code 只做这一件事。放到五个目标画像用户面前，这五次对话决定下一步。</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 3 · 想法阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPTER 4 · Section Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-cover dark-lavender" style="background: #A0A0CC;">
+    <span class="section-num">04</span>
+    <div class="chapter-badge white">Chapter 4</div>
+    <h1>MVP 阶段</h1>
+  </div>
+</section>
+
+<!-- CH4 · Goals -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 4 · MVP 阶段</div>
+    <h2 class="slide-title">MVP 阶段的三重目标</h2>
+
+    <div class="three-col" style="margin-top:16px;">
+      <div class="card">
+        <div style="font-size:1.4em; margin-bottom:10px;">✅</div>
+        <div class="card-title">目标 1</div>
+        <p style="font-size:0.8em;">把验证过的问题，转化成真实用户愿意使用的<strong>可运行产品</strong>，跑出 PMF 的真实证据。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.4em; margin-bottom:10px;">⚡</div>
+        <div class="card-title">目标 2</div>
+        <p style="font-size:0.8em;"><strong>跑得快，但不背会复利的技术债。</strong> 规模化之前必须管住它。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.4em; margin-bottom:10px;">🧠</div>
+        <div class="card-title">目标 3</div>
+        <p style="font-size:0.8em;">从第一天起建设<strong>持久上下文</strong>，让 AI 持续做你的放大器，而不是混乱的来源。</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:16px;">
+      <p><strong>退出标准：</strong> PMF 的真实证据出现——具体可识别的用户群体，愿意留存（回头再用）、付费（收入）或推荐（口碑）。</p>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 4 · MVP 阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH4 · Challenges -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 4 · MVP 阶段</div>
+    <h2 class="slide-title">MVP 阶段四大挑战</h2>
+
+    <div class="two-col">
+      <div>
+        <div class="callout">
+          <div class="callout-icon red">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-label">Agentic 技术债</div>
+            <p>没把架构约束写在 AI 能读到的地方，每次会话都从零推导，最终代码库缺乏一致心智模型，且会<strong>复利</strong>。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <div class="callout-icon orange">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-label">把假 PMF 当成真 PMF</div>
+            <p>早期牵引 ≠ PMF。发布期热度可能来自朋友、Hacker News 流量尖峰等短暂因素。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="callout">
+          <div class="callout-icon blue">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-label">零摩擦的范围蔓延</div>
+            <p>过去的「强制函数」——工程时间的真实成本——不再存在。加功能从一个冲刺变成了<strong>一个下午</strong>。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <div class="callout-icon purple">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-label">因经验不足而不安全</div>
+            <p>Agentic 工具生成的是能运行的代码，不是天然安全的代码。安全漏洞在被利用之前是隐形的。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 4 · MVP 阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH4 · How Claude Helps -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 4 · MVP 阶段</div>
+    <h2 class="slide-title">Claude 如何帮助 MVP 阶段创始人</h2>
+
+    <div class="analogy" style="margin-bottom:14px;">
+      <div class="analogy-icon">📄</div>
+      <div class="analogy-content">
+        <div class="analogy-label">动手之前先定架构 → 生成 CLAUDE.md</div>
+        <p>打开 Claude Code 之前先打开 Claude，定义架构决策。输出保存为 <strong>CLAUDE.md</strong>，这是每次会话的持久记忆。</p>
+      </div>
+    </div>
+    <div class="analogy" style="margin-bottom:14px;">
+      <div class="analogy-icon">🔲</div>
+      <div class="analogy-content">
+        <div class="analogy-label">定义并执行 MVP 范围</div>
+        <p>用 Claude 写范围文档：做什么、不做什么，以及哪种具体用户证据才能证明应该加新东西。</p>
+      </div>
+    </div>
+    <div class="analogy" style="margin-bottom:14px;">
+      <div class="analogy-icon">🔐</div>
+      <div class="analogy-content">
+        <div class="analogy-label">任何用户上手之前先做安全审查</div>
+        <p>认证、API 数据暴露、输入校验和注入风险。认证、密钥或数据处理部分需走人类审查。</p>
+      </div>
+    </div>
+    <div class="analogy">
+      <div class="analogy-icon">📏</div>
+      <div class="analogy-content">
+        <div class="analogy-label">发布前建好度量框架</div>
+        <p>设定留存基准、激活标准、第 7 日和第 30 日目标。定义对你的产品而言什么是<strong>假阳性</strong>。</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 4 · MVP 阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH4 · PMF Tests -->
+<section>
+  <div class="slide-wrap" style="justify-content:flex-start; padding-top:4%;">
+    <div class="chapter-badge">Chapter 4 · MVP 阶段</div>
+    <h2 class="slide-title">如何判断真正的 PMF？</h2>
+    <p class="slide-subtitle">MVP 阶段结束的标志，是你拿到了 PMF 的真实证据，而不是产品看起来有多「完成」。</p>
+
+    <div class="two-col">
+      <div class="card">
+        <div style="font-size:1.8em; margin-bottom:8px;">🧪</div>
+        <div class="card-title">Sean Ellis 测试</div>
+        <p>问活跃用户：「如果再也不能用这个产品，你会有什么感觉？」</p>
+        <div style="margin-top:12px; padding:12px; background:rgba(0,113,227,0.06); border-radius:8px;">
+          <p style="margin:0; font-size:0.78em;"><strong style="color:var(--apple-blue);">超过 40%</strong> 的人回答「非常失望」→ 有意义的 PMF 指标</p>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:1.8em; margin-bottom:8px;">💪</div>
+        <div class="card-title">努力测试（effort test）</div>
+        <p>PMF 之前，留存需要持续干预：频繁触达、激励、个人跟进。</p>
+        <div style="margin-top:12px; padding:12px; background:rgba(52,199,89,0.07); border-radius:8px;">
+          <p style="margin:0; font-size:0.78em;"><strong style="color:#1A8F3D;">PMF 之后</strong>，事情开始「被拉」而不是「被推」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:16px;">
+      <p>没有哪个单一数据点能确认 PMF，因为它必须<strong>在多个迭代周期里持续成立</strong>，你才能确认。</p>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 4 · MVP 阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPTER 5 · Section Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-cover dark-peach">
+    <span class="section-num">05</span>
+    <div class="chapter-badge white">Chapter 5</div>
+    <h1>发布阶段</h1>
+  </div>
+</section>
+
+<!-- CH5 · Content A -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 5 · 发布阶段</div>
+    <h2 class="slide-title">证明你的生意值得长大</h2>
+    <p class="slide-subtitle">如果说 MVP 阶段是要证明你的产品值得存在，那么发布阶段就是要证明你的生意值得长大。</p>
+
+    <h3 class="sub-h">退出标准（三项全满足）</h3>
+
+    <ul class="step-list">
+      <li>
+        <span class="step-num">1</span>
+        <span><strong>增长是可重复、由渠道驱动的。</strong> CAC、LTV、回收周期，都是你心里有数、说得清楚的数字。</span>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <span><strong>产品扛得住生产工作负载。</strong> 基础设施已加固，安全与合规到位，可靠性在真实生产条件下站得住。</span>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <span><strong>运营在没有创始人瓶颈的情况下也能跑。</strong> 流程已就位，自动化已部署。</span>
+      </li>
+    </ul>
+
+    <div class="callout" style="margin-top:16px;">
+      <div class="callout-icon blue">💡</div>
+      <div class="callout-body">
+        <div class="callout-label">目标</div>
+        <p>搭建运营系统，把注意力释放出来，去做那些<strong>只有创始人能做的决定</strong>。</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 5 · 发布阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH5 · Challenges -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 5 · 发布阶段</div>
+    <h2 class="slide-title">发布阶段四大失败模式</h2>
+
+    <div class="two-col">
+      <div>
+        <div class="callout">
+          <div class="callout-icon red">🔧</div>
+          <div class="callout-body">
+            <div class="callout-label">技术债到期</div>
+            <p>MVP 阶段的捷径开始算利息。需要一次系统的架构审查（architectural audit）。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <div class="callout-icon orange">🚧</div>
+          <div class="callout-body">
+            <div class="callout-label">安全与合规不能再往后拖</div>
+            <p>有真实用户、真实数据时，假设就会变成非常现实的暴露风险。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="callout">
+          <div class="callout-icon purple">⛓️</div>
+          <div class="callout-body">
+            <div class="callout-label">创始人成了瓶颈</div>
+            <p>本该一小时完成的决策变成一周；支持请求越堆越多；运营任务只有在你亲自想起来时才发生。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <div class="callout-icon blue">📈</div>
+          <div class="callout-body">
+            <div class="callout-label">还没准备好就扩张</div>
+            <p>过早扩张到跟原市场差异很大的市场，会引入太多新变量，失去清晰解读数据的能力。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 5 · 发布阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH5 · How Claude Helps -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 5 · 发布阶段</div>
+    <h2 class="slide-title">Claude 如何帮助发布阶段创始人</h2>
+
+    <div class="two-col" style="margin-top:12px;">
+      <div>
+        <div class="analogy" style="margin-bottom:14px;">
+          <div class="analogy-icon">🔧</div>
+          <div class="analogy-content">
+            <div class="analogy-label">在技术债复利之前清算</div>
+            <p>用 Claude Code 跑完整架构审查，发现内容优先级排序，修复工作分批排进冲刺，逐步清算 MVP 阶段遗留的结构性弱点。</p>
+          </div>
+        </div>
+        <div class="analogy">
+          <div class="analogy-icon">🛡️</div>
+          <div class="analogy-content">
+            <div class="analogy-label">把安全与合规做成产品工作流</div>
+            <p>把合规工作流并入开发周期，而不是当成一次性项目。在生产规模到来之前，而不是之后，完成系统审查。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="analogy" style="margin-bottom:14px;">
+          <div class="analogy-icon">⚙️</div>
+          <div class="analogy-content">
+            <div class="analogy-label">搭起替代创始人注意力的系统</div>
+            <p>用 Claude Cowork 对运营负荷做结构化审计，分三类：<strong>能完全自动化的</strong>、需要人但不需要你的、确实需要创始人判断的。</p>
+          </div>
+        </div>
+        <div class="analogy">
+          <div class="analogy-icon">📋</div>
+          <div class="analogy-content">
+            <div class="analogy-label">把跳过的产品管理流程立起来</div>
+            <p>搭建轻量、可重复的 PM 流程：不需要创始人介入触发或维持也能运行的路线图、反馈管理和优先级机制。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 5 · 发布阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH5 · Three-way Loop -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 5 · 发布阶段</div>
+    <h2 class="slide-title">Claude 三种形式彼此支持</h2>
+    <p class="slide-subtitle">每个工具的输出都会变成另外两个工具的输入，结果会自然复利。</p>
+
+    <div class="three-col" style="margin-top:12px;">
+      <div class="card">
+        <div style="font-size:1.4em; margin-bottom:8px;">💻</div>
+        <div class="card-title">Claude Code</div>
+        <p style="font-size:0.78em;">构建产品本身：架构审查、技术债清算、安全合规扫描、功能开发。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.4em; margin-bottom:8px;">🏢</div>
+        <div class="card-title">Claude Cowork</div>
+        <p style="font-size:0.78em;">构建产品周围的公司：运营审计、工作流自动化、反馈管理、产品管理流程。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.4em; margin-bottom:8px;">💬</div>
+        <div class="card-title">Claude Chat</div>
+        <p style="font-size:0.78em;">把产品和组织知识运营化：架构决策、产品管理 OS 设计、合规策略规划。</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:16px;">
+      <p>这是超精益创业模型在结构上可行的原因。<strong>一个小团队就能像大得多的公司那样运行。</strong></p>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 5 · 发布阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPTER 6 · Section Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-cover dark-sage">
+    <span class="section-num">06</span>
+    <div class="chapter-badge white">Chapter 6</div>
+    <h1>规模化阶段</h1>
+  </div>
+</section>
+
+<!-- CH6 · Goals -->
+<section>
+  <div class="slide-wrap" style="justify-content:flex-start; padding-top:4%;">
+    <div class="chapter-badge">Chapter 6 · 规模化阶段</div>
+    <h2 class="slide-title">从建造者到面向公众的高管</h2>
+
+    <div class="callout">
+      <div class="callout-icon blue">🏰</div>
+      <div class="callout-body">
+        <div class="callout-label">核心目标</div>
+        <p>用累积深度建出一条<strong>防御性护城河（defensible moat）</strong>，来自三块：构建进产品里的专业知识、深度整合、专有系统数据和工作流。</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h">退出标准：阈值事件</h3>
+
+    <div class="status-row">
+      <div class="status-item">
+        <div class="status-dot" style="background:var(--apple-green);"></div>
+        <span>不再需要外部资本的规模化可持续盈利</span>
+      </div>
+      <div class="status-item">
+        <div class="status-dot" style="background:var(--apple-blue);"></div>
+        <span>IPO 就绪</span>
+      </div>
+      <div class="status-item">
+        <div class="status-dot" style="background:var(--apple-purple);"></div>
+        <span>被收购</span>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:16px;">
+      <p>能扎实回答：「如果一个资金充足的在位者今天复制了你的产品，<strong>你的用户会留下来吗？</strong>」</p>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 6 · 规模化阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH6 · Challenges -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 6 · 规模化阶段</div>
+    <h2 class="slide-title">规模化阶段四大挑战</h2>
+
+    <div class="two-col" style="margin-top:14px;">
+      <div>
+        <div class="callout">
+          <div class="callout-icon orange">🤝</div>
+          <div class="callout-body">
+            <div class="callout-label">把运营层放手出去</div>
+            <p>识别那些只存在于创始人脑子里的机构知识，把它编码进<strong>有文档、可审计、可交接的系统</strong>中。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <div class="callout-icon blue">🏗️</div>
+          <div class="callout-body">
+            <div class="callout-label">扩张技术运营</div>
+            <p>搭建支持基础设施、文档和可靠性保证，向企业买家、合作伙伴和投资人<strong>传递成熟信号</strong>。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="callout">
+          <div class="callout-icon purple">🏢</div>
+          <div class="callout-body">
+            <div class="callout-label">扩张组织职能</div>
+            <p>规模化阶段通常需要招聘、薪资、会计和法务运营等<strong>组织基础设施</strong>进入正轨。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <div class="callout-icon green">📈</div>
+          <div class="callout-body">
+            <div class="callout-label">搭一个 GTM 职能</div>
+            <p>自然增长有天花板。规模化阶段的增长，需要搭建一台专门的<strong>可重复增长引擎</strong>，而不是依赖偶发性渠道。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 6 · 规模化阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH6 · How Claude Helps A -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 6 · 规模化阶段</div>
+    <h2 class="slide-title">Claude 如何帮助规模化阶段创始人（上）</h2>
+
+    <div class="analogy" style="margin-bottom:14px;">
+      <div class="analogy-icon">📋</div>
+      <div class="analogy-content">
+        <div class="analogy-label">把日常任务交给 Claude Cowork</div>
+        <p>用 Claude 列出在这个阶段只有你能做的事；清单之外的，都是可以委派或交给 Claude Cowork 自动化的候选项。</p>
+      </div>
+    </div>
+    <div class="analogy" style="margin-bottom:14px;">
+      <div class="analogy-icon">🏗️</div>
+      <div class="analogy-content">
+        <div class="analogy-label">把技术运营升级为企业级基础设施</div>
+        <p>用 Claude 起草并维护企业采购方期望看到的书面基础设施，包括<strong>产品文档、支持 playbook 和 SLA</strong>。</p>
+      </div>
+    </div>
+    <div class="analogy">
+      <div class="analogy-icon">📈</div>
+      <div class="analogy-content">
+        <div class="analogy-label">搭一个真正的 GTM 职能</div>
+        <p>Claude 可以从零搭起基础 GTM 资源：<strong>市场细分、信息架构、分析师关系策略、销售 playbook</strong>，以及关键的投资人指标叙事。</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 6 · 规模化阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH6 · How Claude Helps B -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 6 · 规模化阶段</div>
+    <h2 class="slide-title">Claude 如何帮助规模化阶段创始人（下）</h2>
+
+    <div class="analogy" style="margin-bottom:14px;">
+      <div class="analogy-icon">🧠</div>
+      <div class="analogy-content">
+        <div class="analogy-label">把领域专长和机构知识转化为 AI 上下文</div>
+        <p>通过长对话、Projects 和记忆，创始人可以把自己知道的一切——行业黑话、监管坑、边缘情况——放进结构化、可搜索的上下文里。几个月之后，这会沉淀成一层<strong>通用 AI 无法匹敌的专有知识基底</strong>。</p>
+      </div>
+    </div>
+    <div class="analogy" style="margin-bottom:14px;">
+      <div class="analogy-icon">📊</div>
+      <div class="analogy-content">
+        <div class="analogy-label">让累积的用户数据复利成防御性优势</div>
+        <p>用户在与产品交互时，会生成行为信号，这些信号会反过来影响产品路线图。这就是<strong>复利价值（compounding value）</strong>——数据带着时间锁定，没办法被抄袭者重建。</p>
+      </div>
+    </div>
+    <div class="analogy">
+      <div class="analogy-icon">🔒</div>
+      <div class="analogy-content">
+        <div class="analogy-label">制造工作流锁定（workflow lock-in）</div>
+        <p>用户在你产品上搭了自动化、训练了团队、接入了数据源。数据网络效应的复利会让产品更难被复制，而用户工作流的锁定会让产品更难被抛弃。<strong>切换不再是产品决策，而是一项完整规模的运营工程。</strong></p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 6 · 规模化阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- CH6 · Challenges & Moat -->
+<section>
+  <div class="slide-wrap" style="justify-content:flex-start; padding-top:4%;">
+    <div class="chapter-badge">Chapter 6 · 规模化阶段</div>
+    <h2 class="slide-title">建立防御性护城河</h2>
+
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">领域专长 → AI 上下文</div>
+          <p style="font-size:0.78em;">通过长对话、Projects 和记忆，把行业黑话、监管坑、边缘情况放进结构化上下文里。几个月后沉淀成<strong>通用 AI 无法匹敌的专有知识基底</strong>。</p>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <div class="card-title">用户数据复利成防御优势</div>
+          <p style="font-size:0.78em;">用户行为信号 → 影响产品路线图 → 更多使用 → 更多反馈 → 下一轮改进。<strong>数据带着时间锁定，没办法被抄袭者重建。</strong></p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">制造工作流锁定（lock-in）</div>
+          <p style="font-size:0.78em;">用户在你产品上搭了自动化，训练团队，接到数据源。那些被打磨过的 prompt、工作流、标准化输出，都是围着你产品「能做什么」长出来的。</p>
+          <p style="font-size:0.78em; margin-top:8px;"><strong>到了这一步，切换就不再是一个产品决策，而是一项完整规模的运营工程。</strong></p>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <div class="card-title">GTM 职能</div>
+          <p style="font-size:0.78em;">自然增长有天花板。Claude 可以从零搭起市场细分、分析师关系策略、销售 playbook 和投资人指标叙事。</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 6 · 规模化阶段</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPTER 7 · Section Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-cover dark-lavender">
+    <span class="section-num">07</span>
+    <div class="chapter-badge white">Chapter 7</div>
+    <h1>工作没变，<br>规则变了</h1>
+  </div>
+</section>
+
+<!-- CH7 · Content -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Chapter 7</div>
+    <h2 class="slide-title">工作没变，规则变了</h2>
+
+    <div class="highlight-box" style="margin-bottom:20px;">
+      <p>在 AI 时代，创始人的工作并没有变：找到一个真问题，做出能解决它的东西，把它扩张成一家有意义的公司。<strong>变的是通往那里的路。</strong></p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">时间线被压缩</div>
+          <ul>
+            <li>过去几个月的验证周期 → 一个下午</li>
+            <li>原型不再需要合适技术栈的联合创始人</li>
+            <li>发布就绪从紧张冲刺 → 持续工作流</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">规模化阶段</div>
+          <p style="font-size:0.80em;">过去把早期员工逼成救火队员的那份运营重量，越来越多可以交给 AI，让你的团队把注意力放在那些<strong>会变成护城河的判断决策</strong>上。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:32px;">
+      <p class="big-quote">瓶颈不再是<span class="accent">「你能造什么」</span>，<br>而是<span class="accent">「你选择造什么」</span>。</p>
+    </div>
+    <div class="slide-footer">
+      <span>Chapter 7 · 工作没变，规则变了</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     RESOURCES · Section Cover
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-cover dark-mist">
+    <span class="section-num">08</span>
+    <div class="chapter-badge white">Resources</div>
+    <h1>延伸资源<br>与创始人故事</h1>
+  </div>
+</section>
+
+<!-- Resources A -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Resources</div>
+    <h2 class="slide-title">用 Claude 构建</h2>
+
+    <div class="two-col" style="margin-top:16px;">
+      <div>
+        <div class="callout">
+          <div class="callout-icon blue">📖</div>
+          <div class="callout-body">
+            <div class="callout-label">Building AI Agents for Startups</div>
+            <p>创业公司如何用 agent，在扩张中不再过度依赖创始人本人。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:10px;">
+          <div class="callout-icon blue">📖</div>
+          <div class="callout-body">
+            <div class="callout-label">Claude Code docs</div>
+            <p>从初始安装到进阶 agentic 工作流。先从「How Claude Code works」开始。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:10px;">
+          <div class="callout-icon blue">📖</div>
+          <div class="callout-body">
+            <div class="callout-label">Using CLAUDE.md files</div>
+            <p>如何为特定代码库配置 Claude Code。MVP 阶段必读材料。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="callout">
+          <div class="callout-icon green">📖</div>
+          <div class="callout-body">
+            <div class="callout-label">Claude Code best practices</div>
+            <p>Anthropic 内部验证过的模式：上下文管理、权限、规划和验证工作流。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:10px;">
+          <div class="callout-icon green">📖</div>
+          <div class="callout-body">
+            <div class="callout-label">Claude Code power user tips</div>
+            <p>来自 Claude Code 团队自己的工作流模式，包括<strong>并行会话和验证环</strong>。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:10px;">
+          <div class="callout-icon green">📖</div>
+          <div class="callout-body">
+            <div class="callout-label">Get started with Claude Cowork</div>
+            <p>如何搭建 Claude Cowork 并开始落地 Skills、插件等能放大影响的功能。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:10px;">
+          <div class="callout-icon green">🔗</div>
+          <div class="callout-body">
+            <div class="callout-label">Tutorials</div>
+            <p>claude.com/resources/tutorials — 可搜索的、面向具体任务的实操教程清单。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Resources</span>
+    </div>
+  </div>
+</section>
+
+<!-- Resources B · Founder Stories -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Resources · 创始人故事</div>
+    <h2 class="slide-title">真实案例</h2>
+
+    <div class="two-col" style="margin-top:12px;">
+      <div>
+        <div class="card">
+          <div class="card-title">HumanLayer · Ambral · Vulcan</div>
+          <p style="font-size:0.78em;">三家 YC 创业公司如何用 Claude Code 快速把原型推向市场：从想法到发布就绪，时间线压缩到以周计。</p>
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title">GC AI</div>
+          <p style="font-size:0.78em;">用领域专长打造 Claude 驱动的法律平台，贴合企业内部法务团队真实工作方式。</p>
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title">Carta Healthcare</div>
+          <p style="font-size:0.78em;">用 Claude 驱动临床抽象平台，每年处理 22,000 例手术，<strong>数据抽象时间减少 66%</strong>。</p>
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title">Anything</div>
+          <p style="font-size:0.78em;">基于 Claude 和 Agent SDK 构建，帮助 <strong>150 万用户</strong>在不写代码的情况下把想法变成可运行软件。</p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">Cogent</div>
+          <p style="font-size:0.78em;">一家应用 AI 实验室，构建 agent 来自动化企业关键安全任务。Claude 是其 agent 的推理层。</p>
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title">Kindora</div>
+          <p style="font-size:0.78em;">由非营利组织高管打造，用 Claude Sonnet 智能匹配慈善组织与资助方。</p>
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title">Wordsmith</div>
+          <p style="font-size:0.78em;">由转行做 CTO 的律师创办，Claude 是合同审查、协议起草和文档审阅能力背后的推理引擎。</p>
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title">Airtree · Duvo · Zingage</div>
+          <p style="font-size:0.78em;">把 Claude Cowork 当运营基础设施中心；跨 ERP 和供应链自动化；面向居家护理机构的 24/7 AI agent 平台。</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Resources · 创始人故事</span>
+    </div>
+  </div>
+</section>
+
+<!-- Resources C · Startup Support -->
+<section>
+  <div class="slide-wrap">
+    <div class="chapter-badge">Resources · 创业支持与机会</div>
+    <h2 class="slide-title">创业支持与机会</h2>
+
+    <div class="three-col" style="margin-top:20px;">
+      <div class="card">
+        <div style="font-size:1.5em; margin-bottom:10px;">🚀</div>
+        <div class="card-title">Anthropic Startups Program</div>
+        <p style="font-size:0.78em;">面向与 Anthropic VC 合作伙伴有合作关系的创业公司，提供免费 API credits、最高档 rate limits，并邀请参加专属创始人活动和工作坊。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.5em; margin-bottom:10px;">💬</div>
+        <div class="card-title">Claude Community</div>
+        <p style="font-size:0.78em;">面向构建者的论坛和社区空间。与同类创始人交流经验、提问、分享工作流，获取实战反馈。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.5em; margin-bottom:10px;">🎓</div>
+        <div class="card-title">Live Learning Resources</div>
+        <p style="font-size:0.78em;">大会、网络研讨会、直播和回看录播，持续跟上 AI-Native 创业实践的最新进展与工具更新。</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:18px;">
+      <p>起点：<strong style="color:var(--apple-blue);">claude.com/resources</strong> &nbsp;·&nbsp; <strong style="color:var(--apple-blue);">claude.com/resources/tutorials</strong> &nbsp;·&nbsp; <strong style="color:var(--apple-blue);">claude.com/blog/the-founders-playbook</strong></p>
+    </div>
+    <div class="slide-footer">
+      <span>Resources · 创业支持与机会</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FINAL SLIDE
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="slide-wrap" style="justify-content:center; align-items:center; text-align:center;">
+    <div style="max-width:640px; margin:0 auto;">
+      <div style="font-size:0.72em; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--apple-label-4); margin-bottom:3%;">The Founder's Playbook · Anthropic 2026</div>
+
+      <p class="big-quote" style="font-size:clamp(1.4em,3.5vw,2.2em); margin-bottom:3%;">
+        瓶颈不再是<br><span class="accent">「你能造什么」</span><br>而是<br><span class="accent">「你选择造什么」</span>
+      </p>
+
+      <div class="divider" style="margin:3% auto;"></div>
+
+      <p style="font-size:0.78em; color:var(--apple-label-4); margin-bottom:8px;">
+        原版下载 · <strong style="color:var(--apple-blue);">claude.com/blog/the-founders-playbook</strong>
+      </p>
+      <p style="font-size:0.72em; color:var(--apple-label-4);">
+        2026.05
+      </p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.slides -->
+</div><!-- /.reveal -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    // 16:9 基准尺寸，reveal.js 会等比缩放以填满任意屏幕
+    width: 1280,
+    height: 720,
+    margin: 0.03,       // 边缘留出 3% 安全区，防止内容贴边裁切
+    minScale: 0.1,      // 允许极小屏幕也能完整显示
+    maxScale: 3.0,      // 大屏 / 投影仪放大
+    hash: true,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    center: false,      // 关闭垂直居中，让 flex 布局自己管
+    touch: true,
+    keyboard: true,
+    overview: true,
+    disableLayout: false,
+    respondToHashChanges: true,
+  });
+</script>
+</body>
+</html>

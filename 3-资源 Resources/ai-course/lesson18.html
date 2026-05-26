@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Context Engineering 上下文工程</title>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#e8b84b;--blue:#4a9eff;--teal:#2dd4bf;--purple:#a78bfa;--coral:#f97066;--bg:#0a0e1a;--card:#111827;--t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;--bdr:rgba(255,255,255,0.08);--bdg:rgba(232,184,75,0.25)}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+#deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5% 7%;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 12.5%,rgba(255,255,255,0.008) 12.5%,rgba(255,255,255,0.008) calc(12.5% + 1px));pointer-events:none}
+#ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(10,14,26,0.92);border:1px solid var(--bdr);border-radius:40px;padding:10px 22px;z-index:9999;backdrop-filter:blur(10px)}
+#ctrl button{background:none;border:1px solid var(--bdr);color:var(--t2);font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:all .15s}
+#ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .3s;z-index:9999}
+.sh{display:flex;align-items:center;gap:3%;margin-bottom:4%;flex-shrink:0}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(16px,2.4vw,30px);font-weight:600;color:var(--t1);white-space:nowrap}
+.al{flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+.pn{position:absolute;bottom:3%;right:7%;font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3)}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t3);margin-bottom:4%;line-height:1.6;flex-shrink:0}
+.c1{color:var(--blue)}.c2{color:var(--purple)}.c3{color:var(--teal)}.c4{color:var(--gold)}.c5{color:var(--coral)}
+.b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}.b4{background:var(--gold)}.b5{background:var(--coral)}
+.cover{justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 75% 55% at 82% 50%,#1a2a4a,var(--bg) 70%)}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:4px;color:var(--gold);margin-bottom:2%}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:2%}
+.cover h1 span{color:var(--gold)}
+.c-sub{font-size:clamp(12px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:5%;max-width:48%;line-height:1.75}
+.ctag{display:inline-block;border:1px solid var(--bdg);color:var(--gold);font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-right:8px;margin-bottom:8px}
+.orb{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:50%;opacity:.1}
+.orb circle{fill:none;stroke:var(--blue);stroke-width:1}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;flex:1}
+.pc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5% 4%;position:relative}
+.pb{position:absolute;top:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0}
+.pi{font-size:clamp(18px,2vw,26px);margin-bottom:8%;display:block}
+.pp{font-size:clamp(9px,0.85vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.pn2{font-family:'Noto Serif SC',serif;font-size:clamp(11px,1.2vw,15px);font-weight:600;color:var(--t1);margin-bottom:10%;line-height:1.4}
+.pkw{font-size:clamp(9px,0.95vw,12px);color:var(--t3);line-height:2.1}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%;display:flex;flex-direction:column}
+.ty{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-2px;margin-bottom:2%}
+.th{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:4%;line-height:1.4}
+.tp{list-style:none}
+.tp li{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3% 0 3% 6%;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tp li:last-child{border-bottom:none}
+.tp li::before{content:'';position:absolute;left:0;top:1em;width:5px;height:1px;background:var(--t3)}
+.ts{margin-top:auto;padding-top:4%;font-size:clamp(9px,0.9vw,11px);color:var(--gold);font-style:italic;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06)}
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;flex:1}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%}
+.cl{font-size:clamp(8px,0.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.ct{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.35vw,16px);font-weight:600;margin-bottom:5%;line-height:1.4}
+.cb{font-size:clamp(10px,1.1vw,13px);color:var(--t2);line-height:1.75}
+.cb p{margin-bottom:8%}.cb p:last-child{margin-bottom:0}
+.tr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5%}
+.tg{font-size:clamp(9px,0.85vw,11px);padding:2px 8px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--bdr)}
+.ew{flex:1;overflow:hidden}
+.et{width:100%;border-collapse:collapse}
+.et th{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);text-align:left;padding:2.4%;border-bottom:1px solid var(--bdr);font-weight:400}
+.et td{font-size:clamp(10px,1.05vw,13px);color:var(--t2);padding:2.4%;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.6}
+.et tr:last-child td{border-bottom:none}
+.et td:first-child{color:var(--t1);font-weight:500}
+.ml{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0;margin:3% 0 4%}
+.mn{background:var(--card);border:1px solid var(--bdr);border-radius:3px;padding:2% 3%;font-size:clamp(10px,1.1vw,13px);color:var(--t1);white-space:nowrap}
+.ma{color:var(--gold);font-size:clamp(12px,1.4vw,16px);padding:0 1%}
+.concl{justify-content:center;background:radial-gradient(ellipse 65% 55% at 30% 50%,#0f1f3d,var(--bg) 70%)}
+.cq{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.8vw,22px);font-weight:400;line-height:1.9;color:var(--t1);max-width:75%;margin:0 auto 5%;text-align:center}
+.cq em{color:var(--gold);font-style:normal}
+.ctags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xtag{font-size:clamp(9px,1vw,12px);padding:5px 16px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr);color:var(--t2)}
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="hint">← → 或点击按钮翻页</div>
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide cover active">
+  <div class="c-eye">LESSON 18 &nbsp;|&nbsp; CONTEXT ENGINEERING</div>
+  <h1>Context <span>Engineering</span></h1>
+  <p class="c-sub">从 Prompt 工程到上下文工程：在 Agent 时代，<br>"喂给模型什么"比"问什么"更决定结果</p>
+  <div>
+    <span class="ctag">Prompt 进阶</span><span class="ctag">CoT</span><span class="ctag">ToT</span>
+    <span class="ctag">长上下文</span><span class="ctag">压缩与摘要</span><span class="ctag">动态注入</span>
+  </div>
+  <svg class="orb" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="110"/>
+    <circle cx="300" cy="300" r="190"/>
+    <circle cx="300" cy="300" r="265"/>
+    <circle cx="300" cy="300" r="295" stroke-dasharray="4 8"/>
+  </svg>
+  <div class="pn">01 / 10</div>
+</div>
+
+<!-- S02 What is Context Engineering -->
+<div class="slide">
+  <div class="sh"><span class="sn">02</span><h2>从 Prompt 工程到上下文工程</h2><div class="al"></div></div>
+  <p class="si">单次问答里调一个好 Prompt 叫"Prompt 工程"；在 Agent、长会话、复杂工具调用场景下，需要系统性管理"模型每一步看到什么"——这就是 Context Engineering。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">Prompt 工程</div>
+      <div class="ct c1">Static · 静态</div>
+      <div class="cb">
+        <p>关注一次性输入：角色设定、指令、示例、输出格式。</p>
+        <p>对单轮、独立任务最有效，是入门必修。</p>
+      </div>
+      <div class="tr"><span class="tg">单轮</span><span class="tg">模板化</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">上下文工程</div>
+      <div class="ct c2">Dynamic · 动态</div>
+      <div class="cb">
+        <p>系统性管理模型在每一步看到的所有信息：系统提示、对话历史、检索结果、工具输出、记忆、用户画像。</p>
+        <p>面向 Agent 与多轮长任务，是生产级 AI 应用的核心工艺。</p>
+      </div>
+      <div class="tr"><span class="tg">多轮</span><span class="tg">动态</span><span class="tg">系统级</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">本质</div>
+      <div class="ct c3">注意力管理</div>
+      <div class="cb">
+        <p>大模型在有限注意力窗口下完成任务，谁能提供"最相关、最精炼、最及时"的上下文，谁就赢。</p>
+        <p>"垃圾进、垃圾出"在 LLM 时代依然是金科玉律。</p>
+      </div>
+      <div class="tr"><span class="tg">注意力稀缺</span><span class="tg">信息密度</span></div>
+    </div>
+  </div>
+  <div class="pn">02 / 10</div>
+</div>
+
+<!-- S03 Anatomy of Context -->
+<div class="slide">
+  <div class="sh"><span class="sn">03</span><h2>上下文的解剖图</h2><div class="al"></div></div>
+  <p class="si">每次调用大模型时，输入并不只是"用户的一句话"。生产级应用的上下文通常由六大组件拼接而成。</p>
+  <div class="pg">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">①</span><div class="pp">SYSTEM</div><div class="pn2">系统提示</div><div class="pkw">角色设定<br>能力边界<br>语气风格<br>安全约束</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">②</span><div class="pp">USER</div><div class="pn2">用户输入</div><div class="pkw">原始请求<br>意图改写<br>多轮对话<br>用户画像</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">③</span><div class="pp">RAG</div><div class="pn2">检索内容</div><div class="pkw">相关文档<br>知识片段<br>引用来源<br>权重排序</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">④</span><div class="pp">MEMORY</div><div class="pn2">记忆数据</div><div class="pkw">历史摘要<br>关键事实<br>偏好画像<br>跨会话信息</div></div>
+    <div class="pc"><div class="pb b5"></div><span class="pi c5">⑤</span><div class="pp">TOOLS</div><div class="pn2">工具与结果</div><div class="pkw">工具描述<br>调用日志<br>执行结果<br>错误反馈</div></div>
+  </div>
+  <div class="pn">03 / 10</div>
+</div>
+
+<!-- S04 Reasoning Patterns -->
+<div class="slide">
+  <div class="sh"><span class="sn">04</span><h2>推理模式：CoT、SC、ToT、GoT</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:14%">模式</th>
+          <th style="width:18%">核心思想</th>
+          <th style="width:24%">实现方式</th>
+          <th style="width:22%">优势</th>
+          <th style="width:22%">代价</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>CoT</td><td>逐步思考</td><td>"Let's think step by step"</td><td>显著提升复杂推理</td><td>Token 消耗增加</td></tr>
+        <tr><td>Few-shot CoT</td><td>给出示例推理</td><td>提供 2—5 个示范完整推理</td><td>稳定性更高</td><td>需要构造高质量示例</td></tr>
+        <tr><td>Self-Consistency</td><td>多路采样投票</td><td>采样 N 条推理路径，多数表决</td><td>显著提高数学/代码精度</td><td>成本 N 倍</td></tr>
+        <tr><td>ToT（思维树）</td><td>探索 + 回溯</td><td>把推理建模为树搜索</td><td>解决多步骤组合问题</td><td>实现复杂、调用多</td></tr>
+        <tr><td>GoT（思维图）</td><td>非线性推理</td><td>把思维建模为有向图</td><td>支持思路合并与回溯</td><td>需要专用框架</td></tr>
+        <tr><td>推理模型</td><td>训练时学会思考</td><td>o1 / R1 等强化学习推理</td><td>原生强推理、零提示</td><td>延迟与成本增加</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">04 / 10</div>
+</div>
+
+<!-- S05 Long Context -->
+<div class="slide">
+  <div class="sh"><span class="sn">05</span><h2>长上下文的机会与陷阱</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c1">机会</div>
+      <div class="th">从 4K 到 1M+ Token 的跃迁</div>
+      <ul class="tp">
+        <li>Gemini、Claude、Qwen 等已支持百万级上下文</li>
+        <li>整本书、整个代码库、长会议纪要可以一次性读入</li>
+        <li>大幅简化 RAG 工程：很多场景"塞进去"就够了</li>
+        <li>多模态长上下文支持视频、音频混合输入</li>
+        <li>催生新型应用：合同审阅、跨文档分析、剧本理解</li>
+      </ul>
+      <div class="ts">长上下文 = 新形态的"大脑"</div>
+    </div>
+    <div class="tc">
+      <div class="ty c5">陷阱</div>
+      <div class="th">长不等于好</div>
+      <ul class="tp">
+        <li>Lost in the Middle：信息在中间位置易被忽略</li>
+        <li>注意力稀释：无关内容会"拉走"模型注意力</li>
+        <li>成本与延迟随长度近似线性增长</li>
+        <li>长文本评测不等于长任务推理能力</li>
+        <li>幻觉风险增加：模型更可能"自圆其说"地编造</li>
+      </ul>
+      <div class="ts">长上下文不能替代检索与精炼，只是工具箱里的新选择</div>
+    </div>
+  </div>
+  <div class="pn">05 / 10</div>
+</div>
+
+<!-- S06 Context Compression -->
+<div class="slide">
+  <div class="sh"><span class="sn">06</span><h2>上下文压缩与摘要策略</h2><div class="al"></div></div>
+  <p class="si">"装得下"不等于"装得好"。多轮 Agent 必须主动管理上下文规模，否则在第十轮时就会触顶。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">策略 1</div>
+      <div class="ct c1">滑动窗口</div>
+      <div class="cb">
+        <p>只保留最近 N 轮对话或最近 K Token 的内容，旧内容丢弃。</p>
+        <p>简单高效，但易丢失关键早期信息（如目标设定）。</p>
+      </div>
+      <div class="tr"><span class="tg">Sliding Window</span><span class="tg">FIFO</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">策略 2</div>
+      <div class="ct c2">摘要总结</div>
+      <div class="cb">
+        <p>定期把历史对话压缩为高密度摘要，保留关键信息和决策。</p>
+        <p>组合策略：摘要 + 最近原文窗口，兼顾长期与短期记忆。</p>
+      </div>
+      <div class="tr"><span class="tg">Rolling Summary</span><span class="tg">Hybrid</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">策略 3</div>
+      <div class="ct c3">向量召回</div>
+      <div class="cb">
+        <p>把历史片段写入向量库，按需检索相关历史而非全量读入。</p>
+        <p>等同于把"短期记忆"延伸为"按需访问的长期记忆"。</p>
+      </div>
+      <div class="tr"><span class="tg">Vector Memory</span><span class="tg">检索式记忆</span></div>
+    </div>
+  </div>
+  <div class="pn">06 / 10</div>
+</div>
+
+<!-- S07 Dynamic Injection -->
+<div class="slide">
+  <div class="sh"><span class="sn">07</span><h2>动态上下文注入：让上下文"活起来"</h2><div class="al"></div></div>
+  <p class="si">优秀的上下文工程不是写死一个长 Prompt，而是根据当前任务、用户、状态动态拼装最相关的上下文。</p>
+  <div class="ml">
+    <span class="mn">用户输入</span><span class="ma">→</span>
+    <span class="mn">意图识别</span><span class="ma">→</span>
+    <span class="mn">检索召回</span><span class="ma">→</span>
+    <span class="mn">记忆读取</span><span class="ma">→</span>
+    <span class="mn">工具选择</span><span class="ma">→</span>
+    <span class="mn">上下文拼装</span><span class="ma">→</span>
+    <span class="mn">模型推理</span>
+  </div>
+  <div class="cg3" style="margin-top:3%">
+    <div class="cc">
+      <div class="cl">关键 1</div>
+      <div class="ct c1">分层模板</div>
+      <div class="cb">
+        <p>系统层 + 任务层 + 用户层 + 临时层四层模板，按需组合。</p>
+        <p>便于灰度发布、AB 实验和回滚。</p>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cl">关键 2</div>
+      <div class="ct c2">动态裁剪</div>
+      <div class="cb">
+        <p>按任务相关性筛选检索结果，按重要性截断历史，保证 Token 预算。</p>
+        <p>保留"必备信息"，压缩"冗余信息"。</p>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cl">关键 3</div>
+      <div class="ct c3">结构化标注</div>
+      <div class="cb">
+        <p>用 XML / JSON 结构标注上下文块，让模型清楚"这是什么"。</p>
+        <p>显著提升模型理解力与可控性。</p>
+      </div>
+    </div>
+  </div>
+  <div class="pn">07 / 10</div>
+</div>
+
+<!-- S08 Output Engineering -->
+<div class="slide">
+  <div class="sh"><span class="sn">08</span><h2>输出侧工程：让模型说"程序能用的话"</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c4">结构化输出</div>
+      <div class="th">从自然语言到机器可读</div>
+      <ul class="tp">
+        <li>JSON Mode、Structured Outputs：强制输出符合 schema 的 JSON</li>
+        <li>Function Calling：把"输出"建模为"调用某个函数"</li>
+        <li>Constrained Decoding：在解码层限制语法（如正则、CFG）</li>
+        <li>大幅减少解析失败、字段缺失、格式飘逸等问题</li>
+        <li>是 Agent 系统稳定性的关键基础设施</li>
+      </ul>
+      <div class="ts">"让模型输出能直接接入代码"——而不是事后正则修补</div>
+    </div>
+    <div class="tc">
+      <div class="ty c2">Self-Consistency 与多采样</div>
+      <div class="th">用统计方法提质</div>
+      <ul class="tp">
+        <li>对同一问题多次采样（temperature&gt;0），投票选出最稳定答案</li>
+        <li>对每个候选打分（rule / LLM-as-judge），选最优答案</li>
+        <li>组合多模型互验：A 生成、B 校验、C 仲裁</li>
+        <li>对高风险任务（合规、医疗、金融）尤其有效</li>
+        <li>典型框架：Best-of-N、LLM-as-Judge、RAG-Fusion</li>
+      </ul>
+      <div class="ts">质量是生成 + 评估两个步骤共同的产物</div>
+    </div>
+  </div>
+  <div class="pn">08 / 10</div>
+</div>
+
+<!-- S09 Evaluation -->
+<div class="slide">
+  <div class="sh"><span class="sn">09</span><h2>评测：上下文工程的反馈回路</h2><div class="al"></div></div>
+  <p class="si">没有评测的上下文工程是盲飞。建立可重复、可量化、可回归的评测体系，比设计 Prompt 本身更重要。</p>
+  <div class="pg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">①</span><div class="pp">维度</div><div class="pn2">事实正确性</div><div class="pkw">对照标准答案<br>引用来源核查<br>领域专家复核<br>Faithfulness</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">②</span><div class="pp">维度</div><div class="pn2">指令遵循</div><div class="pkw">格式合规率<br>字段完整率<br>规则违反率<br>Conform-to-spec</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">③</span><div class="pp">维度</div><div class="pn2">用户体验</div><div class="pkw">采纳率<br>满意度<br>修改频次<br>NPS</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">④</span><div class="pp">维度</div><div class="pn2">效率与成本</div><div class="pkw">延迟<br>Token 消耗<br>命中缓存率<br>单价/任务</div></div>
+  </div>
+  <div class="pn">09 / 10</div>
+</div>
+
+<!-- S10 CONCLUSION -->
+<div class="slide concl">
+  <div class="sh" style="justify-content:center;margin-bottom:4%"><span class="sn">10</span><h2>总结</h2><div class="al" style="flex:none;width:60px"></div></div>
+  <p class="cq">在 Agent 时代，<em>"上下文就是程序"</em>。系统提示、对话历史、检索内容、工具结果、记忆与用户画像——它们共同构成模型每一次推理的"操作系统"。掌握上下文的<em>组装、压缩、注入、约束、评测</em>全链路，就是掌握把大模型从"玩具"做到"产品"的关键工艺。</p>
+  <div class="ctags">
+    <span class="xtag">Prompt → Context Engineering</span>
+    <span class="xtag">六大上下文组件</span>
+    <span class="xtag">CoT · SC · ToT</span>
+    <span class="xtag">长上下文 + 压缩</span>
+    <span class="xtag">结构化输出</span>
+    <span class="xtag">评测驱动</span>
+  </div>
+  <div class="pn">10 / 10</div>
+</div>
+
+</div>
+
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 10</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 10;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

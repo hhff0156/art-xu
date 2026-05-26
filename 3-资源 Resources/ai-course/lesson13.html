@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>向量数据库与 Embedding</title>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#e8b84b;--blue:#4a9eff;--teal:#2dd4bf;--purple:#a78bfa;--coral:#f97066;
+  --bg:#0a0e1a;--card:#111827;
+  --t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;
+  --bdr:rgba(255,255,255,0.08);--bdg:rgba(232,184,75,0.25);
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+#deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5% 7%;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 12.5%,rgba(255,255,255,0.008) 12.5%,rgba(255,255,255,0.008) calc(12.5% + 1px));pointer-events:none}
+#ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(10,14,26,0.92);border:1px solid var(--bdr);border-radius:40px;padding:10px 22px;z-index:9999;backdrop-filter:blur(10px)}
+#ctrl button{background:none;border:1px solid var(--bdr);color:var(--t2);font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:all .15s}
+#ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .3s;z-index:9999}
+.sh{display:flex;align-items:center;gap:3%;margin-bottom:4%;flex-shrink:0}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(16px,2.4vw,30px);font-weight:600;color:var(--t1);white-space:nowrap}
+.al{flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+.pn{position:absolute;bottom:3%;right:7%;font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3)}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t3);margin-bottom:4%;line-height:1.6;flex-shrink:0}
+.c1{color:var(--blue)}.c2{color:var(--purple)}.c3{color:var(--teal)}.c4{color:var(--gold)}.c5{color:var(--coral)}
+.b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}.b4{background:var(--gold)}.b5{background:var(--coral)}
+.cover{justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 75% 55% at 82% 50%,#1a2a4a,var(--bg) 70%)}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:4px;color:var(--gold);margin-bottom:2%}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:2%}
+.cover h1 span{color:var(--gold)}
+.c-sub{font-size:clamp(12px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:5%;max-width:48%;line-height:1.75}
+.ctag{display:inline-block;border:1px solid var(--bdg);color:var(--gold);font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-right:8px;margin-bottom:8px}
+.orb{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:50%;opacity:.1}
+.orb circle{fill:none;stroke:var(--blue);stroke-width:1}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;flex:1}
+.pc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5% 4%;position:relative}
+.pb{position:absolute;top:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0}
+.pi{font-size:clamp(18px,2vw,26px);margin-bottom:8%;display:block}
+.pp{font-size:clamp(9px,0.85vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.pn2{font-family:'Noto Serif SC',serif;font-size:clamp(11px,1.2vw,15px);font-weight:600;color:var(--t1);margin-bottom:10%;line-height:1.4}
+.pkw{font-size:clamp(9px,0.95vw,12px);color:var(--t3);line-height:2.1}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%;display:flex;flex-direction:column}
+.ty{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-2px;margin-bottom:2%}
+.th{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:4%;line-height:1.4}
+.tp{list-style:none}
+.tp li{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3% 0 3% 6%;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tp li:last-child{border-bottom:none}
+.tp li::before{content:'';position:absolute;left:0;top:1em;width:5px;height:1px;background:var(--t3)}
+.ts{margin-top:auto;padding-top:4%;font-size:clamp(9px,0.9vw,11px);color:var(--gold);font-style:italic;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06)}
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;flex:1}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%}
+.cl{font-size:clamp(8px,0.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.ct{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.35vw,16px);font-weight:600;margin-bottom:5%;line-height:1.4}
+.cb{font-size:clamp(10px,1.1vw,13px);color:var(--t2);line-height:1.75}
+.cb p{margin-bottom:8%}.cb p:last-child{margin-bottom:0}
+.tr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5%}
+.tg{font-size:clamp(9px,0.85vw,11px);padding:2px 8px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--bdr)}
+.ew{flex:1;overflow:hidden}
+.et{width:100%;border-collapse:collapse}
+.et th{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);text-align:left;padding:2.4%;border-bottom:1px solid var(--bdr);font-weight:400}
+.et td{font-size:clamp(10px,1.05vw,13px);color:var(--t2);padding:2.4%;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.6}
+.et tr:last-child td{border-bottom:none}
+.et td:first-child{color:var(--t1);font-weight:500}
+.ml{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0;margin:3% 0 4%}
+.mn{background:var(--card);border:1px solid var(--bdr);border-radius:3px;padding:2% 3%;font-size:clamp(10px,1.1vw,13px);color:var(--t1);white-space:nowrap}
+.ma{color:var(--gold);font-size:clamp(12px,1.4vw,16px);padding:0 1%}
+.ig{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;margin-top:3%}
+.ic{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:4%}
+.il{font-size:clamp(8px,0.8vw,10px);letter-spacing:2px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.it{font-size:clamp(10px,1.05vw,12px);color:var(--t2);line-height:1.7}
+.concl{justify-content:center;background:radial-gradient(ellipse 65% 55% at 30% 50%,#0f1f3d,var(--bg) 70%)}
+.cq{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.8vw,22px);font-weight:400;line-height:1.9;color:var(--t1);max-width:75%;margin:0 auto 5%;text-align:center}
+.cq em{color:var(--gold);font-style:normal}
+.ctags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xtag{font-size:clamp(9px,1vw,12px);padding:5px 16px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr);color:var(--t2)}
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<div id="hint">← → 或点击按钮翻页</div>
+
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide cover active">
+  <div class="c-eye">LESSON 13 &nbsp;|&nbsp; VECTOR DB & EMBEDDING</div>
+  <h1>向量数据库 <span>与 Embedding</span></h1>
+  <p class="c-sub">从"关键词匹配"到"语义理解"：语义检索是 RAG、记忆系统、<br>个性化推荐与 AI 知识库的共同地基</p>
+  <div>
+    <span class="ctag">Embedding</span><span class="ctag">语义向量</span><span class="ctag">ANN</span>
+    <span class="ctag">HNSW</span><span class="ctag">Hybrid Search</span><span class="ctag">Re-rank</span>
+  </div>
+  <svg class="orb" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="110"/>
+    <circle cx="300" cy="300" r="190"/>
+    <circle cx="300" cy="300" r="265"/>
+    <circle cx="300" cy="300" r="295" stroke-dasharray="4 8"/>
+  </svg>
+  <div class="pn">01 / 10</div>
+</div>
+
+<!-- S02 What is Embedding -->
+<div class="slide">
+  <div class="sh"><span class="sn">02</span><h2>什么是 Embedding（向量嵌入）</h2><div class="al"></div></div>
+  <p class="si">Embedding 是把文字、图像、音频映射到高维实数空间的一组向量。语义相近的内容在空间中"距离更近"，从而实现"按意义检索"。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">本质</div>
+      <div class="ct c1">语义坐标</div>
+      <div class="cb">
+        <p>将一段文本编码为 768 / 1024 / 1536 维的浮点数向量。</p>
+        <p>每一维并非可直接解读的特征，而是模型在训练中自动学到的语义维度。</p>
+      </div>
+      <div class="tr"><span class="tg">高维向量</span><span class="tg">语义空间</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">关键特性</div>
+      <div class="ct c2">距离即相似度</div>
+      <div class="cb">
+        <p>"国王 - 男人 + 女人 ≈ 王后"——经典的向量算术体现了语义的几何性。</p>
+        <p>用余弦相似度或欧氏距离衡量两段内容的"语义距离"。</p>
+      </div>
+      <div class="tr"><span class="tg">余弦相似度</span><span class="tg">几何运算</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">价值</div>
+      <div class="ct c3">突破关键词限制</div>
+      <div class="cb">
+        <p>同义不同词、跨语言、跨模态的内容都可映射到同一空间进行匹配。</p>
+        <p>解决传统全文检索"必须命中关键词"的天然短板。</p>
+      </div>
+      <div class="tr"><span class="tg">同义检索</span><span class="tg">跨语言</span><span class="tg">跨模态</span></div>
+    </div>
+  </div>
+  <div class="pn">02 / 10</div>
+</div>
+
+<!-- S03 Embedding Models -->
+<div class="slide">
+  <div class="sh"><span class="sn">03</span><h2>主流 Embedding 模型选型</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:18%">模型</th>
+          <th style="width:13%">维度</th>
+          <th style="width:13%">最大长度</th>
+          <th style="width:18%">代表方</th>
+          <th style="width:38%">特点与适用场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>text-embedding-3-large</td><td>3072</td><td>8K</td><td>OpenAI</td><td>检索精度高，多语言强；可裁剪维度，性价比高</td></tr>
+        <tr><td>text-embedding-3-small</td><td>1536</td><td>8K</td><td>OpenAI</td><td>性价比之选，企业 RAG 常用</td></tr>
+        <tr><td>Voyage-3-large</td><td>1024</td><td>32K</td><td>Voyage AI</td><td>面向 RAG 优化，长文本检索表现强</td></tr>
+        <tr><td>BGE-M3</td><td>1024</td><td>8K</td><td>北京智源</td><td>开源、多语言、稠密+稀疏+多向量混合检索</td></tr>
+        <tr><td>Cohere Embed v3</td><td>1024</td><td>512</td><td>Cohere</td><td>多语言强、按相关性预排序</td></tr>
+        <tr><td>M3E / GTE / Jina</td><td>768—1024</td><td>8K</td><td>开源社区</td><td>免费私有部署，中小企业知识库首选</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">03 / 10</div>
+</div>
+
+<!-- S04 Vector DB -->
+<div class="slide">
+  <div class="sh"><span class="sn">04</span><h2>向量数据库选型对比</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:14%">产品</th>
+          <th style="width:14%">类型</th>
+          <th style="width:14%">部署方式</th>
+          <th style="width:24%">优势</th>
+          <th style="width:34%">适用场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Pinecone</td><td>SaaS 专用</td><td>全托管</td><td>开箱即用、运维零负担</td><td>快速验证、成熟 SaaS 团队</td></tr>
+        <tr><td>Milvus / Zilliz</td><td>开源专用</td><td>自建 / 云</td><td>性能强、亿级向量稳定支撑</td><td>大规模生产、AI 中台</td></tr>
+        <tr><td>Weaviate</td><td>开源专用</td><td>自建 / 云</td><td>原生支持 Hybrid Search 与对象存储</td><td>语义+元数据联合检索</td></tr>
+        <tr><td>Qdrant</td><td>开源专用</td><td>自建 / 云</td><td>Rust 实现、轻量高性能</td><td>边缘部署、轻量级 RAG</td></tr>
+        <tr><td>Chroma</td><td>开源轻量</td><td>嵌入式</td><td>极简 API、本地一键启动</td><td>原型开发、个人知识库</td></tr>
+        <tr><td>pgvector</td><td>PG 扩展</td><td>插件</td><td>与现有 SQL 数据共存、事务一致</td><td>已有 PG 业务的小规模需求</td></tr>
+        <tr><td>Elasticsearch / OpenSearch</td><td>搜索引擎扩展</td><td>自建 / 云</td><td>BM25 + 向量混合，生态成熟</td><td>已有搜索栈的企业升级</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">04 / 10</div>
+</div>
+
+<!-- S05 ANN Algorithms -->
+<div class="slide">
+  <div class="sh"><span class="sn">05</span><h2>核心算法 · ANN 近似最近邻</h2><div class="al"></div></div>
+  <p class="si">向量数据库的核心是 ANN（Approximate Nearest Neighbor）算法——用"少量精度"换"几个数量级的速度"，让亿级向量秒级可查。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">主流</div>
+      <div class="ct c1">HNSW</div>
+      <div class="cb">
+        <p>基于多层小世界图构建，查询从顶层粗筛到底层精排。</p>
+        <p>查询速度快、召回率高，是当前最广泛使用的向量索引。</p>
+      </div>
+      <div class="tr"><span class="tg">分层图</span><span class="tg">高召回</span><span class="tg">主流</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">大规模</div>
+      <div class="ct c2">IVF + PQ</div>
+      <div class="cb">
+        <p>倒排文件 + 乘积量化：先用聚类划分子空间，再压缩存储向量。</p>
+        <p>显著降低内存占用，适合十亿级向量场景，但精度略降。</p>
+      </div>
+      <div class="tr"><span class="tg">压缩</span><span class="tg">超大规模</span><span class="tg">省内存</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">轻量</div>
+      <div class="ct c3">Flat / Brute-force</div>
+      <div class="cb">
+        <p>暴力比对所有向量，精度 100% 但只适合小规模数据集。</p>
+        <p>常用于离线评测、基线对比，或十万级以下的小型应用。</p>
+      </div>
+      <div class="tr"><span class="tg">精确</span><span class="tg">小数据</span><span class="tg">基线</span></div>
+    </div>
+  </div>
+  <div class="pn">05 / 10</div>
+</div>
+
+<!-- S06 Retrieval Pipeline -->
+<div class="slide">
+  <div class="sh"><span class="sn">06</span><h2>语义检索完整流程</h2><div class="al"></div></div>
+  <p class="si">从原始文档到精准检索，需要经历切分、嵌入、入库、查询、重排、融合等多道工序。每一步的质量都会影响最终效果。</p>
+  <div class="ml">
+    <span class="mn">原始文档</span><span class="ma">→</span>
+    <span class="mn">切片 Chunking</span><span class="ma">→</span>
+    <span class="mn">向量化 Embedding</span><span class="ma">→</span>
+    <span class="mn">入库 Indexing</span><span class="ma">→</span>
+    <span class="mn">查询向量化</span><span class="ma">→</span>
+    <span class="mn">ANN 检索</span><span class="ma">→</span>
+    <span class="mn">重排 Re-rank</span><span class="ma">→</span>
+    <span class="mn">注入 Prompt</span>
+  </div>
+  <div class="ig">
+    <div class="ic"><div class="il">关键 1</div><div class="it">切片策略影响召回上限：按语义切、保留上下文、控制 chunk 大小（300—800 tokens）</div></div>
+    <div class="ic"><div class="il">关键 2</div><div class="it">同时存储原文与元数据（标题、时间、作者），便于后续过滤与展示引用来源</div></div>
+    <div class="ic"><div class="il">关键 3</div><div class="it">查询改写（HyDE、Query Expansion）显著提升模糊问题的命中率</div></div>
+    <div class="ic"><div class="il">关键 4</div><div class="it">Top-K 召回后用 Cross-Encoder 重排，是提升精度的关键一招</div></div>
+    <div class="ic"><div class="il">关键 5</div><div class="it">向量 + BM25 混合检索（Hybrid Search）兼顾语义与关键词命中</div></div>
+  </div>
+  <div class="pn">06 / 10</div>
+</div>
+
+<!-- S07 Chunking strategies -->
+<div class="slide">
+  <div class="sh"><span class="sn">07</span><h2>切片策略：决定 RAG 上限的隐形冠军</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c3">基础</div>
+      <div class="th">固定长度切片</div>
+      <ul class="tp">
+        <li>按字符数或 Token 数（如 512）固定切分，最简单也最粗暴</li>
+        <li>常配合 overlap（10—20%）减少边界信息丢失</li>
+        <li>优势：实现简单、性能高、对各类文档通用</li>
+        <li>劣势：可能切断完整语义单元，降低召回质量</li>
+        <li>适合 FAQ、日志、结构相对一致的文档</li>
+      </ul>
+      <div class="ts">关键词：Fixed-size · Overlap · 通用基线</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">进阶</div>
+      <div class="th">语义/结构感知切片</div>
+      <ul class="tp">
+        <li>按段落、章节、标题层级切分，保留文档结构与上下文</li>
+        <li>语义切片：用 Embedding 相似度判断切分点</li>
+        <li>父子切片：小块用于检索，大块用于回答</li>
+        <li>层级切片：先按目录树拆分，再做摘要索引</li>
+        <li>显著提升复杂长文档（合同、年报、技术手册）的命中质量</li>
+      </ul>
+      <div class="ts">关键词：Semantic · Parent-Child · Hierarchical · 高质量长文档</div>
+    </div>
+  </div>
+  <div class="pn">07 / 10</div>
+</div>
+
+<!-- S08 Hybrid + Rerank -->
+<div class="slide">
+  <div class="sh"><span class="sn">08</span><h2>混合检索与重排策略</h2><div class="al"></div></div>
+  <p class="si">单一向量检索并非万能。"向量召回 + 关键词召回 + 重排"已成为生产级 RAG 的标准三段式。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">召回层</div>
+      <div class="ct c1">混合检索 Hybrid</div>
+      <div class="cb">
+        <p>同时使用稠密向量检索（语义）和稀疏检索（BM25 / SPLADE / 关键词）。</p>
+        <p>用 RRF（Reciprocal Rank Fusion）融合两路结果，兼顾"理解意图"与"精准命中术语"。</p>
+      </div>
+      <div class="tr"><span class="tg">稠密+稀疏</span><span class="tg">RRF</span><span class="tg">BM25</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">精排层</div>
+      <div class="ct c2">Cross-Encoder Rerank</div>
+      <div class="cb">
+        <p>对召回的 Top-K 结果用专用重排模型逐一评分，得到精排顺序。</p>
+        <p>典型模型：bge-reranker、Cohere Rerank、Voyage Rerank。</p>
+      </div>
+      <div class="tr"><span class="tg">Cross-Encoder</span><span class="tg">高精度</span><span class="tg">Top-K</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">优化层</div>
+      <div class="ct c3">查询改写与扩展</div>
+      <div class="cb">
+        <p>让 LLM 改写查询、生成假设答案（HyDE）、生成多版本子查询。</p>
+        <p>有效解决"用户表达模糊"和"专业术语不一致"问题。</p>
+      </div>
+      <div class="tr"><span class="tg">HyDE</span><span class="tg">Multi-Query</span><span class="tg">改写</span></div>
+    </div>
+  </div>
+  <div class="pn">08 / 10</div>
+</div>
+
+<!-- S09 Common Pitfalls -->
+<div class="slide">
+  <div class="sh"><span class="sn">09</span><h2>常见踩坑与最佳实践</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c5">踩坑</div>
+      <div class="th">企业落地中最常见的问题</div>
+      <ul class="tp">
+        <li>切片过小：上下文不全；切片过大：稀释关键信息</li>
+        <li>只做向量检索：专有名词、产品代号、数字命中率低</li>
+        <li>不做重排：相关但不精准的内容混在 Top-K，干扰生成</li>
+        <li>忽略元数据：无法按时间、租户、权限过滤，存在合规风险</li>
+        <li>更新策略缺失：知识更新后向量库未同步，回答"过时"</li>
+      </ul>
+      <div class="ts">许多 RAG 项目失败不在模型，而在数据工程</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">实践</div>
+      <div class="th">生产级 RAG 的关键 checklist</div>
+      <ul class="tp">
+        <li>建立标准化的离线评测集（问题—参考答案—相关片段）</li>
+        <li>分层切片 + 父子检索：召回小块，回答时拼大块</li>
+        <li>多路召回 + RRF + Cross-Encoder 重排，三段缺一不可</li>
+        <li>所有结果带引用来源，便于追溯与人工校验</li>
+        <li>建立增量更新流水线：文档变更触发再切片再嵌入</li>
+      </ul>
+      <div class="ts">RAG 是数据工程 + 检索工程 + 生成工程的合力</div>
+    </div>
+  </div>
+  <div class="pn">09 / 10</div>
+</div>
+
+<!-- S10 CONCLUSION -->
+<div class="slide concl">
+  <div class="sh" style="justify-content:center;margin-bottom:4%"><span class="sn">10</span><h2>总结</h2><div class="al" style="flex:none;width:60px"></div></div>
+  <p class="cq">向量数据库 + Embedding 是 AI 时代的<em>"新一代搜索基础设施"</em>。它把文字、图片、声音都翻译为<em>同一种语言——语义向量</em>，让 AI 能跨模态、跨语言地"按意义找到一切"。掌握切片、嵌入、检索、重排的全链路工程能力，是构建可靠 AI 知识系统的基本功。</p>
+  <div class="ctags">
+    <span class="xtag">Embedding 即语义坐标</span>
+    <span class="xtag">HNSW · IVF · PQ</span>
+    <span class="xtag">Hybrid Search 混合检索</span>
+    <span class="xtag">Cross-Encoder 重排</span>
+    <span class="xtag">数据工程决定上限</span>
+  </div>
+  <div class="pn">10 / 10</div>
+</div>
+
+</div>
+
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 10</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 10;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

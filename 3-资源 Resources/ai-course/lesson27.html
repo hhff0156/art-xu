@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+
+  <title>前后端分离：表现形式、优点、缺点与适用场景</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- Reveal.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+
+  <style>
+    :root {
+      --apple-bg: #f5f5f7;
+      --apple-bg-2: #fbfbfd;
+      --apple-text: #1d1d1f;
+      --apple-secondary: #6e6e73;
+      --apple-tertiary: #86868b;
+      --apple-blue: #0071e3;
+      --apple-blue-soft: #e8f2ff;
+      --apple-green: #34c759;
+      --apple-orange: #ff9500;
+      --apple-red: #ff3b30;
+      --apple-purple: #af52de;
+      --apple-border: rgba(0, 0, 0, 0.08);
+      --apple-card: rgba(255, 255, 255, 0.82);
+      --apple-shadow: 0 24px 70px rgba(0, 0, 0, 0.08);
+      --apple-radius-xl: 42px;
+      --apple-radius-lg: 30px;
+      --apple-radius-md: 22px;
+      --slide-padding: clamp(24px, 5vw, 76px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(0, 113, 227, 0.16), transparent 30%),
+        radial-gradient(circle at 92% 86%, rgba(175, 82, 222, 0.12), transparent 28%),
+        linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 100%);
+      color: var(--apple-text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        "PingFang SC",
+        "Hiragino Sans GB",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+
+    .reveal {
+      color: var(--apple-text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+
+    .reveal .slides {
+      text-align: left;
+    }
+
+    .reveal section {
+      width: 100%;
+      height: 100%;
+      padding: var(--slide-padding);
+    }
+
+    .slide {
+      width: min(1200px, 100%);
+      min-height: min(720px, calc(100vh - 72px));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(22px, 3vw, 42px);
+    }
+
+    .slide.center {
+      align-items: center;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--apple-border);
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--apple-blue);
+      font-size: clamp(13px, 1.2vw, 17px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .reveal h1,
+    .reveal h2,
+    .reveal h3 {
+      margin: 0;
+      color: var(--apple-text);
+      font-weight: 760;
+      text-transform: none;
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+
+    .reveal h1 {
+      max-width: 1100px;
+      font-size: clamp(44px, 7vw, 92px);
+    }
+
+    .reveal h2 {
+      max-width: 1040px;
+      font-size: clamp(34px, 5.2vw, 70px);
+    }
+
+    .reveal h3 {
+      font-size: clamp(21px, 2.1vw, 32px);
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+    }
+
+    .lead {
+      max-width: 950px;
+      margin: 0;
+      color: var(--apple-secondary);
+      font-size: clamp(20px, 2.35vw, 32px);
+      line-height: 1.36;
+      letter-spacing: -0.035em;
+      font-weight: 520;
+    }
+
+    .text {
+      margin: 0;
+      color: var(--apple-secondary);
+      font-size: clamp(16px, 1.55vw, 22px);
+      line-height: 1.52;
+      letter-spacing: -0.02em;
+      font-weight: 460;
+    }
+
+    .small {
+      color: var(--apple-tertiary);
+      font-size: clamp(13px, 1.05vw, 16px);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+
+    .blue {
+      color: var(--apple-blue);
+    }
+
+    .green {
+      color: var(--apple-green);
+    }
+
+    .orange {
+      color: var(--apple-orange);
+    }
+
+    .red {
+      color: var(--apple-red);
+    }
+
+    .glass {
+      padding: clamp(22px, 3vw, 38px);
+      border-radius: var(--apple-radius-xl);
+      border: 1px solid var(--apple-border);
+      background: var(--apple-card);
+      box-shadow: var(--apple-shadow);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+    }
+
+    .card {
+      padding: clamp(20px, 2.4vw, 32px);
+      border-radius: var(--apple-radius-lg);
+      border: 1px solid var(--apple-border);
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.055);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .soft {
+      background: var(--apple-bg-2);
+      box-shadow: none;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: clamp(16px, 2vw, 26px);
+      width: 100%;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .auto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: clamp(14px, 1.8vw, 24px);
+      width: 100%;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      font-size: clamp(13px, 1.1vw, 17px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .tag.green {
+      background: rgba(52, 199, 89, 0.12);
+      color: #248a3d;
+    }
+
+    .tag.orange {
+      background: rgba(255, 149, 0, 0.14);
+      color: #b25f00;
+    }
+
+    .tag.red {
+      background: rgba(255, 59, 48, 0.12);
+      color: #d70015;
+    }
+
+    .tag.purple {
+      background: rgba(175, 82, 222, 0.12);
+      color: #8944ab;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--apple-secondary);
+      font-size: clamp(16px, 1.45vw, 21px);
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--apple-blue);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(20px, 3vw, 44px);
+      align-items: center;
+      width: 100%;
+    }
+
+    .diagram {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .node {
+      padding: clamp(14px, 1.6vw, 22px);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--apple-border);
+      color: var(--apple-text);
+      font-size: clamp(16px, 1.45vw, 21px);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.025em;
+    }
+
+    .arrow {
+      color: var(--apple-blue);
+      text-align: center;
+      font-size: clamp(18px, 2vw, 28px);
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .code {
+      width: 100%;
+      padding: clamp(18px, 2.2vw, 28px);
+      border-radius: 24px;
+      background: #111114;
+      color: #f5f5f7;
+      font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: clamp(13px, 1.18vw, 18px);
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+      overflow-x: auto;
+      white-space: pre;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 28px;
+      border: 1px solid var(--apple-border);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: var(--apple-shadow);
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: clamp(14px, 1.22vw, 18px);
+      letter-spacing: -0.015em;
+    }
+
+    th,
+    td {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--apple-border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    th {
+      color: var(--apple-text);
+      font-weight: 760;
+      background: rgba(245, 245, 247, 0.82);
+    }
+
+    td {
+      color: var(--apple-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-good {
+      color: #248a3d;
+      font-weight: 700;
+    }
+
+    .compare-bad {
+      color: #d70015;
+      font-weight: 700;
+    }
+
+    .number-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .number {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--apple-blue);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .quote {
+      padding: clamp(24px, 3vw, 42px);
+      border-radius: var(--apple-radius-xl);
+      background:
+        linear-gradient(135deg, rgba(0, 113, 227, 0.12), rgba(175, 82, 222, 0.10)),
+        rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--apple-border);
+      box-shadow: var(--apple-shadow);
+    }
+
+    .quote p {
+      margin: 0;
+      color: var(--apple-text);
+      font-size: clamp(25px, 3.8vw, 52px);
+      line-height: 1.16;
+      letter-spacing: -0.055em;
+      font-weight: 760;
+    }
+
+    .footer {
+      color: var(--apple-tertiary);
+      font-size: clamp(12px, 1vw, 15px);
+      letter-spacing: -0.01em;
+    }
+
+    .reveal .controls {
+      color: var(--apple-blue);
+    }
+
+    .reveal .progress {
+      height: 4px;
+      color: var(--apple-blue);
+    }
+
+    .reveal .slide-number {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--apple-border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--apple-secondary);
+      font-size: 12px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    @media (max-width: 980px) {
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .slide {
+        min-height: auto;
+        justify-content: flex-start;
+      }
+
+      .reveal section {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .glass,
+      .card,
+      .quote {
+        border-radius: 24px;
+      }
+
+      .code {
+        font-size: 12px;
+        border-radius: 18px;
+      }
+
+      .number-card {
+        grid-template-columns: 1fr;
+      }
+
+      .number {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal *,
+      .reveal *::before,
+      .reveal *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <!-- 01 -->
+  <section data-session="01-cover">
+    <div class="slide center">
+      <div class="kicker">前端架构 · 后端服务 · 接口协作</div>
+      <h1>前后端分离</h1>
+      <p class="lead">
+        从主要表现形式、优点、缺点、适用场景到最终结论，系统理解现代 Web 项目中的前后端分离。
+      </p>
+      <div class="tag-row" style="justify-content:center;">
+        <span class="tag">职责清晰</span>
+        <span class="tag green">并行开发</span>
+        <span class="tag purple">多端复用</span>
+        <span class="tag orange">工程化协作</span>
+      </div>
+      <p class="footer">Reveal.js HTML · Apple-inspired responsive presentation</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section data-session="02-core-definition">
+    <div class="slide">
+      <div>
+        <div class="kicker">核心概念</div>
+        <h2>前后端分离不只是一种写法</h2>
+      </div>
+
+      <div class="glass">
+        <p class="lead">
+          它可以体现在 <span class="blue">代码结构</span>、<span class="blue">接口通信</span>、<span class="blue">部署方式</span> 和 <span class="blue">团队协作</span> 等多个层面。
+        </p>
+      </div>
+
+      <div class="auto-grid">
+        <div class="card">
+          <div class="icon">1</div>
+          <h3>代码分离</h3>
+          <p class="text">前端项目和后端项目独立开发、独立调试。</p>
+        </div>
+        <div class="card">
+          <div class="icon">2</div>
+          <h3>接口协作</h3>
+          <p class="text">双方通过 RESTful API、GraphQL、WebSocket 等方式通信。</p>
+        </div>
+        <div class="card">
+          <div class="icon">3</div>
+          <h3>部署解耦</h3>
+          <p class="text">前端静态资源和后端服务可以分别部署与扩容。</p>
+        </div>
+        <div class="card">
+          <div class="icon">4</div>
+          <h3>团队协作</h3>
+          <p class="text">前后端围绕接口文档并行推进开发。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section data-session="03-rendering-and-api">
+    <div class="slide">
+      <div>
+        <div class="kicker">一、主要表现形式 01</div>
+        <h2>前端负责页面渲染，后端提供接口</h2>
+      </div>
+
+      <div class="split">
+        <div class="glass">
+          <h3>典型模式</h3>
+          <p class="text">
+            前端专注页面、交互、路由和状态；后端专注业务逻辑、权限、数据和接口。
+          </p>
+          <div class="tag-row">
+            <span class="tag">Vue</span>
+            <span class="tag">React</span>
+            <span class="tag">Angular</span>
+            <span class="tag">Svelte</span>
+            <span class="tag">小程序框架</span>
+          </div>
+        </div>
+
+        <div class="diagram">
+          <div class="node">浏览器 / App / 小程序</div>
+          <div class="arrow">↓</div>
+          <div class="node">调用 HTTP API</div>
+          <div class="arrow">↓</div>
+          <div class="node">后端服务</div>
+          <div class="arrow">↓</div>
+          <div class="node">数据库 / 缓存 / 消息队列</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section data-session="04-tech-stack">
+    <div class="slide">
+      <div>
+        <div class="kicker">技术栈</div>
+        <h2>前端与后端各自选择合适技术</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="icon">UI</div>
+          <h3>前端常用技术</h3>
+          <ul class="list">
+            <li>Vue / React / Angular / Svelte</li>
+            <li>Vite / Webpack</li>
+            <li>路由管理、状态管理、组件库</li>
+            <li>小程序、H5、移动端框架</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon">API</div>
+          <h3>后端常用技术</h3>
+          <ul class="list">
+            <li>Java Spring Boot / Spring Cloud</li>
+            <li>Node.js / Python Django / FastAPI</li>
+            <li>Go / PHP Laravel / .NET</li>
+            <li>数据库、缓存、消息队列、权限系统</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass">
+        <p class="lead">
+          前端不直接操作数据库，而是通过接口向后端请求数据。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section data-session="05-api-types">
+    <div class="slide">
+      <div>
+        <div class="kicker">接口通信</div>
+        <h2>前后端通过接口完成协作</h2>
+      </div>
+
+      <div class="auto-grid">
+        <div class="card">
+          <div class="icon">R</div>
+          <h3>RESTful API</h3>
+          <p class="text">最常见的 HTTP 接口风格，适合大多数业务系统。</p>
+        </div>
+        <div class="card">
+          <div class="icon">G</div>
+          <h3>GraphQL</h3>
+          <p class="text">客户端可以按需声明需要的数据结构。</p>
+        </div>
+        <div class="card">
+          <div class="icon">W</div>
+          <h3>WebSocket</h3>
+          <p class="text">适合实时通信，例如聊天、通知、行情推送。</p>
+        </div>
+        <div class="card">
+          <div class="icon">g</div>
+          <h3>gRPC</h3>
+          <p class="text">更多用于服务间通信，强调高性能和强类型契约。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section data-session="06-independent-projects">
+    <div class="slide">
+      <div>
+        <div class="kicker">一、主要表现形式 02</div>
+        <h2>前端项目和后端项目独立开发</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>项目类型</th>
+              <th>主要职责</th>
+              <th>常见技术</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>前端项目</td>
+              <td>页面展示、路由、状态管理、交互逻辑</td>
+              <td>Vue、React、Vite、Webpack</td>
+            </tr>
+            <tr>
+              <td>后端项目</td>
+              <td>接口、业务逻辑、权限、数据库操作</td>
+              <td>Spring Boot、Node.js、Go、Python</td>
+            </tr>
+            <tr>
+              <td>接口文档</td>
+              <td>约定数据格式和调用方式</td>
+              <td>Swagger、Apifox、Postman</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lead">
+        前后端可以分别启动、分别调试、分别部署。
+      </p>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section data-session="07-interface-contract">
+    <div class="slide">
+      <div>
+        <div class="kicker">一、主要表现形式 03</div>
+        <h2>通过统一接口规范协作</h2>
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="lead">
+            前后端分离的核心不是"用了 Vue 就算分离"，而是通过接口契约协作。
+          </p>
+          <ul class="list">
+            <li>请求地址</li>
+            <li>请求方式：GET、POST、PUT、DELETE</li>
+            <li>请求参数</li>
+            <li>响应数据格式</li>
+            <li>错误码、权限 Token、分页格式、文件上传格式</li>
+          </ul>
+        </div>
+
+        <pre class="code">{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "admin"
+  }
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section data-session="08-api-examples">
+    <div class="slide">
+      <div>
+        <div class="kicker">接口示例</div>
+        <h2>文档越清楚，协作越顺滑</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>常见接口</h3>
+          <pre class="code">GET /api/users?page=1&pageSize=10
+
+POST /api/login
+
+DELETE /api/articles/1001</pre>
+        </div>
+
+        <div class="quote">
+          <p>
+            文档清楚，效率起飞；文档混乱，锅也会飞得很快。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section data-session="09-independent-deployment">
+    <div class="slide">
+      <div>
+        <div class="kicker">一、主要表现形式 04</div>
+        <h2>前端和后端可以独立部署</h2>
+      </div>
+
+      <div class="diagram">
+        <div class="node">用户浏览器</div>
+        <div class="arrow">↓</div>
+        <div class="node">Nginx / CDN</div>
+        <div class="arrow">↓</div>
+        <div class="node">前端静态资源：HTML、CSS、JS、图片</div>
+        <div class="arrow">↓ 调用 API</div>
+        <div class="node">后端服务</div>
+        <div class="arrow">↓</div>
+        <div class="node">数据库</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section data-session="10-deployment-targets">
+    <div class="slide">
+      <div>
+        <div class="kicker">部署形态</div>
+        <h2>前端是静态资源，后端是独立服务</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>前端构建产物</h3>
+          <pre class="code">dist/
+  index.html
+  assets/
+    app.js
+    app.css</pre>
+          <div class="tag-row">
+            <span class="tag">Nginx</span>
+            <span class="tag">CDN</span>
+            <span class="tag">对象存储</span>
+            <span class="tag">Vercel / Netlify</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>后端部署产物</h3>
+          <pre class="code">app.jar
+
+server.js
+
+main.go</pre>
+          <div class="tag-row">
+            <span class="tag green">云服务器</span>
+            <span class="tag green">Docker</span>
+            <span class="tag green">Kubernetes</span>
+            <span class="tag green">Serverless</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section data-session="11-multi-client">
+    <div class="slide">
+      <div>
+        <div class="kicker">一、主要表现形式 05</div>
+        <h2>多端共用同一套后端接口</h2>
+      </div>
+
+      <div class="split">
+        <div class="glass">
+          <p class="lead">
+            同一个后端系统，可以同时支持 PC、H5、App、小程序、第三方平台和 IoT 终端。
+          </p>
+          <div class="tag-row">
+            <span class="tag">PC 管理后台</span>
+            <span class="tag">H5 页面</span>
+            <span class="tag">移动 App</span>
+            <span class="tag">微信小程序</span>
+            <span class="tag">第三方开放平台</span>
+            <span class="tag">IoT 设备终端</span>
+          </div>
+        </div>
+
+        <div class="diagram">
+          <div class="node">PC Web / 移动 App / 小程序 / 第三方系统</div>
+          <div class="arrow">↓</div>
+          <div class="node">统一 API 服务</div>
+          <div class="arrow">↓</div>
+          <div class="node">业务系统 / 数据库</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section data-session="12-benefits-overview">
+    <div class="slide">
+      <div>
+        <div class="kicker">二、前后端分离的优点</div>
+        <h2>优势主要体现在效率、扩展、体验和协作</h2>
+      </div>
+
+      <div class="auto-grid">
+        <div class="card"><div class="icon">⚡</div><h3>开发效率更高</h3><p class="text">职责清晰，减少互相干扰。</p></div>
+        <div class="card"><div class="icon">↔</div><h3>可以并行开发</h3><p class="text">接口确定后，前端可先使用 Mock 数据。</p></div>
+        <div class="card"><div class="icon">✨</div><h3>用户体验更好</h3><p class="text">SPA 局部更新，交互更流畅。</p></div>
+        <div class="card"><div class="icon">📱</div><h3>更适合多端复用</h3><p class="text">一套后端接口支持多个终端。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section data-session="13-clear-responsibilities">
+    <div class="slide">
+      <div>
+        <div class="kicker">优点 01</div>
+        <h2>职责清晰，开发效率更高</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>前端专注</h3>
+          <ul class="list">
+            <li>页面布局、用户交互</li>
+            <li>路由跳转、组件封装</li>
+            <li>状态管理、浏览器兼容</li>
+            <li>性能优化</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>后端专注</h3>
+          <ul class="list">
+            <li>业务逻辑、数据库设计</li>
+            <li>权限控制、接口设计</li>
+            <li>缓存处理、安全控制</li>
+            <li>并发性能</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote">
+        <p>专业的人做专业的事，吵架时也更容易定位责任。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section data-session="14-parallel-development">
+    <div class="slide">
+      <div>
+        <div class="kicker">优点 02</div>
+        <h2>前后端可以并行开发</h2>
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="lead">
+            只要接口文档确定，前端可以先使用 Mock 数据开发页面，后端同时开发真实接口。
+          </p>
+          <ul class="list">
+            <li>适合项目周期紧</li>
+            <li>适合团队成员较多</li>
+            <li>适合页面和接口都复杂</li>
+            <li>适合产品需求频繁迭代</li>
+          </ul>
+        </div>
+
+        <pre class="code">{
+  "code": 200,
+  "data": [
+    {
+      "id": 1,
+      "title": "文章标题"
+    }
+  ]
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section data-session="15-user-experience">
+    <div class="slide">
+      <div>
+        <div class="kicker">优点 03</div>
+        <h2>用户体验更好</h2>
+      </div>
+
+      <div class="glass">
+        <p class="lead">
+          前后端分离常配合 SPA 单页应用使用。首次加载页面后，后续切换通常不需要整页刷新。
+        </p>
+      </div>
+
+      <div class="auto-grid">
+        <div class="card"><h3>局部更新</h3><p class="text">通过接口更新数据，不必刷新整个页面。</p></div>
+        <div class="card"><h3>交互流畅</h3><p class="text">更接近原生 App 的体验。</p></div>
+        <div class="card"><h3>后台系统友好</h3><p class="text">左侧菜单、顶部导航不刷新，只更新内容区。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 -->
+  <section data-session="16-reuse-maintenance-engineering">
+    <div class="slide">
+      <div>
+        <div class="kicker">优点 04-06</div>
+        <h2>多端复用、易维护，也更利于前端工程化</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>多端复用</h3>
+          <p class="text">例如 <strong>POST /api/login</strong> 可被 PC、App、小程序、H5 共用。</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🧩</div>
+          <h3>扩展维护</h3>
+          <p class="text">前端改版不一定影响后端，后端优化不一定影响前端。</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🛠</div>
+          <h3>工程化</h3>
+          <p class="text">组件化、路由、状态管理、TypeScript、测试、CI/CD 更容易落地。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 -->
+  <section data-session="17-microservices">
+    <div class="slide">
+      <div>
+        <div class="kicker">优点 07</div>
+        <h2>更适合微服务和分布式架构</h2>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <h3>后端可以拆分为多个服务</h3>
+          <ul class="list">
+            <li>用户服务</li>
+            <li>订单服务</li>
+            <li>支付服务</li>
+            <li>商品服务</li>
+            <li>权限服务</li>
+          </ul>
+        </div>
+
+        <div class="diagram">
+          <div class="node">前端</div>
+          <div class="arrow">↓</div>
+          <div class="node">API Gateway</div>
+          <div class="arrow">↓</div>
+          <div class="node">多个后端服务</div>
+        </div>
+      </div>
+
+      <p class="lead">
+        这种结构天然适合前后端分离。
+      </p>
+    </div>
+  </section>
+
+  <!-- 18 -->
+  <section data-session="18-disadvantages-overview">
+    <div class="slide">
+      <div>
+        <div class="kicker">三、前后端分离的缺点</div>
+        <h2>它很流行，但不是银弹</h2>
+      </div>
+
+      <div class="quote">
+        <p>
+          对小项目来说，可能有点"杀鸡用 Kubernetes"的味道。
+        </p>
+      </div>
+
+      <div class="auto-grid">
+        <span class="tag red">复杂度增加</span>
+        <span class="tag red">接口联调成本更高</span>
+        <span class="tag red">跨域需要处理</span>
+        <span class="tag red">SEO 可能变差</span>
+        <span class="tag red">首屏可能较慢</span>
+        <span class="tag red">权限安全更复杂</span>
+        <span class="tag red">协作要求更高</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 -->
+  <section data-session="19-complexity">
+    <div class="slide">
+      <div>
+        <div class="kicker">缺点 01</div>
+        <h2>项目复杂度增加</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>传统模式</h3>
+          <pre class="code">后端项目 = 页面 + 业务 + 数据库操作</pre>
+        </div>
+
+        <div class="card">
+          <h3>分离模式</h3>
+          <pre class="code">前端项目
+后端项目
+接口文档
+Mock 服务
+部署配置
+跨域配置
+联调环境</pre>
+        </div>
+      </div>
+
+      <div class="glass">
+        <p class="lead">
+          它会增加学习成本、配置成本、沟通成本和运维成本。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 -->
+  <section data-session="20-integration-cost">
+    <div class="slide">
+      <div>
+        <div class="kicker">缺点 02</div>
+        <h2>接口联调成本更高</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>常见问题</h3>
+          <ul class="list">
+            <li>字段名改了，前端报错</li>
+            <li>数据结构变了，页面渲染失败</li>
+            <li>错误码没约定，前端不知道怎么提示</li>
+            <li>分页格式不统一，每个页面单独适配</li>
+            <li>后端接口没写完，前端只能等或写 Mock</li>
+          </ul>
+        </div>
+
+        <div class="quote">
+          <p>
+            前端：字段不是文档写的。<br>
+            后端：文档忘更新了。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 -->
+  <section data-session="21-cors">
+    <div class="slide">
+      <div>
+        <div class="kicker">缺点 03</div>
+        <h2>跨域问题需要额外处理</h2>
+      </div>
+
+      <div class="split">
+        <div>
+          <pre class="code">前端：http://localhost:5173
+
+后端：http://localhost:8080</pre>
+          <p class="lead">
+            前端和后端分开部署后，经常会出现不同域名、端口或协议，浏览器会触发跨域限制。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>常见解决方式</h3>
+          <ul class="list">
+            <li>后端配置 CORS</li>
+            <li>开发环境使用代理</li>
+            <li>生产环境使用 Nginx 反向代理</li>
+            <li>网关统一转发</li>
+          </ul>
+          <pre class="code">/api → http://localhost:8080</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 -->
+  <section data-session="22-seo-first-screen">
+    <div class="slide">
+      <div>
+        <div class="kicker">缺点 04-05</div>
+        <h2>SEO 和首屏性能需要额外优化</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="icon">🔍</div>
+          <h3>SEO 可能变差</h3>
+          <p class="text">
+            纯 SPA 页面内容多由 JavaScript 动态加载，可能影响搜索引擎抓取。
+          </p>
+          <div class="tag-row">
+            <span class="tag orange">SSR</span>
+            <span class="tag orange">SSG</span>
+            <span class="tag orange">预渲染</span>
+            <span class="tag orange">Nuxt / Next.js</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon">⏱</div>
+          <h3>首屏加载可能较慢</h3>
+          <p class="text">
+            SPA 通常要先加载较大的 JavaScript 文件，优化不到位容易白屏。
+          </p>
+          <div class="tag-row">
+            <span class="tag">路由懒加载</span>
+            <span class="tag">代码分包</span>
+            <span class="tag">CDN</span>
+            <span class="tag">缓存策略</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 -->
+  <section data-session="23-security-collaboration">
+    <div class="slide">
+      <div>
+        <div class="kicker">缺点 06-07</div>
+        <h2>权限、安全和团队协作更复杂</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>权限与安全</h3>
+          <ul class="list">
+            <li>Token 存哪里？</li>
+            <li>Token 过期和刷新怎么处理？</li>
+            <li>如何防止 XSS 和 CSRF？</li>
+            <li>接口权限是否后端校验？</li>
+            <li>前端路由权限如何配合后端接口权限？</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>团队协作</h3>
+          <ul class="list">
+            <li>谁设计接口？</li>
+            <li>谁维护接口文档？</li>
+            <li>字段变更如何通知？</li>
+            <li>接口版本如何管理？</li>
+            <li>Mock 数据和联调环境谁维护？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass">
+        <p class="lead">
+          前端权限控制只能改善用户体验，真正的权限校验必须在后端完成。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 -->
+  <section data-session="24-comparison-table">
+    <div class="slide">
+      <div>
+        <div class="kicker">四、优缺点对比总结</div>
+        <h2>核心利弊一览</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>方面</th>
+              <th>优点</th>
+              <th>缺点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>开发效率</td>
+              <td><span class="compare-good">前后端并行开发，职责清晰</span></td>
+              <td><span class="compare-bad">需要接口文档和联调流程</span></td>
+            </tr>
+            <tr>
+              <td>用户体验</td>
+              <td><span class="compare-good">页面切换流畅，交互体验好</span></td>
+              <td><span class="compare-bad">首屏加载可能较慢</span></td>
+            </tr>
+            <tr>
+              <td>项目维护</td>
+              <td><span class="compare-good">模块边界清楚，便于扩展</span></td>
+              <td><span class="compare-bad">项目数量增加，维护成本上升</span></td>
+            </tr>
+            <tr>
+              <td>多端复用</td>
+              <td><span class="compare-good">一套接口支持 Web、App、小程序</span></td>
+              <td><span class="compare-bad">接口兼容性要求更高</span></td>
+            </tr>
+            <tr>
+              <td>部署运维</td>
+              <td><span class="compare-good">前后端可独立部署和扩容</span></td>
+              <td><span class="compare-bad">需要处理跨域、代理、环境配置</span></td>
+            </tr>
+            <tr>
+              <td>安全权限</td>
+              <td><span class="compare-good">可使用 Token、网关、统一认证</span></td>
+              <td><span class="compare-bad">权限设计复杂，不能只靠前端控制</span></td>
+            </tr>
+            <tr>
+              <td>SEO</td>
+              <td><span class="compare-good">适合后台系统、应用型网站</span></td>
+              <td><span class="compare-bad">纯 SPA 对 SEO 不友好</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 25 -->
+  <section data-session="25-suitable-scenes">
+    <div class="slide">
+      <div>
+        <div class="kicker">五、适用场景</div>
+        <h2>这些项目更适合前后端分离</h2>
+      </div>
+
+      <div class="auto-grid">
+        <div class="card"><div class="icon">📊</div><h3>后台管理系统</h3></div>
+        <div class="card"><div class="icon">☁</div><h3>SaaS 平台</h3></div>
+        <div class="card"><div class="icon">🛒</div><h3>电商系统</h3></div>
+        <div class="card"><div class="icon">📱</div><h3>多端应用</h3></div>
+        <div class="card"><div class="icon">🏢</div><h3>中大型企业系统</h3></div>
+        <div class="card"><div class="icon">🧬</div><h3>微服务架构项目</h3></div>
+        <div class="card"><div class="icon">🎛</div><h3>交互复杂应用</h3></div>
+        <div class="card"><div class="icon">🔁</div><h3>长期迭代系统</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 26 -->
+  <section data-session="26-unsuitable-scenes">
+    <div class="slide">
+      <div>
+        <div class="kicker">五、不太适合的场景</div>
+        <h2>简单项目要谨慎使用</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>不太适合</h3>
+          <ul class="list">
+            <li>非常简单的官网</li>
+            <li>一次性活动页面</li>
+            <li>页面少、逻辑简单的小系统</li>
+            <li>SEO 要求极高但没有 SSR 能力的内容站</li>
+            <li>团队规模很小且缺少前端工程化经验</li>
+          </ul>
+        </div>
+
+        <div class="glass">
+          <p class="lead">
+            这种情况下，传统服务端渲染、模板引擎或轻量化全栈框架可能更合适。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 27 -->
+  <section data-session="27-final-conclusion">
+    <div class="slide center">
+      <div class="kicker">六、简短结论</div>
+      <h2>前后端分离的本质</h2>
+
+      <div class="quote">
+        <p>
+          前端负责表现和交互，后端负责业务和数据，双方通过接口协作。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="green">主要优点</h3>
+          <div class="tag-row" style="justify-content:center;">
+            <span class="tag green">职责清晰</span>
+            <span class="tag green">并行开发</span>
+            <span class="tag green">体验更好</span>
+            <span class="tag green">多端复用</span>
+            <span class="tag green">便于扩展维护</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="red">主要缺点</h3>
+          <div class="tag-row" style="justify-content:center;">
+            <span class="tag red">复杂度增加</span>
+            <span class="tag red">联调成本上升</span>
+            <span class="tag red">跨域部署问题</span>
+            <span class="tag red">SEO 与首屏优化</span>
+            <span class="tag red">安全协作要求更高</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28 -->
+  <section data-session="28-one-sentence">
+    <div class="slide center">
+      <div class="kicker">一句话概括</div>
+      <h1>
+        复杂、长期、多端、多人协作的项目，更适合前后端分离。
+      </h1>
+      <p class="lead">
+        简单项目则要谨慎使用，避免为了"架构漂亮"而把事情做复杂。
+      </p>
+      <p class="footer">
+        End · Reveal.js HTML Presentation
+      </p>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: "c/t",
+    center: false,
+
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 1.8,
+
+    transition: "slide",
+    backgroundTransition: "fade",
+
+    keyboard: true,
+    overview: true,
+    touch: true,
+
+    navigationMode: "default"
+  });
+</script>
+</body>
+</html>

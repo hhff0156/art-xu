@@ -81,6 +81,9 @@ Canon 在不同 IP 下可能有不同物理位置（模式 A：`{IP}/canon/`；�
 4. 落盘后用 `![[20_Members/{当前用户}/attachments/文件名]]` 在回复里嵌入，并同时报告**相对路径**与**绝对路径**，方便用户在文件系统里找到。
 5. **不要改 `.claude/mcp.json` 里的 `contextSaving`**。它管的是「省 context 模式」（`false`=工具常驻可用，`true`=只有 `@` 提及该服务时才加载），与存图毫无关系。
 6. 视频生成（`image_to_video` / `text_to_video`）有两点不同，见下方「图生视频补充」：① 请求体不能太大（nginx 限约 1MB，参考图须先压缩），② 接口返回的是**有时效的下载 URL（约 1 周后失效）**而非 base64，必须**生成后立刻 `curl` 下载**到 `20_Members/{当前用户}/attachments/`——本地 mp4 才是长期资产，那个 URL 不可当永久地址记录或分享。
+7. **标注模型**：每次生成媒体后，必须在结果里注明所用模型，建议在结果表格固定加一行「模型」。对应关系（以 vault-media 工具定义为准，经 `api.apiyi.com` 代理调用，返回数据本身不带模型字段）：
+   - `generate_image`（文生图）→ **GPT-image-2**
+   - `image_to_video`（图生视频）/ `text_to_video`（文生视频）→ **Seedance 2.0**
 
 ## 标准操作步骤（直接 HTTP 调 MCP 服务）
 

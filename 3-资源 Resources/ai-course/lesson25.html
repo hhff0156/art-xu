@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>指挥你的超级 AI Agent — Codex 完整指南</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <style>
+    /* ═══════════════════════════════════════════
+       APPLE DESIGN SYSTEM — WWDC DARK THEME
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg:        #000000;
+      --surface:   #1c1c1e;
+      --surface2:  #2c2c2e;
+      --border:    rgba(255,255,255,0.08);
+      --white:     #f5f5f7;
+      --gray:      rgba(255,255,255,0.55);
+      --gray2:     rgba(255,255,255,0.35);
+
+      --blue:      #0071e3;
+      --blue-lt:   #2997ff;
+      --green:     #30d158;
+      --purple:    #bf5af2;
+      --orange:    #ff9f0a;
+      --teal:      #5ac8fa;
+      --red:       #ff453a;
+    }
+
+    /* ── Base ─────────────────────────────── */
+    .reveal-viewport { background: var(--bg); }
+
+    .reveal {
+      font-family: -apple-system, 'Helvetica Neue', 'PingFang SC',
+                   'Hiragino Sans GB', Arial, sans-serif;
+      font-size: 34px;
+      color: var(--white);
+    }
+
+    .reveal .slides { text-align: left; }
+    .reveal section  { height: 100%; padding: 0; }
+
+    /* ── Typography ──────────────────────── */
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: -apple-system, 'Helvetica Neue', 'PingFang SC', sans-serif;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      color: var(--white);
+      margin: 0;
+    }
+    .reveal h1 { font-size: 3.4em; font-weight: 800; line-height: 1.05; }
+    .reveal h2 { font-size: 2.0em; font-weight: 700; line-height: 1.1;  }
+    .reveal h3 { font-size: 1.3em; font-weight: 600; }
+
+    /* ── Gradient text ───────────────────── */
+    .gt-blupur {
+      background: linear-gradient(135deg, #fff 0%, #6e9ef7 45%, #bf5af2 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gt-blugre {
+      background: linear-gradient(135deg, #2997ff 0%, #30d158 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gt-orapur {
+      background: linear-gradient(135deg, #ff9f0a 0%, #bf5af2 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Layout wrapper ──────────────────── */
+    .sw {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 52px 72px; box-sizing: border-box;
+    }
+    .sw-between { justify-content: space-between; padding-top: 64px; }
+    .sw-center  { align-items: center; text-align: center; }
+
+    /* ── Label ───────────────────────────── */
+    .lbl {
+      font-size: 0.36em; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--blue-lt); margin-bottom: 18px;
+    }
+
+    /* ── Divider ─────────────────────────── */
+    .dv {
+      width: 44px; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      border-radius: 2px; margin: 20px 0 24px;
+    }
+
+    /* ── Glow line ───────────────────────── */
+    .glow-line {
+      height: 1px; width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,113,227,.55), transparent);
+      margin: 22px 0;
+    }
+
+    /* ── Card ────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 30px;
+    }
+    .card-blue   { border-color: rgba(0,113,227,.28);   background: rgba(0,113,227,.04);   }
+    .card-green  { border-color: rgba(48,209,88,.28);   background: rgba(48,209,88,.04);   }
+    .card-purple { border-color: rgba(191,90,242,.28);  background: rgba(191,90,242,.04);  }
+    .card-orange { border-color: rgba(255,159,10,.28);  background: rgba(255,159,10,.04);  }
+    .card-teal   { border-color: rgba(90,200,250,.28);  background: rgba(90,200,250,.04);  }
+    .card-code   { background: #0a0a0a; border-color: rgba(255,255,255,.06); }
+
+    /* ── Grid helpers ────────────────────── */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr;         gap: 16px; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr;     gap: 14px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr);  gap: 12px; }
+    .gc { display: grid; gap: 13px; }
+
+    /* ── Tags ────────────────────────────── */
+    .tag {
+      display: inline-block; padding: 5px 14px;
+      border-radius: 100px; font-size: 0.38em; font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .t-bl { background: rgba(0,113,227,.18); color: #2997ff; border: 1px solid rgba(0,113,227,.28); }
+    .t-gn { background: rgba(48,209,88,.15); color: #30d158;  border: 1px solid rgba(48,209,88,.25); }
+    .t-pu { background: rgba(191,90,242,.15); color: #bf5af2; border: 1px solid rgba(191,90,242,.25); }
+    .t-or { background: rgba(255,159,10,.15); color: #ff9f0a; border: 1px solid rgba(255,159,10,.25); }
+    .t-te { background: rgba(90,200,250,.15); color: #5ac8fa; border: 1px solid rgba(90,200,250,.25); }
+
+    /* ── Body text ───────────────────────── */
+    .bt  { font-size: 0.50em; color: rgba(255,255,255,.74); line-height: 1.65; }
+    .bt2 { font-size: 0.44em; color: rgba(255,255,255,.70); line-height: 1.7;  }
+    .bt3 { font-size: 0.40em; color: rgba(255,255,255,.65); line-height: 1.75; }
+
+    /* ── Icon badge ──────────────────────── */
+    .ibadge {
+      width: 48px; height: 48px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0; margin-bottom: 14px;
+    }
+    .ib-bl { background: rgba(0,113,227,.2);   }
+    .ib-gn { background: rgba(48,209,88,.15);  }
+    .ib-pu { background: rgba(191,90,242,.15); }
+    .ib-or { background: rgba(255,159,10,.15); }
+    .ib-te { background: rgba(90,200,250,.15); }
+
+    /* ── Numbered badge ──────────────────── */
+    .nbadge {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.50em; font-weight: 800; flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Row card (flex) ─────────────────── */
+    .rcard {
+      display: flex; align-items: flex-start;
+      gap: 20px; padding: 20px 26px;
+    }
+
+    /* ── Reveal overrides ────────────────── */
+    .reveal .progress {
+      background: rgba(255,255,255,.05);
+      color: var(--blue-lt);
+      height: 2px;
+    }
+    .reveal .slide-number {
+      background: transparent;
+      font-size: 13px;
+      color: rgba(255,255,255,.25);
+      right: 20px; bottom: 16px;
+    }
+    .reveal .controls button { color: rgba(255,255,255,.3); }
+    .reveal .controls button:hover { color: rgba(255,255,255,.7); }
+
+    /* ── Code font ───────────────────────── */
+    .mono { font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace; }
+
+    /* ── Separator row ───────────────────── */
+    .sep-row {
+      display: flex; justify-content: space-between;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .sep-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+
+<!-- ══════════════════════════════════════════════
+     01 — COVER
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw sw-between">
+
+    <!-- top label -->
+    <div class="lbl" style="color:rgba(255,255,255,.3);">OpenAI · Codex · 完整教学指南</div>
+
+    <!-- main title -->
+    <div>
+      <h1 class="gt-blupur" style="margin-bottom:28px; font-size:3.6em;">
+        指挥你的<br>超级 AI Agent
+      </h1>
+      <p class="bt" style="font-size:.60em; color:rgba(255,255,255,.55); max-width:600px; line-height:1.7;">
+        从入门到进阶的 Codex 完整指南<br>
+        自动生成内容 · 网页 · 影片 · App
+      </p>
+    </div>
+
+    <!-- tags row -->
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <span class="tag t-bl">AI Agent</span>
+      <span class="tag t-gn">并行任务</span>
+      <span class="tag t-pu">Skills 系统</span>
+      <span class="tag t-or">自动化工作流</span>
+      <span class="tag t-te">Subagents</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     02 — AI 时代范式转变
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">时代背景 · Background</div>
+    <h2 style="margin-bottom:6px;">AI 时代的 <span class="gt-blupur">范式转变</span></h2>
+    <div class="dv"></div>
+
+    <div class="g3" style="margin-bottom:20px;">
+      <!-- 旧时代 -->
+      <div class="card" style="opacity:.7;">
+        <div class="ibadge ib-te">💬</div>
+        <div style="font-size:.50em; font-weight:700; margin-bottom:8px;">对话式 AI</div>
+        <div class="bt3" style="line-height:2;">
+          问答式交互<br>
+          单步响应<br>
+          完全人工驱动<br>
+          被动等待指令
+        </div>
+      </div>
+      <!-- 过渡期 -->
+      <div class="card">
+        <div class="ibadge ib-bl">🔄</div>
+        <div style="font-size:.50em; font-weight:700; margin-bottom:8px;">辅助编码时代</div>
+        <div class="bt3" style="line-height:2;">
+          代码补全工具<br>
+          简单任务辅助<br>
+          半自动化流程<br>
+          需要持续干预
+        </div>
+      </div>
+      <!-- Agent 时代 -->
+      <div class="card card-green" style="position:relative;">
+        <div style="position:absolute;top:14px;right:16px;" class="tag t-gn" style="font-size:.32em;">现在</div>
+        <div class="ibadge ib-gn">🤖</div>
+        <div style="font-size:.50em; font-weight:700; color:var(--green); margin-bottom:8px;">Agent 时代</div>
+        <div class="bt3" style="line-height:2;">
+          自主端到端执行<br>
+          复杂长流程任务<br>
+          多 Agent 并行<br>
+          人类只管决策
+        </div>
+      </div>
+    </div>
+
+    <!-- 核心论断 -->
+    <div class="card card-blue" style="padding:18px 26px;">
+      <div class="bt2" style="text-align:center;">
+        💡 <strong style="color:white;">核心论断：</strong>
+        现有模型已能处理复杂的端到端长流程任务 —
+        开发者正从「写代码的人」转变为「<strong style="color:var(--blue-lt);">指挥 AI 团队的指挥官</strong>」
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     03 — 什么是 Codex
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">核心定义 · Definition</div>
+    <h2 style="margin-bottom:20px;">什么是 <span class="gt-blupur">Codex</span>？</h2>
+
+    <div class="g2" style="gap:20px;">
+      <!-- 左列 -->
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card card-blue">
+          <div style="font-size:.46em; font-weight:700; color:var(--blue-lt); margin-bottom:10px;">🧠 底层模型</div>
+          <div class="bt2">
+            基于 <strong style="color:white;" class="mono">codex-1</strong>
+            （OpenAI o3 软件工程特化版），<br>
+            通过<strong style="color:white;">真实编码任务强化学习</strong>训练，
+            代码风格贴近人类开发者习惯
+          </div>
+        </div>
+        <div class="card card-green">
+          <div style="font-size:.46em; font-weight:700; color:var(--green); margin-bottom:10px;">🌐 访问方式</div>
+          <div class="bt2" style="line-height:2.0;">
+            · <strong style="color:white;">chatgpt.com/codex</strong>（云端网页版）<br>
+            · macOS / Windows <strong style="color:white;">桌面应用</strong><br>
+            · ChatGPT Pro / Team / Enterprise
+          </div>
+        </div>
+      </div>
+
+      <!-- 右列 -->
+      <div class="card card-purple" style="display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-size:.46em; font-weight:700; color:var(--purple); margin-bottom:20px;">🎯 四大核心定位</div>
+        <div class="bt" style="font-size:.47em; line-height:2.3;">
+          <div style="margin-bottom:8px;">✦ <strong style="color:white;">云端软件工程智能体</strong></div>
+          <div class="glow-line" style="margin:8px 0; opacity:.4;"></div>
+          <div style="margin-bottom:8px;">✦ <strong style="color:white;">多任务并行指挥中心</strong></div>
+          <div class="glow-line" style="margin:8px 0; opacity:.4;"></div>
+          <div style="margin-bottom:8px;">✦ <strong style="color:white;">可持续配置的 AI 队友</strong></div>
+          <div class="glow-line" style="margin:8px 0; opacity:.4;"></div>
+          <div>✦ <strong style="color:white;">端到端工作流执行者</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     04 — 核心能力框架（五大能力）
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">核心框架 · Core Framework</div>
+    <h2 style="margin-bottom:20px;">五大 <span class="gt-blupur">核心能力</span></h2>
+
+    <div class="gc">
+      <div class="card rcard" style="border-color:rgba(0,113,227,.2);">
+        <div style="font-size:1.5em; width:44px; text-align:center; flex-shrink:0;">✍️</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:700; margin-bottom:5px;">编写功能 · 修复 Bug · 提出 PR</div>
+          <div class="bt2">理解大型陌生代码库，用自然语言描述需求即可生成代码、修复问题、并提出完整 Pull Request 供人工审查</div>
+        </div>
+        <span class="tag t-bl" style="flex-shrink:0; align-self:center;">核心</span>
+      </div>
+
+      <div class="card rcard" style="border-color:rgba(48,209,88,.2);">
+        <div style="font-size:1.5em; width:44px; text-align:center; flex-shrink:0;">🔀</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:700; margin-bottom:5px;">并行任务执行</div>
+          <div class="bt2">多个任务在独立云端沙盒中同时运行，每个任务预载代码仓库，互不干扰，1–30 分钟内完成</div>
+        </div>
+        <span class="tag t-gn" style="flex-shrink:0; align-self:center;">效率</span>
+      </div>
+
+      <div class="card rcard" style="border-color:rgba(191,90,242,.2);">
+        <div style="font-size:1.5em; width:44px; text-align:center; flex-shrink:0;">🔧</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:700; margin-bottom:5px;">Skills 技能扩展</div>
+          <div class="bt2">将重复性工作流打包为可复用的 Skill，让 Codex 按需加载，掌握特定领域的专业能力</div>
+        </div>
+        <span class="tag t-pu" style="flex-shrink:0; align-self:center;">扩展</span>
+      </div>
+
+      <div class="card rcard" style="border-color:rgba(255,159,10,.2);">
+        <div style="font-size:1.5em; width:44px; text-align:center; flex-shrink:0;">⚡</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:700; margin-bottom:5px;">Automations 自动化</div>
+          <div class="bt2">Issue 分诊、CI 报告、每日简报、Bug 扫描 — 无需人工干预，持续在后台运行</div>
+        </div>
+        <span class="tag t-or" style="flex-shrink:0; align-self:center;">自动</span>
+      </div>
+
+      <div class="card rcard" style="border-color:rgba(90,200,250,.2);">
+        <div style="font-size:1.5em; width:44px; text-align:center; flex-shrink:0;">🤝</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:700; margin-bottom:5px;">Subagents 多层协作</div>
+          <div class="bt2">派生专项子 Agent 并行攻克不同子任务，汇总结果后统一交付，实现真正的 AI 团队协作</div>
+        </div>
+        <span class="tag t-te" style="flex-shrink:0; align-self:center;">协作</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     05 — 三步快速开始
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">入门指南 · Getting Started</div>
+    <h2 style="margin-bottom:6px;">三步 <span class="gt-blugre">快速开始</span></h2>
+    <div class="dv"></div>
+
+    <div class="gc" style="gap:16px;">
+      <!-- Step 1 -->
+      <div class="card rcard">
+        <div class="nbadge" style="background:var(--blue); color:#fff;">01</div>
+        <div>
+          <div style="font-size:.52em; font-weight:700; margin-bottom:8px;">登录 & 连接 GitHub 仓库</div>
+          <div class="bt2">
+            访问 <strong style="color:white;" class="mono">chatgpt.com/codex</strong>，
+            在环境设置中连接你的 GitHub 仓库。
+            Codex 默认以 <strong style="color:white;">Agent 模式</strong>启动，
+            具备读写文件、执行命令的完整权限。
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card rcard">
+        <div class="nbadge" style="background:var(--green); color:#000;">02</div>
+        <div>
+          <div style="font-size:.52em; font-weight:700; margin-bottom:8px;">创建第一个 Thread</div>
+          <div class="bt2">
+            Thread 是与 Codex 协作的工作空间。从
+            <strong style="color:white;">低风险、简单实用</strong>的任务开始：
+            整理文件、清理数据集、比较两份草稿、生成一段测试代码……
+            建立信心后再委托复杂功能。
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card rcard">
+        <div class="nbadge" style="background:var(--purple); color:#fff;">03</div>
+        <div>
+          <div style="font-size:.52em; font-weight:700; margin-bottom:8px;">实时监控进度 & 审查结果</div>
+          <div class="bt2">
+            任务执行时可<strong style="color:white;">实时查看进度</strong>。
+            Codex 会自动运行测试、linter、type checker 进行自我验证，
+            完成后提交结果供你审查或直接合并 PR。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px; padding:0 2px;" class="bt3" style="color:rgba(255,255,255,.38);">
+      💡 建议：从默认推荐模型开始，遇到架构设计或复杂逻辑时手动调高 Reasoning 强度
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     06 — Agent 模式与任务机制
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">核心机制 · Core Mechanism</div>
+    <h2 style="margin-bottom:20px;">Agent 模式 <span class="gt-blugre">& 任务单元</span></h2>
+
+    <div class="g2" style="gap:20px;">
+      <!-- 左 -->
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card card-blue">
+          <div style="font-size:.46em; font-weight:700; color:var(--blue-lt); margin-bottom:12px;">🤖 Agent 模式特性</div>
+          <div class="bt2" style="line-height:2.1;">
+            · 读取并修改文件系统<br>
+            · 执行任意 Shell 命令<br>
+            · 运行测试 / Linter / 类型检查<br>
+            · 迭代直到测试全部通过<br>
+            · 全程实时反馈执行进度
+          </div>
+        </div>
+        <div class="card card-orange">
+          <div style="font-size:.46em; font-weight:700; color:var(--orange); margin-bottom:10px;">🔒 沙盒隔离机制</div>
+          <div class="bt2">
+            每个任务运行在独立的<strong style="color:white;">云端沙盒环境</strong>中，
+            预加载代码仓库快照，任务间完全隔离，确保安全可回溯
+          </div>
+        </div>
+      </div>
+
+      <!-- 右 -->
+      <div class="card" style="background:linear-gradient(160deg,rgba(0,113,227,.07),rgba(191,90,242,.07));">
+        <div style="font-size:.46em; font-weight:700; margin-bottom:18px;">📊 支持的任务类型</div>
+        <div class="bt2" style="font-size:.43em;">
+          <div class="sep-row"><span>功能开发</span><span style="color:var(--green);">●</span></div>
+          <div class="sep-row"><span>Bug 定位修复</span><span style="color:var(--green);">●</span></div>
+          <div class="sep-row"><span>代码库问答</span><span style="color:var(--green);">●</span></div>
+          <div class="sep-row"><span>重构优化</span><span style="color:var(--blue-lt);">●</span></div>
+          <div class="sep-row"><span>测试用例生成</span><span style="color:var(--blue-lt);">●</span></div>
+          <div class="sep-row"><span>技术文档编写</span><span style="color:var(--purple);">●</span></div>
+          <div class="sep-row"><span>代码审查</span><span style="color:var(--purple);">●</span></div>
+          <div class="sep-row" style="border:none;"><span>PR 自动生成</span><span style="color:var(--orange);">●</span></div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:5px; font-size:.36em;">
+            <span style="color:var(--green);">●</span> 常用
+          </div>
+          <div style="display:flex; align-items:center; gap:5px; font-size:.36em;">
+            <span style="color:var(--blue-lt);">●</span> 进阶
+          </div>
+          <div style="display:flex; align-items:center; gap:5px; font-size:.36em;">
+            <span style="color:var(--purple);">●</span> 专业
+          </div>
+          <div style="display:flex; align-items:center; gap:5px; font-size:.36em;">
+            <span style="color:var(--orange);">●</span> 协作
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     07 — 并行执行 & Worktree
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">并行架构 · Parallel Architecture</div>
+    <h2 style="margin-bottom:20px;"><span class="gt-blupur">并行执行</span> & 工作树隔离</h2>
+
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="card card-green">
+        <div style="font-size:1.8em; margin-bottom:12px;">🌿</div>
+        <div style="font-size:.50em; font-weight:700; color:var(--green); margin-bottom:12px;">Worktree 工作树</div>
+        <div class="bt2" style="line-height:1.85;">
+          基于 Git Worktree 实现变更隔离：<br><br>
+          <strong style="color:white;">· 尝试新想法</strong>，不影响主分支<br>
+          <strong style="color:white;">· 多任务同步</strong>，项目内并行运行<br>
+          <strong style="color:white;">· 跨项目切换</strong>，无需等待前一任务
+        </div>
+      </div>
+      <div class="card card-purple">
+        <div style="font-size:1.8em; margin-bottom:12px;">⚡</div>
+        <div style="font-size:.50em; font-weight:700; color:var(--purple); margin-bottom:12px;">Subagents 并行编排</div>
+        <div class="bt2" style="line-height:1.85;">
+          主 Agent 派生多个专项子 Agent：<br><br>
+          <strong style="color:white;">· DAG 工作流</strong>，依赖关系自动检测<br>
+          <strong style="color:white;">· 各司其职</strong>，专域 Agent 独立执行<br>
+          <strong style="color:white;">· 结果汇总</strong>，统一整合后交付
+        </div>
+      </div>
+    </div>
+
+    <!-- 概念图示 -->
+    <div class="card" style="background:rgba(255,255,255,.02); border-color:rgba(255,255,255,.06); padding:20px 28px;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-size:.42em; color:var(--gray2); margin-bottom:6px;">你</div>
+          <div class="tag t-bl">指挥官</div>
+        </div>
+        <div style="color:var(--blue-lt); font-size:1.2em;">→</div>
+        <div style="text-align:center;">
+          <div style="font-size:.42em; color:var(--gray2); margin-bottom:6px;">Codex</div>
+          <div class="tag t-pu">主 Agent</div>
+        </div>
+        <div style="color:var(--purple); font-size:1.2em;">→</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div class="tag t-gn">子 Agent A · 功能开发</div>
+          <div class="tag t-gn">子 Agent B · 测试生成</div>
+          <div class="tag t-gn">子 Agent C · 文档撰写</div>
+        </div>
+        <div style="color:var(--green); font-size:1.2em;">→</div>
+        <div style="text-align:center;">
+          <div style="font-size:.42em; color:var(--gray2); margin-bottom:6px;">结果</div>
+          <div class="tag t-or">PR & 报告</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     08 — AGENTS.md 配置
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">持久化配置 · Persistent Config</div>
+    <h2 style="margin-bottom:20px;">
+      <span class="mono" style="color:var(--green); font-size:.85em;">AGENTS.md</span>
+      <span class="gt-blugre"> 配置指令</span>
+    </h2>
+
+    <div class="g2" style="gap:20px;">
+      <!-- 左 -->
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card card-blue">
+          <div style="font-size:.46em; font-weight:700; color:var(--blue-lt); margin-bottom:10px;">📄 是什么？</div>
+          <div class="bt2">
+            存放在仓库根目录，Codex
+            <strong style="color:white;">每次任务开始前优先读取</strong>，
+            用于传递代码规范、工作流要求等持久化指令，无需每次重复说明
+          </div>
+        </div>
+        <div class="card card-orange">
+          <div style="font-size:.46em; font-weight:700; color:var(--orange); margin-bottom:10px;">🎯 分层配置策略</div>
+          <div class="bt2" style="line-height:2.1; font-size:.43em;">
+            全局指导（统一工作风格）<br>
+            <span style="color:rgba(255,255,255,.35);">↓ override</span><br>
+            项目级规则（语言 / 框架规范）<br>
+            <span style="color:rgba(255,255,255,.35);">↓ override</span><br>
+            任务期望（测试 / PR 格式）
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：代码示例 -->
+      <div class="card card-code mono" style="font-size:.37em; line-height:1.95;">
+        <div style="color:rgba(255,255,255,.3); margin-bottom:10px;"># AGENTS.md — 示例配置</div>
+
+        <div style="color:var(--blue-lt);"># 项目简介</div>
+        <div style="color:rgba(255,255,255,.65);">本项目为 React + TypeScript SPA</div>
+        <br>
+        <div style="color:var(--green);">## 编码规范</div>
+        <div style="color:rgba(255,255,255,.65);">- 使用 ES2022+ 语法特性</div>
+        <div style="color:rgba(255,255,255,.65);">- 组件使用函数式 + Hooks</div>
+        <div style="color:rgba(255,255,255,.65);">- 所有导出函数需 JSDoc 注释</div>
+        <div style="color:rgba(255,255,255,.65);">- 命名使用 camelCase</div>
+        <br>
+        <div style="color:var(--purple);">## 测试要求</div>
+        <div style="color:rgba(255,255,255,.65);">- 新功能必须附带单元测试</div>
+        <div style="color:rgba(255,255,255,.65);">- 覆盖率目标 ≥ 80%</div>
+        <div style="color:rgba(255,255,255,.65);">- 提交前运行 npm test</div>
+        <br>
+        <div style="color:var(--orange);">## PR 提交格式</div>
+        <div style="color:rgba(255,255,255,.65);">- 遵循 Conventional Commits</div>
+        <div style="color:rgba(255,255,255,.65);">- 包含变更说明和测试截图</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     09 — Skills 技能系统
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">能力扩展 · Skills System</div>
+    <h2 style="margin-bottom:20px;">Skills <span class="gt-blupur">技能系统</span></h2>
+
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card card-blue">
+        <div style="font-size:1.5em; margin-bottom:10px;">📦</div>
+        <div style="font-size:.50em; font-weight:700; margin-bottom:8px;">什么是 Skill？</div>
+        <div class="bt2">打包好的
+          <strong style="color:white;">指令 + 资源 + 可选脚本</strong>，
+          让 Codex 可靠地执行特定工作流
+        </div>
+      </div>
+      <div class="card card-green">
+        <div style="font-size:1.5em; margin-bottom:10px;">🔌</div>
+        <div style="font-size:.50em; font-weight:700; margin-bottom:8px;">按需加载</div>
+        <div class="bt2">任务匹配 Skill 描述才载入，
+          保持 Agent
+          <strong style="color:white;">轻量、快速、专注</strong>
+        </div>
+      </div>
+      <div class="card card-purple">
+        <div style="font-size:1.5em; margin-bottom:10px;">♻️</div>
+        <div style="font-size:.50em; font-weight:700; margin-bottom:8px;">可复用 / 可分享</div>
+        <div class="bt2">如同 AI Agent 的
+          <strong style="color:white;">npm 生态</strong> —
+          标准化封装，跨项目跨团队复用
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-purple" style="margin-bottom:14px;">
+      <div style="font-size:.46em; font-weight:700; color:var(--purple); margin-bottom:14px;">✨ Skill 设计四原则</div>
+      <div class="g2" style="gap:10px;">
+        <div class="bt2" style="font-size:.44em;">✦ 每个 Skill <strong style="color:white;">专注一项工作</strong>，职责单一</div>
+        <div class="bt2" style="font-size:.44em;">✦ 定义<strong style="color:white;">清晰的输入/输出</strong>接口</div>
+        <div class="bt2" style="font-size:.44em;">✦ 从 <strong style="color:white;">2–3 个具体用例</strong>出发设计</div>
+        <div class="bt2" style="font-size:.44em;">✦ 可与 <strong style="color:white;">Automations 组合</strong>使用</div>
+      </div>
+    </div>
+
+    <div class="card" style="background:rgba(255,255,255,.02); padding:16px 24px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="tag t-bl">代码审查 Skill</span>
+        <span class="tag t-gn">单元测试生成 Skill</span>
+        <span class="tag t-pu">文档自动撰写 Skill</span>
+        <span class="tag t-or">安全漏洞扫描 Skill</span>
+        <span class="tag t-te">性能分析 Skill</span>
+        <span class="tag t-bl">国际化 i18n Skill</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     10 — Automations 自动化
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">工作流自动化 · Automations</div>
+    <h2 style="margin-bottom:20px;"><span class="gt-blugre">Automations</span> 无人值守工作流</h2>
+
+    <div class="gc" style="gap:13px;">
+      <div class="card rcard" style="border-color:rgba(0,113,227,.22); padding:18px 24px;">
+        <div style="font-size:1.4em; width:40px; text-align:center; flex-shrink:0;">🔍</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:600; margin-bottom:5px;">Issue 自动分诊</div>
+          <div class="bt3">每日自动分析 GitHub Issues，按类型和优先级归类，生成分诊报告，减少人工筛选时间</div>
+        </div>
+        <span class="tag t-bl" style="flex-shrink:0;">日常</span>
+      </div>
+
+      <div class="card rcard" style="border-color:rgba(48,209,88,.22); padding:18px 24px;">
+        <div style="font-size:1.4em; width:40px; text-align:center; flex-shrink:0;">🧪</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:600; margin-bottom:5px;">CI 失败智能汇总</div>
+          <div class="bt3">自动分析持续集成失败原因，生成可读性报告，并尝试自动提交修复 PR</div>
+        </div>
+        <span class="tag t-gn" style="flex-shrink:0;">效率</span>
+      </div>
+
+      <div class="card rcard" style="border-color:rgba(255,159,10,.22); padding:18px 24px;">
+        <div style="font-size:1.4em; width:40px; text-align:center; flex-shrink:0;">📊</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:600; margin-bottom:5px;">每日发布简报</div>
+          <div class="bt3">自动生成代码库变更摘要、发布说明和团队每日进展报告，无需人工整理</div>
+        </div>
+        <span class="tag t-or" style="flex-shrink:0;">报告</span>
+      </div>
+
+      <div class="card rcard" style="border-color:rgba(191,90,242,.22); padding:18px 24px;">
+        <div style="font-size:1.4em; width:40px; text-align:center; flex-shrink:0;">🐛</div>
+        <div style="flex:1;">
+          <div style="font-size:.50em; font-weight:600; margin-bottom:5px;">遥测监控 & Bug 主动扫描</div>
+          <div class="bt3">实时监控应用遥测数据，发现异常自动评估影响范围并生成修复方案，缩短故障响应时间</div>
+        </div>
+        <span class="tag t-pu" style="flex-shrink:0;">监控</span>
+      </div>
+    </div>
+
+    <div class="bt3" style="margin-top:16px; color:rgba(255,255,255,.38); padding-left:2px;">
+      ⚡ OpenAI 工程团队内部已通过 Automations 将大量重复性工作交由 Codex 处理，人类专注高价值创造性工作
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     11 — 四大生成场景
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">实战应用 · Use Cases</div>
+    <h2 style="margin-bottom:20px;">四大 <span class="gt-orapur">生成场景</span></h2>
+
+    <div class="g2" style="gap:16px;">
+      <div class="card card-blue">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          <div style="font-size:1.8em;">📝</div>
+          <div style="font-size:.52em; font-weight:700; color:var(--blue-lt);">内容自动生成</div>
+        </div>
+        <div class="bt2" style="line-height:2.1;">
+          博客文章 · 技术文档<br>
+          README & API 文档<br>
+          多语言翻译 · SEO 内容<br>
+          <span style="color:rgba(255,255,255,.4);">── 自然语言指令，批量输出</span>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          <div style="font-size:1.8em;">🌐</div>
+          <div style="font-size:.52em; font-weight:700; color:var(--green);">网页快速开发</div>
+        </div>
+        <div class="bt2" style="line-height:2.1;">
+          Landing Page · React 组件<br>
+          数据 Dashboard · 可视化图表<br>
+          移动端适配 · PWA 应用<br>
+          <span style="color:rgba(255,255,255,.4);">── 描述需求即生成可运行代码</span>
+        </div>
+      </div>
+
+      <div class="card card-purple">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          <div style="font-size:1.8em;">🎬</div>
+          <div style="font-size:.52em; font-weight:700; color:var(--purple);">影片制作流程</div>
+        </div>
+        <div class="bt2" style="line-height:2.1;">
+          脚本生成 · 字幕文件<br>
+          视频处理脚本 · 素材整理<br>
+          自动剪辑工作流搭建<br>
+          <span style="color:rgba(255,255,255,.4);">── 将制作流程代码化、自动化</span>
+        </div>
+      </div>
+
+      <div class="card card-orange">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          <div style="font-size:1.8em;">📱</div>
+          <div style="font-size:.52em; font-weight:700; color:var(--orange);">App 完整开发</div>
+        </div>
+        <div class="bt2" style="line-height:2.1;">
+          iOS · Android · 跨平台应用<br>
+          快速原型验证 · MVP 搭建<br>
+          <strong style="color:white;">28 天 · 4 人 · 完整 App</strong><br>
+          <span style="color:rgba(255,255,255,.4);">── OpenAI Sora Android 实际案例</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     12 — 最佳实践
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">进阶技巧 · Best Practices</div>
+    <h2 style="margin-bottom:20px;">最佳 <span class="gt-blupur">实践原则</span></h2>
+
+    <div class="gc" style="gap:13px;">
+      <div class="card rcard" style="padding:18px 26px;">
+        <div style="color:var(--blue-lt); font-size:1.2em; min-width:28px;">🧭</div>
+        <div>
+          <div style="font-size:.50em; font-weight:700; margin-bottom:6px;">把 Codex 当队友，不是工具</div>
+          <div class="bt3">需要持续配置与改进，而非一次性使用。通过反馈迭代提升 Codex 对你偏好和项目上下文的理解深度</div>
+        </div>
+      </div>
+
+      <div class="card rcard" style="padding:18px 26px;">
+        <div style="color:var(--green); font-size:1.2em; min-width:28px;">📌</div>
+        <div>
+          <div style="font-size:.50em; font-weight:700; margin-bottom:6px;">用 AGENTS.md 锁定期望</div>
+          <div class="bt3">将编码规范、测试要求、PR 格式写入 AGENTS.md，固化为持久配置，每次任务自动生效，无需重复说明</div>
+        </div>
+      </div>
+
+      <div class="card rcard" style="padding:18px 26px;">
+        <div style="color:var(--purple); font-size:1.2em; min-width:28px;">🎯</div>
+        <div>
+          <div style="font-size:.50em; font-weight:700; margin-bottom:6px;">从简单任务切入，建立信任再扩展</div>
+          <div class="bt3">先用低风险任务（整理文件、生成测试）验证 Codex 的理解准确性，建立信心后再委托核心功能开发</div>
+        </div>
+      </div>
+
+      <div class="card rcard" style="padding:18px 26px;">
+        <div style="color:var(--orange); font-size:1.2em; min-width:28px;">⚡</div>
+        <div>
+          <div style="font-size:.50em; font-weight:700; margin-bottom:6px;">复杂任务主动调高推理强度</div>
+          <div class="bt3">默认模型处理日常任务；涉及架构设计、算法选择、跨系统集成时，手动提升 Reasoning 级别以获得更深入分析</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     13 — 完整四层架构框架
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw">
+    <div class="lbl">框架总结 · Architecture</div>
+    <h2 style="margin-bottom:20px;">Codex <span class="gt-blupur">四层架构</span>总览</h2>
+
+    <div class="g4" style="margin-bottom:16px;">
+      <div class="card card-blue" style="text-align:center; padding:20px 14px;">
+        <div style="font-size:1.6em; margin-bottom:10px;">🎯</div>
+        <div style="font-size:.44em; font-weight:700; color:var(--blue-lt); margin-bottom:10px;">指令层</div>
+        <div class="bt3" style="line-height:2.1; font-size:.38em;">
+          AGENTS.md<br>Thread 对话<br>自然语言指令<br>Reasoning 强度
+        </div>
+      </div>
+      <div class="card card-green" style="text-align:center; padding:20px 14px;">
+        <div style="font-size:1.6em; margin-bottom:10px;">⚙️</div>
+        <div style="font-size:.44em; font-weight:700; color:var(--green); margin-bottom:10px;">执行层</div>
+        <div class="bt3" style="line-height:2.1; font-size:.38em;">
+          Agent 模式<br>云端沙盒<br>Worktree 隔离<br>自我验证循环
+        </div>
+      </div>
+      <div class="card card-purple" style="text-align:center; padding:20px 14px;">
+        <div style="font-size:1.6em; margin-bottom:10px;">🔧</div>
+        <div style="font-size:.44em; font-weight:700; color:var(--purple); margin-bottom:10px;">扩展层</div>
+        <div class="bt3" style="line-height:2.1; font-size:.38em;">
+          Skills 系统<br>Subagents<br>MCP 连接器<br>工具集成
+        </div>
+      </div>
+      <div class="card card-orange" style="text-align:center; padding:20px 14px;">
+        <div style="font-size:1.6em; margin-bottom:10px;">🚀</div>
+        <div style="font-size:.44em; font-weight:700; color:var(--orange); margin-bottom:10px;">自动化层</div>
+        <div class="bt3" style="line-height:2.1; font-size:.38em;">
+          Automations<br>定时触发<br>事件响应<br>持续监控
+        </div>
+      </div>
+    </div>
+
+    <!-- 角色分工 -->
+    <div class="card" style="background:linear-gradient(135deg,rgba(0,113,227,.08),rgba(191,90,242,.08)); border-color:rgba(255,255,255,.1); padding:20px 28px;">
+      <div class="bt" style="font-size:.46em; text-align:center; line-height:1.8;">
+        <strong style="color:white;">角色分工：</strong>
+        人类负责
+        <span style="color:var(--blue-lt);">方向与判断</span>
+        · Agent 负责
+        <span style="color:var(--green);">执行与验证</span>
+        · Skills 负责
+        <span style="color:var(--purple);">标准化与复用</span>
+        · Automations 负责
+        <span style="color:var(--orange);">持续与监控</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     14 — ENDING
+══════════════════════════════════════════════ -->
+<section data-background-color="#000000">
+  <div class="sw sw-center" style="justify-content:center;">
+    <div style="max-width:820px; text-align:center;">
+
+      <div class="lbl" style="text-align:center; color:rgba(255,255,255,.3); margin-bottom:36px;">
+        一人指挥 · 多 Agent 并行 · 无限扩展
+      </div>
+
+      <h1 class="gt-blupur" style="font-size:3.2em; margin-bottom:30px; line-height:1.1;">
+        AI Agent 时代<br>已经到来
+      </h1>
+
+      <div class="glow-line" style="width:200px; margin:0 auto 30px;"></div>
+
+      <p class="bt" style="font-size:.54em; color:rgba(255,255,255,.5); line-height:1.8; text-align:center;">
+        Codex 不只是更好的代码补全工具<br>
+        它是你的 <strong style="color:rgba(255,255,255,.8);">AI 工程团队的指挥中心</strong>
+      </p>
+
+      <div style="display:flex; gap:12px; justify-content:center; margin-top:40px; flex-wrap:wrap;">
+        <span class="tag t-bl" style="font-size:.42em;">chatgpt.com/codex</span>
+        <span class="tag t-gn" style="font-size:.42em;">创建你的第一个 Thread</span>
+        <span class="tag t-pu" style="font-size:.42em;">配置 AGENTS.md</span>
+        <span class="tag t-or" style="font-size:.42em;">构建你的 Skills 库</span>
+      </div>
+
+      <!-- 底部小字 -->
+      <div style="margin-top:48px; font-size:.34em; color:rgba(255,255,255,.2); letter-spacing:.04em;">
+        基于 OpenAI Codex 官方文档整理 · 2025–2026
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash:                true,
+    controls:            true,
+    controlsTutorial:    false,
+    progress:            true,
+    center:              false,
+    slideNumber:         'c/t',
+    transition:          'fade',
+    transitionSpeed:     'slow',
+    backgroundTransition:'fade',
+    width:               1280,
+    height:              720,
+    margin:              0,
+    minScale:            0.2,
+    maxScale:            2.0,
+    overview:            true,
+    touch:               true,
+    loop:                false,
+    keyboard:            true,
+    mouseWheel:          false,
+    autoAnimateEasing:   'ease',
+    autoAnimateDuration: 0.55,
+  });
+</script>
+</body>
+</html>

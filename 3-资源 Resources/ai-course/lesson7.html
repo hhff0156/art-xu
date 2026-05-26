@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Coding 工具选型：Cursor、VS Code 与 Claude Code</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #4db8ff;
+      --purple: #bf8fff;
+      --green: #42e695;
+      --amber: #ffb74d;
+      --text: rgba(255,255,255,0.65);
+      --text-bright: #fff;
+      --text-dim: rgba(255,255,255,0.35);
+      --card-bg: rgba(255,255,255,0.05);
+      --card-border: rgba(255,255,255,0.11);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text-bright);
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ─── slides ─── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 72px 80px;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    .bg-black  { background: #000; }
+    .bg-dark   { background: #080810; }
+    .bg-blue   { background: radial-gradient(ellipse at 25% 35%, #001840 0%, #000 68%); }
+    .bg-purple { background: radial-gradient(ellipse at 72% 28%, #18002e 0%, #000 62%); }
+    .bg-teal   { background: radial-gradient(ellipse at 50% 60%, #001a1a 0%, #000 62%); }
+
+    /* decorative glows */
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .glow-blue   { background: radial-gradient(circle, rgba(77,184,255,0.13) 0%, transparent 70%); }
+    .glow-purple { background: radial-gradient(circle, rgba(191,143,255,0.11) 0%, transparent 70%); }
+    .glow-green  { background: radial-gradient(circle, rgba(66,230,149,0.08) 0%, transparent 70%); }
+
+    /* ─── typography ─── */
+    .kicker {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--text-bright);
+      max-width: 640px;
+      margin-bottom: 22px;
+    }
+
+    .slide-title {
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-bright);
+      margin-bottom: 26px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .hl-blue   { color: var(--blue); }
+    .hl-purple { color: var(--purple); }
+    .hl-green  { color: var(--green); }
+    .hl-amber  { color: var(--amber); }
+
+    /* ─── cards ─── */
+    .grid { display: grid; gap: 14px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      background: var(--card-bg);
+      border: 0.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* tags */
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 11px;
+    }
+    .tag-blue   { background: rgba(77,184,255,0.14);  color: var(--blue); }
+    .tag-purple { background: rgba(191,143,255,0.14); color: var(--purple); }
+    .tag-green  { background: rgba(66,230,149,0.14);  color: var(--green); }
+    .tag-amber  { background: rgba(255,183,77,0.14);  color: var(--amber); }
+
+    /* ─── lists ─── */
+    ul.al {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    ul.al li {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.52;
+      padding: 4px 0 4px 15px;
+      position: relative;
+    }
+    ul.al li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 11px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+    ul.al li strong { color: rgba(255,255,255,0.88); font-weight: 500; }
+
+    /* ─── quote ─── */
+    .quote {
+      margin-top: 20px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid var(--blue);
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+    .quote strong { color: var(--text-bright); font-weight: 500; }
+    .quote.purple { border-left-color: var(--purple); }
+
+    /* ─── table ─── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+    th {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 9px 14px;
+      text-align: left;
+      border-bottom: 0.5px solid rgba(255,255,255,0.1);
+    }
+    td {
+      font-size: 12.5px;
+      color: var(--text);
+      padding: 10px 14px;
+      border-bottom: 0.5px solid rgba(255,255,255,0.06);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    td strong { color: rgba(255,255,255,0.88); font-weight: 500; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ─── steps ─── */
+    .steps { display: grid; gap: 9px; }
+    .step { display: flex; gap: 13px; align-items: flex-start; }
+    .step-num {
+      width: 28px; height: 28px; min-width: 28px;
+      border-radius: 50%;
+      background: rgba(77,184,255,0.14);
+      color: var(--blue);
+      font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .step-body {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+    .step-body strong { color: rgba(255,255,255,0.88); font-weight: 500; }
+
+    /* ─── split ─── */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+
+    /* ─── big stat ─── */
+    .big-stat {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      color: var(--blue);
+    }
+
+    /* ─── code block ─── */
+    .code-block {
+      background: rgba(255,255,255,0.04);
+      border: 0.5px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-top: 12px;
+    }
+    .code-block pre {
+      font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+    .code-block pre strong { color: var(--blue); font-weight: 400; }
+
+    /* ─── slide footer ─── */
+    .slide-footer {
+      position: absolute;
+      bottom: 22px; left: 72px; right: 72px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .meta { font-size: 11px; color: rgba(255,255,255,0.18); letter-spacing: 0.04em; }
+
+    /* ─── nav bar ─── */
+    .nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 0.5px solid rgba(255,255,255,0.07);
+      z-index: 100;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.08);
+      border: 0.5px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7);
+      border-radius: 999px;
+      padding: 6px 22px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    .dots { display: flex; gap: 5px; align-items: center; }
+    .dot {
+      width: 5px; height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: width 0.2s, background 0.2s;
+    }
+    .dot.active { width: 18px; background: #fff; }
+
+    .nav-count { font-size: 12px; color: rgba(255,255,255,0.28); min-width: 44px; text-align: center; }
+
+    /* ─── responsive ─── */
+    @media (max-width: 780px) {
+      .slide { padding: 36px 28px 72px; }
+      .g3 { grid-template-columns: 1fr; }
+      .g2 { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; }
+      .slide-footer { left: 28px; right: 28px; }
+    }
+
+    @media print {
+      body, html { overflow: visible; }
+      .nav { display: none; }
+      .slide { position: relative; display: flex !important; height: 100vh; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 01 Hero -->
+  <section class="slide active bg-black">
+    <div class="glow glow-blue" style="width:380px;height:380px;right:-80px;top:-80px;"></div>
+    <div class="glow glow-purple" style="width:300px;height:300px;left:-60px;bottom:60px;"></div>
+    <div class="kicker">AI Coding Tool Selection</div>
+    <div class="hero-title">Cursor. Claude&nbsp;Code.<br><span class="hl-blue">VS&nbsp;Code.</span></div>
+    <p class="hero-sub">
+      从"代码补全"到"工程 Agent"，AI Coding 正在变成一套完整的开发协作体系。
+      编辑器负责高频交互，Agent 负责复杂执行，Git 与测试负责质量兜底。
+    </p>
+    <div class="quote" style="max-width:520px;margin-top:26px;">
+      <strong>Cursor 做贴手开发，Claude Code 做复杂执行，VS Code / Git / Tests 做工程控制。</strong>
+    </div>
+    <div class="slide-footer"><span class="meta">技术选型 / 团队分享</span><span class="meta">01 / 17</span></div>
+  </section>
+
+  <!-- 02 Executive Summary -->
+  <section class="slide bg-dark">
+    <div class="glow glow-blue" style="width:320px;height:320px;right:40px;top:20px;"></div>
+    <div class="kicker">Executive Summary</div>
+    <div class="slide-title">一句话结论</div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag tag-blue">Cursor</span>
+        <h3>顶级 AI IDE 体验</h3>
+        <p>日常编码、快速原型、局部修改、前端/全栈开发和编辑器内高频交互。</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-purple">Claude Code</span>
+        <h3>终端工程 Agent</h3>
+        <p>复杂任务、多文件重构、跑测试、修报错、仓库级理解和 CLI 自动化流程。</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-green">VS Code</span>
+        <h3>稳定开发底座</h3>
+        <p>插件生态、调试、终端、远程开发、Git 操作和项目环境控制。</p>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:11px;color:rgba(255,255,255,0.22);">注：Cursor 是基于 VS Code 生态的独立 AI 编辑器，不是普通 VS Code 插件。</p>
+    <div class="slide-footer"><span class="meta">核心判断</span><span class="meta">02 / 17</span></div>
+  </section>
+
+  <!-- 03 Background -->
+  <section class="slide bg-blue">
+    <div class="kicker">Background</div>
+    <div class="slide-title">AI Coding 的演进背景</div>
+    <div class="split">
+      <div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.62);line-height:1.7;margin-bottom:14px;">早期 AI 编程主要解决"下一行代码怎么写"。现在更关键的问题是：<strong style="color:#fff;font-weight:500;">AI 能否理解真实项目，并在工程约束下完成任务。</strong></p>
+        <ul class="al">
+          <li>从代码补全，走向项目理解</li>
+          <li>从单文件生成，走向多文件修改</li>
+          <li>从聊天问答，走向 Agent 执行</li>
+          <li>从写代码，走向跑测试、修错误、生成变更说明</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="big-stat">3</div>
+        <div style="font-size:14px;font-weight:500;color:#fff;margin:4px 0 12px;">AI Coding 的三个层级</div>
+        <ul class="al">
+          <li><strong>补全层：</strong>提升输入速度</li>
+          <li><strong>编辑层：</strong>理解上下文并修改代码</li>
+          <li><strong>Agent 层：</strong>规划、执行、验证完整任务</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="meta">行业背景</span><span class="meta">03 / 17</span></div>
+  </section>
+
+  <!-- 04 Cursor -->
+  <section class="slide bg-dark">
+    <div class="glow glow-blue" style="width:280px;height:280px;left:10px;top:0;"></div>
+    <div class="kicker">Cursor</div>
+    <div class="slide-title">Cursor：AI 原生编辑器体验</div>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag tag-blue">主要优势</span>
+        <ul class="al">
+          <li>继承 VS Code 生态和使用习惯</li>
+          <li>编辑器内交互自然，学习成本低</li>
+          <li>适合选区修改、局部重构、代码解释</li>
+          <li>对 Web、TypeScript、Python、全栈友好</li>
+          <li>适合快速原型和 MVP 开发</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag tag-amber">典型限制</span>
+        <ul class="al">
+          <li>大型企业合规需要额外评估</li>
+          <li>超大代码库需控制上下文范围</li>
+          <li>Java / Kotlin 重 IDE 场景未必优于 JetBrains</li>
+          <li>复杂 Agent 自动化不一定强于 CLI 工具</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote">Cursor 更像是：<strong>坐在编辑器里的 AI 副驾驶。</strong></div>
+    <div class="slide-footer"><span class="meta">Cursor 定位</span><span class="meta">04 / 17</span></div>
+  </section>
+
+  <!-- 05 Claude Code -->
+  <section class="slide bg-purple">
+    <div class="glow glow-purple" style="width:320px;height:320px;right:-40px;top:-40px;"></div>
+    <div class="kicker">Claude Code + VS Code</div>
+    <div class="slide-title">Claude Code + VS Code：终端里的工程 Agent</div>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag tag-purple">主要优势</span>
+        <ul class="al">
+          <li>适合仓库级理解和复杂任务执行</li>
+          <li>擅长多文件重构、修测试、迁移代码</li>
+          <li>结合 CLI、测试、lint、typecheck 形成闭环</li>
+          <li>适合中高级工程师和工程化团队</li>
+          <li>对长上下文、复杂业务逻辑分析友好</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag tag-amber">典型限制</span>
+        <ul class="al">
+          <li>不如 Cursor 的编辑器内体验顺滑</li>
+          <li>对开发者审查 diff 的能力要求更高</li>
+          <li>依赖项目环境质量：测试、脚本、依赖要能跑</li>
+          <li>需要明确任务边界，避免过度修改</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote purple">Claude Code + VS Code 更像是：<strong>终端里的高级工程代理。</strong></div>
+    <div class="slide-footer"><span class="meta">Claude Code 定位</span><span class="meta">05 / 17</span></div>
+  </section>
+
+  <!-- 06 Comparison -->
+  <section class="slide bg-dark">
+    <div class="kicker">Comparison</div>
+    <div class="slide-title">Cursor vs Claude Code + VS Code</div>
+    <table>
+      <thead><tr><th>维度</th><th>Cursor</th><th>Claude Code + VS Code</th></tr></thead>
+      <tbody>
+        <tr><td><strong>产品形态</strong></td><td>AI 原生编辑器，基于 VS Code 生态</td><td>VS Code 编辑器 + 终端 Agent</td></tr>
+        <tr><td><strong>交互方式</strong></td><td>编辑器内聊天、选区编辑、多文件修改</td><td>命令行任务驱动、计划执行、跑命令验证</td></tr>
+        <tr><td><strong>最强场景</strong></td><td>日常编码、快速原型、前端/全栈开发</td><td>复杂任务、修测试、多文件重构、迁移</td></tr>
+        <tr><td><strong>上手门槛</strong></td><td>较低，接近普通编辑器体验</td><td>中等，需熟悉 CLI、Git diff、测试流程</td></tr>
+        <tr><td><strong>控制方式</strong></td><td>人机共同驾驶，所见即所得更强</td><td>任务委派，执行后审查更重要</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.22);">关键差异：Cursor 偏"编辑器体验"，Claude Code 偏"任务执行闭环"。</p>
+    <div class="slide-footer"><span class="meta">能力对比</span><span class="meta">06 / 17</span></div>
+  </section>
+
+  <!-- 07 Use Cases -->
+  <section class="slide bg-dark">
+    <div class="kicker">Use Cases</div>
+    <div class="slide-title">按任务类型选择工具</div>
+    <table>
+      <thead><tr><th>任务类型</th><th>更推荐工具</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr><td><strong>写组件 / 页面 / 局部逻辑</strong></td><td style="color:var(--blue)">Cursor</td><td>编辑器内交互快，选区修改自然</td></tr>
+        <tr><td><strong>快速搭建 MVP</strong></td><td style="color:var(--blue)">Cursor</td><td>从需求到代码的反馈链路短</td></tr>
+        <tr><td><strong>修复测试失败</strong></td><td style="color:var(--purple)">Claude Code</td><td>适合读取日志、修改代码、重新运行测试</td></tr>
+        <tr><td><strong>多文件重构</strong></td><td style="color:var(--purple)">Claude Code</td><td>任务规划和批量执行能力更强</td></tr>
+        <tr><td><strong>理解陌生代码库</strong></td><td style="color:rgba(255,255,255,0.55)">两者都可</td><td>Cursor 更直观，Claude Code 更适合深度分析</td></tr>
+        <tr><td><strong>企业团队规模化落地</strong></td><td style="color:rgba(255,255,255,0.55)">视合规要求而定</td><td>需要评估权限、审计、模型、数据策略</td></tr>
+      </tbody>
+    </table>
+    <div class="slide-footer"><span class="meta">场景选型</span><span class="meta">07 / 17</span></div>
+  </section>
+
+  <!-- 08 Best Workflow -->
+  <section class="slide bg-blue">
+    <div class="kicker">Best Workflow</div>
+    <div class="slide-title">推荐组合：编辑器 + Agent + 测试护栏</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>VS Code / Cursor：</strong>负责阅读代码、日常编辑、调试和可视化操作。</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Claude Code：</strong>负责复杂任务、多文件修改、修测试、执行命令。</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Git diff：</strong>负责人工审查，确认 AI 没有越界修改。</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><strong>测试 / lint / typecheck：</strong>负责自动化验证，给 AI 输出结果兜底。</div></div>
+    </div>
+    <div class="quote">最佳实践：<strong>人负责判断，AI 负责执行，测试负责兜底。</strong></div>
+    <div class="slide-footer"><span class="meta">推荐工作流</span><span class="meta">08 / 17</span></div>
+  </section>
+
+  <!-- 09 Integrated Workflow -->
+  <section class="slide bg-dark">
+    <div class="glow glow-purple" style="width:280px;height:280px;right:50px;bottom:50px;"></div>
+    <div class="kicker">Integrated Workflow</div>
+    <div class="slide-title">综合方案：Claude Code + VS Code + Cursor</div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag tag-blue">VS Code</span>
+        <h3>基础开发底座</h3>
+        <p>插件生态、调试、终端、Git、远程开发、项目运行环境，整个开发工作流的稳定底盘。</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-green">Cursor</span>
+        <h3>AI 编辑器主力</h3>
+        <p>日常编码、局部修改、代码解释、组件开发、快速原型和编辑器内 AI 协作。</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-purple">Claude Code</span>
+        <h3>终端工程 Agent</h3>
+        <p>复杂任务、多文件修改、重构、修测试、运行命令和仓库级任务执行。</p>
+      </div>
+    </div>
+    <div class="quote"><strong>Cursor 管"写得快"，Claude Code 管"改得深"，VS Code 管"跑得稳"。</strong></div>
+    <div class="slide-footer"><span class="meta">综合方案架构</span><span class="meta">09 / 17</span></div>
+  </section>
+
+  <!-- 10 Role Assignment -->
+  <section class="slide bg-dark">
+    <div class="kicker">Role Assignment</div>
+    <div class="slide-title">三件套分工</div>
+    <table>
+      <thead><tr><th>工具</th><th>核心职责</th><th>适合任务</th><th>不建议承担</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--blue)">Cursor</strong></td><td>编辑器内 AI 编码与局部上下文协作</td><td>写组件、改函数、解释代码、快速原型</td><td>完全无人审查的大规模重构</td></tr>
+        <tr><td><strong style="color:var(--green)">VS Code</strong></td><td>开发环境、插件生态、调试与项目控制台</td><td>调试、运行项目、管理插件、Git 操作</td><td>单独承担复杂 AI Agent 任务</td></tr>
+        <tr><td><strong style="color:var(--purple)">Claude Code</strong></td><td>终端 Agent、仓库级任务执行、多步骤工程操作</td><td>修测试、重构、迁移、批量修改</td><td>高频细碎的行级补全</td></tr>
+        <tr><td><strong style="color:rgba(255,255,255,0.5)">Git + Tests</strong></td><td>质量控制与变更验证</td><td>diff 审查、测试验证、lint、typecheck、回滚</td><td>替代人工架构判断</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.22);">小改用 Cursor，复杂任务用 Claude Code，最终由 Git 和测试把关。</p>
+    <div class="slide-footer"><span class="meta">工具分工</span><span class="meta">10 / 17</span></div>
+  </section>
+
+  <!-- 11 SOP -->
+  <section class="slide bg-blue">
+    <div class="kicker">Standard Operating Procedure</div>
+    <div class="slide-title">标准操作流程 SOP</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>明确任务：</strong>在 Issue、需求文档或 TODO 中写清目标、范围、验收标准。</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>选择工具：</strong>小范围编码交给 Cursor；复杂跨文件任务交给 Claude Code。</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>创建分支：</strong>每个 AI 任务单独建立 Git 分支，方便审查、回滚和对比。</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><strong>先让 AI 分析：</strong>要求 Claude Code 或 Cursor 先解释现状、列出相关文件和修改计划。</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><strong>执行修改：</strong>确认计划后再允许 AI 修改代码，严格限制修改范围。</div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body"><strong>验证质量：</strong>运行测试、lint、typecheck，并人工审查 Git diff。</div></div>
+    </div>
+    <div class="slide-footer"><span class="meta">操作流程</span><span class="meta">11 / 17</span></div>
+  </section>
+
+  <!-- 12 Issue to Commit -->
+  <section class="slide bg-dark">
+    <div class="kicker">Issue-to-Commit Flow</div>
+    <div class="slide-title">典型任务流：从 Issue 到提交</div>
+    <div class="split">
+      <div>
+        <p style="font-size:11px;font-weight:500;color:var(--text-dim);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:10px;">推荐流程</p>
+        <ul class="al">
+          <li><strong>Step 1：</strong>在 VS Code / Cursor 中阅读需求和相关代码</li>
+          <li><strong>Step 2：</strong>用 Claude Code 扫描仓库并定位影响范围</li>
+          <li><strong>Step 3：</strong>让 Claude Code 输出修改计划，不立即动手</li>
+          <li><strong>Step 4：</strong>确认后执行修改，多文件任务由 Claude Code 完成</li>
+          <li><strong>Step 5：</strong>用 Cursor 做局部优化、命名调整、可读性增强</li>
+          <li><strong>Step 6：</strong>运行测试、lint、typecheck</li>
+          <li><strong>Step 7：</strong>审查 Git diff，生成 commit message</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag tag-green">质量门禁</span>
+        <h3>提交前检查清单</h3>
+        <ul class="al">
+          <li>是否只修改了相关文件？</li>
+          <li>是否引入了不必要依赖？</li>
+          <li>是否破坏现有接口？</li>
+          <li>测试是否通过？</li>
+          <li>类型检查是否通过？</li>
+          <li>commit message 是否准确？</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:14px;">AI 可以加速执行，但<strong>提交代码前的判断权必须保留在人手里。</strong></div>
+    <div class="slide-footer"><span class="meta">从任务到提交</span><span class="meta">12 / 17</span></div>
+  </section>
+
+  <!-- 13 Daily Collaboration -->
+  <section class="slide bg-dark">
+    <div class="kicker">Daily Collaboration Pattern</div>
+    <div class="slide-title">日常开发中的协作模式</div>
+    <table>
+      <thead><tr><th>开发场景</th><th>主工具</th><th>推荐做法</th></tr></thead>
+      <tbody>
+        <tr><td><strong>写一个新组件</strong></td><td style="color:var(--blue)">Cursor</td><td>用 Cursor 生成组件结构，再手动调整交互和样式细节</td></tr>
+        <tr><td><strong>修一个复杂 bug</strong></td><td style="color:var(--purple)">Claude Code</td><td>先让 Claude Code 分析日志和调用链，再用 Cursor 局部修正</td></tr>
+        <tr><td><strong>大规模重构</strong></td><td style="color:var(--purple)">Claude Code</td><td>让 Claude Code 分阶段改，每阶段都跑测试和审 diff</td></tr>
+        <tr><td><strong>理解陌生模块</strong></td><td style="color:var(--purple)">Claude Code</td><td>Claude Code 做全局解释，Cursor 做文件内细节解释</td></tr>
+        <tr><td><strong>快速原型开发</strong></td><td style="color:var(--blue)">Cursor</td><td>Cursor 快速搭框架，Claude Code 后续补测试和整理结构</td></tr>
+        <tr><td><strong>发布前清理</strong></td><td style="color:var(--purple)">Claude Code</td><td>检查 TODO、测试失败、类型错误、重复代码和潜在风险</td></tr>
+      </tbody>
+    </table>
+    <div class="slide-footer"><span class="meta">日常协作模式</span><span class="meta">13 / 17</span></div>
+  </section>
+
+  <!-- 14 Selection Guide -->
+  <section class="slide bg-dark">
+    <div class="kicker">Selection Guide</div>
+    <div class="slide-title">不同团队的选型建议</div>
+    <div class="grid g3">
+      <div class="card"><span class="tag tag-green">个人开发者</span><h3>优先 Cursor</h3><p>上手快、体验顺、适合快速构建产品。可搭配 Claude Code 处理复杂任务。</p></div>
+      <div class="card"><span class="tag tag-blue">创业团队</span><h3>Cursor + Claude Code</h3><p>Cursor 提升日常开发速度；Claude Code 处理 issue、重构、测试修复。</p></div>
+      <div class="card"><span class="tag tag-purple">工程化团队</span><h3>VS Code + Claude Code</h3><p>围绕 Git、CI、测试、脚本形成可控的 Agent 开发流程。</p></div>
+      <div class="card"><span class="tag tag-amber">大型企业</span><h3>先看合规</h3><p>重点评估代码隐私、权限控制、审计日志、模型供应商和企业版能力。</p></div>
+      <div class="card"><span class="tag tag-blue">Java / Kotlin 团队</span><h3>考虑 JetBrains</h3><p>传统 IDE 能力仍然很强，AI 工具应与语言生态结合评估。</p></div>
+      <div class="card"><span class="tag tag-green">前端 / 全栈团队</span><h3>Cursor 很有优势</h3><p>对 TypeScript、React、Next.js、Node.js、Python 等场景体验突出。</p></div>
+    </div>
+    <div class="slide-footer"><span class="meta">团队建议</span><span class="meta">14 / 17</span></div>
+  </section>
+
+  <!-- 15 Risk Management -->
+  <section class="slide bg-dark">
+    <div class="glow glow-blue" style="width:260px;height:260px;right:0;bottom:40px;"></div>
+    <div class="kicker">Risk Management</div>
+    <div class="slide-title">AI Coding 的风险与控制</div>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag tag-amber">主要风险</span>
+        <ul class="al">
+          <li>AI 理解错业务逻辑</li>
+          <li>过度修改无关文件</li>
+          <li>生成看似正确但不可维护的代码</li>
+          <li>引入安全隐患或性能问题</li>
+          <li>企业代码隐私和合规风险</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag tag-green">控制手段</span>
+        <ul class="al">
+          <li>每个任务单独分支</li>
+          <li>先让 AI 给计划，再允许修改</li>
+          <li>强制审查 Git diff</li>
+          <li>跑测试、lint、typecheck</li>
+          <li>限制任务范围和文件范围</li>
+          <li>敏感项目使用企业合规方案</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote">没有测试的 AI 编程，就像夜里开车不开灯：能开，但最好别飙。</div>
+    <div class="slide-footer"><span class="meta">风险控制</span><span class="meta">15 / 17</span></div>
+  </section>
+
+  <!-- 16 Prompt Template -->
+  <section class="slide bg-dark">
+    <div class="kicker">Prompt Template</div>
+    <div class="slide-title">Claude Code + Cursor 协作提示词模板</div>
+    <div class="code-block">
+      <pre><strong>请先不要修改代码。</strong>
+
+目标：实现/修复/重构：{具体任务}
+
+请先完成以下步骤：
+1. 阅读项目结构；
+2. 找到与该任务相关的文件；
+3. 总结当前实现逻辑；
+4. 判断可能影响的模块；
+5. 给出修改计划；
+6. 标明哪些部分适合批量修改，哪些建议在 Cursor 中手动调整。
+
+限制：
+- 不要修改无关文件；不要引入大型新依赖；
+- 不要改变公共 API，除非明确说明；
+- 修改后需要运行测试、lint、typecheck。
+
+<strong>等我确认计划后，再开始修改。</strong></pre>
+    </div>
+    <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.22);">核心：先分析，后执行；先限定范围，再让 AI 动手。</p>
+    <div class="slide-footer"><span class="meta">提示词模板</span><span class="meta">16 / 17</span></div>
+  </section>
+
+  <!-- 17 Finale -->
+  <section class="slide bg-black">
+    <div class="glow glow-blue" style="width:340px;height:340px;left:-60px;top:20px;"></div>
+    <div class="glow glow-purple" style="width:280px;height:280px;right:-20px;bottom:60px;"></div>
+    <div class="kicker">Final Takeaways</div>
+    <div class="slide-title">三件套是当前更稳的 AI Coding 方案</div>
+    <div class="grid g3" style="margin-bottom:18px;">
+      <div class="card"><h3 class="hl-blue">Cursor</h3><p>高频编码、局部修改、页面开发、组件生成和编辑器内 AI 交互。</p></div>
+      <div class="card"><h3 class="hl-purple">Claude Code</h3><p>复杂任务、仓库级理解、多文件修改、重构、修测试和执行命令。</p></div>
+      <div class="card"><h3 class="hl-green">VS Code + Git + Tests</h3><p>开发底座、调试、插件生态、版本控制、质量验证和最终兜底。</p></div>
+    </div>
+    <div class="quote" style="font-size:15px;">
+      <strong>Cursor 做贴手开发，Claude Code 做复杂执行，VS Code / Git / 测试做工程控制。</strong><br><br>
+      <span style="font-size:13px;font-weight:400;">这不是简单的工具叠加，而是一套新的开发分工：人负责目标和判断，AI 负责执行和探索，工程体系负责验证和约束。</span>
+    </div>
+    <div class="slide-footer"><span class="meta">AI Coding 选型总结</span><span class="meta">17 / 17</span></div>
+  </section>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav" id="nav">
+  <button class="nav-btn" onclick="prevSlide()">← 上一页</button>
+  <div class="dots" id="dots"></div>
+  <span class="nav-count" id="count">1 / 17</span>
+  <button class="nav-btn" onclick="nextSlide()">下一页 →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('dots');
+  const countEl = document.getElementById('count');
+  let cur = 0;
+  const total = slides.length;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => go(i);
+    dotsEl.appendChild(d);
+  });
+
+  function go(n) {
+    slides[cur].classList.remove('active');
+    dotsEl.children[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(n, total - 1));
+    slides[cur].classList.add('active');
+    dotsEl.children[cur].classList.add('active');
+    countEl.textContent = (cur + 1) + ' / ' + total;
+  }
+
+  function nextSlide() { go(cur + 1); }
+  function prevSlide() { go(cur - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(total - 1);
+  });
+</script>
+
+</body>
+</html>

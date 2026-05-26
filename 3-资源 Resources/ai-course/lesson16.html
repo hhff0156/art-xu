@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型微调与 LoRA</title>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#e8b84b;--blue:#4a9eff;--teal:#2dd4bf;--purple:#a78bfa;--coral:#f97066;--bg:#0a0e1a;--card:#111827;--t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;--bdr:rgba(255,255,255,0.08);--bdg:rgba(232,184,75,0.25)}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+#deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5% 7%;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 12.5%,rgba(255,255,255,0.008) 12.5%,rgba(255,255,255,0.008) calc(12.5% + 1px));pointer-events:none}
+#ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(10,14,26,0.92);border:1px solid var(--bdr);border-radius:40px;padding:10px 22px;z-index:9999;backdrop-filter:blur(10px)}
+#ctrl button{background:none;border:1px solid var(--bdr);color:var(--t2);font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:all .15s}
+#ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .3s;z-index:9999}
+.sh{display:flex;align-items:center;gap:3%;margin-bottom:4%;flex-shrink:0}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(16px,2.4vw,30px);font-weight:600;color:var(--t1);white-space:nowrap}
+.al{flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+.pn{position:absolute;bottom:3%;right:7%;font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3)}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t3);margin-bottom:4%;line-height:1.6;flex-shrink:0}
+.c1{color:var(--blue)}.c2{color:var(--purple)}.c3{color:var(--teal)}.c4{color:var(--gold)}.c5{color:var(--coral)}
+.b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}.b4{background:var(--gold)}.b5{background:var(--coral)}
+.cover{justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 75% 55% at 82% 50%,#1a2a4a,var(--bg) 70%)}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:4px;color:var(--gold);margin-bottom:2%}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:2%}
+.cover h1 span{color:var(--gold)}
+.c-sub{font-size:clamp(12px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:5%;max-width:48%;line-height:1.75}
+.ctag{display:inline-block;border:1px solid var(--bdg);color:var(--gold);font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-right:8px;margin-bottom:8px}
+.orb{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:50%;opacity:.1}
+.orb circle{fill:none;stroke:var(--blue);stroke-width:1}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:2%;flex:1}
+.pc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5% 4%;position:relative}
+.pb{position:absolute;top:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0}
+.pi{font-size:clamp(18px,2vw,26px);margin-bottom:8%;display:block}
+.pp{font-size:clamp(9px,0.85vw,11px);letter-spacing:2px;color:var(--t3);margin-bottom:6%}
+.pn2{font-family:'Noto Serif SC',serif;font-size:clamp(11px,1.2vw,15px);font-weight:600;color:var(--t1);margin-bottom:10%;line-height:1.4}
+.pkw{font-size:clamp(9px,0.95vw,12px);color:var(--t3);line-height:2.1}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%;display:flex;flex-direction:column}
+.ty{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-2px;margin-bottom:2%}
+.th{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:4%;line-height:1.4}
+.tp{list-style:none}
+.tp li{font-size:clamp(10px,1.1vw,13px);color:var(--t2);padding:3% 0 3% 6%;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tp li:last-child{border-bottom:none}
+.tp li::before{content:'';position:absolute;left:0;top:1em;width:5px;height:1px;background:var(--t3)}
+.ts{margin-top:auto;padding-top:4%;font-size:clamp(9px,0.9vw,11px);color:var(--gold);font-style:italic;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06)}
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;flex:1}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:4px;padding:5%}
+.cl{font-size:clamp(8px,0.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:6%}
+.ct{font-family:'Noto Serif SC',serif;font-size:clamp(12px,1.35vw,16px);font-weight:600;margin-bottom:5%;line-height:1.4}
+.cb{font-size:clamp(10px,1.1vw,13px);color:var(--t2);line-height:1.75}
+.cb p{margin-bottom:8%}.cb p:last-child{margin-bottom:0}
+.tr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5%}
+.tg{font-size:clamp(9px,0.85vw,11px);padding:2px 8px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--bdr)}
+.ew{flex:1;overflow:hidden}
+.et{width:100%;border-collapse:collapse}
+.et th{font-size:clamp(9px,0.9vw,11px);letter-spacing:2px;color:var(--t3);text-align:left;padding:2.4%;border-bottom:1px solid var(--bdr);font-weight:400}
+.et td{font-size:clamp(10px,1.05vw,13px);color:var(--t2);padding:2.4%;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.6}
+.et tr:last-child td{border-bottom:none}
+.et td:first-child{color:var(--t1);font-weight:500}
+.ml{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0;margin:3% 0 4%}
+.mn{background:var(--card);border:1px solid var(--bdr);border-radius:3px;padding:2% 3%;font-size:clamp(10px,1.1vw,13px);color:var(--t1);white-space:nowrap}
+.ma{color:var(--gold);font-size:clamp(12px,1.4vw,16px);padding:0 1%}
+.concl{justify-content:center;background:radial-gradient(ellipse 65% 55% at 30% 50%,#0f1f3d,var(--bg) 70%)}
+.cq{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.8vw,22px);font-weight:400;line-height:1.9;color:var(--t1);max-width:75%;margin:0 auto 5%;text-align:center}
+.cq em{color:var(--gold);font-style:normal}
+.ctags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xtag{font-size:clamp(9px,1vw,12px);padding:5px 16px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr);color:var(--t2)}
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="hint">← → 或点击按钮翻页</div>
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide cover active">
+  <div class="c-eye">LESSON 16 &nbsp;|&nbsp; FINE-TUNING &amp; LoRA</div>
+  <h1>模型微调 <span>与 LoRA</span></h1>
+  <p class="c-sub">让通用大模型变成"懂你业务的专家"：理解 SFT、LoRA、QLoRA、<br>PEFT 的技术路线与企业落地选择</p>
+  <div>
+    <span class="ctag">SFT</span><span class="ctag">LoRA</span><span class="ctag">QLoRA</span>
+    <span class="ctag">PEFT</span><span class="ctag">Adapter</span><span class="ctag">DoRA</span>
+  </div>
+  <svg class="orb" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="110"/>
+    <circle cx="300" cy="300" r="190"/>
+    <circle cx="300" cy="300" r="265"/>
+    <circle cx="300" cy="300" r="295" stroke-dasharray="4 8"/>
+  </svg>
+  <div class="pn">01 / 10</div>
+</div>
+
+<!-- S02 Why fine-tune -->
+<div class="slide">
+  <div class="sh"><span class="sn">02</span><h2>为什么要做模型微调</h2><div class="al"></div></div>
+  <p class="si">通用大模型像"高学历的应届生"——什么都懂一点，但不熟你公司业务。微调就是"师傅带徒弟"，把行业知识、业务规则、表达风格刻进模型权重。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">动机 1</div>
+      <div class="ct c1">领域专精</div>
+      <div class="cb">
+        <p>医疗、法律、金融、制造、科研等专业场景，通用模型难以满足精度与术语要求。</p>
+        <p>微调可显著提升垂直领域任务的准确率与术语一致性。</p>
+      </div>
+      <div class="tr"><span class="tg">医法金</span><span class="tg">术语精准</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">动机 2</div>
+      <div class="ct c2">风格定制</div>
+      <div class="cb">
+        <p>客服话术、品牌语调、内部文档格式等需要稳定一致的输出风格。</p>
+        <p>Prompt 难以稳定约束，微调能"教会"模型自然地保持风格。</p>
+      </div>
+      <div class="tr"><span class="tg">话术统一</span><span class="tg">品牌语调</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">动机 3</div>
+      <div class="ct c3">推理成本</div>
+      <div class="cb">
+        <p>把"长 Prompt + 大模型"压缩为"短 Prompt + 微调小模型"，单次推理成本可降一个数量级。</p>
+        <p>同时降低延迟，提升高并发场景的可用性。</p>
+      </div>
+      <div class="tr"><span class="tg">成本</span><span class="tg">延迟</span><span class="tg">小模型</span></div>
+    </div>
+  </div>
+  <div class="pn">02 / 10</div>
+</div>
+
+<!-- S03 Fine-tune vs Prompt vs RAG -->
+<div class="slide">
+  <div class="sh"><span class="sn">03</span><h2>Prompt vs RAG vs 微调：如何选择</h2><div class="al"></div></div>
+  <div class="ew">
+    <table class="et">
+      <thead>
+        <tr>
+          <th style="width:14%">方案</th>
+          <th style="width:21%">解决的问题</th>
+          <th style="width:21%">优势</th>
+          <th style="width:21%">劣势</th>
+          <th style="width:23%">典型场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Prompt 工程</td><td>引导通用能力</td><td>零成本、迭代快</td><td>受上下文长度限制</td><td>原型验证、轻量任务</td></tr>
+        <tr><td>RAG 检索增强</td><td>注入私有/最新知识</td><td>知识可更新、来源可追溯</td><td>需检索基础设施</td><td>知识问答、客服、搜索</td></tr>
+        <tr><td>SFT 全参微调</td><td>深度定制能力与风格</td><td>效果上限高、推理高效</td><td>训练成本高、数据要求高</td><td>专业领域核心模型</td></tr>
+        <tr><td>LoRA / QLoRA</td><td>低成本快速微调</td><td>训练成本低、可叠加切换</td><td>极端专业场景效果略低</td><td>多任务、多租户、企业内</td></tr>
+        <tr><td>持续预训练</td><td>注入海量领域语料</td><td>构建行业基础模型</td><td>成本巨大、需大数据</td><td>行业大模型、央企科研</td></tr>
+        <tr><td>组合方案</td><td>知识 + 能力双优化</td><td>覆盖大多数实际需求</td><td>系统复杂、运维成本高</td><td>大型企业 AI 平台</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">03 / 10</div>
+</div>
+
+<!-- S04 Full Fine-tune -->
+<div class="slide">
+  <div class="sh"><span class="sn">04</span><h2>全参微调（Full Fine-Tuning）</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c1">原理</div>
+      <div class="th">更新模型所有参数</div>
+      <ul class="tp">
+        <li>对预训练模型的所有权重做梯度更新，效果上限最高</li>
+        <li>需要存储完整优化器状态，显存占用是模型本身的 3—4 倍</li>
+        <li>70B 模型全参微调通常需要 8 卡 A100 80G 起步</li>
+        <li>每个微调结果都是完整的新模型，存储与部署成本高</li>
+        <li>易"灾难性遗忘"——原有通用能力被覆盖</li>
+      </ul>
+      <div class="ts">效果天花板最高，但成本与风险也最高</div>
+    </div>
+    <div class="tc">
+      <div class="ty c5">挑战</div>
+      <div class="th">为什么 PEFT 兴起</div>
+      <ul class="tp">
+        <li>模型参数从 7B 涨到 70B、400B，全参微调难以负担</li>
+        <li>企业常需多版本（金融版、法务版、客服版），存储压力大</li>
+        <li>小数据集上全参微调容易过拟合</li>
+        <li>需要"高效微调（PEFT）"——只动一小部分参数</li>
+        <li>LoRA 系列方法应运而生，成为事实标准</li>
+      </ul>
+      <div class="ts">PEFT = Parameter-Efficient Fine-Tuning</div>
+    </div>
+  </div>
+  <div class="pn">04 / 10</div>
+</div>
+
+<!-- S05 LoRA -->
+<div class="slide">
+  <div class="sh"><span class="sn">05</span><h2>LoRA：低秩适配的革命</h2><div class="al"></div></div>
+  <p class="si">LoRA（Low-Rank Adaptation）的核心洞察：模型微调过程中权重的"变化量"是低秩的，所以只需要训练两个小矩阵相乘。</p>
+  <div class="cg3">
+    <div class="cc">
+      <div class="cl">数学</div>
+      <div class="ct c1">W' = W + BA</div>
+      <div class="cb">
+        <p>原权重 W 冻结不动，引入 B（d×r）和 A（r×k）两个低秩矩阵相乘作为增量。</p>
+        <p>r 通常取 8 / 16 / 32 / 64，相比原权重维度小两到三个数量级。</p>
+      </div>
+      <div class="tr"><span class="tg">低秩分解</span><span class="tg">冻结 W</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">收益</div>
+      <div class="ct c2">参数下降 100—1000 倍</div>
+      <div class="cb">
+        <p>可训练参数从数十亿降到百万级，显存与训练时间显著下降。</p>
+        <p>训练完只需保存 LoRA 权重（几十 MB），多任务可热切换。</p>
+      </div>
+      <div class="tr"><span class="tg">省显存</span><span class="tg">省存储</span><span class="tg">可热切换</span></div>
+    </div>
+    <div class="cc">
+      <div class="cl">部署</div>
+      <div class="ct c3">推理零开销</div>
+      <div class="cb">
+        <p>推理时可将 BA 合并到 W 中（W' = W + BA），不增加任何延迟。</p>
+        <p>S-LoRA、vLLM 等框架支持单 GPU 同时服务上千个 LoRA。</p>
+      </div>
+      <div class="tr"><span class="tg">合并</span><span class="tg">多租户</span><span class="tg">S-LoRA</span></div>
+    </div>
+  </div>
+  <div class="pn">05 / 10</div>
+</div>
+
+<!-- S06 QLoRA -->
+<div class="slide">
+  <div class="sh"><span class="sn">06</span><h2>QLoRA：单卡微调 65B 大模型</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c4">QLoRA</div>
+      <div class="th">量化 + LoRA 的杰作</div>
+      <ul class="tp">
+        <li>把基座模型量化到 4-bit（NF4 数据类型，专为正态分布权重设计）</li>
+        <li>在 4-bit 模型上叠加 LoRA 训练，训练时计算用 BF16 保证精度</li>
+        <li>双重量化（Double Quantization）压缩量化常数，进一步省显存</li>
+        <li>分页优化器（Paged Optimizer）应对训练时的显存峰值</li>
+        <li>使 65B 模型可以在单张 48GB GPU 上完成微调</li>
+      </ul>
+      <div class="ts">"消费级硬件训练大模型"成为可能</div>
+    </div>
+    <div class="tc">
+      <div class="ty c2">演进</div>
+      <div class="th">LoRA 家族的快速迭代</div>
+      <ul class="tp">
+        <li>DoRA：把权重分解为方向 + 模长，效果接近全参微调</li>
+        <li>VeRA：跨层共享随机投影矩阵，参数量再降十倍</li>
+        <li>LongLoRA：扩展上下文长度的高效微调方案</li>
+        <li>MoE-LoRA：多个 LoRA 专家组合，按任务路由激活</li>
+        <li>Mixture-of-LoRAs：用一组 LoRA 模拟轻量级 MoE</li>
+      </ul>
+      <div class="ts">LoRA 的护城河被持续加深</div>
+    </div>
+  </div>
+  <div class="pn">06 / 10</div>
+</div>
+
+<!-- S07 Data -->
+<div class="slide">
+  <div class="sh"><span class="sn">07</span><h2>微调数据：决定成败的真正关键</h2><div class="al"></div></div>
+  <p class="si">数据决定微调结果的上限。一句话原则——"少而精，远胜多而杂"。1 万条高质量数据通常优于 10 万条噪声数据。</p>
+  <div class="pg">
+    <div class="pc"><div class="pb b1"></div><span class="pi c1">①</span><div class="pp">来源</div><div class="pn2">真实业务对话</div><div class="pkw">客服记录<br>客户咨询<br>已审专家回复<br>历史工单</div></div>
+    <div class="pc"><div class="pb b2"></div><span class="pi c2">②</span><div class="pp">合成</div><div class="pn2">大模型生成</div><div class="pkw">Self-Instruct<br>Evol-Instruct<br>需人工抽检<br>避免幻觉</div></div>
+    <div class="pc"><div class="pb b3"></div><span class="pi c3">③</span><div class="pp">清洗</div><div class="pn2">去噪去重</div><div class="pkw">语义去重<br>毒性过滤<br>格式归一<br>长尾平衡</div></div>
+    <div class="pc"><div class="pb b4"></div><span class="pi c4">④</span><div class="pp">标注</div><div class="pn2">质量校验</div><div class="pkw">多人复核<br>边界用例<br>反例补充<br>评测集隔离</div></div>
+  </div>
+  <div class="pn">07 / 10</div>
+</div>
+
+<!-- S08 Workflow -->
+<div class="slide">
+  <div class="sh"><span class="sn">08</span><h2>企业微调全流程</h2><div class="al"></div></div>
+  <div class="ml">
+    <span class="mn">需求定义</span><span class="ma">→</span>
+    <span class="mn">基座选择</span><span class="ma">→</span>
+    <span class="mn">数据治理</span><span class="ma">→</span>
+    <span class="mn">微调训练</span><span class="ma">→</span>
+    <span class="mn">评测对比</span><span class="ma">→</span>
+    <span class="mn">部署监控</span><span class="ma">→</span>
+    <span class="mn">持续迭代</span>
+  </div>
+  <div class="cg3" style="margin-top:3%">
+    <div class="cc">
+      <div class="cl">前期</div>
+      <div class="ct c1">明确"为什么微调"</div>
+      <div class="cb">
+        <p>先尝试 Prompt + RAG，验证是否能满足需求；不能时再决定微调。</p>
+        <p>定义可量化指标：准确率、风格一致性、降幻觉率、单次成本。</p>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cl">中期</div>
+      <div class="ct c2">基座 + 方法 + 超参</div>
+      <div class="cb">
+        <p>基座选择：开源（Qwen / Llama / DeepSeek）或闭源 API 微调。</p>
+        <p>常用超参：学习率 1e-4 量级、epoch 2—4、LoRA rank 16—64。</p>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cl">后期</div>
+      <div class="ct c3">评测 → 上线 → 反馈</div>
+      <div class="cb">
+        <p>建立独立评测集和盲测对比，确认相对基线确实提升。</p>
+        <p>线上监控漂移、问题样本回流，构建数据飞轮持续迭代。</p>
+      </div>
+    </div>
+  </div>
+  <div class="pn">08 / 10</div>
+</div>
+
+<!-- S09 Pitfalls -->
+<div class="slide">
+  <div class="sh"><span class="sn">09</span><h2>常见坑与最佳实践</h2><div class="al"></div></div>
+  <div class="tg2">
+    <div class="tc">
+      <div class="ty c5">陷阱</div>
+      <div class="th">企业微调常见失败模式</div>
+      <ul class="tp">
+        <li>"为微调而微调"——其实 Prompt + RAG 就能解决</li>
+        <li>数据量小且单一，模型在通用任务上能力倒退（灾难性遗忘）</li>
+        <li>评测集与训练集"同源"，线上效果与离线评测严重脱节</li>
+        <li>过度提高学习率或训练轮次，模型只会复读训练数据</li>
+        <li>忽视模型版本管理，多个版本混用导致结果难追溯</li>
+      </ul>
+      <div class="ts">微调不是银弹，它是"最后一公里"工具</div>
+    </div>
+    <div class="tc">
+      <div class="ty c4">最佳实践</div>
+      <div class="th">让微调真正产生价值</div>
+      <ul class="tp">
+        <li>先 Prompt → 再 RAG → 最后微调，按 ROI 阶梯升级</li>
+        <li>混入一定比例通用对齐数据，缓解能力倒退</li>
+        <li>建立"训练—评测—线上"三套独立数据集</li>
+        <li>从 LoRA 起步，必要时再考虑全参或继续预训练</li>
+        <li>一切微调都要有可量化的业务指标对照基线</li>
+      </ul>
+      <div class="ts">数据质量、评测体系、迭代节奏决定一切</div>
+    </div>
+  </div>
+  <div class="pn">09 / 10</div>
+</div>
+
+<!-- S10 CONCLUSION -->
+<div class="slide concl">
+  <div class="sh" style="justify-content:center;margin-bottom:4%"><span class="sn">10</span><h2>总结</h2><div class="al" style="flex:none;width:60px"></div></div>
+  <p class="cq">微调是把通用智能<em>"翻译为业务能力"</em>的关键工序。LoRA 与 QLoRA 让<em>"百亿大模型在单卡上落地"</em>从奢望变成现实，而真正决定结果上限的，永远是<em>数据质量、评测体系与持续迭代的工程文化</em>。</p>
+  <div class="ctags">
+    <span class="xtag">Prompt → RAG → 微调</span>
+    <span class="xtag">SFT 全参</span>
+    <span class="xtag">LoRA · QLoRA · DoRA</span>
+    <span class="xtag">数据决定上限</span>
+    <span class="xtag">评测决定方向</span>
+  </div>
+  <div class="pn">10 / 10</div>
+</div>
+
+</div>
+
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 10</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 10;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

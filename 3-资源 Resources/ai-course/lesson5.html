@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>企业高管 AI 提效实战课：Prompt 与 Monica 轻量化应用</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif}
+
+/* ── Engine ──────────────────────────── */
+.deck{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(32px,4.5vh,64px) clamp(28px,7vw,108px) clamp(48px,5.5vh,72px);opacity:0;transform:translateX(32px);transition:opacity .44s cubic-bezier(.4,0,.2,1),transform .44s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto;z-index:2}
+.slide.center{align-items:center;text-align:center}
+
+/* ── Backgrounds ─────────────────────── */
+.bg-cover{background:radial-gradient(ellipse 90% 70% at 50% 25%,#0a1828 0%,#000 70%)}
+.bg-dark{background:#000}
+.bg-blue{background:radial-gradient(ellipse 75% 65% at 28% 45%,#050e1c 0%,#000 68%)}
+.bg-teal{background:radial-gradient(ellipse 70% 60% at 60% 40%,#031414 0%,#000 68%)}
+.bg-purple{background:radial-gradient(ellipse 70% 60% at 55% 38%,#0d0820 0%,#000 68%)}
+.bg-end{background:radial-gradient(ellipse 80% 70% at 45% 30%,#0a1828 0%,#000 70%)}
+
+/* ── Eyebrow ─────────────────────────── */
+.eyebrow{font-size:clamp(10px,1vw,13px);font-weight:600;letter-spacing:.13em;text-transform:uppercase;margin-bottom:clamp(10px,1.6vh,18px);display:flex;align-items:center;gap:9px;flex-shrink:0;color:#6e6e73}
+.eyebrow::before{content:"";display:block;width:22px;height:2px;border-radius:2px;flex-shrink:0}
+.eb-blue::before{background:linear-gradient(90deg,#2997ff,#bf5af2)}.eb-blue{color:#2997ff}
+.eb-teal::before{background:linear-gradient(90deg,#5ac8f5,#30d158)}.eb-teal{color:#5ac8f5}
+.eb-green::before{background:linear-gradient(90deg,#30d158,#34c759)}.eb-green{color:#30d158}
+.eb-orange::before{background:linear-gradient(90deg,#ff9f0a,#ff6b00)}.eb-orange{color:#ff9f0a}
+.eb-red::before{background:linear-gradient(90deg,#ff453a,#ff9f0a)}.eb-red{color:#ff453a}
+
+/* ── Typography ──────────────────────── */
+h1{font-size:clamp(38px,5.8vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.044em;color:#f5f5f7;max-width:1000px}
+h2{font-size:clamp(24px,3.5vw,50px);line-height:1.09;font-weight:700;letter-spacing:-.036em;color:#f5f5f7;max-width:1040px;margin-bottom:clamp(12px,1.8vh,20px)}
+h3{font-size:clamp(13px,1.32vw,18px);font-weight:600;letter-spacing:-.01em;color:#f5f5f7;margin-bottom:5px}
+p.lead{font-size:clamp(14px,1.45vw,20px);line-height:1.62;color:#a1a1a6;max-width:860px;margin-top:clamp(8px,1.3vh,14px)}
+
+.grad{background:linear-gradient(95deg,#2997ff 10%,#bf5af2 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-teal{background:linear-gradient(95deg,#5ac8f5,#30d158);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-warm{background:linear-gradient(95deg,#ff9f0a,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.blue{color:#2997ff}.teal{color:#5ac8f5}.green{color:#30d158}
+.orange{color:#ff9f0a}.red{color:#ff453a}.silver{color:#8e8e93}.purple{color:#bf5af2}
+
+/* ── Cards ───────────────────────────── */
+.cards{display:grid;gap:clamp(9px,1vw,13px);width:100%;margin-top:clamp(12px,2vh,22px)}
+.c2{grid-template-columns:repeat(2,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.c6{grid-template-columns:repeat(6,1fr)}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:clamp(13px,1.3vw,18px);padding:clamp(14px,1.6vw,22px)}
+.card.blue-c{background:rgba(41,151,255,.07);border-color:rgba(41,151,255,.22)}
+.card.teal-c{background:rgba(90,200,245,.07);border-color:rgba(90,200,245,.22)}
+.card.green-c{background:rgba(48,209,88,.07);border-color:rgba(48,209,88,.22)}
+.card.warn-c{background:rgba(255,159,10,.07);border-color:rgba(255,159,10,.22)}
+.card.danger-c{background:rgba(255,69,58,.07);border-color:rgba(255,69,58,.22)}
+.card.purple-c{background:rgba(191,90,242,.07);border-color:rgba(191,90,242,.22)}
+.card.ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
+.card h3{color:#f5f5f7}
+.card p{font-size:clamp(12px,1.1vw,15px);color:#86868b;line-height:1.5;margin:0}
+.card .num{font-size:clamp(24px,2.5vw,34px);font-weight:700;background:linear-gradient(135deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:7px;line-height:1}
+.card.span2{grid-column:1/-1}
+
+/* ── Prompt block ────────────────────── */
+.prompt-block{background:rgba(15,23,42,.9);border:1px solid rgba(90,200,245,.2);border-radius:clamp(12px,1.2vw,16px);padding:clamp(14px,1.6vw,22px);font-size:clamp(12px,1.1vw,15px);color:#bae6fd;line-height:1.7;white-space:pre-wrap;font-family:"SF Mono","Fira Code",monospace;margin-top:clamp(10px,1.4vh,16px)}
+.prompt-block .comment{color:#64748b}
+
+/* ── Statement ───────────────────────── */
+.statement{padding:clamp(18px,2.2vw,30px);border-radius:clamp(13px,1.4vw,20px);max-width:1000px}
+.st-blue{background:rgba(41,151,255,.07);border:1px solid rgba(41,151,255,.2)}
+.st-teal{background:rgba(90,200,245,.07);border:1px solid rgba(90,200,245,.2)}
+.st-green{background:rgba(48,209,88,.07);border:1px solid rgba(48,209,88,.2)}
+.st-orange{background:rgba(255,159,10,.07);border:1px solid rgba(255,159,10,.2)}
+.st-neutral{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.big-quote{font-size:clamp(18px,2.5vw,36px);line-height:1.42;font-weight:600;letter-spacing:-.03em;color:#f5f5f7}
+
+/* ── Note ────────────────────────────── */
+.note{margin-top:clamp(12px,1.8vh,20px);padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,22px);border-radius:clamp(9px,.9vw,13px);font-size:clamp(12px,1.1vw,15px);color:#a1a1a6;line-height:1.55;max-width:1060px}
+.note.blue{background:rgba(41,151,255,.07);border-left:3px solid #2997ff}
+.note.teal{background:rgba(90,200,245,.07);border-left:3px solid #5ac8f5}
+.note.green{background:rgba(48,209,88,.07);border-left:3px solid #30d158}
+.note.orange{background:rgba(255,159,10,.07);border-left:3px solid #ff9f0a}
+.note.red{background:rgba(255,69,58,.07);border-left:3px solid #ff453a}
+
+/* ── Table ───────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;margin-top:clamp(12px,1.8vh,20px)}
+.tbl th{padding:clamp(8px,.9vh,11px) clamp(11px,1.1vw,15px);font-size:clamp(10px,.95vw,12px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6e6e73;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;white-space:nowrap}
+.tbl td{padding:clamp(11px,1.3vh,15px) clamp(11px,1.1vw,15px);font-size:clamp(12px,1.1vw,15px);color:#a1a1a6;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:top;line-height:1.45}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{color:#f5f5f7;font-weight:500}
+.tbl td strong{color:#f5f5f7;font-weight:500}
+.tbl .hi-blue td:first-child{color:#2997ff}
+.tbl .hi-teal td:first-child{color:#5ac8f5}
+.tbl .hi-green td:first-child{color:#30d158}
+.tbl .hi-orange td:first-child{color:#ff9f0a}
+
+/* ── Flow ────────────────────────────── */
+.flow{display:flex;align-items:stretch;width:100%;margin-top:clamp(12px,1.8vh,20px)}
+.flow-step{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:clamp(11px,1.1vw,15px);padding:clamp(12px,1.4vw,18px) clamp(7px,.8vw,11px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.flow-step.teal-f{background:rgba(90,200,245,.07);border-color:rgba(90,200,245,.2)}
+.flow-arrow{display:flex;align-items:center;color:#5ac8f5;font-size:clamp(13px,1.2vw,17px);padding:0 clamp(3px,.4vw,7px);flex-shrink:0}
+.flow-title{font-size:clamp(11px,1.05vw,14px);font-weight:600;color:#f5f5f7;margin-bottom:3px;line-height:1.3}
+.flow-sub{font-size:clamp(10px,.9vw,12px);color:#6e6e73;line-height:1.25}
+
+/* ── Steps ───────────────────────────── */
+.steps{display:flex;flex-direction:column;gap:clamp(7px,.9vh,11px);width:100%;margin-top:clamp(12px,1.8vh,20px)}
+.step-row{display:flex;align-items:flex-start;gap:clamp(12px,1.3vw,18px);padding:clamp(12px,1.4vw,18px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(12px,1.2vw,16px)}
+.step-num{min-width:clamp(26px,2.6vw,36px);height:clamp(26px,2.6vw,36px);border-radius:50%;display:grid;place-items:center;font-size:clamp(11px,1.1vw,14px);font-weight:700;flex-shrink:0;color:#fff}
+.sn-blue{background:linear-gradient(135deg,#2997ff,#bf5af2)}
+.sn-teal{background:linear-gradient(135deg,#5ac8f5,#30d158)}
+.step-body h3{font-size:clamp(13px,1.25vw,17px);margin-bottom:3px}
+.step-body p{font-size:clamp(11px,1.05vw,14px);color:#6e6e73;line-height:1.4;margin:0}
+
+/* ── Matrix ──────────────────────────── */
+.matrix{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(10px,1.1vw,14px);width:100%;margin-top:clamp(12px,1.8vh,20px);flex:1}
+.matrix-box{border-radius:clamp(13px,1.3vw,18px);padding:clamp(14px,1.6vw,22px);border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04)}
+.matrix-box.hi{background:rgba(48,209,88,.07);border-color:rgba(48,209,88,.22)}
+.matrix-box.md{background:rgba(41,151,255,.07);border-color:rgba(41,151,255,.22)}
+.matrix-box.lo{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09)}
+.matrix-box.skip{background:rgba(255,69,58,.05);border-color:rgba(255,69,58,.15)}
+.matrix-box h3{font-size:clamp(13px,1.25vw,17px);margin-bottom:6px}
+.matrix-box p{font-size:clamp(12px,1.1vw,15px);color:#86868b;line-height:1.45;margin:0}
+
+/* ── Mindmap grid ────────────────────── */
+.mindmap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(9px,1vw,13px);width:100%;margin-top:clamp(12px,1.8vh,20px)}
+.mindmap-center{grid-column:1/-1;background:linear-gradient(135deg,#2997ff,#bf5af2);border-radius:clamp(13px,1.3vw,18px);padding:clamp(14px,1.6vw,22px);text-align:center}
+.mindmap-center h3{font-size:clamp(16px,1.6vw,22px);color:#fff;margin:0}
+.mindmap-node{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:clamp(13px,1.3vw,18px);padding:clamp(14px,1.5vw,20px)}
+.mindmap-node h3{font-size:clamp(13px,1.25vw,17px);color:#5ac8f5;margin-bottom:5px}
+.mindmap-node p{font-size:clamp(11px,1.05vw,14px);color:#86868b;margin:0;line-height:1.4}
+
+/* ── Pills ───────────────────────────── */
+.pills{display:flex;flex-wrap:wrap;gap:clamp(6px,.7vw,9px);margin-top:clamp(12px,1.8vh,20px)}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:clamp(5px,.55vh,7px) clamp(11px,1.1vw,15px);font-size:clamp(11px,1.05vw,14px)}
+.pill.blue{background:rgba(41,151,255,.1);border:1px solid rgba(41,151,255,.25);color:#6cb4f5}
+.pill.teal{background:rgba(90,200,245,.1);border:1px solid rgba(90,200,245,.25);color:#a5f3fc}
+.pill.green{background:rgba(48,209,88,.1);border:1px solid rgba(48,209,88,.25);color:#86efac}
+.pill.orange{background:rgba(255,159,10,.1);border:1px solid rgba(255,159,10,.25);color:#fcd34d}
+.pill.gray{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#a1a1a6}
+
+/* ── Cover badge ─────────────────────── */
+.cover-badge{display:inline-block;border-radius:999px;padding:clamp(5px,.6vh,8px) clamp(13px,1.3vw,17px);font-size:clamp(11px,1.05vw,13px);font-weight:500;margin-bottom:clamp(14px,2.2vh,24px)}
+.cb-teal{background:rgba(90,200,245,.12);border:1px solid rgba(90,200,245,.28);color:#a5f3fc}
+.cb-blue{background:rgba(41,151,255,.12);border:1px solid rgba(41,151,255,.28);color:#6cb4f5}
+
+/* ── List ────────────────────────────── */
+ul.clean{list-style:none;padding:0;margin:clamp(7px,.9vh,10px) 0 0}
+ul.clean li{font-size:clamp(12px,1.1vw,15px);color:#86868b;padding:clamp(5px,.6vh,7px) 0;border-bottom:1px solid rgba(255,255,255,.055);display:flex;align-items:flex-start;gap:7px;line-height:1.45}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"—";color:#3d3d3f;flex-shrink:0;margin-top:1px}
+
+/* ── Sentence list ───────────────────── */
+.sentence-list{display:flex;flex-direction:column;gap:clamp(7px,.9vh,10px);margin-top:clamp(12px,1.8vh,20px);max-width:960px;width:100%}
+.sentence-item{padding:clamp(13px,1.5vh,18px) clamp(15px,1.6vw,22px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:clamp(10px,1vw,13px);font-size:clamp(13px,1.2vw,17px);color:#a1a1a6;line-height:1.5;display:flex;gap:12px}
+.sentence-item strong{color:#f5f5f7;flex-shrink:0}
+
+/* ── Nav chrome ──────────────────────── */
+.toolbar{position:fixed;top:16px;right:18px;z-index:30;display:flex;gap:7px}
+.toolbar button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f5f5f7;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit;backdrop-filter:blur(20px);transition:background .2s}
+.toolbar button:hover{background:rgba(90,200,245,.18)}
+.footer-bar{position:fixed;left:0;right:0;bottom:0;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(28px,7vw,108px);z-index:10;pointer-events:none}
+.footer-label{font-size:11px;color:#3d3d3f;letter-spacing:.03em}
+.pg-num{font-size:11px;color:#3d3d3f}
+.progress-line{position:fixed;bottom:0;left:0;height:1.5px;background:linear-gradient(90deg,#5ac8f5,#2997ff,#bf5af2);transition:width .32s ease;z-index:30}
+
+/* ── Big icon ────────────────────────── */
+.big-icon{font-size:clamp(28px,3vw,44px);line-height:1;margin-bottom:clamp(7px,.9vh,12px);display:block}
+
+/* ── Responsive ──────────────────────── */
+@media(max-width:960px){
+  .c3,.c4,.c6{grid-template-columns:repeat(2,1fr)}
+  .mindmap{grid-template-columns:1fr 1fr}
+  .matrix{grid-template-columns:1fr;grid-template-rows:repeat(4,auto)}
+  .flow{flex-wrap:wrap}.flow-step{min-width:clamp(90px,38%,160px)}
+}
+@media(max-width:600px){
+  .c2,.c3,.c4,.c6{grid-template-columns:1fr}
+  .toolbar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="prevSlide()">← 上一页</button>
+  <button onclick="nextSlide()">下一页 →</button>
+  <button onclick="toggleFS()">全屏</button>
+  <button onclick="dlHTML()">下载</button>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ① 封面 -->
+<section class="slide bg-cover center active">
+  <div class="cover-badge cb-teal">AI 提效实战课</div>
+  <h1>企业高管 AI 提效实战课<br/><span class="grad-teal">Prompt 与 Monica 轻量化应用</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(12px,2vh,20px) auto 0;max-width:760px">从 Prompt 到 Monica 轻量级工具应用：让 AI 进入会议、汇报、销售、市场、HR、运营与组织管理流程</p>
+  <div class="pills" style="justify-content:center;margin-top:clamp(16px,2.5vh,26px)">
+    <span class="pill teal">Prompt 方法</span>
+    <span class="pill teal">Monica 实操</span>
+    <span class="pill blue">企业场景</span>
+    <span class="pill blue">工作流设计</span>
+    <span class="pill orange">安全规范</span>
+  </div>
+</section>
+
+<!-- ② 课程定位 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">课程定位</div>
+  <h2>不培养技术专家，而培养 <span class="teal">AI 调用能力</span></h2>
+  <div class="cards c2">
+    <div class="card danger-c">
+      <h3 style="color:#ff6b81">本课程不重点讲</h3>
+      <ul class="clean">
+        <li>大模型底层算法</li>
+        <li>复杂编程开发</li>
+        <li>模型训练与微调细节</li>
+        <li>工具大盘点与参数对比</li>
+        <li>企业私有化部署技术方案</li>
+      </ul>
+    </div>
+    <div class="card teal-c">
+      <h3 class="teal">本课程重点讲</h3>
+      <ul class="clean">
+        <li>AI 常用词汇与业务理解</li>
+        <li>高质量 Prompt 写法</li>
+        <li>Monica 等轻量工具实操</li>
+        <li>企业高频场景应用模板</li>
+        <li>部门共创与企业落地规范</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note teal">核心目标：让管理者能听懂、会使用、能判断、可推动，而不是陷入技术细节。</div>
+</section>
+
+<!-- ③ 学习路径 -->
+<section class="slide bg-teal">
+  <div class="eyebrow eb-teal">学习路径</div>
+  <h2>从 <span class="teal">"会提问"</span> 到 <span class="teal">"会落地"</span></h2>
+  <div class="flow">
+    <div class="flow-step teal-f"><div class="flow-title">AI 常用词汇</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">Prompt 方法</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">Monica 实操</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">企业场景</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">部门共创</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">落地规范</div></div>
+  </div>
+  <div class="cards c3" style="margin-top:clamp(16px,2.5vh,26px)">
+    <div class="card"><div class="num" style="font-size:clamp(22px,2.2vw,30px)">01</div><h3>理解语言</h3><p>掌握 Prompt、Context、Token、Agent、Workflow 等关键概念。</p></div>
+    <div class="card"><div class="num" style="font-size:clamp(22px,2.2vw,30px)">02</div><h3>掌握方法</h3><p>用结构化 Prompt 把 AI 从"聊天工具"变成"工作助手"。</p></div>
+    <div class="card"><div class="num" style="font-size:clamp(22px,2.2vw,30px)">03</div><h3>嵌入业务</h3><p>找到高频、重复、文本化、可复核的场景，形成模板与流程。</p></div>
+  </div>
+</section>
+
+<!-- ④ 学完带走的成果 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">课程成果</div>
+  <h2>学完后应带走的 <span class="teal">5 个成果</span></h2>
+  <div class="cards c2">
+    <div class="card teal-c">
+      <h3>个人能力成果</h3>
+      <ul class="clean">
+        <li>听懂 AI 培训中的核心词汇</li>
+        <li>写出结构化 Prompt</li>
+        <li>用 Monica 完成网页总结、资料提炼、文案改写</li>
+        <li>能判断 AI 输出是否可用</li>
+      </ul>
+    </div>
+    <div class="card blue-c">
+      <h3>组织落地成果</h3>
+      <ul class="clean">
+        <li>一批部门场景清单</li>
+        <li>一套 Prompt 模板库雏形</li>
+        <li>一张 AI 应用优先级矩阵</li>
+        <li>一份企业 AI 使用红线与审核原则</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note teal">课程设计原则：少讲概念堆砌，多讲可复制模板；少讲工具罗列，多讲业务闭环。</div>
+</section>
+
+<!-- ⑤ AI 词汇体系 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">模块一：AI 词汇</div>
+  <h2>高管需要听懂的 <span class="teal">AI 基础语言</span></h2>
+  <div class="mindmap">
+    <div class="mindmap-center"><h3>AI 常用词汇体系</h3></div>
+    <div class="mindmap-node"><h3>基础概念</h3><p>AI、LLM、Model、多模态</p></div>
+    <div class="mindmap-node"><h3>使用方法</h3><p>Prompt、Context、Token、Output</p></div>
+    <div class="mindmap-node"><h3>工具能力</h3><p>插件、联网、文件分析、网页总结</p></div>
+    <div class="mindmap-node"><h3>企业应用</h3><p>知识库、SOP、Workflow、模板库</p></div>
+    <div class="mindmap-node"><h3>风险安全</h3><p>幻觉、脱敏、权限、人工审核</p></div>
+    <div class="mindmap-node"><h3>自动化</h3><p>Agent、API、RPA、工具调用</p></div>
+  </div>
+</section>
+
+<!-- ⑥ AI 使用流程 -->
+<section class="slide bg-teal">
+  <div class="eyebrow eb-teal">AI 工作流</div>
+  <h2>AI 使用过程：<span class="teal">从输入到业务应用</span></h2>
+  <div class="flow">
+    <div class="flow-step teal-f"><div class="flow-title">用户需求</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">Prompt</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">上下文</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">AI 模型</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">输出结果</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title" style="color:#30d158">人工审核</div></div>
+  </div>
+  <div class="cards c3" style="margin-top:clamp(16px,2.5vh,24px)">
+    <div class="card"><h3>Prompt 决定方向</h3><p>指令越清楚，输出越接近业务需求。</p></div>
+    <div class="card"><h3>Context 决定贴合度</h3><p>背景越完整，AI 越不像"泛泛而谈"。</p></div>
+    <div class="card"><h3>Review 决定可用性</h3><p>关键内容必须由人校验事实、数据和口径。</p></div>
+  </div>
+  <div class="note teal">AI 的本质：人把业务需求转化为清晰指令，AI 基于上下文生成初稿，人再审核并应用。</div>
+</section>
+
+<!-- ⑦ 核心词汇 1：Prompt -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">核心词汇 1</div>
+  <h2>Prompt 提示词</h2>
+  <table class="tbl">
+    <thead><tr><th>英文词汇</th><th>中文理解</th><th>通俗解释</th><th>企业价值</th></tr></thead>
+    <tbody>
+      <tr><td>Prompt</td><td>提示词 / 指令</td><td>你给 AI 的任务说明</td><td>决定 AI 输出方向</td></tr>
+      <tr><td>Prompt Engineering</td><td>提示词工程</td><td>设计高质量指令的方法</td><td>提升输出稳定性</td></tr>
+      <tr><td>Prompt Template</td><td>提示词模板</td><td>可重复使用的标准化指令</td><td>让个人经验变组织资产</td></tr>
+      <tr><td>Role Prompt</td><td>角色提示词</td><td>让 AI 以某种身份回答</td><td>提升专业视角</td></tr>
+    </tbody>
+  </table>
+  <div class="note teal">Prompt 不是一句简单提问，而是一份给 AI 的"工作任务书"。</div>
+</section>
+
+<!-- ⑧ 核心词汇 2：Context Token Hallucination -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">核心词汇 2</div>
+  <h2>Context、Token 与 <span class="red">Hallucination</span></h2>
+  <div class="cards c3">
+    <div class="card teal-c">
+      <h3 class="teal">Context 上下文</h3>
+      <p>AI 回答时能参考的信息，包括公司背景、客户画像、产品资料、历史对话和上传文件。</p>
+      <p style="margin-top:8px;color:#ff9f0a">不给上下文，AI 只能给通用答案。</p>
+    </div>
+    <div class="card">
+      <h3>Token 文本单位</h3>
+      <p>AI 处理文字时的计量单位。文本越长，占用越多，可能影响输入和输出长度。</p>
+      <p style="margin-top:8px;color:#ff9f0a">长文档要分段、分主题处理。</p>
+    </div>
+    <div class="card danger-c">
+      <h3 class="red">Hallucination 幻觉</h3>
+      <p>AI 一本正经地生成错误、编造或未经核实的信息。</p>
+      <p style="margin-top:8px;color:#ff453a">事实、数据、法律、财务必须核查。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ 核心词汇 3：知识库 Agent Workflow -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">核心词汇 3</div>
+  <h2>知识库、Agent 与 <span class="teal">Workflow</span></h2>
+  <div class="cards c3">
+    <div class="card teal-c">
+      <h3>Knowledge Base 知识库</h3>
+      <ul class="clean"><li>企业内部资料集合</li><li>包括制度、产品、FAQ、培训资料</li><li>让 AI 基于企业资料回答</li></ul>
+    </div>
+    <div class="card blue-c">
+      <h3>Agent 智能体</h3>
+      <ul class="clean"><li>围绕目标执行多步骤任务</li><li>可调用工具、检索资料、生成结果</li><li>适合相对标准化流程</li></ul>
+    </div>
+    <div class="card">
+      <h3>Workflow 工作流</h3>
+      <ul class="clean"><li>把任务拆成连续步骤</li><li>让 AI 参与流程中的某一环</li><li>价值在于标准化和复用</li></ul>
+    </div>
+  </div>
+  <div class="note teal">企业 AI 落地的关键，不是"问 AI 一次"，而是把 AI 嵌入一个可重复执行的工作流程。</div>
+</section>
+
+<!-- ⑩ Prompt 为什么重要 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">模块二：Prompt 方法</div>
+  <h2>Prompt 质量<span class="teal">决定 AI 输出质量</span></h2>
+  <div class="cards c2">
+    <div class="card danger-c">
+      <h3 class="red">低质量 Prompt</h3>
+      <div class="prompt-block">帮我写一个销售方案。</div>
+      <ul class="clean" style="margin-top:10px">
+        <li>没有行业背景</li><li>没有客户对象</li><li>没有目标指标</li><li>没有输出结构</li>
+      </ul>
+    </div>
+    <div class="card teal-c">
+      <h3 class="teal">高质量 Prompt</h3>
+      <div class="prompt-block">你是一名 B2B 销售增长顾问。
+请基于以下背景，为一家工业设备企业设计销售提升方案。
+背景：客单价约 30 万，销售周期 2—4 个月，线索转化率不稳定。
+目标：提升销售线索转化率。
+请从客户分层、拜访流程、话术、跟进机制、管理指标五个维度分析，并输出 90 天行动计划表。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑪ Prompt 六要素 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">Prompt 框架</div>
+  <h2>高质量 Prompt <span class="teal">六要素</span></h2>
+  <table class="tbl">
+    <thead><tr><th>要素</th><th>作用</th><th>示例</th></tr></thead>
+    <tbody>
+      <tr class="hi-teal"><td>角色 Role</td><td>决定回答视角</td><td>你是一名企业经营顾问</td></tr>
+      <tr><td>背景 Background</td><td>提供业务上下文</td><td>我们是华东地区制造业企业</td></tr>
+      <tr><td>目标 Goal</td><td>明确结果方向</td><td>提升销售线索转化率</td></tr>
+      <tr><td>任务 Task</td><td>指定具体动作</td><td>设计 90 天销售改进计划</td></tr>
+      <tr><td>格式 Format</td><td>方便直接使用</td><td>用表格输出</td></tr>
+      <tr><td>约束 Constraint</td><td>限定边界条件</td><td>预算 10 万，周期 3 个月</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ⑫ Prompt 万能模板 -->
+<section class="slide bg-teal">
+  <div class="eyebrow eb-teal">Prompt 模板</div>
+  <h2>Prompt <span class="teal">万能模板</span></h2>
+  <div class="prompt-block">你现在是一名【角色】。
+
+我的背景是：
+【行业 / 公司 / 产品 / 客户 / 当前问题】
+
+我的目标是：
+【希望达成的业务结果】
+
+请你帮我完成：
+【具体任务】
+
+输出要求：
+1. 【结构要求】
+2. 【格式要求】
+3. 【风格要求】
+4. 【字数要求】
+5. 【注意事项】
+
+如果信息不足，请先向我提出关键问题。</div>
+  <div class="note teal">你给得越清楚，它越像专业助理；你给得越模糊，它越像泛泛而谈的实习生。</div>
+</section>
+
+<!-- ⑬ Prompt 进阶技巧 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">进阶技巧</div>
+  <h2>让 AI 更像<span class="teal">管理助手</span>的六个技巧</h2>
+  <div class="cards c3">
+    <div class="card teal-c"><h3>1. 先提问</h3><p>适合需求不清晰时。</p><div class="prompt-block" style="margin-top:8px;font-size:clamp(11px,1vw,13px)">在正式回答前，请先问我 5 个关键问题。</div></div>
+    <div class="card teal-c"><h3>2. 多方案比较</h3><p>适合决策前比较。</p><div class="prompt-block" style="margin-top:8px;font-size:clamp(11px,1vw,13px)">请给出保守、平衡、激进三套方案，并说明优缺点。</div></div>
+    <div class="card teal-c"><h3>3. 反向审查</h3><p>适合高管风险判断。</p><div class="prompt-block" style="margin-top:8px;font-size:clamp(11px,1vw,13px)">请站在反方视角，指出方案漏洞和风险。</div></div>
+    <div class="card"><h3>4. 指定对象</h3><p>适合一稿多用。</p><div class="prompt-block" style="margin-top:8px;font-size:clamp(11px,1vw,13px)">请改写成董事长版、部门负责人版、一线员工版。</div></div>
+    <div class="card"><h3>5. 表格输出</h3><p>适合行动落地。</p><div class="prompt-block" style="margin-top:8px;font-size:clamp(11px,1vw,13px)">请转成行动计划表：任务｜负责人｜时间｜交付物。</div></div>
+    <div class="card"><h3>6. 多轮迭代</h3><p>适合从初稿到定稿。</p><div class="prompt-block" style="margin-top:8px;font-size:clamp(11px,1vw,13px)">请基于我的修改意见，进一步压缩、强化结论。</div></div>
+  </div>
+</section>
+
+<!-- ⑭ 现场练习 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">现场练习</div>
+  <h2>把低质量 Prompt <span class="teal">改成可用指令</span></h2>
+  <table class="tbl">
+    <thead><tr><th>原始 Prompt</th><th>改写重点</th><th>目标输出</th></tr></thead>
+    <tbody>
+      <tr><td>帮我做销售分析</td><td>补充行业、客户、数据、分析维度</td><td>问题诊断 + 行动建议</td></tr>
+      <tr><td>帮我做竞品分析</td><td>补充竞品名称、分析维度、对比标准</td><td>竞品对比表 + 启发</td></tr>
+      <tr><td>帮我写招聘 JD</td><td>补充岗位目标、职责、能力要求</td><td>招聘文案 + 面试重点</td></tr>
+      <tr><td>帮我做会议纪要</td><td>补充会议记录、待办字段、责任人</td><td>结论 + 任务清单</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ⑮ Monica 六大能力 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">模块三：Monica 实操</div>
+  <h2>Monica 适合管理者的 <span class="teal">六大高频任务</span></h2>
+  <div class="cards c3">
+    <div class="card teal-c"><h3>网页总结</h3><p>快速阅读行业文章、政策、报告、竞品页面。</p></div>
+    <div class="card teal-c"><h3>翻译与改写</h3><p>处理英文资料、邮件、通知、发言稿、汇报摘要。</p></div>
+    <div class="card teal-c"><h3>资料问答</h3><p>基于当前网页或文档继续追问重点信息。</p></div>
+    <div class="card"><h3>竞品分析</h3><p>提炼产品定位、卖点、页面结构和转化路径。</p></div>
+    <div class="card"><h3>管理汇报</h3><p>把资料整理成一页摘要、汇报提纲或决策备忘录。</p></div>
+    <div class="card"><h3>内容生成</h3><p>生成标题、短视频脚本、活动文案、社群内容。</p></div>
+  </div>
+</section>
+
+<!-- ⑯ Monica 使用流程 -->
+<section class="slide bg-teal">
+  <div class="eyebrow eb-teal">Monica 使用流程</div>
+  <h2>从<span class="silver">资料阅读</span>到<span class="teal">业务输出</span></h2>
+  <div class="flow">
+    <div class="flow-step teal-f"><div class="flow-title">打开网页 / 文档</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">启动 Monica</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">输入 Prompt</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">获得总结 / 分析</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">追问优化</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title" style="color:#30d158">人工核查应用</div></div>
+  </div>
+  <div class="note teal">工具使用原则：不要追工具，要追场景。先明确任务，再选择工具，最后沉淀为流程和模板。</div>
+</section>
+
+<!-- ⑰ Monica 场景1：网页总结 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">Monica 场景 1</div>
+  <h2>网页总结与<span class="teal">管理启发</span></h2>
+  <div class="prompt-block">请总结当前网页的核心内容。
+
+请从企业管理者角度输出：
+1. 文章核心观点；
+2. 对我们行业的影响；
+3. 值得关注的机会；
+4. 潜在风险；
+5. 可执行建议。
+
+请用表格输出，语言简洁，结论先行。</div>
+  <div class="note teal">适合资料：行业文章、政策解读、市场报告、专家观点、竞品新闻。</div>
+</section>
+
+<!-- ⑱ Monica 场景2：竞品分析 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">Monica 场景 2</div>
+  <h2>竞品网页<span class="teal">深度分析</span></h2>
+  <div class="prompt-block">请分析当前网页中竞品的产品和营销信息。
+
+请从以下维度输出：
+1. 产品定位；2. 目标客户；3. 核心卖点；
+4. 页面结构；5. 转化路径；6. 文案风格；
+7. 我们可以借鉴的地方；8. 我们需要避免的问题。
+
+请用表格输出。</div>
+  <div class="note teal">重点不是复制竞品，而是看清对方如何表达价值、如何降低信任门槛、如何引导客户行动。</div>
+</section>
+
+<!-- ⑲ Monica 场景3：管理汇报 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">Monica 场景 3</div>
+  <h2>生成一页<span class="teal">管理汇报摘要</span></h2>
+  <div class="prompt-block">请将当前资料整理成一页管理汇报摘要。
+
+输出结构：
+1. 背景；
+2. 关键发现；
+3. 对公司的影响；
+4. 建议动作；
+5. 需要管理层决策的事项；
+6. 需要进一步核实的信息。
+
+要求：结论先行，语言适合高管阅读，不要堆砌原文。</div>
+</section>
+
+<!-- ⑳ 场景适配判断 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">模块四：企业场景</div>
+  <h2>判断哪些任务<span class="teal">最适合先用 AI</span></h2>
+  <div class="cards c2">
+    <div class="card green-c">
+      <h3 class="green">优先尝试</h3>
+      <ul class="clean"><li>高频重复</li><li>文本信息多</li><li>有固定格式</li><li>质量参差不齐</li><li>可以人工复核</li><li>不涉及高度机密</li></ul>
+    </div>
+    <div class="card danger-c">
+      <h3 class="red">谨慎使用</h3>
+      <ul class="clean"><li>重大经营决策</li><li>法律、财务、税务最终判断</li><li>客户承诺与合同条款</li><li>人事任免与薪酬决策</li><li>涉及商业秘密的数据</li><li>无法核实来源的信息</li></ul>
+    </div>
+  </div>
+  <div class="note teal">AI 最适合作为初稿生成器、资料整理员、思路扩展器和流程标准化助手；不适合作为最终责任承担者。</div>
+</section>
+
+<!-- ㉑ 企业高频场景总览 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">场景总览</div>
+  <h2>企业高频 AI 应用<span class="teal">场景地图</span></h2>
+  <table class="tbl">
+    <thead><tr><th>部门 / 角色</th><th>高频场景</th><th>典型输出</th></tr></thead>
+    <tbody>
+      <tr><td>高管 / 总经办</td><td>会议、汇报、风险审查、决策备忘录</td><td>发言提纲、风险清单、行动计划</td></tr>
+      <tr><td>销售</td><td>客户拜访、异议处理、跟进复盘</td><td>拜访方案、话术表、跟进建议</td></tr>
+      <tr><td>市场</td><td>活动策划、内容生产、竞品分析</td><td>活动方案、脚本、竞品表</td></tr>
+      <tr><td>HR</td><td>招聘、面试、培训、绩效沟通</td><td>JD、题库、沟通提纲</td></tr>
+      <tr><td>运营 / 客服</td><td>SOP、项目复盘、FAQ、投诉分类</td><td>流程表、复盘报告、服务话术</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉒ 高管场景：经营会议发言 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">高管场景</div>
+  <h2>经营会议<span class="blue">发言提纲生成</span></h2>
+  <div class="prompt-block">你是一名企业经营管理顾问。
+请帮我准备一份月度经营会议发言提纲。
+
+公司背景：【填写行业、业务模式、团队规模】
+本月经营情况：【填写销售、成本、利润、客户、项目等】
+本月暴露问题：【填写关键问题】
+会议目标：【统一思想 / 明确责任 / 推动执行】
+
+请输出：
+1. 开场判断；2. 本月经营总体评价；
+3. 需要重点关注的问题；4. 对各部门的具体要求；
+5. 下月重点工作；6. 需要管理层协同的事项。
+
+要求：语言简洁、有管理力度、适合企业负责人发言。</div>
+</section>
+
+<!-- ㉓ 高管场景：方案反向审查 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-blue">高管场景</div>
+  <h2>方案<span class="red">反向审查</span></h2>
+  <div class="prompt-block">你是一名企业风险控制顾问。
+请对以下方案进行反向审查，不要急着赞同我。
+
+方案内容：【粘贴方案】
+
+请从以下角度指出潜在风险：
+1. 目标是否过高；2. 资源是否不足；
+3. 执行路径是否复杂；4. 团队能力是否匹配；
+5. 客户是否真的有需求；6. 成本是否被低估；
+7. 时间周期是否合理；8. 是否存在合规或数据风险。
+
+请输出：风险点｜风险等级｜可能后果｜改进建议｜需要补充的信息</div>
+  <div class="note red">管理原则：让 AI 先找漏洞，比自己先犯错误成本低得多。</div>
+</section>
+
+<!-- ㉔ 销售场景 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">销售场景</div>
+  <h2>客户拜访<span class="teal">方案设计</span></h2>
+  <div class="prompt-block">你是一名 B2B 大客户销售教练。
+请帮我设计一次客户拜访方案。
+
+客户背景：【客户行业、规模、岗位、当前需求】
+我们的产品或服务：【产品信息、核心优势、典型案例】
+本次拜访目标：【建立信任 / 了解需求 / 推进试用 / 争取报价】
+
+请输出：
+1. 拜访前准备清单；2. 开场话术；3. 需求挖掘问题清单；
+4. 产品介绍逻辑；5. 可能异议与回应话术；
+6. 下一步推进建议；7. 拜访后复盘模板。
+
+请用表格输出。</div>
+</section>
+
+<!-- ㉕ 市场场景 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">市场场景</div>
+  <h2>线上获客<span class="teal">活动方案设计</span></h2>
+  <div class="prompt-block">你是一名资深市场策划专家。
+请为我们的产品设计一场线上获客活动。
+
+产品信息：【产品名称、核心卖点、价格区间】
+目标客户：【客户类型、岗位、痛点】
+活动目标：【获取销售线索 / 提升品牌曝光 / 促进预约咨询】
+预算范围：【填写预算】
+可用渠道：【公众号、视频号、社群、朋友圈、官网等】
+
+请输出：
+活动主题｜目标人群｜核心卖点｜活动机制｜
+内容传播节奏｜渠道分工｜转化路径｜风险点｜效果评估指标</div>
+</section>
+
+<!-- ㉖ HR 场景 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">HR 场景</div>
+  <h2>结构化<span class="teal">面试题设计</span></h2>
+  <div class="prompt-block">你是一名结构化面试专家。
+请为【岗位名称】设计一套结构化面试问题。
+
+岗位职责：【填写岗位职责】
+核心能力要求：【填写能力要求】
+企业背景：【填写行业、团队规模、岗位挑战】
+
+请输出：
+1. 通用素质问题；2. 专业能力问题；
+3. 过往经验追问；4. 情景模拟题；
+5. 风险识别问题；6. 每道题的考察点；
+7. 优秀回答特征；8. 评分标准。
+
+请用表格输出。</div>
+</section>
+
+<!-- ㉗ 运营场景 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">运营场景</div>
+  <h2>SOP 标准流程<span class="teal">设计</span></h2>
+  <div class="prompt-block">你是一名运营管理专家。
+请把以下业务流程整理成标准 SOP。
+
+业务流程描述：【填写当前流程】
+适用对象：【谁来执行】
+流程目标：【这个流程要达成什么结果】
+当前痛点：【流程中存在的问题】
+
+请输出：
+1. SOP 名称；2. 适用范围；3. 流程目标；
+4. 操作步骤；5. 每一步负责人；6. 输入材料；
+7. 输出结果；8. 注意事项；9. 风险点；10. 检查清单。
+
+请用表格输出。</div>
+</section>
+
+<!-- ㉘ Prompt 模板库 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">模板库</div>
+  <h2>企业 Prompt 模板库：<span class="teal">把个人能力变成组织资产</span></h2>
+  <table class="tbl">
+    <thead><tr><th>分类</th><th>模板示例</th><th>输出内容</th></tr></thead>
+    <tbody>
+      <tr class="hi-blue"><td>高管管理</td><td>经营分析、风险审查、发言提纲</td><td>摘要、风险清单、行动计划</td></tr>
+      <tr><td>销售</td><td>拜访方案、异议处理、跟进邮件</td><td>话术表、客户分析、推进建议</td></tr>
+      <tr><td>市场</td><td>活动策划、短视频脚本、竞品分析</td><td>方案、脚本、竞品对比表</td></tr>
+      <tr><td>HR</td><td>JD、面试题、绩效沟通</td><td>招聘文案、评分表、沟通提纲</td></tr>
+      <tr><td>运营 / 客服</td><td>SOP、项目复盘、FAQ、投诉处理</td><td>流程表、复盘报告、服务话术</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉙ 部门共创 -->
+<section class="slide bg-teal">
+  <div class="eyebrow eb-teal">模块五：部门共创</div>
+  <h2>AI 场景共创<span class="teal">工作坊</span></h2>
+  <div class="flow">
+    <div class="flow-step teal-f"><div class="flow-title">选择场景</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">描述痛点</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">判断适配度</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">设计 Prompt</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">设计工作流</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title" style="color:#30d158">设定审核标准</div></div>
+  </div>
+  <div class="cards c2" style="margin-top:clamp(16px,2.5vh,24px)">
+    <div class="card teal-c">
+      <h3>现场产出</h3>
+      <ul class="clean"><li>1 个真实业务场景</li><li>1 条可复用 Prompt</li><li>1 张 AI 工作流图</li><li>1 个风险控制点</li></ul>
+    </div>
+    <div class="card">
+      <h3>判断标准</h3>
+      <ul class="clean"><li>场景是否真实</li><li>价值是否明确</li><li>是否能一周内试点</li><li>是否有人工审核机制</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ㉚ 场景卡 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">场景卡模板</div>
+  <h2>把想法变成<span class="teal">可试点方案</span></h2>
+  <table class="tbl">
+    <thead><tr><th>字段</th><th>填写说明</th></tr></thead>
+    <tbody>
+      <tr><td>场景名称</td><td>例如：销售拜访复盘、会议纪要、SOP 梳理</td></tr>
+      <tr><td>当前痛点</td><td>耗时长、标准不一、质量不稳定、主管审核困难</td></tr>
+      <tr><td>AI 参与环节</td><td>总结、提炼、改写、分类、生成建议、输出表格</td></tr>
+      <tr><td>输入信息</td><td>需要给 AI 的基础资料，如记录、数据、背景</td></tr>
+      <tr><td>输出结果</td><td>希望得到的文档、表格、清单或报告</td></tr>
+      <tr><td>审核人</td><td>谁负责确认事实、口径、风险和最终使用</td></tr>
+      <tr><td>风险控制</td><td>脱敏、权限、人工复核、不得直接对外发布</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㉛ AI 应用优先级矩阵 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">优先级矩阵</div>
+  <h2>AI 应用<span class="teal">优先级矩阵</span></h2>
+  <div class="matrix">
+    <div class="matrix-box hi">
+      <h3 class="green">高价值 / 低难度：优先试点</h3>
+      <p>会议纪要、销售话术、周报月报、客户反馈分类、招聘 JD。</p>
+    </div>
+    <div class="matrix-box md">
+      <h3 class="blue">高价值 / 高难度：分阶段推进</h3>
+      <p>企业知识库、经营分析、客户画像、跨系统工作流。</p>
+    </div>
+    <div class="matrix-box lo">
+      <h3>低价值 / 低难度：可作为练习</h3>
+      <p>普通文案润色、简单通知、文章摘要。</p>
+    </div>
+    <div class="matrix-box skip">
+      <h3 class="red">低价值 / 高难度：暂不优先</h3>
+      <p>需求不稳定、价值不清晰、数据复杂且难复核的场景。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ㉜ 工作流示例 -->
+<section class="slide bg-teal">
+  <div class="eyebrow eb-teal">工作流示例</div>
+  <h2>销售拜访复盘<span class="teal">工作流</span></h2>
+  <div class="flow">
+    <div class="flow-step teal-f"><div class="flow-title">销售完成拜访</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">输入客户背景与沟通记录</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">AI 生成拜访纪要</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">AI 提取需求与风险</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal-f"><div class="flow-title">生成跟进建议</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title" style="color:#30d158">主管审核入库</div></div>
+  </div>
+  <div class="note teal">工作流价值：把"销售个人经验"变成"团队统一标准"，降低记录不完整、跟进不一致的问题。</div>
+</section>
+
+<!-- ㉝ AI 输出检查标准 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">审核标准</div>
+  <h2>AI 输出<span class="teal">六维检查标准</span></h2>
+  <table class="tbl">
+    <thead><tr><th>检查维度</th><th>关键问题</th></tr></thead>
+    <tbody>
+      <tr><td>准确性</td><td>是否符合真实业务情况？是否存在编造？</td></tr>
+      <tr><td>完整性</td><td>是否遗漏关键背景、对象、时间、责任人？</td></tr>
+      <tr><td>可执行性</td><td>是否能转化为明确行动？</td></tr>
+      <tr><td>专业性</td><td>是否符合行业逻辑和岗位要求？</td></tr>
+      <tr><td>风险性</td><td>是否包含敏感信息、不当承诺或错误引用？</td></tr>
+      <tr><td>一致性</td><td>是否符合公司口径、品牌风格和管理边界？</td></tr>
+    </tbody>
+  </table>
+  <div class="note teal">AI 输出不是"拿来就发"，而是"拿来做初稿、做结构、做参考"。</div>
+</section>
+
+<!-- ㉞ 企业 AI 使用红线 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-red">模块六：安全规范</div>
+  <h2>企业 AI <span class="red">使用红线</span></h2>
+  <div class="cards c2">
+    <div class="card danger-c">
+      <h3>不建议上传公共 AI 工具的信息</h3>
+      <ul class="clean">
+        <li>客户名单、联系方式、联系人信息</li>
+        <li>合同原文、报价底线、商业条款</li>
+        <li>财务明细、薪酬、员工隐私</li>
+        <li>未公开战略、研发图纸、源代码</li>
+        <li>法律纠纷材料、账号密码、权限信息</li>
+      </ul>
+    </div>
+    <div class="card warn-c">
+      <h3>四条审核原则</h3>
+      <ul class="clean">
+        <li><span class="orange">事实必须查</span></li>
+        <li><span class="orange">数据必须核</span></li>
+        <li><span class="orange">口径必须统一</span></li>
+        <li><span class="orange">责任不能外包</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note red">一句话原则：凡是"不应该发到外部微信群里的内容"，也不应该随意发给公共 AI 工具。</div>
+</section>
+
+<!-- ㉟ 30 天落地计划 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-green">落地计划</div>
+  <h2><span class="green">30 天</span>轻量化落地计划</h2>
+  <table class="tbl">
+    <thead><tr><th>阶段</th><th>重点任务</th><th>交付成果</th></tr></thead>
+    <tbody>
+      <tr class="hi-green"><td>第 1 周</td><td>选定 1—3 个低风险高频场景</td><td>试点场景清单</td></tr>
+      <tr><td>第 2 周</td><td>编写 Prompt 模板并小范围使用</td><td>初版模板库</td></tr>
+      <tr><td>第 3 周</td><td>收集使用反馈，优化流程与审核标准</td><td>优化后的 Prompt 与工作流</td></tr>
+      <tr class="hi-teal"><td>第 4 周</td><td>形成部门 SOP，扩大试点范围</td><td>AI 应用手册 1.0</td></tr>
+    </tbody>
+  </table>
+  <div class="note green">企业 AI 落地不要一开始追求"大而全"，先从一个部门、一个场景、一条模板开始跑通。</div>
+</section>
+
+<!-- ㊱ 效果评估指标 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">效果评估</div>
+  <h2>AI 应用<span class="teal">效果评估指标</span></h2>
+  <table class="tbl">
+    <thead><tr><th>维度</th><th>评估问题</th><th>示例指标</th></tr></thead>
+    <tbody>
+      <tr><td>效率</td><td>任务耗时是否减少？</td><td>会议纪要从 60 分钟降到 15 分钟</td></tr>
+      <tr><td>质量</td><td>输出是否更稳定、更完整？</td><td>拜访记录完整率提升</td></tr>
+      <tr><td>成本</td><td>是否减少返工、外包或重复劳动？</td><td>文案外包次数减少</td></tr>
+      <tr><td>业务</td><td>是否影响线索、转化、满意度？</td><td>客户跟进动作更清晰</td></tr>
+      <tr><td>管理</td><td>流程是否更标准，知识是否沉淀？</td><td>形成部门 Prompt 模板库</td></tr>
+      <tr><td>风险</td><td>是否出现错误引用、敏感泄露或口径偏差？</td><td>建立审核记录</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ㊲ 总结 -->
+<section class="slide bg-dark">
+  <div class="eyebrow eb-teal">总结</div>
+  <h2>今天的<span class="teal">核心收获</span></h2>
+  <div class="cards c2">
+    <div class="card teal-c">
+      <h3>个人层面</h3>
+      <ul class="clean">
+        <li>Prompt 是调用 AI 能力的入口</li>
+        <li>上下文越清晰，输出越贴近业务</li>
+        <li>Monica 适合快速嵌入日常办公</li>
+        <li>AI 输出必须经过人工审核</li>
+      </ul>
+    </div>
+    <div class="card blue-c">
+      <h3>组织层面</h3>
+      <ul class="clean">
+        <li>优先做高频、重复、文本化、可复核任务</li>
+        <li>把好 Prompt 沉淀为模板库</li>
+        <li>把单次使用升级为工作流</li>
+        <li>用规则保障安全、口径和责任边界</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note teal">AI 的价值，不在于一次惊艳的回答，而在于一次次被嵌入真实工作流程后，形成更高效、更标准、更可复制的组织能力。</div>
+</section>
+
+<!-- ㊳ 结束页 -->
+<section class="slide bg-end center">
+  <div class="cover-badge cb-teal">End</div>
+  <h1>未来的管理者<br/><span class="grad-teal">不一定是最懂技术的人</span></h1>
+  <p class="lead" style="text-align:center;margin:clamp(14px,2.2vh,22px) auto 0;max-width:760px">但一定是最会提出好问题、最会调用智能工具、最会重构工作流程的人。</p>
+  <div class="pills" style="justify-content:center;margin-top:clamp(16px,2.5vh,26px)">
+    <span class="pill teal">会提问</span>
+    <span class="pill teal">会判断</span>
+    <span class="pill blue">会落地</span>
+    <span class="pill blue">会管理</span>
+  </div>
+</section>
+
+</main>
+
+<div class="footer-bar">
+  <div class="footer-label">企业高管 AI 提效实战课：Prompt 与 Monica 轻量化应用</div>
+  <div class="pg-num" id="pgNum">1 / 39</div>
+</div>
+<div class="progress-line" id="bar"></div>
+
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const pgNum=document.getElementById('pgNum');
+const bar=document.getElementById('bar');
+let cur=0;
+function show(i){
+  if(i<0)i=0;if(i>=slides.length)i=slides.length-1;
+  slides[cur].classList.remove('active');cur=i;
+  slides[cur].classList.add('active');
+  pgNum.textContent=`${cur+1} / ${slides.length}`;
+  bar.style.width=`${((cur+1)/slides.length)*100}%`;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function nextSlide(){show(cur+1)}
+function prevSlide(){show(cur-1)}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+function dlHTML(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+  a.download='AI提效实战课-Prompt与Monica-Apple风格.html';a.click();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextSlide()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide()}
+  if(e.key==='Home'){e.preventDefault();show(0)}
+  if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+  if(e.key.toLowerCase()==='f')toggleFS();
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('.toolbar'))return;
+  e.clientX>window.innerWidth*.6?nextSlide():e.clientX<window.innerWidth*.22?prevSlide():null;
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].screenX;if(Math.abs(d)>50)d>0?nextSlide():prevSlide()},{passive:true});
+const h=parseInt(location.hash.replace('#',''));
+if(!isNaN(h))show(h-1);
+</script>
+</body>
+</html>

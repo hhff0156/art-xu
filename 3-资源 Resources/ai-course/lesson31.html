@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 关键人物图谱 · 时间线 × 人物线 × 爱恨情仇</title>
+<link rel="stylesheet" href="../../_reveal.css">
+<style>
+:root {
+  --apple-bg:        #F5F5F7;
+  --apple-white:     #FFFFFF;
+  --apple-off-white: #FBFBFD;
+  --apple-label-1:   #1D1D1F;
+  --apple-label-2:   #3D3D3F;
+  --apple-label-3:   #6E6E73;
+  --apple-label-4:   #86868B;
+  --apple-blue:      #0071E3;
+  --apple-green:     #34C759;
+  --apple-orange:    #FF9500;
+  --apple-red:       #FF3B30;
+  --apple-purple:    #5856D6;
+  --apple-separator: rgba(0,0,0,0.08);
+  --apple-fill:      rgba(120,120,128,0.12);
+  --ch1: #2C7873;
+  --ch2: #6B7BCC;
+  --ch3: #5B8E7D;
+  --ch4: #C8927A;
+  --ch5: #8A8A8F;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.reveal {
+  font-family: -apple-system, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+  font-size: 0.72em;
+  color: var(--apple-label-1);
+  background: var(--apple-off-white);
+}
+
+.reveal .slides section {
+  height: 100%;
+  overflow: hidden;
+  text-align: left;
+}
+
+/* ===== COVER ===== */
+.cover-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 5% 7%;
+  background: linear-gradient(135deg, #1D1D1F 0%, #2C3E50 60%, #0071E3 100%);
+}
+.cover-eyebrow {
+  font-size: clamp(0.55em, 1.2vw, 0.85em);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 2.5%;
+}
+.cover-title {
+  font-family: -apple-system, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  font-size: clamp(2em, 5.5vw, 3.8em);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5%;
+}
+.cover-subtitle {
+  font-size: clamp(0.8em, 1.8vw, 1.2em);
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 5%;
+  font-weight: 300;
+}
+.cover-tags {
+  display: flex;
+  gap: 1%;
+  flex-wrap: wrap;
+}
+.cover-tag {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 0.4% 1.2%;
+  font-size: clamp(0.55em, 1vw, 0.75em);
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.04em;
+}
+.cover-date {
+  margin-top: auto;
+  font-size: clamp(0.5em, 0.9vw, 0.65em);
+  color: rgba(255,255,255,0.35);
+}
+
+/* ===== SECTION COVER ===== */
+.section-cover {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5% 6.5%;
+}
+.section-num {
+  font-size: clamp(3em, 9vw, 7em);
+  font-weight: 800;
+  opacity: 0.12;
+  line-height: 1;
+  margin-bottom: 1%;
+  letter-spacing: -0.04em;
+}
+.section-eyebrow {
+  font-size: clamp(0.5em, 1vw, 0.7em);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 1%;
+}
+.section-title {
+  font-family: -apple-system, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  font-size: clamp(1.8em, 4.5vw, 3.2em);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.section-desc {
+  font-size: clamp(0.65em, 1.3vw, 0.9em);
+  opacity: 0.65;
+  margin-top: 1.5%;
+  line-height: 1.5;
+}
+
+/* ===== SLIDE WRAP ===== */
+.slide-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 4% 5.5%;
+  background: var(--apple-off-white);
+}
+.slide-wrap.top { justify-content: flex-start; }
+.slide-wrap.center { justify-content: center; }
+
+.slide-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2%;
+  margin-bottom: 2.5%;
+  flex-shrink: 0;
+}
+.slide-badge {
+  font-size: clamp(0.84em, 1.6vw, 1.16em);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--apple-blue);
+  color: #fff;
+  border-radius: 20px;
+  padding: 0.3% 0.9%;
+  flex-shrink: 0;
+}
+.slide-title {
+  font-family: -apple-system, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  font-size: clamp(2.2em, 5.6vw, 3.8em);
+  font-weight: 700;
+  color: var(--apple-label-1);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.slide-footer {
+  margin-top: auto;
+  padding-top: 1.5%;
+  font-size: clamp(0.84em, 1.5vw, 1.1em);
+  color: var(--apple-label-4);
+  border-top: 1px solid var(--apple-separator);
+  display: flex;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--apple-white);
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  padding: 1.8% 2.2%;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4%; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2%; }
+.four-col { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1%; }
+
+.card-title {
+  font-size: clamp(1.2em, 2.4vw, 1.64em);
+  font-weight: 700;
+  color: var(--apple-label-1);
+  margin-bottom: 0.6%;
+}
+.card-sub {
+  font-size: clamp(1em, 1.8vw, 1.3em);
+  color: var(--apple-label-3);
+  margin-bottom: 0.8%;
+}
+.card-body {
+  font-size: clamp(1em, 1.8vw, 1.3em);
+  color: var(--apple-label-2);
+  line-height: 1.55;
+}
+
+/* ===== CALLOUT ===== */
+.callout {
+  background: var(--apple-white);
+  border-radius: 10px;
+  padding: 1.2% 1.6%;
+  display: flex;
+  align-items: flex-start;
+  gap: 1%;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+}
+.callout-icon { font-size: clamp(1.6em, 2.8vw, 2em); flex-shrink: 0; margin-top: 0.1em; }
+.callout-text { font-size: clamp(1em, 1.8vw, 1.3em); color: var(--apple-label-2); line-height: 1.5; }
+.callout-text strong { color: var(--apple-label-1); }
+
+/* ===== HIGHLIGHT BOX ===== */
+.highlight-box {
+  border-left: 3px solid var(--apple-blue);
+  background: rgba(0,113,227,0.05);
+  border-radius: 0 10px 10px 0;
+  padding: 1.2% 1.6%;
+  font-size: clamp(1em, 1.8vw, 1.3em);
+  color: var(--apple-label-2);
+  line-height: 1.55;
+}
+.highlight-box.orange { border-color: var(--apple-orange); background: rgba(255,149,0,0.05); }
+.highlight-box.red { border-color: var(--apple-red); background: rgba(255,59,48,0.05); }
+.highlight-box.green { border-color: var(--apple-green); background: rgba(52,199,89,0.05); }
+.highlight-box.purple { border-color: var(--apple-purple); background: rgba(88,86,214,0.05); }
+
+/* ===== PERSON CARD ===== */
+.person-card {
+  background: var(--apple-white);
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  padding: 1.8% 2%;
+  display: flex;
+  flex-direction: column;
+}
+.person-avatar {
+  width: clamp(36px, 5vw, 52px);
+  height: clamp(36px, 5vw, 52px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.4em, 2.6vw, 1.8em);
+  margin-bottom: 0.8%;
+  flex-shrink: 0;
+}
+.person-name {
+  font-size: clamp(1.2em, 2.2vw, 1.6em);
+  font-weight: 700;
+  color: var(--apple-label-1);
+  margin-bottom: 0.2%;
+}
+.person-role {
+  font-size: clamp(0.9em, 1.6vw, 1.16em);
+  color: var(--apple-label-3);
+  margin-bottom: 0.8%;
+}
+.person-contrib {
+  font-size: clamp(0.9em, 1.6vw, 1.16em);
+  color: var(--apple-label-2);
+  line-height: 1.5;
+}
+.person-tag {
+  display: inline-block;
+  background: var(--apple-fill);
+  border-radius: 6px;
+  padding: 0.2% 0.6%;
+  font-size: clamp(0.8em, 1.4vw, 1.04em);
+  color: var(--apple-label-3);
+  margin-top: auto;
+  margin-top: 0.8%;
+}
+
+/* ===== TIMELINE ===== */
+.timeline-wrap { display: flex; flex-direction: column; gap: 1%; flex: 1; }
+.timeline-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5%;
+}
+.timeline-year {
+  font-size: clamp(1em, 1.8vw, 1.3em);
+  font-weight: 700;
+  color: var(--apple-blue);
+  min-width: 7%;
+  flex-shrink: 0;
+  padding-top: 0.2em;
+}
+.timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--apple-blue);
+  flex-shrink: 0;
+  margin-top: 0.35em;
+}
+.timeline-line-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.timeline-content {
+  flex: 1;
+  background: var(--apple-white);
+  border-radius: 10px;
+  padding: 0.8% 1.2%;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+}
+.timeline-event {
+  font-size: clamp(0.96em, 1.7vw, 1.24em);
+  font-weight: 600;
+  color: var(--apple-label-1);
+  margin-bottom: 0.15em;
+}
+.timeline-detail {
+  font-size: clamp(0.84em, 1.5vw, 1.1em);
+  color: var(--apple-label-3);
+  line-height: 1.45;
+}
+
+/* ===== DRAMA ===== */
+.drama-header {
+  border-radius: 14px;
+  padding: 2% 2.5%;
+  margin-bottom: 1.5%;
+  flex-shrink: 0;
+}
+.drama-title {
+  font-family: -apple-system, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  font-size: clamp(1.8em, 4vw, 2.8em);
+  font-weight: 700;
+  color: #fff;
+}
+.drama-sub {
+  font-size: clamp(0.9em, 1.7vw, 1.2em);
+  color: rgba(255,255,255,0.7);
+  margin-top: 0.4%;
+}
+
+/* ===== STAT BOX ===== */
+.stat-box {
+  background: var(--apple-white);
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  padding: 2% 2.2%;
+  text-align: center;
+}
+.stat-num {
+  font-family: -apple-system, "SF Pro Display", "PingFang SC", system-ui, sans-serif;
+  font-size: clamp(2.8em, 7vw, 5.2em);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--apple-blue);
+  line-height: 1;
+}
+.stat-label {
+  font-size: clamp(0.9em, 1.7vw, 1.24em);
+  color: var(--apple-label-3);
+  margin-top: 0.4%;
+  line-height: 1.4;
+}
+
+/* ===== QUOTE ===== */
+.quote-block {
+  border-left: 3px solid var(--apple-blue);
+  padding: 1% 1.8%;
+  margin: 1% 0;
+}
+.quote-text {
+  font-size: clamp(1.1em, 2vw, 1.5em);
+  color: var(--apple-label-2);
+  line-height: 1.6;
+  font-style: italic;
+}
+.quote-attr {
+  font-size: clamp(0.84em, 1.5vw, 1.1em);
+  color: var(--apple-label-4);
+  margin-top: 0.5%;
+}
+
+/* ===== ERA BADGE ===== */
+.era-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5%;
+  background: var(--apple-fill);
+  border-radius: 20px;
+  padding: 0.3% 1%;
+  font-size: clamp(0.84em, 1.56vw, 1.16em);
+  color: var(--apple-label-3);
+  letter-spacing: 0.04em;
+  margin-bottom: 1%;
+}
+
+/* ===== TABLE ===== */
+.apple-table { width: 100%; border-collapse: collapse; }
+.apple-table th {
+  font-size: clamp(0.84em, 1.56vw, 1.16em);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--apple-label-4);
+  padding: 0.8% 1.2%;
+  text-align: left;
+  border-bottom: 1px solid var(--apple-separator);
+}
+.apple-table td {
+  font-size: clamp(0.96em, 1.7vw, 1.24em);
+  color: var(--apple-label-2);
+  padding: 0.8% 1.2%;
+  border-bottom: 1px solid var(--apple-separator);
+  vertical-align: top;
+  line-height: 1.45;
+}
+.apple-table tr:last-child td { border-bottom: none; }
+.apple-table tr:hover td { background: rgba(0,0,0,0.015); }
+
+/* ===== CHIP ===== */
+.chip {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 0.2% 0.8%;
+  font-size: clamp(0.8em, 1.4vw, 1.04em);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.chip-blue { background: rgba(0,113,227,0.1); color: var(--apple-blue); }
+.chip-green { background: rgba(52,199,89,0.1); color: #248A3D; }
+.chip-orange { background: rgba(255,149,0,0.1); color: #C93400; }
+.chip-red { background: rgba(255,59,48,0.1); color: var(--apple-red); }
+.chip-purple { background: rgba(88,86,214,0.1); color: var(--apple-purple); }
+.chip-gray { background: var(--apple-fill); color: var(--apple-label-3); }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ======================== SLIDE 1: COVER ======================== -->
+<section>
+<div class="cover-wrap">
+  <div class="cover-eyebrow">AI · 人物图谱 · 2026 Edition</div>
+  <div class="cover-title">AI 关键人物<br>时间线 × 人物线<br>爱恨情仇</div>
+  <div class="cover-subtitle">从 1956 达特茅斯会议到 2026 年 AGI 竞赛<br>28 位塑造人工智能历史的关键人物</div>
+  <div class="cover-tags">
+    <span class="cover-tag">🏛 创始先驱</span>
+    <span class="cover-tag">🧠 深度学习三巨头</span>
+    <span class="cover-tag">🚀 OpenAI 集群</span>
+    <span class="cover-tag">💻 算力帝国</span>
+    <span class="cover-tag">⚔️ 爱恨情仇</span>
+    <span class="cover-tag">📅 更新至 2026.05.20</span>
+  </div>
+  <div class="cover-date">数据截至 2026 年 5 月 20 日 · 以美国为核心</div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 2: OVERVIEW ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge">总览</span>
+    <span class="slide-title">28 位关键人物 · 5 大维度</span>
+  </div>
+  <div class="four-col" style="flex:1;">
+    <div class="card">
+      <div class="card-title" style="color:#2C7873;">🏛 创始先驱</div>
+      <div class="card-body">
+        John McCarthy<br>Marvin Minsky<br>Frank Rosenblatt<br>Alan Turing
+      </div>
+      <div style="margin-top:0.8%;font-size:clamp(0.8em,1.4vw,1.04em);color:var(--apple-label-4);">1950s – 1970s</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#6B7BCC;">🧠 深度学习革命</div>
+      <div class="card-body">
+        Geoffrey Hinton<br>Yann LeCun<br>Yoshua Bengio<br>Andrew Ng · Fei-Fei Li<br>Demis Hassabis · John Jumper<br>Jeff Dean · Ashish Vaswani
+      </div>
+      <div style="margin-top:0.8%;font-size:clamp(0.8em,1.4vw,1.04em);color:var(--apple-label-4);">2000s – 2020s</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#C8927A;">🚀 OpenAI 集群</div>
+      <div class="card-body">
+        Sam Altman<br>Elon Musk<br>Greg Brockman<br>Ilya Sutskever<br>Dario Amodei<br>Daniela Amodei<br>Andrej Karpathy
+      </div>
+      <div style="margin-top:0.8%;font-size:clamp(0.8em,1.4vw,1.04em);color:var(--apple-label-4);">2015 – 今</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#5B8E7D;">💻 平台·远见·安全</div>
+      <div class="card-body">
+        Jensen Huang<br>Mark Zuckerberg<br>Sundar Pichai<br>Mustafa Suleyman<br>Ray Kurzweil<br>Nick Bostrom · Stuart Russell<br>Jan Leike · Paul Christiano<br>Shane Legg
+      </div>
+      <div style="margin-top:0.8%;font-size:clamp(0.8em,1.4vw,1.04em);color:var(--apple-label-4);">跨越各时代</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>AI 关键人物图谱</span><span>总览</span>
+  </div>
+</div>
+</section>
+
+<!-- ======================== SECTION 1 COVER: 时间线 ======================== -->
+<section>
+<div class="section-cover" style="background:#2C7873;color:#fff;">
+  <div class="section-num">01</div>
+  <div class="section-eyebrow">Part One</div>
+  <div class="section-title">时间线视图<br>70 年 AI 演进史</div>
+  <div class="section-desc">从 1956 年达特茅斯会议到 2026 年 AGI 竞赛<br>六大时代，关键事件逐一还原</div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 3: Era 1 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#2C7873;">Era 1</span>
+    <span class="slide-title">人工智能诞生（1950–1969）</span>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline-row">
+      <div class="timeline-year">1950</div>
+      <div class="timeline-content">
+        <div class="timeline-event">Alan Turing 发表《计算机器与智能》</div>
+        <div class="timeline-detail">提出图灵测试，首次将「机器能否思考」作为严肃科学问题提出</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">1956</div>
+      <div class="timeline-content" style="border-left:3px solid #2C7873;">
+        <div class="timeline-event">🎯 达特茅斯会议 — AI 作为学科正式诞生</div>
+        <div class="timeline-detail">John McCarthy 首次提出「Artificial Intelligence」，Minsky、Shannon、Rochester 出席。AI 成为独立研究领域。</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">1957</div>
+      <div class="timeline-content">
+        <div class="timeline-event">Frank Rosenblatt 发明感知机（Perceptron）</div>
+        <div class="timeline-detail">第一个可训练神经网络，《纽约时报》称为「能思考的机器」，引发第一次 AI 热潮</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">1958</div>
+      <div class="timeline-content">
+        <div class="timeline-event">McCarthy 发明 LISP 语言</div>
+        <div class="timeline-detail">成为此后 30 年 AI 研究的主力编程语言</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">1959</div>
+      <div class="timeline-content">
+        <div class="timeline-event">McCarthy + Minsky 联合创立 MIT AI Lab</div>
+        <div class="timeline-detail">世界上最早的 AI 研究机构，培养了无数后来的 AI 领袖</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>Era 1 · 诞生期</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 4: Era 2 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#8A8A8F;">Era 2</span>
+    <span class="slide-title">AI 寒冬与坚守（1970–1999）</span>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline-row">
+      <div class="timeline-year">1969</div>
+      <div class="timeline-content" style="border-left:3px solid var(--apple-red);">
+        <div class="timeline-event">❄️ 第一次 AI 寒冬开始</div>
+        <div class="timeline-detail">Minsky & Papert 出版《感知机》，证明单层感知机无法解决 XOR 问题，AI 资金大撤退</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">1986</div>
+      <div class="timeline-content" style="border-left:3px solid var(--apple-green);">
+        <div class="timeline-event">🔬 Hinton 等人发表反向传播算法</div>
+        <div class="timeline-detail">Geoffrey Hinton、Rumelhart、Williams 重新激活深度神经网络的训练可能，深度学习曙光初现</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">1989</div>
+      <div class="timeline-content">
+        <div class="timeline-event">Yann LeCun 发明卷积神经网络（LeNet）</div>
+        <div class="timeline-detail">将反向传播应用于识别手写邮政编码，CNN 诞生——现代计算机视觉的基础</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">1997</div>
+      <div class="timeline-content">
+        <div class="timeline-event">IBM Deep Blue 击败卡斯帕罗夫；LSTM 发表</div>
+        <div class="timeline-detail">棋类 AI 首次超越人类冠军；Hochreiter & Schmidhuber 发表 LSTM，序列学习迈出重要一步</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">1971</div>
+      <div class="timeline-content" style="background:rgba(255,59,48,0.04);">
+        <div class="timeline-event">⚡ Frank Rosenblatt 去世（43岁）</div>
+        <div class="timeline-detail">因船难意外离世，未能看到神经网络最终的胜利。他的感知机工作被沉寂 20 年，直到 2012 年才被重新认知</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>Era 2 · 寒冬期</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 5: Era 3 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#6B7BCC;">Era 3</span>
+    <span class="slide-title">深度学习革命（2000–2016）</span>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline-row">
+      <div class="timeline-year">2006</div>
+      <div class="timeline-content">
+        <div class="timeline-event">Hinton 发表深度信念网络（DBN）</div>
+        <div class="timeline-detail">深度学习正式崛起，终结第二次 AI 寒冬</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2009</div>
+      <div class="timeline-content">
+        <div class="timeline-event">Fei-Fei Li 发布 ImageNet</div>
+        <div class="timeline-detail">120 万张手工标注图片，花费 3 年建成——为视觉 AI 奠定数据基础</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2011</div>
+      <div class="timeline-content">
+        <div class="timeline-event">Andrew Ng + Jeff Dean 在 Google 创立 Google Brain</div>
+        <div class="timeline-detail">用无监督学习识别 YouTube 猫脸，深度学习进入工业界</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2012</div>
+      <div class="timeline-content" style="border-left:3px solid #6B7BCC;">
+        <div class="timeline-event">⚡ AlexNet 赢得 ImageNet，错误率骤降 10% — 深度学习时代全面到来</div>
+        <div class="timeline-detail">Hinton + Sutskever + Krizhevsky 联手，从根本上颠覆计算机视觉。所有人意识到深度学习的时代已经到来。</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2015</div>
+      <div class="timeline-content" style="border-left:3px solid #C8927A;">
+        <div class="timeline-event">🚀 OpenAI 成立（Altman、Musk、Brockman、Sutskever 等联创）</div>
+        <div class="timeline-detail">初始资金 10 亿美元，非营利定位，使命「确保 AGI 造福全人类」</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2016</div>
+      <div class="timeline-content">
+        <div class="timeline-event">AlphaGo（DeepMind）击败围棋冠军李世石</div>
+        <div class="timeline-detail">全球震惊，AI 能力超越预期，Demis Hassabis 成为全球焦点</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>Era 3 · 深度学习革命</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 6: Era 4 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#5B8E7D;">Era 4</span>
+    <span class="slide-title">Transformer 与预训练时代（2017–2021）</span>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline-row">
+      <div class="timeline-year">2017</div>
+      <div class="timeline-content" style="border-left:3px solid #5B8E7D;">
+        <div class="timeline-event">📄《Attention Is All You Need》— Transformer 诞生</div>
+        <div class="timeline-detail">Google Brain 8 位作者（Ashish Vaswani 领衔）发表，现代所有 LLM 的基础架构——这是 AI 史上引用最多的论文之一</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2018</div>
+      <div class="timeline-content">
+        <div class="timeline-event">BERT（Google）+ GPT-1（OpenAI）；Hinton/LeCun/Bengio 获图灵奖</div>
+        <div class="timeline-detail">预训练语言模型时代开始；深度学习三巨头共同获得计算机最高荣誉</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2019</div>
+      <div class="timeline-content">
+        <div class="timeline-event">GPT-2 发布（OpenAI 差点不发布）；微软投资 OpenAI 10 亿美元</div>
+        <div class="timeline-detail">GPT-2 能力太强被担忧滥用，OpenAI 分阶段发布；完成非营利→营利结构转型</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2020</div>
+      <div class="timeline-content">
+        <div class="timeline-event">GPT-3（175B 参数）震惊学术界</div>
+        <div class="timeline-detail">Dario Amodei 领导 GPT-3 研究；规模定律（Scaling Law）被确认：参数越多能力越强</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2021</div>
+      <div class="timeline-content" style="border-left:3px solid var(--apple-orange);">
+        <div class="timeline-event">🔬 AlphaFold 2 解决蛋白质折叠难题；Anthropic 成立</div>
+        <div class="timeline-detail">Hassabis 团队解决 50 年科学难题；Dario Amodei 带 11 人团队出走 OpenAI，AI 安全路线分裂开始</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>Era 4 · Transformer 时代</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 7: Era 5 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#C8927A;">Era 5</span>
+    <span class="slide-title">生成式 AI 大爆炸（2022–2023）</span>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline-row">
+      <div class="timeline-year">2022.4</div>
+      <div class="timeline-content">
+        <div class="timeline-event">DALL-E 2 发布</div>
+        <div class="timeline-detail">文字生成图像进入公众视野，创意 AI 爆发</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2022.8</div>
+      <div class="timeline-content">
+        <div class="timeline-event">Stable Diffusion 开源发布</div>
+        <div class="timeline-detail">图像生成民主化，任何人可在本地运行</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2022.11</div>
+      <div class="timeline-content" style="border-left:3px solid #C8927A;">
+        <div class="timeline-event">🔥 ChatGPT 发布 — AI 历史的真正拐点</div>
+        <div class="timeline-detail">5 天破百万用户，2 个月破亿。Sam Altman 主导，全球第一款真正意义的消费级 AI 产品</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2023.3</div>
+      <div class="timeline-content">
+        <div class="timeline-event">GPT-4 发布；Musk 等千人联署暂停 AI；xAI 注册成立</div>
+        <div class="timeline-detail">Musk 一边签暂停书，一边注册 xAI——自相矛盾成为标志性争议</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2023.11</div>
+      <div class="timeline-content" style="border-left:3px solid var(--apple-red);">
+        <div class="timeline-event">⚡ OpenAI 董事会政变：Altman 被开除，4 天后重返</div>
+        <div class="timeline-detail">Ilya Sutskever 联合 Helen Toner 罢黜 Altman；500+ 员工联署抗议；微软施压；Sutskever 反水；Altman 大胜，董事会洗牌</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>Era 5 · GenAI 爆炸</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 8: Era 6 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#1D1D1F;">Era 6</span>
+    <span class="slide-title">AGI 竞赛与爱恨情仇（2024–2026.5）</span>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline-row">
+      <div class="timeline-year">2024.5</div>
+      <div class="timeline-content" style="border-left:3px solid var(--apple-orange);">
+        <div class="timeline-event">Sutskever + Jan Leike 双双辞职，Superalignment 团队解散</div>
+        <div class="timeline-detail">Leike 公开批评「安全文化让位产品」；Sutskever 创立 Safe Superintelligence Inc.（SSI），专注纯粹安全研究，估值 300 亿美元</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2024.10</div>
+      <div class="timeline-content" style="border-left:3px solid #FFD700;">
+        <div class="timeline-event">🏆 Hinton 获诺贝尔物理学奖；Hassabis + Jumper 获诺贝尔化学奖</div>
+        <div class="timeline-detail">AI 研究者首次获得诺贝尔奖。Hinton 感言：「我希望我的担忧是错误的。」</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2025.2</div>
+      <div class="timeline-content">
+        <div class="timeline-event">Grok 3 发布；OpenAI 完成营利化重组；Llama 4 发布</div>
+        <div class="timeline-detail">xAI 用 20 万 GPU 训练 Grok 3；Meta Llama 4 支持 1000 万 token 上下文</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2026.2</div>
+      <div class="timeline-content">
+        <div class="timeline-event">xAI 并入 SpaceX；World Labs 完成 10 亿美元融资</div>
+        <div class="timeline-detail">Musk 整合 AI 和航天版图；Fei-Fei Li 的空间智能获资本认可</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-year">2026.5.18</div>
+      <div class="timeline-content" style="border-left:3px solid var(--apple-blue);">
+        <div class="timeline-event">⚖️ Musk vs. Altman 审判：Musk 败诉，宣布上诉</div>
+        <div class="timeline-detail">陪审团裁定 Musk 诉讼超过 3 年时效，全部主张被驳回。Musk：「这只是程序问题，我们将上诉 9 巡回法院。」</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>Era 6 · AGI 竞赛</span></div>
+</div>
+</section>
+
+<!-- ======================== SECTION 2 COVER: 人物线 ======================== -->
+<section>
+<div class="section-cover" style="background:#6B7BCC;color:#fff;">
+  <div class="section-num">02</div>
+  <div class="section-eyebrow">Part Two</div>
+  <div class="section-title">人物线<br>28 人深度档案</div>
+  <div class="section-desc">从创始先驱到 AGI 竞赛者<br>每一位如何塑造 AI 历史</div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 9: 创始先驱 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#2C7873;">创始先驱</span>
+    <span class="slide-title">奠基者：AI 的第一代</span>
+  </div>
+  <div class="two-col" style="flex:1;gap:1.4%;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="person-card">
+        <div style="display:flex;align-items:center;gap:1%;margin-bottom:0.6%;">
+          <div class="person-avatar" style="background:#2C7873;color:#fff;">JM</div>
+          <div>
+            <div class="person-name">John McCarthy</div>
+            <div class="person-role">「AI 之父」· 斯坦福 · 1927–2011</div>
+          </div>
+        </div>
+        <div class="person-contrib">创造「Artificial Intelligence」一词；组织 1956 达特茅斯会议；发明 LISP 语言。他命名了一个领域，并构建了它的第一块基石。</div>
+        <span class="person-tag">🏛 达特茅斯会议 · LISP · MIT AI Lab</span>
+      </div>
+      <div class="person-card">
+        <div style="display:flex;align-items:center;gap:1%;margin-bottom:0.6%;">
+          <div class="person-avatar" style="background:#3D3D3F;color:#fff;">MM</div>
+          <div>
+            <div class="person-name">Marvin Minsky</div>
+            <div class="person-role">「AI 哲学家」· MIT · 1927–2016</div>
+          </div>
+        </div>
+        <div class="person-contrib">MIT AI Lab 联创；《感知机》（1969）一书中断了第一代神经网络研究长达 20 年；晚年转向心智模型研究。历史上最矛盾的 AI 人物之一。</div>
+        <span class="person-tag">🧩 MIT AI Lab · 感知机批判 · 心智社会</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="person-card">
+        <div style="display:flex;align-items:center;gap:1%;margin-bottom:0.6%;">
+          <div class="person-avatar" style="background:#FF9500;color:#fff;">FR</div>
+          <div>
+            <div class="person-name">Frank Rosenblatt</div>
+            <div class="person-role">「神经网络殉道者」· Cornell · 1928–1971</div>
+          </div>
+        </div>
+        <div class="person-contrib">1958 年发明感知机，引发第一次 AI 热潮。43 岁因船难去世，未能见证神经网络的最终胜利。他的名字在 2012 年后才被充分铭记。</div>
+        <span class="person-tag">⚡ 感知机 1958 · 英年早逝 · 被遗忘又被铭记</span>
+      </div>
+      <div class="person-card">
+        <div style="display:flex;align-items:center;gap:1%;margin-bottom:0.6%;">
+          <div class="person-avatar" style="background:#6B7BCC;color:#fff;">AT</div>
+          <div>
+            <div class="person-name">Alan Turing</div>
+            <div class="person-role">「AI 理论之父」· 英国 · 1912–1954</div>
+          </div>
+        </div>
+        <div class="person-contrib">图灵测试（1950）奠定 AI 哲学基础；通用图灵机理论是所有计算机的基础。虽为英国人，但对美国 AI 思潮的影响不可忽视。</div>
+        <span class="person-tag">🧮 图灵测试 · 通用计算 · AI 思想起点</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>人物线 · 创始先驱</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 10: 深度学习三巨头 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#6B7BCC;">深度学习</span>
+    <span class="slide-title">三巨头：Hinton · LeCun · Bengio</span>
+  </div>
+  <div class="three-col" style="flex:1;">
+    <div class="person-card">
+      <div class="person-avatar" style="background:#1D1D1F;color:#fff;margin-bottom:0.8%;">GH</div>
+      <div class="person-name">Geoffrey Hinton</div>
+      <div class="person-role">深度学习之父 · 英/加 · 1947–</div>
+      <div class="person-contrib" style="margin-top:0.8%;">反向传播算法（1986）；AlexNet（2012）；2018 图灵奖；<strong>2024 诺贝尔物理学奖</strong>。在 Google 工作 10 年后，2023 年辞职，成为最高调的 AI 危险警告者。</div>
+      <div class="quote-block" style="margin-top:0.8%;border-color:#1D1D1F;">
+        <div class="quote-text">「我现在相信数字智能可能超越生物智能，而我不知道如何阻止这一点。」</div>
+      </div>
+      <span class="person-tag chip chip-gray">导师链：Sutskever 的博士导师</span>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#0071E3;color:#fff;margin-bottom:0.8%;">YL</div>
+      <div class="person-name">Yann LeCun</div>
+      <div class="person-role">CNN 之父 · 法/美 · 1960–<br>Meta 首席 AI 科学家</div>
+      <div class="person-contrib" style="margin-top:0.8%;">LeNet（1989）奠基视觉 AI；Facebook FAIR 创立者；2018 图灵奖。AI 圈最活跃的「乐观主义辩手」，频繁在 X 上挑战 AI 危险论。</div>
+      <div class="highlight-box" style="margin-top:0.8%;">
+        <strong>核心立场：</strong>LLM 不是通向 AGI 的路径；AI 安全主义者过度夸大风险
+      </div>
+      <span class="person-tag chip chip-blue">与 Bengio 同奖，立场相反</span>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#34C759;color:#fff;margin-bottom:0.8%;">YB</div>
+      <div class="person-name">Yoshua Bengio</div>
+      <div class="person-role">语言模型先驱 · 加拿大 · 1964–<br>Mila 研究所</div>
+      <div class="person-contrib" style="margin-top:0.8%;">神经网络语言模型（2003）；注意力机制早期奠基；GAN 理论研究；2018 图灵奖。近年转型为最积极的 AI 安全政策倡导者，2023 联署 AI 暂停书。</div>
+      <div class="highlight-box green" style="margin-top:0.8%;">
+        <strong>核心立场：</strong>当前 AI 已是存在性威胁，需立即建立监管框架
+      </div>
+      <span class="person-tag chip chip-green">与 LeCun 对立 · 安全倡导派</span>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>人物线 · 深度学习三巨头</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 11: 工程突破者 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#5B8E7D;">工程突破</span>
+    <span class="slide-title">Andrew Ng · Fei-Fei Li · Jeff Dean · Demis Hassabis</span>
+  </div>
+  <div class="two-col" style="flex:1;">
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="person-card">
+        <div style="display:flex;gap:1%;align-items:center;margin-bottom:0.8%;">
+          <div class="person-avatar" style="background:#FF9500;color:#fff;">AN</div>
+          <div>
+            <div class="person-name">Andrew Ng</div>
+            <div class="person-role">AI 最伟大普及者 · 美/英 · 1976–</div>
+          </div>
+        </div>
+        <div class="person-contrib">创立 Google Brain（2011）；联创 Coursera（1.5 亿注册用户）；百度前 AI 负责人；DeepLearning.AI。全球超 500 万人通过他的课程进入 AI 领域。</div>
+        <span class="person-tag">🎓 教育 + 工业双重影响力</span>
+      </div>
+      <div class="person-card">
+        <div style="display:flex;gap:1%;align-items:center;margin-bottom:0.8%;">
+          <div class="person-avatar" style="background:#FF3B30;color:#fff;">FL</div>
+          <div>
+            <div class="person-name">Fei-Fei Li</div>
+            <div class="person-role">AI 教母 · 美/中 · 1976–<br>斯坦福 AI Lab</div>
+          </div>
+        </div>
+        <div class="person-contrib">ImageNet（2009）：花 3 年标注 120 万张图片，触发 2012 深度学习革命。2024 年创立 World Labs（空间智能 AI），2026 年完成 10 亿美元融资。</div>
+        <span class="person-tag">👁 视觉AI · 空间智能 · 包容性 AI</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2%;">
+      <div class="person-card">
+        <div style="display:flex;gap:1%;align-items:center;margin-bottom:0.8%;">
+          <div class="person-avatar" style="background:#1D1D1F;color:#fff;">JD</div>
+          <div>
+            <div class="person-name">Jeff Dean</div>
+            <div class="person-role">Google AI 基础架构之父 · 美 · 1968–</div>
+          </div>
+        </div>
+        <div class="person-contrib">MapReduce、BigTable 作者；Google Brain 联合创始人；TensorFlow 主导者；TPU 架构；2023 年升任 Google DeepMind 首席科学家。</div>
+        <span class="person-tag">⚙️ 所有 Google AI 基础设施的底层设计者</span>
+      </div>
+      <div class="person-card">
+        <div style="display:flex;gap:1%;align-items:center;margin-bottom:0.8%;">
+          <div class="person-avatar" style="background:#5856D6;color:#fff;">DH</div>
+          <div>
+            <div class="person-name">Demis Hassabis</div>
+            <div class="person-role">DeepMind CEO · 英 · 1976–<br>2024 诺贝尔化学奖</div>
+          </div>
+        </div>
+        <div class="person-contrib">12 岁国际象棋大师；创立 DeepMind（2010）；AlphaGo 击败李世石（2016）；AlphaFold 2 解决蛋白质折叠，预测超 2 亿蛋白质结构。</div>
+        <span class="person-tag">🔬 游戏天才 → 科学家 → 诺贝尔奖得主</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>人物线 · 工程突破者</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 12: OpenAI 集群 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#C8927A;">OpenAI 集群</span>
+    <span class="slide-title">最戏剧化的 AI 公司：联创 · 出走 · 政变</span>
+  </div>
+  <div class="three-col" style="flex:1;">
+    <div class="person-card">
+      <div class="person-avatar" style="background:#C8927A;color:#fff;margin-bottom:0.8%;">SA</div>
+      <div class="person-name">Sam Altman</div>
+      <div class="person-role">OpenAI CEO · 美 · 1985–</div>
+      <div class="person-contrib" style="margin-top:0.8%;">从 YC 总裁转型；推动 ChatGPT 商业化；被开除 4 天后重返，权力更稳。全球 AI 商业化最大推手。</div>
+      <span class="chip chip-orange" style="margin-top:0.8%;font-size:clamp(0.8em,1.4vw,1.04em);">政变后：全面掌控</span>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#1D1D1F;color:#fff;margin-bottom:0.8%;">EM</div>
+      <div class="person-name">Elon Musk</div>
+      <div class="person-role">OpenAI 联创（已离）· 美/南非 · 1971–<br>xAI / SpaceX</div>
+      <div class="person-contrib" style="margin-top:0.8%;">2015 联创 OpenAI；2018 争控制权失败离开；2023 成立 xAI；2024 起诉 Altman；<strong>2026.5.18 败诉，上诉中</strong>。</div>
+      <span class="chip chip-red" style="margin-top:0.8%;font-size:clamp(0.8em,1.4vw,1.04em);">最大的争议制造者</span>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#6B7BCC;color:#fff;margin-bottom:0.8%;">IS</div>
+      <div class="person-name">Ilya Sutskever</div>
+      <div class="person-role">OpenAI 前首席科学家 · 以色列 · 1985–<br>SSI 创始人</div>
+      <div class="person-contrib" style="margin-top:0.8%;">Hinton 的学生；AlexNet；GPT 系列；参与政变又反水；2024 离开创立 Safe Superintelligence Inc.，估值 300 亿美元。</div>
+      <span class="chip chip-purple" style="margin-top:0.8%;font-size:clamp(0.8em,1.4vw,1.04em);">最神秘的转折者</span>
+    </div>
+  </div>
+  <div class="two-col" style="margin-top:1.2%;gap:1.4%;">
+    <div class="person-card" style="flex-direction:row;align-items:center;gap:1.5%;">
+      <div class="person-avatar" style="background:#34C759;color:#fff;flex-shrink:0;">DA</div>
+      <div>
+        <div class="person-name">Dario Amodei</div>
+        <div class="person-role">Anthropic CEO · 美 · 1983–</div>
+        <div class="person-contrib">OpenAI 前 VP，主导 RLHF；2021 带队出走，创立 Anthropic，Claude 系列，2025 编程 AI 第一</div>
+      </div>
+    </div>
+    <div class="person-card" style="flex-direction:row;align-items:center;gap:1.5%;">
+      <div class="person-avatar" style="background:#FF9500;color:#fff;flex-shrink:0;">AK</div>
+      <div>
+        <div class="person-name">Andrej Karpathy</div>
+        <div class="person-role">AI 教育者 · 美/斯洛伐克 · 1986–</div>
+        <div class="person-contrib">OpenAI 核心成员；Tesla Autopilot AI；YouTube AI 教程数百万播放；创立 Eureka Labs</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>人物线 · OpenAI 集群</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 13: 算力与平台 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#1D1D1F;">算力与平台</span>
+    <span class="slide-title">Jensen Huang · Mark Zuckerberg · Sundar Pichai</span>
+  </div>
+  <div class="three-col" style="flex:1;">
+    <div class="person-card">
+      <div class="person-avatar" style="background:#76B900;color:#fff;margin-bottom:0.8%;">JH</div>
+      <div class="person-name">Jensen Huang</div>
+      <div class="person-role">NVIDIA CEO · 美/台 · 1963–</div>
+      <div class="person-contrib" style="margin-top:0.8%;">1993 年创立 NVIDIA，赌 GPU 是通用并行计算芯片。2012 年后 GPU 成为所有 AI 训练的必需品。市值从 2022 年 3000 亿到 2024 年 <strong>3.3 万亿美元</strong>，曾是全球最有价值公司。</div>
+      <div class="stat-box" style="margin-top:0.8%;">
+        <div class="stat-num">$3.3T</div>
+        <div class="stat-label">2024 年峰值市值<br>全球最有价值公司</div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#0081FB;color:#fff;margin-bottom:0.8%;">MZ</div>
+      <div class="person-name">Mark Zuckerberg</div>
+      <div class="person-role">Meta CEO · 美 · 1984–</div>
+      <div class="person-contrib" style="margin-top:0.8%;">2022 年前 Meta AI 被视为落后者。LLaMA 开源策略彻底改变竞争格局——任何人都能访问前沿模型。Llama 4（2026）支持 1000 万 token 上下文。</div>
+      <div class="highlight-box" style="margin-top:0.8%;">
+        <strong>开源策略：</strong>「开源是最好的安全策略，也是对抗垄断的最好武器」
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#4285F4;color:#fff;margin-bottom:0.8%;">SP</div>
+      <div class="person-name">Sundar Pichai</div>
+      <div class="person-role">Google CEO · 美/印 · 1972–</div>
+      <div class="person-contrib" style="margin-top:0.8%;">ChatGPT 冲击下启动「红色代码」；推动 Google Brain + DeepMind 合并；主导 Gemini 系列。2025 年 Gemini 3 市场份额从 13.3% 升至 18.2%，重回战场。</div>
+      <div class="callout" style="margin-top:0.8%;background:rgba(66,133,244,0.05);">
+        <span class="callout-icon">😓</span>
+        <span class="callout-text">2023 年 2 月 Bard 演示出错，Google 市值单日蒸发 1000 亿美元——AI 史上最贵的 Demo 事故</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>人物线 · 算力与平台</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 14: 远见者与安全守护者 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#8A8A8F;">远见·安全</span>
+    <span class="slide-title">Kurzweil · Bostrom · Christiano · Leike · Suleyman</span>
+  </div>
+  <div class="two-col" style="flex:1;gap:1.4%;">
+    <div style="display:flex;flex-direction:column;gap:1%;">
+      <div class="person-card">
+        <div class="person-name">Ray Kurzweil <span style="font-size:0.75em;font-weight:400;color:var(--apple-label-3);">· 奇点先知 · 1948–</span></div>
+        <div class="person-contrib" style="margin-top:0.5%;">《奇点临近》（2005）预言 2029 年 AGI、2045 年奇点。2012 年加入 Google 任技术总监。其预言正被越来越认真对待。</div>
+        <span class="person-tag chip chip-blue">预言家 · 技术加速主义</span>
+      </div>
+      <div class="person-card">
+        <div class="person-name">Nick Bostrom <span style="font-size:0.75em;font-weight:400;color:var(--apple-label-3);">· 存在风险哲学家 · 1973–</span></div>
+        <div class="person-contrib" style="margin-top:0.5%;">《超级智能》（2014）将 AI 存在风险带入主流，影响了 Musk、Altman 等人。牛津人类未来研究所创始人。</div>
+        <span class="person-tag chip chip-red">AI 安全运动圣经作者</span>
+      </div>
+      <div class="person-card">
+        <div class="person-name">Stuart Russell <span style="font-size:0.75em;font-weight:400;color:var(--apple-label-3);">· AI 教科书作者 · 1962–</span></div>
+        <div class="person-contrib" style="margin-top:0.5%;">《人工智能：现代方法》全球最广泛采用的 AI 教材；《与机器共存》提出目标对齐理论；Berkeley AI 研究所。</div>
+        <span class="person-tag chip chip-gray">学术 AI 安全旗手</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1%;">
+      <div class="person-card">
+        <div class="person-name">Paul Christiano <span style="font-size:0.75em;font-weight:400;color:var(--apple-label-3);">· RLHF 之父 · 1992–</span></div>
+        <div class="person-contrib" style="margin-top:0.5%;">在 OpenAI 发明 RLHF（从人类反馈中强化学习）——这是 ChatGPT 友好性的核心技术。2021 年离开创立 Alignment Research Center（ARC）。</div>
+        <span class="person-tag chip chip-green">ChatGPT 友好性的幕后设计者</span>
+      </div>
+      <div class="person-card">
+        <div class="person-name">Jan Leike <span style="font-size:0.75em;font-weight:400;color:var(--apple-label-3);">· AI 安全吹哨者 · 1987–</span></div>
+        <div class="person-contrib" style="margin-top:0.5%;">OpenAI 超级对齐联合负责人；2024 年 5 月辞职，公开批评「安全让位产品」；加入 Anthropic。其离职声明是 AI 安全危机最直接的公开证词。</div>
+        <span class="person-tag chip chip-orange">吹哨者 · OpenAI → Anthropic</span>
+      </div>
+      <div class="person-card">
+        <div class="person-name">Mustafa Suleyman <span style="font-size:0.75em;font-weight:400;color:var(--apple-label-3);">· DeepMind 联创 · 1983–</span></div>
+        <div class="person-contrib" style="margin-top:0.5%;">DeepMind 三联创之一；2019 年因与 Hassabis 路线分歧离开；创 Inflection AI（Pi）；2024 年被微软收购，任微软 AI CEO。</div>
+        <span class="person-tag chip chip-purple">从 DeepMind 到微软 AI CEO</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>人物线 · 远见者与安全守护者</span></div>
+</div>
+</section>
+
+<!-- ======================== SECTION 3 COVER: 爱恨情仇 ======================== -->
+<section>
+<div class="section-cover" style="background:#C8927A;color:#fff;">
+  <div class="section-num">03</div>
+  <div class="section-eyebrow">Part Three</div>
+  <div class="section-title">爱恨情仇<br>AI 圈最大的戏剧</div>
+  <div class="section-desc">盟友变对手，师徒成陌路，政变与叛逃<br>权力、金钱与使命的碰撞</div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 15: Musk vs Altman ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:var(--apple-red);">爱恨情仇 #1</span>
+    <span class="slide-title">Musk vs. Altman：从盟友到法庭</span>
+  </div>
+  <div class="two-col" style="flex:1;gap:1.4%;">
+    <div style="display:flex;flex-direction:column;gap:1%;">
+      <div class="callout" style="background:rgba(0,0,0,0.03);">
+        <span class="callout-icon">🤝</span>
+        <div class="callout-text"><strong>2015：共同创立 OpenAI</strong><br>两人志同道合，Musk 捐赠 1 亿美元，Altman 负责运营，共同使命「确保 AGI 造福全人类」</div>
+      </div>
+      <div class="callout" style="background:rgba(255,59,48,0.05);">
+        <span class="callout-icon">⚔️</span>
+        <div class="callout-text"><strong>2017：控制权之争</strong><br>Musk 提议自己担任 CEO，遭其余创始人拒绝。Musk 认为只有他才能主导 OpenAI 对抗 Google</div>
+      </div>
+      <div class="callout" style="background:rgba(255,59,48,0.05);">
+        <span class="callout-icon">🚪</span>
+        <div class="callout-text"><strong>2018：Musk 离开董事会</strong><br>官方理由：与 Tesla AI 利益冲突。实质：争权失败。离开时预言「OpenAI 会失败」</div>
+      </div>
+      <div class="callout" style="background:rgba(255,149,0,0.05);">
+        <span class="callout-icon">⚖️</span>
+        <div class="callout-text"><strong>2024：起诉 OpenAI 和 Altman</strong><br>指控「窃取慈善资产」，要求归还 1800 亿美元「非法所得」，罢黜 Altman 和 Brockman</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1%;">
+      <div class="drama-header" style="background:#1D1D1F;">
+        <div class="drama-title">⚖️ 2026.5.18 审判结果</div>
+        <div class="drama-sub">旧金山联邦法庭 · 陪审团裁决</div>
+      </div>
+      <div class="card">
+        <div class="card-title">裁定：Musk 败诉</div>
+        <div class="card-body">陪审团认定：Musk 知晓 OpenAI 转型情况已超过 3 年，诉讼超过法律时效。<br><br>审判时长不到 2 小时即有结果。法官 Yvonne Gonzalez Rogers 当庭采纳裁决。<br><br>Musk 回应：「这只是程序问题，不是是非问题，我们将上诉至第 9 巡回法院。」</div>
+      </div>
+      <div class="highlight-box red">
+        <strong>本质矛盾：</strong>两个控制欲极强的人，争夺 AI 史上最重要公司的控制权。Musk 一边说 AI 最危险，一边全力建更强的 AI（xAI/Grok）。
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🔮</span>
+        <div class="callout-text"><strong>未解之局：</strong>Musk 宣布上诉，xAI（现属 SpaceX）与 OpenAI 的直接竞争仍在进行。这场恩怨短期内不会终结。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>爱恨情仇 · Musk vs Altman</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 16: OpenAI 政变 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:var(--apple-red);">爱恨情仇 #2</span>
+    <span class="slide-title">2023.11 OpenAI 董事会政变：4 天改变 AI 史</span>
+  </div>
+  <div class="two-col" style="flex:1;gap:1.4%;">
+    <div style="display:flex;flex-direction:column;gap:0.9%;">
+      <div class="card-title" style="margin-bottom:0.5%;">📋 角色表</div>
+      <table class="apple-table" style="flex:none;">
+        <tr><th>角色</th><th>人物</th><th>立场</th></tr>
+        <tr><td>「政变发起者」</td><td>Ilya Sutskever<br>Helen Toner<br>Tasha McCauley</td><td>认为 Altman 不坦诚，隐瞒信息，涉嫌「心理虐待」</td></tr>
+        <tr><td>「被驱逐者」</td><td>Sam Altman</td><td>被开除时正在参加 APEC 峰会，毫不知情</td></tr>
+        <tr><td>「墙头草」</td><td>Ilya Sutskever</td><td>参与罢黜，48 小时后反水，发推表示「深感遗憾」</td></tr>
+        <tr><td>「白衣骑士」</td><td>微软（Nadella）</td><td>立即表态支持 Altman，承诺他可以去微软</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.9%;">
+      <div class="drama-header" style="background:#C8927A;">
+        <div class="drama-title">4 天政变时间轴</div>
+        <div class="drama-sub">2023 年 11 月 17–22 日</div>
+      </div>
+      <div class="callout"><span class="callout-icon">11/17</span><div class="callout-text"><strong>周五下午：</strong>Altman 被告知「你被开除了」，连董事会成员 Adam D'Angelo 事先也不完全知情</div></div>
+      <div class="callout"><span class="callout-icon">11/18</span><div class="callout-text"><strong>周六：</strong>500+ OpenAI 员工联署，威胁集体辞职；Greg Brockman 也辞职抗议</div></div>
+      <div class="callout"><span class="callout-icon">11/19</span><div class="callout-text"><strong>周日：</strong>Sutskever 发推：「我为参与此事深感遗憾，OpenAI 必须成功」，正式反水</div></div>
+      <div class="callout" style="background:rgba(52,199,89,0.05);"><span class="callout-icon">11/22</span><div class="callout-text"><strong>周三：Altman 重返</strong>，整个旧董事会（除 D'Angelo）被换血。Toner、McCauley 出局。Altman 权力比以前更大。</div></div>
+      <div class="highlight-box green">
+        <strong>后果：</strong>Sutskever 被边缘化 → 2024 年 5 月离职创立 SSI。OpenAI 完成从非营利到营利的实质性转变。
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>爱恨情仇 · OpenAI 政变</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 17: 人才迁徙 & 安全分裂 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:var(--apple-orange);">爱恨情仇 #3</span>
+    <span class="slide-title">最大人才迁徙：OpenAI → Anthropic，安全路线的决裂</span>
+  </div>
+  <div class="two-col" style="flex:1;gap:1.4%;">
+    <div style="display:flex;flex-direction:column;gap:1%;">
+      <div class="drama-header" style="background:#34C759;">
+        <div class="drama-title">2021：第一波出走</div>
+        <div class="drama-sub">Dario Amodei 带 11 人离开 OpenAI</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🔑</span>
+        <div class="callout-text"><strong>核心分歧：</strong>OpenAI 接受微软投资，商业压力与安全原则之间的张力日益明显。Dario 认为「在我们还没理解如何控制这些系统之前，我们不应该部署它们」</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">👥</span>
+        <div class="callout-text"><strong>出走阵容：</strong>Dario Amodei、Daniela Amodei、Tom Brown（GPT-3 主要作者）、Chris Olah、Sam McCandlish 等 11 人</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🏢</span>
+        <div class="callout-text"><strong>Anthropic 成立：</strong>「负责任地发展 AI」，Claude 系列，2025 年 Claude Sonnet 4.5 成为 #1 编程 AI</div>
+      </div>
+      <div class="highlight-box green">
+        <strong>2024 年 Jan Leike 加入：</strong>从 OpenAI 超级对齐团队跳槽，带来最尖锐的对齐研究积累，以及对 OpenAI 安全文化的公开批评。
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1%;">
+      <div class="drama-header" style="background:#6B7BCC;">
+        <div class="drama-title">2024：第二波震荡</div>
+        <div class="drama-sub">Sutskever + Leike 双双辞职，安全团队解散</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">💔</span>
+        <div class="callout-text"><strong>Jan Leike 辞职推文：</strong>「我一直在与 OpenAI 领导层就公司核心优先级发生分歧。安全文化和安全流程已经在产品需求的重压下让步。」</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🚀</span>
+        <div class="callout-text"><strong>Sutskever 的 SSI：</strong>Safe Superintelligence Inc. 不做产品、不接受用户、只做安全超级智能研究。6 个月内估值超 300 亿美元。</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">📊</span>
+        <div class="callout-text"><strong>当前格局：</strong>Anthropic 已成 OpenAI 在「安全 AI」领域最直接的竞争对手和批评者，也是 AI 安全研究最重要的阵地</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>爱恨情仇 · 安全路线决裂</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 18: LeCun vs Bengio & Hinton 叛逃 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:var(--apple-purple);">爱恨情仇 #4</span>
+    <span class="slide-title">同门对决：LeCun vs. Bengio · Hinton 的「叛逃」</span>
+  </div>
+  <div class="two-col" style="flex:1;gap:1.4%;">
+    <div style="display:flex;flex-direction:column;gap:1%;">
+      <div class="drama-header" style="background:#5856D6;">
+        <div class="drama-title">图灵奖同门，安全观天壤之别</div>
+        <div class="drama-sub">LeCun vs. Bengio · 深度学习圈最大的哲学裂痕</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🔵</span>
+        <div class="callout-text"><strong>Yann LeCun（乐观派）：</strong>「LLM 根本不是通向 AGI 的路径，连基础的推理能力都没有。AI 危险论者严重夸大了风险，分散了真正重要研究的资源。」在 Twitter/X 频繁与各方辩论。</div>
+      </div>
+      <div class="callout" style="background:rgba(52,199,89,0.05);">
+        <span class="callout-icon">🟢</span>
+        <div class="callout-text"><strong>Yoshua Bengio（警惕派）：</strong>「当前 AI 系统已是存在性威胁。我们需要立即建立监管框架，就像核武器管控一样。」在 2023 年 AI 暂停公开信上联署。</div>
+      </div>
+      <div class="highlight-box purple">
+        <strong>同一领域的两种信仰：</strong>同获图灵奖，共为深度学习奠基，却在 AI 的未来和风险上形成最鲜明的对立——代表了 AI 研究圈内最核心的哲学分裂。
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1%;">
+      <div class="drama-header" style="background:#1D1D1F;">
+        <div class="drama-title">Hinton 的「叛逃」：从 Google 到全球警告者</div>
+        <div class="drama-sub">2023 年 5 月，AI 圈最大的象征性辞职</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🏢</span>
+        <div class="callout-text"><strong>在 Google 的 10 年：</strong>2013 年 Google 收购 Hinton 的公司（DNNresearch），Hinton 加入 Google Brain，推动 TensorFlow、深度学习商业化</div>
+      </div>
+      <div class="callout" style="background:rgba(255,59,48,0.05);">
+        <span class="callout-icon">🚨</span>
+        <div class="callout-text"><strong>2023 年辞职：</strong>「我为能说这些话而辞职——在受雇于 Google 时说这些会很尴尬。」开始公开警告 AI 危险。</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🎓</span>
+        <div class="callout-text"><strong>师徒线索：</strong>Hinton 的学生 Sutskever 正是他担忧的 AI 能力推进的核心人物。他们最终在「AI 危险」上殊途同归，却从不同方向抵达。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">「我是一个 80 岁的老人，告诉你，我认为这是真正的危险，可能是我一生中最重要的事。」</div>
+        <div class="quote-attr">— Geoffrey Hinton，2023 年 12 月《60 分钟》采访</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>爱恨情仇 · 同门对决</span></div>
+</div>
+</section>
+
+<!-- ======================== SECTION 4 COVER: 当前格局 ======================== -->
+<section>
+<div class="section-cover" style="background:#5B8E7D;color:#fff;">
+  <div class="section-num">04</div>
+  <div class="section-eyebrow">Part Four</div>
+  <div class="section-title">当前格局<br>2026 年 5 月</div>
+  <div class="section-desc">七大阵营，五条未解冲突线<br>AI 历史仍在每天书写</div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 19: 当前格局 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#5B8E7D;">2026.05</span>
+    <span class="slide-title">七大阵营 · 竞争格局图</span>
+  </div>
+  <table class="apple-table" style="flex:1;">
+    <thead>
+      <tr>
+        <th>阵营</th>
+        <th>核心人物</th>
+        <th>代表模型</th>
+        <th>战略定位</th>
+        <th>当前态势</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>OpenAI</strong></td>
+        <td>Sam Altman</td>
+        <td>GPT-5.5 / GPT-6（即将）</td>
+        <td>商业化 + AGI 竞赛</td>
+        <td><span class="chip chip-blue">领跑者</span></td>
+      </tr>
+      <tr>
+        <td><strong>Anthropic</strong></td>
+        <td>Dario Amodei</td>
+        <td>Claude Sonnet 4.6</td>
+        <td>安全 AI 第一</td>
+        <td><span class="chip chip-green">编程 AI #1</span></td>
+      </tr>
+      <tr>
+        <td><strong>Google DeepMind</strong></td>
+        <td>Hassabis / Pichai</td>
+        <td>Gemini 3.1 Ultra</td>
+        <td>科研 + 产品双线</td>
+        <td><span class="chip chip-blue">份额反弹</span></td>
+      </tr>
+      <tr>
+        <td><strong>Meta AI</strong></td>
+        <td>Zuckerberg</td>
+        <td>Llama 4（1000万 token）</td>
+        <td>开源民主化</td>
+        <td><span class="chip chip-green">开源第一</span></td>
+      </tr>
+      <tr>
+        <td><strong>xAI（SpaceX 旗下）</strong></td>
+        <td>Elon Musk</td>
+        <td>Grok 4</td>
+        <td>「真相 AI」</td>
+        <td><span class="chip chip-orange">诉讼中 · 上诉</span></td>
+      </tr>
+      <tr>
+        <td><strong>NVIDIA</strong></td>
+        <td>Jensen Huang</td>
+        <td>H200 / Blackwell</td>
+        <td>算力基础设施垄断</td>
+        <td><span class="chip chip-blue">所有人都需要它</span></td>
+      </tr>
+      <tr>
+        <td><strong>SSI</strong></td>
+        <td>Ilya Sutskever</td>
+        <td>（保密）</td>
+        <td>纯粹安全超级智能</td>
+        <td><span class="chip chip-purple">不做产品</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>当前格局 · 2026.05</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 20: 五大未解冲突线 ======================== -->
+<section>
+<div class="slide-wrap top">
+  <div class="slide-header">
+    <span class="slide-badge" style="background:#8A8A8F;">未解之局</span>
+    <span class="slide-title">五大核心矛盾线（2026 年仍在进行）</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1.2%;flex:1;">
+    <div class="callout">
+      <span class="callout-icon" style="font-size:1.2em;">⚡</span>
+      <div class="callout-text"><strong>速度 vs. 安全：</strong>Altman / Huang / Zuckerberg 派认为加速是必要的，安全在迭代中完善；Bengio / Leike / Sutskever 派认为必须先理解才能部署。这是 AI 时代最根本的哲学分裂。</div>
+    </div>
+    <div class="callout">
+      <span class="callout-icon" style="font-size:1.2em;">🔓</span>
+      <div class="callout-text"><strong>开源 vs. 闭源：</strong>Meta（LLaMA）开源策略 vs. OpenAI 闭源路线。Zuckerberg：「开源是最好的安全策略」；Altman：「最危险的模型不应该开源」。</div>
+    </div>
+    <div class="callout">
+      <span class="callout-icon" style="font-size:1.2em;">💰</span>
+      <div class="callout-text"><strong>商业 vs. 使命：</strong>OpenAI 从非营利到营利的转型仍在争议中。Musk 的诉讼虽败诉，但「AI 公司是否该逐利」这一问题尚无定论。</div>
+    </div>
+    <div class="callout">
+      <span class="callout-icon" style="font-size:1.2em;">🌏</span>
+      <div class="callout-text"><strong>美国 vs. 中国：</strong>DeepSeek 的崛起让所有人重新评估竞争格局。中国 AI 的能力获得了比预期更早的认可。地缘政治正在重塑 AI 生态。</div>
+    </div>
+    <div class="callout">
+      <span class="callout-icon" style="font-size:1.2em;">⚖️</span>
+      <div class="callout-text"><strong>监管 vs. 自由：</strong>欧盟 AI 法案已生效，美国监管框架仍在讨论，中国有自己的路径。监管的形态将深刻影响接下来 5 年的 AI 格局。</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>AI 关键人物图谱</span><span>当前格局 · 五大未解冲突</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 21: 诺贝尔奖时刻 ======================== -->
+<section>
+<div class="slide-wrap center">
+  <div style="text-align:center;margin-bottom:3%;">
+    <div style="font-size:clamp(2em,6vw,4em);margin-bottom:1%;">🏆</div>
+    <div class="slide-title" style="text-align:center;font-size:clamp(2.4em,6vw,4.4em);">2024：AI 首次获得诺贝尔奖</div>
+    <div style="font-size:clamp(1em,2vw,1.4em);color:var(--apple-label-3);margin-top:0.5%;">历史性时刻：物理学奖 + 化学奖同年颁给 AI 研究</div>
+  </div>
+  <div class="two-col" style="gap:2%;">
+    <div class="card" style="text-align:center;padding:3% 2.5%;">
+      <div style="font-size:clamp(1em,2vw,1.4em);letter-spacing:0.1em;text-transform:uppercase;color:var(--apple-label-4);margin-bottom:1%;">诺贝尔物理学奖</div>
+      <div class="stat-num" style="color:#1D1D1F;font-size:clamp(2.4em,6vw,4em);margin-bottom:0.8%;">Geoffrey Hinton</div>
+      <div style="font-size:clamp(0.9em,1.7vw,1.2em);color:var(--apple-label-3);margin-bottom:1.2%;">+ John Hopfield</div>
+      <div style="font-size:clamp(1em,1.8vw,1.3em);color:var(--apple-label-2);">「为通过人工神经网络实现机器学习所做的基础性发现和发明」</div>
+      <div class="quote-block" style="margin-top:1.2%;text-align:left;">
+        <div class="quote-text">「我希望我的担忧是错误的。」</div>
+        <div class="quote-attr">— Hinton 领奖感言</div>
+      </div>
+    </div>
+    <div class="card" style="text-align:center;padding:3% 2.5%;">
+      <div style="font-size:clamp(1em,2vw,1.4em);letter-spacing:0.1em;text-transform:uppercase;color:var(--apple-label-4);margin-bottom:1%;">诺贝尔化学奖</div>
+      <div class="stat-num" style="color:#1D1D1F;font-size:clamp(2.4em,6vw,4em);margin-bottom:0.8%;">Demis Hassabis</div>
+      <div style="font-size:clamp(0.9em,1.7vw,1.2em);color:var(--apple-label-3);margin-bottom:1.2%;">+ John Jumper</div>
+      <div style="font-size:clamp(1em,1.8vw,1.3em);color:var(--apple-label-2);">「通过 AlphaFold 解决蛋白质结构预测问题，预测超过 2 亿个蛋白质结构」</div>
+      <div class="highlight-box green" style="margin-top:1.2%;text-align:left;">
+        AlphaFold 已加速数以百计的药物研发项目，被称为「50 年科学难题的终结」
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer" style="margin-top:2%;"><span>AI 关键人物图谱</span><span>历史时刻 · 2024 诺贝尔奖</span></div>
+</div>
+</section>
+
+<!-- ======================== SLIDE 22: 结语 ======================== -->
+<section>
+<div class="cover-wrap" style="background:linear-gradient(135deg,#1D1D1F 0%,#2C3E50 50%,#5B8E7D 100%);">
+  <div class="cover-eyebrow">AI 关键人物图谱 · 2026 Edition</div>
+  <div class="cover-title" style="font-size:clamp(1.6em,4vw,2.8em);">历史从未如此<br>快速书写</div>
+  <div class="cover-subtitle">这 28 人用 70 年时间，<br>将「机器能否思考」从哲学问题变成了日常现实。<br>而故事，仍在继续。</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1%;margin-top:3%;">
+    <div class="stat-box" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);">
+      <div class="stat-num" style="color:#fff;">70</div>
+      <div class="stat-label" style="color:rgba(255,255,255,0.6);">年 AI 演进史<br>1956–2026</div>
+    </div>
+    <div class="stat-box" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);">
+      <div class="stat-num" style="color:#fff;">28</div>
+      <div class="stat-label" style="color:rgba(255,255,255,0.6);">位关键人物<br>改变世界</div>
+    </div>
+    <div class="stat-box" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);">
+      <div class="stat-num" style="color:#fff;">4</div>
+      <div class="stat-label" style="color:rgba(255,255,255,0.6);">位诺贝尔奖<br>AI 研究者</div>
+    </div>
+    <div class="stat-box" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);">
+      <div class="stat-num" style="color:#fff;">∞</div>
+      <div class="stat-label" style="color:rgba(255,255,255,0.6);">未解的问题<br>等待答案</div>
+    </div>
+  </div>
+  <div class="cover-date" style="margin-top:3%;">数据截至 2026 年 5 月 20 日 · 设计遵循 Apple Human Interface Guidelines</div>
+</div>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="../../_reveal.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 720,
+  margin: 0.03,
+  minScale: 0.1,
+  maxScale: 3.0,
+  hash: true,
+  controls: true,
+  progress: true,
+  slideNumber: 'c/t',
+  transition: 'fade',
+  center: false,
+  touch: true,
+  keyboard: true,
+  overview: true,
+  disableLayout: false,
+});
+</script>
+</body>
+</html>

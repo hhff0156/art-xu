@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musk、Altman 与美国 AI 巨头的前世今生</title>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#0a84ff;--cyan:#5ac8fa;--mint:#5be9b9;--green:#34c759;
+  --yellow:#ffd60a;--orange:#ff9f0a;--red:#ff453a;--pink:#ff375f;
+  --purple:#bf5af2;--indigo:#5e5ce6;
+  --bg:#06070d;--bg2:#0f1020;--card:#15162a;
+  --t1:#f5f5f7;--t2:#a1a1a6;--t3:#6e6e73;
+  --bdr:rgba(255,255,255,0.10);
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Sans SC',sans-serif;color:var(--t1)}
+
+#deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:4.5% 6.5%;overflow:hidden}
+.slide.active{display:flex}
+
+/* 主题背景 — 多变亮丽 */
+.bg-aurora{background:
+  radial-gradient(ellipse 60% 50% at 18% 20%,rgba(10,132,255,.35),transparent 60%),
+  radial-gradient(ellipse 50% 50% at 86% 18%,rgba(191,90,242,.3),transparent 60%),
+  radial-gradient(ellipse 55% 55% at 70% 88%,rgba(255,159,10,.22),transparent 60%),
+  linear-gradient(135deg,#070815 0%,#0e1126 55%,#15182f 100%)}
+.bg-sunset{background:
+  radial-gradient(ellipse 65% 55% at 80% 25%,rgba(255,55,95,.28),transparent 60%),
+  radial-gradient(ellipse 55% 50% at 15% 75%,rgba(255,159,10,.32),transparent 60%),
+  radial-gradient(ellipse 50% 50% at 60% 50%,rgba(255,214,10,.18),transparent 65%),
+  linear-gradient(160deg,#0e0815 0%,#1f1226 60%,#2a1623 100%)}
+.bg-ocean{background:
+  radial-gradient(ellipse 60% 55% at 22% 25%,rgba(91,233,185,.26),transparent 60%),
+  radial-gradient(ellipse 55% 55% at 80% 75%,rgba(10,132,255,.30),transparent 60%),
+  radial-gradient(ellipse 50% 45% at 50% 50%,rgba(94,92,230,.18),transparent 65%),
+  linear-gradient(140deg,#04101a 0%,#08182a 55%,#0c2235 100%)}
+.bg-galaxy{background:
+  radial-gradient(ellipse 55% 50% at 80% 22%,rgba(94,92,230,.32),transparent 60%),
+  radial-gradient(ellipse 60% 55% at 18% 78%,rgba(191,90,242,.28),transparent 60%),
+  radial-gradient(ellipse 45% 45% at 60% 50%,rgba(255,55,95,.16),transparent 65%),
+  linear-gradient(155deg,#0a0618 0%,#150a28 55%,#1d0f3a 100%)}
+.bg-citrus{background:
+  radial-gradient(ellipse 60% 50% at 80% 22%,rgba(255,214,10,.28),transparent 60%),
+  radial-gradient(ellipse 55% 55% at 18% 78%,rgba(91,233,185,.26),transparent 60%),
+  radial-gradient(ellipse 50% 45% at 60% 50%,rgba(255,159,10,.16),transparent 65%),
+  linear-gradient(150deg,#0c1107 0%,#152110 55%,#1f3217 100%)}
+.bg-ember{background:
+  radial-gradient(ellipse 60% 55% at 18% 22%,rgba(255,69,58,.30),transparent 60%),
+  radial-gradient(ellipse 55% 50% at 82% 75%,rgba(255,159,10,.24),transparent 60%),
+  radial-gradient(ellipse 45% 45% at 50% 50%,rgba(191,90,242,.18),transparent 65%),
+  linear-gradient(150deg,#11070a 0%,#22090f 55%,#330d18 100%)}
+
+.slide::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:60px 60px;mask-image:radial-gradient(circle at center,black,transparent 78%);opacity:.3}
+
+#ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;
+  background:rgba(15,16,32,.78);border:1px solid var(--bdr);border-radius:40px;padding:10px 22px;z-index:9999;backdrop-filter:blur(18px) saturate(180%)}
+#ctrl button{background:none;border:1px solid var(--bdr);color:var(--t2);font-size:13px;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:.18s}
+#ctrl button:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 3px rgba(90,200,250,.18)}
+#pind{font-size:12px;color:var(--t3);letter-spacing:2px;min-width:70px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--orange));transition:width .3s;z-index:9999}
+
+.sh{display:flex;align-items:center;gap:18px;margin-bottom:3.2%;flex-shrink:0;position:relative;z-index:1}
+.sn{font-size:clamp(9px,1vw,12px);letter-spacing:3px;color:var(--t3);min-width:2em}
+.sh h2{font-family:'Noto Serif SC',serif;font-size:clamp(18px,2.5vw,32px);font-weight:700;line-height:1.15;
+  background:linear-gradient(90deg,#fff,#5ac8fa 45%,#bf5af2 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.al{flex:1;height:2px;background:linear-gradient(90deg,rgba(90,200,250,.6),rgba(191,90,242,.4),transparent);border-radius:99px}
+.pn{position:absolute;bottom:2.6%;right:6%;font-size:clamp(9px,.9vw,11px);letter-spacing:2px;color:var(--t3);z-index:2}
+.si{font-size:clamp(11px,1.2vw,14px);color:var(--t2);margin-bottom:2.8%;line-height:1.6;flex-shrink:0;position:relative;z-index:1;max-width:88%}
+
+/* 颜色工具类 */
+.c-blue{color:var(--blue)}.c-cyan{color:var(--cyan)}.c-mint{color:var(--mint)}.c-green{color:var(--green)}
+.c-yellow{color:var(--yellow)}.c-orange{color:var(--orange)}.c-red{color:var(--red)}.c-pink{color:var(--pink)}
+.c-purple{color:var(--purple)}.c-indigo{color:var(--indigo)}
+
+/* COVER */
+.cover{justify-content:center;align-items:flex-start}
+.c-eye{font-size:clamp(10px,1.1vw,13px);letter-spacing:5px;margin-bottom:3%;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+.cover h1{font-family:'Noto Serif SC',serif;font-size:clamp(36px,6.5vw,80px);font-weight:700;line-height:1.06;margin-bottom:3%;
+  background:linear-gradient(90deg,#fff 0%,#5ac8fa 32%,#bf5af2 62%,#ff9f0a 92%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.c-sub{font-size:clamp(13px,1.5vw,18px);color:var(--t2);font-weight:300;margin-bottom:4%;max-width:60%;line-height:1.75}
+.ctags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:3%}
+.ctag{display:inline-flex;align-items:center;padding:7px 16px;border-radius:99px;font-size:clamp(10px,.95vw,12px);font-weight:600;letter-spacing:1px;
+  border:1px solid transparent;backdrop-filter:blur(14px) saturate(170%)}
+.ctag.b1{background:linear-gradient(135deg,rgba(10,132,255,.28),rgba(94,92,230,.2));color:#9ec4ff;border-color:rgba(90,200,250,.4)}
+.ctag.b2{background:linear-gradient(135deg,rgba(191,90,242,.25),rgba(255,55,95,.18));color:#e2b3ff;border-color:rgba(191,90,242,.4)}
+.ctag.b3{background:linear-gradient(135deg,rgba(255,159,10,.25),rgba(255,214,10,.18));color:#ffd98a;border-color:rgba(255,159,10,.4)}
+.ctag.b4{background:linear-gradient(135deg,rgba(91,233,185,.25),rgba(52,199,89,.18));color:#9ff3d5;border-color:rgba(91,233,185,.4)}
+.ctag.b5{background:linear-gradient(135deg,rgba(255,69,58,.25),rgba(255,55,95,.18));color:#ff9da3;border-color:rgba(255,69,58,.4)}
+.cmeta{display:flex;align-items:center;gap:14px;color:var(--t3);font-size:clamp(10px,1vw,12px);letter-spacing:1.4px}
+.cmeta .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
+
+/* 卡片基础 */
+.card{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid var(--bdr);border-radius:18px;padding:3.2% 3.5%;
+  backdrop-filter:blur(20px) saturate(170%);overflow:hidden;display:flex;flex-direction:column}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0;background:var(--top,linear-gradient(90deg,var(--cyan),var(--purple)))}
+.card.b-blue{--top:linear-gradient(90deg,var(--cyan),var(--blue))}
+.card.b-purple{--top:linear-gradient(90deg,var(--purple),var(--pink))}
+.card.b-orange{--top:linear-gradient(90deg,var(--orange),var(--yellow))}
+.card.b-green{--top:linear-gradient(90deg,var(--mint),var(--green))}
+.card.b-red{--top:linear-gradient(90deg,var(--red),var(--pink))}
+.card.b-indigo{--top:linear-gradient(90deg,var(--indigo),var(--purple))}
+.card h3{font-family:'Noto Serif SC',serif;font-size:clamp(13px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:3.5%;line-height:1.35}
+.card p,.card li{font-size:clamp(10px,1.05vw,13px);color:var(--t2);line-height:1.65}
+.card ul{list-style:none;padding-left:0}
+.card ul li{padding:5px 0 5px 14px;position:relative}
+.card ul li::before{content:'';position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--dot,var(--cyan))}
+.card.b-blue ul li::before{--dot:var(--cyan)}
+.card.b-purple ul li::before{--dot:var(--purple)}
+.card.b-orange ul li::before{--dot:var(--orange)}
+.card.b-green ul li::before{--dot:var(--mint)}
+.card.b-red ul li::before{--dot:var(--red)}
+.card.b-indigo ul li::before{--dot:var(--indigo)}
+.card .lbl{font-size:clamp(8px,.85vw,10px);letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:8%;font-weight:600}
+.card strong{color:var(--t1);font-weight:600}
+
+/* 网格 */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8%;flex:1}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6%;flex:1}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6%;flex:1}
+
+/* Quote */
+.quote{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--bdr);border-radius:22px;padding:24px 30px 24px 46px;font-family:'Noto Serif SC',serif;
+  font-size:clamp(13px,1.4vw,18px);line-height:1.7;color:var(--t1);backdrop-filter:blur(22px) saturate(170%)}
+.quote::before{content:'';position:absolute;left:22px;top:24px;bottom:24px;width:4px;border-radius:99px;
+  background:linear-gradient(180deg,var(--cyan),var(--purple),var(--orange))}
+.quote em{font-style:normal;font-weight:600;
+  background:linear-gradient(90deg,#5ac8fa,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Timeline */
+.tl{position:relative;flex:1;display:flex;flex-direction:column;gap:12px;padding-left:36px;overflow:auto}
+.tl::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:99px;
+  background:linear-gradient(180deg,var(--cyan),var(--purple),var(--orange),var(--mint))}
+.ev{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--bdr);border-radius:14px;padding:11px 16px;backdrop-filter:blur(18px) saturate(170%)}
+.ev::before{content:'';position:absolute;left:-31px;top:13px;width:14px;height:14px;border-radius:50%;background:#fff;
+  border:3px solid var(--evc,var(--cyan));box-shadow:0 0 0 5px rgba(90,200,250,.18)}
+.ev.e-purple::before{border-color:var(--purple);box-shadow:0 0 0 5px rgba(191,90,242,.18)}
+.ev.e-orange::before{border-color:var(--orange);box-shadow:0 0 0 5px rgba(255,159,10,.18)}
+.ev.e-pink::before{border-color:var(--pink);box-shadow:0 0 0 5px rgba(255,55,95,.18)}
+.ev.e-mint::before{border-color:var(--mint);box-shadow:0 0 0 5px rgba(91,233,185,.18)}
+.ev .yr{font-weight:700;font-size:clamp(11px,1.1vw,14px);
+  background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:8px}
+.ev p{font-size:clamp(10px,1.02vw,13px);color:var(--t2);line-height:1.55;margin:0}
+.ev p strong{color:var(--t1)}
+
+/* Table */
+.tw{flex:1;overflow:auto;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--bdr);backdrop-filter:blur(18px)}
+table{width:100%;border-collapse:collapse}
+th{font-size:clamp(10px,1vw,12px);letter-spacing:2px;color:var(--cyan);text-align:left;padding:13px 16px;
+  border-bottom:1px solid rgba(90,200,250,.25);font-weight:600;background:rgba(10,132,255,.08)}
+td{font-size:clamp(10px,1.02vw,13px);color:var(--t2);padding:11px 16px;
+  border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--t1);font-weight:600}
+tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+
+/* Big number card */
+.bigc{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid var(--bdr);border-radius:18px;padding:5%;backdrop-filter:blur(20px) saturate(170%);
+  display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+.bigc .num{font-size:clamp(38px,5vw,68px);font-weight:800;line-height:1;letter-spacing:-.04em;margin-bottom:8%}
+.bigc.n1 .num{background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigc.n2 .num{background:linear-gradient(135deg,var(--mint),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigc.n3 .num{background:linear-gradient(135deg,var(--orange),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigc.n4 .num{background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigc h3{font-family:'Noto Serif SC',serif;font-size:clamp(13px,1.4vw,17px);font-weight:600;color:var(--t1);margin-bottom:5%}
+.bigc p{font-size:clamp(10px,1.02vw,13px);color:var(--t2);line-height:1.6;margin-bottom:6%}
+.bigc .ftr{margin-top:auto;font-size:clamp(9px,.9vw,11px);color:var(--t3);letter-spacing:1.5px;text-transform:uppercase}
+
+/* Warning */
+.warn{position:relative;background:linear-gradient(135deg,rgba(255,159,10,.16),rgba(255,69,58,.10));
+  border:1px solid rgba(255,159,10,.32);border-radius:16px;padding:14px 20px;margin-top:1.5%;
+  backdrop-filter:blur(18px) saturate(170%)}
+.warn p{font-size:clamp(11px,1.1vw,14px);color:#ffd98a;line-height:1.55;margin:0}
+.warn p strong{color:#fff;font-weight:600}
+
+/* Closing */
+.closing{justify-content:center;align-items:center;text-align:center}
+.closing .c-eye{margin-bottom:2%}
+.closing h2{font-family:'Noto Serif SC',serif;font-size:clamp(28px,4.5vw,56px);font-weight:700;line-height:1.15;margin-bottom:3%;
+  background:linear-gradient(90deg,#fff 0%,#5ac8fa 30%,#bf5af2 60%,#ff9f0a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing .c-sub{max-width:80%;text-align:center}
+.closing .quote{margin-top:2%;max-width:80%;text-align:left}
+
+#hint{position:fixed;top:24px;right:28px;font-size:11px;color:var(--t3);letter-spacing:1px;opacity:.7;z-index:99}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<div id="hint">← → 翻页 · 共 24 页</div>
+
+<div id="deck">
+
+<!-- S01 COVER -->
+<div class="slide bg-aurora cover active">
+  <div class="c-eye">AI INDUSTRY BRIEF · UPDATED 2026.05</div>
+  <h1>Musk、Altman<br>与美国 AI 巨头的<br>前世今生</h1>
+  <p class="c-sub">从共同创办 OpenAI，到公开决裂、诉讼与路线之争。再到 Google、xAI、OpenAI、Microsoft、Meta、Anthropic、NVIDIA 围绕模型、算力、数据、应用入口与治理权的长期竞赛。</p>
+  <div class="ctags">
+    <span class="ctag b1">OpenAI</span>
+    <span class="ctag b2">Google · DeepMind</span>
+    <span class="ctag b3">xAI / X</span>
+    <span class="ctag b4">Microsoft</span>
+    <span class="ctag b5">Meta · Anthropic · NVIDIA</span>
+  </div>
+  <div class="cmeta">
+    <strong>2015 — 2026</strong><span class="dot"></span>
+    <strong>Reveal.js Deck</strong><span class="dot"></span>
+    <strong>Apple-Inspired Visual</strong>
+  </div>
+  <div class="pn">01 / 24</div>
+</div>
+
+<!-- S02 一句话 -->
+<div class="slide bg-galaxy">
+  <div class="sh"><span class="sn">02</span><h2>一句话看懂这场 AI 纠葛</h2><div class="al"></div></div>
+  <div class="quote" style="margin-bottom:2.5%">Musk 与 Altman 的矛盾，本质上不是简单的个人恩怨，而是围绕 <em>AI 是否应被资本、云平台和商业产品主导</em>，以及 <em>AGI 治理权究竟属于谁</em> 的路线冲突。</div>
+  <div class="g3">
+    <div class="card b-blue"><div class="lbl">最初</div><h3>同一阵营</h3><p>2015 年，Musk、Altman 等人共同创办 OpenAI，目标是对冲大型科技公司垄断前沿 AI 的风险。</p></div>
+    <div class="card b-purple"><div class="lbl">中途</div><h3>路线分裂</h3><p>训练成本急剧上升，OpenAI 转向"非营利母体 + 有上限营利实体"结构，并与 Microsoft 深度绑定。</p></div>
+    <div class="card b-orange"><div class="lbl">后来</div><h3>公开战争</h3><p>Musk 创办 xAI，并围绕 OpenAI 的商业化、治理、Microsoft 关系和使命偏移发起公开批评与法律行动。</p></div>
+  </div>
+  <div class="pn">02 / 24</div>
+</div>
+
+<!-- S03 主要人物 -->
+<div class="slide bg-ocean">
+  <div class="sh"><span class="sn">03</span><h2>主要人物与组织关系图</h2><div class="al"></div></div>
+  <div class="g2" style="flex:0 0 auto;margin-bottom:1.8%">
+    <div class="card b-blue">
+      <div class="lbl">FOUNDER</div>
+      <h3>Elon Musk</h3>
+      <ul>
+        <li>Tesla、SpaceX、X、xAI 的核心人物</li>
+        <li>早期 OpenAI 共同创办人与捐助者之一</li>
+        <li>核心主张：AI 风险极高，必须重视安全、开放与人类控制权</li>
+        <li>后来以 xAI / Grok 切入大模型竞争</li>
+      </ul>
+    </div>
+    <div class="card b-purple">
+      <div class="lbl">CEO</div>
+      <h3>Sam Altman</h3>
+      <ul>
+        <li>Y Combinator 前总裁，OpenAI 早期共同主席，后任 CEO</li>
+        <li>推动 OpenAI 从研究机构走向商业化平台</li>
+        <li>核心策略：用产品、资本、算力和开发者生态加速 AGI 路线</li>
+        <li>2023 年经历董事会危机后重返 CEO 位置</li>
+      </ul>
+    </div>
+  </div>
+  <div class="g3" style="flex:1">
+    <div class="card b-orange"><div class="lbl">PRODUCT PLATFORM</div><h3>OpenAI</h3><p>从非营利实验室，变成大模型时代最具代表性的应用与 API 平台。</p></div>
+    <div class="card b-green"><div class="lbl">CLOUD &amp; DISTRIBUTION</div><h3>Microsoft</h3><p>用 Azure、Copilot 和投资绑定 OpenAI，成为最大商业化受益者之一。</p></div>
+    <div class="card b-red"><div class="lbl">CHALLENGER</div><h3>xAI / X</h3><p>借助 X 的实时语料、Musk 的工程体系和超级算力中心，打造 Grok 阵营。</p></div>
+  </div>
+  <div class="pn">03 / 24</div>
+</div>
+
+<!-- S04 他们在争什么 -->
+<div class="slide bg-aurora">
+  <div class="sh"><span class="sn">04</span><h2>他们到底在争什么？</h2><div class="al"></div></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:18%">争议维度</th><th style="width:27%">Musk 更强调</th><th style="width:27%">Altman / OpenAI 更强调</th><th style="width:28%">背后含义</th></tr></thead>
+      <tbody>
+        <tr><td>使命</td><td>避免 AI 被少数商业巨头控制</td><td>通过产品化和融资加速能力建设</td><td>"安全优先"与"能力迭代优先"的张力</td></tr>
+        <tr><td>组织结构</td><td>质疑 OpenAI 偏离非营利初衷</td><td>认为高强度算力需要新资本结构</td><td>AGI 的治理权与收益权如何分配</td></tr>
+        <tr><td>开放性</td><td>批评 OpenAI 变得不够开放</td><td>以安全、商业和竞争为由限制开放</td><td>开源、闭源与安全边界之争</td></tr>
+        <tr><td>平台绑定</td><td>质疑 Microsoft 对 OpenAI 影响过深</td><td>依赖 Azure、资金和企业分发能力</td><td>云平台成为 AI 时代的"基础设施王座"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn"><p>这不是"谁更懂 AI"的争论，而是科技产业最经典的问题：<strong>谁出钱、谁控制、谁受益、谁承担风险。</strong></p></div>
+  <div class="pn">04 / 24</div>
+</div>
+
+<!-- S05 第一幕 2015-2018 -->
+<div class="slide bg-ocean">
+  <div class="sh"><span class="sn">05</span><h2>第一幕 · 理想主义联盟，OpenAI 诞生</h2><div class="al"></div></div>
+  <div class="tl">
+    <div class="ev"><p><span class="yr">2015</span><strong>OpenAI 成立。</strong>Musk、Altman、Greg Brockman、Ilya Sutskever 等成为早期核心人物，定位为非营利 AI 研究机构。</p></div>
+    <div class="ev e-purple"><p><span class="yr">2016</span>OpenAI 发布 Gym 等工具，强调强化学习、开放研究与社区协作。</p></div>
+    <div class="ev e-mint"><p><span class="yr">2017</span>Google 研究者发表 <strong>Transformer 论文</strong>，成为 GPT、BERT、Gemini、Claude、Llama 等大模型的共同技术底座。</p></div>
+    <div class="ev e-orange"><p><span class="yr">2018</span>Musk 离开 OpenAI 董事会。公开理由包括与 Tesla AI 业务潜在利益冲突；外界也认为双方在控制权、发展路径和资源配置上出现分歧。</p></div>
+  </div>
+  <div class="warn"><p><strong>关键转折：</strong>OpenAI 发现，训练前沿模型不再是"纯研究经费"能支撑的项目，而是一场昂贵的算力战争。</p></div>
+  <div class="pn">05 / 24</div>
+</div>
+
+<!-- S06 第二幕 2019-2022 -->
+<div class="slide bg-galaxy">
+  <div class="sh"><span class="sn">06</span><h2>第二幕 · OpenAI 商业化，Microsoft 入场</h2><div class="al"></div></div>
+  <div class="tl">
+    <div class="ev"><p><span class="yr">2019</span>OpenAI 设立 <strong>capped-profit 结构 OpenAI LP</strong>，引入"收益上限"的营利实体，以吸引资本和人才。</p></div>
+    <div class="ev e-purple"><p><span class="yr">2019</span>Microsoft 宣布向 OpenAI 投资约 <strong>10 亿美元</strong>，Azure 成为关键云基础设施。</p></div>
+    <div class="ev e-mint"><p><span class="yr">2020</span><strong>GPT-3 发布</strong>，展现大规模语言模型的涌现能力，API 商业化开始加速。</p></div>
+    <div class="ev e-orange"><p><span class="yr">2021</span>DALL·E、Codex 等模型让 OpenAI 从"语言模型公司"扩展到图像生成、代码生成等场景。</p></div>
+    <div class="ev e-pink"><p><span class="yr">2022</span><strong>ChatGPT 发布</strong>，AI 从开发者圈层走向大众市场，OpenAI 成为生成式 AI 爆发的中心。</p></div>
+  </div>
+  <div class="pn">06 / 24</div>
+</div>
+
+<!-- S07 第三幕 2023 -->
+<div class="slide bg-sunset">
+  <div class="sh"><span class="sn">07</span><h2>第三幕 · ChatGPT 爆炸，董事会危机</h2><div class="al"></div></div>
+  <div class="g2" style="margin-bottom:2%">
+    <div class="card b-orange">
+      <div class="lbl">2023 PRODUCT</div>
+      <h3>产品与资本狂飙</h3>
+      <ul>
+        <li>Microsoft 扩大与 OpenAI 的多年合作</li>
+        <li>GPT-4 发布，能力显著提升</li>
+        <li>ChatGPT Plus、插件、企业版和 API 生态快速扩张</li>
+        <li>生成式 AI 成为硅谷和全球科技产业的主战场</li>
+      </ul>
+    </div>
+    <div class="card b-red">
+      <div class="lbl">2023 GOVERNANCE</div>
+      <h3>治理结构被推上前台</h3>
+      <ul>
+        <li>11 月，OpenAI 董事会突然罢免 Sam Altman</li>
+        <li>员工、投资者、Microsoft 迅速施压</li>
+        <li>Altman 数日后回归 CEO</li>
+        <li>董事会重组，OpenAI 治理问题成为全球焦点</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote">这场危机暴露了一个悖论：OpenAI 想用<em>非营利治理</em>约束 AGI 风险，但它已经成为<em>资本、云计算和全球产品生态</em>的核心节点。</div>
+  <div class="pn">07 / 24</div>
+</div>
+
+<!-- S08 Musk vs OpenAI -->
+<div class="slide bg-ember">
+  <div class="sh"><span class="sn">08</span><h2>第四幕 · Musk 与 OpenAI 的公开决裂</h2><div class="al"></div></div>
+  <div class="tl">
+    <div class="ev"><p><span class="yr">2023</span>Musk 创办 <strong>xAI</strong>，目标是打造"理解宇宙真实本质"的 AI 公司，并推出 Grok。</p></div>
+    <div class="ev e-purple"><p><span class="yr">2024.03</span>Musk 起诉 OpenAI、Sam Altman、Greg Brockman 等，指控 OpenAI 偏离创立使命，转向 Microsoft 支持下的闭源商业化。</p></div>
+    <div class="ev e-mint"><p><span class="yr">2024.03</span>OpenAI 公开回应，并披露部分早期邮件，主张 Musk 曾支持更强资本化、甚至提出与 Tesla 结合等方案。</p></div>
+    <div class="ev e-orange"><p><span class="yr">2024.06</span>Musk 一度撤回诉讼。</p></div>
+    <div class="ev e-pink"><p><span class="yr">2024.08</span>Musk 再次提起诉讼，争议升级至更广泛的反垄断、商业行为和治理问题。</p></div>
+    <div class="ev"><p><span class="yr">2025</span>Musk 阵营曾提出收购 OpenAI 非营利控制实体的方案，引发 Altman 公开反讽回应，双方关系进一步戏剧化。</p></div>
+  </div>
+  <div class="pn">08 / 24</div>
+</div>
+
+<!-- S09 OpenAI 路径 -->
+<div class="slide bg-aurora">
+  <div class="sh"><span class="sn">09</span><h2>OpenAI 发展路径：从实验室到 AI 操作系统</h2><div class="al"></div></div>
+  <div class="g3">
+    <div class="card b-blue">
+      <div class="lbl">2015 — 2018</div>
+      <h3>阶段一 · 研究机构</h3>
+      <ul>
+        <li>非营利定位</li>
+        <li>开放研究与工具</li>
+        <li>强化学习、机器人、语言模型探索</li>
+      </ul>
+    </div>
+    <div class="card b-purple">
+      <div class="lbl">2019 — 2022</div>
+      <h3>阶段二 · 模型平台</h3>
+      <ul>
+        <li>OpenAI LP 资本结构</li>
+        <li>GPT-3、Codex、DALL·E</li>
+        <li>API 商业化</li>
+      </ul>
+    </div>
+    <div class="card b-orange">
+      <div class="lbl">2022 — 2026</div>
+      <h3>阶段三 · 应用生态</h3>
+      <ul>
+        <li>ChatGPT</li>
+        <li>GPT-4 / GPT-4o / 推理模型</li>
+        <li>企业版、Agent、搜索、多模态、视频生成</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote" style="margin-top:2%;font-size:clamp(12px,1.25vw,15px)">OpenAI 的核心路线：<em>前沿模型能力 → 超级应用 ChatGPT → API 与企业生态 → Agent 与多模态操作层</em>。</div>
+  <div class="pn">09 / 24</div>
+</div>
+
+<!-- S10 OpenAI 时间线 -->
+<div class="slide bg-galaxy">
+  <div class="sh"><span class="sn">10</span><h2>OpenAI 关键大事件时间线</h2><div class="al"></div></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:14%">年份</th><th style="width:38%">事件</th><th style="width:48%">意义</th></tr></thead>
+      <tbody>
+        <tr><td>2015</td><td>OpenAI 成立</td><td>以非营利使命对抗前沿 AI 被少数巨头垄断的风险</td></tr>
+        <tr><td>2019</td><td>设立 capped-profit 架构，Microsoft 投资</td><td>资本与算力成为前沿模型竞争的前提</td></tr>
+        <tr><td>2020</td><td>GPT-3 发布</td><td>大模型规模化路线获得产业验证</td></tr>
+        <tr><td>2022</td><td>ChatGPT 发布</td><td>生成式 AI 进入大众市场</td></tr>
+        <tr><td>2023</td><td>GPT-4、企业版、董事会危机</td><td>能力、商业化和治理冲突同时爆发</td></tr>
+        <tr><td>2024</td><td>GPT-4o、Sora、搜索与推理模型方向推进</td><td>从文本助手转向实时多模态和复杂推理</td></tr>
+        <tr><td>2025</td><td>Agent、深度研究、企业工作流、基础设施投资继续扩张</td><td>AI 从聊天工具进入"替人完成任务"的阶段</td></tr>
+        <tr><td>2026.05</td><td>围绕推理、多模态、企业 Agent、算力和治理结构的竞争持续</td><td>核心挑战：能力领先能否转化为长期平台垄断</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">10 / 24</div>
+</div>
+
+<!-- S11 Google -->
+<div class="slide bg-ocean">
+  <div class="sh"><span class="sn">11</span><h2>Google / DeepMind · 从学术王者到产品追赶者</h2><div class="al"></div></div>
+  <div class="g2" style="margin-bottom:2%">
+    <div class="card b-blue">
+      <div class="lbl">优势</div>
+      <h3>Google 的先发优势</h3>
+      <ul>
+        <li>Google Brain 推动深度学习工程化</li>
+        <li>DeepMind 在强化学习、AlphaGo、AlphaFold 上取得标志性突破</li>
+        <li>Transformer、BERT、TPU、TensorFlow 等技术改变整个行业</li>
+        <li>搜索、YouTube、Android、Workspace、Cloud 是天然分发入口</li>
+      </ul>
+    </div>
+    <div class="card b-red">
+      <div class="lbl">困境</div>
+      <h3>Google 的核心困境</h3>
+      <ul>
+        <li>搜索广告业务过于成功，导致生成式 AI 产品化更谨慎</li>
+        <li>ChatGPT 抢先定义大众心智</li>
+        <li>Bard 初期表现不稳，影响外界信心</li>
+        <li>需要在"颠覆搜索"和"保护现金牛"之间找平衡</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote">Google 不是没有技术，而是<em>技术太多、业务太大、包袱也太重</em>。它的问题不是"会不会做 AI"，而是"敢不敢让 AI 改写自己的搜索帝国"。</div>
+  <div class="pn">11 / 24</div>
+</div>
+
+<!-- S12 Google 时间线 -->
+<div class="slide bg-aurora">
+  <div class="sh"><span class="sn">12</span><h2>Google / DeepMind 关键大事件时间线</h2><div class="al"></div></div>
+  <div class="tl">
+    <div class="ev"><p><span class="yr">2011</span>Google Brain 启动，深度学习进入 Google 核心工程体系。</p></div>
+    <div class="ev e-purple"><p><span class="yr">2014</span>Google 收购 DeepMind，强化学习和前沿 AI 研究能力增强。</p></div>
+    <div class="ev e-mint"><p><span class="yr">2015</span>TensorFlow 开源，成为机器学习工程生态的重要基础设施。</p></div>
+    <div class="ev e-orange"><p><span class="yr">2016</span><strong>AlphaGo 战胜李世石</strong>，AI 首次以极强的公共传播力震动全球。</p></div>
+    <div class="ev e-pink"><p><span class="yr">2017</span><strong>Transformer 论文发布</strong>，奠定生成式 AI 时代的技术架构。</p></div>
+    <div class="ev"><p><span class="yr">2018</span>BERT 发布，预训练语言模型成为 NLP 主流范式。</p></div>
+  </div>
+  <div class="pn">12 / 24</div>
+</div>
+
+<!-- S13 Google 反攻 -->
+<div class="slide bg-citrus">
+  <div class="sh"><span class="sn">13</span><h2>Google · 生成式 AI 时代的反攻</h2><div class="al"></div></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:14%">年份</th><th style="width:40%">事件</th><th style="width:46%">影响</th></tr></thead>
+      <tbody>
+        <tr><td>2021—2022</td><td>LaMDA、PaLM、Imagen 等模型陆续亮相</td><td>技术储备深厚，但产品化速度落后于 ChatGPT</td></tr>
+        <tr><td>2023</td><td>Bard 上线，Google Brain 与 DeepMind 整合为 Google DeepMind</td><td>组织架构向大模型竞赛集中</td></tr>
+        <tr><td>2023.12</td><td>Gemini 发布</td><td>Google 正式以统一大模型品牌加入正面对抗</td></tr>
+        <tr><td>2024</td><td>Gemini 1.5、AI Overviews、AlphaFold 3、Veo / Imagen 等推进</td><td>从模型能力扩展到搜索、视频、科学和生产力工具</td></tr>
+        <tr><td>2025—2026</td><td>Gemini 继续融入搜索、Android、Workspace、Cloud 与开发者工具</td><td>Google 的优势回到生态入口和基础设施整合能力</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">13 / 24</div>
+</div>
+
+<!-- S14 xAI -->
+<div class="slide bg-ember">
+  <div class="sh"><span class="sn">14</span><h2>xAI / X · Musk 的第二条 AI 战线</h2><div class="al"></div></div>
+  <div class="g2">
+    <div class="card b-red">
+      <div class="lbl">资源</div>
+      <h3>xAI 的战略资源</h3>
+      <ul>
+        <li><strong>X 实时数据入口：</strong>舆论、新闻、创作者、用户互动</li>
+        <li><strong>Tesla / SpaceX 工程文化：</strong>极限效率、硬件和基础设施能力</li>
+        <li><strong>超级算力中心：</strong>围绕 GPU 集群和数据中心快速扩张</li>
+        <li><strong>Musk 个人品牌：</strong>高关注度，也伴随高争议</li>
+      </ul>
+    </div>
+    <div class="card b-orange">
+      <div class="lbl">差异化</div>
+      <h3>Grok 的差异化</h3>
+      <ul>
+        <li>更强调实时性、幽默感和"不那么官腔"的回答风格</li>
+        <li>深度整合 X 平台，天然贴近社交媒体场景</li>
+        <li>与 OpenAI、Google、Anthropic 相比，更具 Musk 个人路线色彩</li>
+        <li>挑战是企业级可信度、模型稳定性和生态厚度</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pn">14 / 24</div>
+</div>
+
+<!-- S15 xAI 时间线 -->
+<div class="slide bg-sunset">
+  <div class="sh"><span class="sn">15</span><h2>xAI / X 关键大事件时间线</h2><div class="al"></div></div>
+  <div class="tl">
+    <div class="ev"><p><span class="yr">2022.10</span>Musk 完成对 Twitter 的收购，随后进行大规模组织、产品和商业模式调整。</p></div>
+    <div class="ev e-purple"><p><span class="yr">2023.07</span>Twitter 更名为 X，意图从社交媒体扩展为"万能应用"平台。</p></div>
+    <div class="ev e-mint"><p><span class="yr">2023</span><strong>xAI 成立</strong>，Grok 作为首个主要产品亮相，并接入 X 生态。</p></div>
+    <div class="ev e-orange"><p><span class="yr">2024</span>xAI 完成大额融资，推进 Grok 系列模型和大规模 GPU 集群建设。</p></div>
+    <div class="ev e-pink"><p><span class="yr">2024</span>Grok-1 开放权重，体现与闭源模型阵营不同的策略信号。</p></div>
+    <div class="ev"><p><span class="yr">2025</span>xAI 与 X 关系进一步加深，围绕社交数据、实时搜索、AI 助手和商业化形成一体化方向。</p></div>
+    <div class="ev e-purple"><p><span class="yr">2026.05</span>xAI 继续把"模型 + X 平台 + 算力基础设施"作为追赶 OpenAI 和 Google 的主线。</p></div>
+  </div>
+  <div class="pn">15 / 24</div>
+</div>
+
+<!-- S16 Microsoft -->
+<div class="slide bg-ocean">
+  <div class="sh"><span class="sn">16</span><h2>Microsoft · AI 时代最成功的"卖铲人 + 渠道商"</h2><div class="al"></div></div>
+  <div class="g3" style="margin-bottom:2%">
+    <div class="card b-blue"><div class="lbl">INFRASTRUCTURE</div><h3>Azure 算力</h3><p>Microsoft 为 OpenAI 提供关键云基础设施，同时把大模型需求转化为 Azure 增长动力。</p></div>
+    <div class="card b-purple"><div class="lbl">PRODUCT</div><h3>Copilot 产品线</h3><p>从 GitHub Copilot 到 Microsoft 365 Copilot，再到 Windows、Security、Dynamics，AI 被嵌入生产力场景。</p></div>
+    <div class="card b-green"><div class="lbl">CHANNEL</div><h3>企业客户渠道</h3><p>Microsoft 的长期优势在于企业软件分发能力，让 AI 从"模型能力"变成"组织流程工具"。</p></div>
+  </div>
+  <div class="quote">Microsoft 与 OpenAI 的关系像一场<em>高风险联姻</em>：Microsoft 获得前沿模型入口，OpenAI 获得资本、算力和企业市场。但这也让 OpenAI 的独立性持续受到外界审视。</div>
+  <div class="pn">16 / 24</div>
+</div>
+
+<!-- S17 其他巨头 -->
+<div class="slide bg-galaxy">
+  <div class="sh"><span class="sn">17</span><h2>其他美国 AI 巨头 · 各自的护城河</h2><div class="al"></div></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:13%">公司</th><th style="width:25%">核心路线</th><th style="width:31%">护城河</th><th style="width:31%">主要挑战</th></tr></thead>
+      <tbody>
+        <tr><td>Meta</td><td>Llama 开放模型生态</td><td>社交平台、开源影响力、广告现金流</td><td>AI 商业化闭环和高端模型领先性</td></tr>
+        <tr><td>Anthropic</td><td>Claude、安全与企业级助手</td><td>安全品牌、长上下文、企业客户、Amazon / Google 支持</td><td>算力成本和渠道依赖</td></tr>
+        <tr><td>NVIDIA</td><td>GPU、网络、软件栈</td><td>CUDA 生态、数据中心硬件、开发者锁定</td><td>客户自研芯片与供应链压力</td></tr>
+        <tr><td>Amazon</td><td>AWS Bedrock、Trainium、Anthropic 合作</td><td>云基础设施、企业客户、成本优化能力</td><td>消费者级 AI 心智较弱</td></tr>
+        <tr><td>Apple</td><td>端侧 AI、隐私、硬件生态</td><td>iPhone / Mac / OS 入口、隐私品牌</td><td>云端大模型领先性不足</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">17 / 24</div>
+</div>
+
+<!-- S18 四阶段 -->
+<div class="slide bg-aurora">
+  <div class="sh"><span class="sn">18</span><h2>美国 AI 巨头竞争的四个阶段</h2><div class="al"></div></div>
+  <div class="g4">
+    <div class="bigc n1">
+      <div class="num">01</div>
+      <h3>研究突破</h3>
+      <p>深度学习、Transformer、强化学习、预训练模型成为底层范式。</p>
+      <div class="ftr">代表：Google · DeepMind · OpenAI</div>
+    </div>
+    <div class="bigc n2">
+      <div class="num">02</div>
+      <h3>模型竞赛</h3>
+      <p>参数规模、数据、训练技巧和 GPU 集群成为关键。</p>
+      <div class="ftr">代表：OpenAI · Google · Anthropic · Meta</div>
+    </div>
+    <div class="bigc n3">
+      <div class="num">03</div>
+      <h3>产品入口</h3>
+      <p>ChatGPT、Gemini、Claude、Grok、Copilot 抢占用户心智。</p>
+      <div class="ftr">代表：OpenAI · Microsoft · Google · xAI</div>
+    </div>
+    <div class="bigc n4">
+      <div class="num">04</div>
+      <h3>Agent 与基础设施</h3>
+      <p>AI 从"回答问题"走向"执行任务"，算力与数据中心成为战略资产。</p>
+      <div class="ftr">代表：全行业</div>
+    </div>
+  </div>
+  <div class="pn">18 / 24</div>
+</div>
+
+<!-- S19 总时间线 -->
+<div class="slide bg-citrus">
+  <div class="sh"><span class="sn">19</span><h2>2015 — 2026 · 美国 AI 大事件总时间线</h2><div class="al"></div></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:14%">时期</th><th style="width:42%">关键事件</th><th style="width:44%">产业含义</th></tr></thead>
+      <tbody>
+        <tr><td>2015—2017</td><td>OpenAI 成立；AlphaGo 出圈；Transformer 论文发布</td><td>现代 AI 的组织、公众认知和技术范式相继成型</td></tr>
+        <tr><td>2018—2020</td><td>Musk 离开 OpenAI；BERT、GPT-2、GPT-3；OpenAI 与 Microsoft 绑定</td><td>大模型路线开始从研究走向商业基础设施</td></tr>
+        <tr><td>2021—2022</td><td>Codex、DALL·E、PaLM、Imagen、ChatGPT</td><td>生成式 AI 进入代码、图像和大众对话场景</td></tr>
+        <tr><td>2023</td><td>GPT-4、Bard、Gemini、xAI、OpenAI 董事会危机</td><td>技术竞争升级为平台、治理和资本竞争</td></tr>
+        <tr><td>2024</td><td>GPT-4o、Sora、Gemini 1.5、AI Overviews、Grok 扩张、Musk 诉 OpenAI</td><td>多模态、实时交互、搜索改造和法律战同时发生</td></tr>
+        <tr><td>2025</td><td>Agent、深度研究、超级数据中心、OpenAI 治理和融资争议延续</td><td>AI 竞争进入"生产力替代与基础设施军备竞赛"</td></tr>
+        <tr><td>2026.05</td><td>推理模型、企业 Agent、端侧 AI、AI 搜索、算力投资继续成为主线</td><td>胜负尚未定局，平台控制权和信任问题越来越重要</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">19 / 24</div>
+</div>
+
+<!-- S20 路线对比 -->
+<div class="slide bg-ocean">
+  <div class="sh"><span class="sn">20</span><h2>路线对比 · 谁在押注什么？</h2><div class="al"></div></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:14%">阵营</th><th style="width:30%">第一性资源</th><th style="width:28%">产品入口</th><th style="width:28%">长期赌注</th></tr></thead>
+      <tbody>
+        <tr><td>OpenAI</td><td>前沿模型、ChatGPT 心智、开发者生态</td><td>ChatGPT、API、企业版、Agent</td><td>成为 AI 时代的通用操作层</td></tr>
+        <tr><td>Google</td><td>搜索、数据、TPU、DeepMind、Android</td><td>Search、Gemini、Workspace、Cloud</td><td>把 AI 嵌入全球最大信息入口</td></tr>
+        <tr><td>xAI / X</td><td>实时社交数据、Musk 生态、算力集群</td><td>Grok、X、未来可能的 Tesla / SpaceX 场景</td><td>打造不依赖传统科技巨头的 AI 平台</td></tr>
+        <tr><td>Microsoft</td><td>Azure、企业软件、OpenAI 合作</td><td>Copilot、GitHub、Office、Windows</td><td>让 AI 成为企业软件的新标准配置</td></tr>
+        <tr><td>Meta</td><td>社交网络、开源模型、广告现金流</td><td>Llama、Meta AI、Instagram / WhatsApp</td><td>用开放生态削弱闭源模型溢价</td></tr>
+        <tr><td>Anthropic</td><td>安全品牌、Claude、长上下文能力</td><td>Claude、API、企业协作场景</td><td>成为可信赖的企业 AI 助手</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">20 / 24</div>
+</div>
+
+<!-- S21 治理 -->
+<div class="slide bg-galaxy">
+  <div class="sh"><span class="sn">21</span><h2>治理问题 · 为什么 OpenAI 的结构如此敏感？</h2><div class="al"></div></div>
+  <div class="g2" style="margin-bottom:2%">
+    <div class="card b-purple">
+      <div class="lbl">特殊性</div>
+      <h3>OpenAI 的特殊性</h3>
+      <ul>
+        <li>它不是传统意义上的纯商业公司</li>
+        <li>早期使命强调"造福全人类"</li>
+        <li>后期又必须依靠资本和云计算训练前沿模型</li>
+        <li>因此它天然处在公益使命与商业竞争之间</li>
+      </ul>
+    </div>
+    <div class="card b-red">
+      <div class="lbl">杀伤力</div>
+      <h3>Musk 批评的杀伤力</h3>
+      <ul>
+        <li>他是早期共同创办者之一，具备叙事合法性</li>
+        <li>能把复杂治理争议变成大众可理解的话题</li>
+        <li>同时拥有 xAI，批评也带有竞争意味</li>
+        <li>这让争论既是理念之争，也是商业之争</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote">OpenAI 的最大张力在于：它越接近 AGI 叙事，就越需要<em>公共信任</em>；但它越需要赢得 AI 竞赛，就越依赖<em>资本、闭源和商业伙伴</em>。</div>
+  <div class="pn">21 / 24</div>
+</div>
+
+<!-- S22 谁会赢 -->
+<div class="slide bg-aurora">
+  <div class="sh"><span class="sn">22</span><h2>谁更可能赢？答案取决于"战场"</h2><div class="al"></div></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:18%">战场</th><th style="width:35%">当前强势玩家</th><th style="width:47%">判断逻辑</th></tr></thead>
+      <tbody>
+        <tr><td>大众 AI 助手</td><td>OpenAI、Google、Anthropic、xAI</td><td>取决于模型体验、入口、品牌信任和价格</td></tr>
+        <tr><td>企业办公</td><td>Microsoft、OpenAI、Google、Anthropic</td><td>企业软件渠道和数据权限比单纯模型参数更重要</td></tr>
+        <tr><td>搜索与信息入口</td><td>Google、OpenAI、Perplexity、xAI</td><td>AI 搜索会重塑广告、内容分发和知识获取</td></tr>
+        <tr><td>开源生态</td><td>Meta、Mistral、部分 xAI 模型策略</td><td>开源降低应用门槛，削弱闭源模型定价权</td></tr>
+        <tr><td>算力基础设施</td><td>NVIDIA、Microsoft、Google、Amazon、xAI</td><td>GPU、网络、数据中心、电力成为硬约束</td></tr>
+        <tr><td>AI for Science</td><td>Google DeepMind、OpenAI、Anthropic 等</td><td>科学发现可能成为大模型之外的第二增长曲线</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pn">22 / 24</div>
+</div>
+
+<!-- S23 核心结论 -->
+<div class="slide bg-sunset">
+  <div class="sh"><span class="sn">23</span><h2>核心结论</h2><div class="al"></div></div>
+  <div class="g2" style="grid-template-rows:1fr 1fr;flex:1">
+    <div class="card b-red"><div class="lbl">结论 1</div><h3>Musk 与 Altman 的分裂，是 AI 商业化不可避免的缩影</h3><p>当训练成本达到数十亿、上百亿美元级别，纯理想主义很难支撑前沿模型竞争。</p></div>
+    <div class="card b-orange"><div class="lbl">结论 2</div><h3>OpenAI 的最大优势是产品心智，最大风险是治理信任</h3><p>ChatGPT 定义了大众 AI 体验，但 OpenAI 的结构、闭源和伙伴关系持续被审视。</p></div>
+    <div class="card b-blue"><div class="lbl">结论 3</div><h3>Google 仍是底层技术和入口巨头</h3><p>它失去了 ChatGPT 式的先发心智，但拥有搜索、Android、Cloud、DeepMind 和 TPU。</p></div>
+    <div class="card b-purple"><div class="lbl">结论 4</div><h3>xAI 是 Musk 对 OpenAI 路线的正面挑战</h3><p>它押注实时数据、工程速度、算力堆叠和 X 平台，但仍需证明稳定性与商业生态。</p></div>
+  </div>
+  <div class="pn">23 / 24</div>
+</div>
+
+<!-- S24 Closing -->
+<div class="slide bg-galaxy closing">
+  <div class="c-eye">FINAL TAKEAWAY</div>
+  <h2>AI 巨头战争的真正主角</h2>
+  <p class="c-sub">表面上看，这是 Musk、Altman、Pichai、Nadella、Zuckerberg 等人的竞争；本质上，这是<strong style="color:#fff"> 模型能力 · 算力基础设施 · 数据入口 · 组织治理 · 监管信任 · 商业分发 </strong>的综合战争。</p>
+  <div class="quote">下一个阶段的赢家，不一定是单次模型评测第一名，而是能把 AI 变成<em>稳定、可信、可支付、可规模化生产力系统</em>的公司。</div>
+  <div class="cmeta" style="justify-content:center;margin-top:3%">
+    <strong>Updated 2026 · 05 · 07</strong><span class="dot"></span>
+    <strong>End of Deck</strong>
+  </div>
+  <div class="pn">24 / 24</div>
+</div>
+
+</div><!-- /deck -->
+
+<div id="ctrl">
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pind">1 / 24</span>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur = 0, tot = 24;
+var slides = document.querySelectorAll('.slide');
+var prog = document.getElementById('prog');
+var pind = document.getElementById('pind');
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = (cur + d + tot) % tot;
+  slides[cur].classList.add('active');
+  pind.textContent = (cur + 1) + ' / ' + tot;
+  prog.style.width = ((cur + 1) / tot * 100) + '%';
+}
+document.addEventListener('keydown', function(e){
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+var sx = 0;
+document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+document.addEventListener('touchend',   function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+prog.style.width = (1/tot*100)+'%';
+</script>
+</body>
+</html>

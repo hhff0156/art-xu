@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>第二课：大模型与生成式 AI 原理</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;padding:80px 100px 100px;opacity:0;transform:translateY(20px);transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1)}
+.slide.active{display:flex;opacity:1;transform:translateY(0)}
+.slide.left{align-items:flex-start;text-align:left}
+
+/* BG gradients per slide type */
+.slide-cover{background:radial-gradient(ellipse at 60% 30%,#1a1a2e 0%,#000 70%)}
+.slide-blue{background:radial-gradient(ellipse at 40% 40%,#0a1628 0%,#000 70%)}
+.slide-dark{background:#000}
+
+/* Typography — Apple style */
+.eyebrow{font-size:17px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6e6e73;margin-bottom:20px}
+.eyebrow-accent{color:#2997ff}
+h1{font-size:72px;line-height:1.05;font-weight:700;letter-spacing:-.04em;color:#f5f5f7;max-width:900px;text-align:center}
+h1 .grad{background:linear-gradient(90deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:52px;line-height:1.1;font-weight:700;letter-spacing:-.035em;color:#f5f5f7;max-width:1000px}
+h3{font-size:22px;font-weight:600;letter-spacing:-.01em;color:#f5f5f7;margin-bottom:8px}
+p.lead{font-size:24px;line-height:1.55;color:#a1a1a6;max-width:820px;margin-top:16px}
+p.body{font-size:19px;line-height:1.6;color:#86868b}
+.hero-sub{font-size:28px;line-height:1.5;color:#a1a1a6;max-width:780px;text-align:center;margin-top:24px}
+
+/* Cards */
+.cards{display:grid;gap:16px;width:100%;margin-top:32px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:26px 24px;backdrop-filter:blur(20px)}
+.card.blue-card{background:rgba(41,151,255,.08);border-color:rgba(41,151,255,.25)}
+.card.purple-card{background:rgba(191,90,242,.08);border-color:rgba(191,90,242,.25)}
+.card.warn-card{background:rgba(255,159,10,.08);border-color:rgba(255,159,10,.25)}
+.card.danger-card{background:rgba(255,69,58,.08);border-color:rgba(255,69,58,.25)}
+.card.green-card{background:rgba(48,209,88,.08);border-color:rgba(48,209,88,.25)}
+.card h3{font-size:20px;color:#f5f5f7;margin-bottom:8px}
+.card p{font-size:17px;color:#86868b;line-height:1.5;margin:0}
+.card .num{font-size:44px;font-weight:700;background:linear-gradient(135deg,#2997ff,#bf5af2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;line-height:1}
+
+/* Highlight text */
+.blue{color:#2997ff}
+.purple{color:#bf5af2}
+.green{color:#30d158}
+.orange{color:#ff9f0a}
+.red{color:#ff453a}
+.silver{color:#8e8e93}
+
+/* Table */
+.apple-table{width:100%;border-collapse:collapse;margin-top:28px}
+.apple-table th{padding:14px 16px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6e6e73;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}
+.apple-table td{padding:18px 16px;font-size:17px;color:#a1a1a6;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+.apple-table tr:last-child td{border-bottom:none}
+.apple-table td:first-child{color:#f5f5f7;font-weight:500}
+
+/* Flow */
+.flow{display:flex;align-items:center;gap:0;width:100%;margin-top:32px}
+.flow-step{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 18px;text-align:center}
+.flow-arrow{color:#2997ff;font-size:22px;padding:0 10px;flex-shrink:0}
+.flow-title{font-size:18px;font-weight:600;color:#f5f5f7;margin-bottom:6px}
+.flow-desc{font-size:14px;color:#86868b;line-height:1.4}
+
+/* Big quote */
+.apple-quote{margin-top:32px;padding:32px 36px;border-radius:20px;background:rgba(41,151,255,.08);border:1px solid rgba(41,151,255,.2);font-size:26px;line-height:1.5;color:#f5f5f7;font-weight:500;max-width:920px}
+.apple-quote.warn{background:rgba(255,159,10,.08);border-color:rgba(255,159,10,.25);color:#f5f5f7}
+.apple-quote.danger{background:rgba(255,69,58,.08);border-color:rgba(255,69,58,.25)}
+
+/* Split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;width:100%}
+.split.wide{grid-template-columns:1.1fr .9fr}
+
+/* Pills */
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 16px;font-size:15px;color:#a1a1a6}
+
+/* Index list */
+.idx-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;width:100%}
+.idx-item{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px}
+.idx-num{min-width:32px;height:32px;border-radius:50%;background:rgba(41,151,255,.2);display:grid;place-items:center;font-size:14px;font-weight:600;color:#2997ff;flex-shrink:0}
+.idx-title{font-size:17px;font-weight:600;color:#f5f5f7;margin-bottom:4px}
+.idx-desc{font-size:14px;color:#6e6e73;line-height:1.4}
+
+/* Diagram box */
+.diag{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px 28px 24px;margin-top:28px}
+.diag-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.diag-box{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;text-align:center}
+.diag-box strong{display:block;font-size:19px;color:#f5f5f7;margin-bottom:8px;font-weight:600}
+.diag-box span{color:#6e6e73;font-size:15px;line-height:1.45}
+
+/* Nav */
+.toolbar{position:fixed;top:20px;right:24px;z-index:20;display:flex;gap:8px}
+.toolbar button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#f5f5f7;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;backdrop-filter:blur(20px);transition:background .2s}
+.toolbar button:hover{background:rgba(255,255,255,.15)}
+.footer{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 100px;z-index:10}
+.footer-label{font-size:13px;color:#3d3d3f}
+.progress-bar{position:fixed;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#2997ff,#bf5af2);transition:width .3s ease;z-index:20}
+.pg-num{font-size:13px;color:#3d3d3f}
+
+/* Check cross */
+.chk{color:#30d158;font-size:18px;margin-right:6px}
+.crs{color:#ff453a;font-size:18px;margin-right:6px}
+
+ul{list-style:none;padding:0;margin:0}
+li{font-size:18px;color:#86868b;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:flex-start;gap:8px}
+li:last-child{border-bottom:none}
+li::before{content:"—";color:#3d3d3f;flex-shrink:0}
+
+.tag-line{font-size:15px;font-weight:500;letter-spacing:.03em;color:#2997ff;margin-bottom:6px}
+
+/* Cover logo-style */
+.apple-logo{font-size:56px;margin-bottom:16px}
+.cover-badge{display:inline-block;background:rgba(41,151,255,.15);border:1px solid rgba(41,151,255,.3);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:500;color:#2997ff;margin-bottom:28px}
+
+@media(max-width:900px){
+  h1{font-size:44px}h2{font-size:34px}
+  .cards.four,.cards.three{grid-template-columns:repeat(2,1fr)}
+  .split,.diag-row,.idx-list{grid-template-columns:1fr}
+  .flow{flex-direction:column}.flow-arrow{transform:rotate(90deg)}
+  .slide{padding:50px 28px 80px}
+  .footer{padding:0 28px}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="prevSlide()">← 上一页</button>
+  <button onclick="nextSlide()">下一页 →</button>
+  <button onclick="toggleFS()">全屏</button>
+  <button onclick="dlHTML()">下载</button>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- 1 封面 -->
+<section class="slide slide-cover active" style="text-align:center">
+  <div class="apple-logo">🧠</div>
+  <div class="cover-badge">高管 AI 认知课 · 第二课</div>
+  <h1>大模型与<br/><span class="grad">生成式 AI</span> 原理</h1>
+  <p class="hero-sub">大模型不是搜索引擎，也不是万能专家，<br/>而是一种基于概率生成、上下文理解和模式迁移的新型智能系统。</p>
+</section>
+
+<!-- 2 核心任务 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">课程定位</div>
+  <h2>建立核心能力：<span class="blue">理性使用 AI</span></h2>
+  <p class="lead">高管不需要掌握复杂算法，但必须理解 AI 为什么强、为什么会错，以及企业如何安全使用。</p>
+  <div class="cards four">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>理解它为何能答</h3>
+      <p>通过学习大量文本和知识模式，根据上下文生成最可能的输出。</p>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>区分它与搜索</h3>
+      <p>搜索引擎找已有答案，大模型生成可能答案。</p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>识别能力边界</h3>
+      <p>幻觉、事实错误、偏见、上下文限制和实时性不足。</p>
+    </div>
+    <div class="card">
+      <div class="num">04</div>
+      <h3>掌握使用原则</h3>
+      <p>明确哪些适合 AI，哪些必须复核，哪些信息不能输入。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 目录 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">内容结构</div>
+  <h2>从现象到机制，再到<span class="blue">企业判断框架</span></h2>
+  <div class="idx-list">
+    <div class="idx-item"><div class="idx-num">1</div><div><div class="idx-title">从 ChatGPT 现象到大模型本质</div><div class="idx-desc">为什么一个聊天框会改变企业对战略、组织和岗位的讨论。</div></div></div>
+    <div class="idx-item"><div class="idx-num">2</div><div><div class="idx-title">大模型如何"学习"</div><div class="idx-desc">预训练、指令训练、反馈优化的高管版解释。</div></div></div>
+    <div class="idx-item"><div class="idx-num">3</div><div><div class="idx-title">大模型如何"生成"</div><div class="idx-desc">它不是查答案，而是基于上下文预测和生成内容。</div></div></div>
+    <div class="idx-item"><div class="idx-num">4</div><div><div class="idx-title">生成式 AI 的核心能力</div><div class="idx-desc">总结、生成、改写、分类、提取、推理和代码辅助。</div></div></div>
+    <div class="idx-item"><div class="idx-num">5</div><div><div class="idx-title">大模型的边界与风险</div><div class="idx-desc">幻觉、实时性、上下文、安全和偏见问题。</div></div></div>
+    <div class="idx-item"><div class="idx-num">6</div><div><div class="idx-title">企业使用原则与判断框架</div><div class="idx-desc">把技术理解转化为管理动作和任务筛选标准。</div></div></div>
+  </div>
+</section>
+
+<!-- 4 为什么重要 -->
+<section class="slide slide-blue left">
+  <div class="eyebrow eyebrow-accent">从现象看本质</div>
+  <div class="split wide">
+    <div>
+      <h2>为什么一个聊天框，让全球企业重新讨论 AI？</h2>
+      <p class="lead">大模型解决了一个过去很难解决的问题：</p>
+      <div class="apple-quote">让机器用自然语言<span class="blue">理解人</span>，并用自然语言完成复杂<span class="blue">知识任务</span>。</div>
+    </div>
+    <div class="card blue-card" style="padding:28px 26px">
+      <h3 style="font-size:20px;margin-bottom:16px">它带来的关键变化</h3>
+      <ul>
+        <li>不需要复杂操作界面</li>
+        <li>不要求用户懂编程</li>
+        <li>不需要每个任务单独开发系统</li>
+        <li>一句话调动复杂能力</li>
+        <li>跨领域迁移到多个业务场景</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 类比 -->
+<section class="slide slide-dark" style="text-align:center">
+  <div class="eyebrow eyebrow-accent">一个有用的类比</div>
+  <h2>大模型像一个<span class="blue">通用型知识助手</span></h2>
+  <p class="lead" style="text-align:center;margin:0 auto">能快速完成起草、总结、分析、改写、生成和辅助判断，但不一定总是正确。</p>
+  <div class="cards three" style="margin-top:28px;max-width:900px">
+    <div class="card"><h3>像助手</h3><p>根据你的目标快速产出初稿和思路。</p></div>
+    <div class="card"><h3>像编辑</h3><p>调整结构、语气、风格和表达质量。</p></div>
+    <div class="card"><h3>像参谋</h3><p>基于材料提出分析框架和决策参考。</p></div>
+  </div>
+  <div class="apple-quote warn" style="margin:28px auto 0;text-align:center;font-size:22px">
+    ⚠️ AI 可以辅助判断，不能替代管理责任。
+  </div>
+</section>
+
+<!-- 6 学习流程 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">学习机制</div>
+  <h2>大模型如何<span class="blue">"学习"</span>？</h2>
+  <p class="lead">从海量文本、代码、图片等数据中学习语言规律、知识关联、表达模式和任务结构。</p>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-title">预训练</div>
+      <div class="flow-desc">学习语言、知识、代码、表格和逻辑表达的统计关系。</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-title">指令训练</div>
+      <div class="flow-desc">学会按照人的指令完成总结、写作、提取、改写等任务。</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-title">反馈优化</div>
+      <div class="flow-desc">通过反馈让回答更有帮助、更安全、更符合人类偏好。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 预训练 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">第一步</div>
+  <h2>预训练：从海量资料中<span class="blue">学习模式</span></h2>
+  <p class="lead">模型不是"背诵百科全书"，而是在学习语言、知识和任务之间的统计关系。</p>
+  <div class="cards two" style="margin-top:28px">
+    <div class="card">
+      <h3>它会学到什么？</h3>
+      <ul style="margin-top:12px">
+        <li>词语之间的关系</li>
+        <li>句子和段落结构</li>
+        <li>不同领域的知识模式</li>
+        <li>常见问题和答案之间的关系</li>
+        <li>代码、表格、逻辑表达等模式</li>
+      </ul>
+    </div>
+    <div class="card blue-card">
+      <h3>管理启示</h3>
+      <p style="margin-bottom:14px">预训练决定了模型的基础能力。模型越好，通常意味着它从更多、更复杂的数据和任务中学到了更强的通用模式。</p>
+      <p>但它不天然知道你的企业内部事实、隐性规则和真实业务约束。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 指令训练 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">第二步</div>
+  <h2>指令训练：让模型学会<span class="blue">"听懂任务"</span></h2>
+  <p class="lead">指令训练让模型从"会续写文本"变成"会按照人的要求完成任务"的助手。</p>
+  <div class="cards two" style="margin-top:28px">
+    <div class="card">
+      <h3>典型指令</h3>
+      <ul style="margin-top:12px">
+        <li>总结这段文字</li>
+        <li>写一份商业计划</li>
+        <li>把这段话改得更正式</li>
+        <li>提取这份合同的风险</li>
+        <li>用高管听得懂的方式解释这个概念</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>指令质量决定输出质量</h3>
+      <p style="margin-bottom:16px">指令越清晰，模型越容易给出可用结果。尤其要说明目标、角色、背景、限制条件和输出格式。</p>
+      <div class="pills">
+        <span class="pill">目标</span>
+        <span class="pill">角色</span>
+        <span class="pill">背景</span>
+        <span class="pill">约束</span>
+        <span class="pill">格式</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 反馈优化 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">第三步</div>
+  <h2>反馈优化：让回答<span class="blue">更符合人类偏好</span></h2>
+  <div class="cards three" style="margin-top:32px">
+    <div class="card"><h3>更有帮助</h3><p>回答更贴近用户需求，而不是机械堆砌信息。</p></div>
+    <div class="card"><h3>更安全</h3><p>减少危险、有害、违法或明显不当的输出。</p></div>
+    <div class="card"><h3>更符合格式</h3><p>更容易按表格、清单、报告、邮件等形式输出。</p></div>
+    <div class="card"><h3>更礼貌</h3><p>语气更自然，也更适合职场沟通和客户场景。</p></div>
+    <div class="card"><h3>更少有害内容</h3><p>降低攻击性、歧视性和不可靠建议的概率。</p></div>
+    <div class="card danger-card">
+      <h3>但仍会犯错</h3>
+      <p>反馈优化不是事实校验机制，不能彻底消除幻觉和偏差。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 关键提醒 -->
+<section class="slide slide-dark" style="text-align:center">
+  <div class="eyebrow eyebrow-accent">关键提醒</div>
+  <h2>大模型的"学习"<span class="orange">不等于</span>人的真实经验</h2>
+  <div class="apple-quote" style="margin:28px auto 0;text-align:center">它从数据中学习模式，但并不真正经历你的市场、客户、组织和业务约束。</div>
+  <div class="cards two" style="margin-top:28px;max-width:860px">
+    <div class="card green-card">
+      <h3 class="green">它擅长</h3>
+      <p>语言理解、模式迁移、内容生成、结构化表达和信息加工。</p>
+    </div>
+    <div class="card warn-card">
+      <h3 class="orange">它不天然拥有</h3>
+      <p>企业内部事实、实时经营数据、隐性管理规则和最终责任能力。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 生成机制 -->
+<section class="slide slide-blue left">
+  <div class="eyebrow eyebrow-accent">生成机制</div>
+  <h2>大模型如何<span class="blue">"生成"</span>回答？</h2>
+  <p class="lead">大模型不是数据库，也不是搜索引擎。它会根据用户输入的上下文，预测接下来最可能、最合理、最符合指令的内容。</p>
+  <div class="diag">
+    <div style="font-size:16px;font-weight:600;color:#f5f5f7">生成回答的三个关键因素</div>
+    <div class="diag-row">
+      <div class="diag-box"><strong>训练数据</strong><span>模型过去学过的大量语言和知识模式，决定基础能力。</span></div>
+      <div class="diag-box"><strong>上下文</strong><span>用户当前提供的信息、问题和资料，决定回答是否贴合任务。</span></div>
+      <div class="diag-box"><strong>指令质量</strong><span>用户如何描述目标、角色、约束和格式，决定输出可用性。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 生成 vs 查询 -->
+<section class="slide slide-dark" style="text-align:center">
+  <div class="eyebrow eyebrow-accent">重要区别</div>
+  <h2>大模型不是"查答案"，<br/>而是在<span class="blue">"生成答案"</span></h2>
+  <p class="lead" style="text-align:center;margin:12px auto 0">这正是它强大的原因，也是它会出错的原因。</p>
+  <div class="cards two" style="margin-top:28px;max-width:880px">
+    <div class="card blue-card">
+      <h3 class="blue">为什么强？</h3>
+      <ul style="margin-top:12px">
+        <li>能综合多类信息</li>
+        <li>能生成新表达、新结构、新方案</li>
+        <li>能把一个领域的模式迁移到另一个领域</li>
+        <li>能用自然语言完成复杂知识任务</li>
+      </ul>
+    </div>
+    <div class="card danger-card">
+      <h3 class="red">为什么会错？</h3>
+      <ul style="margin-top:12px">
+        <li>可能生成不存在的事实</li>
+        <li>可能把相似模式误当真实结论</li>
+        <li>可能在缺少上下文时过度补全</li>
+        <li>可能用很自信的语气表达错误内容</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 13 搜索 vs 大模型 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">机制对比</div>
+  <h2>搜索引擎与大模型的<span class="blue">本质区别</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>维度</th><th>搜索引擎</th><th>大模型</th></tr></thead>
+    <tbody>
+      <tr><td>核心机制</td><td>检索已有网页和资料</td><td>生成新的文本、方案、报告或代码</td></tr>
+      <tr><td>输出形式</td><td>链接、摘要、网页结果</td><td>连贯回答、结构化方案、分析文本</td></tr>
+      <tr><td>主要优势</td><td>找最新信息、找来源</td><td>总结、分析、表达、创造</td></tr>
+      <tr><td>典型风险</td><td>信息过载、真假混杂</td><td>幻觉、编造、过度自信</td></tr>
+      <tr><td>企业用法</td><td>查资料、找出处、做事实核验</td><td>写初稿、做分析、辅助决策</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 14 七类能力 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">核心能力</div>
+  <h2>生成式 AI 的<span class="blue">七类核心能力</span></h2>
+  <div class="cards four" style="margin-top:28px">
+    <div class="card"><h3>总结</h3><p>从大量信息中提炼重点。</p></div>
+    <div class="card"><h3>生成</h3><p>根据要求创作内容。</p></div>
+    <div class="card"><h3>改写</h3><p>调整语气、结构和风格。</p></div>
+    <div class="card"><h3>分类</h3><p>对信息进行归类和标注。</p></div>
+    <div class="card"><h3>提取</h3><p>从文本中抽取关键字段。</p></div>
+    <div class="card"><h3>推理</h3><p>基于材料做逻辑分析。</p></div>
+    <div class="card"><h3>代码辅助</h3><p>生成、解释和优化代码。</p></div>
+    <div class="card blue-card"><h3>关键判断</h3><p>凡是依赖文字、知识和重复判断的工作，都值得重新用 AI 审视。</p></div>
+  </div>
+</section>
+
+<!-- 15 企业应用 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">企业场景</div>
+  <h2>这些工作最容易被 AI <span class="green">增强</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>能力</th><th>说明</th><th>企业应用示例</th></tr></thead>
+    <tbody>
+      <tr><td>总结</td><td>从大量信息中提炼重点</td><td>会议纪要、客户访谈摘要、行业报告摘要</td></tr>
+      <tr><td>生成</td><td>根据要求创作内容</td><td>营销文案、邮件、方案、制度草案</td></tr>
+      <tr><td>改写</td><td>调整语气、结构、风格</td><td>高管发言稿、公告、客户沟通信</td></tr>
+      <tr><td>分类</td><td>对信息进行归类和标注</td><td>工单分类、客户反馈分类、舆情分类</td></tr>
+      <tr><td>提取</td><td>从文本中抽取关键字段</td><td>合同条款、发票信息、简历信息</td></tr>
+      <tr><td>推理</td><td>基于材料做逻辑分析</td><td>经营问题诊断、风险分析、策略建议</td></tr>
+      <tr><td>代码辅助</td><td>生成、解释、优化代码</td><td>研发提效、自动化脚本、测试用例</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 16 岗位影响 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">岗位影响</div>
+  <h2>AI 首先改变的不是岗位名称，<br/>而是<span class="blue">任务结构</span></h2>
+  <p class="lead">一个岗位不会因为 AI 立刻消失，但岗位中的大量任务会被重新分工。</p>
+  <div class="cards two" style="margin-top:24px">
+    <div class="card">
+      <h3>优先受影响的任务</h3>
+      <ul style="margin-top:12px">
+        <li>写材料</li><li>做报告</li><li>查资料</li>
+        <li>做总结</li><li>生成方案</li><li>分析客户反馈</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>更容易被增强的工作</h3>
+      <ul style="margin-top:12px">
+        <li>整理知识库</li><li>辅助培训</li><li>辅助代码开发</li>
+        <li>管理沟通</li><li>客户服务</li><li>运营分析</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 17 风险 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">能力边界</div>
+  <h2>大模型的<span class="red">六类典型风险</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>风险类型</th><th>主要表现</th><th>企业影响</th></tr></thead>
+    <tbody>
+      <tr><td>幻觉</td><td>编造不存在的事实、数据、案例、法规</td><td>误导决策，造成合规风险</td></tr>
+      <tr><td>实时性不足</td><td>不一定掌握最新信息</td><td>市场、政策、价格判断可能滞后</td></tr>
+      <tr><td>上下文不足</td><td>不了解企业内部真实情况</td><td>输出方案看似合理但不落地</td></tr>
+      <tr><td>专业责任边界</td><td>法律、财务、医疗等不能直接采信</td><td>错误成本高，责任归属复杂</td></tr>
+      <tr><td>数据安全风险</td><td>员工输入敏感资料到外部模型</td><td>商业秘密和个人信息泄露</td></tr>
+      <tr><td>偏见与不一致</td><td>输出受训练数据和提示方式影响</td><td>影响公平性、稳定性和管理一致性</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 18 幻觉 -->
+<section class="slide slide-dark" style="text-align:center">
+  <div class="eyebrow" style="color:#ff453a;letter-spacing:.08em;font-size:17px;font-weight:600;text-transform:uppercase">重点风险</div>
+  <h2>幻觉：AI <span class="red">最危险</span>的错误之一</h2>
+  <div class="apple-quote danger" style="margin:24px auto 0;text-align:center">
+    幻觉不是 AI 不回答，<br/>而是它会用<span class="red">非常确定的语气</span>给出错误内容。
+  </div>
+  <div class="cards four" style="margin-top:24px;max-width:920px">
+    <div class="card danger-card"><h3>看起来专业</h3><p>措辞像专家，容易让人降低警惕。</p></div>
+    <div class="card danger-card"><h3>语言很流畅</h3><p>表达顺畅会掩盖事实错误。</p></div>
+    <div class="card danger-card"><h3>格式很完整</h3><p>报告、表格、清单都可能"像真的"。</p></div>
+    <div class="card danger-card"><h3>逻辑似乎合理</h3><p>但前提、事实或数据可能是错的。</p></div>
+  </div>
+</section>
+
+<!-- 19 适合与不适合 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">管理启示</div>
+  <h2>AI 输出不能直接等同于<span class="orange">事实和结论</span></h2>
+  <div class="cards two" style="margin-top:32px">
+    <div class="card blue-card">
+      <h3><span class="chk">✓</span>更适合成为</h3>
+      <ul style="margin-top:12px">
+        <li>初稿生成器</li>
+        <li>思路激发器</li>
+        <li>信息整理员</li>
+        <li>分析辅助者</li>
+        <li>决策参谋</li>
+      </ul>
+    </div>
+    <div class="card danger-card">
+      <h3><span class="crs">✕</span>不应直接成为</h3>
+      <ul style="margin-top:12px">
+        <li>最终决策者</li>
+        <li>法律责任人</li>
+        <li>财务审批人</li>
+        <li>合规裁判者</li>
+        <li>关键安全操作人</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 20 企业原则 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">使用原则</div>
+  <h2>企业安全使用 AI 的<span class="blue">四条基本原则</span></h2>
+  <div class="cards two" style="margin-top:32px">
+    <div class="card green-card"><h3 class="green">原则一：低风险场景先用</h3><p>优先从会议总结、文档摘要、知识问答、内部培训、文案初稿、客户反馈整理等场景开始。</p></div>
+    <div class="card warn-card"><h3 class="orange">原则二：高风险场景必须人审</h3><p>法律、财务、人事裁决、重大客户承诺、安全生产、医疗健康、监管合规和对外发布内容必须复核。</p></div>
+    <div class="card danger-card"><h3 class="red">原则三：敏感数据不能随意输入</h3><p>明确哪些数据可输入公有工具，哪些必须脱敏，哪些只能在私有环境使用。</p></div>
+    <div class="card blue-card"><h3 class="blue">原则四：重构人机协同</h3><p>AI 不是简单替代人，而是让人把更多精力放在判断、复核、责任和创造性工作上。</p></div>
+  </div>
+</section>
+
+<!-- 21 人机协同 -->
+<section class="slide slide-blue left">
+  <div class="eyebrow eyebrow-accent">协同流程</div>
+  <h2>理想的<span class="blue">人机协同</span>方式</h2>
+  <p class="lead">形成可控、可复核、可追责的协作流程，而不是让 AI 单独完成全部工作。</p>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-title">人提出目标</div><div class="flow-desc">明确业务背景、任务目标、限制条件和输出标准。</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">AI 生成初稿</div><div class="flow-desc">完成总结、分析、方案、表达和结构化处理。</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">人判断复核</div><div class="flow-desc">检查事实、逻辑、风险、合规和业务适配性。</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">AI 继续优化</div><div class="flow-desc">根据反馈优化表达、结构、格式和细节。</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-title">人承担责任</div><div class="flow-desc">最终结论、决策和对外输出由人负责。</div></div>
+  </div>
+</section>
+
+<!-- 22 高管五问 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">判断框架</div>
+  <h2>高管判断 AI 任务能否做的<span class="blue">五问</span></h2>
+  <table class="apple-table">
+    <thead><tr><th>问题</th><th>判断意义</th></tr></thead>
+    <tbody>
+      <tr><td>这个任务是否以语言、知识、信息处理为主？</td><td>判断是否适合 AI。</td></tr>
+      <tr><td>是否有足够清晰的输入和输出？</td><td>判断能否形成稳定流程。</td></tr>
+      <tr><td>错误成本是否可控？</td><td>判断风险等级。</td></tr>
+      <tr><td>是否能人工复核？</td><td>判断责任机制是否成立。</td></tr>
+      <tr><td>是否涉及敏感数据或合规要求？</td><td>判断安全边界。</td></tr>
+    </tbody>
+  </table>
+  <div class="apple-quote" style="margin-top:24px;font-size:20px">高价值、可复核、风险可控，是企业 AI 落地的优先方向。</div>
+</section>
+
+<!-- 23 任务适配 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">任务适配</div>
+  <h2>哪些任务<span class="green">适合</span>，哪些必须<span class="red">谨慎</span>？</h2>
+  <table class="apple-table">
+    <thead><tr><th>任务</th><th>适合程度</th><th>原因</th></tr></thead>
+    <tbody>
+      <tr><td>总结会议纪要</td><td><span class="green">高</span></td><td>低风险、文本密集、可复核。</td></tr>
+      <tr><td>起草营销文案</td><td><span class="green">高</span></td><td>生成类任务，适合 AI 辅助。</td></tr>
+      <tr><td>审批重大投资</td><td><span class="red">低</span></td><td>责任重大，不能交给 AI 独立判断。</td></tr>
+      <tr><td>合同风险初筛</td><td><span class="orange">中高</span></td><td>可辅助，但必须由法务复核。</td></tr>
+      <tr><td>客户投诉分类</td><td><span class="green">高</span></td><td>高频、标准化、可验证。</td></tr>
+      <tr><td>对外发布财报结论</td><td><span class="red">低</span></td><td>高风险，必须严格审核。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 24 互动题 -->
+<section class="slide slide-dark left">
+  <div class="eyebrow eyebrow-accent">课堂互动</div>
+  <h2>AI 认知<span class="blue">判断题</span></h2>
+  <table class="apple-table" style="margin-top:24px">
+    <thead><tr><th>说法</th><th>引导结论</th></tr></thead>
+    <tbody>
+      <tr><td>AI 就是更高级的搜索引擎</td><td>不准确，大模型主要是生成系统。</td></tr>
+      <tr><td>AI 主要是 IT 部门的事情</td><td>不准确，它影响战略、业务和组织。</td></tr>
+      <tr><td>AI 可以帮助员工写报告、做总结、分析资料</td><td><span class="green">正确</span>，这是典型优势场景。</td></tr>
+      <tr><td>AI 输出内容都可以直接使用</td><td>不正确，必须复核。</td></tr>
+      <tr><td>企业用了 AI 工具就等于完成 AI 转型</td><td>不正确，转型还涉及流程、数据和组织。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 25 总结 -->
+<section class="slide slide-dark" style="text-align:center">
+  <div class="eyebrow eyebrow-accent">本课小结</div>
+  <h2>大模型的<span class="blue">正确打开方式</span></h2>
+  <div class="apple-quote" style="margin:24px auto 0;text-align:center">不要把它当成无所不能的专家，<br/>而要把它当成一个<span class="blue">高效但需要管理</span>的知识助手。</div>
+  <div class="cards three" style="margin-top:28px;max-width:900px">
+    <div class="card blue-card"><h3>理解它为什么强</h3><p>基于海量数据、上下文理解和模式迁移，完成复杂语言与知识任务。</p></div>
+    <div class="card warn-card"><h3>知道它为什么会错</h3><p>它会生成看似合理但可能错误的内容，尤其要警惕幻觉。</p></div>
+    <div class="card green-card"><h3>把它纳入管理体系</h3><p>低风险先用，高风险人审，敏感数据受控，最终责任在人。</p></div>
+  </div>
+</section>
+
+<!-- 26 结束 -->
+<section class="slide slide-cover" style="text-align:center">
+  <div class="cover-badge">End</div>
+  <h1>让 AI 成为<br/><span class="grad">组织能力</span><br/>而不是个人玩具</h1>
+  <p class="hero-sub">企业真正的 AI 能力，不只来自工具采购，<br/>更来自场景选择、流程重构、数据治理和责任机制。</p>
+  <div class="pills" style="justify-content:center;margin-top:28px">
+    <span class="pill">价值判断</span>
+    <span class="pill">风险边界</span>
+    <span class="pill">人机协同</span>
+    <span class="pill">安全治理</span>
+    <span class="pill">组织升级</span>
+  </div>
+</section>
+
+</main>
+
+<div class="footer">
+  <div class="footer-label">第二课：大模型与生成式 AI 原理</div>
+  <div class="pg-num" id="pgNum">1 / 26</div>
+</div>
+<div class="progress-bar" id="progressBar"></div>
+
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const pgNum=document.getElementById('pgNum');
+const bar=document.getElementById('progressBar');
+let cur=0;
+function show(i){
+  if(i<0)i=0;
+  if(i>=slides.length)i=slides.length-1;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  pgNum.textContent=`${cur+1} / ${slides.length}`;
+  bar.style.width=`${((cur+1)/slides.length)*100}%`;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function nextSlide(){show(cur+1)}
+function prevSlide(){show(cur-1)}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+function dlHTML(){
+  const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  a.download='第二课-大模型与生成式AI原理-Apple风格.html';
+  a.click();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextSlide()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide()}
+  if(e.key==='Home'){e.preventDefault();show(0)}
+  if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+  if(e.key.toLowerCase()==='f')toggleFS();
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('.toolbar'))return;
+  e.clientX>window.innerWidth*.55?nextSlide():e.clientX<window.innerWidth*.25?prevSlide():null;
+});
+const h=parseInt(location.hash.replace('#',''));
+if(!isNaN(h))show(h-1);
+</script>
+</body>
+</html>

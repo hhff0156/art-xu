@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI时代的底层认知｜高管AI认知导入课</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000;
+  --surface:rgba(255,255,255,0.07);
+  --surface2:rgba(255,255,255,0.12);
+  --border:rgba(255,255,255,0.11);
+  --text:#f5f5f7;
+  --muted:#a1a1a6;
+  --blue:#2997ff;
+  --blue-dim:rgba(41,151,255,0.13);
+  --green:#32d74b;
+  --purple:#bf5af2;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  color:#f5f5f7}
+.deck{width:100%;height:100vh;position:relative}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:5vh 8vw;
+  transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1);
+  transform:translateY(18px) scale(.985)}
+.slide.active{opacity:1;pointer-events:auto;transform:none;z-index:2}
+
+.eyebrow{font-size:clamp(11px,1.3vw,17px);font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:clamp(12px,1.8vh,26px)}
+h1{font-size:clamp(54px,9vw,118px);font-weight:700;letter-spacing:-.045em;
+  line-height:.98;text-align:center;margin-bottom:clamp(16px,2.4vh,32px)}
+h2{font-size:clamp(32px,5.2vw,70px);font-weight:700;letter-spacing:-.034em;
+  line-height:1.06;text-align:center;margin-bottom:clamp(12px,1.8vh,26px)}
+h3{font-size:clamp(16px,2vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.18;margin-bottom:10px}
+p.sub{font-size:clamp(15px,1.9vw,25px);color:var(--muted);line-height:1.55;
+  text-align:center;max-width:800px}
+p.body{font-size:clamp(13px,1.5vw,19px);color:var(--muted);line-height:1.6}
+.grad{background:linear-gradient(135deg,#2997ff,#bf5af2);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.blue{color:var(--blue)}.green{color:var(--green)}
+
+/* Cards */
+.cards{display:grid;gap:clamp(10px,1.4vw,20px);width:100%;max-width:1080px;
+  margin-top:clamp(18px,2.6vh,40px)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:clamp(16px,2vw,28px);backdrop-filter:blur(24px)}
+.card.hi{background:var(--blue-dim);border-color:rgba(41,151,255,.24)}
+.card.span2{grid-column:1/-1}
+.num{width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#2997ff,#bf5af2);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;color:#fff;margin-bottom:14px;flex-shrink:0}
+
+/* Table */
+table{width:100%;border-collapse:collapse;border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);font-size:clamp(12px,1.4vw,17px)}
+th{background:rgba(41,151,255,.11);color:#d0e8ff;font-weight:600;
+  padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:11px 16px;color:#b8d0ee;border-bottom:1px solid rgba(255,255,255,.06);
+  vertical-align:top;line-height:1.42}
+tr:last-child td{border-bottom:none}
+td strong{color:#e8f2ff}
+
+/* Flow */
+.flow{display:flex;align-items:center;gap:clamp(6px,1vw,16px);width:100%;max-width:1080px;
+  margin-top:clamp(22px,3.2vh,46px)}
+.fstep{flex:1;text-align:center;padding:clamp(12px,1.8vw,24px) clamp(8px,1.2vw,16px);
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  font-size:clamp(11px,1.2vw,16px);font-weight:500;line-height:1.35}
+.arr{color:var(--blue);font-size:clamp(16px,2.2vw,28px);flex-shrink:0}
+
+/* Statement */
+.statement{background:var(--surface);border:1px solid var(--border);border-radius:26px;
+  padding:clamp(26px,3.8vw,54px) clamp(26px,4.8vw,62px);max-width:940px;
+  text-align:center;backdrop-filter:blur(24px)}
+.big-q{font-size:clamp(22px,3.4vw,46px);font-weight:700;letter-spacing:-.03em;
+  line-height:1.28}
+
+/* Icon */
+.icon{font-size:clamp(26px,3.8vw,50px);line-height:1;margin-bottom:10px;display:block}
+.icon-box{text-align:center}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  margin-top:clamp(18px,2.6vh,36px)}
+.tag{padding:9px 18px;border-radius:999px;background:rgba(41,151,255,.09);
+  border:1px solid rgba(41,151,255,.22);color:#b0d8ff;
+  font-size:clamp(12px,1.4vw,17px);font-weight:500}
+
+/* Note */
+.note{margin-top:18px;padding:14px 20px;border-left:3px solid var(--blue);
+  background:rgba(41,151,255,.06);border-radius:10px;color:#b8d8f0;
+  font-size:clamp(12px,1.3vw,17px);line-height:1.5;width:100%;max-width:1080px}
+
+/* Bullets */
+ul{list-style:none;padding:0;margin:10px 0 0}
+li{padding:5px 0;font-size:clamp(12px,1.4vw,18px);color:var(--muted);
+  display:flex;align-items:baseline;gap:9px}
+li::before{content:"–";color:var(--blue);flex-shrink:0}
+
+/* Sentence list */
+.slist{display:flex;flex-direction:column;gap:12px;width:100%;
+  max-width:880px;margin-top:26px}
+.sent{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:14px 20px;font-size:clamp(13px,1.5vw,19px);color:#d8e8f8;line-height:1.5}
+.sent strong{color:var(--blue)}
+
+/* Controls */
+.ctrl{position:fixed;top:18px;right:22px;display:flex;gap:9px;z-index:40}
+.ctrl button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  color:#f0f0f2;border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;
+  backdrop-filter:blur(12px);transition:background .2s,border-color .2s;font-family:inherit}
+.ctrl button:hover{background:rgba(41,151,255,.18);border-color:rgba(41,151,255,.38)}
+.footer{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:14px;z-index:30}
+.dots{display:flex;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);
+  transition:all .3s;cursor:pointer}
+.dot.on{background:var(--blue);width:20px;border-radius:3px}
+.pgn{color:var(--muted);font-size:13px;min-width:50px;text-align:center}
+.prog{position:fixed;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.05);z-index:50}
+.pbar{height:100%;background:linear-gradient(90deg,#2997ff,#bf5af2);
+  transition:width .32s ease;border-radius:0 2px 2px 0}
+
+@media(max-width:780px){
+  .g2,.g3,.g5{grid-template-columns:1fr!important}
+  .flow{flex-wrap:wrap}.arr{display:none}
+  h1{font-size:44px}h2{font-size:30px}
+  table{font-size:13px}th,td{padding:9px 11px}
+}
+@media print{
+  html,body{overflow:visible;height:auto}
+  .deck{height:auto}
+  .slide{position:relative;opacity:1!important;transform:none!important;
+    height:100vh;page-break-after:always;pointer-events:auto}
+  .ctrl,.footer,.prog{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 Cover -->
+<section class="slide active">
+  <div class="eyebrow">高管 AI 认知导入课</div>
+  <h1><span class="grad">AI 时代</span><br>的底层认知</h1>
+  <p class="sub">AI 到底是什么，为什么这次不一样？</p>
+  <div class="tags">
+    <span class="tag">战略视角</span><span class="tag">管理语言</span>
+    <span class="tag">判断框架</span><span class="tag">组织升级</span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="eyebrow">核心观点</div>
+  <h2>AI 正从"辅助工具"升级为<br><span class="blue">认知生产力基础设施</span></h2>
+  <div class="statement" style="margin-top:clamp(20px,2.8vh,42px)">
+    <p class="big-q">这轮 AI 不是普通软件升级，<br>而是<span class="green">知识工作方式的变化</span>。</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="eyebrow">课程目标</div>
+  <h2>本课结束后，高管应形成<br>三个基本判断</h2>
+  <div class="cards g3">
+    <div class="card"><div class="num">1</div><h3>知道 AI 的本质变化</h3><p class="body">AI 不只是自动化工具，而是开始参与知识生成、内容生产、分析判断和任务执行。</p></div>
+    <div class="card"><div class="num">2</div><h3>理解为什么这次不一样</h3><p class="body">过去的信息化主要提升流程效率，这轮 AI 正在改变知识和决策的生产方式。</p></div>
+    <div class="card"><div class="num">3</div><h3>建立共同语言</h3><p class="body">能听懂大模型、生成式 AI、多模态、智能体、数据、算力等关键词。</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="eyebrow">内容结构</div>
+  <h2>从概念到判断：建立高管 AI 认知框架</h2>
+  <div class="flow">
+    <div class="fstep">为什么高管必须<br>重新理解 AI</div>
+    <div class="arr">→</div>
+    <div class="fstep">AI 到底<br>是什么</div>
+    <div class="arr">→</div>
+    <div class="fstep">为什么这次<br>AI 不一样</div>
+    <div class="arr">→</div>
+    <div class="fstep">高管必须理解<br>的关键词</div>
+    <div class="arr">→</div>
+    <div class="fstep">三层模型<br>收束</div>
+  </div>
+  <div class="note">重点不是讲技术史，而是帮助管理者建立判断 AI 的"战略坐标系"。</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="eyebrow">开场问题</div>
+  <h2>为什么高管必须重新理解 AI？</h2>
+  <div class="statement">
+    <p class="big-q">过去企业引入软件，是为了让流程更快；<br>现在企业引入 AI，是为了让<br><span class="blue">知识、判断和执行</span>变得更快。</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="eyebrow">战略议题</div>
+  <h2>AI 已不只是 IT 部门的工具</h2>
+  <div class="cards g3">
+    <div class="card"><h3>战略规划</h3><p class="body">市场洞察、竞争分析、战略推演。</p></div>
+    <div class="card"><h3>产品创新</h3><p class="body">需求分析、概念生成、方案迭代。</p></div>
+    <div class="card"><h3>客户体验</h3><p class="body">智能客服、个性化沟通、服务响应。</p></div>
+    <div class="card"><h3>组织效率</h3><p class="body">知识复用、流程协同、任务自动化。</p></div>
+    <div class="card"><h3>成本结构</h3><p class="body">降低知识生产和运营支持成本。</p></div>
+    <div class="card"><h3>风险治理</h3><p class="body">合规审核、权限管理、责任边界。</p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="eyebrow">管理者关注点</div>
+  <h2>高管需要关注 AI 的五个原因</h2>
+  <div class="cards g2">
+    <div class="card"><h3><span class="blue">01</span> 影响效率边界</h3><p class="body">很多知识型任务的完成速度和成本结构会被重新定义。</p></div>
+    <div class="card"><h3><span class="blue">02</span> 改变客户预期</h3><p class="body">客户会期待更快、更准、更个性化的服务响应。</p></div>
+    <div class="card"><h3><span class="blue">03</span> 重构岗位分工</h3><p class="body">部分工作会被增强、拆解、重组，岗位价值也会变化。</p></div>
+    <div class="card"><h3><span class="blue">04</span> 形成竞争门槛</h3><p class="body">AI 能力会成为企业产品、服务和运营能力的一部分。</p></div>
+    <div class="card hi span2"><h3><span class="blue">05</span> 带来新的风险责任</h3><p class="body">数据安全、输出可靠性、合规风险和责任归属需要提前设计。</p></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="eyebrow">可用金句</div>
+  <h2>从流程数字化，到知识智能化</h2>
+  <div class="statement">
+    <p class="big-q">过去的数字化，是把流程搬到系统里；<br>今天的 AI，是把<br><span class="green">知识和判断嵌入流程里</span>。</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="eyebrow">概念定义</div>
+  <h2>AI 到底是什么？</h2>
+  <p class="sub" style="margin-bottom:clamp(16px,2.2vh,32px)">AI 是让机器模拟、增强甚至部分替代人的感知、理解、<br>生成、推理和决策辅助能力的技术体系。</p>
+  <div class="cards g5">
+    <div class="card icon-box"><span class="icon">👁️</span><h3>感知</h3></div>
+    <div class="card icon-box"><span class="icon">🧠</span><h3>理解</h3></div>
+    <div class="card icon-box"><span class="icon">✍️</span><h3>生成</h3></div>
+    <div class="card icon-box"><span class="icon">🔍</span><h3>推理</h3></div>
+    <div class="card icon-box"><span class="icon">⚙️</span><h3>执行</h3></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="eyebrow">五种能力</div>
+  <h2>AI 能力可以拆成五类</h2>
+  <div style="width:100%;max-width:1080px;margin-top:clamp(12px,1.8vh,26px)">
+  <table>
+    <thead><tr><th>AI 能力</th><th>含义</th><th>企业场景例子</th></tr></thead>
+    <tbody>
+      <tr><td><strong>感知</strong></td><td>识别文字、图片、语音、视频等信息</td><td>质检识别、票据识别、语音转写</td></tr>
+      <tr><td><strong>理解</strong></td><td>理解语言、意图、上下文和业务含义</td><td>客服问答、合同理解、需求分析</td></tr>
+      <tr><td><strong>生成</strong></td><td>生成文字、图片、代码、方案、报告</td><td>营销文案、管理报告、产品方案</td></tr>
+      <tr><td><strong>推理</strong></td><td>根据已有信息做逻辑分析和判断辅助</td><td>风险分析、经营诊断、策略建议</td></tr>
+      <tr><td><strong>执行</strong></td><td>调用工具、完成任务、推动流程</td><td>自动发邮件、查数据、生成工单</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="eyebrow">关键区分</div>
+  <h2>AI 与传统软件的不同</h2>
+  <div style="width:100%;max-width:1080px;margin-top:clamp(12px,1.8vh,26px)">
+  <table>
+    <thead><tr><th>维度</th><th>传统软件</th><th>AI / 大模型</th></tr></thead>
+    <tbody>
+      <tr><td><strong>工作方式</strong></td><td>人制定规则，系统执行规则</td><td>人提出目标，AI 生成答案或方案</td></tr>
+      <tr><td><strong>输入方式</strong></td><td>表单、按钮、固定流程</td><td>自然语言、图片、语音、文件</td></tr>
+      <tr><td><strong>输出结果</strong></td><td>标准化结果</td><td>生成式、多样化、可迭代结果</td></tr>
+      <tr><td><strong>适用任务</strong></td><td>规则清晰、流程固定</td><td>知识密集、语言密集、判断辅助</td></tr>
+      <tr><td><strong>管理重点</strong></td><td>流程规范</td><td>数据、提示、审核、责任边界</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="eyebrow">管理类比</div>
+  <h2>传统系统像"员工手册"<br>AI 更像"初级顾问"</h2>
+  <div class="cards g2" style="max-width:840px;margin-top:clamp(20px,2.8vh,42px)">
+    <div class="card icon-box" style="padding:clamp(20px,2.8vw,42px)">
+      <span class="icon">📘</span><h3>传统系统</h3>
+      <p class="body" style="text-align:center;margin-top:8px">按规则办事，适合稳定流程和确定性任务。</p>
+    </div>
+    <div class="card hi icon-box" style="padding:clamp(20px,2.8vw,42px)">
+      <span class="icon">🧑‍💼</span><h3>AI / 大模型</h3>
+      <p class="body" style="text-align:center;margin-top:8px">能理解任务、生成建议，但需要管理、复核和责任边界。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="eyebrow">历史脉络</div>
+  <h2>几轮信息技术变革的企业价值</h2>
+  <div style="width:100%;max-width:1080px;margin-top:clamp(12px,1.8vh,26px)">
+  <table>
+    <thead><tr><th>阶段</th><th>代表变化</th><th>企业价值</th></tr></thead>
+    <tbody>
+      <tr><td><strong>信息化</strong></td><td>ERP、OA、CRM</td><td>把流程数字化</td></tr>
+      <tr><td><strong>互联网化</strong></td><td>电商、平台、线上渠道</td><td>把连接数字化</td></tr>
+      <tr><td><strong>移动化</strong></td><td>App、移动办公、即时沟通</td><td>把触点数字化</td></tr>
+      <tr><td><strong>数据化</strong></td><td>BI、数据中台、算法推荐</td><td>把分析数字化</td></tr>
+      <tr><td><strong style="color:#2997ff">AI 化</strong></td><td>大模型、智能体、生成式 AI</td><td><strong>把知识生产和决策辅助智能化</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="eyebrow">本轮 AI 的不同</div>
+  <h2>这次 AI 浪潮的三个"不一样"</h2>
+  <div class="cards g3">
+    <div class="card"><div class="num">1</div><h3>交互方式不一样</h3><p class="body">过去人要适应系统，现在系统开始适应人。</p></div>
+    <div class="card"><div class="num">2</div><h3>生产对象不一样</h3><p class="body">过去主要处理数据和流程，现在开始处理知识和内容。</p></div>
+    <div class="card"><div class="num">3</div><h3>能力泛化不一样</h3><p class="body">过去软件解决单一场景，现在大模型具备跨场景迁移能力。</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="eyebrow">不同一：交互方式</div>
+  <h2>过去人要适应系统，<br>现在系统开始适应人</h2>
+  <div class="cards g2" style="max-width:860px">
+    <div class="card">
+      <h3 style="color:var(--muted);margin-bottom:12px">过去</h3>
+      <ul><li>点击菜单</li><li>填写表单</li><li>学习系统操作</li><li>按固定流程提交信息</li></ul>
+    </div>
+    <div class="card hi">
+      <h3 style="margin-bottom:12px">现在</h3>
+      <ul><li>用自然语言表达任务</li><li>上传文件、图片或语音</li><li>让 AI 理解上下文</li><li>生成结果并持续迭代</li></ul>
+    </div>
+  </div>
+  <div class="note">管理含义：AI 降低了数字化工具的使用门槛，让更多非技术员工能直接使用智能能力。</div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="eyebrow">不同二：生产对象</div>
+  <h2>从流程效率，走向知识生产效率</h2>
+  <p class="sub">过去技术主要处理数据和流程，现在 AI 开始处理知识和内容。</p>
+  <div class="tags">
+    <span class="tag">报告</span><span class="tag">方案</span><span class="tag">代码</span><span class="tag">合同</span>
+    <span class="tag">会议纪要</span><span class="tag">客户沟通</span><span class="tag">培训材料</span><span class="tag">经营分析</span>
+  </div>
+  <div class="note" style="max-width:740px;margin-top:22px">管理含义：知识型岗位会率先被重塑。</div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <div class="eyebrow">不同三：能力泛化</div>
+  <h2>同一个模型，可以进入多个业务场景</h2>
+  <div class="cards g2" style="max-width:860px">
+    <div class="card">
+      <h3 style="margin-bottom:12px">同一个大模型可以：</h3>
+      <ul><li>写文案</li><li>总结会议</li><li>分析合同</li><li>生成代码</li></ul>
+    </div>
+    <div class="card hi">
+      <h3 style="margin-bottom:12px">也可以继续支持：</h3>
+      <ul><li>辅助销售</li><li>做培训问答</li><li>分析客户反馈</li><li>生成经营洞察</li></ul>
+    </div>
+  </div>
+  <div class="note">管理含义：AI 不再只是某个部门的工具，而可能成为全组织的通用能力底座。</div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <div class="eyebrow">可用金句</div>
+  <h2>从流程在线，到能力在线</h2>
+  <div class="statement">
+    <p class="big-q">过去的技术让企业"流程在线"；<br>今天的 AI 让企业<br><span class="green">知识在线、能力在线、判断在线</span>。</p>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <div class="eyebrow">高管词典</div>
+  <h2>高管必须理解的 AI 关键词</h2>
+  <div style="width:100%;max-width:1080px;margin-top:clamp(12px,1.6vh,24px)">
+  <table>
+    <thead><tr><th>关键词</th><th>高管版解释</th><th>企业意义</th></tr></thead>
+    <tbody>
+      <tr><td><strong>大模型</strong></td><td>基于海量数据训练出的通用智能模型</td><td>是很多 AI 应用的底座</td></tr>
+      <tr><td><strong>生成式 AI</strong></td><td>能生成文本、图片、音频、视频、代码的 AI</td><td>改变内容、知识和创意生产</td></tr>
+      <tr><td><strong>大语言模型</strong></td><td>主要处理自然语言的大模型</td><td>适合问答、写作、总结、分析</td></tr>
+      <tr><td><strong>多模态</strong></td><td>同时理解文字、图片、语音、视频等信息</td><td>让 AI 进入更多业务场景</td></tr>
+      <tr><td><strong>智能体 Agent</strong></td><td>能分解任务、调用工具、持续执行的 AI</td><td>从"回答问题"走向"完成任务"</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <div class="eyebrow">高管词典</div>
+  <h2>AI 关键词：从概念到管理含义</h2>
+  <div style="width:100%;max-width:1080px;margin-top:clamp(12px,1.6vh,24px)">
+  <table>
+    <thead><tr><th>关键词</th><th>高管版解释</th><th>企业意义</th></tr></thead>
+    <tbody>
+      <tr><td><strong>提示词 Prompt</strong></td><td>给 AI 的任务指令和上下文</td><td>决定 AI 输出质量的重要因素</td></tr>
+      <tr><td><strong>RAG</strong></td><td>让 AI 结合企业知识库回答问题</td><td>降低幻觉，提升企业专属能力</td></tr>
+      <tr><td><strong>微调</strong></td><td>用特定数据进一步训练模型</td><td>让模型更适合特定行业或任务</td></tr>
+      <tr><td><strong>算力</strong></td><td>支撑模型训练和运行的计算资源</td><td>影响成本、性能和部署方式</td></tr>
+      <tr><td><strong>私有化部署</strong></td><td>在企业自有环境中部署 AI 能力</td><td>适合安全要求高的企业</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <div class="eyebrow">管理含义</div>
+  <h2>高管不必懂技术细节，<br>但要懂背后的经营逻辑</h2>
+  <div class="cards g5">
+    <div class="card icon-box"><span class="icon">🧩</span><h3>模型</h3><p class="body" style="text-align:center;font-size:13px;margin-top:6px">决定能力底座</p></div>
+    <div class="card icon-box"><span class="icon">📚</span><h3>数据</h3><p class="body" style="text-align:center;font-size:13px;margin-top:6px">决定专属能力</p></div>
+    <div class="card icon-box"><span class="icon">🎯</span><h3>场景</h3><p class="body" style="text-align:center;font-size:13px;margin-top:6px">决定商业价值</p></div>
+    <div class="card icon-box"><span class="icon">⚡</span><h3>算力</h3><p class="body" style="text-align:center;font-size:13px;margin-top:6px">决定成本结构</p></div>
+    <div class="card icon-box"><span class="icon">🛡️</span><h3>治理</h3><p class="body" style="text-align:center;font-size:13px;margin-top:6px">决定规模化使用</p></div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <div class="eyebrow">三层模型</div>
+  <h2>用"工具—助手—基础设施"<br>重新理解 AI</h2>
+  <div style="width:100%;max-width:880px;margin-top:clamp(12px,1.8vh,28px)">
+  <table>
+    <thead><tr><th>层级</th><th>理解方式</th><th>企业关注点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>工具层</strong></td><td>AI 是提升个人效率的工具</td><td>员工会不会用</td></tr>
+      <tr><td><strong>助手层</strong></td><td>AI 是辅助岗位工作的助手</td><td>流程如何重构</td></tr>
+      <tr><td><strong style="color:#2997ff">基础设施层</strong></td><td>AI 是企业认知生产力底座</td><td>战略、组织、数据如何升级</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="max-width:840px">越往上，AI 越不只是"买工具"，而是进入组织能力建设。</div>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <div class="eyebrow">现场互动</div>
+  <h2>三个讨论问题</h2>
+  <div class="cards g3">
+    <div class="card"><div class="num">1</div><h3>我们如何看待 AI？</h3><p class="body">目前企业把 AI 看成工具、助手，还是基础设施？</p></div>
+    <div class="card"><div class="num">2</div><h3>哪些岗位会先变化？</h3><p class="body">哪些岗位、流程或知识任务最先受到 AI 影响？</p></div>
+    <div class="card"><div class="num">3</div><h3>真正缺的是什么？</h3><p class="body">我们最缺的是 AI 工具，还是 AI 场景、数据和组织机制？</p></div>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <div class="eyebrow">第一课结束语</div>
+  <h2>AI 的真正价值</h2>
+  <div class="statement">
+    <p class="big-q">不在于替代某一个动作，<br>而在于重新定义企业<br><span class="blue">生产知识、响应客户和辅助决策</span>的方式。</p>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <div class="eyebrow">关键收束</div>
+  <h2>高管判断 AI 的五句话</h2>
+  <div class="slist">
+    <div class="sent"><strong>1.</strong> AI 不是单点工具，而是新型认知生产力。</div>
+    <div class="sent"><strong>2.</strong> 大模型的价值，在于跨场景迁移和自然语言交互。</div>
+    <div class="sent"><strong>3.</strong> 企业 AI 成败，不只看模型，更看数据、场景和治理。</div>
+    <div class="sent"><strong>4.</strong> 知识型岗位会优先被增强、重构和重新分工。</div>
+    <div class="sent"><strong>5.</strong> 把 AI 当基础设施建设，才可能形成长期竞争力。</div>
+  </div>
+</section>
+
+</div>
+
+<div class="ctrl">
+  <button onclick="prev()">← 上一页</button>
+  <button onclick="next()">下一页 →</button>
+  <button onclick="toggleFS()">全屏 F</button>
+  <button onclick="window.print()">导出 PDF</button>
+</div>
+<div class="footer">
+  <div class="dots" id="dots"></div>
+  <div class="pgn" id="pgn">1 / 25</div>
+</div>
+<div class="prog"><div class="pbar" id="pbar"></div></div>
+
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const n=slides.length;
+let cur=0;
+const dotsEl=document.getElementById('dots');
+const pgnEl=document.getElementById('pgn');
+const pbarEl=document.getElementById('pbar');
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');d.className='dot';
+  d.onclick=()=>go(i);dotsEl.appendChild(d);
+});
+function go(i){
+  slides[cur].classList.remove('active');
+  cur=Math.max(0,Math.min(i,n-1));
+  slides[cur].classList.add('active');
+  update();
+}
+function next(){go(cur+1)}
+function prev(){go(cur-1)}
+function update(){
+  dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  pgnEl.textContent=`${cur+1} / ${n}`;
+  pbarEl.style.width=`${((cur+1)/n)*100}%`;
+}
+function toggleFS(){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+}
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  if(e.key.toLowerCase()==='f')toggleFS();
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(n-1);
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX});
+document.addEventListener('touchend',e=>{
+  const d=tx-e.changedTouches[0].screenX;
+  if(Math.abs(d)>46){d>0?next():prev()}
+});
+update();
+</script>
+</body>
+</html>
