@@ -367,6 +367,7 @@ PY
 3. `obsidian-md-to-revealjs` 依赖 `obsidian-md-to-html` 的 parser(改 parser 两边都受益),不要复制粘贴 parser 代码
 4. **不要直接 Write 一份手写 HTML**,即便用户只是"想要个 HTML"——先确认目的、再选 skill、再跑 skill
 5. 输出位置遵守 §0 写权限:落到 `00_Team/`、`3-资源 Resources/` 等"默认禁止"区,**必须先向用户确认**
+6. **以上两个 skill 已通过 vault `.claude/skills/` 团队共享**(2026-05-26 commit `d410b8f` 起,索引见 `.claude/skills/README.md`)。队友 git pull 后 Claude Code 自动按 skill name 加载,**无需各自装**。本节路径列 `~/.claude/skills/` 是 marx 个人习惯位置;触发只看 skill name,host 或 vault 路径均可命中。
 
 **触发关键词**:
 
