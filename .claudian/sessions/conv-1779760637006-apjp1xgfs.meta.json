@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779760637006-apjp1xgfs",
+  "providerId": "claude",
+  "title": "Audit OpenClaw and Hermes installation deployme...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779760637006,
+  "updatedAt": 1779761476202,
+  "lastResponseAt": 1779761467636,
+  "sessionId": "6162b086-edf2-4952-94c9-3d8fb7641697",
+  "providerState": {
+    "providerSessionId": "6162b086-edf2-4952-94c9-3d8fb7641697"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 7,
+    "cacheReadInputTokens": 115694,
+    "contextWindow": 1000000,
+    "contextTokens": 115707,
+    "percentage": 12,
+    "contextWindowIsAuthoritative": true
+  }
+}
