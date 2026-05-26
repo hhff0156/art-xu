@@ -295,6 +295,7 @@ PY
 未经我明确要求,**不得修改或删除**以下目录中的任何内容:
 - `.obsidian/` — Obsidian 配置、插件、主题、快捷键
 - `.claude/` — Claude Code 项目配置
+  - **例外**:`.claude/skills/` 是**团队共享 skill 资产**(2026-05-26 commit `d410b8f` 起)。允许 AI **读 + 触发使用**;但**写改动**(新增 skill / 改 SKILL.md / 删 skill)仍按本节"默认禁止"处理,走 §"治理类改动的执行边界" 的起草-review-Move 流程。索引见 `.claude/skills/README.md`。
 - `.claudian/` — Claudian 相关配置
 - 其他以 `.` 开头的隐藏目录
 
