@@ -1,0 +1,71 @@
+# Plan-A · Profile #3 · writer:IDB-[故事名]-[作家名] Schema Template
+# 版本：v1.0 · 2026-05-26
+# 对应：Plan-A §2.3
+# 生命周期：故事 + 作家组合级（同作家在两个故事里是两份独立 Profile）
+# 实例化时机：故事进入 [6] 写作执行阶段，作家组合确定后
+# 实例化命令示例：
+#   hermes profile create --id "writer:IDB-故事X-作家A" --memory-file ~/.hermes/scripts/plan-a-profile-writer-IDB.yaml.template
+#
+# 与 16STAGE 的对应关系：
+#   [6] 写作执行（写执文档输出）
+#   [7] 小说创作（prose 落地）
+#   [8] 软 gate 退回后的重写
+#   gate 2 退回后的重写
+
+profile_id: "writer:IDB-{{STORY_NAME}}-{{WRITER_PERSONA}}"  # 实例化时替换
+type: writer
+ip: IDB
+story: "{{STORY_NAME}}"
+writer_persona: "{{WRITER_PERSONA}}"  # 如 "张爱玲式" / "余华式"
+scope: story-writer-pair
+created: "YYYY-MM-DD"
+
+# ── 静态画像（实例化时确定）────────────────────────────
+baseline:
+  writing_method:
+    - 起点 = 鱼骨图结构稿（gate 1 已通过版）
+    - 严守 IDB 写执文档 §6 写作纪律
+    - 风格 anchor = writer_persona 对应的原著语言特征（从 canon 中提取范例）
+
+  upstream_anchors_locked:   # 写作过程中必须 anchor、不得漂移的上游
+    - canon 世界观（角色设定/世界规则/时代背景）
+    - 鱼骨图（gate 1 通过版的情节骨架）
+    - 写执文档（定稿版的作家组合 + 写作思路）
+
+  blind_spot_threshold: 2    # 同一弱项在 history 里出现 ≥2 次，标记为 recurring_blind_spot
+
+# ── 动态画像（随写作历史累积）──────────────────────────
+history:
+  drafts: []
+  # 格式：
+  # - version: "v1"
+  #   reason_for_revision: "..."   # 为什么重写（评论家退回/责编退回/自修）
+  #   triggered_by: "critic"       # 或 "editor" 或 "self"
+  #   date: "YYYY-MM-DD"
+
+  critic_feedback_received: []    # 引自 critic Profile history.reviews 的摘要
+  # 格式：
+  # - critic_version: "v1"
+  #   key_issues: ["..."]
+  #   date: "YYYY-MM-DD"
+
+  editor_feedback_received: []    # 引自 editor Profile history.scored_stories 的摘要
+  # 格式：
+  # - gate: 2
+  #   weak_dimensions: ["笔法 fidelity"]
+  #   verdict: "退回"
+  #   date: "YYYY-MM-DD"
+
+  recurring_blind_spots: []       # Hermes 学习循环识别的反复弱项（客观记录，不打分）
+  # 格式：
+  # - issue: "台词直白，过于解释情绪"
+  #   occurrence_count: 2
+  #   first_seen: "YYYY-MM-DD"
+  #   last_seen: "YYYY-MM-DD"
+
+# ── 行为规则────────────────────────────────────────────
+rules:
+  - "writer Profile 只记客观事件，不替 marx 做'该不该改'的判断"
+  - "recurring_blind_spots 只增不改（历史可查）"
+  - "各 draft 版本只记理由和触发方，不记内容（内容在 vault 里）"
+  - "Hermes 不可自动写任何 IDB 故事产物文件——写盘走 Claudian"

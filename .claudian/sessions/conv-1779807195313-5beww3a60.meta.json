@@ -4,6 +4,20 @@
   "title": "构思IDB永远喝不完水杯的故事创意",
   "titleGenerationStatus": "success",
   "createdAt": 1779807195313,
-  "updatedAt": 1779807201782,
-  "sessionId": null
+  "updatedAt": 1779809128219,
+  "lastResponseAt": 1779809128219,
+  "sessionId": "eca3de00-7fcc-4d43-9bcb-a486d6381db4",
+  "providerState": {
+    "providerSessionId": "eca3de00-7fcc-4d43-9bcb-a486d6381db4"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1951,
+    "cacheReadInputTokens": 164372,
+    "contextWindow": 200000,
+    "contextTokens": 166324,
+    "percentage": 83,
+    "contextWindowIsAuthoritative": true
+  }
 }

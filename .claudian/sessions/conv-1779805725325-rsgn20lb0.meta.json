@@ -4,8 +4,8 @@
   "title": "将Obsidian工作流封装为可分发产品方案",
   "titleGenerationStatus": "success",
   "createdAt": 1779805725325,
-  "updatedAt": 1779807154943,
-  "lastResponseAt": 1779807154943,
+  "updatedAt": 1779808103338,
+  "lastResponseAt": 1779807784546,
   "sessionId": "2867c0fd-1326-401f-a751-7e6d8c3312a7",
   "providerState": {
     "providerSessionId": "2867c0fd-1326-401f-a751-7e6d8c3312a7",
@@ -294,12 +294,13 @@
     }
   },
   "usage": {
-    "model": "opus",
+    "model": "sonnet",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 660,
-    "cacheReadInputTokens": 64085,
+    "cacheCreationInputTokens": 3753,
+    "cacheReadInputTokens": 83672,
     "contextWindow": 200000,
-    "contextTokens": 64746,
-    "percentage": 32
+    "contextTokens": 87426,
+    "percentage": 44,
+    "contextWindowIsAuthoritative": true
   }
 }

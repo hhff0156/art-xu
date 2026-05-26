@@ -1,0 +1,97 @@
+# Plan-A · Profile #1 · editor:IDB Schema Template
+# 版本：v1.0 · 2026-05-26
+# 对应：Plan-A §2.1
+# 生命周期：IP 级，跨所有 IDB 故事复用同一份
+# 实例化时机：IDB 第一个故事开跑时
+# 实例化命令（参考）：hermes profile create --id "editor:IDB" --memory-file ~/.hermes/scripts/plan-a-profile-editor-IDB.yaml.template
+#
+# 与 16STAGE 的对应关系：
+#   gate 2 ([9] 小说定稿评分 · 5DIM-小说版)
+#   gate 3 ([14] 剧本定稿评分 · 5DIM-剧本版)
+
+profile_id: "editor:IDB"
+type: editor
+ip: IDB
+scope: ip-level
+created: "YYYY-MM-DD"  # 实例化时填写
+
+# ── 静态画像（不变，跨所有 IDB 故事）──────────────────────
+baseline:
+  taste_anchor:
+    - 留白 = 具体之物的不解释
+    - 沈式人性颗粒度（人物动机细腻、不扁平）
+    - 石黑式延迟显形（关键情感延迟揭示）
+    - 反"她说出来"式直白台词（情感通过行动/物件传递）
+    - 偏好长镜头叙事节奏，慎用蒙太奇跳切
+
+  evaluation_method: 5DIM
+
+  scoring_dimensions_novel:  # gate 2 · 5DIM-小说版
+    - name: 上游 consistency
+      description: 小说与鱼骨图/写执/结构稿的内容一致性
+      weight: 1.0
+    - name: 笔法 fidelity
+      description: 写作手法与写执文档中指定作家风格的一致性
+      weight: 1.0
+    - name: 节奏与张力
+      description: 段落节奏、情绪曲线、留白密度
+      weight: 1.0
+    - name: 角色刻画
+      description: 角色行为动机的颗粒度与内在一致性
+      weight: 1.0
+    - name: IDB 调性 + 合规
+      description: 符合 IDB 审美基调 + 无合规风险内容
+      weight: 1.0
+
+  scoring_dimensions_script:  # gate 3 · 5DIM-剧本版
+    - name: 上游 consistency（含剧本 vs 小说）
+      description: 剧本与小说/视觉风格/角色关系图/故事线的一致性
+      weight: 1.0
+    - name: 编剧化 fidelity
+      description: 场景行动、舞台指示的专业程度与小说转化质量
+      weight: 1.0
+    - name: 场次节奏
+      description: 场次长度分布、情绪曲线、转场逻辑
+      weight: 1.0
+    - name: 台词动作刻画
+      description: 台词的"不直说"密度 + 动作细节的画面感
+      weight: 1.0
+    - name: IDB 调性 + 合规
+      description: 符合 IDB 审美基调 + 无合规风险内容
+      weight: 1.0
+
+  threshold:
+    composite_min: 8        # 综合分合格线（满分 10）
+    per_dimension_min: 7    # 单维度最低线
+    auto_fail_threshold: 5  # 单维度低于此分自动退回，不看综合
+
+# ── 动态画像（随评分历史累积）─────────────────────────────
+history:
+  scored_stories: []
+  # 格式：
+  # - story: "故事名"
+  #   gate: 2  # 或 3
+  #   version: "v1"  # 第几稿
+  #   scores:
+  #     上游 consistency: X
+  #     笔法 fidelity: X
+  #     节奏与张力: X
+  #     角色刻画: X
+  #     IDB 调性 + 合规: X
+  #   composite: X.X
+  #   verdict: "通过"  # 或 "退回"
+  #   verdict_by: "marx"  # 必须是 marx，不是 Hermes
+  #   date: "YYYY-MM-DD"
+  #   notes: "..."
+
+  recurring_strengths: []     # 跨故事反复出现的优点
+  recurring_weaknesses: []    # 跨故事反复出现的弱项（Hermes 学习循环识别）
+  threshold_calibration_notes: []  # 5DIM 阈值是否需要 IP 级微调的长期观察
+
+# ── 行为规则（硬性，不可在会话中覆盖）────────────────────
+rules:
+  - "Claude 自我触发 gate 签字 = 违法（参 SOUL §2.7）"
+  - "评分必须按 5DIM 五维度独立打，严禁综合分倒推维度分"
+  - "brief 上游清单（gate 2 = 6 份 / gate 3 = 12 份）未读完不得开评"
+  - "评分通过后写入 vault 的动作走 Claudian，不是 Hermes"
+  - "history 字段只记客观事件（有没有跑、是否通过），不记主观判断"
