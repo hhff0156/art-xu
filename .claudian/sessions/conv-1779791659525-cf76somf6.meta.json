@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779791659525-cf76somf6",
+  "providerId": "claude",
+  "title": "查询 vault 中 skills 数量",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779791659525,
+  "updatedAt": 1779792190037,
+  "lastResponseAt": 1779792190037,
+  "sessionId": "c76d6170-52c7-4586-8543-1d0e033051a5",
+  "providerState": {
+    "providerSessionId": "c76d6170-52c7-4586-8543-1d0e033051a5"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 581,
+    "cacheReadInputTokens": 61280,
+    "contextWindow": 1000000,
+    "contextTokens": 61862,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

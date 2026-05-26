@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779792010198-k6bg7dj99",
+  "providerId": "claude",
+  "title": "Add GitHub collaborator seats for company-brain",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779792010198,
+  "updatedAt": 1779792039801,
+  "lastResponseAt": 1779792039801,
+  "sessionId": "aff3e5c0-951f-4020-8e54-ff6b084a0c7c",
+  "providerState": {
+    "providerSessionId": "aff3e5c0-951f-4020-8e54-ff6b084a0c7c"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 20301,
+    "cacheReadInputTokens": 18107,
+    "contextWindow": 1000000,
+    "contextTokens": 38414,
+    "percentage": 4,
+    "contextWindowIsAuthoritative": true
+  }
+}
