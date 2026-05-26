@@ -4,8 +4,8 @@
   "title": "查询文件下载进度状态",
   "titleGenerationStatus": "success",
   "createdAt": 1779728630588,
-  "updatedAt": 1779731743728,
-  "lastResponseAt": 1779731743728,
+  "updatedAt": 1779754564181,
+  "lastResponseAt": 1779754564181,
   "sessionId": "ac86c7ce-019f-47e3-92a4-b5b8ff5250e5",
   "providerState": {
     "providerSessionId": "ac86c7ce-019f-47e3-92a4-b5b8ff5250e5"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 494,
-    "cacheReadInputTokens": 203838,
+    "cacheCreationInputTokens": 356,
+    "cacheReadInputTokens": 224510,
     "contextWindow": 1000000,
-    "contextTokens": 204333,
-    "percentage": 20,
+    "contextTokens": 224867,
+    "percentage": 22,
     "contextWindowIsAuthoritative": true
   }
 }

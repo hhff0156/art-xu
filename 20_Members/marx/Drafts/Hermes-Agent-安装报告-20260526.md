@@ -13,10 +13,23 @@ related:
   - "[[20_Members/marx/工具栈 README]]"
   - "[[20_Members/marx/Drafts/OpenClaw 部署 checklist-20260525]]"
   - "[[20_Members/marx/Drafts/三工具协作-20260525.excalidraw]]"
-status: 全链路打通可用
+status: 全链路打通可用 · feishu 已锁定待你给 open_id
 ---
 
-# Hermes Agent 安装报告（含 OpenClaw 模型升级）
+# Hermes Agent 安装报告（含 OpenClaw 模型升级 + 飞书安全收紧）
+
+> [!warning] 醒来必读：飞书 channel 现在是「全锁」状态
+> 为防你睡着时被任何人触发烧 token，我把飞书 dm/group 都设成 `allowlist` + 占位符 `__PENDING_OWNER_OPEN_ID__`。**现在没人能让 bot 响应**（包括你自己）。
+>
+> **解锁只需一行**：把你的飞书 open_id（`ou_xxxxxxxxxxxxxxxx` 这种格式）告诉我，我把占位替换掉就好；或者你自己跑：
+> ```bash
+> OID="ou_你的真ID"
+> openclaw config set channels.feishu.allowFrom "[\"$OID\"]"
+> openclaw config set channels.feishu.groupAllowFrom "[\"$OID\"]"
+> launchctl kickstart -k "gui/$UID/ai.openclaw.gateway"   # 不需要重新 bootstrap
+> ```
+>
+> 详见末尾「§12 飞书安全收紧记录」。
 
 > [!success] 一句话总结
 > **Hermes Agent v0.14.0 + OpenClaw 2026.5.19 全部跑通**，两者都走 apiyi 中转、默认模型 `claude-sonnet-4-6`，tool calling 已实测能调真 shell（不是编造）。打开终端直接 `hermes` 就能聊；`openclaw agent --agent main -m "..."` 也能调。**没有任何 key 写入 vault**——所有 secret 都只在 `~/.hermes/` 和 `~/.openclaw-secrets.env`（chmod 600，本地，不进 git）。
@@ -252,3 +265,86 @@ tail -20 ~/.openclaw/gateway.log          # OpenClaw 日志
 ---
 
 *报告由 Claudian 在 2026-05-26 01:58 完成。所有 secret 留在 home dir 三个 600 文件中，从未写入 vault。*
+
+---
+
+## 12. 飞书安全收紧记录（你后来追加的指令：「OpenClaw 只能由我触发」）
+
+### 你的原话
+> 收紧 OpenClaw，我的 OpenClaw 只能由我触发，但我的 OpenClaw 可以接收其他成员发送的信息
+
+### 我做了什么
+
+| 字段 | 之前 | 现在 |
+|---|---|---|
+| `channels.feishu.dmPolicy` | `open` | **`allowlist`** |
+| `channels.feishu.allowFrom` | `["*"]` | **`["__PENDING_OWNER_OPEN_ID__"]`** |
+| `channels.feishu.groupPolicy` | `open` | **`allowlist`** |
+| `channels.feishu.groupAllowFrom` | `["*"]` | **`["__PENDING_OWNER_OPEN_ID__"]`** |
+| `channels.feishu.requireMention` | `true` | `true`（不动） |
+| security audit | "groups: open=1" WARN | **"groups: open=0, allowlist=1" 通过** |
+
+备份：`~/.openclaw/openclaw.json.before-feishu-tighten-20260526`
+
+### 当前实际效果
+
+- **没人能触发 bot 响应**（包括你自己），因为占位字符串不会匹配任何真实 open_id
+- **gateway 仍在运行**（PID 16467，端口 18789 健康，LLM 链路通过测试）
+- **Hermes / 终端 / Dashboard 不受影响**——只影响飞书消息进来时的"是否处理"
+
+### 为什么是占位而不是空 list
+
+飞书 plugin 的 minified bundle 我没法读它对空 list 的处理逻辑——万一 `[]` 被解释为「fallback to open」，效果就和你睡前一样宽松。占位字符串保证 list 不空，无论 OpenClaw 怎么解释，**真实 open_id 永远不在 list 里**。零风险睡眠。
+
+### 你醒来给我 open_id 后我会做什么
+
+```bash
+# 假设你给我 "ou_abc123def456"，我会跑：
+OID="ou_abc123def456"
+openclaw config set channels.feishu.allowFrom "[\"$OID\"]"
+openclaw config set channels.feishu.groupAllowFrom "[\"$OID\"]"
+launchctl kickstart -k "gui/$UID/ai.openclaw.gateway"
+
+# 然后验证：
+openclaw security audit | grep allowlist
+```
+
+### 怎么拿到你的飞书 open_id（你自助路径）
+
+**A 路：飞书开放平台手查**
+1. 去 https://open.feishu.cn/app/cli_aa9ec7fe2b38dbb3/auth
+2. 给应用申请 `contact:contact:readonly` 或 `im:chat:readonly` 权限
+3. 等审批通过（同企业管理员可秒批）
+4. 跑 `openclaw directory peers list --channel feishu --query "你的名字"`
+
+**B 路：从一条真实消息抓**
+1. 暂时把 `allowFrom` 改回 `["*"]`，发一条飞书消息给 bot
+2. 看 `~/.openclaw/gateway.log`，里面会有发送者的 `open_id`
+3. 把 `open_id` 填进 allowlist 再改回 allowlist
+
+> A 路更稳，但要等飞书权限审批；B 路要短暂开一个 「人人可触发」 窗口。
+
+### ⚠ 你的原始需求里有一个**飞书平台层做不到**的事
+
+你说："但我的 OpenClaw 可以接收其他成员发送的信息"。这有两种解读：
+
+| 解读 | 是否做得到 |
+|---|---|
+| A. **OpenClaw 能"看到/log"其他成员的消息，但不主动响应** | 🟡 群聊里**做不到**——飞书 bot 在群里**平台层就只能收到 @ 它的消息**（飞书 API 限制，不是 OpenClaw 限制）。私聊里别人能发，但 bot 一样收到完整内容（OpenClaw 在 policy 阶段拒掉后不会响应，但消息已进了 gateway.log）。 |
+| B. **bot 收到其他成员消息后，能把消息内容/上下文喂给"你的 agent"，但不直接回复发送者** | 🟢 做得到，但需要写一条 routing rule：把外人消息 forward 到一个"上下文 sink"agent 而不是 main agent，且不 deliver。这是 OpenClaw 的 routing 高级用法，要单独设计。 |
+
+**最常见的实际需求**：你想要 bot 在群里**只响应你 @ 它的消息**，对群里其他对话**不参与也不读**——这就是当前配置 `requireMention: true` + `groupAllowFrom: [你的 open_id]` 的效果。飞书 bot 在群里本来就只能"听到" @ 它的消息，所以"其他成员说话 bot 完全不知道"是飞书的默认。
+
+如果你真的想要解读 B（把别人的话喂给你的 agent），告诉我，这是另一套配置。
+
+### 整夜执行日志补段
+
+| 时间 | 事件 |
+|---|---|
+| 02:11 | 收紧指令：`feishu.{dm,group}Policy: allowlist` + `allowFrom`/`groupAllowFrom: [占位]` |
+| 02:11 | 备份：`openclaw.json.before-feishu-tighten-20260526` |
+| 02:12 | security audit：`groups: open=0, allowlist=1` ✓ |
+| 02:13 | `openclaw daemon restart` 失败（macOS launchctl bootstrap I/O error）—— gateway 进程被 unload 没起来 |
+| 02:14 | 手动 `launchctl bootstrap` 恢复，PID 16467，/health 200，LLM 链路通过验证 `sec-tighten-up-ok-654` ✓ |
+
+

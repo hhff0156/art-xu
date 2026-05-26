@@ -4,8 +4,8 @@
   "title": "Analyze vibe coding drift and prevention strate...",
   "titleGenerationStatus": "success",
   "createdAt": 1779730521800,
-  "updatedAt": 1779731371194,
-  "lastResponseAt": 1779731371194,
+  "updatedAt": 1779756059989,
+  "lastResponseAt": 1779756059989,
   "sessionId": "1382caa6-a400-4a44-838f-e5be87502611",
   "providerState": {
     "providerSessionId": "1382caa6-a400-4a44-838f-e5be87502611"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 687,
-    "cacheReadInputTokens": 58330,
+    "cacheCreationInputTokens": 2588,
+    "cacheReadInputTokens": 165098,
     "contextWindow": 1000000,
-    "contextTokens": 59018,
-    "percentage": 6,
+    "contextTokens": 167687,
+    "percentage": 17,
     "contextWindowIsAuthoritative": true
   }
 }
