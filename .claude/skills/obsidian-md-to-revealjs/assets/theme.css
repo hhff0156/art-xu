@@ -1,0 +1,473 @@
+/* ============================================================
+ * obsidian-md-to-revealjs · 中文演示稿主题
+ *
+ * 参考: PARA 结构解读-reveal.html 的精装样式 (米色调 + 4 色 accent +
+ *      衬线标题 + 无衬线正文)
+ *
+ * 命名空间: 全部样式都在 .reveal 选择器下,不会影响其它非 reveal 页面。
+ * 可直接复制 :root 变量并改色,得到自己的主题。
+ * ========================================================== */
+
+:root {
+  /* Neutral palette */
+  --bg: #FAF7F2;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #8A8A8A;
+  --line: #D8D2C6;
+  --line-soft: #E8E3D8;
+  --paper: #FFFFFF;
+
+  /* 4-color accent palette (semantic-neutral, 仅作"调色板序号 1-4")
+   * 1 红 / 2 绿 / 3 金 / 4 灰 — 区分度高,中文演示友好。 */
+  --c-1: #C73E1D; --c-1-bg: #FBE8E2;
+  --c-2: #1B5E5E; --c-2-bg: #DCEBE8;
+  --c-3: #B8860B; --c-3-bg: #F8EDD0;
+  --c-4: #5A5A5A; --c-4-bg: #E5E2DC;
+
+  /* Aliases (与参考 PARA 风格一致,方便迁移已有调色) */
+  --c-project:  var(--c-1); --c-project-bg:  var(--c-1-bg);
+  --c-area:     var(--c-2); --c-area-bg:     var(--c-2-bg);
+  --c-resource: var(--c-3); --c-resource-bg: var(--c-3-bg);
+  --c-archive:  var(--c-4); --c-archive-bg:  var(--c-4-bg);
+}
+
+/* ===== Reveal viewport background ===== */
+
+body.reveal-viewport,
+.reveal-viewport {
+  background: var(--bg) !important;
+}
+
+/* ===== Reveal base ===== */
+
+.reveal {
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0 0 18px 0;
+  border: none;
+}
+.reveal h1 { font-size: 60px; font-weight: 700; }
+.reveal h1 .accent { color: var(--c-1); font-style: italic; }
+.reveal h2 { font-size: 42px; font-weight: 700; }
+.reveal h3 { font-size: 26px; font-weight: 700; color: var(--ink); }
+.reveal h4 { font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+
+.reveal p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.reveal ul, .reveal ol {
+  font-size: 19px;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  margin: 0 0 12px 0;
+  display: block;
+}
+.reveal li { margin: 4px 0; }
+.reveal li.task { list-style: none; margin-left: -1.4em; }
+.reveal li.task input { margin-right: 6px; transform: translateY(1px); }
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); font-style: italic; }
+
+.reveal a {
+  color: var(--c-2);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--c-2);
+}
+.reveal a:hover { color: var(--c-1); border-bottom-color: var(--c-1); }
+
+/* ===== Decorative bits ===== */
+
+.reveal .eyebrow {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reveal .section-chip {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reveal .page-badge {
+  position: absolute;
+  top: 24px;
+  right: 50px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.reveal .divider {
+  width: 80px;
+  height: 3px;
+  background: var(--c-1);
+  margin: 18px 0;
+}
+
+.reveal .subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 920px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.reveal .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+}
+
+/* ===== Slide layouts ===== */
+
+.reveal section.deck-cover,
+.reveal section.source-cover,
+.reveal section.summary-slide,
+.reveal section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal section.deck-cover h1 { font-size: 64px; }
+
+.reveal section.source-cover .src-path {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+.reveal section.center-slide { align-items: center; text-align: center; }
+.reveal section.center-slide .subtitle { max-width: 900px; text-align: center; }
+
+/* ===== Tables ===== */
+
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  margin: 10px 0;
+  box-shadow: none;
+}
+
+.reveal table.md-table th,
+.reveal table th {
+  background: #F4F0E8;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.reveal table.md-table td,
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--ink);
+  border-left: none;
+  border-right: none;
+}
+
+.reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Code blocks ===== */
+
+.reveal code {
+  font-family: "SF Mono", Consolas, monospace;
+  background: #F4F0E8;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.reveal pre {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow: auto;
+  max-height: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reveal pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* ===== Blockquote ===== */
+
+.reveal blockquote {
+  margin: 12px 0;
+  padding: 10px 18px;
+  background: #F4F0E8;
+  border-left: 3px solid var(--ink-mute);
+  color: var(--ink-soft);
+  font-style: normal;
+  width: auto;
+  box-shadow: none;
+  font-size: 18px;
+}
+.reveal blockquote p:first-child { margin-top: 0; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout (Obsidian > [!type] title) ===== */
+
+.reveal .callout {
+  margin: 14px 0;
+  border-left: 4px solid var(--c-4);
+  background: var(--c-4-bg);
+  padding: 14px 20px;
+  border-radius: 0 4px 4px 0;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.reveal .callout-icon::before { content: "📌"; }
+.reveal .callout-body > p:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+.reveal .callout-body p,
+.reveal .callout-body li { font-size: 17px; line-height: 1.6; }
+
+.reveal .callout-note,
+.reveal .callout-info,
+.reveal .callout-tip,
+.reveal .callout-hint,
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary,
+.reveal .callout-todo        { background: var(--c-2-bg); border-color: var(--c-2); }
+.reveal .callout-warning,
+.reveal .callout-caution     { background: var(--c-3-bg); border-color: var(--c-3); }
+.reveal .callout-important,
+.reveal .callout-danger      { background: var(--c-1-bg); border-color: var(--c-1); }
+.reveal .callout-quote,
+.reveal .callout-cite {
+  background: var(--paper);
+  border-color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.reveal .callout-note     .callout-icon::before,
+.reveal .callout-info     .callout-icon::before { content: "ℹ️"; }
+.reveal .callout-tip      .callout-icon::before,
+.reveal .callout-hint     .callout-icon::before { content: "💡"; }
+.reveal .callout-warning  .callout-icon::before,
+.reveal .callout-caution  .callout-icon::before { content: "⚠️"; }
+.reveal .callout-important .callout-icon::before,
+.reveal .callout-danger    .callout-icon::before { content: "❗"; }
+.reveal .callout-quote    .callout-icon::before,
+.reveal .callout-cite     .callout-icon::before { content: "❝"; }
+.reveal .callout-example  .callout-icon::before { content: "📘"; }
+.reveal .callout-abstract .callout-icon::before,
+.reveal .callout-summary  .callout-icon::before { content: "📄"; }
+.reveal .callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Wikilink chip ===== */
+
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--c-2-bg);
+  color: var(--c-2);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.reveal .wl:hover { border-color: var(--c-2); }
+.reveal .wl.wl-broken {
+  background: var(--c-1-bg);
+  color: var(--c-1);
+  cursor: help;
+  border-style: dashed;
+}
+
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--c-3-bg);
+  color: var(--c-3);
+  font-size: 0.92em;
+}
+
+/* ===== Frontmatter (compact on source-cover) ===== */
+
+.reveal details.frontmatter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter summary {
+  cursor: pointer;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter table.fm-table {
+  margin: 8px 0 0;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+.reveal details.frontmatter table.fm-table th,
+.reveal details.frontmatter table.fm-table td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 8px;
+}
+.reveal details.frontmatter table.fm-table th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  width: 130px;
+}
+
+/* ===== Tag chip ===== */
+
+.reveal .tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 2px 2px 2px 0;
+  border-radius: 10px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ===== Reveal controls / progress / slide number ===== */
+
+.reveal .progress {
+  color: var(--c-1);
+  height: 3px;
+}
+.reveal .controls { color: var(--ink-mute); }
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink-mute);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ===== Scrollable slide (for long content) ===== */
+
+.reveal section[data-state="scrollable"],
+.reveal section.scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section[data-state="scrollable"]::-webkit-scrollbar,
+.reveal section.scrollable::-webkit-scrollbar { width: 6px; }
+.reveal section[data-state="scrollable"]::-webkit-scrollbar-thumb,
+.reveal section.scrollable::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 3px;
+}
+
+/* ===== Hr ===== */
+
+.reveal hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* ===== Mermaid ===== */
+
+.reveal pre.mermaid {
+  background: var(--paper);
+  text-align: center;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  padding: 16px;
+  white-space: normal;
+  overflow: visible;
+  max-height: none;
+}
+.reveal pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== Print to PDF ===== */
+@media print {
+  .reveal section { padding: 36px 48px; }
+  .reveal pre, .reveal table, .reveal .callout { break-inside: avoid; }
+}
