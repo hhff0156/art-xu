@@ -3,12 +3,12 @@ type: skill
 skill: mercury-design
 version: 1.0
 status: 已上线
-location: ~/.claude/skills/mercury-design
+location: .claude/skills/mercury-design
 owner: an
 source: 桌面·待装
 cross-tool: true
 updated: 2026-05-26
-next: "已安装(DNS_fast 专用);查 4 小节"
+next: "已通过 PR #26 装入团队(DNS_fast 专用)"
 tags: [skill-registry]
 ---
 
@@ -24,3 +24,4 @@ tags: [skill-registry]
 ## 版本日志
 
 - **v1.0** (2026-05-26) 登记入册
+- **v1.0** (2026-05-26) 通过 PR #26 进入 `.claude/skills/`(admin merge,未走 review)

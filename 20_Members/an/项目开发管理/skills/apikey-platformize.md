@@ -2,13 +2,13 @@
 type: skill
 skill: apikey-platformize
 version: 0.1
-status: 开发中
-location: ~/Desktop/skills/apikey-platformize/SKILL.md
+status: 已上线
+location: .claude/skills/apikey-platformize
 owner: an
 source: 实战手册
 cross-tool: ?
 updated: 2026-05-26
-next: "已加 frontmatter;补 4 小节后可安装"
+next: "通过 PR #26 admin merge 装入团队;marx §3 合规清洗未走,后续补"
 tags: [skill-registry]
 ---
 
@@ -24,3 +24,4 @@ tags: [skill-registry]
 ## 版本日志
 
 - **v0.1** (2026-05-26) 登记入册
+- **v0.1** (2026-05-26) 通过 PR #26 进入 `.claude/skills/`(admin merge,未走 review)

@@ -8,6 +8,8 @@
 
 ## 当前清单
 
+### marx 批次（首次共享 2026-05-26）
+
 | Skill | 来源 | License | 触发词 | 大小 |
 |---|---|---|---|---|
 | `mermaid-visualizer` | marx 自写 | MIT | "画图" / "流程图" / "mermaid" / "可视化" | 24K |
@@ -18,6 +20,25 @@
 | `tutor` | marx 自写 | MIT | "quiz me" / "test me" / "let's study" / "/tutor" | 12K |
 | `tutor-setup` | marx 自写 | MIT | StudyVault 初始化（自动检测 CWD） | 40K |
 | `pm-gantt-chart` | 原已存在 | （见目录内 LICENSE 如有） | "横道图" / "甘特图" / "项目排期" / "拍摄日历" | — |
+
+### an 批次（PR #26 合入 2026-05-26，admin merge，未走 review）
+
+> ⚠️ 这一批是 admin force-merge 进来的，未走标准 review。`tencent-cvm-deploy` 在 an 自己台账里仍标 "开发中"。3 个含可执行脚本的（claudian-bridge / claudian-media-mcp-setup / feishu-cc-bridge-deploy）需要团队成员**首次触发前阅读 SKILL.md** 确认运行环境。所有 skill 均**未带 LICENSE 文件**，按 vault 默认归属（owner: an）。
+
+| Skill | 来源 | License | 触发词 | 大小 | 含脚本 |
+|---|---|---|---|---|---|
+| `alipay-web-payment` | an 自写 | （未声明） | "接支付宝" / "电脑网站支付" / "alipay 集成" | 24K | — |
+| `api-documenter` | an 自写 | （未声明） | "生成 API 文档" / "openapi" / "swagger" / "接口文档" | 12K | — |
+| `apikey-platformize` | an 自写 | （未声明） | "API Key 平台化" / "sk 密钥体系" / "B2B API" | 24K | — |
+| `claudian-bridge` | an 自写 | （未声明） | "把这段发给 Claudian" / "relay to Claudian"（macOS only） | 32K | ✅ Python 509 行 |
+| `claudian-media-mcp-setup` | an 自写 | （未声明） | "vault-media" / "生图" / "生视频" / "Seedance" / "apiyi" | 24K | ✅ Python 170 行 + `env.example` |
+| `dependency-auditor` | an 自写 | （未声明） | "查依赖漏洞" / "audit dependencies" / "npm audit" | 12K | — |
+| `feishu-cc-bridge-deploy` | an 自写 | （未声明） | "部署 feishu-claude-code-bridge" / "lark-channel-bridge"（macOS only） | 20K | ✅ shell 94 行 |
+| `frontend-design` | an 引入 | LICENSE.txt（见 SKILL.md） | "build web components" / "styling UI" / "网页/页面设计" | 8K | — |
+| `git-commit-helper` | an 自写 | （未声明） | "写 commit message" / "conventional commit" / "规范化提交" | 12K | — |
+| `mercury-design` | an 自写 | （未声明） | "Mercury 风格" / "银行控制台风格" / "warm minimal" | 16K | — |
+| `readme-updater` | an 自写 | （未声明） | "更新 README" / "sync docs" / "README 过期了" | 12K | — |
+| `tencent-cvm-deploy` | an 自写 | （未声明） | "部署到腾讯云" / "CVM 上线" / "VPS 部署" | 40K | — |
 
 ---
 
@@ -97,3 +118,4 @@ Claude Code 加载本目录所有 `<skill-name>/SKILL.md`，把 description 喂�
 | 日期 | 改动 | 操作人 |
 |---|---|---|
 | 2026-05-26 | 首次共享：7 个 marx 自写 MIT skill + 原已存在的 pm-gantt-chart | marx |
+| 2026-05-26 | 合入 an PR #26：12 个 an 批次 skill（admin force-merge，绕过 review；3 个含可执行脚本；均未带 LICENSE） | marx |
