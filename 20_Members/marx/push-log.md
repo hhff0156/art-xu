@@ -85,3 +85,71 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-27 01:31:15 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `ad402ae` vault backup: 2026-05-27 00:59:34 — marx
+- `2d32283` vault backup: 2026-05-27 00:29:32 — marx
+- `e132498` vault backup: 2026-05-26 23:59:32 — marx
+- `4c0cbe4` vault backup: 2026-05-26 23:29:31 — marx
+- `f910abc` vault backup: 2026-05-26 22:59:31 — marx
+
+**Changes:**
+
+```
+ .../conv-1779802845359-8l3idn9vb.meta.json         |  16 +-
+ .../conv-1779805725325-rsgn20lb0.meta.json         | 301 +++++++++++++++-
+ .../conv-1779807195313-5beww3a60.meta.json         |  23 ++
+ .../conv-1779807556358-ila1pih5u.meta.json         |  23 ++
+ .../conv-1779807747680-sgres8v2z.meta.json         | 193 +++++++++++
+ .../conv-1779810392101-7601bgzu8.meta.json         | 240 +++++++++++++
+ .../conv-1779810497716-oyjyhpyyy.meta.json         | 258 ++++++++++++++
+ 1-项目 Projects/IDB/水杯/水杯写作执行文档.md       | 382 +++++++++++++++++++++
+ 1-项目 Projects/IDB/水杯/水杯小说.md               | 365 ++++++++++++++++++++
+ 1-项目 Projects/IDB/水杯/水杯小说责编.md           | 276 +++++++++++++++
+ 1-项目 Projects/IDB/水杯/水杯树状图.md             | 120 +++++++
+ 1-项目 Projects/IDB/水杯/水杯鱼骨图.md             | 285 +++++++++++++++
+ .../IDB-IP/canon/IDB-工具+思维结构+方法论.md       |   1 +
+ .../marx/Drafts/mnemosyne-产品化讨论-20260526.md   | 186 ++++++++++
+ .../Drafts/plan-a-eval-cron-命令草稿-20260526.md   | 236 +++++++++++++
+ .../idb-g1a-three-branch-stacked-20260527.png      | Bin 0 -> 305454 bytes
+ .../idb-g1b-three-branch-horizontal-20260527.png   | Bin 0 -> 745889 bytes
+ .../idb-g1c-three-branch-compact-20260527.png      | Bin 0 -> 727480 bytes
+ .../idb-g2a-bisected-stacked-20260527.png          | Bin 0 -> 744040 bytes
+ .../idb-g2b-bisected-horizontal-20260527.png       | Bin 0 -> 738519 bytes
+ .../idb-g2c-bisected-fulldoc-20260527.png          | Bin 0 -> 400915 bytes
+ .../marx/attachments/idb-logo-balance-20260526.png | Bin 0 -> 885725 bytes
+ .../attachments/idb-logo-silhouette-20260526.png   | Bin 0 -> 834278 bytes
+ .../marx/attachments/idb-logo-stamp-20260526.png   | Bin 0 -> 998121 bytes
+ .../attachments/idb-logo-v2-fracture-20260527.png  | Bin 0 -> 722005 bytes
+ .../attachments/idb-logo-v2-symbol-20260527.png    | Bin 0 -> 733285 bytes
+ .../idb-logo-v2-typography-20260527.png            | Bin 0 -> 724276 bytes
+ .../mnemosyne-a1-binary-star-badge-20260527.png    | Bin 0 -> 1087772 bytes
+ .../mnemosyne-a2-laplace-orrery-20260527.png       | Bin 0 -> 1268477 bytes
+ .../mnemosyne-a3-fleet-launch-banner-20260527.png  | Bin 0 -> 1000737 bytes
+ ...nemosyne-b1-iron-church-gear-cross-20260527.png | Bin 0 -> 880421 bytes
+ .../mnemosyne-b2-chu-psychic-rune-20260527.png     | Bin 0 -> 1182261 bytes
+ .../mnemosyne-b3-void-walker-anchor-20260527.png   | Bin 0 -> 1020918 bytes
+ ...nemosyne-c1-interstellar-astrolabe-20260527.png | Bin 0 -> 972578 bytes
+ .../mnemosyne-c2-entropy-serpent-duel-20260527.png | Bin 0 -> 729768 bytes
+ ...nemosyne-c3-chronicle-archive-seal-20260527.png | Bin 0 -> 1206111 bytes
+ .../mnemosyne-logo-abstract-mark-20260527.png      | Bin 0 -> 818119 bytes
+ .../attachments/mnemosyne-logo-emblem-20260527.png | Bin 0 -> 1295373 bytes
+ .../mnemosyne-logo-wordmark-20260527.png           | Bin 0 -> 794951 bytes
+ 20_Members/marx/hermes-workspace/SOUL.md           |  23 +-
+ .../scratch/plan-a-idb-gate-status.prompt.md       |  59 ++++
+ .../scratch/plan-a-idb-gate2-brief.prompt.md       |  93 +++++
+ .../scratch/plan-a-idb-gate3-brief.prompt.md       | 117 +++++++
+ .../plan-a-profile-critic-IDB.yaml.template        |  54 +++
+ .../plan-a-profile-editor-IDB.yaml.template        |  97 ++++++
+ .../plan-a-profile-writer-IDB.yaml.template        |  71 ++++
+ 20_Members/marx/push-log.md                        |  32 ++
+ 47 files changed, 3440 insertions(+), 11 deletions(-)
+```
+
+---
