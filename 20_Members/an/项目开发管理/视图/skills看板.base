@@ -1,0 +1,36 @@
+filters:
+  and:
+    - file.hasTag("skill-registry")
+properties:
+  note.skill:
+    displayName: Skill
+  note.version:
+    displayName: 版本
+  note.status:
+    displayName: 状态
+  note.location:
+    displayName: 位置
+  note.updated:
+    displayName: 更新
+  note.next:
+    displayName: 下一步
+views:
+  - type: table
+    name: Skills 总览
+    order:
+      - skill
+      - version
+      - status
+      - location
+      - updated
+      - next
+    sort:
+      - property: status
+        direction: ASC
+  - type: cards
+    name: 卡片视图
+    order:
+      - skill
+      - version
+      - status
+      - next
