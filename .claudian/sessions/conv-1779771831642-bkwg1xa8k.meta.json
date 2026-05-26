@@ -4,8 +4,8 @@
   "title": "升级 openclaw 和 Hermes 的 AI 模型配置",
   "titleGenerationStatus": "success",
   "createdAt": 1779771831642,
-  "updatedAt": 1779771849449,
-  "lastResponseAt": 1779771849449,
+  "updatedAt": 1779773727156,
+  "lastResponseAt": 1779773727156,
   "sessionId": "900eccec-b716-4e47-8dce-5e33b1b95547",
   "providerState": {
     "providerSessionId": "900eccec-b716-4e47-8dce-5e33b1b95547"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 1972,
-    "cacheReadInputTokens": 34775,
+    "cacheCreationInputTokens": 694,
+    "cacheReadInputTokens": 65941,
     "contextWindow": 1000000,
-    "contextTokens": 36748,
-    "percentage": 4,
+    "contextTokens": 66636,
+    "percentage": 7,
     "contextWindowIsAuthoritative": true
   }
 }
