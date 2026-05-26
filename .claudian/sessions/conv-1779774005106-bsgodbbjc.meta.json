@@ -4,8 +4,8 @@
   "title": "Audit openclaw installation and configuration s...",
   "titleGenerationStatus": "success",
   "createdAt": 1779774005106,
-  "updatedAt": 1779774511520,
-  "lastResponseAt": 1779774511520,
+  "updatedAt": 1779776985633,
+  "lastResponseAt": 1779776985633,
   "sessionId": "9c27d413-a16c-4c70-ac6b-7aed17ca0145",
   "providerState": {
     "providerSessionId": "9c27d413-a16c-4c70-ac6b-7aed17ca0145"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 366,
-    "cacheReadInputTokens": 105780,
+    "cacheCreationInputTokens": 481,
+    "cacheReadInputTokens": 174563,
     "contextWindow": 1000000,
-    "contextTokens": 106147,
-    "percentage": 11,
+    "contextTokens": 175045,
+    "percentage": 18,
     "contextWindowIsAuthoritative": true
   }
 }
