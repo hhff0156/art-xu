@@ -21,6 +21,7 @@ created: 2026-05-27
 | 2026-05-27 | 银河遗纪 字标锁定版 · G8 偏刻环 竖版（冷蓝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d77c849ed8b2b778d2018288.png |
 | 2026-05-27 | 银河遗纪 派系徽 · 虚空行者（黑紫 #4A2882，四芒罗盘星 + 轨迹斜线） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/bcb8810bc135b6083e22a201.png |
 | 2026-05-27 | 大橡树独立立于草地，黄金时分阳光穿透绿叶，真实感风格 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5b67bbd344ac679f9c895208.png |
+| 2026-05-27 18:00 | 筹码 · 现代心理-赌徒 · 毕赣+PTA · 2:3-one-sheet · poster-studio e2e 测试 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5886caa09fe5598bc9f50c52.png |
 
 ## 预览区
 
@@ -59,3 +60,8 @@ created: 2026-05-27
 ### 2026-05-27 17:42 · a tiny orange tabby kitten napping on a wooden desk, afternoon sunlight through 
 
 ![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/4e10b0677d588a85fe6dfebe.png)
+
+### 2026-05-27 18:00 · 筹码 · 现代心理-赌徒 · 毕赣+PTA · 2:3-one-sheet · poster-studio e2e 测试
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5886caa09fe5598bc9f50c52.png)
+| 2026-05-27 | 端到端 sanity test from web app | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d29310a72847d0a160181409.png |

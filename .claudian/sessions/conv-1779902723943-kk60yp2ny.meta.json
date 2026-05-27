@@ -4,6 +4,57 @@
   "title": "Build Warhammer 40K concept designer skill system",
   "titleGenerationStatus": "success",
   "createdAt": 1779902723944,
-  "updatedAt": 1779902728363,
-  "sessionId": null
+  "updatedAt": 1779905278172,
+  "lastResponseAt": 1779905278172,
+  "sessionId": "6fbbab92-b267-4971-8c2e-e8f89d5f163b",
+  "providerState": {
+    "providerSessionId": "6fbbab92-b267-4971-8c2e-e8f89d5f163b",
+    "subagentData": {
+      "toolu_01M1DUqMgQJ9p1zeuoKwGgFT": {
+        "id": "toolu_01M1DUqMgQJ9p1zeuoKwGgFT",
+        "description": "Research top concept designer skills",
+        "prompt": "I'm building a \"concept designer\" skill for an Obsidian vault user who wants Warhammer 40k-quality concept art generation. I need you to research the TOP 5 best concept designer skills/tools/prompt frameworks publicly available — across GitHub repos, X (Twitter) threads from concept artists, and AI art tool communities (Midjourney, Stable Diffusion, ComfyUI).\n\nSearch for and report on:\n\n1. **GitHub repos** with \"concept-artist\" / \"concept-design\" / \"art-director\" Claude skills, Cursor rules, or Stable Diffusion / Midjourney prompt frameworks. Specifically:\n   - github.com/anthropics — any official skills?\n   - github.com search: \"concept artist skill\", \"art director prompt\", \"warhammer 40k stable diffusion\"\n   - search for ComfyUI workflows specifically for concept art\n\n2. **X/Twitter prompt threads** — find concept artists (Pomb, Maciej Kuciara, Anthony Jones, Sparth, Jama Jurabaev) discussing AI/Midjourney workflow, OR threads with concept-design prompt formulas getting 1000+ likes.\n\n3. **Midjourney / SD prompt frameworks for concept art** — there are formulas like \"[subject], [medium], [style reference], [lighting], [composition], [mood]\" — find the most adopted ones (PromptHero, Lexica, civitai). Also look at \"Sparth keyword\", \"Beksinski style\", \"ZBrush concept\" etc.\n\n4. **AI concept design pipelines** — multi-step workflows (reference board → silhouette → detail → polish) that have been turned into skills. Look at Recraft, Krea, Magnific docs.\n\n5. **Industry-grade frameworks** — Anthropic's own claude.ai prompt engineering, OpenAI's GPT-image-2 guides, etc.\n\nFor EACH of the 5 you select, report:\n- **Name + source URL**\n- **What makes it good** (1-3 bullets)\n- **Concrete prompt/structure pattern** (copy the actual scaffolding if possible)\n- **What's its weak point** for Warhammer 40k specifically\n\nAfter listing the 5, give me a synthesis: what should a great concept-designer skill have, taking the best from each?\n\nUse WebSearch + WebFetch. Don't make up sources. Be specific — give me URLs and verbatim quotes where useful. Take your time, this powers a real product. Report in well-structured markdown, around 1500-2500 words.",
+        "mode": "async",
+        "isExpanded": false,
+        "status": "running",
+        "toolCalls": [],
+        "asyncStatus": "running",
+        "agentId": "ac16bfd5217066bef",
+        "startedAt": 1779902823301
+      },
+      "toolu_01YKFssUcYdTwjg6rKKwFRCg": {
+        "id": "toolu_01YKFssUcYdTwjg6rKKwFRCg",
+        "description": "Research Warhammer 40k design language",
+        "prompt": "I'm building a concept-designer AI skill that needs to produce art at the visual quality and aesthetic of Warhammer 40k (Games Workshop's grimdark sci-fi universe).\n\nResearch and produce a comprehensive design-language analysis I can encode into prompts and reference docs.\n\nCover:\n\n1. **Core aesthetic pillars** — what makes a 40k image instantly recognizable as 40k vs generic sci-fi or fantasy? Pull from official GW art directors (John Blanche is THE source — find his \"Blanchitsu\" style notes), key illustrators (Adrian Smith, Karl Kopinski, Wayne England, David Gallagher, Igor Sid), and concept artists Jes Goodwin, Aleksi Briclot.\n\n2. **Faction-by-faction visual codes** — give me the distilled visual vocabulary for the major factions:\n   - Imperium of Man (Space Marines, Sisters of Battle, Imperial Guard, Adeptus Mechanicus, Inquisition)\n   - Chaos (Khorne, Tzeentch, Nurgle, Slaanesh, Chaos Space Marines)\n   - Xenos (Eldar/Aeldari, Tyranids, Necrons, Orks, Tau)\n\n   For each: silhouette tendencies, color palette, iconography, materials, scale tendencies, \"tells\" that mark them as that faction.\n\n3. **Compositional & lighting principles** — 40k art has signature tricks:\n   - Gothic verticality / cathedral scale\n   - Banner & ornament density\n   - Low-key dramatic lighting (often single backlight + rim light)\n   - Filthy / weathered material rendering\n   - Color palette: black + bone + brass + blood red (Imperium); putrescent greens (Nurgle); etc.\n   - Smoke, embers, blood, gore — controlled chaos\n\n4. **Material & texture language** — adamantium, ceramite, plasteel, sanctified bone, holy parchment with seals, gilt aquila — describe how these read in art.\n\n5. **Industry \"magic phrases\"** — actual prompt keywords that get AI image gens to produce 40k-quality (e.g., \"grimdark\", \"John Blanche aesthetic\", \"Games Workshop concept art\", \"baroque space gothic\", \"warhammer 40k oil painting\", \"ornate adamantium\"). Find which ones actually work on GPT-image / Midjourney / SDXL.\n\n6. **What to AVOID** — anti-patterns that make 40k AI art look fake / generic:\n   - Clean / sterile sci-fi (Star Wars / Halo) instead of grimdark\n   - Modern military realism instead of gothic baroque\n   - Too symmetric / clean / shiny\n   - Anime/chibi proportions\n   - Standard \"warrior with sword\" without 40k-specific iconography\n\n7. **Reference threads & resources** — find the best 5-10 URLs (artstation portfolios, GW art books, blog posts) that should be cited in the skill's references/ folder.\n\nUse WebSearch + WebFetch. Quote real sources. Be specific — give me the actual phrases artists use, not \"use dark and moody lighting\" platitudes. Aim for 2000-3500 words of dense, usable design reference. Output as well-structured markdown ready to drop into a skill's references/ folder.",
+        "mode": "async",
+        "isExpanded": false,
+        "status": "error",
+        "toolCalls": [],
+        "asyncStatus": "error",
+        "result": "Agent type 'general-supersizing-as-needed-purpose' not found. Available agents: claude, Explore, general-purpose, Plan",
+        "completedAt": 1779902846184
+      },
+      "toolu_017Biwibm5oREYhUiiSWfbhz": {
+        "id": "toolu_017Biwibm5oREYhUiiSWfbhz",
+        "description": "Research Warhammer 40k design language",
+        "prompt": "I'm building a concept-designer AI skill that needs to produce art at the visual quality and aesthetic of Warhammer 40k (Games Workshop's grimdark sci-fi universe).\n\nResearch and produce a comprehensive design-language analysis I can encode into prompts and reference docs.\n\nCover:\n\n1. **Core aesthetic pillars** — what makes a 40k image instantly recognizable as 40k vs generic sci-fi or fantasy? Pull from official GW art directors (John Blanche is THE source — find his \"Blanchitsu\" style notes), key illustrators (Adrian Smith, Karl Kopinski, Wayne England, David Gallagher, Igor Sid), and concept artists Jes Goodwin, Aleksi Briclot.\n\n2. **Faction-by-faction visual codes** — give me the distilled visual vocabulary for the major factions:\n   - Imperium of Man (Space Marines, Sisters of Battle, Imperial Guard, Adeptus Mechanicus, Inquisition)\n   - Chaos (Khorne, Tzeentch, Nurgle, Slaanesh, Chaos Space Marines)\n   - Xenos (Eldar/Aeldari, Tyranids, Necrons, Orks, Tau)\n\n   For each: silhouette tendencies, color palette, iconography, materials, scale tendencies, \"tells\" that mark them as that faction.\n\n3. **Compositional & lighting principles** — 40k art has signature tricks:\n   - Gothic verticality / cathedral scale\n   - Banner & ornament density\n   - Low-key dramatic lighting (often single backlight + rim light)\n   - Filthy / weathered material rendering\n   - Color palette: black + bone + brass + blood red (Imperium); putrescent greens (Nurgle); etc.\n   - Smoke, embers, blood, gore — controlled chaos\n\n4. **Material & texture language** — adamantium, ceramite, plasteel, sanctified bone, holy parchment with seals, gilt aquila — describe how these read in art.\n\n5. **Industry \"magic phrases\"** — actual prompt keywords that get AI image gens to produce 40k-quality (e.g., \"grimdark\", \"John Blanche aesthetic\", \"Games Workshop concept art\", \"baroque space gothic\", \"warhammer 40k oil painting\", \"ornate adamantium\"). Find which ones actually work on GPT-image / Midjourney / SDXL.\n\n6. **What to AVOID** — anti-patterns that make 40k AI art look fake / generic:\n   - Clean / sterile sci-fi (Star Wars / Halo) instead of grimdark\n   - Modern military realism instead of gothic baroque\n   - Too symmetric / clean / shiny\n   - Anime/chibi proportions\n   - Standard \"warrior with sword\" without 40k-specific iconography\n\n7. **Reference threads & resources** — find the best 5-10 URLs (artstation portfolios, GW art books, blog posts) that should be cited in the skill's references/ folder.\n\nUse WebSearch + WebFetch. Quote real sources. Be specific — give me the actual phrases artists use, not \"use dark and moody lighting\" platitudes. Aim for 2000-3500 words of dense, usable design reference. Output as well-structured markdown ready to drop into a skill's references/ folder.",
+        "mode": "async",
+        "isExpanded": false,
+        "status": "running",
+        "toolCalls": [],
+        "asyncStatus": "running",
+        "agentId": "a7d3f85d0e5243f87",
+        "startedAt": 1779902862277
+      }
+    }
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1837,
+    "cacheReadInputTokens": 71995,
+    "contextWindow": 200000,
+    "contextTokens": 73833,
+    "percentage": 37
+  }
 }

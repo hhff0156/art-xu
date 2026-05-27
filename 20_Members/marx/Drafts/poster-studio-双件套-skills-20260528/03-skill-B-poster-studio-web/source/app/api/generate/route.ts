@@ -268,7 +268,7 @@ function startMotionGeneration(body: GenerateBody, preset: { id: string; label_z
         updateTask(task.id, {
           status: "error",
           completedAt: Date.now(),
-          error: `No mp4 URL found in MCP response: ${raw.slice(0, 200)}`,
+          error: `No mp4 URL found in MCP response: ${raw.slice(0, 600)}`,
           rawResult: raw,
         });
         return;

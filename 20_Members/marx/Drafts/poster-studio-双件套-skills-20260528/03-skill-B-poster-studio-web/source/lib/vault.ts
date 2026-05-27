@@ -142,8 +142,18 @@ export function registerMedia(args: {
   const row = `| ${date} | ${desc} | ${args.model} | ${args.url} |\n`;
 
   const existing = fs.readFileSync(p, "utf-8");
-  const marker = "\n## 预览区\n";
-  const idx = existing.indexOf(marker);
+  // Robust marker match — vault may have evolved from "## 预览" (older video-studio)
+  // to "## 预览区" (current). Match either, prefer the earliest occurrence.
+  const candidates = ["\n## 预览区\n", "\n## 预览\n"];
+  let idx = -1;
+  let marker = candidates[0];
+  for (const cand of candidates) {
+    const where = existing.indexOf(cand);
+    if (where !== -1 && (idx === -1 || where < idx)) {
+      idx = where;
+      marker = cand;
+    }
+  }
   let preview: string;
   if (args.kind === "image") {
     preview = `\n### ${date} · ${desc}\n\n![](${args.url})\n`;
@@ -154,7 +164,7 @@ export function registerMedia(args: {
   }
   let next: string;
   if (idx === -1) {
-    next = existing + row + marker + preview;
+    next = existing + row + candidates[0] + preview;
   } else {
     const head = existing.slice(0, idx);
     const tail = existing.slice(idx + marker.length);
