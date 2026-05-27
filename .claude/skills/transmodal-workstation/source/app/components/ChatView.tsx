@@ -655,17 +655,19 @@ function AssistantBubble({ message, pending }: { message: Message; pending: bool
 }
 
 function SparkleIcon({ active = false }: { active?: boolean }) {
-  // `active` pulses the sparkle (opacity 1 → 0.4 → 1 in a continuous loop) so
-  // the user sees the model is still thinking. Tailwind `animate-pulse` is
-  // identical in tempo to "思考中…" below it, intentionally so they blink in sync.
+  // `active` 时:换金色 + 走自定义 `sparkle-twinkle` 动画(慢转 180° + 淡入
+  // 淡出 + 轻微放大,3 秒一周期)。keyframe 定义在 app/globals.css。
+  // 不用 animate-pulse + animate-spin 叠加是因为 Tailwind 的 animate 类共用
+  // 一个 animation 属性,后者会盖掉前者。
+  // `active=false` 维持原静态 ✦,旧消息和无 turn 时该样。
   return (
     <svg
       width="14"
       height="14"
       viewBox="0 0 24 24"
       fill="currentColor"
-      style={{ color: "var(--accent)" }}
-      className={active ? "animate-pulse" : ""}
+      style={{ color: active ? "#fbbf24" : "var(--accent)" }}
+      className={active ? "sparkle-twinkle" : ""}
       aria-hidden
     >
       <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" />

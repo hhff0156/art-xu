@@ -122,3 +122,22 @@ body {
   border-radius: 6px;
   object-fit: cover;
 }
+
+/* Sparkle-twinkle: 当助手正在思考时,header 的 ✦ 一边慢转一边 fade in/out。
+   单一 animation 同时驱动旋转 + 透明度,避免 Tailwind 同时挂 animate-pulse
+   和 animate-spin 时只有一个生效的问题。3 秒一个周期,带轻微缩放强化"在
+   工作"的感受。颜色由组件内 style 覆盖为金色。 */
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: rotate(180deg) scale(1.1);
+  }
+}
+.sparkle-twinkle {
+  animation: sparkle-twinkle 3s ease-in-out infinite;
+  transform-origin: center;
+}
