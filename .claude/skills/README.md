@@ -10,7 +10,9 @@
 
 ### marx 批次（首次共享 2026-05-26）
 
-> 2026-05-27 新增 `music-composition`:引入自 [SJY051/music-composition](https://github.com/SJY051/music-composition) v1.0(upstream SHA `07cecf9c`),CC BY 4.0 文档 + MIT 脚本,无外部依赖。覆盖作曲/和声/旋律/对位/编曲/24+ genre。中文歌词方向暂未接(候选 `jay-chou-skill` 因 CC BY-NC-SA 商用受限,留观察)。详见 [[songwriting-skill-integration-proposal]]、[[songwriting-skills-shortlist]]。
+> 2026-05-27 新增 `music-composition`:引入自 [SJY051/music-composition](https://github.com/SJY051/music-composition) v1.0(upstream SHA `07cecf9c`),CC BY 4.0 文档 + MIT 脚本,无外部依赖。覆盖作曲/和声/旋律/对位/编曲/24+ genre。详见 [[songwriting-skill-integration-proposal]]、[[songwriting-skills-shortlist]]。
+>
+> 2026-05-27 新增 `lyric-writing`:**自研 MIT**,中英双语,姐妹 skill 跟 `music-composition` 互补。补齐中文歌词的「字调对位 / 倒字诊断 / 中华新韵 18 部」与全语种的「vocal direction(换气/力度/belt/melisma)」 — 后两者在 music-composition 里都是空白。详见 [[lyric-vocal-upgrade-proposal]]。
 
 | Skill | 来源 | License | 触发词 | 大小 | 含脚本 |
 |---|---|---|---|---|---|
@@ -23,7 +25,8 @@
 | `tutor-setup` | marx 自写 | MIT | StudyVault 初始化（自动检测 CWD） | 40K | — |
 | `pm-gantt-chart` | 原已存在 | （见目录内 LICENSE 如有） | "横道图" / "甘特图" / "项目排期" / "拍摄日历" | — | — |
 | `transmodal-workstation` | marx 自写（2026-05-27 新增） | MIT | "搭一个我自己的工作台" / "本机 dashboard" / "网页版 claudian" / "浏览器里跑 claude code" | 132K | ✅ bash `setup.sh` 一键部署 + 完整 Next.js 源码(~3K LOC) |
-| `music-composition` | 引入 [SJY051/music-composition](https://github.com/SJY051/music-composition) v1.0(2026-05-27 接入) | CC BY 4.0(文档) + MIT(脚本) | "写歌" / "作曲" / "songwriting" / "chord progression" / "harmony" / "melody" / "音乐理论" / "ii-V-I" / 模糊创作问题如"chorus 太弱" | 1.5M | ✅ Python stdlib `music_theory_sanity_check.py` 618 行(maintainer 用,可选) |
+| `music-composition` | 引入 [SJY051/music-composition](https://github.com/SJY051/music-composition) v1.0(2026-05-27 接入,description 已本地扩展为带 lyric/vocal/中文触发词) | CC BY 4.0(文档) + MIT(脚本) | "写歌" / "作曲" / "songwriting" / "chord progression" / "harmony" / "melody" / "音乐理论" / "ii-V-I" / 模糊创作问题如"chorus 太弱" / "lyrics" / "vocal direction" | 1.5M | ✅ Python stdlib `music_theory_sanity_check.py` 618 行(maintainer 用,可选) |
+| `lyric-writing` | marx 自研(2026-05-27 接入) | MIT(纯自研,无 NC 风险) | "改这段歌词" / "押韵" / "字调对位" / "倒字" / "vocal direction" / "演唱指导" / "换气点" / "副歌的词不对" / "write lyrics for ..." | 100K | — |
 
 ### an 批次（PR #26 合入 2026-05-26，admin merge，未走 review）
 
