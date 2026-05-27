@@ -4,8 +4,8 @@
   "title": "Design IDB official IP logo concepts and genera...",
   "titleGenerationStatus": "success",
   "createdAt": 1779810392101,
-  "updatedAt": 1779847684357,
-  "lastResponseAt": 1779847684357,
+  "updatedAt": 1779849145346,
+  "lastResponseAt": 1779849145346,
   "sessionId": "aa5f6f4f-c524-4798-a8fa-fb4db8ef7284",
   "providerState": {
     "providerSessionId": "aa5f6f4f-c524-4798-a8fa-fb4db8ef7284",
@@ -230,11 +230,11 @@
   "usage": {
     "model": "sonnet",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 864,
-    "cacheReadInputTokens": 79019,
+    "cacheCreationInputTokens": 139,
+    "cacheReadInputTokens": 99356,
     "contextWindow": 200000,
-    "contextTokens": 79884,
-    "percentage": 40,
+    "contextTokens": 99496,
+    "percentage": 50,
     "contextWindowIsAuthoritative": true
   }
 }
