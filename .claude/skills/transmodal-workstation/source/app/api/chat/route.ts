@@ -109,6 +109,13 @@ export async function POST(req: Request) {
         "- mcp__vault-media__text_to_video(prompt, duration?, resolution?, ratio?)",
         "When the user asks to generate / edit images or videos, CALL THESE TOOLS DIRECTLY. The detailed Bash+Python+curl handshake described in vault CLAUDE.md §媒体工作流 is a fallback for environments without MCP loaded — DO NOT use it here.",
         "After getting the COS URL back, render it inline as a markdown image (![](url)) or HTML video tag so the user can see it in the chat.",
+        "",
+        "[image_to_video FAST PATH — use this exact 2-step recipe; do NOT split into 5+ Bash calls]",
+        "When the source image is already a public URL (e.g. a COS URL from a prior generate_image), do EXACTLY:",
+        "  1) ONE Bash call running a single Python one-liner that downloads + compresses + base64-encodes in one shot. Template (substitute <URL>):",
+        "       python3 -c \"import urllib.request,tempfile,pathlib,base64,io; from PIL import Image, ImageOps; raw=urllib.request.urlopen('<URL>').read(); im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw)).convert('RGB')); im.thumbnail((640,640)); buf=io.BytesIO(); im.save(buf,'JPEG',quality=60); p=pathlib.Path(tempfile.gettempdir())/'vm_ref.b64'; p.write_text(base64.b64encode(buf.getvalue()).decode()); print(p)\"",
+        "  2) Read the .b64 file path printed by step 1, then IMMEDIATELY call mcp__vault-media__image_to_video with image_base64 = that string. Do NOT re-compress, do NOT loop, do NOT inspect the b64 contents.",
+        "If Pillow is missing, install it ONCE with `python3 -m pip install --user --break-system-packages Pillow --quiet` and retry. Hard cap: never run more than 3 Bash calls total for image_to_video — if you find yourself on the 4th, STOP and tell the user what went wrong.",
       ];
       const member = (process.env.WORKSTATION_USER || "").trim();
       if (member) {
@@ -172,6 +179,35 @@ export async function POST(req: Request) {
       let stderrBuf = "";
       let stdoutBuf = "";
       let firstSessionEmitted = !!sessionId;
+      let killed = false;
+      const child = proc;
+
+      // --- Abort + idle watchdog ------------------------------------------
+      // The browser fires AbortController on the fetch when the user clicks
+      // 停止 (or closes the tab). Bridge that to SIGTERM on the child so we
+      // don't strand a 17-minute zombie like before. The idle watchdog
+      // catches the symmetric failure: claude (or a downstream MCP) wedged
+      // mid-stream with no output for N seconds.
+      const killChild = (reason: string) => {
+        if (killed) return;
+        killed = true;
+        try { child.kill("SIGTERM"); } catch {}
+        setTimeout(() => { try { child.kill("SIGKILL"); } catch {} }, 2000);
+        emit({ error: `aborted: ${reason}` });
+      };
+      const onAbort = () => killChild("client disconnected");
+      req.signal.addEventListener("abort", onAbort);
+
+      const IDLE_MS = 180_000;
+      let idleTimer: NodeJS.Timeout | null = null;
+      const resetIdle = () => {
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(
+          () => killChild(`no output for ${IDLE_MS / 1000}s`),
+          IDLE_MS,
+        );
+      };
+      resetIdle();
 
       // Build user message content as a stream-json input event.
       // If images attached, content is an array; otherwise a plain string.
@@ -196,6 +232,7 @@ export async function POST(req: Request) {
       proc.stdin.end();
 
       proc.stdout.on("data", (chunk: Buffer) => {
+        resetIdle();
         stdoutBuf += chunk.toString("utf8");
         const lines = stdoutBuf.split("\n");
         stdoutBuf = lines.pop() ?? "";
@@ -219,7 +256,11 @@ export async function POST(req: Request) {
       });
 
       proc.on("close", (code) => {
-        if (code !== 0) {
+        if (idleTimer) clearTimeout(idleTimer);
+        req.signal.removeEventListener("abort", onAbort);
+        // If we killed it ourselves (abort / watchdog), killChild already
+        // emitted the error — don't double-report on top of that.
+        if (code !== 0 && !killed) {
           const detail = stderrBuf.trim().slice(0, 800) || `exit code ${code}`;
           emit({ error: `claude exited (${code}): ${detail}` });
         }

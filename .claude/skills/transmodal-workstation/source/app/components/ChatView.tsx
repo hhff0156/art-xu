@@ -64,6 +64,7 @@ export function ChatView() {
   const [convId, setConvId] = useState<string | null>(null);
 
   const sessionIdRef = useRef<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -172,6 +173,21 @@ export function ChatView() {
     const max = Math.floor(window.innerHeight * 0.6);
     el.style.height = Math.min(Math.max(el.scrollHeight, 48), max) + "px";
   }, [input, attachments.length]);
+
+  // ESC = 打断当前进行中的请求(等价于点 "停止" 按钮)。
+  // 只在 pending 时挂载监听,避免无意义键盘事件;`isComposing` 保证 IME
+  // 输入法的 ESC 取消候选词不会被误判成中止。
+  useEffect(() => {
+    if (!pending) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.isComposing) {
+        e.preventDefault();
+        abortRef.current?.abort();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pending]);
 
   const addImageFile = async (file: File) => {
     if (!file.type.startsWith("image/")) return;
@@ -295,10 +311,13 @@ export function ChatView() {
       { id: assistantId, role: "assistant", blocks: [], ts: Date.now() },
     ]);
 
+    const ac = new AbortController();
+    abortRef.current = ac;
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: ac.signal,
         body: JSON.stringify({
           messages: next.map((m) => ({ role: m.role, content: m.content ?? "" })),
           sessionId: sessionIdRef.current,
@@ -347,8 +366,12 @@ export function ChatView() {
         }
       }
     } catch (e) {
-      appendTextDelta(assistantId, `\n\n❌ ${(e as Error).message}`);
+      const err = e as Error;
+      // AbortError from user-initiated 停止 — show a quieter notice instead of ❌.
+      const note = err.name === "AbortError" ? "\n\n⏹ 已停止" : `\n\n❌ ${err.message}`;
+      appendTextDelta(assistantId, note);
     } finally {
+      abortRef.current = null;
       setMessages((m) =>
         m.map((msg) =>
           msg.id === assistantId ? { ...msg, doneAt: Date.now() } : msg,
@@ -356,6 +379,10 @@ export function ChatView() {
       );
       setPending(false);
     }
+  };
+
+  const stop = () => {
+    abortRef.current?.abort();
   };
 
   const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -483,14 +510,25 @@ export function ChatView() {
                 style={{ minHeight: "48px" }}
                 disabled={pending}
               />
-              <button
-                onClick={send}
-                disabled={pending || (!input.trim() && attachments.length === 0)}
-                className="px-3 py-1.5 rounded text-sm font-medium disabled:opacity-40 shrink-0"
-                style={{ background: "var(--accent)", color: "white" }}
-              >
-                {pending ? "…" : "发送"}
-              </button>
+              {pending ? (
+                <button
+                  onClick={stop}
+                  className="px-3 py-1.5 rounded text-sm font-medium shrink-0"
+                  style={{ background: "var(--err)", color: "white" }}
+                  title="中断当前 turn,kill 掉后端 claude 子进程"
+                >
+                  停止
+                </button>
+              ) : (
+                <button
+                  onClick={send}
+                  disabled={!input.trim() && attachments.length === 0}
+                  className="px-3 py-1.5 rounded text-sm font-medium disabled:opacity-40 shrink-0"
+                  style={{ background: "var(--accent)", color: "white" }}
+                >
+                  发送
+                </button>
+              )}
             </div>
 
             <SettingsBar
@@ -557,8 +595,17 @@ function UserBubble({ message }: { message: Message }) {
 }
 
 function AssistantBubble({ message, pending }: { message: Message; pending: boolean }) {
-  const blocks = message.blocks ?? [];
-  const hasContent = blocks.length > 0;
+  const allBlocks = message.blocks ?? [];
+  // [hide-toolcalls] 默认隐藏工具调用气泡——只显示思考中 pulse + 最终文本。
+  // 想看回工具调用过程：在 .env.local 加 NEXT_PUBLIC_HIDE_TOOLCALLS=false 然后重启 npm run dev。
+  // NB: 显式 `: Block[]` 注解是为了把 TS 5.5+ 在 `.filter` 上的 inferred type
+  // predicate 顶回去——下面 map 里仍保留 ToolCallCard 的 else 分支,这样开关翻
+  // 转就能恢复显示;否则 blocks 被自动收窄成 TextBlock[],else 分支会 TS2339。
+  const hideToolCalls = process.env.NEXT_PUBLIC_HIDE_TOOLCALLS !== "false";
+  const blocks: Block[] = hideToolCalls ? allBlocks.filter((b) => b.type === "text") : allBlocks;
+  const hasContent = hideToolCalls
+    ? blocks.some((b) => b.type === "text" && b.text.trim().length > 0)
+    : blocks.length > 0;
   const timing = elapsed(message);
 
   return (

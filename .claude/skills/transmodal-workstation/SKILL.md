@@ -58,6 +58,14 @@ NEXT_PUBLIC_VAULT_NAME=Obsidian Vault   # 如果你 vault 文件夹名不是默�
 
 然后 `Ctrl+C` 重启 `npm run dev` 生效(env 是启动时读的)。
 
+## UI 行为开关
+
+| 环境变量 | 默认 | 作用 |
+|---|---|---|
+| `NEXT_PUBLIC_HIDE_TOOLCALLS` | **隐藏**(任何非 `"false"` 的值都隐藏) | `=false` 才显示工具调用气泡(Read / Glob / Bash / MCP …)。默认状态下你只会看到 "思考中…" pulse + 最终文本,跟 Claudian 加 CSS 片段后是同一种观感 |
+
+改完同样要 `Ctrl+C` 重启 `npm run dev` 才生效——`NEXT_PUBLIC_*` 是 Next.js 在 client bundle build 时静态注入的,运行时改 env 不会热更。
+
 ## 工作原理(给好奇的人)
 
 每条用户消息进来,后端 spawn 一个新的 `claude -p` 子进程:
@@ -127,6 +135,19 @@ URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;hea
 
 **与"多会话"的关系**:多会话讲的是 *N 个独立会话* 怎么各自跑;跨会话引用讲的是 *会话之间怎么互相看到对方*。两者正交,共同支撑"同浏览器里跑多个并行任务,需要时拿过来用"的使用方式。
 
+## 中断当前 turn(停止 / ESC)
+
+模型回得太慢、跑歪了、或你只是想换个问法,不想等它写完整段:
+
+| 操作 | 效果 |
+|---|---|
+| 点输入框旁边的 **停止** 按钮(红色,只在 pending 时出现) | 客户端 `AbortController` abort fetch → 后端 `req.signal` 监听到 → SIGTERM 杀 claude 子进程 → 2 秒后 SIGKILL 兜底 |
+| 按 **ESC** 键(等价于点停止) | 同上;只在 `pending` 时挂键盘监听,IME 输入法的 ESC 取消候选词不会被误判 |
+
+中断后会在助手气泡尾部追加一行 `⏹ 已停止`(非 `❌` 错误);该 turn 的会话上下文已落在 claude `--resume` session 里,下条消息继续会沿用。
+
+**idle watchdog**(180 秒无输出自动 kill):防 claude 或下游 MCP 卡死成"17 分钟僵尸进程"。命中时报 `aborted: no output for 180s`,直接发新消息再来即可。
+
 ## 几个坑 & 工程笔记
 
 | 现象 | 原因 | 处理 |
@@ -135,7 +156,9 @@ URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;hea
 | backend: unknown | 浏览器拉 `/api/chat/backend` 失败,通常因为 `claude` 不在 PATH | 在 `.env.local` 设 `CLAUDE_BIN=/abs/path/claude` |
 | 视频生成等很久(>2min)| vault-media MCP 上游 Seedance 排队/算力 | 多等几分钟;5min 还没回手动 `kill` 重来 |
 | 模型走 Bash 手工 curl 出图 | 模型读到 vault `CLAUDE.md §媒体工作流` 里的 shell 脚本,把它当标准路径 | 本 skill 已经 `--append-system-prompt` 把它纠正过来。如果未来 CLAUDE.md 改了脚本,这条 nudge 可能要同步更新 |
+| `image_to_video` 把一张图分拆成 5+ 次 Bash 调用磨蹭 | 模型习惯了多步 curl + base64 + 压缩拆开走 | 本 skill 已在 system prompt 写死 `[image_to_video FAST PATH]`:**一条 Python 一行命令完成下载+压缩+base64,然后直接调 MCP image_to_video**。硬上限 3 次 Bash 调用,超了自动报错 |
 | 上传图大于 ~1MB | vault-media nginx 413 | 客户端 base64 直接传 claude CLI,大图它会自己用 sips 压;一般无感 |
+| 长时间无输出忽然报 `aborted: no output for 180s` | 服务端 idle watchdog 触发(claude / MCP 卡死),不是网络或你的问题 | 直接发新消息;频繁出现 → 检查 vault-media MCP 服务器健康 |
 
 ## 升级 / 重新部署
 
