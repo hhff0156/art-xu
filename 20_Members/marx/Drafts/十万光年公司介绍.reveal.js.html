@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>十万光年公司介绍</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+<style>
+/* ============================================================
+ * obsidian-md-to-revealjs · 中文演示稿主题
+ *
+ * 参考: PARA 结构解读-reveal.html 的精装样式 (米色调 + 4 色 accent +
+ *      衬线标题 + 无衬线正文)
+ *
+ * 命名空间: 全部样式都在 .reveal 选择器下,不会影响其它非 reveal 页面。
+ * 可直接复制 :root 变量并改色,得到自己的主题。
+ * ========================================================== */
+
+:root {
+  /* Neutral palette */
+  --bg: #FAF7F2;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #8A8A8A;
+  --line: #D8D2C6;
+  --line-soft: #E8E3D8;
+  --paper: #FFFFFF;
+
+  /* 4-color accent palette (semantic-neutral, 仅作"调色板序号 1-4")
+   * 1 红 / 2 绿 / 3 金 / 4 灰 — 区分度高,中文演示友好。 */
+  --c-1: #C73E1D; --c-1-bg: #FBE8E2;
+  --c-2: #1B5E5E; --c-2-bg: #DCEBE8;
+  --c-3: #B8860B; --c-3-bg: #F8EDD0;
+  --c-4: #5A5A5A; --c-4-bg: #E5E2DC;
+
+  /* Aliases (与参考 PARA 风格一致,方便迁移已有调色) */
+  --c-project:  var(--c-1); --c-project-bg:  var(--c-1-bg);
+  --c-area:     var(--c-2); --c-area-bg:     var(--c-2-bg);
+  --c-resource: var(--c-3); --c-resource-bg: var(--c-3-bg);
+  --c-archive:  var(--c-4); --c-archive-bg:  var(--c-4-bg);
+}
+
+/* ===== Reveal viewport background ===== */
+
+body.reveal-viewport,
+.reveal-viewport {
+  background: var(--bg) !important;
+}
+
+/* ===== Reveal base ===== */
+
+.reveal {
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0 0 18px 0;
+  border: none;
+}
+.reveal h1 { font-size: 60px; font-weight: 700; }
+.reveal h1 .accent { color: var(--c-1); font-style: italic; }
+.reveal h2 { font-size: 42px; font-weight: 700; }
+.reveal h3 { font-size: 26px; font-weight: 700; color: var(--ink); }
+.reveal h4 { font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+
+.reveal p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.reveal ul, .reveal ol {
+  font-size: 19px;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  margin: 0 0 12px 0;
+  display: block;
+}
+.reveal li { margin: 4px 0; }
+.reveal li.task { list-style: none; margin-left: -1.4em; }
+.reveal li.task input { margin-right: 6px; transform: translateY(1px); }
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); font-style: italic; }
+
+.reveal a {
+  color: var(--c-2);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--c-2);
+}
+.reveal a:hover { color: var(--c-1); border-bottom-color: var(--c-1); }
+
+/* ===== Decorative bits ===== */
+
+.reveal .eyebrow {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reveal .section-chip {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reveal .page-badge {
+  position: absolute;
+  top: 24px;
+  right: 50px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.reveal .divider {
+  width: 80px;
+  height: 3px;
+  background: var(--c-1);
+  margin: 18px 0;
+}
+
+.reveal .subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 920px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.reveal .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+}
+
+/* ===== Slide layouts ===== */
+
+.reveal section.deck-cover,
+.reveal section.source-cover,
+.reveal section.summary-slide,
+.reveal section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal section.deck-cover h1 { font-size: 64px; }
+
+.reveal section.source-cover .src-path {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+.reveal section.center-slide { align-items: center; text-align: center; }
+.reveal section.center-slide .subtitle { max-width: 900px; text-align: center; }
+
+/* ===== Tables ===== */
+
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  margin: 10px 0;
+  box-shadow: none;
+}
+
+.reveal table.md-table th,
+.reveal table th {
+  background: #F4F0E8;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.reveal table.md-table td,
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--ink);
+  border-left: none;
+  border-right: none;
+}
+
+.reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Code blocks ===== */
+
+.reveal code {
+  font-family: "SF Mono", Consolas, monospace;
+  background: #F4F0E8;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.reveal pre {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow: auto;
+  max-height: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reveal pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* ===== Blockquote ===== */
+
+.reveal blockquote {
+  margin: 12px 0;
+  padding: 10px 18px;
+  background: #F4F0E8;
+  border-left: 3px solid var(--ink-mute);
+  color: var(--ink-soft);
+  font-style: normal;
+  width: auto;
+  box-shadow: none;
+  font-size: 18px;
+}
+.reveal blockquote p:first-child { margin-top: 0; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout (Obsidian > [!type] title) ===== */
+
+.reveal .callout {
+  margin: 14px 0;
+  border-left: 4px solid var(--c-4);
+  background: var(--c-4-bg);
+  padding: 14px 20px;
+  border-radius: 0 4px 4px 0;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.reveal .callout-icon::before { content: "📌"; }
+.reveal .callout-body > p:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+.reveal .callout-body p,
+.reveal .callout-body li { font-size: 17px; line-height: 1.6; }
+
+.reveal .callout-note,
+.reveal .callout-info,
+.reveal .callout-tip,
+.reveal .callout-hint,
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary,
+.reveal .callout-todo        { background: var(--c-2-bg); border-color: var(--c-2); }
+.reveal .callout-warning,
+.reveal .callout-caution     { background: var(--c-3-bg); border-color: var(--c-3); }
+.reveal .callout-important,
+.reveal .callout-danger      { background: var(--c-1-bg); border-color: var(--c-1); }
+.reveal .callout-quote,
+.reveal .callout-cite {
+  background: var(--paper);
+  border-color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.reveal .callout-note     .callout-icon::before,
+.reveal .callout-info     .callout-icon::before { content: "ℹ️"; }
+.reveal .callout-tip      .callout-icon::before,
+.reveal .callout-hint     .callout-icon::before { content: "💡"; }
+.reveal .callout-warning  .callout-icon::before,
+.reveal .callout-caution  .callout-icon::before { content: "⚠️"; }
+.reveal .callout-important .callout-icon::before,
+.reveal .callout-danger    .callout-icon::before { content: "❗"; }
+.reveal .callout-quote    .callout-icon::before,
+.reveal .callout-cite     .callout-icon::before { content: "❝"; }
+.reveal .callout-example  .callout-icon::before { content: "📘"; }
+.reveal .callout-abstract .callout-icon::before,
+.reveal .callout-summary  .callout-icon::before { content: "📄"; }
+.reveal .callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Wikilink chip ===== */
+
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--c-2-bg);
+  color: var(--c-2);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.reveal .wl:hover { border-color: var(--c-2); }
+.reveal .wl.wl-broken {
+  background: var(--c-1-bg);
+  color: var(--c-1);
+  cursor: help;
+  border-style: dashed;
+}
+
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--c-3-bg);
+  color: var(--c-3);
+  font-size: 0.92em;
+}
+
+/* ===== Frontmatter (compact on source-cover) ===== */
+
+.reveal details.frontmatter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter summary {
+  cursor: pointer;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter table.fm-table {
+  margin: 8px 0 0;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+.reveal details.frontmatter table.fm-table th,
+.reveal details.frontmatter table.fm-table td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 8px;
+}
+.reveal details.frontmatter table.fm-table th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  width: 130px;
+}
+
+/* ===== Tag chip ===== */
+
+.reveal .tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 2px 2px 2px 0;
+  border-radius: 10px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ===== Reveal controls / progress / slide number ===== */
+
+.reveal .progress {
+  color: var(--c-1);
+  height: 3px;
+}
+.reveal .controls { color: var(--ink-mute); }
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink-mute);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ===== Scrollable slide (for long content) ===== */
+
+.reveal section[data-state="scrollable"],
+.reveal section.scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section[data-state="scrollable"]::-webkit-scrollbar,
+.reveal section.scrollable::-webkit-scrollbar { width: 6px; }
+.reveal section[data-state="scrollable"]::-webkit-scrollbar-thumb,
+.reveal section.scrollable::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 3px;
+}
+
+/* ===== Hr ===== */
+
+.reveal hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* ===== Mermaid ===== */
+
+.reveal pre.mermaid {
+  background: var(--paper);
+  text-align: center;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  padding: 16px;
+  white-space: normal;
+  overflow: visible;
+  max-height: none;
+}
+.reveal pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== Print to PDF ===== */
+@media print {
+  .reveal section { padding: 36px 48px; }
+  .reveal pre, .reveal table, .reveal .callout { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<section class="source-cover" id="sec-doc-53414e0751495e74516c53f8"><div class="page-badge">COVER</div><h2>十万光年公司介绍</h2><div class="src-path">📄 20_Members/marx/Drafts/十万光年公司介绍.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>宁波十万光年文创有限公司·介绍</td></tr><tr><th>created</th><td>2026-05-27</td></tr><tr><th>author</th><td>marx</td></tr><tr><th>tags</th><td><span class="tag">十万光年</span> <span class="tag">公司介绍</span> <span class="tag">AIGC</span> <span class="tag">AI电影</span> <span class="tag">内容资产</span> <span class="tag">OPC</span></td></tr><tr><th>aliases</th><td><span class="tag">十万光年简介</span> <span class="tag">十万光年公司介绍</span></td></tr><tr><th>status</th><td>draft</td></tr><tr><th>version</th><td>V1.0</td></tr></table></details><h1 id="宁波十万光年文创有限公司">宁波十万光年文创有限公司</h1><blockquote><p><strong>用 AIGC 把原创 IP、中国成熟文化 IP 和真实空间 IP，转化为可发行、可授权、可分账、可联动线下空间的内容资产。</strong></p></blockquote><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">01 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="公司定位">公司定位</h2><p>十万光年是一家 <strong>AI 电影公司 + 内容资产平台</strong> 的双驱动公司。</p><p>我们用 AI 重构影视内容的开发、制作、测试、分发和衍生<strong>全流程</strong>。以原创 IP 为长期资产，以成熟 IP 改编和短剧化生产为早期商业验证路径，面向国内外平台、文旅空间、品牌和产业资本提供<strong>可规模化、可合规、可商业化</strong>的内容资产。</p><p>不只是做内容——我们是<strong>把 IP 变成可投资资产的工厂</strong>。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">02 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="双驱动架构">双驱动架构</h2><table class="md-table">
+<thead><tr>
+<th>驱动</th>
+<th>角色</th>
+<th>主要产出</th>
+<th>主要变现</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>① AI 电影公司</strong>（创作驱动）</td>
+<td>原创内容创造者 + AI 电影美学标准制定者</td>
+<td>精品 AI 电影短片 / 短剧 / 微电影 / 样片；原创双 IP（银河遗纪 + IDB）</td>
+<td>平台授权 · 分账 · 衍生品 · 品牌联名</td>
+</tr>
+<tr>
+<td><strong>② 内容资产平台</strong>（运营驱动）</td>
+<td>三层 IP 资产池运营 + 跨境内容资产组合管理</td>
+<td>中国成熟 IP 改编 · 欧洲本地 IP 转化 · 真实空间数字资产</td>
+<td>IP 改编服务费 · 文旅空间项目 · 平台供应链收入 · 产线服务输出</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">03 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="战略三站布局">战略三站布局</h2><p><strong>核心公式</strong>：成熟 IP / 原创 IP / 空间 IP × AIGC 短剧化生产 × 欧盟合规结构 × B 端平台与文旅场景 = <strong>可复制的内容资产组合</strong></p><table class="md-table">
+<thead><tr>
+<th>站位</th>
+<th>关键任务</th>
+<th>核心资产</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一站·国内落地</strong>（宁波）</td>
+<td>OPC 旗舰社区 · 制造业 / 外贸订单池 · 18 所高校人才生态</td>
+<td>千帆型 → 旗舰型 OPC 社区运营资质</td>
+</tr>
+<tr>
+<td><strong>第二站·公司能力</strong>（中段）</td>
+<td>AIGC 影视生产 Pipeline · 三层 IP 资产池 · 原创双 IP（银河遗纪 + IDB）</td>
+<td>内容资产库 + 可复用 AIGC 产线</td>
+</tr>
+<tr>
+<td><strong>第三站·海外扩张</strong>（欧盟）</td>
+<td>HTJC 欧盟合规架构 · 欧洲本地 IP 入口 · B 端平台 + 文旅空间</td>
+<td>跨境内容资产组合 + 卢 / 法 / 爱 / 中四地结构</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">04 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="核心能力-AI-电影级内容生产">核心能力：AI 电影级内容生产</h2><p>自研工作台三栏一体：<strong>Copy Writer</strong>（剧本/文案）+ <strong>Image Generator</strong>（分镜/视觉）+ <strong>Video Studio</strong>（成片/合成），支持 GPT-Image-2、Doubao-Seedance-2.0 等多模型，多比例、多分辨率、首尾帧 / 音频 / 水印全控。</p><h3 id="五维能力矩阵">五维能力矩阵</h3><table class="md-table">
+<thead><tr>
+<th>能力维度</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>AIGC 影视生产 Pipeline</strong></td>
+<td>创作策划 → 剧本撰写 → Prompt 工程 → AI 视频生成 → 后期合成 → 商用交付</td>
+</tr>
+<tr>
+<td><strong>AI 电影美学标准</strong></td>
+<td>自主定义「叙事感 + 品牌感 + 商业感」三位一体</td>
+</tr>
+<tr>
+<td><strong>多版本 / 多语言 / 多平台</strong></td>
+<td>竖屏短剧、横屏微电影、IP 样片、文旅空间短剧、数字人物、衍生内容</td>
+</tr>
+<tr>
+<td><strong>数据驱动追投机制</strong></td>
+<td>内容投资拆成「小样片测试 + 数据验证 + 阶段追投」，从盲押变组合管理</td>
+</tr>
+<tr>
+<td><strong>技术平台与 Agent 矩阵</strong></td>
+<td>社区管理 / 法务咨询 / 一键软著 / 一键域名 / 人事招募筛选 5 大 Agent</td>
+</tr>
+</tbody></table><h3 id="AIGC-影视生产六阶段流水线">AIGC 影视生产六阶段流水线</h3><table class="md-table">
+<thead><tr>
+<th>阶段</th>
+<th>关键动作</th>
+<th>AI 工具角色</th>
+</tr></thead><tbody>
+<tr>
+<td>① <strong>创作策划</strong></td>
+<td>题材选型 · 受众定位 · 商业目标拆解</td>
+<td>LLM 协同选题 + 数据辅助评估</td>
+</tr>
+<tr>
+<td>② <strong>剧本撰写</strong></td>
+<td>大纲 · 分集 · 分镜脚本</td>
+<td>Copy Writer + LLM 共创</td>
+</tr>
+<tr>
+<td>③ <strong>Prompt 工程</strong></td>
+<td>视觉风格 · 角色设定 · 镜头语法</td>
+<td>视觉 Prompt 模板库</td>
+</tr>
+<tr>
+<td>④ <strong>AI 视频生成</strong></td>
+<td>镜头生成 · 角色一致性 · 多场景拼接</td>
+<td>Image Gen + Video Studio</td>
+</tr>
+<tr>
+<td>⑤ <strong>后期合成</strong></td>
+<td>剪辑 · 音效 · 调色 · 字幕</td>
+<td>AI 剪辑工具链</td>
+</tr>
+<tr>
+<td>⑥ <strong>商用交付</strong></td>
+<td>多平台适配 · 多语言版本 · 数据回流</td>
+<td>平台适配 Agent</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">05 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="三层-IP-资产池">三层 IP 资产池</h2><table class="md-table">
+<thead><tr>
+<th>层级</th>
+<th>IP 来源</th>
+<th>商业角色</th>
+<th>举例</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一层</strong> 原创 IP</td>
+<td>银河遗纪（科幻史诗）+ IDB（悬疑档案）</td>
+<td>长期估值锚点，公司品牌资产</td>
+<td>银河遗纪世界观 · IDB 档案系列</td>
+</tr>
+<tr>
+<td><strong>第二层</strong> 中国成熟文化 IP</td>
+<td>山海经 / 神话体系 / 非遗故事 / 历史人物 / 地方文化 IP</td>
+<td>把中国文化出海从抽象口号变成可生产内容</td>
+<td>山海经异兽 · 洛阳永宁塔 · 非遗传承人 · 神话欧洲再叙事</td>
+</tr>
+<tr>
+<td><strong>第三层</strong> 欧洲本地 IP</td>
+<td>法国 / 德国 / 意大利 / 西班牙本地文学、历史、人物、传说</td>
+<td>欧盟市场的本土化内容入口</td>
+<td>法国地方传说 · 欧洲历史人物 · 城堡 / 修道院故事 · 法语区悬疑</td>
+</tr>
+</tbody></table><ul><li><strong>原创 IP</strong> 证明想象力（团队能造世界）</li><li><strong>成熟 IP</strong> 证明商业确定性（自带认知基础，平台采购更容易）</li><li><strong>欧洲 IP</strong> 降低市场教育成本（欧盟平台准入门槛低）</li></ul><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">06 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="项目矩阵实证-6-个孵化中项目">项目矩阵实证：6 个孵化中项目</h2><table class="md-table">
+<thead><tr>
+<th>项目代号</th>
+<th>题材属性</th>
+<th>商业定位</th>
+<th>对应资产层</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>孤城戌</strong> THE LAST STRONGHOLD</td>
+<td>古风战争 / 家国叙事</td>
+<td>女性向短剧验证</td>
+<td>中国成熟文化 IP（唐风历史）</td>
+</tr>
+<tr>
+<td><strong>精卫</strong></td>
+<td>神话改编 / 古风女性</td>
+<td>山海经系列实验</td>
+<td>中国成熟文化 IP</td>
+</tr>
+<tr>
+<td><strong>沧海</strong></td>
+<td>史诗 / 海洋意象</td>
+<td>银河遗纪扩展宇宙预演</td>
+<td>原创 IP</td>
+</tr>
+<tr>
+<td><strong>忒修斯</strong> THESEUS</td>
+<td>欧洲史诗 · 女性骑士</td>
+<td>法语区市场探路</td>
+<td>欧洲本地 IP</td>
+</tr>
+<tr>
+<td><strong>赛博武侠</strong></td>
+<td>国风 + 赛博朋克跨类型</td>
+<td>类型融合实验</td>
+<td>原创 IP</td>
+</tr>
+<tr>
+<td><strong>无启乱</strong> WUQIRUAN</td>
+<td>武侠 / 异闻 · 水墨视觉</td>
+<td>东方武侠母题</td>
+<td>原创 IP</td>
+</tr>
+</tbody></table><p>每个项目按「<strong>3-8 分钟样片 → 数据验证 → 阶段追投</strong>」流程跑，失败止损，成功放大。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">07 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="五步业务闭环">五步业务闭环</h2><table class="md-table">
+<thead><tr>
+<th>步骤</th>
+<th>关键动作</th>
+<th>产出</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>① IP 获取</strong></td>
+<td>原创 + 中国成熟 + 欧洲本地三层来源</td>
+<td>备选 IP 池</td>
+</tr>
+<tr>
+<td><strong>② AIGC 短剧化开发</strong></td>
+<td>3-8min 样片 → 15-22min 竖屏 → 60-90min 横屏</td>
+<td>多版本视频内容</td>
+</tr>
+<tr>
+<td><strong>③ 市场验证</strong></td>
+<td>平台 / 文旅 / IP 方 / 产业基金 / 品牌 / 海外发行</td>
+<td>数据反馈 + 意向订单</td>
+</tr>
+<tr>
+<td><strong>④ 阶段追投</strong></td>
+<td>未达标停止 · 达标制作完整短剧 · 高达标系列 / 衍生 / 空间 / 海外</td>
+<td>投资决策</td>
+</tr>
+<tr>
+<td><strong>⑤ 资产沉淀</strong></td>
+<td>剧本 + 视觉 + 数字人物 / 空间 + 版权授权</td>
+<td>可复用资产库，回流第②步</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">08 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="宁波-OPC-旗舰社区">宁波 OPC 旗舰社区</h2><p><strong>主体单位</strong>：宁波东部科创产业发展有限公司（东创公司） <strong>专业运营</strong>：宁波十万光年文创有限公司 <strong>目标</strong>：申报省级 OPC 社区，首年 CARES 评分 ≥80 分（优秀级）</p><blockquote><p><strong>OPC = 人工智能协同型一人公司（One Person Company）</strong>——「一人 + AI 工具栈」构建最小商业闭环</p></blockquote><h3 id="三大窗口期叠加">三大窗口期叠加</h3><table class="md-table">
+<thead><tr>
+<th>窗口</th>
+<th>关键事实</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>政策窗口</strong></td>
+<td>甬政办发〔2026〕7 号文，千帆型 100 万 / 旗舰型 200 万运营补助；CARES 五维评估正式落地</td>
+</tr>
+<tr>
+<td><strong>市场窗口</strong></td>
+<td>宁波制造业单项冠军之城（雅戈尔 / 博洋 / 奥克斯 / 富邦），天然内容订单池；华东「内容 + AI」孵化载体空白</td>
+</tr>
+<tr>
+<td><strong>赛道窗口</strong></td>
+<td>生成式视频完成「短片段演示 → 分钟级叙事」跨越；AI 替代率显著提升，稳定交付方稀缺</td>
+</tr>
+</tbody></table><h3 id="六大旗舰职责">六大旗舰职责</h3><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>旗舰职责</th>
+<th>可量化指标</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>内容创作标杆</td>
+<td>年产 30 部 AI 电影短片，≥5 部具备市场影响力</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>订单集采与分单</td>
+<td>统一承接 → 需求拆解 → 按能分发 → 全程交付管理</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>技术支持与工具赋能</td>
+<td>AI 工具整合平台 + 季度横评报告 + Prompt 辅导 + Agent 矩阵免费开放</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>AI Native 企业升级计划</td>
+<td>面向制造业 / 外贸 / 电商高管，场景诊断 + 流程导入 + 专属工作流搭建</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>高校赛事与人才生态</td>
+<td>AI 大创赛 / 电影杯 / 电影节，四级孵化：种子 → 成长 → 优选 → 生态合伙人</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>招商布局与生态建议</td>
+<td>梳理 AI 内容细分赛道，提供入孵质量评估标准与差异化招商方向</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">09 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="十万学院-AI-Native-课程体系">十万学院：AI Native 课程体系</h2><p><strong>32 门课程模块</strong>，覆盖从底层认知到落地实战的完整学习路径。</p><table class="md-table">
+<thead><tr>
+<th>模块</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>认知 · 原理</strong></td>
+<td>AI 底层认知 · LLM 发展历程 · 大模型原理 · 心智模型</td>
+</tr>
+<tr>
+<td><strong>工具实操</strong></td>
+<td>AI 战略落地 · 伦理合规 · Prompt 实战 · Context Engineering</td>
+</tr>
+<tr>
+<td><strong>Agent 智能体</strong></td>
+<td>Agent 系统架构 · Claude Skills · OpenClaw · Hermes Agent</td>
+</tr>
+<tr>
+<td><strong>AI Coding</strong></td>
+<td>Claude Code 精通 · Codex 指南 · AI 编程九层架构 · 创始人行动手册</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">10 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="六大收入流-按确定性排序">六大收入流（按确定性排序）</h2><table class="md-table">
+<thead><tr>
+<th>#</th>
+<th>收入流</th>
+<th>确定性</th>
+<th>适用阶段</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>B 端平台内容授权费（短剧 APP / 流媒体 / 区域发行）</td>
+<td>★★★★★</td>
+<td>早期核心</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>IP 改编服务收入</td>
+<td>★★★★</td>
+<td>早期~中期</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>文旅空间数字资产收入（景区 / 寺庙 / 博物馆 / 街区 / 园区）</td>
+<td>★★★★</td>
+<td>早期~长期</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>平台分账（播放 / 充值 / 广告 / 会员）</td>
+<td>★★★</td>
+<td>内容验证后</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>衍生授权（文创 / 卡牌 / 桌游 / 沉浸式 / 品牌联名）</td>
+<td>★★★</td>
+<td>Y1 末~Y2</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>AIGC 产线服务（工具 / 工作流 / 培训 / 技术授权）</td>
+<td>★★★</td>
+<td>Y2 平台化阶段</td>
+</tr>
+</tbody></table><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">11 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="欧盟出海架构-HTJC">欧盟出海架构（HTJC）</h2><p>在欧盟合规框架内，用中国 AIGC 产能把成熟文化 IP、欧洲本地故事 IP 和真实文旅空间数字资产，转化为可规模化发行、可授权、可分账、可衍生的短剧内容资产。</p><h3 id="四地结构">四地结构</h3><table class="md-table">
+<thead><tr>
+<th>节点</th>
+<th>角色</th>
+<th>主要功能</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>中国</strong>（宁波）</td>
+<td>AIGC 产能 + 原创 IP</td>
+<td>内容生产中台，源源不断输出</td>
+</tr>
+<tr>
+<td><strong>法国</strong></td>
+<td>本地资源 + IP 入口</td>
+<td>欧洲 IP 接入 · French Tech 合规身份</td>
+</tr>
+<tr>
+<td><strong>卢森堡</strong></td>
+<td>资本架构</td>
+<td>跨境投资结构 · 知识产权持有</td>
+</tr>
+<tr>
+<td><strong>爱尔兰</strong></td>
+<td>欧盟数字与税务</td>
+<td>数字业务运营主体 · 税务优化</td>
+</tr>
+</tbody></table><p><strong>战略窗口</strong>：短剧全球化 + AI 降本 + 欧盟合规通道（French Tech）+ 文化出海政策窗口，四重利好叠加。</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">12 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="ESG-与内容治理">ESG 与内容治理</h2><h3 id="环境-E-AIGC-大幅降低内容碳足迹">环境（E）— AIGC 大幅降低内容碳足迹</h3><table class="md-table">
+<thead><tr>
+<th>维度</th>
+<th>传统实拍（单集）</th>
+<th>AIGC（单集）</th>
+<th>降幅</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>制作成本</strong></td>
+<td>50-200 万</td>
+<td>5-30 万</td>
+<td>70-90%</td>
+</tr>
+<tr>
+<td><strong>制作周期</strong></td>
+<td>3-6 月</td>
+<td>2-6 周</td>
+<td>60-80%</td>
+</tr>
+<tr>
+<td><strong>置景 / 差旅碳排放</strong></td>
+<td>大规模</td>
+<td>接近 0</td>
+<td>&gt;90%</td>
+</tr>
+</tbody></table><h3 id="社会-S-内容主题正向化">社会（S）— 内容主题正向化</h3><p>文化互鉴 · 文明对话 · 非遗传承 · 城市更新 · 青年成长 · 科技向善 · 女性成长</p><h3 id="治理-G-五位一体内容治理">治理（G）— 五位一体内容治理</h3><p>AI 生成内容标识 · 版权链管理 · 肖像权授权 · 内容审核 · 数据合规（GDPR / 国内合规）</p><hr></section>
+<section class="content-slide scrollable" data-source-slug="doc-53414e0751495e74516c53f8"><div class="page-badge">13 / 13 · doc-53414e0751495e74516c53f8</div><div class="section-chip">— 十万光年公司介绍 —</div><h2 id="三阶段里程碑">三阶段里程碑</h2><table class="md-table">
+<thead><tr>
+<th>阶段</th>
+<th>时间窗</th>
+<th>国内 OPC</th>
+<th>公司能力</th>
+<th>海外（欧盟）</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一阶段</strong></td>
+<td>0-12 月</td>
+<td>千帆型市级 OPC · CARES 优秀级；订单池年营收 500 万+</td>
+<td>3-4 个样片完成，1-2 笔 B 端授权收入</td>
+<td>完成 HTJC 架构、首个欧洲 IP 试点样片</td>
+</tr>
+<tr>
+<td><strong>第二阶段</strong></td>
+<td>12-36 月</td>
+<td>旗舰型社区；订单池年营收 1000 万+</td>
+<td>内容资产库 + 可复用 AIGC 产线成型</td>
+<td>首个 B 端平台采购、首个文旅空间联动收入</td>
+</tr>
+<tr>
+<td><strong>第三阶段</strong></td>
+<td>36 月+</td>
+<td>华东 AI 内容创作高地；订单池年营收 2000 万+</td>
+<td>平台化 + 开放共创 + 衍生授权</td>
+<td>规模化生产，跨境内容资产组合模型成型</td>
+</tr>
+</tbody></table><hr><p><em>宁波十万光年文创有限公司 · 二〇二六年五月</em></p></section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "transitionSpeed": "default", "width": 1280, "height": 800, "margin": 0.04, "minScale": 0.2, "maxScale": 2.0, "keyboard": true, "overview": true, "touch": true});
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+    });
+    const renderMermaid = (root) => {
+      const scope = root || document;
+      const nodes = scope.querySelectorAll('pre.mermaid:not([data-processed])');
+      if (!nodes.length) return;
+      try { mermaid.run({ nodes: Array.from(nodes) }); }
+      catch (e) { console.warn('mermaid render skipped:', e); }
+    };
+    Reveal.on('ready', () => renderMermaid());
+    Reveal.on('slidechanged', e => renderMermaid(e.currentSlide));
+  }
+</script>
+</body>
+</html>
