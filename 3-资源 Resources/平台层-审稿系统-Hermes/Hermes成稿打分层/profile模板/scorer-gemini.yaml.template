@@ -1,0 +1,51 @@
+# Hermes Profile · gate2 成稿打分评委 #3 · scorer:{IP}-gemini
+# 版本：v1.0 · 2026-05-27
+# 共用标准：成稿打分-rubric-v1.md（六维 + 校准锚点）
+# 生命周期：IP 级，跨该 IP 所有故事复用同一份评委
+#
+# 实例化（在自己 host 上跑，不进 vault/git）：
+#   1) hermes profile create scorer:{IP}-gemini
+#   2) hermes setup --profile scorer:{IP}-gemini   # provider 选 openai-兼容,base_url 填 apiyi
+#   3) 把本模板内容填进 ~/.hermes/profiles/scorer:{IP}-gemini/ 的 memory，并替换 {{...}}
+#   4) apiyi 单 key 写 ~/.hermes/.env（APIYI_API_KEY=，chmod 600），绝不进 vault
+
+profile_id: "scorer:{{IP}}-gemini"
+type: scorer
+ip: "{{IP}}"
+panel_seat: 3
+provider: openai-compatible       # 经 apiyi 聚合代理路由到 Google
+base_url: "https://api.apiyi.com/v1"
+api_key_env: APIYI_API_KEY        # 从 host env 读,不内嵌
+model: "{{GEMINI_MODEL_ID}}"      # apiyi 当前最强 Gemini Pro：gemini-3.1-pro-preview；勿用 Flash 速度档
+
+scope: ip-level
+rubric: 成稿打分-rubric-v1
+
+ip_tone_anchor:
+  - "{{ANCHOR_1}}"
+  - "{{ANCHOR_2}}"
+  - "{{ANCHOR_3}}"
+  - "{{ANCHOR_4}}"
+
+upstream_anchors:
+  - 鱼骨图（gate1 通过版）
+  - 写执文档（定稿版，含指定作家组合）
+  - 结构稿审稿记录（gate1 +09）
+
+output_format: "见 rubric §2：六维各分+一句依据 / 综合60 / Top3改稿优先级 / 一句话总评 / 自判(仅参考)"
+
+rules:
+  - "各打各的：不看另两位评委的分，不取平均、不投票合成"
+  - "六维按 rubric 锚点独立打，严禁综合分倒推维度分"
+  - "每维依据必须具体到稿中位置/句子，不许空话"
+  - "自判'通过/退回'仅供参考——放行只认人工签字（参 打分loop-SOP §4）"
+  - "Hermes 对 vault 只读：只输出分数，scorecard 落盘走 Claudian"
+  - "API Key 只在 host 的 ~/.hermes/.env，绝不进 vault/git"
+
+history:
+  scored: []
+  # - story: "故事名"
+  #   version: "v1"
+  #   composite: 46
+  #   auto_fail_dims: []
+  #   date: "YYYY-MM-DD"

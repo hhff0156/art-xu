@@ -153,6 +153,69 @@ PY
 
 ---
 
+# 成稿打分工作流 · gate2 三模型评委会（Claudian 行为规则）
+
+小说**成稿**的打分（gate2）已部署成共享 MCP 服务 `score-mcp`（部署在团队服务器 `mcp.swgn100k.com`，与 vault-media 同机、同一套 Bearer 鉴权）。三个异构模型 **Opus 4.7 / GPT-5.5 / Gemini 3.1 Pro** 经 apiyi 各自独立按统一 rubric 打分、**互不通气、不聚合**，返回三份 scorecard。系统全貌见 [[审稿系统-Hermes]]，流程见 [[打分loop-SOP]]，rubric 见 [[成稿打分-rubric-v1]]。
+
+## 硬性规则
+
+1. **成稿打分 = 调 `score-mcp` 的 `score_draft` 工具**，不要在本地手搓三次模型调用。服务器握 apiyi key、并行三模型、返回三份独立 scorecard（六维分 + Top3 改稿优先级 + 一句话总评 + 该模型自判）。
+2. **三家各打各的，不聚合**：放行与否由**人工**看三份分 + 稿子签字。Claude/服务都不得自动签 verdict。
+3. **服务 stateless，记忆/记录留 git 仓库**：把三份 scorecard 套 `打分记录.md.template` 写进 `1-项目 Projects/{IP}/{故事名}/审稿/{故事名}打分-v{N}.md`（写 project 属「需人工确认」，先点头）；跨故事「反复弱项/校准」记忆维护在仓库内 `3-资源 Resources/平台层-审稿系统-Hermes/Hermes成稿打分层/记忆/scorer-{IP}.MEMORY.md`（Hermes 格式，随 git 全队共享，谁打分谁 commit）。
+4. **模型版本不焊死**：以 apiyi 当前最强推理档为准（勿用 Flash/mini 速度档）。换版改服务器 `score_mcp.py` 的 `PANEL` 即可，源在仓库 `Hermes成稿打分层/server/score_mcp.py`。
+5. **密钥铁律**：apiyi key 只在服务器 `.env`；成员只在自己 `.claude/mcp.json` 放 `vmcp_` token，绝不进 git。
+
+## 成员一次性接入（在自己 `.claude/mcp.json` 加，token 用已有的 vault-media `vmcp_` 那把）
+
+```json
+"score-mcp": {
+  "type": "http",
+  "url": "https://mcp.swgn100k.com/score",
+  "headers": { "Authorization": "Bearer vmcp_你的token" }
+}
+```
+
+## 标准操作步骤（直接 HTTP 调 MCP）
+
+握手同 vault-media（initialize → notifications/initialized 取 `mcp-session-id`），端点换成 `https://mcp.swgn100k.com/score`。然后 `tools/call` 调 `score_draft`，`arguments` 传文本：
+
+```
+{ "name":"score_draft", "arguments":{
+    "draft":"<小说稿全文>",
+    "rubric":"<成稿打分-rubric-v1.md 全文>",
+    "upstream":"<鱼骨图 + 写执 等上游全文>",
+    "context":"<可选：作者品味-跨IP 等>",
+    "memory":"<可选：scorer-{IP}.MEMORY.md 内容>",
+    "story":"<故事名>", "version":"<第几稿>" } }
+```
+
+返回 `scorecards`（三份，每份含 `scores`/`reasons`/`composite`/`top3`/`summary`/`verdict`）。打分约 2 分钟（nginx 已设 600s 超时）。探活可先调 `health`。
+
+---
+
+# Skill 自我进化工作流 · 三模型逼问（Claudian 行为规则）
+
+我们的 skill 用**真实使用反馈 + 三模型评委会**持续进化(配方源自 [[人物_Garry_Tan]],见 [[概念_Evals]])。体系全貌见 [[skill进化-Hermes]],流程见 [[skill进化-SOP]],测试规范见 [[evals规范]]。评委会复用同一个 `score-mcp` 服务的 `improve_skill` 工具。
+
+## 硬性规则
+
+1. **员工用完任意团队 skill,主动写 field report**:当用户说"我用完 X skill" / "记一下用 X 遇到的问题" / 或你判断刚用了某团队 skill 且有改进点时,**按 `field-report模板.md.template` 写一份带「真实输入 + skill 实际输出 + 哪里不对 + 期望」的报告**(只写一句抽象抱怨没用——评委会要看真实 I/O 才能"尝菜"),然后 `python3 平台层-skill进化-Hermes/scripts/collect_report.py {skill} <报告>` 入队。敏感信息先脱敏。
+2. **进化是批量 + 人审,不是 per-report 自动改**:攒够(默认≥3)或维护者说"进化 X"才跑 `evolve.py {skill}`。它只产出**提案**(skill diff + 回归测试),**绝不自动改 skill**。skill 是团队共享资产(治理类),落地由维护者 review 后手动执行。
+3. **改进必须落两层测试**:每条采纳的改法配一条**确定性回归断言**(进 `队列/{skill}/evals/`,`run_eval.py` 跑)+ 必要时 LLM-judge 语义判据。只靠 LLM-judge 会漂移、会被刷分。
+4. **被修复的 field report → 永久 eval 用例**,`source` 指回原报告;以后谁把它改坏,`run_eval.py` 立刻红。
+5. **triage**:不是所有"问题"都改 skill——分清 skill 的锅 / 用户输入问题 / 模型能力天花板。
+6. **落地后**:skill-board 该 skill 版本号 +1 记一条日志,对应 report `status` 改 `resolved`。
+
+## 触发语(用户对 Claudian 说)
+
+| 用户说 | Claudian 动作 |
+|---|---|
+| 「记一下我用 {skill} 遇到的问题」/「我用完 {skill} 了」 | 按模板写 field report(带真实 I/O)→ collect_report 入队 |
+| 「进化 {skill}」/「{skill} 攒够了跑一轮」 | `evolve.py {skill}` → 三模型提案 → 提示维护者 review,**不自动改 skill** |
+| 「跑 {skill} 的回归」 | `run_eval.py {skill}` → 确定性断言全绿才算没回归 |
+
+---
+
 # Lesson 工作流指令映射（Claudian 行为规则）
 
 本节是给 Claudian 自己读的执行手册：用户说出下列任意自然语言指令时，按对应的精确操作执行。

@@ -1,0 +1,20 @@
+{
+  "skill": "git-commit-helper",
+  "rounds": [
+    {
+      "date": "2026-05-27",
+      "reports": 1,
+      "composites": [
+        5,
+        5,
+        4
+      ],
+      "weak_dims": [
+        "流程完备",
+        "输出正确",
+        "鲁棒性",
+        "清晰可执行"
+      ]
+    }
+  ]
+}
