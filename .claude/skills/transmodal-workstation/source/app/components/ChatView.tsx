@@ -126,6 +126,39 @@ export function ChatView() {
     }
   }, [messages, convId]);
 
+  // Vault-side persistence for cross-conversation reference. Debounced 200ms
+  // to coalesce streaming deltas — a long assistant turn can emit 50+ state
+  // updates; we only need the final shape for Read-from-another-tab.
+  const persistTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (!convId || messages.length === 0) return;
+    if (persistTimerRef.current) clearTimeout(persistTimerRef.current);
+    persistTimerRef.current = setTimeout(() => {
+      const flat = messages.map((m) => {
+        const textFromBlocks =
+          m.blocks
+            ?.filter((b): b is TextBlock => b.type === "text")
+            .map((b) => b.text)
+            .join("\n") ?? "";
+        return {
+          role: m.role,
+          content: m.content ?? textFromBlocks,
+          ts: m.ts,
+        };
+      });
+      fetch("/api/chat/persist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ convId, messages: flat }),
+      }).catch(() => {
+        /* fire-and-forget; persist failures must not break chat UX */
+      });
+    }, 200);
+    return () => {
+      if (persistTimerRef.current) clearTimeout(persistTimerRef.current);
+    };
+  }, [messages, convId]);
+
   useEffect(() => {
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));

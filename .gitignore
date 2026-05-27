@@ -116,6 +116,11 @@ credentials.json
 # *.mov
 # *.wav
 
+# --- transmodal-workstation per-conv runtime snapshots ---
+# 每个 workstation tab 的对话历史会落盘到 20_Members/<user>/.workstation/convs/<convId>.md,
+# 用于跨会话引用(让 tab A 能 Read tab B 的历史)。纯本机 runtime,不进 git。
+20_Members/*/.workstation/
+
 # ============================================
 # 保留(不要 ignore):
 # - .obsidian/plugins/*(整目录除 data.json,团队装同一套)
