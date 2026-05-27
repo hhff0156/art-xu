@@ -46,7 +46,7 @@ aliases: ["Mnemosyne 副轨晋升 gate"]
 
 | Gate | 层级 | 触发 | 维度 |
 |---|---|---|---|
-| gate 1(结构稿审稿) | PROJECT LAW | 鱼骨图定稿后 | [[平台层-审稿系统/README\|审稿系统]] 4 层满分门槛 |
+| gate 1(结构稿审稿) | PROJECT LAW | 鱼骨图定稿后 | [[3-资源 Resources/平台层-审稿系统-Hermes/README\|审稿系统]] 4 层满分门槛 |
 | gate 2(小说定稿) | PROJECT LAW | 小说定稿 | [[平台-档-2026-5DIM 五维评估\|5DIM]]-小说版 |
 | gate 3(剧本定稿) | PROJECT LAW | 剧本定稿 | [[平台-档-2026-5DIM 五维评估\|5DIM]]-剧本版 |
 | **副轨晋升 gate(本文件)** | **PRODUCT LAW** | **副轨发布 + 市场验证后** | **产品级维度** |

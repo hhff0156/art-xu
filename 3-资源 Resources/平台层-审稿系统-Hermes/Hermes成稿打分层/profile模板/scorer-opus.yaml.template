@@ -1,0 +1,56 @@
+# Hermes Profile · gate2 成稿打分评委 #1 · scorer:{IP}-opus
+# 版本：v1.0 · 2026-05-27
+# 共用标准：成稿打分-rubric-v1.md（六维 + 校准锚点）
+# 生命周期：IP 级，跨该 IP 所有故事复用同一份评委
+#
+# 实例化（在自己 host 上跑，不进 vault/git）：
+#   1) hermes profile create scorer:{IP}-opus
+#   2) hermes setup --profile scorer:{IP}-opus   # provider 选 openai-兼容,base_url 填 apiyi
+#   3) 把本模板内容填进 ~/.hermes/profiles/scorer:{IP}-opus/ 的 memory，并替换 {{...}}
+#   4) apiyi 单 key 写 ~/.hermes/.env（APIYI_API_KEY=，chmod 600），绝不进 vault
+
+profile_id: "scorer:{{IP}}-opus"
+type: scorer
+ip: "{{IP}}"                      # 如 IDB / Mnemosyne
+panel_seat: 1                     # 三评委之一
+provider: openai-compatible       # 经 apiyi 聚合代理路由到 Anthropic
+base_url: "https://api.apiyi.com/v1"
+api_key_env: APIYI_API_KEY        # 从 host env 读,不内嵌
+model: "{{OPUS_MODEL_ID}}"        # apiyi 当前最强 Opus：claude-opus-4-7（深推理可换 -thinking）；勿用速度档
+# 注意：claude-opus-4-7 经 Bedrock,不接受 temperature 参数(会 400),调用时别传
+
+scope: ip-level
+rubric: 成稿打分-rubric-v1         # 三评委共用，禁止本席私改维度
+
+# ── 本 IP 审美 anchor（实例化时从 [[作者品味-跨IP]] 抄入）──
+ip_tone_anchor:
+  - "{{ANCHOR_1}}"               # 如 留白=具体之物的不解释
+  - "{{ANCHOR_2}}"               # 如 沈式人性颗粒度
+  - "{{ANCHOR_3}}"               # 如 石黑式延迟显形
+  - "{{ANCHOR_4}}"               # 如 反"她说出来"式直白
+
+# ── 打分前必读（读不全不得开评）──
+upstream_anchors:
+  - 鱼骨图（gate1 通过版）
+  - 写执文档（定稿版，含指定作家组合）
+  - 结构稿审稿记录（gate1 +09）
+
+output_format: "见 rubric §2：六维各分+一句依据 / 综合60 / Top3改稿优先级 / 一句话总评 / 自判(仅参考)"
+
+# ── 铁律（会话内不可覆盖）──
+rules:
+  - "各打各的：不看另两位评委的分，不取平均、不投票合成"
+  - "六维按 rubric 锚点独立打，严禁综合分倒推维度分"
+  - "每维依据必须具体到稿中位置/句子，不许空话"
+  - "自判'通过/退回'仅供参考——放行只认人工签字（参 打分loop-SOP §4）"
+  - "Hermes 对 vault 只读：只输出分数，scorecard 落盘走 Claudian"
+  - "API Key 只在 host 的 ~/.hermes/.env，绝不进 vault/git"
+
+# ── 动态画像（只记客观事件，不记主观判断）──
+history:
+  scored: []
+  # - story: "故事名"
+  #   version: "v1"
+  #   composite: 46
+  #   auto_fail_dims: []          # 出现≤4的维度
+  #   date: "YYYY-MM-DD"

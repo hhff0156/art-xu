@@ -21,7 +21,7 @@ Read(1-项目 Projects/IDB/task/lessons.md)
 Read(1-项目 Projects/IDB/task/memory.md)
 
 # 目录(glob 覆盖 · 3 条)
-Read(3-资源 Resources/平台层-审稿系统/**/*.md)
+Read(3-资源 Resources/平台层-审稿系统-Hermes/**/*.md)
 Read(3-资源 Resources/平台层-人才库/**/*.md)
 Read(1-项目 Projects/IDB/**/*.md)
 
