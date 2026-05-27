@@ -213,3 +213,169 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-27 10:41:24 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `5c4fa17` vault backup: 2026-05-27 10:39:42 — marx
+- `602d3bd` vault backup: 2026-05-27 10:09:41 — marx
+- `943bf55` vault backup: 2026-05-27 09:39:41 — marx
+- `6dca02a` vault backup: 2026-05-27 09:03:11 — marx
+- `4fc923c` vault backup: 2026-05-27 08:33:11 — marx
+- `c9caf67` vault backup: 2026-05-27 07:59:52 — marx
+
+**Changes:**
+
+```
+ .../conv-1779807195313-5beww3a60.meta.json         |  12 +-
+ .../conv-1779810392101-7601bgzu8.meta.json         |  12 +-
+ .../conv-1779810497716-oyjyhpyyy.meta.json         |  14 +-
+ .../conv-1779842124330-fw0tz5anc.meta.json         | 236 +++++
+ .../conv-1779848324332-hv4drd4sf.meta.json         | 945 +++++++++++++++++++++
+ .../水杯写作执行文档.md => 杯水/杯水写作执行文档.md} |  20 +-
+ .../IDB/{水杯/水杯小说.md => 杯水/杯水小说.md}     |  53 +-
+ .../{水杯/水杯小说责编.md => 杯水/杯水小说责编.md} |  24 +-
+ .../IDB/{水杯/水杯树状图.md => 杯水/杯水树状图.md} |  10 +-
+ .../IDB/{水杯/水杯鱼骨图.md => 杯水/杯水鱼骨图.md} |  14 +-
+ 2-领域 Areas/IDB-IP/_admin/vi/idb-logo-main.png    | Bin 0 -> 346262 bytes
+ 2-领域 Areas/IDB-IP/_admin/vi/idb-logo-主视觉.md   |  44 +
+ .../beishui-cup-empty-closure-20260527.png         | Bin 0 -> 1125588 bytes
+ .../beishui-cup-looking-up-20260527.png            | Bin 0 -> 1833406 bytes
+ .../beishui-cup-quiet-presence-20260527.png        | Bin 0 -> 1274147 bytes
+ .../attachments/beishui-girl-found-20260527.png    | Bin 0 -> 1259592 bytes
+ .../attachments/beishui-girl-last-sip-20260527.png | Bin 0 -> 1344063 bytes
+ .../attachments/beishui-girl-longing-20260527.png  | Bin 0 -> 1332206 bytes
+ .../idb-combined-lockup-v1-20260527.png            | Bin 0 -> 1463600 bytes
+ .../idb-combined-lockup-v2-20260527.png            | Bin 0 -> 1017320 bytes
+ .../idb-combined-lockup-v3-20260527.png            | Bin 0 -> 1049768 bytes
+ .../idb-combined-lockup-v4-20260527.png            | Bin 0 -> 994154 bytes
+ .../idb-combined-lockup-v5-20260527.png            | Bin 0 -> 1026119 bytes
+ .../idb-combined-lockup-v6-20260527.png            | Bin 0 -> 668235 bytes
+ .../idb-combined-lockup-v7-20260527.png            | Bin 0 -> 1046083 bytes
+ .../idb-combined-lockup-v8-20260527.png            | Bin 0 -> 1036450 bytes
+ .../marx/attachments/idb-composite-v1-20260527.png | Bin 0 -> 551687 bytes
+ .../marx/attachments/idb-composite-v2-20260527.png | Bin 0 -> 610131 bytes
+ .../marx/attachments/idb-composite-v3-20260527.png | Bin 0 -> 376115 bytes
+ .../marx/attachments/idb-composite-v4-20260527.png | Bin 0 -> 427408 bytes
+ .../marx/attachments/idb-composite-v5-20260527.png | Bin 0 -> 346262 bytes
+ .../attachments/mnm-a1-entropy-crack-20260527.png  | Bin 0 -> 768026 bytes
+ .../attachments/mnm-a2-galaxy-hook-20260527.png    | Bin 0 -> 767309 bytes
+ .../attachments/mnm-a3-broken-spear-20260527.png   | Bin 0 -> 733212 bytes
+ .../attachments/mnm-b1-chu-phoenix-20260527.png    | Bin 0 -> 667315 bytes
+ .../marx/attachments/mnm-b2-iron-fist-20260527.png | Bin 0 -> 573424 bytes
+ .../mnm-b3-entropy-serpent-20260527.png            | Bin 0 -> 709727 bytes
+ .../attachments/mnm-c1-five-strokes-20260527.png   | Bin 0 -> 523419 bytes
+ .../attachments/mnm-c2-exodus-arrow-20260527.png   | Bin 0 -> 556500 bytes
+ .../marx/attachments/mnm-c3-gap-ring-20260527.png  | Bin 0 -> 639351 bytes
+ .../attachments/mnm-d1-broken-wing-20260527.png    | Bin 0 -> 790898 bytes
+ .../mnm-d2-broken-sword-standing-20260527.png      | Bin 0 -> 722278 bytes
+ .../attachments/mnm-d3-angular-spiral-20260527.png | Bin 0 -> 592174 bytes
+ .../mnm-e1-starship-silhouette-20260527.png        | Bin 0 -> 730597 bytes
+ .../attachments/mnm-e2-mech-spine-20260527.png     | Bin 0 -> 780843 bytes
+ .../attachments/mnm-e3-badge-gold-20260527.png     | Bin 0 -> 1019590 bytes
+ .../mnm-e3-dragon-silhouette-20260527.png          | Bin 0 -> 786635 bytes
+ .../attachments/mnm-e3-final-dark-20260527.png     | Bin 0 -> 803477 bytes
+ .../attachments/mnm-e3-final-light-20260527.png    | Bin 0 -> 774928 bytes
+ .../mnm-f1-double-gap-ring-20260527.png            | Bin 0 -> 636741 bytes
+ .../attachments/mnm-f2-gate-arrow-20260527.png     | Bin 0 -> 632952 bytes
+ .../mnm-f3-five-notch-ring-20260527.png            | Bin 0 -> 793991 bytes
+ .../attachments/mnm-g1-cracked-hook-20260527.png   | Bin 0 -> 771489 bytes
+ .../mnm-g2-horizontal-broken-sword-20260527.png    | Bin 0 -> 731265 bytes
+ .../mnm-g3-twin-serpents-facing-20260527.png       | Bin 0 -> 823393 bytes
+ .../attachments/mnm-g4-badge-crimson-20260527.png  | Bin 0 -> 742409 bytes
+ .../mnm-g4-broken-wing-phoenix-20260527.png        | Bin 0 -> 674314 bytes
+ .../attachments/mnm-g4-final-dark-20260527.png     | Bin 0 -> 386594 bytes
+ .../attachments/mnm-g4-final-light-20260527.png    | Bin 0 -> 669146 bytes
+ .../attachments/mnm-g5-spine-halberd-20260527.png  | Bin 0 -> 770943 bytes
+ .../mnm-g6-dragon-head-seal-20260527.png           | Bin 0 -> 721773 bytes
+ .../mnm-g7-three-ships-arrow-20260527.png          | Bin 0 -> 708613 bytes
+ .../attachments/mnm-g8-badge-blue-20260527.png     | Bin 0 -> 1563576 bytes
+ .../attachments/mnm-g8-final-dark-20260527.png     | Bin 0 -> 804759 bytes
+ .../attachments/mnm-g8-final-light-20260527.png    | Bin 0 -> 665271 bytes
+ .../attachments/mnm-g8-top-notch-ring-20260527.png | Bin 0 -> 707986 bytes
+ .../mnm-g9-square-gate-arrow-20260527.png          | Bin 0 -> 621980 bytes
+ 20_Members/marx/push-log.md                        |  42 +
+ 3-资源 Resources/AI Digest wiki/概念/概念_Agent.md |  30 +-
+ 3-资源 Resources/AI Digest wiki/概念/概念_RL.md    |  40 +-
+ .../AI Digest wiki/概念/概念_Sandbox.md            |  47 +
+ 3-资源 Resources/AI Digest wiki/概念/概念_Skill.md |  58 ++
+ .../AI Digest wiki/概念/概念_Tokenmaxxing.md       |  34 +-
+ ...opher-amanda-askell-on-fake-blog-posts-under.md |  29 +
+ ...ceo-aaron-levie-on-why-ai-will-not-kill-jobs.md |  30 +
+ ...-burazin-on-why-aws-and-azure-cannot-run-aut.md |  65 ++
+ ...very-ceo-dan-shipper-on-the-pope-s-ai-moment.md |  29 +
+ ...partner-nikunj-kothari-on-why-vcs-must-build.md |  30 +
+ ...ner-peter-steinberger-on-dependency-diets-an.md |  34 +
+ ...m-peter-yang-on-tokenmaxxing-and-skill-files.md |  33 +
+ ...hy-aws-and-azure-cannot-run-autonomous-ai-原.md |  62 ++
+ ...annot-run-autonomous-ai-人物_ivan_burazin-公.md |  55 ++
+ ...-garry-tan-on-using-three-frontier-models-as.md |  32 +
+ ...物_aaron_levie-ceo-of-公司_box-on-ai-and-jobs.md |  30 +
+ ...n-why-ai-will-not-kill-jobs-原推-https-x-com-l.md |  30 +
+ ...hy-ai-doesn-t-kill-jobs-it-raises-everyone-s-2.md |  30 +
+ ...-why-ai-doesn-t-kill-jobs-it-raises-everyone-s.md |  30 +
+ .../2026-05-27/人物_aaron_levie-公司_box-ceo-2.md  |  30 +
+ ...aaron_levie-公司_box-ceo-on-ai-就业与-无限期待.md |  34 +
+ ...��司_box-ceo-why-the-ai-kills-jobs-thesis-keeps.md |  40 +
+ ...ll-disclaims-any-blog-posts-attributed-to-her-.md |  29 +
+ ...nda_askell-philosopher-ethicist-公司_anthropic.md |  29 +
+ ...-public-notice-on-fake-blog-posts-under-her--2.md |  29 +
+ ...ll-public-notice-on-fake-blog-posts-under-her-.md |  29 +
+ ...-公司_anthropic-philosopher-ethicist-a-short-i.md |  29 +
+ ...nda_askell-公司_anthropic-philosopher-ethicist.md |  29 +
+ ...�司_anthropic-哲学家提醒-那些-我写的博客-不是我.md |  31 +
+ ...tices-the-pope-echoing-公司_every-from-2024-原.md |  29 +
+ ...n_shipper-the-pope-babel-and-every-from-2024-2.md |  33 +
+ ...dan_shipper-the-pope-babel-and-every-from-2024.md |  33 +
+ ...per-公司_every-ceo-the-pope-accidentally-on-ai.md |  29 +
+ .../人物_dan_shipper-公司_every-ceo-的两条引用.md  |  33 +
+ ...n-making-agents-self-improve-via-skill-files-a.md |  29 +
+ ...dent-ceo-of-公司_y_combinator-on-running-概念_.md |  31 +
+ ...n-skill-files-into-self-improving-systems-wi-2.md |  30 +
+ ...urn-skill-files-into-self-improving-systems-wi.md |  30 +
+ ...�司_y_combinator-ceo-详解-llm-as-judge-评测闭环.md |  37 +
+ ...�物_garry_tan-公司_y_combinator-president-ceo.md |  29 +
+ ...司_ycombinator-president-ceo-use-frontier-model.md |  31 +
+ ...ytona-on-人物_matt_turck-why-aws-and-azure-c-2.md |  51 ++
+ ...daytona-on-人物_matt_turck-why-aws-and-azure-c.md |  51 ++
+ ...on-人物_matt_turck-s-mad-podcast-why-aws-and-a.md |  68 ++
+ ...公司_daytona-ceo-on-the-mad-podcast-why-aws-an.md |  51 ++
+ ...�司_daytona-ceo-on-人物_matt_turck-s-mad-podcas.md |  45 +
+ ..._ivan_burazin-why-公司_aws-and-公司_microsoft_az.md |  66 ++
+ ...i-on-why-a-vc-has-to-build-原推-https-x-com-ni.md |  29 +
+ .../人物_nikunj_kothari-why-this-vc-builds-2.md    |  29 +
+ .../人物_nikunj_kothari-why-this-vc-builds.md      |  29 +
+ ...i-公司_fpv_ventures-partner-on-why-vcs-should-.md |  29 +
+ ...i-公司_fpv_ventures-partner-why-this-vc-keeps-.md |  29 +
+ ...��物_nikunj_kothari-公司_fpv_ventures-partner.md |  29 +
+ ...ari-公司_fpv_ventures-合伙人-vc-必须亲自-build.md |  31 +
+ ...rger-on-the-产品_openclaw-dependency-purge-and.md |  29 +
+ ...er-purging-deps-from-产品_openclaw-and-a-war-2.md |  39 +
+ ...rger-purging-deps-from-产品_openclaw-and-a-war.md |  39 +
+ ...rger-产品_openclaw-creator-killing-fat-deps-wr.md |  34 +
+ ..._peter_steinberger-产品_openclaw-公司_openai-2.md |  31 +
+ ...er-产品_openclaw-公司_openai-on-dep-bloat-and-.md |  36 +
+ ...��_peter_steinberger-产品_openclaw-公司_openai.md |  30 +
+ ...inberger-产品_openclaw-的依赖瘦身与-skill-减肥.md |  34 +
+ ...dex-vs-claude-tokenmaxxing-and-systems-first-2.md |  45 +
+ ...codex-vs-claude-tokenmaxxing-and-systems-first.md |  45 +
+ ...on-codex-vs-claude-tokenmaxxing-and-shipping-w.md |  33 +
+ ...uct-at-公司_roblox-on-coding-agents-概念_token.md |  38 +
+ .../人物_peter_yang-product-公司_roblox.md         |  33 +
+ ...�司_roblox-pm-ai-newsletter-operator-codex-vs-c.md |  37 +
+ ...��司_roblox-pm-runs-a-140k-reader-ai-newsletter.md |  33 +
+ ...peter_yang-公司_roblox-pm-先建系统才是新的-mvp.md |  40 +
+ .../2026-05-27/公司_box-ceo-人物_aaron_levie.md    |  30 +
+ .../2026-05-27/公司_every-ceo-人物_dan_shipper.md  |  29 +
+ ...��司_fpv_ventures-partner-人物_nikunj_kothari.md |  29 +
+ .../公司_y_combinator-ceo-人物_garry_tan.md        |  30 +
+ Inbox/AI Digest/2026-05-27 AI Builders Digest.md   | 214 -----
+ 概念_Evals.md                                      |  43 +
+ 144 files changed, 3977 insertions(+), 348 deletions(-)
+```
+
+---

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《杯水》· 生图方向选卡</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d12;
+  --surface: #161620;
+  --border: #252535;
+  --border-hover: #484868;
+  --text-primary: #ddd4c8;
+  --text-secondary: #7a6e64;
+  --text-muted: #3e3a36;
+  --accent: #8878a8;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* Header */
+.page-header { text-align: center; margin-bottom: 3.5rem; }
+.page-title {
+  font-size: 1.55rem;
+  font-weight: 300;
+  letter-spacing: .25em;
+  color: #c8b8aa;
+  margin-bottom: .5rem;
+}
+.page-sub {
+  font-size: .78rem;
+  color: var(--text-muted);
+  letter-spacing: .12em;
+}
+
+/* Section */
+.section { max-width: 1140px; margin: 0 auto 2.5rem; }
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: .82rem;
+  color: var(--text-secondary);
+  letter-spacing: .12em;
+  margin-bottom: 1.1rem;
+  padding-left: .2rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 3px; height: 16px;
+  background: var(--accent);
+  border-radius: 2px;
+  opacity: .6;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 440px) { .grid { grid-template-columns: 1fr; } }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.55);
+  border-color: var(--border-hover);
+}
+
+.card-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: #0a0a0f;
+}
+.card-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s ease;
+}
+.card:hover .card-thumb img { transform: scale(1.05); }
+
+.badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: rgba(0,0,0,.68);
+  backdrop-filter: blur(6px);
+  color: #b8a898;
+  font-size: .7rem;
+  padding: 3px 9px;
+  border-radius: 5px;
+  letter-spacing: .08em;
+}
+
+.zoom-icon {
+  position: absolute;
+  bottom: 10px; right: 10px;
+  background: rgba(0,0,0,.5);
+  backdrop-filter: blur(6px);
+  color: rgba(255,255,255,.5);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.card:hover .zoom-icon { opacity: 1; }
+
+.card-body {
+  padding: .85rem 1rem .95rem;
+}
+.card-num {
+  font-size: .7rem;
+  color: var(--accent);
+  letter-spacing: .1em;
+  opacity: .7;
+  margin-bottom: .25rem;
+}
+.card-name {
+  font-size: .97rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-bottom: .3rem;
+}
+.card-desc {
+  font-size: .78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* Hint */
+.hint {
+  text-align: center;
+  font-size: .72rem;
+  color: var(--text-muted);
+  margin-top: 2.5rem;
+  letter-spacing: .1em;
+}
+
+/* ══════════════════════ LIGHTBOX ══════════════════════ */
+#lb {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5,5,10,.94);
+  z-index: 9000;
+  user-select: none;
+}
+#lb.on { display: block; }
+
+/* The "stage" where image lives */
+#lb-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+}
+#lb-stage.drag { cursor: grabbing; }
+
+#lb-img {
+  position: absolute;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+  /* natural size; JS sets width/height */
+}
+
+/* Top bar */
+#lb-top {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.7), transparent);
+  z-index: 9100;
+  pointer-events: none;
+}
+#lb-counter {
+  font-size: .75rem;
+  color: rgba(200,190,180,.6);
+  letter-spacing: .1em;
+}
+.lb-top-btn {
+  pointer-events: all;
+  background: rgba(255,255,255,.08);
+  border: none;
+  color: #d8d0c8;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  backdrop-filter: blur(8px);
+  transition: background .18s;
+}
+.lb-top-btn:hover { background: rgba(255,255,255,.2); }
+
+/* Prev / Next */
+.lb-nav {
+  position: fixed;
+  top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.07);
+  border: none;
+  color: #d8d0c8;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  backdrop-filter: blur(8px);
+  transition: background .18s, opacity .18s;
+  z-index: 9100;
+}
+.lb-nav:hover { background: rgba(255,255,255,.18); }
+.lb-nav:disabled { opacity: .2; cursor: default; }
+#lb-prev { left: 14px; }
+#lb-next { right: 14px; }
+
+/* Bottom info + zoom */
+#lb-bottom {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  padding: 1.4rem 1.5rem 1.2rem;
+  background: linear-gradient(to top, rgba(0,0,0,.8) 60%, transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 9100;
+  pointer-events: none;
+}
+#lb-info { flex: 1; min-width: 0; }
+.lbi-badge { font-size: .72rem; color: var(--accent); opacity: .8; margin-bottom: 3px; letter-spacing: .08em; }
+.lbi-name  { font-size: 1.05rem; color: #ece4d8; font-weight: 500; }
+.lbi-desc  { font-size: .8rem; color: #7a7068; margin-top: 5px; line-height: 1.5; }
+
+/* Zoom controls */
+#lb-zoom {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.zb {
+  background: rgba(255,255,255,.08);
+  border: none;
+  color: #d8d0c8;
+  cursor: pointer;
+  border-radius: 7px;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  backdrop-filter: blur(8px);
+  transition: background .15s;
+}
+.zb:hover { background: rgba(255,255,255,.2); }
+#lb-zoom-pct {
+  font-size: .75rem;
+  color: rgba(200,180,160,.55);
+  min-width: 44px;
+  text-align: center;
+  letter-spacing: .04em;
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-title">《杯水》· 生图方向选卡</div>
+  <div class="page-sub">GPT-image-2 · 2026-05-27 · 点击放大 · 滚轮缩放 · 拖拽平移</div>
+</div>
+
+<div class="section">
+  <div class="section-label">🥤 水杯图 · 三个方向</div>
+  <div class="grid" id="cup-grid"></div>
+</div>
+
+<div class="section">
+  <div class="section-label">👤 女主图 · 三个方向</div>
+  <div class="grid" id="girl-grid"></div>
+</div>
+
+<div class="hint">← → 切换图片 &nbsp;·&nbsp; 滚轮 / ± 键缩放 &nbsp;·&nbsp; 拖拽平移 &nbsp;·&nbsp; Esc 关闭 &nbsp;·&nbsp; 0 重置视图</div>
+
+<!-- Lightbox -->
+<div id="lb">
+  <div id="lb-stage">
+    <img id="lb-img" src="" alt="">
+  </div>
+
+  <div id="lb-top">
+    <span id="lb-counter"></span>
+    <button class="lb-top-btn" id="lb-close" title="关闭 Esc">✕</button>
+  </div>
+
+  <button class="lb-nav" id="lb-prev" title="上一张 ←">‹</button>
+  <button class="lb-nav" id="lb-next" title="下一张 →">›</button>
+
+  <div id="lb-bottom">
+    <div id="lb-info">
+      <div class="lbi-badge" id="lbi-badge"></div>
+      <div class="lbi-name"  id="lbi-name"></div>
+      <div class="lbi-desc"  id="lbi-desc"></div>
+    </div>
+    <div id="lb-zoom">
+      <button class="zb" id="zout" title="缩小 -">−</button>
+      <span id="lb-zoom-pct">100%</span>
+      <button class="zb" id="zin"  title="放大 +">+</button>
+      <button class="zb" id="zrst" title="重置 0">⊙</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Data ── */
+const items = [
+  { grid:'cup-grid',  badge:'水杯 · 方向①', name:'「静静等你」',     desc:'台灯旁满杯，水面如镜——他一直在这里',               file:'attachments/beishui-cup-quiet-presence-20260527.png' },
+  { grid:'cup-grid',  badge:'水杯 · 方向②', name:'「终于空了」',     desc:'电脑蓝光打在空杯——告别已经完成',                   file:'attachments/beishui-cup-empty-closure-20260527.png'  },
+  { grid:'cup-grid',  badge:'水杯 · 方向③', name:'「从杯底仰望」',   desc:'故事里的固定机位——从水中向上，波光粼粼',             file:'attachments/beishui-cup-looking-up-20260527.png'    },
+  { grid:'girl-grid', badge:'女主 · 方向①', name:'「思念不说出口」', desc:'台灯侧脸，凝视远处，多年沉默的克制',                 file:'attachments/beishui-girl-longing-20260527.png'      },
+  { grid:'girl-grid', badge:'女主 · 方向②', name:'「被接住的那一刻」',desc:'屏幕蓝光，一滴泪，石头般静止的动容',                file:'attachments/beishui-girl-found-20260527.png'        },
+  { grid:'girl-grid', badge:'女主 · 方向③', name:'「最后那口水」',   desc:'低头捧着空杯，暖蓝光交汇，三枝干同时解除',           file:'attachments/beishui-girl-last-sip-20260527.png'     },
+];
+
+/* ── Build cards ── */
+items.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-thumb">
+      <img src="${item.file}" alt="${item.name}" loading="lazy">
+      <div class="badge">${item.badge}</div>
+      <div class="zoom-icon">⤢</div>
+    </div>
+    <div class="card-body">
+      <div class="card-num">${item.badge}</div>
+      <div class="card-name">${item.name}</div>
+      <div class="card-desc">${item.desc}</div>
+    </div>`;
+  card.addEventListener('click', () => lbOpen(i));
+  document.getElementById(item.grid).appendChild(card);
+});
+
+/* ── Lightbox state ── */
+const lb      = document.getElementById('lb');
+const stage   = document.getElementById('lb-stage');
+const img     = document.getElementById('lb-img');
+const counter = document.getElementById('lb-counter');
+const prevBtn = document.getElementById('lb-prev');
+const nextBtn = document.getElementById('lb-next');
+
+let cur = 0;
+// Transform state
+let scale = 1, px = 0, py = 0;
+// Drag state
+let drag = false, dragSx = 0, dragSy = 0, dragPx = 0, dragPy = 0;
+// Pinch state
+let pinchDist = 0, pinchScale = 1;
+
+const SCALE_MIN = .3, SCALE_MAX = 10;
+
+/* ── Fit image into stage ── */
+function fitSize() {
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const nw = img.naturalWidth  || sw * .9;
+  const nh = img.naturalHeight || sh * .9;
+  const ratio = Math.min((sw * .92) / nw, (sh * .88) / nh, 1);
+  img.style.width  = (nw * ratio) + 'px';
+  img.style.height = (nh * ratio) + 'px';
+}
+
+function applyTx(animated) {
+  if (animated) img.style.transition = 'transform .2s ease';
+  else          img.style.transition = '';
+
+  // Clamp pan so image edge doesn't drift too far off
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const iw = parseFloat(img.style.width)  * scale;
+  const ih = parseFloat(img.style.height) * scale;
+  const marginX = Math.max(iw * .4, sw  * .2);
+  const marginY = Math.max(ih * .4, sh * .2);
+  px = Math.min(marginX,  Math.max(px, sw  - iw - marginX));
+  py = Math.min(marginY,  Math.max(py, sh - ih - marginY));
+
+  img.style.transform = `translate(${px}px,${py}px) scale(${scale})`;
+  document.getElementById('lb-zoom-pct').textContent = Math.round(scale * 100) + '%';
+  if (animated) setTimeout(() => img.style.transition = '', 220);
+}
+
+function resetView(animated) {
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const iw = parseFloat(img.style.width)  || sw;
+  const ih = parseFloat(img.style.height) || sh;
+  scale = 1;
+  px = (sw - iw) / 2;
+  py = (sh - ih) / 2;
+  applyTx(animated);
+}
+
+/* ── Load image ── */
+function lbLoad(idx) {
+  cur = idx;
+  const item = items[idx];
+  img.style.transform = '';
+  img.src = '';
+  img.onload = () => { fitSize(); resetView(false); };
+  img.src  = item.file;
+  img.alt  = item.name;
+  document.getElementById('lbi-badge').textContent = item.badge;
+  document.getElementById('lbi-name').textContent  = item.name;
+  document.getElementById('lbi-desc').textContent  = item.desc;
+  counter.textContent = (idx + 1) + ' / ' + items.length;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === items.length - 1;
+}
+
+function lbOpen(idx) {
+  lb.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  lbLoad(idx);
+}
+function lbClose() {
+  lb.classList.remove('on');
+  document.body.style.overflow = '';
+}
+function lbNav(d) {
+  const next = cur + d;
+  if (next < 0 || next >= items.length) return;
+  lbLoad(next);
+}
+
+document.getElementById('lb-close').addEventListener('click', lbClose);
+prevBtn.addEventListener('click', () => lbNav(-1));
+nextBtn.addEventListener('click', () => lbNav(1));
+
+/* ── Keyboard ── */
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape')      { lbClose(); return; }
+  if (e.key === 'ArrowLeft')   { lbNav(-1); return; }
+  if (e.key === 'ArrowRight')  { lbNav(1);  return; }
+  if (e.key === '+' || e.key === '=') { zoomAt(.15, stage.clientWidth/2, stage.clientHeight/2); }
+  if (e.key === '-')           { zoomAt(-.15, stage.clientWidth/2, stage.clientHeight/2); }
+  if (e.key === '0')           { resetView(true); }
+});
+
+/* ── Zoom toward a point ── */
+function zoomAt(delta, mx, my) {
+  const newScale = Math.min(SCALE_MAX, Math.max(SCALE_MIN, scale * (1 + delta)));
+  const factor   = newScale / scale;
+  // Adjust pan so the point (mx,my) stays fixed
+  px = mx - factor * (mx - px);
+  py = my - factor * (my - py);
+  scale = newScale;
+  applyTx(false);
+}
+
+/* ── Mouse wheel ── */
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  const delta = e.deltaY < 0 ? .12 : -.12;
+  const rect  = stage.getBoundingClientRect();
+  zoomAt(delta, e.clientX - rect.left, e.clientY - rect.top);
+}, { passive: false });
+
+/* ── Mouse drag ── */
+stage.addEventListener('mousedown', e => {
+  if (e.button !== 0) return;
+  drag = true;
+  dragSx = e.clientX; dragSy = e.clientY;
+  dragPx = px;        dragPy = py;
+  stage.classList.add('drag');
+  e.preventDefault();
+});
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  px = dragPx + (e.clientX - dragSx);
+  py = dragPy + (e.clientY - dragSy);
+  applyTx(false);
+});
+window.addEventListener('mouseup', () => {
+  drag = false;
+  stage.classList.remove('drag');
+});
+
+/* ── Touch: drag + pinch ── */
+stage.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) {
+    drag = true;
+    dragSx = e.touches[0].clientX; dragSy = e.touches[0].clientY;
+    dragPx = px; dragPy = py;
+  } else if (e.touches.length === 2) {
+    drag = false;
+    pinchDist  = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                            e.touches[0].clientY - e.touches[1].clientY);
+    pinchScale = scale;
+  }
+}, { passive: true });
+
+stage.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (e.touches.length === 1 && drag) {
+    px = dragPx + (e.touches[0].clientX - dragSx);
+    py = dragPy + (e.touches[0].clientY - dragSy);
+    applyTx(false);
+  } else if (e.touches.length === 2) {
+    const dist   = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                              e.touches[0].clientY - e.touches[1].clientY);
+    const midX   = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+    const midY   = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+    const factor = (dist / pinchDist);
+    const newScale = Math.min(SCALE_MAX, Math.max(SCALE_MIN, pinchScale * factor));
+    const f2 = newScale / scale;
+    const rect = stage.getBoundingClientRect();
+    const lx = midX - rect.left, ly = midY - rect.top;
+    px = lx - f2 * (lx - px);
+    py = ly - f2 * (ly - py);
+    scale = newScale;
+    applyTx(false);
+  }
+}, { passive: false });
+
+stage.addEventListener('touchend', () => { drag = false; });
+
+/* ── Zoom buttons ── */
+document.getElementById('zin') .addEventListener('click', () => zoomAt(.2,  stage.clientWidth/2, stage.clientHeight/2));
+document.getElementById('zout').addEventListener('click', () => zoomAt(-.2, stage.clientWidth/2, stage.clientHeight/2));
+document.getElementById('zrst').addEventListener('click', () => resetView(true));
+
+/* ── Click on backdrop to close ── */
+stage.addEventListener('click', e => {
+  if (e.target === stage) lbClose();
+});
+
+/* ── Resize ── */
+window.addEventListener('resize', () => {
+  if (lb.classList.contains('on')) { fitSize(); resetView(false); }
+});
+</script>
+</body>
+</html>

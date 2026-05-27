@@ -4,8 +4,8 @@
   "title": "Generate story cup image and female lead portra...",
   "titleGenerationStatus": "success",
   "createdAt": 1779848324332,
-  "updatedAt": 1779849173696,
-  "lastResponseAt": 1779849173696,
+  "updatedAt": 1779849796738,
+  "lastResponseAt": 1779849796738,
   "sessionId": "b7ee54cd-99b2-437c-8fc4-6f26201396c5",
   "providerState": {
     "providerSessionId": "b7ee54cd-99b2-437c-8fc4-6f26201396c5",
@@ -936,10 +936,11 @@
   "usage": {
     "model": "sonnet",
     "inputTokens": 3,
-    "cacheCreationInputTokens": 12602,
-    "cacheReadInputTokens": 9170,
+    "cacheCreationInputTokens": 375,
+    "cacheReadInputTokens": 98828,
     "contextWindow": 200000,
-    "contextTokens": 21775,
-    "percentage": 11
+    "contextTokens": 99206,
+    "percentage": 50,
+    "contextWindowIsAuthoritative": true
   }
 }
