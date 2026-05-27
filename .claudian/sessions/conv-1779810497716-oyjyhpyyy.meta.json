@@ -4,8 +4,8 @@
   "title": "设计银河遗纪官方IP Logo概念并生成图",
   "titleGenerationStatus": "success",
   "createdAt": 1779810497717,
-  "updatedAt": 1779842864004,
-  "lastResponseAt": 1779842864004,
+  "updatedAt": 1779845976016,
+  "lastResponseAt": 1779845976016,
   "sessionId": "ad96080e-c137-49ac-b1ba-b4994932e3eb",
   "providerState": {
     "providerSessionId": "ad96080e-c137-49ac-b1ba-b4994932e3eb",
@@ -247,12 +247,12 @@
   },
   "usage": {
     "model": "sonnet",
-    "inputTokens": 3,
-    "cacheCreationInputTokens": 52306,
-    "cacheReadInputTokens": 9170,
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 282,
+    "cacheReadInputTokens": 85761,
     "contextWindow": 200000,
-    "contextTokens": 61479,
-    "percentage": 31,
+    "contextTokens": 86044,
+    "percentage": 43,
     "contextWindowIsAuthoritative": true
   }
 }
