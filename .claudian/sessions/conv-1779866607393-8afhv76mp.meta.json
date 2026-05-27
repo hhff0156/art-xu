@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779866607393-8afhv76mp",
+  "providerId": "claude",
+  "title": "修改图2标注文本为十万光年超模态工作台",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779866607394,
+  "updatedAt": 1779866988994,
+  "lastResponseAt": 1779866988994,
+  "sessionId": "807192b5-7e25-4ad5-af2a-513dfc9c8797",
+  "providerState": {
+    "providerSessionId": "807192b5-7e25-4ad5-af2a-513dfc9c8797"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 549,
+    "cacheReadInputTokens": 51611,
+    "contextWindow": 1000000,
+    "contextTokens": 52161,
+    "percentage": 5,
+    "contextWindowIsAuthoritative": true
+  }
+}

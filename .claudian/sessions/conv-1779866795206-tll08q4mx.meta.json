@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779866795206-tll08q4mx",
+  "providerId": "claude",
+  "title": "添加团队成员并发送 GitHub 邀请",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779866795206,
+  "updatedAt": 1779866979445,
+  "lastResponseAt": 1779866979445,
+  "sessionId": "a7da3131-1293-47c0-811d-f3b7f26bce2e",
+  "providerState": {
+    "providerSessionId": "a7da3131-1293-47c0-811d-f3b7f26bce2e"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1623,
+    "cacheReadInputTokens": 57814,
+    "contextWindow": 1000000,
+    "contextTokens": 59438,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

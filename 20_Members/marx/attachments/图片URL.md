@@ -19,6 +19,7 @@ created: 2026-05-27
 | 2026-05-27 | 银河遗纪 字标锁定版 · E3 龙形剪影 竖版（深金） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d324b96f3de37f43c4c76137.png |
 | 2026-05-27 | 银河遗纪 字标锁定版 · G8 偏刻环 横版（冷蓝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d5d7958e631d6df85d44e40e.png |
 | 2026-05-27 | 银河遗纪 字标锁定版 · G8 偏刻环 竖版（冷蓝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d77c849ed8b2b778d2018288.png |
+| 2026-05-27 | 银河遗纪 派系徽 · 虚空行者（黑紫 #4A2882，四芒罗盘星 + 轨迹斜线） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/bcb8810bc135b6083e22a201.png |
 
 ## 预览区
 
@@ -38,3 +39,9 @@ created: 2026-05-27
 
 ![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d5d7958e631d6df85d44e40e.png)
 ![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d77c849ed8b2b778d2018288.png)
+
+### 2026-05-27 · 银河遗纪 派系徽
+
+**虚空行者 · 黑紫 #4A2882**（四芒罗盘星 + 轨迹斜线 · 跨星航行 · 漂流者）
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/bcb8810bc135b6083e22a201.png)
