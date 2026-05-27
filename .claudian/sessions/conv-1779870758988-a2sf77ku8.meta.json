@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779870758988-a2sf77ku8",
+  "providerId": "claude",
+  "title": "打开超模态工作台",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779870758991,
+  "updatedAt": 1779872183747,
+  "lastResponseAt": 1779871903641,
+  "sessionId": "43f6e7ea-ba4d-4f34-b532-72edad9c550a",
+  "providerState": {
+    "providerSessionId": "43f6e7ea-ba4d-4f34-b532-72edad9c550a"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 195,
+    "cacheReadInputTokens": 84978,
+    "contextWindow": 1000000,
+    "contextTokens": 85174,
+    "percentage": 9,
+    "contextWindowIsAuthoritative": true
+  }
+}

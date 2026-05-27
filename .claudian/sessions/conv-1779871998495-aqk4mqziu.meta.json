@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779871998495-aqk4mqziu",
+  "providerId": "claude",
+  "title": "创建团队成员部署与分支管理入职提示词",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779871998496,
+  "updatedAt": 1779872744314,
+  "lastResponseAt": 1779872744314,
+  "sessionId": "08e15c97-4839-4e56-8d6d-77aa031b7b6d",
+  "providerState": {
+    "providerSessionId": "08e15c97-4839-4e56-8d6d-77aa031b7b6d"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 693,
+    "cacheReadInputTokens": 73514,
+    "contextWindow": 1000000,
+    "contextTokens": 74208,
+    "percentage": 7,
+    "contextWindowIsAuthoritative": true
+  }
+}

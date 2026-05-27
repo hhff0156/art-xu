@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779871154880-jn1mqt4kk",
+  "providerId": "claude",
+  "title": "查询 GitHub 组织成员数量",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779871154880,
+  "updatedAt": 1779872064927,
+  "lastResponseAt": 1779872064927,
+  "sessionId": "6ed14eda-374b-46c4-921e-a1df28af693b",
+  "providerState": {
+    "providerSessionId": "6ed14eda-374b-46c4-921e-a1df28af693b"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 353,
+    "cacheReadInputTokens": 39258,
+    "contextWindow": 1000000,
+    "contextTokens": 39612,
+    "percentage": 4,
+    "contextWindowIsAuthoritative": true
+  }
+}

@@ -463,3 +463,142 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-27 16:27:22 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `c1b4d6b` add transmodal-workstation skill (team-shared) — marx
+- `79dd1a2` vault backup: 2026-05-27 15:59:55 — marx
+- `fe67310` vault backup: 2026-05-27 15:30:05 — marx
+- `7c7bab1` vault backup: 2026-05-27 15:00:29 — marx
+
+**Changes:**
+
+```
+ .claude/scheduled_tasks.lock                       |   1 -
+ .claude/skills/README.md                           |  21 +-
+ .claude/skills/transmodal-workstation/SKILL.md     | 117 +++++
+ .claude/skills/transmodal-workstation/setup.sh     | 141 ++++++
+ .../source/.env.local.example                      |  10 +
+ .../transmodal-workstation/source/.gitignore       |  40 ++
+ .../skills/transmodal-workstation/source/README.md |  66 +++
+ .../source/app/api/chat/backend/route.ts           |  25 +
+ .../source/app/api/chat/route.ts                   | 336 ++++++++++++++
+ .../source/app/components/ChatView.tsx             | 507 +++++++++++++++++++++
+ .../source/app/components/MediaLightbox.tsx        | 146 ++++++
+ .../source/app/components/MessageBody.tsx          | 127 ++++++
+ .../source/app/components/SettingsBar.tsx          | 142 ++++++
+ .../source/app/components/ToolCallCard.tsx         | 133 ++++++
+ .../transmodal-workstation/source/app/globals.css  | 124 +++++
+ .../transmodal-workstation/source/app/layout.tsx   |  23 +
+ .../transmodal-workstation/source/app/page.tsx     |   5 +
+ .../source/eslint.config.mjs                       |  18 +
+ .../transmodal-workstation/source/lib/config.ts    |  21 +
+ .../transmodal-workstation/source/next.config.ts   |   7 +
+ .../transmodal-workstation/source/package.json     |  28 ++
+ .../source/postcss.config.mjs                      |   7 +
+ .../transmodal-workstation/source/tsconfig.json    |  34 ++
+ .../conv-1779810392101-7601bgzu8.meta.json         |  12 +-
+ .../conv-1779858747099-q1o7e3auy.meta.json         |  12 +-
+ .../conv-1779859302174-a5ibry3oc.meta.json         |  12 +-
+ .../conv-1779863107597-tag7385z9.meta.json         |   2 +-
+ .../conv-1779866607393-8afhv76mp.meta.json         |  23 +
+ .../conv-1779866795206-tll08q4mx.meta.json         |  23 +
+ 2-领域 Areas/IDB-IP/_admin/vi/idb-logo-main.mp4    | Bin 141575 -> 0 bytes
+ 2-领域 Areas/IDB-IP/_admin/vi/idb-logo-主视觉.md   |  13 +-
+ .../logo-assets/mnm-e3-wordmark-color-horiz-20260527.png | Bin 0 -> 405664 bytes
+ .../logo-assets/mnm-e3-wordmark-color-vert-20260527.png | Bin 0 -> 630349 bytes
+ .../素材/logo-assets/mnm-e3-wordmark-horiz-20260527.png | Bin 0 -> 344365 bytes
+ .../素材/logo-assets/mnm-e3-wordmark-vert-20260527.png | Bin 0 -> 485566 bytes
+ .../素材/logo-assets/mnm-faction-iron-steel-20260527.png | Bin 0 -> 528443 bytes
+ .../logo-assets/mnm-faction-primal-ochre-20260527.png | Bin 0 -> 462990 bytes
+ .../logo-assets/mnm-faction-psyker-purple-20260527.png | Bin 0 -> 132801 bytes
+ .../logo-assets/mnm-faction-psyker-purple-v2-20260527.png | Bin 0 -> 447859 bytes
+ .../logo-assets/mnm-faction-pure-platinum-20260527.png | Bin 0 -> 549461 bytes
+ .../logo-assets/mnm-faction-pure-platinum-v2-20260527.png | Bin 0 -> 106667 bytes
+ .../logo-assets/mnm-faction-symbiotic-teal-20260527.png | Bin 0 -> 358503 bytes
+ .../mnm-faction-void-badge-darkpurple-20260527.png | Bin 0 -> 883612 bytes
+ .../logo-assets/mnm-faction-void-darkpurple-20260527.png | Bin 0 -> 373320 bytes
+ .../logo-assets/mnm-faction-void-walker-20260527.png | Bin 0 -> 883612 bytes
+ .../logo-assets/mnm-g4-wordmark-color-horiz-20260527.png | Bin 0 -> 305611 bytes
+ .../logo-assets/mnm-g4-wordmark-color-vert-20260527.png | Bin 0 -> 460735 bytes
+ .../素材/logo-assets/mnm-g4-wordmark-horiz-20260527.png | Bin 0 -> 127273 bytes
+ .../素材/logo-assets/mnm-g4-wordmark-vert-20260527.png | Bin 0 -> 169994 bytes
+ .../logo-assets/mnm-g8-wordmark-color-horiz-20260527.png | Bin 0 -> 552690 bytes
+ .../logo-assets/mnm-g8-wordmark-color-vert-20260527.png | Bin 0 -> 888682 bytes
+ .../素材/logo-assets/mnm-g8-wordmark-horiz-20260527.png | Bin 0 -> 240920 bytes
+ .../素材/logo-assets/mnm-g8-wordmark-vert-20260527.png | Bin 0 -> 332045 bytes
+ .../素材/银河遗纪-Logo-视觉资产库.md               |  65 ++-
+ ...级图片生成必须走 vault-media MCP 不能用 PIL 代偿.md |  92 ++++
+ 20_Members/marx/attachments/图片URL.md             |  14 +
+ 20_Members/marx/attachments/视频URL.md             |  11 +-
+ 20_Members/marx/push-log.md                        |  37 ++
+ 20_Members/sangye6671/Drafts/README.md             |  15 +
+ 20_Members/sangye6671/Lessons/README.md            |   9 +
+ 20_Members/sangye6671/Memory/README.md             |   9 +
+ 20_Members/sangye6671/README.md                    |  34 ++
+ 20_Members/sylvia960451-ai/Drafts/README.md        |  15 +
+ 20_Members/sylvia960451-ai/Lessons/README.md       |   9 +
+ 20_Members/sylvia960451-ai/Memory/README.md        |   9 +
+ 20_Members/sylvia960451-ai/README.md               |  34 ++
+ 20_Members/tfcf67409-source/Drafts/README.md       |  15 +
+ 20_Members/tfcf67409-source/Lessons/README.md      |   9 +
+ 20_Members/tfcf67409-source/Memory/README.md       |   9 +
+ 20_Members/tfcf67409-source/README.md              |  34 ++
+ 70 files changed, 2548 insertions(+), 48 deletions(-)
+```
+
+---
+
+## 2026-05-27 16:51:24 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `71cb8e5` transmodal-workstation: per-user identity warm-up — marx
+
+**Changes:**
+
+```
+ .claude/skills/transmodal-workstation/setup.sh     | 42 +++++++++++++++++----
+ .../source/app/api/chat/route.ts                   | 44 +++++++++++++++++-----
+ 2 files changed, 69 insertions(+), 17 deletions(-)
+```
+
+---
+
+## 2026-05-27 17:04:06 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/docs/onboarding-one-click-marx` → `refs/heads/docs/onboarding-one-click-marx` (new branch, last 20 commits)
+
+**Commits:**
+
+- `9804884` docs(onboarding): 加一键接入提示词 + 统一分支命名标准 — marx
+- `71cb8e5` transmodal-workstation: per-user identity warm-up — marx
+- `c1b4d6b` add transmodal-workstation skill (team-shared) — marx
+- `79dd1a2` vault backup: 2026-05-27 15:59:55 — marx
+- `fe67310` vault backup: 2026-05-27 15:30:05 — marx
+- `7c7bab1` vault backup: 2026-05-27 15:00:29 — marx
+- `f444b65` vault backup: 2026-05-27 14:30:26 — marx
+- `f037796` vault backup: 2026-05-27 13:28:33 — marx
+- `c9675fc` vault backup: 2026-05-27 12:11:19 — marx
+- `4a41fc0` Merge branch 'main' of https://github.com/swgn100k/company-brain — marx
+- `8919517` docs(CLAUDE): 媒体工作流改为 COS 托管(生成→COS→URL→内联+登记) (#27) — dingan323424-dev
+- `942fd24` vault backup: 2026-05-27 11:09:42 — marx
+- `5c4fa17` vault backup: 2026-05-27 10:39:42 — marx
+- `602d3bd` vault backup: 2026-05-27 10:09:41 — marx
+- `943bf55` vault backup: 2026-05-27 09:39:41 — marx
+- `6dca02a` vault backup: 2026-05-27 09:03:11 — marx
+- `4fc923c` vault backup: 2026-05-27 08:33:11 — marx
+- `c9caf67` vault backup: 2026-05-27 07:59:52 — marx
+- `3f69eb9` vault backup: 2026-05-27 07:29:50 — marx
+- `c24aa42` vault backup: 2026-05-27 04:59:44 — marx
+
+---
