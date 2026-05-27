@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779855596259-avw7375q0",
+  "providerId": "claude",
+  "title": "打开杯水故事图片卡片列表页面",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779855596260,
+  "updatedAt": 1779858639147,
+  "lastResponseAt": 1779855665017,
+  "sessionId": "5edf2217-36d6-4e40-91ec-5086c6b91b05",
+  "providerState": {
+    "providerSessionId": "5edf2217-36d6-4e40-91ec-5086c6b91b05"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 300,
+    "cacheReadInputTokens": 33028,
+    "contextWindow": 200000,
+    "contextTokens": 33329,
+    "percentage": 17,
+    "contextWindowIsAuthoritative": true
+  }
+}

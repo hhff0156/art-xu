@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779858747099-q1o7e3auy",
+  "providerId": "claude",
+  "title": "评估 Obsidian 系统独立网页入口可行性",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779858747099,
+  "updatedAt": 1779859368645,
+  "lastResponseAt": 1779859368645,
+  "sessionId": "ad4126b5-dc33-4a91-8a51-b34208fedb9e",
+  "providerState": {
+    "providerSessionId": "ad4126b5-dc33-4a91-8a51-b34208fedb9e"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 5750,
+    "cacheReadInputTokens": 44487,
+    "contextWindow": 1000000,
+    "contextTokens": 50238,
+    "percentage": 5,
+    "contextWindowIsAuthoritative": true
+  }
+}
