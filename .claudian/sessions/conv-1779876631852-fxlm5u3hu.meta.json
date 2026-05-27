@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779876631852-fxlm5u3hu",
+  "providerId": "claude",
+  "title": "团队跨平台环境适配与工具同步方案",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779876631853,
+  "updatedAt": 1779878123820,
+  "lastResponseAt": 1779878123820,
+  "sessionId": "9a43064e-ad6f-4ebd-a496-a28e2b522d26",
+  "providerState": {
+    "providerSessionId": "9a43064e-ad6f-4ebd-a496-a28e2b522d26"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1801,
+    "cacheReadInputTokens": 98526,
+    "contextWindow": 1000000,
+    "contextTokens": 100328,
+    "percentage": 10,
+    "contextWindowIsAuthoritative": true
+  }
+}

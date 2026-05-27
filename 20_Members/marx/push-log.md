@@ -659,3 +659,25 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-27 18:34:12 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `49b4b00` feat(00_Team/工具基线): 落地团队 MCP 配置基线 + Onboarding 改指向 — marx
+
+**Changes:**
+
+```
+ 00_Team/Onboarding/生图生视频-Claudian接入.md      |  22 ++--
+ 00_Team/工具基线/MCP-配置同步指南.md               |  87 +++++++++++++
+ 00_Team/工具基线/README.md                         |  49 ++++++++
+ 00_Team/工具基线/mcp.example.json                  |  19 +++
+ .../工具基线-合规review与落地协同-20260527.md      | 135 +++++++++++++++++++++
+ 5 files changed, 300 insertions(+), 12 deletions(-)
+```
+
+---

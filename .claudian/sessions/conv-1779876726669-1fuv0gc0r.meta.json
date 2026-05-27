@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779876726669-1fuv0gc0r",
+  "providerId": "claude",
+  "title": "建立MCP配置示例文件解决token同步",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779876726670,
+  "updatedAt": 1779877666204,
+  "lastResponseAt": 1779877666204,
+  "sessionId": "0381d3a1-e955-4d82-a7d0-0da40d986ca6",
+  "providerState": {
+    "providerSessionId": "0381d3a1-e955-4d82-a7d0-0da40d986ca6"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 4180,
+    "cacheReadInputTokens": 47914,
+    "contextWindow": 1000000,
+    "contextTokens": 52095,
+    "percentage": 5,
+    "contextWindowIsAuthoritative": true
+  }
+}
