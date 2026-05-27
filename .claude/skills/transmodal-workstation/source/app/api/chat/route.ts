@@ -99,16 +99,40 @@ export async function POST(req: Request) {
     // documented in CLAUDE.md §媒体工作流. That doc was written for the case
     // where the MCP server isn't loaded; we DO load it now via --mcp-config.
     "--append-system-prompt",
-    [
-      "[Dashboard runtime override]",
-      "You have direct access to vault-media as MCP tools:",
-      "- mcp__vault-media__generate_image(prompt, size?)",
-      "- mcp__vault-media__edit_image(...)",
-      "- mcp__vault-media__image_to_video(image_base64, duration?, resolution?, ratio?, prompt?)",
-      "- mcp__vault-media__text_to_video(prompt, duration?, resolution?, ratio?)",
-      "When the user asks to generate / edit images or videos, CALL THESE TOOLS DIRECTLY. The detailed Bash+Python+curl handshake described in vault CLAUDE.md §媒体工作流 is a fallback for environments without MCP loaded — DO NOT use it here.",
-      "After getting the COS URL back, render it inline as a markdown image (![](url)) or HTML video tag so the user can see it in the chat.",
-    ].join("\n"),
+    (() => {
+      const base = [
+        "[Dashboard runtime override]",
+        "You have direct access to vault-media as MCP tools:",
+        "- mcp__vault-media__generate_image(prompt, size?)",
+        "- mcp__vault-media__edit_image(...)",
+        "- mcp__vault-media__image_to_video(image_base64, duration?, resolution?, ratio?, prompt?)",
+        "- mcp__vault-media__text_to_video(prompt, duration?, resolution?, ratio?)",
+        "When the user asks to generate / edit images or videos, CALL THESE TOOLS DIRECTLY. The detailed Bash+Python+curl handshake described in vault CLAUDE.md §媒体工作流 is a fallback for environments without MCP loaded — DO NOT use it here.",
+        "After getting the COS URL back, render it inline as a markdown image (![](url)) or HTML video tag so the user can see it in the chat.",
+      ];
+      const member = (process.env.WORKSTATION_USER || "").trim();
+      if (member) {
+        base.push(
+          "",
+          "[User identity warm-up]",
+          `The user of this dashboard is **${member}** — a team member whose workspace is at 20_Members/${member}/.`,
+          "On the FIRST turn of a fresh session (no prior tool calls in transcript), read these files ONCE to load their profile, then acknowledge in 1–2 sentences (e.g. \"I know you're <name>, recently working on …\") BEFORE handling the user message:",
+          `  1. 20_Members/${member}/README.md                       (entry index — always read first if it exists)`,
+          `  2. 20_Members/${member}/hermes-workspace/SOUL.md        (read ONLY IF the file exists; identity + 3-tool division-of-labor)`,
+          `  3. List 20_Members/${member}/Memory/                    (skim filenames if dir exists; read a file only when relevant to the user's message)`,
+          "If --resume restored a prior session and the transcript shows you already read these, DO NOT re-read — rely on session memory.",
+          "Treat the member's existing projects (PARA folder structure, IDB / IP conventions, lessons workflow) as default context. Never invent a profile — if README / SOUL is silent on something, ask.",
+        );
+      } else {
+        base.push(
+          "",
+          "[User identity warm-up — UNCONFIGURED]",
+          "WORKSTATION_USER env var is not set in .env.local; cannot auto-load the user's profile.",
+          "If asked 'who am I', tell the user to re-run setup.sh OR add `WORKSTATION_USER=<their-folder-name-under-20_Members>` to .env.local and restart `npm run dev`.",
+        );
+      }
+      return base.join("\n");
+    })(),
   ];
   if (sessionId) args.push("--resume", sessionId);
   if (model) args.push("--model", model);
