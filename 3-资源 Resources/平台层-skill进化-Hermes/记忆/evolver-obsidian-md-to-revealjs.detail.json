@@ -1,0 +1,18 @@
+{
+  "skill": "obsidian-md-to-revealjs",
+  "rounds": [
+    {
+      "date": "2026-05-28",
+      "reports": 1,
+      "composites": [
+        42,
+        44,
+        46
+      ],
+      "weak_dims": [
+        "鲁棒性",
+        "清晰可执行"
+      ]
+    }
+  ]
+}

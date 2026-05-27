@@ -1,0 +1,17 @@
+{
+  "skill": "lyric-writing",
+  "rounds": [
+    {
+      "date": "2026-05-28",
+      "reports": 1,
+      "composites": [
+        43,
+        46,
+        48
+      ],
+      "weak_dims": [
+        "鲁棒性"
+      ]
+    }
+  ]
+}

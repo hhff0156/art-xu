@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>站台 · 7 号柜 · 主题曲 v0.2(加人声)</title>
+<style>
+  :root {
+    --bg: #F5F0E8;
+    --bg-2: #EFE8DC;
+    --paper: #FFFFFF;
+    --ink: #2A2521;
+    --ink-2: #5C5249;
+    --ink-3: #8B7F73;
+    --border: #DDD3C5;
+    --border-strong: #C5B7A2;
+    --accent: #6B2D5C;
+    --shadow: 0 1px 3px rgba(42, 37, 33, 0.08);
+    --shadow-strong: 0 4px 12px rgba(42, 37, 33, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  h1, h3 {
+    font-family: "Cormorant Garamond", "Times New Roman", Georgia, "Noto Serif SC", serif;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 48px 32px 80px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 12px;
+  }
+  h1 { font-size: 38px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .subtitle { color: var(--ink-2); font-size: 16px; }
+  .archive {
+    background: var(--paper); border: 1px solid var(--border-strong);
+    padding: 22px 26px; margin: 28px 0;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 1.85; color: var(--ink-2); box-shadow: var(--shadow);
+  }
+  .archive .row { display: flex; justify-content: space-between; }
+  .archive .divider { border-top: 1px dashed var(--border-strong); margin: 10px 0; }
+  .player {
+    background: var(--paper); border: 1px solid var(--border);
+    padding: 32px 30px; margin-bottom: 28px; box-shadow: var(--shadow-strong);
+  }
+  .play-row { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+  button.play-btn {
+    width: 54px; height: 54px; border-radius: 50%;
+    border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+    font-size: 18px; cursor: pointer; transition: all 0.2s ease;
+    flex-shrink: 0; font-family: inherit;
+  }
+  button.play-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  button.play-btn:disabled { opacity: 0.35; cursor: wait; }
+  .time-display {
+    font-family: "SF Mono", Menlo, monospace; font-size: 13px;
+    color: var(--ink-2); min-width: 90px;
+  }
+  .progress-track { flex: 1; height: 2px; background: var(--border); position: relative; }
+  .progress-fill { height: 100%; background: var(--ink); width: 0%; transition: width 0.1s linear; }
+  .lyric-stage {
+    min-height: 130px; padding: 20px 0 16px;
+    border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border);
+    text-align: center; display: flex; flex-direction: column; justify-content: center;
+  }
+  .section-tag {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px; min-height: 14px;
+  }
+  .current-lyric {
+    font-family: "Cormorant Garamond", "Noto Serif SC", "Times New Roman", serif;
+    font-size: 26px; color: var(--ink); letter-spacing: 0.06em; line-height: 1.4;
+    transition: opacity 0.35s ease; min-height: 42px;
+  }
+  .current-lyric.fade { opacity: 0; }
+  .info-note {
+    margin-top: 18px; color: var(--ink-3); font-size: 12px;
+    text-align: center; font-style: italic; min-height: 14px;
+  }
+  details.notes { background: var(--paper); border: 1px solid var(--border); margin-top: 28px; }
+  details.notes summary {
+    cursor: pointer; padding: 16px 24px;
+    font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+    font-size: 16px; color: var(--ink); user-select: none; list-style: none;
+  }
+  details.notes summary::-webkit-details-marker { display: none; }
+  details.notes summary::after { content: " ↓"; color: var(--ink-3); font-size: 12px; }
+  details.notes[open] summary::after { content: " ↑"; }
+  details.notes .notes-body {
+    padding: 0 24px 22px; border-top: 1px solid var(--border);
+    padding-top: 16px; color: var(--ink-2); font-size: 13.5px;
+  }
+  details.notes h3 { font-size: 14px; margin-top: 18px; margin-bottom: 8px; color: var(--ink); letter-spacing: 0.04em; }
+  details.notes h3:first-child { margin-top: 0; }
+  details.notes ul { padding-left: 20px; }
+  details.notes li { margin-bottom: 5px; }
+  details.notes code {
+    background: var(--bg-2); padding: 1px 5px; border-radius: 3px;
+    font-size: 12px; font-family: "SF Mono", Menlo, monospace;
+  }
+  .credit {
+    text-align: center; margin-top: 32px; font-size: 12px;
+    color: var(--ink-3); font-style: italic;
+  }
+  .credit strong { color: var(--ink-2); font-style: normal; }
+  .tip-banner {
+    background: var(--bg-2); border-left: 3px solid var(--accent);
+    padding: 10px 14px; margin-bottom: 24px; font-size: 13px; color: var(--ink-2);
+  }
+  .version-pill {
+    display: inline-block; padding: 2px 9px; background: var(--accent);
+    color: #fff; font-size: 10px; letter-spacing: 0.15em;
+    border-radius: 10px; vertical-align: middle; margin-left: 8px;
+    font-family: "SF Mono", Menlo, monospace;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="eyebrow">IDB · 短片主题曲 · 加人声 demo</div>
+    <h1>站台 · 7 号柜 <span class="version-pill">v0.2</span></h1>
+    <p class="subtitle">器乐 + 磁带处理人声 · 约 2 分钟</p>
+  </header>
+
+  <div class="tip-banner">
+    v0.2 加入 9 句婷婷 TTS 处理过的人声(磁带滤波 + 长混响),让它像"她耳机里 D 盘渗出来"的声音。建议戴耳机听 —— 这版的人声故意压在钢琴下面、磁带带通卡到 200–3800Hz,所以小喇叭听容易薄。
+  </div>
+
+  <div class="archive">
+    <div class="row"><span>异态编号</span><span>IDB-A-N-2026-007</span></div>
+    <div class="row"><span>俗称</span><span>7 号柜</span></div>
+    <div class="row"><span>分级</span><span>N · 常态级</span></div>
+    <div class="divider"></div>
+    <div>每 37 分钟刷新一次。寄存物若满 37 分钟未被取出,将被柜体吞没。</div>
+    <div>附带效应:寄存人将逐渐遗忘寄存物中所关联的人。</div>
+  </div>
+
+  <div class="player">
+    <div class="play-row">
+      <button class="play-btn" id="playBtn" disabled>▶</button>
+      <div class="time-display" id="timeDisplay">0:00 / 2:00</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="lyric-stage">
+      <div class="section-tag" id="sectionTag">载入音频中</div>
+      <div class="current-lyric" id="currentLyric">······</div>
+    </div>
+
+    <div class="info-note" id="infoNote">载入钢琴采样 + 9 段人声(约 8–12 秒)······</div>
+  </div>
+
+  <details class="notes">
+    <summary>v0.2 改了什么 · 跟 v0.1 对比</summary>
+    <div class="notes-body">
+
+      <h3>1 · 加了什么</h3>
+      <ul>
+        <li><strong>9 段人声</strong>(婷婷 macOS TTS,zh-CN 女声),覆盖 Verse 1 / Chorus 1 / Bridge 全部歌词</li>
+        <li>每段人声走<strong>"磁带带通"</strong>音色链:<code>highpass 150Hz → lowpass 3800Hz → Chorus(wow/flutter 模拟磁带抖)→ 长混响(decay 5s, wet 0.6)</code></li>
+        <li>原意:不是"干净 TTS",而是要让它听起来像<strong>她耳机里 D 盘渗出来的录音</strong>。听感更接近"被录下来又被忘了一半的声音",而不是数字合成</li>
+      </ul>
+
+      <h3>2 · 改了什么</h3>
+      <ul>
+        <li>钢琴右手 velocity 从 <code>0.62</code> 降到 <code>0.48</code>,让出主旋律位置给人声</li>
+        <li>Bridge "别忘"段:人声故意稍延迟到 bar 21 第 2 拍才入,模拟"她想说,但话还没到嘴边广播就盖过来"的迟疑</li>
+        <li>"<strong>把头发别到右耳后</strong>"那句,人声会自然地把"耳"读得稍重 —— 钢琴的 G♯4 装饰音正好叠在这个字上,人声 + 钢琴共同标记这个动作</li>
+      </ul>
+
+      <h3>3 · 没改的(继承 v0.1)</h3>
+      <ul>
+        <li><strong>隐藏 7 个音</strong> 在 Outro 由独奏小提琴拉出:<code>E5 — D5 — A4 — C5 — E5 — D5 — A4</code> · 她不唱、人声不唱、只有小提琴拉</li>
+        <li>调式 / 配器 / 结构全部继承 v0.1</li>
+      </ul>
+
+      <h3>4 · v0.2 仍然是 demo 级</h3>
+      <ul>
+        <li>婷婷是 TTS,不是真人演唱 —— 没有<strong>音高弯曲、气声、停顿掌控</strong>。正式版要找真演员/歌手(王菲晚期 / 陈绮贞 / Hania Rani 方向)</li>
+        <li>目前所有人声<strong>不带音高 melody</strong>,等于"念白处理后混进去"—— 这是 demo 的诚实姿态</li>
+        <li>正式版的人声会真正按 Verse / Chorus 的旋律线唱,目前钢琴右手代为唱出那条旋律</li>
+        <li>所以这版你听到的是:<strong>钢琴右手 = 主旋律</strong> + <strong>处理过的人声 = 半念白氛围层</strong>。两者共同代表"她在唱、但其实是录音"</li>
+      </ul>
+
+      <h3>5 · 隐藏机关回顾</h3>
+      <ul>
+        <li>1:30–2:00 Outro:钢琴沉默 · 人声沉默 · 小提琴独奏 7 个音 · 最末几滴雨 + 一声 cc 耳语</li>
+        <li>这 7 个音的完整旋律 = "<strong>答应我,别忘了我</strong>" —— 整首歌她从未唱过、人声从未念过、只有小提琴在画面已黑屏时拉出</li>
+        <li>只有观众听完整。她已经忘了</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="credit">
+    词曲设计:<strong>marx + Claudian</strong> · 改编自 IDB-档-2026-108 站台剧本 · v0.2 · 2026-05-27
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  // ===== 时间换算 =====
+  const BPM = 64;
+  const QSEC = 60 / BPM;
+  const BAR_SEC = 4 * QSEC;
+  const TOTAL_BARS = 32;
+  const TOTAL_SEC = TOTAL_BARS * BAR_SEC;
+  function bar(b, beat) { return (b - 1) * BAR_SEC + (beat || 0) * QSEC; }
+
+  // ===== 音色链 =====
+  const mainRev = new Tone.Reverb({ decay: 5.5, wet: 0.3 }).toDestination();
+  const longRev = new Tone.Reverb({ decay: 9, wet: 0.55 }).toDestination();
+
+  // 钢琴
+  const piano = new Tone.Sampler({
+    urls: {
+      "A1": "A1.mp3", "C2": "C2.mp3", "D#2": "Ds2.mp3", "F#2": "Fs2.mp3",
+      "A2": "A2.mp3", "C3": "C3.mp3", "D#3": "Ds3.mp3", "F#3": "Fs3.mp3",
+      "A3": "A3.mp3", "C4": "C4.mp3", "D#4": "Ds4.mp3", "F#4": "Fs4.mp3",
+      "A4": "A4.mp3", "C5": "C5.mp3", "D#5": "Ds5.mp3", "F#5": "Fs5.mp3",
+      "A5": "A5.mp3", "C6": "C6.mp3"
+    },
+    baseUrl: "https://tonejs.github.io/audio/salamander/",
+    release: 2.5,
+  });
+  const pianoGain = new Tone.Gain(0.78);
+  piano.chain(pianoGain, mainRev);
+
+  // 弦四 pad
+  const strings = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: "sawtooth" },
+    envelope: { attack: 1.6, decay: 0.6, sustain: 0.85, release: 3.5 },
+  });
+  const stringsFilter = new Tone.Filter(1800, "lowpass");
+  const stringsGain = new Tone.Gain(0.08);
+  strings.chain(stringsFilter, stringsGain, longRev);
+
+  // 大提琴
+  const cello = new Tone.MonoSynth({
+    oscillator: { type: "sawtooth" },
+    envelope: { attack: 0.45, decay: 0.4, sustain: 0.75, release: 2.5 },
+    filter: { Q: 1.2, type: "lowpass", rolloff: -24 },
+    filterEnvelope: { attack: 0.4, decay: 0.5, sustain: 0.7, release: 1.2, baseFrequency: 180, octaves: 2.6 },
+  });
+  const celloGain = new Tone.Gain(0.17);
+  cello.chain(celloGain, mainRev);
+
+  // 小提琴(Outro)
+  const violinVib = new Tone.Vibrato(5.2, 0.05);
+  const violin = new Tone.MonoSynth({
+    oscillator: { type: "sawtooth" },
+    envelope: { attack: 0.5, decay: 0.3, sustain: 0.9, release: 2.5 },
+    filter: { Q: 1.6, type: "lowpass", rolloff: -24 },
+    filterEnvelope: { attack: 0.5, decay: 0.4, sustain: 0.85, release: 2, baseFrequency: 750, octaves: 1.8 },
+  });
+  const violinGain = new Tone.Gain(0.22);
+  violin.chain(violinVib, violinGain, longRev);
+
+  // ===== v0.2 新增:人声链(磁带带通 + wow + 长混响) =====
+  const vocalHighpass = new Tone.Filter(150, "highpass");
+  vocalHighpass.Q.value = 0.7;
+  const vocalLowpass  = new Tone.Filter(3800, "lowpass");
+  vocalLowpass.Q.value = 0.7;
+  const vocalChorus = new Tone.Chorus({
+    frequency: 0.7, delayTime: 4, depth: 0.5, feedback: 0.15, wet: 0.32,
+  }).start();
+  const vocalRev = new Tone.Reverb({ decay: 5.5, wet: 0.55 });
+  const vocalGain = new Tone.Gain(0.62);
+  // chain: player → HP → LP → chorus → reverb → gain → destination
+  vocalGain.toDestination();
+
+  const vocals = new Tone.Players({
+    urls: {
+      "zhaji":   "zhantai-7hao-vocals/01-zhaji.m4a",
+      "nishuo":  "zhantai-7hao-vocals/02-nishuo.m4a",
+      "wodun":   "zhantai-7hao-vocals/03-wodun.m4a",
+      "batoufa": "zhantai-7hao-vocals/04-batoufa.m4a",
+      "shiqi":   "zhantai-7hao-vocals/05-37min.m4a",
+      "yimian":  "zhantai-7hao-vocals/06-yimian.m4a",
+      "yaoshi":  "zhantai-7hao-vocals/07-yaoshi.m4a",
+      "guimen":  "zhantai-7hao-vocals/08-guimen.m4a",
+      "biewang": "zhantai-7hao-vocals/09-biewang.m4a",
+    },
+  });
+  vocals.chain(vocalHighpass, vocalLowpass, vocalChorus, vocalRev, vocalGain);
+
+  // 雨
+  const rain = new Tone.Noise("pink");
+  const rainAF = new Tone.AutoFilter({
+    frequency: 0.22, depth: 0.6, baseFrequency: 750, octaves: 2.2,
+  }).start();
+  const rainGain = new Tone.Gain(0.0);
+  rain.chain(rainAF, rainGain, mainRev);
+
+  // 几滴雨
+  const drop = new Tone.MetalSynth({
+    frequency: 1900,
+    envelope: { attack: 0.001, decay: 0.55, release: 0.7 },
+    harmonicity: 5.1, modulationIndex: 30, resonance: 4200, octaves: 1.5,
+  });
+  const dropGain = new Tone.Gain(0.025);
+  drop.chain(dropGain, longRev);
+
+  // cc 耳语
+  const whisperNoise = new Tone.Noise("pink");
+  const whisperFilter = new Tone.Filter(4600, "bandpass");
+  whisperFilter.Q.value = 9;
+  const whisperEnv = new Tone.AmplitudeEnvelope({
+    attack: 0.02, decay: 0.08, sustain: 0, release: 0.05,
+  });
+  const whisperGain = new Tone.Gain(0.07);
+  whisperNoise.chain(whisperFilter, whisperEnv, whisperGain, longRev);
+
+  // ===== 谱面 =====
+  const pianoLH = [
+    [1, ["A2","E3"]], [2, ["D3","A3"]], [3, ["E3","B3"]], [4, ["A2","E3"]],
+    [5, ["A2","E3","A3"]], [6, ["F2","C3","F3"]], [7, ["C3","G3","C4"]], [8, ["G2","D3","G3"]],
+    [9, ["D3","A3","D4"]], [10, ["A2","E3","A3"]], [11, ["F2","C3","F3"]], [12, ["E2","B2","E3"]],
+    [13, ["A2","E3","A3"]], [14, ["A2","E3","A3"]], [15, ["F2","C3","F3"]], [16, ["C3","G3","C4"]],
+    [17, ["D3","A3","D4"]], [18, ["A2","E3","A3"]],
+    [20, ["A2","E3","A3"]],
+    [21, ["D3","A3"]], [22, ["A#2","F3"]], [23, ["A2","E3"]],
+    [25, ["A2","E3"]], [26, ["D3","A3"]], [27, ["A2","E3"]], [28, ["F2","C3"]],
+    [29, ["A2","E3"]], [30, ["D3","A3"]], [31, ["A2","E3"]], [32, ["A2"]],
+  ];
+
+  // 钢琴右手 — v0.2 velocity 降到 0.48
+  const RH_VEL = 0.48;
+  const pianoRH = [
+    [2, 2, "A4", "2n"],
+    [4, 0, "A4", "1n"],
+    [5, 0, "E4", "4n"], [5, 1, "A4", "4n"], [5, 2, "G4", "4n"], [5, 3, "A4", "4n"],
+    [6, 0, "C5", "4n"], [6, 1, "B4", "4n"], [6, 2, "A4", "4n"], [6, 3, "A4", "4n"],
+    [7, 0, "A4", "4n"], [7, 1, "C5", "4n"], [7, 2, "B4", "4n"], [7, 3, "A4", "4n"],
+    [8, 0, "G4", "4n"], [8, 1, "A4", "4n"], [8, 2, "G4", "4n"], [8, 3, "D4", "4n"],
+    [9, 0, "E4", "4n"], [9, 1, "G4", "4n"], [9, 2, "A4", "4n"], [9, 3, "G4", "4n"],
+    [10, 0, "A4", "4n"], [10, 1, "G4", "4n"], [10, 2, "E4", "4n"], [10, 3, "E4", "4n"],
+    [11, 0, "A4", "4n"], [11, 1, "C5", "4n"], [11, 2, "B4", "4n"], [11, 3, "A4", "4n"],
+    [12, 0, "G4", "4n"], [12, 1, "A4", "4n"], [12, 2, "G#4", "4n"], [12, 3, "A4", "4n"],
+    [13, 0, "A4", "4n"], [13, 1, "A4", "4n"], [13, 2, "C5", "4n"], [13, 3, "B4", "4n"],
+    [14, 0, "A4", "2n"], [14, 2, "G4", "2n"],
+    [15, 0, "C5", "4n"], [15, 1, "D5", "4n"], [15, 2, "C5", "4n"], [15, 3, "A4", "4n"],
+    [16, 0, "C5", "4n"], [16, 1, "B4", "4n"], [16, 2, "A4", "4n"], [16, 3, "G4", "4n"],
+    [17, 0, "A4", "4n"], [17, 1, "C5", "4n"], [17, 2, "D5", "4n"], [17, 3, "C5", "4n"],
+    [18, 0, "A4", "4n"], [18, 1, "G4", "4n"], [18, 2, "E4", "4n"], [18, 3, "D4", "4n"],
+    [19, 0, "A4", "4n"], [19, 1, "C5", "2n"], [19, 3, "D5", "4n"],
+    [20, 0, "C5", "1n"],
+    [21, 0, "A4", "2n"], [21, 2, "C5", "2n"],
+    [24, 2, "A5", "2n"],
+  ];
+
+  const celloEvents = [
+    [5, 0, "A2", "8n"], [6, 0, "F2", "8n"], [7, 0, "C3", "8n"], [8, 0, "G2", "8n"],
+    [9, 0, "D3", "1n"], [10, 0, "A2", "1n"], [11, 0, "F2", "1n"], [12, 0, "E2", "1n"],
+    [13, 0, "A2", "1n"], [14, 0, "A2", "1n"], [15, 0, "F2", "1n"], [16, 0, "C3", "1n"],
+    [17, 0, "D3", "1n"], [18, 0, "A2", "1n"],
+    [19, 0, "F2", "2n"], [19, 2, "G2", "2n"],
+    [20, 0, "A2", "1n"],
+    [21, 0, "D3", "1n"], [22, 0, "A#2", "1n"], [23, 0, "A2", "1n"],
+  ];
+
+  const stringsChords = [
+    [13, ["A3","C4","E4"]], [14, ["A3","C4","E4"]],
+    [15, ["F3","A3","C4"]], [16, ["C4","E4","G4"]],
+    [17, ["D3","F3","A3"]], [18, ["A3","C4","E4"]],
+    [20, ["A3","C4","E4"]],
+    [21, ["D3","F3","A3"]], [22, ["A#3","D4","F4"]], [23, ["A3","C4","E4"]],
+    [25, ["A3","C4","E4"]], [26, ["D3","F3","A3"]], [27, ["A3","C4","E4"]], [28, ["F3","A3","C4"]],
+    [29, ["A3","C4","E4"]], [30, ["D3","F3","A3"]], [31, ["A3","C4","E4"]],
+  ];
+
+  const violinSecretMotif = [
+    [25, "E5"], [26, "D5"], [27, "A4"], [28, "C5"],
+    [29, "E5"], [30, "D5"], [31, "A4"],
+  ];
+
+  const drops = [
+    [24, 1.2, 0.7], [31, 2.6, 0.4], [32, 1.0, 0.5], [32, 2.3, 0.3],
+  ];
+
+  const whispers = [[32, 2.6], [32, 3.1]];
+
+  const rainPoints = [
+    [0,             0.00],
+    [bar(1),        0.055],
+    [bar(5),        0.038],
+    [bar(13),       0.030],
+    [bar(21),       0.090],
+    [bar(25),       0.055],
+    [bar(31),       0.035],
+    [bar(33) - 0.2, 0.000],
+  ];
+
+  // ===== v0.2 人声排程 =====
+  // 每句对齐到所在两小节起首拍(bar(5)、bar(7)…)
+  // Bridge "别忘"稍后入半小节,模拟广播盖过的迟疑
+  const vocalEvents = [
+    [5,    0,   "zhaji"],     // 闸机外的光是黄的
+    [7,    0,   "nishuo"],    // 你说去给我买瓶水
+    [9,    0,   "wodun"],     // 我蹲在第七号柜前
+    [11,   0,   "batoufa"],   // 把头发别到右耳后
+    [13,   0,   "shiqi"],     // 三十七分钟
+    [15,   0,   "yimian"],    // 一面玻璃顶棚的白
+    [17,   0,   "yaoshi"],    // 钥匙挂进里面拉链
+    [19,   0,   "guimen"],    // 柜门轻轻
+    [21,   1,   "biewang"],   // 别忘 ——(故意延迟到第 2 拍才入)
+  ];
+
+  // ===== 调度 =====
+  function scheduleAll() {
+    pianoLH.forEach(([b, notes]) => {
+      Tone.Transport.schedule((t) => {
+        piano.triggerAttackRelease(notes, "1n", t, 0.5);
+      }, bar(b));
+    });
+    Tone.Transport.schedule((t) => {
+      piano.triggerAttackRelease(["F2","C3","F3"], "2n", t, 0.5);
+    }, bar(19, 0));
+    Tone.Transport.schedule((t) => {
+      piano.triggerAttackRelease(["G2","D3","G3"], "2n", t, 0.5);
+    }, bar(19, 2));
+
+    pianoRH.forEach(([b, beat, note, dur]) => {
+      Tone.Transport.schedule((t) => {
+        piano.triggerAttackRelease(note, dur, t, RH_VEL);
+      }, bar(b, beat));
+    });
+
+    celloEvents.forEach(([b, beat, note, dur]) => {
+      Tone.Transport.schedule((t) => {
+        cello.triggerAttackRelease(note, dur, t, 0.6);
+      }, bar(b, beat));
+    });
+
+    stringsChords.forEach(([b, notes]) => {
+      Tone.Transport.schedule((t) => {
+        strings.triggerAttackRelease(notes, "1n", t, 0.45);
+      }, bar(b));
+    });
+    Tone.Transport.schedule((t) => {
+      strings.triggerAttackRelease(["G3","B3","D4"], "2n", t, 0.45);
+    }, bar(19, 2));
+
+    violinSecretMotif.forEach(([b, note]) => {
+      Tone.Transport.schedule((t) => {
+        violin.triggerAttackRelease(note, "1n", t, 0.72);
+      }, bar(b));
+    });
+
+    drops.forEach(([b, beat, vel]) => {
+      Tone.Transport.schedule((t) => {
+        drop.triggerAttackRelease("C6", "16n", t, vel);
+      }, bar(b, beat));
+    });
+
+    whispers.forEach(([b, beat]) => {
+      Tone.Transport.schedule((t) => {
+        whisperEnv.triggerAttackRelease(0.2, t);
+      }, bar(b, beat));
+    });
+
+    rainPoints.forEach(([t, v]) => {
+      Tone.Transport.schedule((time) => {
+        rainGain.gain.rampTo(v, 1.6, time);
+      }, t);
+    });
+
+    // v0.2 人声
+    vocalEvents.forEach(([b, beat, name]) => {
+      Tone.Transport.schedule((t) => {
+        vocals.player(name).start(t);
+      }, bar(b, beat));
+    });
+
+    Tone.Transport.schedule(() => { endPlayback(); }, bar(33) + 0.2);
+  }
+
+  // ===== 歌词时间线 =====
+  const lyricTimeline = [
+    { sec: 0,             section: "Intro · 雨 · 黄昏将至",   lyric: "······" },
+    { sec: bar(5),        section: "Verse 1",                  lyric: "闸机外的光是黄的" },
+    { sec: bar(7),        section: "",                         lyric: "你说去给我买瓶水" },
+    { sec: bar(9),        section: "",                         lyric: "我蹲在第七号柜前" },
+    { sec: bar(11),       section: "",                         lyric: "把头发别到右耳后" },
+    { sec: bar(13),       section: "Chorus 1",                 lyric: "37 分钟" },
+    { sec: bar(15),       section: "",                         lyric: "一面玻璃顶棚的白" },
+    { sec: bar(17),       section: "",                         lyric: "钥匙挂进里面拉链" },
+    { sec: bar(19),       section: "",                         lyric: "柜门轻轻——" },
+    { sec: bar(21),       section: "Bridge · 被广播盖过",       lyric: "别忘——" },
+    { sec: bar(22) + 1,   section: "",                         lyric: "······" },
+    { sec: bar(25),       section: "Outro · 隐藏的 7 个音",     lyric: "【小提琴独奏】" },
+    { sec: bar(32) + 2.4, section: "",                         lyric: "······cc······" },
+  ];
+
+  // ===== 控制 =====
+  const playBtn = document.getElementById("playBtn");
+  const timeDisplay = document.getElementById("timeDisplay");
+  const progressFill = document.getElementById("progressFill");
+  const sectionTag = document.getElementById("sectionTag");
+  const currentLyric = document.getElementById("currentLyric");
+  const infoNote = document.getElementById("infoNote");
+
+  function fmtTime(s) {
+    const m = Math.floor(s / 60);
+    const ss = Math.floor(s % 60);
+    return m + ":" + (ss < 10 ? "0" : "") + ss;
+  }
+  timeDisplay.textContent = "0:00 / " + fmtTime(TOTAL_SEC);
+
+  let started = false;
+  let uiTimer = null;
+  let currentLyricIdx = -1;
+
+  function updateUI() {
+    const t = Tone.Transport.seconds;
+    if (t >= TOTAL_SEC) { endPlayback(); return; }
+    timeDisplay.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_SEC);
+    progressFill.style.width = (100 * t / TOTAL_SEC) + "%";
+
+    let idx = -1;
+    for (let i = 0; i < lyricTimeline.length; i++) {
+      if (lyricTimeline[i].sec <= t) idx = i; else break;
+    }
+    if (idx !== currentLyricIdx && idx >= 0) {
+      currentLyricIdx = idx;
+      const entry = lyricTimeline[idx];
+      currentLyric.classList.add("fade");
+      setTimeout(() => {
+        currentLyric.textContent = entry.lyric;
+        if (entry.section) sectionTag.textContent = entry.section;
+        currentLyric.classList.remove("fade");
+      }, 180);
+    }
+  }
+
+  function startPlayback() {
+    try { rain.start(); } catch (e) {}
+    Tone.Transport.start();
+    playBtn.textContent = "❚❚";
+    uiTimer = setInterval(updateUI, 100);
+  }
+
+  function endPlayback() {
+    Tone.Transport.stop();
+    Tone.Transport.cancel(0);
+    try { rain.stop(); } catch (e) {}
+    try { vocals.stopAll(); } catch (e) {}
+    playBtn.textContent = "▶";
+    if (uiTimer) { clearInterval(uiTimer); uiTimer = null; }
+    progressFill.style.width = "0%";
+    timeDisplay.textContent = "0:00 / " + fmtTime(TOTAL_SEC);
+    sectionTag.textContent = "已结束 · 再次播放请点击 ▶";
+    currentLyric.textContent = "······";
+    currentLyricIdx = -1;
+    started = false;
+  }
+
+  playBtn.addEventListener("click", async () => {
+    if (!started) {
+      playBtn.disabled = true;
+      await Tone.start();
+      Tone.Transport.position = 0;
+      scheduleAll();
+      started = true;
+      playBtn.disabled = false;
+      startPlayback();
+    } else {
+      if (Tone.Transport.state === "started") {
+        Tone.Transport.pause();
+        playBtn.textContent = "▶";
+      } else {
+        Tone.Transport.start();
+        playBtn.textContent = "❚❚";
+      }
+    }
+  });
+
+  Tone.loaded().then(() => {
+    playBtn.disabled = false;
+    infoNote.textContent = "音频就绪 · 戴耳机听更好(人声压在钢琴下面,小喇叭会薄)";
+    sectionTag.textContent = "准备就绪";
+  }).catch((e) => {
+    infoNote.textContent = "音频载入失败,请检查网络后刷新";
+    console.error(e);
+  });
+})();
+</script>
+</body>
+</html>

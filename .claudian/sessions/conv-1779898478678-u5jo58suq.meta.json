@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779898478678-u5jo58suq",
+  "providerId": "claude",
+  "title": "查询今日待合并提交请求",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779898478678,
+  "updatedAt": 1779899712856,
+  "lastResponseAt": 1779899712856,
+  "sessionId": "de485c5a-f558-415f-8521-d1b55ec66c8e",
+  "providerState": {
+    "providerSessionId": "de485c5a-f558-415f-8521-d1b55ec66c8e"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1680,
+    "cacheReadInputTokens": 165455,
+    "contextWindow": 1000000,
+    "contextTokens": 167136,
+    "percentage": 17,
+    "contextWindowIsAuthoritative": true
+  }
+}

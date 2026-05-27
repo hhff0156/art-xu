@@ -719,3 +719,203 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 00:00:36 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `810b342` fix(skills/lyric-writing): trigger coverage 56%→100% + 18 韵部数据清理 — marx
+- `a572c71` feat(skills): add lyric-writing skill (bilingual ZH/EN, MIT, self-authored) — marx
+- `dd015b3` feat(skills/music-composition): broaden description to trigger lyric/vocal sub-modules — marx
+- `d3d1f63` vault backup: 2026-05-27 23:10:38 — marx
+- `d19c9ba` feat(skills): document music-composition skill integration — marx
+- `881eb32` vault backup: 2026-05-27 22:38:37 — marx
+- `4692875` vault backup: 2026-05-27 22:08:37 — marx
+- `80800c1` vault backup: 2026-05-27 21:38:37 — marx
+
+**Changes:**
+
+```
+ .claude/skills/README.md                           |   6 +
+ .claude/skills/lyric-writing/LICENSE               |  21 +
+ .claude/skills/lyric-writing/SKILL.md              | 104 +++
+ .../lyric-writing/assets/rhyme-cheatsheet-en.md    | 149 ++++
+ .../assets/vocal-direction-glossary.md             | 113 +++
+ .../skills/lyric-writing/assets/中华新韵-18部.md   | 102 +++
+ .../lyric-writing/references/en/imagery-and-pov.md | 133 +++
+ .../skills/lyric-writing/references/en/prosody.md  | 110 +++
+ .../references/en/rhyme-techniques.md              | 117 +++
+ .../skills/lyric-writing/references/hook-craft.md  | 129 +++
+ .../lyric-writing/references/vocal-direction.md    | 127 +++
+ .../skills/lyric-writing/references/workflow.md    | 136 +++
+ .../skills/lyric-writing/references/zh/声调对位.md | 136 +++
+ .../lyric-writing/references/zh/字数与句法.md      | 162 ++++
+ .../skills/lyric-writing/references/zh/押韵分类.md | 133 +++
+ .../skills/music-composition/KNOWN-LIMITATIONS.md  |  78 ++
+ .claude/skills/music-composition/LICENSE.md        |  75 ++
+ .claude/skills/music-composition/README.md         | 337 ++++++++
+ .claude/skills/music-composition/SKILL.md          | 156 ++++
+ .claude/skills/music-composition/UPSTREAM.md       |  57 ++
+ .../music-composition/assets/cadence-reference.md  | 122 +++
+ .../assets/chord-symbol-ambiguity-and-parsing.md   | 120 +++
+ .../assets/chord-symbol-conventions.md             | 196 +++++
+ .../assets/diagnostic-checklists.md                | 162 ++++
+ .../music-composition/assets/form-templates.md     | 432 ++++++++++
+ .../assets/intervals-and-scale-formulas.md         | 202 +++++
+ .../music-composition/assets/jazz-voicings.md      | 320 +++++++
+ .../music-composition/assets/modes-cheatsheet.md   | 231 +++++
+ .../assets/music-theory-audit-rubric.md            | 101 +++
+ .../assets/musical-brainstorming-cards.md          | 131 +++
+ .../assets/progressions-catalog.md                 | 383 +++++++++
+ .../music-composition/assets/response-templates.md | 450 ++++++++++
+ .../assets/scale-degree-spelling-cheatsheet.md     | 118 +++
+ .../assets/session-brief-and-decision-log.md       | 119 +++
+ .../assets/trend-and-reference-matrices.md         |  75 ++
+ .../assets/web-search-cheatsheet.md                | 240 ++++++
+ .../music-composition/references/00-navigation.md  | 253 ++++++
+ .../music-composition/references/analysis.md       | 325 ++++++++
+ .../music-composition/references/counterpoint.md   | 273 ++++++
+ .../creative-workflows/answer-calibration.md       | 170 ++++
+ .../creative-workflows/musical-brainstorming.md    | 429 ++++++++++
+ .../revision-and-feedback-loops.md                 | 135 +++
+ .../creative-workflows/user-agent-collaboration.md | 324 +++++++
+ .../references/critique-and-feedback.md            | 254 ++++++
+ .../references/form/classical-forms.md             | 293 +++++++
+ .../references/form/narrative-and-transitions.md   | 341 ++++++++
+ .../references/form/popular-song-forms.md          | 391 +++++++++
+ .../fundamentals/notation-and-conventions.md       | 408 +++++++++
+ .../fundamentals/pitch-intervals-scales.md         | 287 +++++++
+ .../fundamentals/prosody-and-language.md           | 223 +++++
+ .../references/fundamentals/rhythm-meter.md        | 286 +++++++
+ .../references/genres/afrobeats-and-amapiano.md    | 196 +++++
+ .../references/genres/brazilian-pop-and-funk.md    | 274 ++++++
+ .../references/genres/classical-periods.md         | 267 ++++++
+ .../references/genres/country-americana.md         | 260 ++++++
+ .../genres/cpop-and-southeast-asian-pop.md         | 268 ++++++
+ .../references/genres/electronic-edm.md            | 332 ++++++++
+ .../references/genres/film-tv-scoring.md           | 321 +++++++
+ .../references/genres/folk-and-world.md            |  20 +
+ .../references/genres/folk-roots-and-traditions.md | 187 +++++
+ .../references/genres/game-music.md                | 273 ++++++
+ .../references/genres/gospel-and-ccm.md            | 243 ++++++
+ .../references/genres/hip-hop-rnb.md               | 287 +++++++
+ .../references/genres/jazz-styles.md               | 304 +++++++
+ .../references/genres/korean-traditional.md        | 309 +++++++
+ .../references/genres/kpop-jpop.md                 | 248 ++++++
+ .../references/genres/latin-pop-and-reggaeton.md   | 207 +++++
+ .../genres/media-and-commercial-music.md           | 279 +++++++
+ .../references/genres/mena-pop.md                  | 186 +++++
+ .../references/genres/metal-punk-hardcore.md       | 273 ++++++
+ .../references/genres/minor-and-hybrid-genres.md   | 276 ++++++
+ .../references/genres/musical-theatre.md           | 318 +++++++
+ .../references/genres/pop-rock.md                  | 268 ++++++
+ .../references/genres/regional-scene-starters.md   | 182 ++++
+ .../references/genres/south-asian-film-pop.md      | 204 +++++
+ .../references/harmony/chord-construction.md       | 215 +++++
+ .../references/harmony/chromatic-harmony.md        | 224 +++++
+ .../references/harmony/functional-harmony.md       | 157 ++++
+ .../references/harmony/jazz-harmony.md             | 287 +++++++
+ .../references/harmony/modal-harmony.md            | 250 ++++++
+ .../references/harmony/modulation.md               | 214 +++++
+ .../references/harmony/reharmonization.md          | 278 ++++++
+ .../references/harmony/voice-leading.md            | 252 ++++++
+ .../references/instrument-idiom/bass.md            | 152 ++++
+ .../references/instrument-idiom/brass.md           | 123 +++
+ .../instrument-idiom/drums-percussion.md           | 178 ++++
+ .../references/instrument-idiom/guitar.md          | 177 ++++
+ .../references/instrument-idiom/overview.md        |  93 +++
+ .../references/instrument-idiom/piano-keyboards.md | 136 +++
+ .../references/instrument-idiom/strings.md         | 153 ++++
+ .../references/instrument-idiom/vocals.md          | 176 ++++
+ .../references/instrument-idiom/winds.md           | 132 +++
+ .../references/melody/melodic-construction.md      | 205 +++++
+ .../references/melody/motivic-development.md       | 257 ++++++
+ .../references/melody/phrase-structure.md          | 249 ++++++
+ .../orchestration/arrangement-density.md           | 332 ++++++++
+ .../references/orchestration/choral-writing.md     | 253 ++++++
+ .../orchestration/instruments-ranges-character.md  | 328 ++++++++
+ .../orchestration/voicing-and-texture.md           | 384 +++++++++
+ .../production-aware/arrangement-for-mix.md        | 271 ++++++
+ .../production-aware/energy-and-dynamics.md        | 274 ++++++
+ .../production-aware/pre-production-decisions.md   | 272 ++++++
+ .../references/research/reference-track-digging.md | 212 +++++
+ .../research/regional-trend-evolution-analysis.md  | 318 +++++++
+ .../research/style-reference-and-copyright.md      | 199 +++++
+ ...ser-listening-context-and-streaming-services.md | 204 +++++
+ .../research/web-music-trend-research.md           | 184 ++++
+ .../references/rhythm-groove/groove-and-feel.md    | 276 ++++++
+ .../rhythm-groove/odd-meters-polyrhythm.md         | 259 ++++++
+ .../references/rhythm-groove/rhythmic-devices.md   | 274 ++++++
+ .../songwriting/hooks-and-memorability.md          | 283 +++++++
+ .../references/songwriting/lyric-writing.md        | 345 ++++++++
+ .../references/songwriting/topline-craft.md        | 328 ++++++++
+ .../references/source-bibliography.md              | 350 ++++++++
+ .../references/teaching-composition.md             | 319 +++++++
+ .../techniques/20th-century-techniques.md          | 297 +++++++
+ .../techniques/algorithmic-and-AI-assisted.md      | 262 ++++++
+ .../techniques/constraint-based-composition.md     | 299 +++++++
+ .../references/techniques/microtonal.md            | 228 +++++
+ .../references/techniques/theme-and-variation.md   | 248 ++++++
+ .../validation/first-release-readiness.md          | 154 ++++
+ .../validation/phase-b-correctness-pass.md         |  78 ++
+ .../validation/phase-c-smoke-test-results.md       |  76 ++
+ .../references/validation/prompt-smoke-tests.md    | 104 +++
+ .../validation/rc1-packaging-checklist.md          |  99 +++
+ .../music-composition/references/workflow.md       | 301 +++++++
+ .../scripts/music_theory_sanity_check.py           | 617 ++++++++++++++
+ .../conv-1779876631852-fxlm5u3hu.meta.json         |  14 +-
+ .../conv-1779884168142-w1wqn217i.meta.json         |   2 +-
+ .../conv-1779891247575-u00x309e7.meta.json         |  23 +
+ .../conv-1779891291411-scbjnntpj.meta.json         |  23 +
+ .../conv-1779892036120-zm2q248ls.meta.json         |  23 +
+ .../conv-1779893886294-q64fo6lf8.meta.json         |  23 +
+ ...创作操作台-A骨架B语言-总体设计-草稿-20260527.md | 415 +++++++++
+ .../marx/Drafts/music-composition-tryout.html      | 576 +++++++++++++
+ 20_Members/marx/Drafts/skills-frontend/README.md   |  94 +++
+ 20_Members/marx/Drafts/skills-frontend/index.html  | 594 +++++++++++++
+ 20_Members/marx/Drafts/skills-frontend/server.py   | 428 ++++++++++
+ 20_Members/marx/Drafts/skills/README.md            |  42 +
+ .../marx/Drafts/skills/ip-canon-lint/SKILL.md      |  71 ++
+ .../marx/Drafts/skills/ip-canon-lint/lint.py       |  54 ++
+ .../Drafts/skills/ip-cross-ip-broadcast/SKILL.md   |  37 +
+ .../marx/Drafts/skills/ip-expert-editor/SKILL.md   | 110 +++
+ .../marx/Drafts/skills/ip-expert-reviewer/SKILL.md | 129 +++
+ .../marx/Drafts/skills/ip-expert-writer/SKILL.md   | 105 +++
+ .../marx/Drafts/skills/ip-experts-roster/SKILL.md  | 117 +++
+ .../Drafts/skills/ip-lessons-bifurcate/SKILL.md    |  39 +
+ .../marx/Drafts/skills/ip-pipeline-router/SKILL.md |  75 ++
+ .../marx/Drafts/skills/ip-stage-planner/SKILL.md   |  34 +
+ .../songwriting-skill-integration-proposal.md      | 265 ++++++
+ .../marx/Drafts/songwriting-skills-shortlist.md    | 165 ++++
+ .../marx/Drafts/zhantai-7hao-theme-v0.1.html       | 759 +++++++++++++++++
+ 20_Members/marx/Drafts/十万光年公司介绍.md         | 216 +++++
+ .../marx/Drafts/十万光年公司介绍.reveal.js.html    | 927 +++++++++++++++++++++
+ 20_Members/marx/push-log.md                        |  19 +
+ 155 files changed, 33864 insertions(+), 8 deletions(-)
+```
+
+---
+
+## 2026-05-28 00:21:28 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `f8cc761` feat(IP创作操作台): skills-frontend PoC v0.2 — 新增 lessons / state 页 + 主面板扩展 — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/Drafts/skills-frontend/index.html  | 1254 +++++++++++++-------
+ .../marx/Drafts/skills-frontend/lessons.html       |  537 +++++++++
+ 20_Members/marx/Drafts/skills-frontend/server.py   |  578 ++++++++-
+ 20_Members/marx/Drafts/skills-frontend/state.html  |  238 ++++
+ 4 files changed, 2162 insertions(+), 445 deletions(-)
+```
+
+---

@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779897372272-zvi3ibzpo",
+  "providerId": "claude",
+  "title": "为 UI 添加 Lessons 按钮并支持查看编辑",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779897372273,
+  "updatedAt": 1779898546888,
+  "lastResponseAt": 1779898290195,
+  "sessionId": "2c7ec95d-2a96-4387-89b6-72e17929e9a2",
+  "providerState": {
+    "providerSessionId": "2c7ec95d-2a96-4387-89b6-72e17929e9a2"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 391,
+    "cacheReadInputTokens": 129668,
+    "contextWindow": 1000000,
+    "contextTokens": 130060,
+    "percentage": 13,
+    "contextWindowIsAuthoritative": true
+  }
+}
