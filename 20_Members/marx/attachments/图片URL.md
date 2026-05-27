@@ -52,3 +52,10 @@ created: 2026-05-27
 **大橡树 · 黄金时分**
 
 ![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5b67bbd344ac679f9c895208.png)
+| 2026-05-27 17:42 | a tiny orange tabby kitten napping on a wooden desk, afternoon sunlight through  | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/4e10b0677d588a85fe6dfebe.png |
+
+## 预览
+
+### 2026-05-27 17:42 · a tiny orange tabby kitten napping on a wooden desk, afternoon sunlight through 
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/4e10b0677d588a85fe6dfebe.png)
