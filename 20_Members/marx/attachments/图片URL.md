@@ -20,6 +20,7 @@ created: 2026-05-27
 | 2026-05-27 | 银河遗纪 字标锁定版 · G8 偏刻环 横版（冷蓝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d5d7958e631d6df85d44e40e.png |
 | 2026-05-27 | 银河遗纪 字标锁定版 · G8 偏刻环 竖版（冷蓝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d77c849ed8b2b778d2018288.png |
 | 2026-05-27 | 银河遗纪 派系徽 · 虚空行者（黑紫 #4A2882，四芒罗盘星 + 轨迹斜线） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/bcb8810bc135b6083e22a201.png |
+| 2026-05-27 | 大橡树独立立于草地，黄金时分阳光穿透绿叶，真实感风格 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5b67bbd344ac679f9c895208.png |
 
 ## 预览区
 
@@ -45,3 +46,9 @@ created: 2026-05-27
 **虚空行者 · 黑紫 #4A2882**（四芒罗盘星 + 轨迹斜线 · 跨星航行 · 漂流者）
 
 ![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/bcb8810bc135b6083e22a201.png)
+
+### 2026-05-27 · 树
+
+**大橡树 · 黄金时分**
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5b67bbd344ac679f9c895208.png)
