@@ -2,12 +2,15 @@
 
 This skill is a **snapshot import** from upstream, not a git subtree.
 
-## Source
+## Local modifications (post-import)
 
-- **Upstream repo**: https://github.com/SJY051/music-composition
-- **Imported at commit**: `07cecf9c8fd15249ea3da311dc9a7c7893ff801f`
-- **Imported on**: 2026-05-27
-- **Imported by**: marx (Obsidian Vault `.claude/skills/` team-shared batch)
+Changes made in this vault that diverge from upstream — **must be re-applied or reviewed when syncing future upstream releases**:
+
+| Date | File | Change | Reason |
+|---|---|---|---|
+| 2026-05-27 | `SKILL.md` frontmatter `description` | Expanded to include lyric / vocal / topline / vocal direction / prosody triggers + Chinese 触发词("写一首歌" / "歌词" / "演唱指导" / "换气" 等). Original kept the music-theory framing only; the existing `references/songwriting/*` content (44K) was dead weight without these triggers. | Skill team-vault feedback (marx): "writes only instrumentals, no vocals". See `20_Members/marx/Drafts/lyric-vocal-upgrade-proposal.md`. |
+
+## Source
 
 ## Attribution (CC BY 4.0 requirement)
 
