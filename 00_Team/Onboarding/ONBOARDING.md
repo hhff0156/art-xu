@@ -255,8 +255,7 @@ git pull
 精简版 5 步:
 
 ```
-1. 切自己的分支:Cmd+P → "Obsidian Git: Create new branch"
-   分支名规范:lesson/{你名}-{日期} 或 typo/{文件名} 或 feat/{主题}-{你名}
+1. 切自己的分支:Cmd+P → "Obsidian Git: Create new branch"(命名规范见下表)
 2. 改你要改的(主写自己的 20_Members/{你}/ 或自己负责的项目目录)
 3. commit: Cmd+P → "Obsidian Git: Commit"(填一句中文说人话)
 4. push:  Cmd+P → "Obsidian Git: Push"
@@ -264,6 +263,19 @@ git pull
    顶部 banner "Compare & pull request" → 填 PR 描述 → Create
    CODEOWNERS 自动 @marx,不用手动指定 reviewer
 ```
+
+**分支命名标准**(团队统一,任何 PR 都按这个走):
+
+| 类型 | 命名 | 用途 |
+|---|---|---|
+| 首次入职 | `member/{handle}-init` | 走 [[一键接入提示词]] 自动建,只用一次 |
+| 个人长期工作 | `member/{handle}/{topic}` | 自由区里需要 PR review 的工作 |
+| Lesson 提交 | `lesson/{handle}-{YYYY-MM-DD}` | 团队 lesson(见 §4.6) |
+| 功能 | `feat/{topic}-{handle}` | 项目层新增 |
+| 修复 / 纠错 | `fix/{topic}-{handle}` | bug、typo |
+| 文档 | `docs/{topic}-{handle}` | 团队文档更新 |
+
+规则:全小写;词内 `-`,层级 `/`;`{handle}` 必须等于 `20_Members/` 下的目录名。
 
 后续:等 @marx review(2-3 工作日)→ ✅ merge 或 ❌ close + 评论。
 
