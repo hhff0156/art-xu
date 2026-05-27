@@ -1,0 +1,40 @@
+---
+tags: [媒体登记, 图片, COS]
+created: 2026-05-27
+---
+
+# 图片 URL 登记本
+
+> 本文件记录通过 `vault-media` MCP 生成、由 COS 公读 URL 提供的图片资产。
+> **不含**测试/废弃图、未生成实际产出的尝试。
+> 模型说明：`generate_image` 走 GPT-image-2（apiyi 代理）。
+
+## 登记表
+
+| 日期 | 描述 | 模型 | COS URL |
+|------|------|------|---------|
+| 2026-05-27 | 银河遗纪 字标锁定版 · G4 断翼凤 横版（暗红） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/9b63c184e92d85203eee663c.png |
+| 2026-05-27 | 银河遗纪 字标锁定版 · G4 断翼凤 竖版（暗红） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/48bc55211d71f9e9463be676.png |
+| 2026-05-27 | 银河遗纪 字标锁定版 · E3 龙形剪影 横版（深金） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/31480d989a3444df2c15286e.png |
+| 2026-05-27 | 银河遗纪 字标锁定版 · E3 龙形剪影 竖版（深金） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d324b96f3de37f43c4c76137.png |
+| 2026-05-27 | 银河遗纪 字标锁定版 · G8 偏刻环 横版（冷蓝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d5d7958e631d6df85d44e40e.png |
+| 2026-05-27 | 银河遗纪 字标锁定版 · G8 偏刻环 竖版（冷蓝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d77c849ed8b2b778d2018288.png |
+
+## 预览区
+
+### 2026-05-27 · 银河遗纪 字标锁定版
+
+**G4 断翼凤 × 暗红**
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/9b63c184e92d85203eee663c.png)
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/48bc55211d71f9e9463be676.png)
+
+**E3 龙形剪影 × 深金**
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/31480d989a3444df2c15286e.png)
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d324b96f3de37f43c4c76137.png)
+
+**G8 偏刻环 × 冷蓝**
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d5d7958e631d6df85d44e40e.png)
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d77c849ed8b2b778d2018288.png)

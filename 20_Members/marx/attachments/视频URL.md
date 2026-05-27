@@ -1,0 +1,22 @@
+---
+tags: [media, video, log]
+created: 2026-05-27
+---
+
+# 视频 URL 登记本
+
+记录通过 vault-media MCP 生成、用户保留的视频。**仅记主动让生成的；测试 / 废弃的不进表。**
+
+## 索引
+
+| 日期 | 描述 | 模型 | COS URL |
+|------|------|------|---------|
+| 2026-05-27 | IDB 主 Logo 定稿动态版 · 5s · 1080p · 16:9 | Seedance 2.0 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/video/7c2591c71aeba599728d06ad.mp4 |
+
+---
+
+## 预览
+
+### IDB 主 Logo 动态版
+
+<video controls src="https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/video/7c2591c71aeba599728d06ad.mp4" poster="https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/poster/2d53a598d3c8594d.png" width="640"></video>

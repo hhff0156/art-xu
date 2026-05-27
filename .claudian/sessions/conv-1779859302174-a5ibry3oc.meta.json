@@ -4,8 +4,8 @@
   "title": "查找银河遗纪早晨最终定稿图",
   "titleGenerationStatus": "success",
   "createdAt": 1779859302174,
-  "updatedAt": 1779859552626,
-  "lastResponseAt": 1779859552626,
+  "updatedAt": 1779863228345,
+  "lastResponseAt": 1779863228345,
   "sessionId": "f1b0eee4-d36d-46e9-9681-82c58b1172f8",
   "providerState": {
     "providerSessionId": "f1b0eee4-d36d-46e9-9681-82c58b1172f8"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 1774,
-    "cacheReadInputTokens": 43442,
+    "cacheCreationInputTokens": 1506,
+    "cacheReadInputTokens": 65422,
     "contextWindow": 1000000,
-    "contextTokens": 45217,
-    "percentage": 5,
+    "contextTokens": 66929,
+    "percentage": 7,
     "contextWindowIsAuthoritative": true
   }
 }

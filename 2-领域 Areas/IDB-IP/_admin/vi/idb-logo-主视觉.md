@@ -12,10 +12,16 @@ status: confirmed
 
 | 项目 | 内容 |
 |------|------|
-| 文件名 | `idb-logo-main.png` |
-| 尺寸 | 1522 × 590 px |
-| 色彩模式 | 纯黑底 / 纯白图形（双色） |
-| 位置 | `20_Members/marx/attachments/idb-logo-main.png` |
+| 静态主 logo | `idb-logo-main.png` · 1522 × 590 px · 纯黑底 / 纯白图形 |
+| 动态主 logo | `idb-logo-main.mp4` · 1920 × 1080 · 16:9 · 5 秒 · 30fps · H.264 |
+| 位置 | `2-领域 Areas/IDB-IP/_admin/vi/` |
+
+## 动态版
+
+<video controls src="idb-logo-main.mp4" width="640"></video>
+
+> 静态视频（每一帧 = 原始 PNG），与定稿图分毫不差。
+> 由 Python + imageio-ffmpeg 在本地直接合成，**未经任何 AI 二次诠释**。
 
 ## 符号说明
 
@@ -38,7 +44,7 @@ status: confirmed
 - 禁止拉伸变形
 - 禁止在符号上叠加其他元素
 
-## 待移交
+## 归档记录
 
-> 本文件当前存放于 `20_Members/marx/`（个人草稿区）。
-> 确认后请用 Obsidian 的 Move file 移入 IDB IP 正式路径，保留反向链接。
+- 2026-05-27 · 定稿，归入 `2-领域 Areas/IDB-IP/_admin/vi/`
+- 2026-05-27 · 增加 5s 静态动态版（`idb-logo-main.mp4`）
