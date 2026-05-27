@@ -3,11 +3,11 @@ type: ai-entity
 category: 概念
 name: Tokenmaxxing
 slug: 概念_Tokenmaxxing
-status: stub
+status: has-content
 created: 2026-05-24
-last_updated: 2026-05-24
+last_updated: 2026-05-27
 reference_count: 4
-tags: [ai-digest, 概念, stub]
+tags: [ai-digest, 概念]
 ---
 
 # Tokenmaxxing
@@ -15,18 +15,22 @@ tags: [ai-digest, 概念, stub]
 类别:**概念**
 
 ## TL;DR
-_(待补充)_
 
-## 在 vault 内出现 4 次
-本页被以下笔记引用(详细列表见 Obsidian 反向链接面板):
-- Inbox/AI Digest 系列
-- LLMWiki-Release-v1.0/wiki(若适用)
+在 AI 服务**不限量订阅**仍然存在的窗口期内，主动最大化利用 token 额度来完成高价值任务的策略心态。
 
-## 待补充
-- [ ] 详细描述 / 主要观点
-- [ ] 关联实体(用 wikilink 串成图谱)
-- [ ] 外部权威链接(官网 / 论文 / 介绍文章)
-- [ ] 时间锚点(创建 / 发布 / 重要事件)
+[[人物_Peter_Yang]] 用"**自助餐里猛吃蟹腿**"类比：不限量套餐不会永远存在，趁现在能吃就多吃，拖到以后可能就按量计费了。广义上也泛指在 Prompt、[[概念_Skill]]、工作流设计中主动思考 token 效率的意识——**何时该多消耗，何时该节省**。
+
+## 背景：为什么有这个概念
+
+2025–2026 年多家 AI 服务商推出"不限量"订阅计划（月费固定，无限次调用），用户发现在窗口关闭或涨价前密集使用可以获得不成比例的价值——这一行为模式被命名为 Tokenmaxxing。
+
+与此相对的是**Token Budgeting**（精打细算地使用 token），两者构成 AI 使用效率的两个极端。
+
+## 🔗 关联实体
+
+- [[人物_Peter_Yang]] — 提出"蟹腿"类比
+- [[公司_Roblox]] — Peter Yang 所在公司
+- [[概念_Skill]] — skill 文件的精简描述是 token 效率的典型应用场景
 
 ---
 

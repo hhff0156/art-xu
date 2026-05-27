@@ -3,11 +3,11 @@ type: ai-entity
 category: 概念
 name: Agent
 slug: 概念_Agent
-status: stub
+status: has-content
 created: 2026-05-24
-last_updated: 2026-05-24
+last_updated: 2026-05-27
 reference_count: 5
-tags: [ai-digest, 概念, stub]
+tags: [ai-digest, 概念]
 ---
 
 # Agent
@@ -15,18 +15,18 @@ tags: [ai-digest, 概念, stub]
 类别:**概念**
 
 ## TL;DR
-_(待补充)_
 
-## 在 vault 内出现 5 次
-本页被以下笔记引用(详细列表见 Obsidian 反向链接面板):
-- Inbox/AI Digest 系列
-- LLMWiki-Release-v1.0/wiki(若适用)
+能够**自主规划和执行多步骤任务**的 AI 系统，区别于单次问答的对话模型。Agent 可以调用工具、访问外部服务、在循环中修正自己的输出，直到完成目标。
 
-## 待补充
-- [ ] 详细描述 / 主要观点
-- [ ] 关联实体(用 wikilink 串成图谱)
-- [ ] 外部权威链接(官网 / 论文 / 介绍文章)
-- [ ] 时间锚点(创建 / 发布 / 重要事件)
+[[人物_Ivan_Burazin]]（[[公司_Daytona]] CEO）给出了最具体的物理类比：agent 是"**数字知识工作者**"，和人类员工一样需要自己的电脑（[[概念_Sandbox]]）、自己的账号凭证，以及有边界的权限——不能拿宿主系统的登录信息去做事。
+
+关键设计张力：**自主性**（减少人工干预）与**安全边界**（防止越权操作）之间的平衡。
+
+## 在 AI Digest 中的语境（2026-05-27）
+
+- [[人物_Ivan_Burazin]]：每个 agent 需要自己的 sandbox，[[公司_AWS]]/[[公司_Azure]] 的网络挂载盘无法支撑 agent 规模任务
+- [[人物_Garry_Tan]]：[[概念_Skill]] 文件是 agent 行为的编码单元，[[概念_Evals]] 是让 agent 自我迭代的评分机制
+- [[人物_Peter_Yang]]：agent 时代"先建系统再做 MVP"已成前提，而非拖延
 
 ---
 
