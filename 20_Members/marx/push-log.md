@@ -602,3 +602,33 @@ aliases: [Push 日志, git push log]
 - `c24aa42` vault backup: 2026-05-27 04:59:44 — marx
 
 ---
+
+## 2026-05-27 17:07:42 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/chore/vault-housekeeping-marx` → `refs/heads/chore/vault-housekeeping-marx` (new branch, last 20 commits)
+
+**Commits:**
+
+- `18a8c45` chore(vault): 归档会话索引 + push-log — marx
+- `f6b6105` docs(onboarding): 加一键接入提示词 + 统一分支命名标准 (#28) — nbswgn100k-boop
+- `71cb8e5` transmodal-workstation: per-user identity warm-up — marx
+- `c1b4d6b` add transmodal-workstation skill (team-shared) — marx
+- `79dd1a2` vault backup: 2026-05-27 15:59:55 — marx
+- `fe67310` vault backup: 2026-05-27 15:30:05 — marx
+- `7c7bab1` vault backup: 2026-05-27 15:00:29 — marx
+- `f444b65` vault backup: 2026-05-27 14:30:26 — marx
+- `f037796` vault backup: 2026-05-27 13:28:33 — marx
+- `c9675fc` vault backup: 2026-05-27 12:11:19 — marx
+- `4a41fc0` Merge branch 'main' of https://github.com/swgn100k/company-brain — marx
+- `8919517` docs(CLAUDE): 媒体工作流改为 COS 托管(生成→COS→URL→内联+登记) (#27) — dingan323424-dev
+- `942fd24` vault backup: 2026-05-27 11:09:42 — marx
+- `5c4fa17` vault backup: 2026-05-27 10:39:42 — marx
+- `602d3bd` vault backup: 2026-05-27 10:09:41 — marx
+- `943bf55` vault backup: 2026-05-27 09:39:41 — marx
+- `6dca02a` vault backup: 2026-05-27 09:03:11 — marx
+- `4fc923c` vault backup: 2026-05-27 08:33:11 — marx
+- `c9caf67` vault backup: 2026-05-27 07:59:52 — marx
+- `3f69eb9` vault backup: 2026-05-27 07:29:50 — marx
+
+---

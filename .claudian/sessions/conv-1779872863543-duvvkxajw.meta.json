@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779872863543-duvvkxajw",
+  "providerId": "claude",
+  "title": "Add git account to vault members",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779872863543,
+  "updatedAt": 1779873209363,
+  "lastResponseAt": 1779873209363,
+  "sessionId": "1b4c7691-8073-4fcd-be9e-e49f18431937",
+  "providerState": {
+    "providerSessionId": "1b4c7691-8073-4fcd-be9e-e49f18431937"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 4002,
+    "cacheReadInputTokens": 61570,
+    "contextWindow": 1000000,
+    "contextTokens": 65578,
+    "percentage": 7,
+    "contextWindowIsAuthoritative": true
+  }
+}

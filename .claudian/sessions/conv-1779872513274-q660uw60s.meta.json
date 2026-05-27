@@ -4,19 +4,19 @@
   "title": "解释团队成员如何 git pull 新版本",
   "titleGenerationStatus": "success",
   "createdAt": 1779872513274,
-  "updatedAt": 1779872571004,
-  "lastResponseAt": 1779872571004,
+  "updatedAt": 1779872994617,
+  "lastResponseAt": 1779872994617,
   "sessionId": "bf5b8750-f2d1-4103-be32-6d3e75fc7519",
   "providerState": {
     "providerSessionId": "bf5b8750-f2d1-4103-be32-6d3e75fc7519"
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 6,
-    "cacheCreationInputTokens": 525,
-    "cacheReadInputTokens": 36418,
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1175,
+    "cacheReadInputTokens": 42817,
     "contextWindow": 1000000,
-    "contextTokens": 36949,
+    "contextTokens": 43993,
     "percentage": 4,
     "contextWindowIsAuthoritative": true
   }
