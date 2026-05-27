@@ -99,6 +99,34 @@ URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;hea
 
 **陷阱**:如果两个 tab 都停在 `#conv=default`,它们仍然共用 storage 会撞;**总是用 "+ 新会话" 按钮**就不会掉进这个坑。
 
+## 跨会话引用(让 tab A 读 tab B 的历史)
+
+每个 tab 的完整消息历史会**自动落盘**(200ms debounce)到 vault:
+
+```
+20_Members/{你 WORKSTATION_USER}/.workstation/convs/{convId}.md
+```
+
+`.workstation/` 由仓库根 `.gitignore` 排除(`20_Members/*/.workstation/`),纯本机 runtime,不污染 git、不会被同事 pull 到。
+
+落盘格式是带 YAML frontmatter 的 markdown,每条消息一段 `## 用户` / `## 工作台`,模型 Read 出来直接是人类可读对话稿。只存 text content,不存 tool_use 块(噪音太大)。
+
+**使用方式**:在 tab A 里直接说
+
+> "为 `http://localhost:3000/#conv=4f3a8b21-...` 那段对话里的词写首完整的歌曲"
+
+或者直接说 `conv=4f3a8b21`——`route.ts` 的 system prompt 已经教过模型:看到这种引用就 `Read 20_Members/{你}/.workstation/convs/<convId>.md`。模型读到后基于 tab B 的内容在 tab A 里回答。
+
+**前提**:`.env.local` 必须设了 `WORKSTATION_USER=<你在 20_Members/ 下的目录名>`(`setup.sh` 默认会写)。没设的话 persist endpoint 返回 400,跨会话引用失效——退化到只能手动复制粘贴。
+
+**对比 Obsidian 直接打开 vault 文件**:你也可以在 Obsidian 里打开 `20_Members/你/.workstation/convs/` 翻所有对话稿——但因为它在 `.gitignore` 里,Obsidian 不会被搜索结果污染。
+
+**清空一个 conv 的 vault 文件**:`清空当前` 按钮只清 localStorage,vault 文件不会自动删。要彻底删:手动 `rm` 那个 `.md`,或下次发新消息时会被覆盖(empty messages 会跳过写盘,所以纯清空 + 不发消息的话,旧文件留在原地)。
+
+**迁移**:换机器只需要 `rsync 20_Members/你/.workstation/ → 新机:20_Members/你/.workstation/`,所有历史带走。
+
+**与"多会话"的关系**:多会话讲的是 *N 个独立会话* 怎么各自跑;跨会话引用讲的是 *会话之间怎么互相看到对方*。两者正交,共同支撑"同浏览器里跑多个并行任务,需要时拿过来用"的使用方式。
+
 ## 几个坑 & 工程笔记
 
 | 现象 | 原因 | 处理 |

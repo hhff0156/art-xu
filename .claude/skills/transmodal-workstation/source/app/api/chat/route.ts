@@ -131,6 +131,17 @@ export async function POST(req: Request) {
           "If asked 'who am I', tell the user to re-run setup.sh OR add `WORKSTATION_USER=<their-folder-name-under-20_Members>` to .env.local and restart `npm run dev`.",
         );
       }
+
+      if (member) {
+        base.push(
+          "",
+          "[Cross-conversation reference]",
+          "Each browser tab is an isolated conversation, identified by URL hash `#conv=<id>`.",
+          `Every tab's transcript is auto-persisted to: 20_Members/${member}/.workstation/convs/<convId>.md`,
+          "When the user mentions another conversation by URL like `http://localhost:3000/#conv=XXXX` OR by raw id like `conv=XXXX`, read its history with the Read tool at the path above.",
+          "Do NOT fetch the localhost URL — it's a browser-only SPA you can't see. If the file doesn't exist, tell the user that conv hasn't been saved yet (it persists only after a turn completes).",
+        );
+      }
       return base.join("\n");
     })(),
   ];
