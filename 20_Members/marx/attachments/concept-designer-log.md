@@ -26,3 +26,24 @@
 }
 ```
 
+```yaml
+{
+  "iteration_id": "2026-05-27T192513-a632f4",
+  "stage": "test-mnem-blockout",
+  "timestamp": "2026-05-27T19:25:13+00:00",
+  "prompt": "oil painting on canvas, grimdark gothic science fiction depicting a lone broken-wing-phoenix sentinel of the last sanctum, kneeling beside a half-buried Laplace orrery in the late grimdark era of a dying galactic civilization (analogous to but distinct from common dark sci-fi settings), standing among the ruins of a once-great gothic imperial complex blending archaic Chinese architectural elements (curved eaves, jade ornament, archaic Chinese seal-script glyphs) with European cathedral verticality, a fragmented crimson phoenix heraldry on the chestplate (its primary wing tip broken away and hanging at a 25-degree angle), tattered banners with archaic Chinese seal-script glyphs and red wax stamps, distant entropic shimmer in the deep shadow — half-formed geometric impossibilities of impossible mathematics, the soft cool-blue light of inscribed equations leaking from etched surfaces, dust falls slowly as if observed from immense distance — the implied gaze of an unnamed historical observer, low-key dramatic chiaroscuro, single warm backlight as the last warm color in the universe, cool ambient fill in deep oxblood-shadowed blue, matte ceramic-composite armor in dark oxblood crimson and tarnished aged brass with chipped enamel showing dull leaden grain beneath, volumetric incense smoke and drifting ash, 2:3 portrait orientation with figure occupying lower third, archaic Chinese cathedral architecture filling the upper frame, ash-grey overcast sky, palette of dark crimson + aged brass + tarnished gold + cool blue entropic glow + bone + ivory-black, Rembrandt chiaroscuro + Hieronymus Bosch grotesque density + Caspar David Friedrich scale of insignificance + archaic Chinese ink-and-color silk painting brushwork, museum-grade illustration, dense ornament, painterly oil-on-canvas brushwork, intricate detail, mood of dignified ruin and cosmic pessimism with retained nobility, the universe is full of teeth but devoid of salvation",
+  "translated_prompt": "oil painting on canvas, grimdark gothic science fiction depicting a lone broken-wing-phoenix sentinel of the last sanctum, kneeling beside a half-buried Laplace orrery in the late grimdark era of a dying galactic civilization (analogous to but distinct from common dark sci-fi settings), standing among the ruins of a once-great gothic imperial complex blending archaic Chinese architectural elements (curved eaves, jade ornament, archaic Chinese seal-script glyphs) with European cathedral verticality, a fragmented crimson phoenix heraldry on the chestplate (its primary wing tip broken away and hanging at a 25-degree angle), tattered banners with archaic Chinese seal-script glyphs and red wax stamps, distant entropic shimmer in the deep shadow — half-formed geometric impossibilities of impossible mathematics, the soft cool-blue light of inscribed equations leaking from etched surfaces, dust falls slowly as if observed from immense distance — the implied gaze of an unnamed historical observer, low-key dramatic chiaroscuro, single warm backlight as the last warm color in the universe, cool ambient fill in deep oxblood-shadowed blue, matte ceramic-composite armor in dark oxblood crimson and tarnished aged brass with chipped enamel showing dull leaden grain beneath, volumetric incense smoke and drifting ash, 2:3 portrait orientation with figure occupying lower third, archaic Chinese cathedral architecture filling the upper frame, ash-grey overcast sky, palette of dark crimson + aged brass + tarnished gold + cool blue entropic glow + bone + ivory-black, Rembrandt chiaroscuro + Hieronymus Bosch grotesque density + Caspar David Friedrich scale of insignificance + archaic Chinese ink-and-color silk painting brushwork, museum-grade illustration, dense ornament, painterly oil-on-canvas brushwork, intricate detail, mood of dignified ruin and cosmic pessimism with retained nobility, the universe is full of teeth but devoid of salvation",
+  "trademark_replacements": [],
+  "size": "1024x1536",
+  "quality": "medium",
+  "model": "gpt-image-2 (via vault-media MCP)",
+  "url": "https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/585865e1fd20110e3f32bf24.png",
+  "aesthetic_pack": "mnemosyne-entropy-ember",
+  "remix_axis": null,
+  "philosophy_movement": null,
+  "user_intent": "Mnemosyne 熵烬纪 sanity test — 断翼凤守卫 in 楚汉哥特废墟",
+  "parent_iteration": null,
+  "elapsed_s": 56.4
+}
+```
+
