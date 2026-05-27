@@ -10,6 +10,8 @@
 
 ### marx 批次（首次共享 2026-05-26）
 
+> 2026-05-27 新增 `music-composition`:引入自 [SJY051/music-composition](https://github.com/SJY051/music-composition) v1.0(upstream SHA `07cecf9c`),CC BY 4.0 文档 + MIT 脚本,无外部依赖。覆盖作曲/和声/旋律/对位/编曲/24+ genre。中文歌词方向暂未接(候选 `jay-chou-skill` 因 CC BY-NC-SA 商用受限,留观察)。详见 [[songwriting-skill-integration-proposal]]、[[songwriting-skills-shortlist]]。
+
 | Skill | 来源 | License | 触发词 | 大小 | 含脚本 |
 |---|---|---|---|---|---|
 | `mermaid-visualizer` | marx 自写 | MIT | "画图" / "流程图" / "mermaid" / "可视化" | 24K | — |
@@ -21,6 +23,7 @@
 | `tutor-setup` | marx 自写 | MIT | StudyVault 初始化（自动检测 CWD） | 40K | — |
 | `pm-gantt-chart` | 原已存在 | （见目录内 LICENSE 如有） | "横道图" / "甘特图" / "项目排期" / "拍摄日历" | — | — |
 | `transmodal-workstation` | marx 自写（2026-05-27 新增） | MIT | "搭一个我自己的工作台" / "本机 dashboard" / "网页版 claudian" / "浏览器里跑 claude code" | 132K | ✅ bash `setup.sh` 一键部署 + 完整 Next.js 源码(~3K LOC) |
+| `music-composition` | 引入 [SJY051/music-composition](https://github.com/SJY051/music-composition) v1.0(2026-05-27 接入) | CC BY 4.0(文档) + MIT(脚本) | "写歌" / "作曲" / "songwriting" / "chord progression" / "harmony" / "melody" / "音乐理论" / "ii-V-I" / 模糊创作问题如"chorus 太弱" | 1.5M | ✅ Python stdlib `music_theory_sanity_check.py` 618 行(maintainer 用,可选) |
 
 ### an 批次（PR #26 合入 2026-05-26，admin merge，未走 review）
 
