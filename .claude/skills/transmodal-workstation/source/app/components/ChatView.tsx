@@ -31,9 +31,26 @@ interface AttachedImage {
 
 // LocalStorage keys — bump the trailing version when you change the shape
 // of stored messages, settings, or sessions to force a clean reset.
-const STORAGE_KEY = "transmodal.chat.v1";
-const SESSION_KEY = "transmodal.chat.session.v1";
+// Messages / claude-session are per-conversation: actual key is `${PREFIX}:${convId}`.
+// Settings is global (model / effort / yolo are user-wide preferences).
+const STORAGE_PREFIX = "transmodal.chat.v1";
+const SESSION_PREFIX = "transmodal.chat.session.v1";
 const SETTINGS_KEY = "transmodal.chat.settings.v1";
+// Legacy keys (pre-multi-conv) — migrated into :default on first load.
+const LEGACY_STORAGE_KEY = "transmodal.chat.v1";
+const LEGACY_SESSION_KEY = "transmodal.chat.session.v1";
+
+function readConvIdFromHash(): string | null {
+  if (typeof window === "undefined") return null;
+  const m = window.location.hash.match(/conv=([\w-]+)/);
+  return m ? m[1] : null;
+}
+
+function newConvId(): string {
+  // UUID v4 — collision-free even in adversarial cases. URL is longer
+  // (~40 chars) but copy-paste from address bar is the norm anyway.
+  return crypto.randomUUID();
+}
 
 export function ChatView() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -43,6 +60,8 @@ export function ChatView() {
   const [settings, setSettings] = useState<ChatSettings>(DEFAULT_SETTINGS);
   const [attachments, setAttachments] = useState<AttachedImage[]>([]);
   const [contextPercent, setContextPercent] = useState<number | null>(null);
+  // null = not yet resolved; "default" or a 6-char id once resolved.
+  const [convId, setConvId] = useState<string | null>(null);
 
   const sessionIdRef = useRef<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -50,10 +69,36 @@ export function ChatView() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    // Resolve conversation id from URL hash. If absent, fall back to "default"
+    // (matches legacy single-conv behavior) and pin it in the URL so the user
+    // can see / share / bookmark which conv this tab is on.
+    let id = readConvIdFromHash();
+    if (!id) {
+      id = "default";
+      try {
+        history.replaceState(null, "", `${location.pathname}${location.search}#conv=${id}`);
+      } catch {}
+      // One-shot migration: move legacy (un-suffixed) keys into :default,
+      // but only if :default is empty so we never overwrite a real conv.
+      try {
+        const legacyMsgs = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacyMsgs && !localStorage.getItem(`${STORAGE_PREFIX}:${id}`)) {
+          localStorage.setItem(`${STORAGE_PREFIX}:${id}`, legacyMsgs);
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+        }
+        const legacySid = localStorage.getItem(LEGACY_SESSION_KEY);
+        if (legacySid && !localStorage.getItem(`${SESSION_PREFIX}:${id}`)) {
+          localStorage.setItem(`${SESSION_PREFIX}:${id}`, legacySid);
+          localStorage.removeItem(LEGACY_SESSION_KEY);
+        }
+      } catch {}
+    }
+    setConvId(id);
+
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(`${STORAGE_PREFIX}:${id}`);
       if (raw) setMessages(JSON.parse(raw));
-      sessionIdRef.current = localStorage.getItem(SESSION_KEY);
+      sessionIdRef.current = localStorage.getItem(`${SESSION_PREFIX}:${id}`);
       const s = localStorage.getItem(SETTINGS_KEY);
       if (s) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(s) });
     } catch {}
@@ -61,16 +106,25 @@ export function ChatView() {
       .then((r) => r.json())
       .then((d) => setBackend(d.backend ?? "unknown"))
       .catch(() => {});
+
+    // If user manually rewrites the hash to a different conv, reload so
+    // every piece of state (messages / sessionId / scroll) resets cleanly.
+    const onHashChange = () => {
+      if (readConvIdFromHash() !== id) window.location.reload();
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
   useEffect(() => {
+    if (!convId) return; // skip persistence until conv is resolved
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      localStorage.setItem(`${STORAGE_PREFIX}:${convId}`, JSON.stringify(messages));
     } catch {}
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, convId]);
 
   useEffect(() => {
     try {
@@ -242,7 +296,7 @@ export function ChatView() {
           if (typeof ev.session_id === "string") {
             sessionIdRef.current = ev.session_id;
             try {
-              localStorage.setItem(SESSION_KEY, ev.session_id);
+              if (convId) localStorage.setItem(`${SESSION_PREFIX}:${convId}`, ev.session_id);
             } catch {}
           }
           if (typeof ev.delta === "string") {
@@ -279,15 +333,23 @@ export function ChatView() {
   };
 
   const clearAll = () => {
-    if (confirm("清空所有对话历史?")) {
+    if (!convId) return;
+    const label = convId === "default" ? "默认会话" : `会话 ${convId.slice(0, 8)}`;
+    if (confirm(`清空当前${label}的对话历史?`)) {
       setMessages([]);
       setContextPercent(null);
       sessionIdRef.current = null;
       try {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(`${STORAGE_PREFIX}:${convId}`);
+        localStorage.removeItem(`${SESSION_PREFIX}:${convId}`);
       } catch {}
     }
+  };
+
+  const newConvTab = () => {
+    const id = newConvId();
+    const url = `${location.pathname}${location.search}#conv=${id}`;
+    window.open(url, "_blank", "noopener");
   };
 
   return (
@@ -298,14 +360,34 @@ export function ChatView() {
       >
         <div className="flex items-baseline gap-3">
           <h1 className="text-base font-semibold">{process.env.NEXT_PUBLIC_TITLE ?? "Transmodal Workstation"}</h1>
+          {convId && (
+            <span
+              className="text-xs px-1.5 py-0.5 rounded font-mono"
+              style={{ background: "var(--surface)", color: "var(--ink-soft)", border: "1px solid var(--border)" }}
+              title={convId === "default" ? "默认会话" : `本 tab 的会话 ID: ${convId}（完整写在 URL #conv= 后面）`}
+            >
+              {convId === "default" ? "默认" : convId.slice(0, 8)}
+            </span>
+          )}
         </div>
-        <button
-          onClick={clearAll}
-          className="text-xs px-2 py-1 rounded hover:underline"
-          style={{ color: "var(--ink-soft)" }}
-        >
-          清空历史
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={newConvTab}
+            className="text-xs px-2 py-1 rounded hover:underline"
+            style={{ color: "var(--ink-soft)" }}
+            title="开一个新 tab,独立的会话和 claude session"
+          >
+            + 新会话
+          </button>
+          <button
+            onClick={clearAll}
+            className="text-xs px-2 py-1 rounded hover:underline"
+            style={{ color: "var(--ink-soft)" }}
+            title="只清当前会话,不影响其他 tab"
+          >
+            清空当前
+          </button>
+        </div>
       </header>
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6">

@@ -84,6 +84,21 @@ UI 端的渲染:
 - 工具调用 → 可折叠 `ToolCallCard`(脉冲点+名字+一行摘要)
 - 图片 / 视频 → `MediaThumb`(48% 宽 16:10 缩略卡片,2 个一行)→ 点击 `MediaLightbox`(全屏+ESC 关闭)
 
+## 多会话(同浏览器 N 个独立)
+
+URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;header 右上点 **"+ 新会话"** 会开一个新 tab、URL 形如 `#conv=550e8400-e29b-41d4-a716-446655440000`(UUID v4),每个 tab 独立的消息历史 + 独立的 claude `--resume` session。Header 上 conv 标签只显示前 8 位,完整 ID 在 URL 里。
+
+| 操作 | 怎么做 |
+|---|---|
+| 开新独立会话 | header 点 **+ 新会话** |
+| 切换会话 | 各 tab 切换;或手动改 URL `#conv=xxx`(改完页面会自动 reload) |
+| 收藏某会话 | 直接收藏 URL,关 tab 后重开同 URL 历史还在 |
+| 清空当前 | 点 **清空当前**,只清这个 tab 的会话,不影响其他 |
+
+**老用户升级**:第一次打开 `#conv=default` 时,旧版的 `transmodal.chat.v1` localStorage 会自动迁移到 `transmodal.chat.v1:default`,**历史不会丢**。settings(模型 / effort / yolo)始终全局,不按会话隔离——本来就是用户偏好。
+
+**陷阱**:如果两个 tab 都停在 `#conv=default`,它们仍然共用 storage 会撞;**总是用 "+ 新会话" 按钮**就不会掉进这个坑。
+
 ## 几个坑 & 工程笔记
 
 | 现象 | 原因 | 处理 |
@@ -103,7 +118,14 @@ bash .claude/skills/transmodal-workstation/setup.sh
 ```
 
 `localStorage` 里的对话历史和 session_id 不会被 setup.sh 动(那在浏览器里,不在文件系统)。
-要清历史:浏览器顶栏点 **清空历史**。
+要清历史:浏览器顶栏点 **清空当前**(只清当前会话)。
+
+> 如果只是想拿到某个具体文件的更新(如 `ChatView.tsx`),也可以单文件 cp,不重新 setup:
+> ```bash
+> cp .claude/skills/transmodal-workstation/source/app/components/ChatView.tsx \
+>    ~/work/transmodal-workstation/app/components/ChatView.tsx
+> ```
+> `.env.local` 不会被覆盖。Next dev HMR 通常会自动捕获新文件;没生效就浏览器 `Cmd+Shift+R` 硬刷。
 
 ## 谁可以改 / 谁可以提 PR
 
