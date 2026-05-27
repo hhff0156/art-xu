@@ -120,7 +120,14 @@ PY
 
 ## 图生视频补充（image_to_video / text_to_video）
 
-1. **参考图压缩**（避免 nginx 413，上限约 1MB）：`sips -s format jpeg -s formatOptions 60 -Z 640 <源图> --out /tmp/vm_ref.jpg`。一张 1024² PNG（~1.8MB）压成最长边 640 的 JPEG 约 100KB。
+1. **参考图压缩**（避免 nginx 413，上限约 1MB；跨平台 Python 实现，需 `pip install Pillow`）：
+
+   ```bash
+   python -c "import sys,tempfile,pathlib; from PIL import Image, ImageOps; src=sys.argv[1]; im=ImageOps.exif_transpose(Image.open(src).convert('RGB')); im.thumbnail((640,640)); out=str(pathlib.Path(tempfile.gettempdir())/'vm_ref.jpg'); im.save(out,'JPEG',quality=60); print(out)" <源图>
+   ```
+
+   输出路径打印在 stdout（mac 通常是 `/tmp/vm_ref.jpg`，Windows 通常是 `%TEMP%\vm_ref.jpg`）；下游 base64 编码读这个路径即可。一张 1024² PNG（~1.8MB）压成最长边 640 的 JPEG 约 100KB。
+   > 旧 mac-only 写法 `sips -s format jpeg -s formatOptions 60 -Z 640 <源图> --out /tmp/vm_ref.jpg` 已按 §5 第 7 条作废。
 2. 视频同样返回 **COS 公读 URL**（`.mp4`）。用 `<video controls src="URL" width="640"></video>` 嵌入 + 追加进 `视频URL.md`；图生视频可用**源图当封面**：`<video controls poster="源图URL" src="视频URL">`。
 
 ```bash
@@ -349,11 +356,43 @@ PY
 4. **不要直接 Write 一份手写 HTML**,即便用户只是"想要个 HTML"——先确认目的、再选 skill、再跑 skill
 5. 输出位置遵守 §0 写权限:落到 `00_Team/`、`3-资源 Resources/` 等"默认禁止"区,**必须先向用户确认**
 6. **以上两个 skill 已通过 vault `.claude/skills/` 团队共享**(2026-05-26 commit `d410b8f` 起,索引见 `.claude/skills/README.md`)。队友 git pull 后 Claude Code 自动按 skill name 加载,**无需各自装**。本节路径列 `~/.claude/skills/` 是 marx 个人习惯位置;触发只看 skill name,host 或 vault 路径均可命中。
+7. **团队共享脚本一律跨平台**(见下方"§5.x 跨平台脚本基线")。任何要进 git 且会被队友执行的脚本/片段,只能用 **Python 3 标准库** 或 **Node.js**;**禁止**把 mac-only 命令(`sips`、`pbcopy`、`pbpaste`、`open`、`osascript`、`say`、`afplay`、bash heredoc 等)写进 CLAUDE.md、`.claude/skills/`、`.claude/settings.json` 或其他团队共享路径。Mac 限定能力请封装在 mac-only skill 里,并在 SKILL.md 顶部显式标注 `Platform: macOS only`。
 
 **触发关键词**:
 
 - 演示类(走 revealjs):"演示文稿" / "幻灯片" / "slide deck" / "给团队展示" / "投屏" / "reveal.js" / "演讲用"
 - 阅读类(走 html):"转 html" / "导出 HTML" / "可分享网页" / "可打印版本" / "做个小站"
+
+### §5.x 跨平台脚本基线(团队共享脚本的硬约束)
+
+团队成员混合 mac / Windows。**任何会进 git 仓库、被队友 Claude Code 加载或执行的脚本**,必须满足以下基线,否则一律不许合入:
+
+| 维度 | 允许 | 禁止 |
+|---|---|---|
+| **语言** | Python 3(优先标准库;第三方依赖列 `requirements.txt`)、Node.js(列 `package.json`) | bash / zsh / PowerShell 专属脚本进团队共享路径 |
+| **命令** | `python` / `node` / `git` / `curl`(三平台都有) | `sips`、`pbcopy`、`pbpaste`、`open`、`osascript`、`say`、`afplay`、`launchctl`、bash heredoc(`<<EOF`) 等 mac/Unix 专属 |
+| **路径** | `pathlib.Path`、相对路径、`{当前用户}` 占位符 | 硬编码 `/Users/...`、`C:\Users\...` 等绝对路径 |
+| **行尾** | 仓库根 `.gitattributes` 统一 `eol=lf` | 提交 CRLF / 混合行尾 |
+| **入口** | `python convert.py`(mac 同学自己 `alias python=python3`) | 在团队脚本里写死 `python3`(Windows 默认只装 `python`) |
+
+**适用范围**:
+
+- `CLAUDE.md` 中的所有可执行代码块
+- `.claude/skills/**`
+- `.claude/settings.json` 的 hook 命令
+- `00_Team/**` 下任何 `.sh` / `.py` / `.js`
+- 任何在 CLAUDE.md 中被引用为"团队默认走的"工具脚本
+
+**例外(显式标注后可保留)**:
+
+- Mac 限定的 GUI 驱动类 skill(如 `claudian-bridge`、`feishu-cc-bridge-deploy`)——在 SKILL.md 顶部第一行写 `Platform: macOS only`,Windows 同学的 Claude Code 看到就跳过,不视为违规。
+- 个人 host 上 `~/.claude/skills/` 的脚本(不进 git,纯本机)。
+
+**违规处理**:发现团队共享路径里有 mac-only 片段,起草替换方案(Python/Node 等价实现)走治理类流程 review。
+
+> 已知待整改项(规则生效时存在的历史违规,后续逐条单独提案):
+> 1. ✅ 已整改(2026-05-27):「图片/视频生成工作流」中的 `sips` 压图命令已替换为 Python (Pillow) 跨平台实现。
+> 2. 该工作流剩余的 bash / heredoc / `/tmp` 硬编码路径仍待整改,需单独提案。
 
 ---
 
