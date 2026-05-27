@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779883378859-xqslehwxr",
+  "providerId": "claude",
+  "title": "隐藏过程显示思考中动效",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779883378859,
+  "updatedAt": 1779885026574,
+  "lastResponseAt": 1779885026574,
+  "sessionId": "03037018-aad8-49de-a1aa-a0bf5ebd96d1",
+  "providerState": {
+    "providerSessionId": "03037018-aad8-49de-a1aa-a0bf5ebd96d1"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1080,
+    "cacheReadInputTokens": 80277,
+    "contextWindow": 1000000,
+    "contextTokens": 81358,
+    "percentage": 8,
+    "contextWindowIsAuthoritative": true
+  }
+}

@@ -4,8 +4,8 @@
   "title": "团队跨平台环境适配与工具同步方案",
   "titleGenerationStatus": "success",
   "createdAt": 1779876631853,
-  "updatedAt": 1779878123820,
-  "lastResponseAt": 1779878123820,
+  "updatedAt": 1779884901014,
+  "lastResponseAt": 1779884901014,
   "sessionId": "9a43064e-ad6f-4ebd-a496-a28e2b522d26",
   "providerState": {
     "providerSessionId": "9a43064e-ad6f-4ebd-a496-a28e2b522d26"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 1801,
-    "cacheReadInputTokens": 98526,
+    "cacheCreationInputTokens": 6879,
+    "cacheReadInputTokens": 230943,
     "contextWindow": 1000000,
-    "contextTokens": 100328,
-    "percentage": 10,
+    "contextTokens": 237823,
+    "percentage": 24,
     "contextWindowIsAuthoritative": true
   }
 }

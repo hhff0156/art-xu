@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779884203214-g0iz41935",
+  "providerId": "claude",
+  "title": "Debug localhost video generation failure",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779884203214,
+  "updatedAt": 1779885200424,
+  "lastResponseAt": 1779885200424,
+  "sessionId": "0c562bdc-6e90-4214-a8ce-575f55d47f79",
+  "providerState": {
+    "providerSessionId": "0c562bdc-6e90-4214-a8ce-575f55d47f79"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 946,
+    "cacheReadInputTokens": 123656,
+    "contextWindow": 1000000,
+    "contextTokens": 124603,
+    "percentage": 12,
+    "contextWindowIsAuthoritative": true
+  }
+}

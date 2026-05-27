@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779884168142-w1wqn217i",
+  "providerId": "claude",
+  "title": "修复视频生成封面图页面归属错误",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779884168142,
+  "updatedAt": 1779885001051,
+  "lastResponseAt": 1779885001051,
+  "sessionId": "70adf118-0f93-4419-a28c-c534385f7c83",
+  "providerState": {
+    "providerSessionId": "70adf118-0f93-4419-a28c-c534385f7c83"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 621,
+    "cacheReadInputTokens": 59877,
+    "contextWindow": 1000000,
+    "contextTokens": 60499,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

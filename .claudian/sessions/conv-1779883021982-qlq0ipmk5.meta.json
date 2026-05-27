@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779883021982-qlq0ipmk5",
+  "providerId": "claude",
+  "title": "跨页面共享对话 Session 方案",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779883021982,
+  "updatedAt": 1779884001631,
+  "lastResponseAt": 1779883739461,
+  "sessionId": "dc964bcc-0979-4b1c-933b-da1c3efe5982",
+  "providerState": {
+    "providerSessionId": "dc964bcc-0979-4b1c-933b-da1c3efe5982"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 3377,
+    "cacheReadInputTokens": 90766,
+    "contextWindow": 1000000,
+    "contextTokens": 94144,
+    "percentage": 9,
+    "contextWindowIsAuthoritative": true
+  }
+}
