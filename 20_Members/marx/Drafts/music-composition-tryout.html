@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>music-composition · Prompt 发射器</title>
+<style>
+  :root {
+    --bg: #F5F0E8;
+    --bg-2: #EFE8DC;
+    --paper: #FFFFFF;
+    --ink: #2A2521;
+    --ink-2: #5C5249;
+    --ink-3: #8B7F73;
+    --border: #DDD3C5;
+    --border-strong: #C5B7A2;
+    --accent-1: #8B4513;  /* theory - sienna */
+    --accent-2: #556B2F;  /* craft - olive */
+    --accent-3: #483D8B;  /* diagnosis - slate blue */
+    --accent-4: #B8860B;  /* genre - dark goldenrod */
+    --accent-5: #6B2D5C;  /* arrangement - plum */
+    --shadow: 0 1px 3px rgba(42, 37, 33, 0.08);
+    --shadow-strong: 0 4px 12px rgba(42, 37, 33, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 0;
+  }
+  h1, h2, h3 {
+    font-family: "Cormorant Garamond", "Times New Roman", Georgia, "Noto Serif SC", serif;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 44px;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    color: var(--ink-2);
+    font-size: 17px;
+    max-width: 680px;
+    margin-bottom: 24px;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .meta-bar code {
+    background: var(--bg-2);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .howto {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+  }
+  .howto h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  .howto ol {
+    padding-left: 22px;
+    color: var(--ink-2);
+  }
+  .howto li { margin: 4px 0; }
+  .howto code {
+    background: var(--bg-2);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 12px 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav a {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--paper);
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .nav a:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+  section {
+    margin-bottom: 48px;
+    scroll-margin-top: 80px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 6px;
+    border-left: 3px solid var(--section-color, var(--accent-1));
+    padding-left: 14px;
+  }
+  .section-head h2 {
+    font-size: 28px;
+    letter-spacing: -0.005em;
+  }
+  .section-head .count {
+    color: var(--ink-3);
+    font-size: 14px;
+  }
+  .section-desc {
+    color: var(--ink-2);
+    margin-bottom: 24px;
+    padding-left: 17px;
+    max-width: 720px;
+    font-size: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .card:hover {
+    box-shadow: var(--shadow);
+  }
+  .card-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--card-color, var(--accent-1));
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .card-title {
+    font-family: "Cormorant Garamond", Georgia, "Noto Serif SC", serif;
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .card-prompt {
+    font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    background: var(--bg-2);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    flex: 1;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .card-foot {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .copy-btn {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+  }
+  .copy-btn:hover { background: #1a1612; }
+  .copy-btn.copied {
+    background: #4a7c3a;
+  }
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  footer a {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: var(--shadow-strong);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  /* section accents */
+  #theory  { --section-color: var(--accent-1); }
+  #theory  .card-label { --card-color: var(--accent-1); }
+  #craft   { --section-color: var(--accent-2); }
+  #craft   .card-label { --card-color: var(--accent-2); }
+  #diagnose{ --section-color: var(--accent-3); }
+  #diagnose .card-label { --card-color: var(--accent-3); }
+  #genre   { --section-color: var(--accent-4); }
+  #genre   .card-label { --card-color: var(--accent-4); }
+  #arrange { --section-color: var(--accent-5); }
+  #arrange .card-label { --card-color: var(--accent-5); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="eyebrow">Claude Code Skill · Tryout</div>
+  <h1>music-composition</h1>
+  <p class="subtitle">
+    Music theory + 作曲手艺 skill 的试运行台。把卡片里的 prompt 复制到 Claudian / Claude Code 聊天框,即可触发刚接入的 <code>music-composition</code> skill,得到具体可演奏的和弦、旋律、段落建议。
+  </p>
+  <div class="meta-bar">
+    <span>📦 <code>.claude/skills/music-composition/</code></span>
+    <span>🧭 上游 <a href="https://github.com/SJY051/music-composition" style="color:inherit">SJY051/music-composition</a> v1.0</span>
+    <span>📜 CC BY 4.0 + MIT</span>
+    <span>🌐 24+ genres · 无外部依赖</span>
+  </div>
+</header>
+
+<div class="howto">
+  <h3>怎么用</h3>
+  <ol>
+    <li>点击任意 prompt 卡片右下角的 <strong>复制</strong> 按钮</li>
+    <li>切到 Obsidian 的 Claudian 面板(或 terminal 里的 Claude Code),粘贴并发送</li>
+    <li>skill 会自动被触发(skill 列表里能看到 <code>music-composition</code> 即说明已加载),按 SKILL.md 的工作流给出具体可演奏的方案</li>
+    <li>觉得 prompt 太长/太短,直接改完再发 — 卡片只是种子</li>
+  </ol>
+</div>
+
+<nav class="nav">
+  <a href="#theory">① 理论问答</a>
+  <a href="#craft">② 具体创作</a>
+  <a href="#diagnose">③ 模糊诊断</a>
+  <a href="#genre">④ Genre 切换</a>
+  <a href="#arrange">⑤ 编曲与形式</a>
+</nav>
+
+<!-- ============ 1. THEORY ============ -->
+<section id="theory">
+  <div class="section-head">
+    <h2>① 理论问答</h2>
+    <span class="count">4 cards</span>
+  </div>
+  <p class="section-desc">显式的乐理问题。这是 skill 最擅长的"教科书式"用法,会带可听感的解释而不是干巴巴的定义。</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Scale choice</div>
+      <div class="card-title">小调 ii-V-i 上的 ♭5 chord 用什么 scale</div>
+      <div class="card-prompt">What scale fits over Cm7♭5 in a minor ii-V-i progression (Cm7♭5 → F7♭9 → B♭m)? Explain the perceptual reason, not just the rule.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Concept compare</div>
+      <div class="card-title">Modal mixture vs chromatic mediants</div>
+      <div class="card-prompt">Explain the difference between modal mixture and chromatic mediants. Give 2 short pop/rock examples of each and describe the emotional effect.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Substitution</div>
+      <div class="card-title">什么时候用 tritone sub 比原来的 V7 更好</div>
+      <div class="card-prompt">When does a tritone substitution sound stronger than the original V7? Give 3 contexts (one classical, one jazz, one pop) with concrete chord names.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Voice leading</div>
+      <div class="card-title">Deceptive cadence 为什么让人意外</div>
+      <div class="card-prompt">What's the voice-leading and expectation reason a deceptive cadence (V → vi) feels surprising? Show with notes (e.g., in C major).</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 2. CRAFT ============ -->
+<section id="craft">
+  <div class="section-head">
+    <h2>② 具体创作</h2>
+    <span class="count">4 cards</span>
+  </div>
+  <p class="section-desc">"给我写一段" 类需求。skill 会给具体到音名、节奏、voicing 的方案,而不是模糊的"试试 iv chord"。</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Chord progression</div>
+      <div class="card-title">忧郁桥段,F 小调,半终止收尾</div>
+      <div class="card-prompt">Write a 4-bar chord progression for a melancholy bridge in F minor that ends on a half cadence. Give chord symbols + roman numerals + a one-line description of why it works.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Voicing</div>
+      <div class="card-title">钢琴上 voice 一个 Dmaj7♯11</div>
+      <div class="card-prompt">Voice a Dmaj7♯11 chord on piano in close position with the 3rd on top, low E in the bass. Tell me which fingers play what and why this voicing sounds open vs muddy.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Reharmonization</div>
+      <div class="card-title">把 I-V-vi-IV 改成更高级 3 种版本</div>
+      <div class="card-prompt">Give me 3 ways to reharmonize the simple pop progression I-V-vi-IV (in C: C-G-Am-F) so it feels more sophisticated. For each, list the new chords and explain what changed (and what trade-off in mood / clarity).</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Melody</div>
+      <div class="card-title">在 Am-F-C-G 上写 8 小节有记忆点的旋律</div>
+      <div class="card-prompt">Write a memorable 8-bar melody over Am-F-C-G in 4/4 (130 BPM), with clear motivic development between bars 1-4 and 5-8. Notate with scale degrees + rhythm, not staff notation.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 3. DIAGNOSE ============ -->
+<section id="diagnose">
+  <div class="section-head">
+    <h2>③ 模糊诊断</h2>
+    <span class="count">4 cards</span>
+  </div>
+  <p class="section-desc">"感觉哪里不对" 类需求。skill 的核心卖点之一:把模糊感觉拆成 6 个可诊断维度(音域、和声、动态、密度、节奏、syllable),逐一开方。</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Diagnosis</div>
+      <div class="card-title">副歌很弱,帮我拆原因</div>
+      <div class="card-prompt">My chorus feels weak compared to the verse. Diagnose what could be wrong across all dimensions (melodic range, harmonic surprise, dynamic contrast, arrangement density, rhythmic activity, syllable density) and give me 3 concrete fixes to try, ranked by impact.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Transition</div>
+      <div class="card-title">主歌到副歌很突兀</div>
+      <div class="card-prompt">The transition from verse to chorus in my song feels awkward — listeners can't tell the chorus has started. What are the common compositional reasons (lift, harmonic prep, arrangement gap) and how do I add them?</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Originality</div>
+      <div class="card-title">整首歌很俗气,找出哪些元素太可预测</div>
+      <div class="card-prompt">My song sounds generic. Help me identify which elements (chord choice, rhythmic feel, melodic contour, form) are too predictable. For each, suggest one less-obvious alternative that keeps the genre intact.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Mood</div>
+      <div class="card-title">想要 bridge 不安但不刺耳,给我 3 种和声方案</div>
+      <div class="card-prompt">I want this bridge to feel uneasy without being jarring. Give me 3 harmonic options (e.g., modal mixture vs polychord vs rhythmic displacement) with trade-offs and a concrete chord example for each.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 4. GENRE ============ -->
+<section id="genre">
+  <div class="section-head">
+    <h2>④ Genre 切换</h2>
+    <span class="count">4 cards</span>
+  </div>
+  <p class="section-desc">同一个"悲伤和弦进行"在 chamber music、neo-soul、K-pop 里完全不是同一件事。这类问题让 skill 把 genre 当一阶变量。</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Cross-genre</div>
+      <div class="card-title">"悲伤和弦进行" 在 3 个风格里</div>
+      <div class="card-prompt">Write a sad chord progression in C, in three styles: (a) classical chamber music, (b) neo-soul, (c) K-pop ballad. Show the differences in voicings, rhythm, and chromatic content, and explain why each "sounds sad" differently.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Media music</div>
+      <div class="card-title">Trailer music 和 library music 怎么区分</div>
+      <div class="card-prompt">What makes a chord progression sound like film/TV trailer music vs library / commercial bed music? Give one concrete progression for each and explain the dramatic-function difference.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Lo-fi hip-hop</div>
+      <div class="card-title">给我一个典型的 lo-fi loop</div>
+      <div class="card-prompt">Give me a typical 4-bar lo-fi hip-hop chord loop (jazz-ish, slightly detuned feel). Show chord symbols, suggested rhythm/swing, and explain which elements create the "lo-fi" character.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Style study</div>
+      <div class="card-title">写一段晚期 Beatles (1968-1970) 风格的 bridge</div>
+      <div class="card-prompt">How would I write a song bridge in the style of late-period Beatles (1968-1970, White Album / Abbey Road era)? Give chord choices, modulation tendencies, and one concrete 8-bar example.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 5. ARRANGE ============ -->
+<section id="arrange">
+  <div class="section-head">
+    <h2>⑤ 编曲与形式</h2>
+    <span class="count">4 cards</span>
+  </div>
+  <p class="section-desc">超出"和弦+旋律"的更上层决策:歌曲形式、配器、调性运动、节奏 feel。</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Song form</div>
+      <div class="card-title">VCVCB 形式有什么问题</div>
+      <div class="card-prompt">My song is verse-chorus-verse-chorus-bridge (V-C-V-C-B), no final chorus. What's wrong structurally and what are 2 fixes (one minimal, one bigger)?</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Orchestration</div>
+      <div class="card-title">同一段悲伤旋律的 3 种配器</div>
+      <div class="card-prompt">Give me 3 ways to orchestrate a sad melody: (a) solo piano, (b) string quartet, (c) synth pad + sub bass. For each, talk about register, density, and what emotion shift the change creates.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Modulation</div>
+      <div class="card-title">C 到 E♭ 的中段转调怎么写顺</div>
+      <div class="card-prompt">How do I write a satisfying modulation from C major to E♭ major in the middle of a song (e.g., before the last chorus)? Show the pivot or direct-modulation options and explain which sounds smoother vs more dramatic.</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Groove</div>
+      <div class="card-title">四四拍 pop 里最常见的节奏失误</div>
+      <div class="card-prompt">What's the most common rhythmic mistake in "four-on-the-floor" pop (e.g., kick on every beat, predictable hi-hats) that makes it sound stiff, and what are 2 ways to fix it without leaving the genre?</div>
+      <div class="card-foot"><button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>
+    Skill 由 <a href="https://github.com/SJY051/music-composition">SJY051/music-composition</a> v1.0 引入,文档 CC BY 4.0,脚本 MIT。<br>
+    本试运行页面是 marx 的本地草稿,落在 <code>20_Members/marx/Drafts/</code>。<br>
+    接入文档:<a href="songwriting-skill-integration-proposal.md">songwriting-skill-integration-proposal.md</a> · 候选评估:<a href="songwriting-skills-shortlist.md">songwriting-skills-shortlist.md</a>
+  </p>
+</footer>
+
+</div>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const card = btn.closest('.card');
+      const text = card.querySelector('.card-prompt').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '✓ 已复制';
+        btn.classList.add('copied');
+        showToast('已复制到剪贴板,粘贴到 Claudian 即可');
+        setTimeout(() => {
+          btn.textContent = '复制';
+          btn.classList.remove('copied');
+        }, 1600);
+      } catch (err) {
+        // fallback for older browsers / file:// without permission
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          btn.textContent = '✓ 已复制';
+          btn.classList.add('copied');
+          showToast('已复制(降级模式)');
+          setTimeout(() => {
+            btn.textContent = '复制';
+            btn.classList.remove('copied');
+          }, 1600);
+        } catch (e2) {
+          showToast('复制失败,请手动选中文本');
+        }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // smooth scroll for anchor nav
+  document.querySelectorAll('.nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>

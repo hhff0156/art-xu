@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779893886294-q64fo6lf8",
+  "providerId": "claude",
+  "title": "查询页面是否正常运行",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779893886294,
+  "updatedAt": 1779894469397,
+  "lastResponseAt": 1779894469397,
+  "sessionId": "6c08f987-21b9-4d98-b81b-3c04dd1b1f20",
+  "providerState": {
+    "providerSessionId": "6c08f987-21b9-4d98-b81b-3c04dd1b1f20"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 13342,
+    "cacheReadInputTokens": 44709,
+    "contextWindow": 1000000,
+    "contextTokens": 58052,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

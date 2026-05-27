@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP 创作操作台 · PoC</title>
+<style>
+  /* warm-minimal palette,移植自 transmodal-workstation/globals.css */
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1a1814;
+    --ink-soft: #6b665e;
+    --border: #e8e2d6;
+    --accent: #c8722a;
+    --accent-soft: #f5e9d8;
+    --ok: #5a8a3a;
+    --warn: #b8651c;
+    --err: #b03a3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1814;
+      --surface: #25221d;
+      --ink: #f5f0e6;
+      --ink-soft: #a8a195;
+      --border: #3a352d;
+      --accent: #d4894a;
+      --accent-soft: #3a2f22;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+
+  /* Header */
+  header {
+    display: flex; align-items: center; gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 18px; font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  header .accent { color: var(--accent); }
+  header .meta { color: var(--ink-soft); font-size: 12px; margin-left: auto; }
+
+  /* Top selector bar */
+  .selector {
+    display: flex; gap: 12px; align-items: center;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .selector label { color: var(--ink-soft); font-size: 12px; }
+  .selector select {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .selector select:hover { background: var(--accent-soft); }
+
+  /* Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  /* Panel */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .panel h2 {
+    font-size: 13px;
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  /* State panel rows */
+  .row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; }
+  .row .k { color: var(--ink-soft); }
+  .row .v { font-weight: 500; }
+  .row .v.ok { color: var(--ok); }
+  .row .v.warn { color: var(--warn); }
+  .row .v.err { color: var(--err); }
+
+  /* Used experts chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    background: var(--accent-soft);
+    color: var(--ink);
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+  .chip.empty { background: transparent; color: var(--ink-soft); font-style: italic; }
+
+  /* Trigger buttons */
+  .triggers { display: flex; flex-direction: column; gap: 10px; }
+  .trigger-btn {
+    text-align: left;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.15s ease;
+  }
+  .trigger-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .trigger-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .trigger-btn .label {
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .trigger-btn .desc { color: var(--ink-soft); font-size: 12px; }
+  .trigger-btn .phase-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 8px;
+    font-weight: 600;
+  }
+
+  /* Dry-run result */
+  #dryrun-result {
+    margin-top: 16px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    display: none;
+  }
+  #dryrun-result.show { display: block; }
+  .verdict { font-weight: 600; padding: 6px 0; }
+  .verdict.ok { color: var(--ok); }
+  .verdict.err { color: var(--err); }
+
+  .check-item {
+    display: flex; gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px dotted var(--border);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item .badge {
+    display: inline-block; width: 18px; text-align: center; font-weight: bold;
+  }
+  .check-item .badge.ok { color: var(--ok); }
+  .check-item .badge.err { color: var(--err); }
+
+  .load-section { margin-top: 12px; }
+  .load-section h4 {
+    margin: 8px 0 4px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .load-list {
+    margin: 0; padding-left: 0; list-style: none;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 11px;
+  }
+  .load-list li {
+    padding: 2px 0;
+    color: var(--ink);
+    word-break: break-all;
+  }
+  .load-list li.missing { color: var(--err); }
+  .load-list li::before { content: "▸ "; color: var(--ink-soft); }
+  .load-list li.missing::before { content: "✗ "; color: var(--err); }
+
+  /* Canon lint tester */
+  .lint-box { display: flex; gap: 8px; margin-top: 8px; }
+  .lint-box input {
+    flex: 1;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+  }
+  .lint-box button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .lint-box button:hover { opacity: 0.9; }
+  #lint-result {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    display: none;
+  }
+  #lint-result.show { display: block; }
+  #lint-result.ok { background: rgba(90, 138, 58, 0.08); color: var(--ok); border: 1px solid var(--ok); }
+  #lint-result.err { background: rgba(176, 58, 58, 0.08); color: var(--err); border: 1px solid var(--err); }
+
+  /* Artifacts grid */
+  .artifacts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 12px; }
+  .artifacts .a-row {
+    display: flex; justify-content: space-between;
+    padding: 2px 0;
+    color: var(--ink-soft);
+  }
+  .artifacts .a-row.has { color: var(--ink); }
+
+  .empty-state {
+    text-align: center; color: var(--ink-soft); font-style: italic;
+    padding: 20px 0;
+  }
+
+  /* Footer note */
+  .note {
+    margin-top: 20px;
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .note .accent { color: var(--accent); font-weight: 600; }
+
+  /* spinner */
+  .spinner {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border: 2px solid var(--accent-soft);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1><span class="accent">✦</span> IP 创作操作台 <span style="color:var(--ink-soft);font-weight:400;font-size:13px;">· PoC</span></h1>
+  <div class="meta" id="vault-info">…</div>
+</header>
+
+<div class="selector">
+  <label>IP:</label>
+  <select id="ip-select">
+    <option value="">— 选 IP —</option>
+  </select>
+
+  <label>故事:</label>
+  <select id="story-select">
+    <option value="">— 先选 IP —</option>
+  </select>
+
+  <span style="flex:1"></span>
+
+  <span style="color:var(--ink-soft);font-size:11px;" id="status">就绪</span>
+</div>
+
+<div class="grid">
+
+  <!-- LEFT: State panel -->
+  <div class="panel" id="state-panel">
+    <h2>当前状态</h2>
+    <div id="state-content">
+      <div class="empty-state">选定故事后,显示其阶段 / gate / 已用专家 / 产物清单</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Triggers + dry-run -->
+  <div class="panel" id="trigger-panel">
+    <h2>触发语 → Skill 试调度</h2>
+    <div class="triggers">
+      <button class="trigger-btn" data-skill="ip-expert-reviewer">
+        <span class="phase-tag">P1</span>
+        <span class="label">[故事]结构稿提交审稿</span>
+        <div class="desc">→ ip-expert-reviewer · 评论审稿大师 · stage 5 · gate 1</div>
+      </button>
+      <button class="trigger-btn" data-skill="ip-expert-writer">
+        <span class="phase-tag">P2</span>
+        <span class="label">[故事]开始写作执行</span>
+        <div class="desc">→ ip-expert-writer · 写作执行大师 · stage 6</div>
+      </button>
+      <button class="trigger-btn" data-skill="ip-expert-editor">
+        <span class="phase-tag">P3</span>
+        <span class="label">[故事]进入责编</span>
+        <div class="desc">→ ip-expert-editor · 责编大师 · stage 12 · gate 2</div>
+      </button>
+    </div>
+
+    <div id="dryrun-result"></div>
+  </div>
+
+</div>
+
+<!-- Canon lint quick test -->
+<div class="panel" style="margin-top: 20px;">
+  <h2>ip-canon-lint 实测</h2>
+  <div style="color:var(--ink-soft);font-size:12px;margin-bottom:6px;">输入相对路径,直接跑 <code>lint.py</code> 看会不会被拦</div>
+  <div class="lint-box">
+    <input type="text" id="lint-input" placeholder="例:2-领域 Areas/IDB-IP/canon/IDB世界观-主-v2.1.md(应该 BLOCK)">
+    <button id="lint-btn">跑 lint</button>
+  </div>
+  <div style="margin-top: 6px; font-size: 11px; color: var(--ink-soft);">
+    快速样本:
+    <a href="#" class="lint-sample" data-path="2-领域 Areas/IDB-IP/canon/test.md">canon/...(应 BLOCK)</a> ·
+    <a href="#" class="lint-sample" data-path="2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/foo.md">超canon/...(应 BLOCK)</a> ·
+    <a href="#" class="lint-sample" data-path="2-领域 Areas/Mnemosyne银河遗纪-IP/纪元-摇篮纪/_canon-摇篮纪特定/bar.md">_canon-X特定/...(应 BLOCK)</a> ·
+    <a href="#" class="lint-sample" data-path="1-项目 Projects/IDB/杯水/.work/test.md">.work/...(应 OK)</a>
+  </div>
+  <div id="lint-result"></div>
+</div>
+
+<div class="note">
+  <span class="accent">PoC 说明:</span>
+  本面板是 <strong>dry-run 调度器</strong>——点触发语<strong>不会实际让 Claude 跑 skill</strong>,只显示「如果让 Claude 跑,它会按 SKILL.md 加载哪些文件、写到哪里、canon-lint 会不会拦」。
+  目的:在你 Move skill 到 <code>.claude/skills/</code> 之前,先验证调度逻辑、L-011 校验、canon 保护是否合理。
+  下一步如果验证 OK,可以参考 transmodal-workstation 的做法,把 dry-run 接入真实 <code>claude</code> CLI 让 Claude 实际跑。
+</div>
+
+</div>
+
+<script>
+const API = "";  // same origin
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+let currentState = null;
+
+function setStatus(s, kind) {
+  const el = $("#status");
+  el.textContent = s;
+  el.style.color = kind === "err" ? "var(--err)" : kind === "ok" ? "var(--ok)" : "var(--ink-soft)";
+}
+
+async function fetchJSON(url, options) {
+  const r = await fetch(url, options);
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  return await r.json();
+}
+
+// === Init: load IPs ===
+async function init() {
+  setStatus("加载 IP …");
+  try {
+    const d = await fetchJSON("/api/ips");
+    const sel = $("#ip-select");
+    d.ips.forEach(ip => {
+      const opt = document.createElement("option");
+      opt.value = ip;
+      opt.textContent = ip;
+      sel.appendChild(opt);
+    });
+    $("#vault-info").textContent = `IPs: ${d.ips.join(" · ")}`;
+    setStatus("就绪");
+  } catch (e) {
+    setStatus("启动失败:" + e.message, "err");
+  }
+}
+
+// === IP changed ===
+$("#ip-select").addEventListener("change", async (e) => {
+  const ip = e.target.value;
+  const storySel = $("#story-select");
+  storySel.innerHTML = '<option value="">— 加载中 —</option>';
+  $("#state-content").innerHTML = '<div class="empty-state">选定故事后,显示其阶段 / gate / 已用专家 / 产物清单</div>';
+  $("#dryrun-result").classList.remove("show");
+
+  if (!ip) {
+    storySel.innerHTML = '<option value="">— 先选 IP —</option>';
+    return;
+  }
+  setStatus("加载故事 …");
+  try {
+    const d = await fetchJSON(`/api/stories?ip=${encodeURIComponent(ip)}`);
+    storySel.innerHTML = '<option value="">— 选故事 —</option>';
+    d.stories.forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      storySel.appendChild(opt);
+    });
+    setStatus("就绪");
+  } catch (e) {
+    setStatus("加载故事失败:" + e.message, "err");
+  }
+});
+
+// === Story changed ===
+$("#story-select").addEventListener("change", async (e) => {
+  const ip = $("#ip-select").value;
+  const story = e.target.value;
+  $("#dryrun-result").classList.remove("show");
+  if (!story) {
+    $("#state-content").innerHTML = '<div class="empty-state">选定故事后,显示其阶段 / gate / 已用专家 / 产物清单</div>';
+    return;
+  }
+  setStatus("加载状态 …");
+  try {
+    const d = await fetchJSON(`/api/state?ip=${encodeURIComponent(ip)}&story=${encodeURIComponent(story)}`);
+    currentState = d;
+    renderState(d);
+    setStatus("就绪", "ok");
+  } catch (e) {
+    setStatus("加载状态失败:" + e.message, "err");
+  }
+});
+
+function renderState(d) {
+  const stateExists = d.state_dir_exists;
+  const cur = d.current || {};
+  const used = d.used_experts || [];
+  const arts = d.artifacts || {};
+  const works = d.work_files || [];
+
+  const usedChips = used.length
+    ? used.map(u => `<span class="chip">${u.expert || JSON.stringify(u)}${u.stage ? " · stage " + u.stage : ""}</span>`).join("")
+    : '<span class="chip empty">还没用过任何大师</span>';
+
+  const artsHtml = Object.keys(arts).length
+    ? `<div class="artifacts">${Object.entries(arts).map(([f, s]) =>
+        `<div class="a-row has"><span>${f}</span><span style="color:var(--ink-soft)">${(s/1024).toFixed(1)} KB</span></div>`
+      ).join("")}</div>`
+    : '<div class="empty-state" style="padding: 8px 0;">无 .md 产物</div>';
+
+  const worksHtml = works.length
+    ? works.map(w => `<div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--warn);">⚠ ${w}</div>`).join("")
+    : '<div style="font-size:11px;color:var(--ink-soft);">.work/ 空</div>';
+
+  $("#state-content").innerHTML = `
+    <div class="row"><span class="k">故事目录</span><span class="v" style="font-family:ui-monospace,monospace;font-size:11px;">${d.story_dir || "—"}</span></div>
+    <div class="row"><span class="k">state/ 子目录</span><span class="v ${stateExists ? 'ok' : 'warn'}">${stateExists ? "已建" : "未建(本 PoC 不读到状态)"}</span></div>
+    <div class="row"><span class="k">当前 stage</span><span class="v">${cur.stage || "—"}</span></div>
+    <div class="row"><span class="k">当前 phase</span><span class="v">${cur.phase || "—"}</span></div>
+
+    <h4 style="font-size:11px;color:var(--ink-soft);margin:14px 0 4px;text-transform:uppercase;letter-spacing:1px;">已用大师(L-011)</h4>
+    <div class="chips">${usedChips}</div>
+
+    <h4 style="font-size:11px;color:var(--ink-soft);margin:14px 0 4px;text-transform:uppercase;letter-spacing:1px;">产物文件</h4>
+    ${artsHtml}
+
+    <h4 style="font-size:11px;color:var(--ink-soft);margin:14px 0 4px;text-transform:uppercase;letter-spacing:1px;">.work/ 待 review</h4>
+    ${worksHtml}
+  `;
+}
+
+// === Trigger click → dry-run ===
+$$(".trigger-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const ip = $("#ip-select").value;
+    const story = $("#story-select").value;
+    const skill = btn.dataset.skill;
+    if (!ip || !story) {
+      alert("先选 IP 和故事");
+      return;
+    }
+    setStatus("dry-run …");
+    $("#dryrun-result").classList.remove("show");
+    try {
+      const d = await fetchJSON(`/api/dry-run?ip=${encodeURIComponent(ip)}&story=${encodeURIComponent(story)}&skill=${encodeURIComponent(skill)}`);
+      renderDryRun(d);
+      setStatus("就绪", d.ok ? "ok" : "err");
+    } catch (e) {
+      setStatus("dry-run 失败:" + e.message, "err");
+    }
+  });
+});
+
+function renderDryRun(d) {
+  const checksHtml = d.checks.map(c => `
+    <div class="check-item">
+      <span class="badge ${c.ok ? 'ok' : 'err'}">${c.ok ? "✓" : "✗"}</span>
+      <span style="flex:1">
+        <strong>${c.name}</strong><br>
+        <span style="color:var(--ink-soft);font-size:11px;">${c.detail}</span>
+      </span>
+    </div>
+  `).join("");
+
+  const loadHtml = ["STANDARDS", "NOVEL", "MANUSCRIPTS"].map(layer => {
+    const items = d.loaded[layer] || [];
+    if (!items.length) return "";
+    return `
+      <div class="load-section">
+        <h4>${layer}</h4>
+        <ul class="load-list">
+          ${items.map(it => `<li class="${it.exists ? '' : 'missing'}">${it.path}${it.size ? ` <span style="color:var(--ink-soft);">(${(it.size/1024).toFixed(1)} KB)</span>` : ""}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+  }).join("");
+
+  $("#dryrun-result").innerHTML = `
+    <div class="verdict ${d.ok ? 'ok' : 'err'}">${d.verdict}</div>
+    <div style="color:var(--ink-soft);font-size:11px;margin-bottom:8px;">
+      ${d.expert} · ${d.phase} · stage ${d.stage} · skill <code>${d.skill}</code>
+    </div>
+    <div style="margin: 8px 0;">${checksHtml}</div>
+    ${loadHtml}
+    <div class="load-section">
+      <h4>写入目标(经 canon-lint 校验)</h4>
+      <ul class="load-list"><li>${d.write_target}</li></ul>
+    </div>
+  `;
+  $("#dryrun-result").classList.add("show");
+}
+
+// === Canon lint quick test ===
+$("#lint-btn").addEventListener("click", runLint);
+$("#lint-input").addEventListener("keydown", e => { if (e.key === "Enter") runLint(); });
+$$(".lint-sample").forEach(a => {
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    $("#lint-input").value = a.dataset.path;
+    runLint();
+  });
+});
+
+async function runLint() {
+  const path = $("#lint-input").value.trim();
+  if (!path) return;
+  setStatus("lint …");
+  try {
+    const d = await fetchJSON("/api/lint", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path }),
+    });
+    const el = $("#lint-result");
+    el.className = d.ok ? "show ok" : "show err";
+    el.textContent = `[${d.ok ? "OK" : "BLOCK"}] code=${d.code} · ${d.stdout || d.stderr}`;
+    setStatus("就绪", d.ok ? "ok" : "err");
+  } catch (e) {
+    setStatus("lint 失败:" + e.message, "err");
+  }
+}
+
+init();
+</script>
+</body>
+</html>

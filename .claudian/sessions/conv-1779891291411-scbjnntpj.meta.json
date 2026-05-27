@@ -4,8 +4,8 @@
   "title": "调研全球最佳写歌 skill 并引入团队 vault",
   "titleGenerationStatus": "success",
   "createdAt": 1779891291412,
-  "updatedAt": 1779891727497,
-  "lastResponseAt": 1779891727497,
+  "updatedAt": 1779893698165,
+  "lastResponseAt": 1779893698165,
   "sessionId": "b7d607fe-02a5-46ac-a291-92995ecf9d25",
   "providerState": {
     "providerSessionId": "b7d607fe-02a5-46ac-a291-92995ecf9d25"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 6603,
-    "cacheReadInputTokens": 67955,
+    "cacheCreationInputTokens": 311,
+    "cacheReadInputTokens": 141495,
     "contextWindow": 1000000,
-    "contextTokens": 74559,
-    "percentage": 7,
+    "contextTokens": 141807,
+    "percentage": 14,
     "contextWindowIsAuthoritative": true
   }
 }
