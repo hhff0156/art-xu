@@ -3,7 +3,7 @@ tags: [银河遗纪, logo, 视觉资产, IP设计]
 created: 2026-05-27
 updated: 2026-05-27
 status: active
-version: v1.0
+version: v1.1
 ---
 
 # 银河遗纪 IP Logo 视觉资产库
@@ -114,7 +114,42 @@ version: v1.0
 
 ---
 
-## 三、探索历程
+## 三、字标锁定版
+
+> 三大核心图标与 `MNEMOSYNE` 字标的官方组合。字体为 **Cinzel Bold**（Google Fonts 开源，Trajan 系最接近代偿）。背景纯黑、冷峻严酷，与 IP 整体气质统一。
+>
+> **合成方式**：本地 PIL 合成，使用 §2 已有 PNG 作 source，pixel 级保留图标，仅 LANCZOS 缩放定位。
+
+### 3.1 单色版（白图标 + 白字标）
+
+冷峻、严苛、单色印刷/压印场景使用。G4 与 G8 在合成时加同款白色方框，与 E3 已有外框视觉统一。
+
+| 图标 | 横版（2400×800） | 竖版（1200×1600） |
+|------|:----------------:|:------------------:|
+| **G4 断翼凤** | ![[素材/logo-assets/mnm-g4-wordmark-horiz-20260527.png]] | ![[素材/logo-assets/mnm-g4-wordmark-vert-20260527.png]] |
+| **E3 龙形剪影** | ![[素材/logo-assets/mnm-e3-wordmark-horiz-20260527.png]] | ![[素材/logo-assets/mnm-e3-wordmark-vert-20260527.png]] |
+| **G8 偏刻环** | ![[素材/logo-assets/mnm-g8-wordmark-horiz-20260527.png]] | ![[素材/logo-assets/mnm-g8-wordmark-vert-20260527.png]] |
+
+### 3.2 彩色徽章版（IP 三色字标）
+
+使用 §2 已有彩色徽章作 source（圆形遮罩剔除方形背景边缘），配 IP 三色 `MNEMOSYNE` 字标。Heraldic 印章+字标双重锁定，徽章内圈 `MNEMOSYNE · GALAXY LEGACY` 为印章语言、外部 `MNEMOSYNE` 为字标语言，用途分工不同。
+
+| 图标 | 横版（2400×800） | 竖版（1200×1600） |
+|------|:----------------:|:------------------:|
+| **G4 断翼凤 × 暗红** | ![[素材/logo-assets/mnm-g4-wordmark-color-horiz-20260527.png]] | ![[素材/logo-assets/mnm-g4-wordmark-color-vert-20260527.png]] |
+| **E3 龙形剪影 × 深金** | ![[素材/logo-assets/mnm-e3-wordmark-color-horiz-20260527.png]] | ![[素材/logo-assets/mnm-e3-wordmark-color-vert-20260527.png]] |
+| **G8 偏刻环 × 冷蓝** | ![[素材/logo-assets/mnm-g8-wordmark-color-horiz-20260527.png]] | ![[素材/logo-assets/mnm-g8-wordmark-color-vert-20260527.png]] |
+
+### 3.3 制作工艺备忘
+
+- **字体**：`/tmp/fonts/Cinzel-VF.ttf`（来自 `https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf`），variable font，wght=700 即 Bold
+- **生成脚本**：`/tmp/lockup_compose.py`（单色版）+ `/tmp/lockup_compose_v3.py`（彩色版），均为零 MCP 调用、纯本地 PIL
+- **图标处理**：tight-crop 去除原图黑色 padding → LANCZOS 缩放 → 居中粘贴。彩色徽章额外应用圆形 alpha mask 剔除方形背景边缘
+- **不做**：MCP `generate_image` 重画——会破坏原图（早期尝试已弃用）
+
+---
+
+## 四、探索历程
 
 > 记录从方向发散到最终定稿的完整路径，便于理解设计决策的来源。
 
@@ -166,19 +201,19 @@ version: v1.0
 
 ---
 
-## 四、未来扩展方向
+## 五、未来扩展方向
 
 > 本节作为待填写模板，每次新增图标后在此补充。
 
-### 4.1 待探索的方向
+### 5.1 待探索的方向
 
-- [ ] **字标版**：将三大核心图标与 `MNEMOSYNE` 中英文字标组合为横版 / 竖版锁定版
+- [x] **字标版**：将三大核心图标与 `MNEMOSYNE` 字标组合为横版 / 竖版锁定版 *(已完成，见 §3)*
 - [ ] **全色系交叉测试**：每个图标测试全部三种颜色（暗红 / 深金 / 冷蓝）
-- [ ] **六大派系图标**：铁躯神教 / 灵能圣殿 / 源初氏族 / 虚空行者 / 共生联合体 / 纯能神使各自的专属图标
-- [ ] **纪元专属图标**：五个纪元各自的章印（目前 G8 偏刻环偏向全 IP 层）
+- [ ] **六大派系图标**：铁躯神教 / 灵能圣殿 / 源初氏族 / 虚空行者 / 共生联合体 / 纯能神使各自的专属图标 *(批次②进行中)*
+- [ ] **纪元专属图标**：五个纪元各自的章印（目前 G8 偏刻环偏向全 IP 层） *(批次③待开)*
 - [ ] **动态版本**：适用于视频片头 / 游戏加载画面的简单动效方案
 
-### 4.2 新增图标模板
+### 5.2 新增图标模板
 
 复制以下模板块填写新图标记录：
 
@@ -204,7 +239,7 @@ version: v1.0
 
 ---
 
-## 五、文件索引
+## 六、文件索引
 
 所有图像存放于：`2-领域 Areas/Mnemosyne银河遗纪-IP/素材/logo-assets/`
 
@@ -234,3 +269,15 @@ version: v1.0
 | `mnm-f3-five-notch-ring-20260527.png` | 探索稿 | 第2轮 五刻印 |
 | `mnm-g4-broken-wing-phoenix-20260527.png` | 探索稿 | 第3轮 断翼凤（前身） |
 | `mnm-g8-top-notch-ring-20260527.png` | 探索稿 | 第3轮 偏刻环（前身） |
+| `mnm-g4-wordmark-horiz-20260527.png` | 字标锁定 | 单色版 G4 横版 |
+| `mnm-g4-wordmark-vert-20260527.png` | 字标锁定 | 单色版 G4 竖版 |
+| `mnm-e3-wordmark-horiz-20260527.png` | 字标锁定 | 单色版 E3 横版 |
+| `mnm-e3-wordmark-vert-20260527.png` | 字标锁定 | 单色版 E3 竖版 |
+| `mnm-g8-wordmark-horiz-20260527.png` | 字标锁定 | 单色版 G8 横版 |
+| `mnm-g8-wordmark-vert-20260527.png` | 字标锁定 | 单色版 G8 竖版 |
+| `mnm-g4-wordmark-color-horiz-20260527.png` | 字标锁定 | 彩色版 G4 横版（暗红） |
+| `mnm-g4-wordmark-color-vert-20260527.png` | 字标锁定 | 彩色版 G4 竖版（暗红） |
+| `mnm-e3-wordmark-color-horiz-20260527.png` | 字标锁定 | 彩色版 E3 横版（深金） |
+| `mnm-e3-wordmark-color-vert-20260527.png` | 字标锁定 | 彩色版 E3 竖版（深金） |
+| `mnm-g8-wordmark-color-horiz-20260527.png` | 字标锁定 | 彩色版 G8 横版（冷蓝） |
+| `mnm-g8-wordmark-color-vert-20260527.png` | 字标锁定 | 彩色版 G8 竖版（冷蓝） |

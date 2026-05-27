@@ -11,12 +11,12 @@ created: 2026-05-27
 
 | 日期 | 描述 | 模型 | COS URL |
 |------|------|------|---------|
-| 2026-05-27 | IDB 主 Logo 定稿动态版 · 5s · 1080p · 16:9 | Seedance 2.0 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/video/7c2591c71aeba599728d06ad.mp4 |
+| 2026-05-27 | IDB 主 Logo 入场动画版 · 5s · 1080p · 16:9 | Seedance 2.0 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/video/a42a3d9b450fa663c4159a85.mp4 |
 
 ---
 
 ## 预览
 
-### IDB 主 Logo 动态版
+### IDB 主 Logo 入场动画版
 
-<video controls src="https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/video/7c2591c71aeba599728d06ad.mp4" poster="https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/poster/2d53a598d3c8594d.png" width="640"></video>
+<video controls src="https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/video/a42a3d9b450fa663c4159a85.mp4" poster="https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/poster/2f6606ebfed8dc20.png" width="640"></video>

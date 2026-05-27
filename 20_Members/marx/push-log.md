@@ -426,3 +426,40 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-27 15:00:27 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `f444b65` vault backup: 2026-05-27 14:30:26 — marx
+- `f037796` vault backup: 2026-05-27 13:28:33 — marx
+- `c9675fc` vault backup: 2026-05-27 12:11:19 — marx
+
+**Changes:**
+
+```
+ .claude/scheduled_tasks.lock                       |   1 +
+ .../conv-1779807195313-5beww3a60.meta.json         |   2 +-
+ .../conv-1779810392101-7601bgzu8.meta.json         |  16 +-
+ .../conv-1779810497716-oyjyhpyyy.meta.json         |   2 +-
+ .../conv-1779848324332-hv4drd4sf.meta.json         |   6 +-
+ .../conv-1779854040141-wzcowjqdy.meta.json         |  23 +
+ .../conv-1779855596259-avw7375q0.meta.json         |  23 +
+ .../conv-1779858747099-q1o7e3auy.meta.json         |  23 +
+ .../conv-1779859302174-a5ibry3oc.meta.json         |  23 +
+ .../conv-1779863107597-tag7385z9.meta.json         |  23 +
+ .obsidian/app.json                                 |   2 +-
+ 2-领域 Areas/IDB-IP/_admin/vi/idb-logo-main.mp4    | Bin 0 -> 141575 bytes
+ 2-领域 Areas/IDB-IP/_admin/vi/idb-logo-主视觉.md   |  20 +-
+ .../marx/Drafts/company-brain-collaborates.html    | 817 +++++++++++++++++++++
+ .../Drafts/网页入口-PoC-方案A-草稿-20260527.md     | 225 ++++++
+ 20_Members/marx/attachments/图片URL.md             |  40 +
+ 20_Members/marx/attachments/视频URL.md             |  22 +
+ 20_Members/marx/push-log.md                        |  47 ++
+ 18 files changed, 1294 insertions(+), 21 deletions(-)
+```
+
+---

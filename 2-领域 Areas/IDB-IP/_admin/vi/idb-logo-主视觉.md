@@ -13,15 +13,16 @@ status: confirmed
 | 项目 | 内容 |
 |------|------|
 | 静态主 logo | `idb-logo-main.png` · 1522 × 590 px · 纯黑底 / 纯白图形 |
-| 动态主 logo | `idb-logo-main.mp4` · 1920 × 1080 · 16:9 · 5 秒 · 30fps · H.264 |
-| 位置 | `2-领域 Areas/IDB-IP/_admin/vi/` |
+| 动态主 logo | 5 秒 · 1080p · 16:9 · Seedance 2.0 · COS 公读 URL |
+| 静态图位置 | `2-领域 Areas/IDB-IP/_admin/vi/idb-logo-main.png` |
 
 ## 动态版
 
-<video controls src="idb-logo-main.mp4" width="640"></video>
+<video controls src="https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/video/a42a3d9b450fa663c4159a85.mp4" poster="https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/poster/2f6606ebfed8dc20.png" width="640"></video>
 
-> 静态视频（每一帧 = 原始 PNG），与定稿图分毫不差。
-> 由 Python + imageio-ffmpeg 在本地直接合成，**未经任何 AI 二次诠释**。
+> 三组件依次入场：圆形从左滑入（0~1s）→ 竖线由上往下绘制（0.8~1.7s）→ IDB 字样从右滑入（1.4~2.5s）→ 定格 2.5~5s。
+> AI 生成（Seedance 2.0 image_to_video），prompt 严格约束"定格画面必须与参考图像素级一致，禁止新增任何元素"。
+> 视频不落本地，存于腾讯云 COS。
 
 ## 符号说明
 
@@ -47,4 +48,4 @@ status: confirmed
 ## 归档记录
 
 - 2026-05-27 · 定稿，归入 `2-领域 Areas/IDB-IP/_admin/vi/`
-- 2026-05-27 · 增加 5s 静态动态版（`idb-logo-main.mp4`）
+- 2026-05-27 · 增加 5s 入场动画版（Seedance 2.0，COS URL，组件滑入 + 竖线绘制）
