@@ -919,3 +919,169 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 03:00:42 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `19b6d25` vault backup: 2026-05-28 02:22:41 — marx
+- `07e96b4` vault backup: 2026-05-28 01:52:40 — marx
+- `ab87c6c` vault backup: 2026-05-28 01:22:40 — marx
+- `803ee90` vault backup: 2026-05-28 00:52:39 — marx
+
+**Changes:**
+
+```
+ .../conv-1779891247575-u00x309e7.meta.json         |  12 +-
+ .../conv-1779891291411-scbjnntpj.meta.json         |  12 +-
+ .../conv-1779893886294-q64fo6lf8.meta.json         |  12 +-
+ .../conv-1779897372272-zvi3ibzpo.meta.json         |  23 +
+ .../conv-1779898478678-u5jo58suq.meta.json         |  23 +
+ .../conv-1779901850347-3amxgul0u.meta.json         | 147 ++++
+ .../conv-1779902407386-i8t0rpclp.meta.json         | 620 +++++++++++++++
+ .../conv-1779902487651-lnxxr3ris.meta.json         | 272 +++++++
+ .../conv-1779902723943-kk60yp2ny.meta.json         |  60 ++
+ 20_Members/marx/.poster-studio/gallery.jsonl       |   2 +
+ 20_Members/marx/.video-studio/characters.json      |   1 +
+ 20_Members/marx/.video-studio/gallery.jsonl        |   6 +
+ 20_Members/marx/.video-studio/wakeup-check.py      | 233 ++++++
+ .../marx/Drafts/concept-designer-skill/LICENSE     |  40 +
+ .../marx/Drafts/concept-designer-skill/README.md   | 185 +++++
+ .../marx/Drafts/concept-designer-skill/SKILL.md    | 380 +++++++++
+ .../concept-designer-skill/assets/style-packs.json | 183 +++++
+ .../references/40k-design-language.md              | 333 ++++++++
+ .../references/anti-patterns.md                    |  99 +++
+ .../references/concept-pipeline.md                 | 355 +++++++++
+ .../references/mnemosyne-ip-profile.md             | 210 +++++
+ .../references/prompt-formulas.md                  | 301 +++++++
+ .../references/world-class-skills-shortlist.md     | 241 ++++++
+ .../concept-designer-skill/scripts/server.py       | 588 ++++++++++++++
+ .../Drafts/concept-designer-skill/scripts/start.sh |  28 +
+ .../Drafts/concept-designer-skill/webapp/README.md | 142 ++++
+ .../Drafts/concept-designer-skill/webapp/app.css   | 738 +++++++++++++++++
+ .../Drafts/concept-designer-skill/webapp/app.js    | 875 +++++++++++++++++++++
+ .../concept-designer-skill/webapp/index.html       | 315 ++++++++
+ .../marx/Drafts/lyric-vocal-upgrade-proposal.md    | 151 ++++
+ .../00-总体设计.md                                 | 226 ++++++
+ .../01-top5调研报告.md                             | 191 +++++
+ .../02-skill-A-movie-poster-maker/LICENSE          |  21 +
+ .../02-skill-A-movie-poster-maker/SKILL.md         | 206 +++++
+ .../assets/prompt-templates.md                     | 133 ++++
+ .../references/7-block-schema.md                   |  79 ++
+ .../references/aspect-adaptation.md                | 100 +++
+ .../references/genre-director-table.md             | 104 +++
+ .../references/motion-poster-presets.md            | 158 ++++
+ .../references/typography-rules.md                 | 126 +++
+ .../references/vault-ip-binding.md                 | 125 +++
+ .../03-skill-B-poster-studio-web/LICENSE           |  21 +
+ .../03-skill-B-poster-studio-web/SKILL.md          | 210 +++++
+ .../03-skill-B-poster-studio-web/setup.sh          | 165 ++++
+ .../source/.env.local.example                      |  16 +
+ .../03-skill-B-poster-studio-web/source/.gitignore |  42 +
+ .../03-skill-B-poster-studio-web/source/README.md  |  48 ++
+ .../source/app/api/gallery/route.ts                |  32 +
+ .../source/app/api/generate/route.ts               | 314 ++++++++
+ .../source/app/api/health/route.ts                 |  33 +
+ .../source/app/api/meta/route.ts                   |  35 +
+ .../source/app/api/preview/route.ts                |  46 ++
+ .../source/app/api/promote/route.ts                |  70 ++
+ .../source/app/api/styles/route.ts                 |  25 +
+ .../source/app/api/tasks/[id]/route.ts             |  42 +
+ .../source/app/components/GalleryDrawer.tsx        | 160 ++++
+ .../source/app/components/MediaCard.tsx            | 217 +++++
+ .../source/app/components/MediaLightbox.tsx        |  98 +++
+ .../source/app/components/MotionTab.tsx            | 165 ++++
+ .../source/app/components/PosterForm.tsx           | 322 ++++++++
+ .../source/app/components/PromptPreview.tsx        | 172 ++++
+ .../source/app/components/Studio.tsx               | 475 +++++++++++
+ .../source/app/components/TopBar.tsx               |  63 ++
+ .../source/app/globals.css                         | 309 ++++++++
+ .../source/app/layout.tsx                          |  22 +
+ .../03-skill-B-poster-studio-web/source/app/page.tsx |   5 +
+ .../source/eslint.config.mjs                       |  14 +
+ .../03-skill-B-poster-studio-web/source/lib/config.ts |  93 +++
+ .../source/lib/poster-prompt.ts                    | 675 ++++++++++++++++
+ .../03-skill-B-poster-studio-web/source/lib/tasks.ts |  88 +++
+ .../source/lib/vault-media.ts                      | 162 ++++
+ .../03-skill-B-poster-studio-web/source/lib/vault.ts | 284 +++++++
+ .../03-skill-B-poster-studio-web/source/next-env.d.ts |   5 +
+ .../source/next.config.ts                          |  13 +
+ .../03-skill-B-poster-studio-web/source/package.json |  29 +
+ .../source/postcss.config.mjs                      |   7 +
+ .../03-skill-B-poster-studio-web/source/tsconfig.json |  34 +
+ .../lyric-writing-20260528.md                      |  82 ++
+ .../obsidian-md-to-revealjs-20260528.md            |  68 ++
+ .../transmodal-workstation-20260528.md             |  95 +++
+ .../00-总体设计.md                                 | 194 +++++
+ .../01-top5调研报告.md                             |  54 ++
+ .../02-skill-A-video-prompt-craft/SKILL.md         | 200 +++++
+ .../03-skill-B-video-storyboard-helper/SKILL.md    | 263 +++++++
+ .../04-skill-C-video-studio-web/SKILL.md           | 155 ++++
+ .../04-skill-C-video-studio-web/setup.sh           | 161 ++++
+ .../source/.env.local.example                      |  18 +
+ .../04-skill-C-video-studio-web/source/.gitignore  |  31 +
+ .../04-skill-C-video-studio-web/source/README.md   |  81 ++
+ .../source/app/api/characters/route.ts             |  63 ++
+ .../source/app/api/compose/route.ts                | 155 ++++
+ .../source/app/api/gallery/route.ts                |  27 +
+ .../source/app/api/generate/route.ts               | 174 ++++
+ .../source/app/api/health/route.ts                 |  32 +
+ .../source/app/api/refine/route.ts                 | 104 +++
+ .../source/app/api/tasks/[id]/route.ts             |  40 +
+ .../source/app/components/CharacterPanel.tsx       | 139 ++++
+ .../source/app/components/Composer.tsx             | 487 ++++++++++++
+ .../source/app/components/GenerateForm.tsx         | 588 ++++++++++++++
+ .../source/app/components/MediaCard.tsx            | 184 +++++
+ .../source/app/components/MediaLightbox.tsx        |  87 ++
+ .../source/app/components/Studio.tsx               | 506 ++++++++++++
+ .../source/app/components/TopBar.tsx               |  63 ++
+ .../source/app/globals.css                         | 237 ++++++
+ .../04-skill-C-video-studio-web/source/app/layout.tsx |  22 +
+ .../04-skill-C-video-studio-web/source/app/page.tsx |   5 +
+ .../source/eslint.config.mjs                       |  14 +
+ .../04-skill-C-video-studio-web/source/lib/compose.ts | 190 +++++
+ .../04-skill-C-video-studio-web/source/lib/config.ts |  85 ++
+ .../04-skill-C-video-studio-web/source/lib/tasks.ts |  87 ++
+ .../source/lib/vault-media.ts                      | 170 ++++
+ .../04-skill-C-video-studio-web/source/lib/vault.ts | 148 ++++
+ .../04-skill-C-video-studio-web/source/next.config.ts |  10 +
+ .../04-skill-C-video-studio-web/source/package.json |  26 +
+ .../source/postcss.config.mjs                      |   7 +
+ .../04-skill-C-video-studio-web/source/tsconfig.json |  27 +
+ .../05-验收报告.md                                 | 205 +++++
+ .../06-composer增量补充-验收.md                    | 199 +++++
+ .../marx/Drafts/zhantai-7hao-theme-v0.2.html       | 603 ++++++++++++++
+ .../marx/Drafts/zhantai-7hao-vocals/01-zhaji.m4a   | Bin 0 -> 13267 bytes
+ .../marx/Drafts/zhantai-7hao-vocals/02-nishuo.m4a  | Bin 0 -> 14399 bytes
+ .../marx/Drafts/zhantai-7hao-vocals/03-wodun.m4a   | Bin 0 -> 14790 bytes
+ .../marx/Drafts/zhantai-7hao-vocals/04-batoufa.m4a | Bin 0 -> 13973 bytes
+ .../marx/Drafts/zhantai-7hao-vocals/05-37min.m4a   | Bin 0 -> 11591 bytes
+ .../marx/Drafts/zhantai-7hao-vocals/06-yimian.m4a  | Bin 0 -> 13052 bytes
+ .../marx/Drafts/zhantai-7hao-vocals/07-yaoshi.m4a  | Bin 0 -> 13055 bytes
+ .../marx/Drafts/zhantai-7hao-vocals/08-guimen.m4a  | Bin 0 -> 10279 bytes
+ .../marx/Drafts/zhantai-7hao-vocals/09-biewang.m4a | Bin 0 -> 6849 bytes
+ .../marx/Drafts/主题曲大师-skill-spec-v0.1.md      | 343 ++++++++
+ .../marx/Drafts/夜跑执行报告-20260528-claudian.md  | 354 +++++++++
+ .../marx/attachments/concept-designer-log.md       |  28 +
+ 20_Members/marx/attachments/图片URL.md             |  13 +
+ 20_Members/marx/push-log.md                        | 200 +++++
+ 20_Members/marx/主题曲大师 README.md               | 283 +++++++
+ .../记忆/evolver-lyric-writing.MEMORY.md           |   2 +
+ .../记忆/evolver-lyric-writing.detail.json         |  17 +
+ .../记忆/evolver-obsidian-md-to-revealjs.MEMORY.md |   2 +
+ .../记忆/evolver-obsidian-md-to-revealjs.detail.json |  18 +
+ .../记忆/evolver-transmodal-workstation.MEMORY.md  |   2 +
+ .../记忆/evolver-transmodal-workstation.detail.json |  17 +
+ .../队列/lyric-writing/field-reports/20260528-002817.md |  82 ++
+ .../队列/lyric-writing/提案/进化提案-2026-05-28.md | 104 +++
+ .../field-reports/20260528-002817.md               |  68 ++
+ .../obsidian-md-to-revealjs/提案/进化提案-2026-05-28.md |  87 ++
+ .../transmodal-workstation/field-reports/20260528-002817.md |  95 +++
+ .../transmodal-workstation/提案/进化提案-2026-05-28.md |  98 +++
+ 146 files changed, 20448 insertions(+), 18 deletions(-)
+```
+
+---

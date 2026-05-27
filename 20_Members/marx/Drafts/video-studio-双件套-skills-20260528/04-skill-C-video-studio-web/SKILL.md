@@ -54,7 +54,7 @@ npm run dev          # → http://localhost:3000
 
 | 功能 | 说明 |
 |---|---|
-| **4 个 tab** | 文生视频(Seedance) / 图生视频(Seedance) / Veo 8s / 文生图(GPT-image-2) |
+| **5 个 tab** | 文生视频(Seedance) / 图生视频(Seedance) / Veo 8s / 文生图(GPT-image-2) / **✂️ 合成拼接(系统 ffmpeg)** |
 | **镜头语言 pills** | 一键加 `dolly in / pan left / handheld / golden hour / 35mm` 等 token |
 | **角色卡** | 一次定义角色描述 + 参考图,后续生成自动拼进 prompt(LTX Studio 范式) |
 | **乐观占位** | 点开始立即出 skeleton + 倒计时;后台 polling,完成填入缩略图 |
@@ -63,6 +63,16 @@ npm run dev          # → http://localhost:3000
 | **复制内联** | 一键 copy `![](URL)` 或 `<video controls src=URL>` 直接粘进笔记 |
 | **图 → 视频** | 出完图直接点"→ 用作参考图",自动切 tab + 压缩载入 |
 | **登记表自动写入** | 按 vault CLAUDE.md §媒体工作流,默认追加到 `图片URL.md`/`视频URL.md` |
+| **✂️ 合成拼接** | 选画廊里 2-30 段视频,顺序排列(▲▼ 重排),系统 ffmpeg concat 出一个 mp4 落 `~/work/video-studio/public/composed/`,本机播放 |
+
+### 关于合成拼接(剪辑维度的雏形)
+
+借 [Auto-Editor](https://github.com/WyattBlue/auto-editor) 的"系统 ffmpeg 而非 WASM"思路:浏览器 ffmpeg.wasm 慢 10-20×,且要 COOP/COEP 头;系统 ffmpeg 是 native 硬件解编,性能压倒性。代价:用户得先装一次 ffmpeg。
+
+- 后端在 `lib/compose.ts` 探活,本机有 ffmpeg 就走;没有 → UI 显示三平台安装命令(brew/apt/winget),不阻塞主功能
+- 默认 `-c copy`(秒拼,不重编码);失败自动回退到 libx264 veryfast crf 23(慢但兼容)
+- **可循环拼接**:`/composed/foo.mp4` 也能作为输入(自动 copyFile,跳过 fetch)
+- 拼接产物 URL 是相对路径(`/composed/<id>.mp4`),**只能本机播放**;想分享给团队需另外上传到 COS / 任意图床
 
 ## 工作原理(给好奇的人)
 
@@ -109,6 +119,9 @@ NEXT_PUBLIC_TITLE=我的视频工作室
 | 跑完发现 `视频URL.md` 没追加 | "登记到 .md" toggle 关掉了,或 attachments/ 目录权限不对 | 表单底下勾上;或手动 `mkdir 20_Members/你/attachments/` |
 | Next.js 编译报 .next 权限 | macOS 偶发文件 watcher 问题 | `rm -rf .next` 重新 `npm run dev` |
 | 浏览器看不到新代码 | HMR 接不上 | `Cmd+Shift+R` 硬刷 |
+| ✂️ 合成 tab 显示"⚠️ 需要安装 ffmpeg" | 本机没装 system ffmpeg | mac: `brew install ffmpeg` / linux: `sudo apt install ffmpeg` / windows: `winget install ffmpeg`,装完点 UI 上的"⟳ 重试检测"(后端会重新探 PATH + 常见路径,不用重启 dev server) |
+| 合成报"Failed to parse URL from /composed/..." | 旧版 bug(v0.1 已修):后端 fetch 接相对 URL 失败 | 升级 `lib/compose.ts` 到 v0.1+;关键 patch:`downloadTo()` 开头加 `if (url.startsWith("/"))` 走 copyFile |
+| 拼接产物只能本机看 | URL 是相对路径,落 `~/work/video-studio/public/composed/` | 想跨设备分享请手动上传到 COS / 图床(本工具不做云上传) |
 
 ## 升级 / 重新部署
 
@@ -152,4 +165,9 @@ bash .claude/skills/video-studio-web/setup.sh
   2. `cd ~/work/video-studio && cp .env.local.example .env.local`
   3. 手填 `VAULT_ROOT` 和 `STUDIO_USER`
   4. `npm install && npm run dev`
+- ⚠️ **合成拼接需要系统 ffmpeg**(可选依赖,不影响其他 4 个 tab):
+  - mac: `brew install ffmpeg`
+  - linux: `sudo apt install ffmpeg`
+  - windows: `winget install ffmpeg`
+  - 没装时 UI 直接显示安装命令 + "⟳ 重试检测" 按钮,装完点一下即可,不用重启 dev server
 - v0.2 计划:出一份 `setup.py`(Python 跨平台版)替代 bash
