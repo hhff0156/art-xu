@@ -37,17 +37,13 @@ Claudian 设置 → **MCP 服务器** → 点 `+`，按下表填：
 | Enabled | 开 |
 | Context-saving mode | 关（这样直接说话就能用，不必 @ 提及）|
 
-> 如果界面里没有"请求头 / Header"输入框，改为编辑**本库**的 `.claude/mcp.json`：
-> ```json
-> {
->   "mcpServers": {
->     "vault-media": {
->       "type": "http",
->       "url": "https://mcp.swgn100k.com/mcp",
->       "headers": { "Authorization": "Bearer 你的令牌" }
->     }
->   }
-> }
+> 如果界面里没有"请求头 / Header"输入框，改为编辑**本库**的 `.claude/mcp.json`。
+> 完整模板与字段说明见 [[00_Team/工具基线/mcp.example.json]] 和 [[00_Team/工具基线/MCP-配置同步指南]]。
+> 速查（mac/Linux/git-bash；Windows 看指南内分平台版本）：
+>
+> ```bash
+> mkdir -p .claude && cp 00_Team/工具基线/mcp.example.json .claude/mcp.json
+> # 然后用编辑器把 <YOUR_VAULT_MEDIA_TOKEN> 换成 @marx 发给你的令牌
 > ```
 
 ---
@@ -73,12 +69,14 @@ Claudian 设置 → **MCP 服务器** → 点 `+`，按下表填：
 
 ## 4. 注意事项
 
-- **令牌是你专属的：别提交进 git、别发群、别外传。** 本库已把 `.claude/mcp.json` 加入忽略，正常不会被提交；但仍请留意，不要把令牌写进任何会提交的笔记。
+- **令牌是你专属的：别提交进 git、别发群、别外传。** 本库已把 `.claude/mcp.json` 加入忽略，正常不会被提交；但仍请留意，不要把令牌写进任何会提交的笔记。详细令牌申领流程见 [[00_Team/工具基线/MCP-配置同步指南#三、token 怎么来]]。
 - 令牌丢失 / 人员变动，找 **@marx** 重发或吊销（不影响其他人）。
 - 服务跑在公司服务器，偶发繁忙时生视频可能要等 1–3 分钟，属正常。
 
 ---
 
 ## 相关
+- [[00_Team/工具基线/MCP-配置同步指南]] — token 申领 + 升级流程
+- [[00_Team/工具基线/mcp.example.json]] — 配置模板
 - [[Claudian 常用指令]]
 - [[ONBOARDING]]

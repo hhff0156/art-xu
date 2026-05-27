@@ -1,0 +1,19 @@
+{
+  "_comment": "团队 MCP 配置模板。复制本文件到本机 .claude/mcp.json，把 <YOUR_TOKEN> 替换成你自己的 Bearer。.claude/mcp.json 已被 .gitignore，token 不会进 git。",
+  "mcpServers": {
+    "vault-media": {
+      "type": "http",
+      "url": "https://mcp.swgn100k.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_VAULT_MEDIA_TOKEN>"
+      }
+    }
+  },
+  "_claudian": {
+    "servers": {
+      "vault-media": {
+        "contextSaving": false
+      }
+    }
+  }
+}
