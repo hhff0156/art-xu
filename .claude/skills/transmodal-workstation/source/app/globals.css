@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  /* Mercury-design inspired warm minimal palette */
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #1a1814;
+  --ink-soft: #6b665e;
+  --border: #e8e2d6;
+  --accent: #c8722a;     /* warm amber */
+  --accent-soft: #f5e9d8;
+  --ok: #5a8a3a;
+  --warn: #b8651c;
+  --err: #b03a3a;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans), "PingFang SC", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1814;
+    --surface: #25221d;
+    --ink: #f5f0e6;
+    --ink-soft: #a8a195;
+    --border: #3a352d;
+    --accent: #d4894a;
+    --accent-soft: #3a2f22;
+  }
+}
+
+/* --- Markdown body (matches Claudian's render) --- */
+.md-body {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.md-body > * + * { margin-top: 0.65em; }
+.md-body p { margin: 0; }
+.md-body strong { font-weight: 600; }
+.md-body em { font-style: italic; }
+.md-body h1 { font-size: 1.25rem; font-weight: 600; margin-top: 1.2em; }
+.md-body h2 { font-size: 1.1rem; font-weight: 600; margin-top: 1em; }
+.md-body h3 { font-size: 1rem; font-weight: 600; margin-top: 0.9em; }
+.md-body h4 { font-size: 0.94rem; font-weight: 600; margin-top: 0.8em; }
+.md-body ul, .md-body ol { padding-left: 1.4em; margin: 0.4em 0; }
+.md-body li { margin: 0.15em 0; }
+.md-body li > ul, .md-body li > ol { margin: 0.2em 0; }
+.md-body ul { list-style: disc; }
+.md-body ol { list-style: decimal; }
+.md-body blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 0.8em;
+  color: var(--ink-soft);
+  margin: 0.5em 0;
+}
+.md-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md-body a:hover { opacity: 0.8; }
+.md-body code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--accent-soft);
+  color: var(--ink);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.md-body pre {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+  line-height: 1.5;
+  margin: 0.5em 0;
+}
+.md-body pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 1em;
+}
+.md-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1em 0;
+}
+.md-body table {
+  border-collapse: collapse;
+  margin: 0.5em 0;
+  font-size: 0.85em;
+  width: auto;
+}
+.md-body th, .md-body td {
+  border: 1px solid var(--border);
+  padding: 0.35em 0.7em;
+  text-align: left;
+}
+.md-body th {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+/* Inline markdown images (if any escape segment extraction) — kept small */
+.md-body img {
+  max-width: min(100%, 280px);
+  max-height: 200px;
+  border-radius: 6px;
+  object-fit: cover;
+}

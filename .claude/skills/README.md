@@ -10,16 +10,17 @@
 
 ### marx 批次（首次共享 2026-05-26）
 
-| Skill | 来源 | License | 触发词 | 大小 |
-|---|---|---|---|---|
-| `mermaid-visualizer` | marx 自写 | MIT | "画图" / "流程图" / "mermaid" / "可视化" | 24K |
-| `obsidian-canvas-creator` | marx 自写 | MIT | "做个 canvas" / "mind map" / "思维导图" | 48K |
-| `excalidraw-diagram` | marx 自写 | MIT | "Excalidraw" / "画图" / "动画图" / "diagram" | 20K |
-| `obsidian-md-to-html` | marx 自写 | MIT | "导出为 HTML" / "转 html" / "可分享网页" / "可打印版" | 96K |
-| `obsidian-md-to-revealjs` | marx 自写 | MIT | "做成幻灯片" / "演示文稿" / "slide deck" / "投屏" | 40K |
-| `tutor` | marx 自写 | MIT | "quiz me" / "test me" / "let's study" / "/tutor" | 12K |
-| `tutor-setup` | marx 自写 | MIT | StudyVault 初始化（自动检测 CWD） | 40K |
-| `pm-gantt-chart` | 原已存在 | （见目录内 LICENSE 如有） | "横道图" / "甘特图" / "项目排期" / "拍摄日历" | — |
+| Skill | 来源 | License | 触发词 | 大小 | 含脚本 |
+|---|---|---|---|---|---|
+| `mermaid-visualizer` | marx 自写 | MIT | "画图" / "流程图" / "mermaid" / "可视化" | 24K | — |
+| `obsidian-canvas-creator` | marx 自写 | MIT | "做个 canvas" / "mind map" / "思维导图" | 48K | — |
+| `excalidraw-diagram` | marx 自写 | MIT | "Excalidraw" / "画图" / "动画图" / "diagram" | 20K | — |
+| `obsidian-md-to-html` | marx 自写 | MIT | "导出为 HTML" / "转 html" / "可分享网页" / "可打印版" | 96K | — |
+| `obsidian-md-to-revealjs` | marx 自写 | MIT | "做成幻灯片" / "演示文稿" / "slide deck" / "投屏" | 40K | — |
+| `tutor` | marx 自写 | MIT | "quiz me" / "test me" / "let's study" / "/tutor" | 12K | — |
+| `tutor-setup` | marx 自写 | MIT | StudyVault 初始化（自动检测 CWD） | 40K | — |
+| `pm-gantt-chart` | 原已存在 | （见目录内 LICENSE 如有） | "横道图" / "甘特图" / "项目排期" / "拍摄日历" | — | — |
+| `transmodal-workstation` | marx 自写（2026-05-27 新增） | MIT | "搭一个我自己的工作台" / "本机 dashboard" / "网页版 claudian" / "浏览器里跑 claude code" | 132K | ✅ bash `setup.sh` 一键部署 + 完整 Next.js 源码(~3K LOC) |
 
 ### an 批次（PR #26 合入 2026-05-26，admin merge，未走 review）
 

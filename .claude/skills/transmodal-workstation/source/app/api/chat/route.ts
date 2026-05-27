@@ -1,0 +1,336 @@
+/**
+ * Chat backend — wraps the local `claude` CLI in --print + stream-json mode.
+ *
+ * Accepts in POST body:
+ *   messages    — full history (only the last user msg is used; --resume gives
+ *                 claude the rest)
+ *   sessionId   — optional, for --resume
+ *   model       — alias ("opus"|"sonnet"|"haiku") or full ID; passed to --model
+ *   effort      — "low" | "medium" | "high" | "xhigh" | "max"
+ *   yolo        — true → bypassPermissions, false → acceptEdits
+ *   images      — array of {media_type, data (base64, no data: prefix)} attached
+ *                 to the latest user turn
+ *
+ * Emits NDJSON to the browser:
+ *   {"session_id": "..."}                  — first turn
+ *   {"delta": "..."}                       — text token / tool render
+ *   {"tool_use": {name, input}}            — structured tool call
+ *   {"tool_result": {is_error, preview}}   — structured tool result
+ *   {"usage": {contextPercent, model}}     — after each turn
+ *   {"rate_limit": {percent?, resetsAt, type}}  — when claude reports it
+ *   {"done": true}
+ *   {"error": "..."}
+ */
+
+import { NextResponse } from "next/server";
+import { spawn } from "node:child_process";
+import { config, assertVaultRoot } from "@/lib/config";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 600;
+
+const CLAUDE_BIN = process.env.CLAUDE_BIN ?? "claude";
+
+interface InMessage {
+  role: "user" | "assistant" | "system";
+  content: string;
+}
+interface AttachedImage {
+  media_type: string;
+  data: string;
+}
+interface PostBody {
+  messages?: InMessage[];
+  sessionId?: string;
+  model?: string;
+  effort?: "low" | "medium" | "high" | "xhigh" | "max";
+  yolo?: boolean;
+  images?: AttachedImage[];
+}
+
+export async function POST(req: Request) {
+  try {
+    assertVaultRoot();
+  } catch (e) {
+    return NextResponse.json({ error: (e as Error).message }, { status: 500 });
+  }
+
+  let body: PostBody;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "invalid JSON" }, { status: 400 });
+  }
+  const messages = body.messages ?? [];
+  const lastUser = [...messages].reverse().find((m) => m.role === "user");
+  if (!lastUser) {
+    return NextResponse.json({ error: "no user message" }, { status: 400 });
+  }
+  const images = (body.images ?? []).filter(
+    (i): i is AttachedImage =>
+      !!i &&
+      typeof i.media_type === "string" &&
+      typeof i.data === "string" &&
+      i.data.length > 0,
+  );
+
+  const sessionId = body.sessionId;
+  const model = body.model;
+  const effort = body.effort;
+  const yolo = body.yolo !== false; // default true
+
+  const args = [
+    "-p",
+    "--input-format",
+    "stream-json",
+    "--output-format",
+    "stream-json",
+    "--include-partial-messages",
+    "--verbose",
+    "--permission-mode",
+    yolo ? "bypassPermissions" : "acceptEdits",
+    "--add-dir",
+    config.vaultRoot,
+    // Load vault-level MCP servers (vault-media, etc.) from .claude/mcp.json.
+    // Claude CLI does NOT auto-discover this in --print mode — must be explicit.
+    "--mcp-config",
+    `${config.vaultRoot}/.claude/mcp.json`,
+    // Nudge the model to prefer MCP tools over the elaborate shell handshake
+    // documented in CLAUDE.md §媒体工作流. That doc was written for the case
+    // where the MCP server isn't loaded; we DO load it now via --mcp-config.
+    "--append-system-prompt",
+    [
+      "[Dashboard runtime override]",
+      "You have direct access to vault-media as MCP tools:",
+      "- mcp__vault-media__generate_image(prompt, size?)",
+      "- mcp__vault-media__edit_image(...)",
+      "- mcp__vault-media__image_to_video(image_base64, duration?, resolution?, ratio?, prompt?)",
+      "- mcp__vault-media__text_to_video(prompt, duration?, resolution?, ratio?)",
+      "When the user asks to generate / edit images or videos, CALL THESE TOOLS DIRECTLY. The detailed Bash+Python+curl handshake described in vault CLAUDE.md §媒体工作流 is a fallback for environments without MCP loaded — DO NOT use it here.",
+      "After getting the COS URL back, render it inline as a markdown image (![](url)) or HTML video tag so the user can see it in the chat.",
+    ].join("\n"),
+  ];
+  if (sessionId) args.push("--resume", sessionId);
+  if (model) args.push("--model", model);
+  if (effort) args.push("--effort", effort);
+
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      const emit = (ev: object) => {
+        controller.enqueue(encoder.encode(JSON.stringify(ev) + "\n"));
+      };
+
+      let proc;
+      try {
+        proc = spawn(CLAUDE_BIN, args, {
+          cwd: config.vaultRoot,
+          env: { ...process.env },
+          stdio: ["pipe", "pipe", "pipe"],
+        });
+      } catch (e) {
+        emit({ error: `failed to spawn claude: ${(e as Error).message}` });
+        controller.close();
+        return;
+      }
+
+      let stderrBuf = "";
+      let stdoutBuf = "";
+      let firstSessionEmitted = !!sessionId;
+
+      // Build user message content as a stream-json input event.
+      // If images attached, content is an array; otherwise a plain string.
+      const content: unknown = images.length
+        ? [
+            { type: "text", text: lastUser.content },
+            ...images.map((img) => ({
+              type: "image",
+              source: {
+                type: "base64",
+                media_type: img.media_type,
+                data: img.data,
+              },
+            })),
+          ]
+        : lastUser.content;
+      const userEvent = {
+        type: "user",
+        message: { role: "user", content },
+      };
+      proc.stdin.write(JSON.stringify(userEvent) + "\n");
+      proc.stdin.end();
+
+      proc.stdout.on("data", (chunk: Buffer) => {
+        stdoutBuf += chunk.toString("utf8");
+        const lines = stdoutBuf.split("\n");
+        stdoutBuf = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          try {
+            const ev = JSON.parse(line);
+            handleEvent(ev);
+          } catch {
+            /* ignore non-JSON noise */
+          }
+        }
+      });
+
+      proc.stderr.on("data", (chunk: Buffer) => {
+        stderrBuf += chunk.toString("utf8");
+      });
+
+      proc.on("error", (err) => {
+        emit({ error: `claude process error: ${err.message}` });
+      });
+
+      proc.on("close", (code) => {
+        if (code !== 0) {
+          const detail = stderrBuf.trim().slice(0, 800) || `exit code ${code}`;
+          emit({ error: `claude exited (${code}): ${detail}` });
+        }
+        emit({ done: true });
+        controller.close();
+      });
+
+      function handleEvent(ev: Record<string, unknown>) {
+        switch (ev.type) {
+          case "system": {
+            if (ev.subtype === "init" && !firstSessionEmitted && ev.session_id) {
+              emit({ session_id: ev.session_id });
+              firstSessionEmitted = true;
+            }
+            return;
+          }
+          case "stream_event": {
+            // Only forward text_delta for live streaming. tool_use blocks
+            // arrive complete in the `assistant` event below — no need to
+            // render them twice.
+            const inner = ev.event as Record<string, unknown> | undefined;
+            if (!inner) return;
+            if (inner.type === "content_block_delta") {
+              const delta = inner.delta as { type?: string; text?: string } | undefined;
+              if (delta?.type === "text_delta" && typeof delta.text === "string") {
+                emit({ delta: delta.text });
+              }
+            }
+            return;
+          }
+          case "assistant": {
+            // Emit structured tool_use events (id + name + input).
+            // The UI uses `id` to match the eventual tool_result.
+            const msg = ev.message as
+              | {
+                  content?: Array<{
+                    type: string;
+                    id?: string;
+                    name?: string;
+                    input?: unknown;
+                  }>;
+                }
+              | undefined;
+            if (!msg?.content) return;
+            for (const block of msg.content) {
+              if (block.type === "tool_use" && block.id && block.name) {
+                emit({
+                  tool_use: {
+                    id: block.id,
+                    name: block.name,
+                    input: block.input ?? {},
+                  },
+                });
+              }
+            }
+            return;
+          }
+          case "user": {
+            // Tool results — match back to their tool_use by id.
+            const msg = ev.message as
+              | {
+                  content?: Array<{
+                    type: string;
+                    tool_use_id?: string;
+                    content?: unknown;
+                    is_error?: boolean;
+                  }>;
+                }
+              | undefined;
+            if (!msg?.content) return;
+            for (const block of msg.content) {
+              if (block.type === "tool_result" && block.tool_use_id) {
+                const raw =
+                  typeof block.content === "string"
+                    ? block.content
+                    : JSON.stringify(block.content);
+                emit({
+                  tool_result: {
+                    tool_use_id: block.tool_use_id,
+                    content: raw,
+                    is_error: !!block.is_error,
+                  },
+                });
+              }
+            }
+            return;
+          }
+          case "result": {
+            // Compute context-window usage % for the meter
+            const usage = ev.usage as
+              | {
+                  input_tokens?: number;
+                  output_tokens?: number;
+                  cache_creation_input_tokens?: number;
+                  cache_read_input_tokens?: number;
+                }
+              | undefined;
+            const modelUsage = ev.modelUsage as
+              | Record<string, { contextWindow?: number }>
+              | undefined;
+            if (usage && modelUsage) {
+              const firstModel = Object.keys(modelUsage)[0];
+              const ctx = modelUsage[firstModel]?.contextWindow ?? 0;
+              if (ctx > 0) {
+                const used =
+                  (usage.input_tokens ?? 0) +
+                  (usage.cache_creation_input_tokens ?? 0) +
+                  (usage.cache_read_input_tokens ?? 0) +
+                  (usage.output_tokens ?? 0);
+                emit({
+                  usage: {
+                    contextPercent: Math.min(100, (used / ctx) * 100),
+                    model: firstModel,
+                  },
+                });
+              }
+            }
+            return;
+          }
+          case "rate_limit_event": {
+            const info = ev.rate_limit_info as
+              | { status?: string; resetsAt?: number; rateLimitType?: string }
+              | undefined;
+            if (info) {
+              emit({
+                rate_limit: {
+                  status: info.status,
+                  resetsAt: info.resetsAt,
+                  type: info.rateLimitType,
+                },
+              });
+            }
+            return;
+          }
+          default:
+            return;
+        }
+      }
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-cache",
+      "X-Accel-Buffering": "no",
+    },
+  });
+}

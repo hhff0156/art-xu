@@ -1,0 +1,507 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { SettingsBar, DEFAULT_SETTINGS, type ChatSettings } from "./SettingsBar";
+import { ToolCallCard, type ToolBlock } from "./ToolCallCard";
+import { MessageBody } from "./MessageBody";
+
+type Role = "user" | "assistant" | "system";
+
+interface TextBlock {
+  type: "text";
+  text: string;
+}
+type Block = TextBlock | ToolBlock;
+
+interface Message {
+  id: string;
+  role: Role;
+  ts: number;          // when message was created
+  doneAt?: number;     // when assistant turn completed (for "用时 Xs")
+  content?: string;
+  blocks?: Block[];
+  images?: Array<{ name: string; dataUrl: string }>;
+}
+
+interface AttachedImage {
+  name: string;
+  mediaType: string;
+  base64: string;
+  dataUrl: string;
+}
+
+// LocalStorage keys — bump the trailing version when you change the shape
+// of stored messages, settings, or sessions to force a clean reset.
+const STORAGE_KEY = "transmodal.chat.v1";
+const SESSION_KEY = "transmodal.chat.session.v1";
+const SETTINGS_KEY = "transmodal.chat.settings.v1";
+
+export function ChatView() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState("");
+  const [pending, setPending] = useState(false);
+  const [backend, setBackend] = useState<string>("unknown");
+  const [settings, setSettings] = useState<ChatSettings>(DEFAULT_SETTINGS);
+  const [attachments, setAttachments] = useState<AttachedImage[]>([]);
+  const [contextPercent, setContextPercent] = useState<number | null>(null);
+
+  const sessionIdRef = useRef<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) setMessages(JSON.parse(raw));
+      sessionIdRef.current = localStorage.getItem(SESSION_KEY);
+      const s = localStorage.getItem(SETTINGS_KEY);
+      if (s) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(s) });
+    } catch {}
+    fetch("/api/chat/backend")
+      .then((r) => r.json())
+      .then((d) => setBackend(d.backend ?? "unknown"))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch {}
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    } catch {}
+  }, [settings]);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    const max = Math.floor(window.innerHeight * 0.6);
+    el.style.height = Math.min(Math.max(el.scrollHeight, 48), max) + "px";
+  }, [input, attachments.length]);
+
+  const addImageFile = async (file: File) => {
+    if (!file.type.startsWith("image/")) return;
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result));
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+    const base64 = dataUrl.split(",")[1] ?? "";
+    setAttachments((p) => [...p, { name: file.name, mediaType: file.type, base64, dataUrl }]);
+  };
+
+  const onPickImages = () => fileInputRef.current?.click();
+  const onFilesChosen = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    for (const f of files) await addImageFile(f);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+  const onPaste = async (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (it.kind === "file" && it.type.startsWith("image/")) {
+        const f = it.getAsFile();
+        if (f) {
+          e.preventDefault();
+          await addImageFile(f);
+        }
+      }
+    }
+  };
+  const onDrop = async (e: React.DragEvent) => {
+    e.preventDefault();
+    const files = Array.from(e.dataTransfer?.files ?? []);
+    for (const f of files) await addImageFile(f);
+  };
+
+  // --- Block-mutation helpers (operate on one assistant message) ---
+  const appendTextDelta = (msgId: string, delta: string) => {
+    setMessages((m) =>
+      m.map((msg) => {
+        if (msg.id !== msgId) return msg;
+        const blocks = [...(msg.blocks ?? [])];
+        const last = blocks[blocks.length - 1];
+        if (last && last.type === "text") {
+          blocks[blocks.length - 1] = { type: "text", text: last.text + delta };
+        } else {
+          blocks.push({ type: "text", text: delta });
+        }
+        return { ...msg, blocks };
+      }),
+    );
+  };
+  const addToolUse = (
+    msgId: string,
+    tu: { id: string; name: string; input: Record<string, unknown> },
+  ) => {
+    setMessages((m) =>
+      m.map((msg) => {
+        if (msg.id !== msgId) return msg;
+        const blocks = [...(msg.blocks ?? [])];
+        blocks.push({
+          type: "tool_use",
+          id: tu.id,
+          name: tu.name,
+          input: tu.input,
+          status: "running",
+        });
+        return { ...msg, blocks };
+      }),
+    );
+  };
+  const completeToolUse = (
+    msgId: string,
+    tr: { tool_use_id: string; content: string; is_error: boolean },
+  ) => {
+    setMessages((m) =>
+      m.map((msg) => {
+        if (msg.id !== msgId) return msg;
+        const blocks = (msg.blocks ?? []).map((b) => {
+          if (b.type === "tool_use" && b.id === tr.tool_use_id) {
+            return {
+              ...b,
+              result: tr.content,
+              isError: tr.is_error,
+              status: tr.is_error ? "error" : "done",
+            } as ToolBlock;
+          }
+          return b;
+        });
+        return { ...msg, blocks };
+      }),
+    );
+  };
+
+  const send = async () => {
+    const text = input.trim();
+    if ((!text && attachments.length === 0) || pending) return;
+
+    const userMsg: Message = {
+      id: crypto.randomUUID(),
+      role: "user",
+      content: text || "(图片)",
+      ts: Date.now(),
+      images: attachments.length
+        ? attachments.map((a) => ({ name: a.name, dataUrl: a.dataUrl }))
+        : undefined,
+    };
+    const next = [...messages, userMsg];
+    setMessages(next);
+    const sentImages = attachments;
+    setInput("");
+    setAttachments([]);
+    setPending(true);
+
+    const assistantId = crypto.randomUUID();
+    setMessages((m) => [
+      ...m,
+      { id: assistantId, role: "assistant", blocks: [], ts: Date.now() },
+    ]);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: next.map((m) => ({ role: m.role, content: m.content ?? "" })),
+          sessionId: sessionIdRef.current,
+          model: settings.model,
+          effort: settings.effort,
+          yolo: settings.yolo,
+          images: sentImages.map((a) => ({ media_type: a.mediaType, data: a.base64 })),
+        }),
+      });
+
+      if (!res.body) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error ?? `HTTP ${res.status}`);
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const lines = buf.split("\n");
+        buf = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const ev = JSON.parse(line);
+          if (ev.error) throw new Error(ev.error);
+          if (typeof ev.session_id === "string") {
+            sessionIdRef.current = ev.session_id;
+            try {
+              localStorage.setItem(SESSION_KEY, ev.session_id);
+            } catch {}
+          }
+          if (typeof ev.delta === "string") {
+            appendTextDelta(assistantId, ev.delta);
+          }
+          if (ev.tool_use && typeof ev.tool_use.id === "string") {
+            addToolUse(assistantId, ev.tool_use);
+          }
+          if (ev.tool_result && typeof ev.tool_result.tool_use_id === "string") {
+            completeToolUse(assistantId, ev.tool_result);
+          }
+          if (ev.usage && typeof ev.usage.contextPercent === "number") {
+            setContextPercent(ev.usage.contextPercent);
+          }
+        }
+      }
+    } catch (e) {
+      appendTextDelta(assistantId, `\n\n❌ ${(e as Error).message}`);
+    } finally {
+      setMessages((m) =>
+        m.map((msg) =>
+          msg.id === assistantId ? { ...msg, doneAt: Date.now() } : msg,
+        ),
+      );
+      setPending(false);
+    }
+  };
+
+  const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      send();
+    }
+  };
+
+  const clearAll = () => {
+    if (confirm("清空所有对话历史?")) {
+      setMessages([]);
+      setContextPercent(null);
+      sessionIdRef.current = null;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(SESSION_KEY);
+      } catch {}
+    }
+  };
+
+  return (
+    <div className="flex flex-col h-screen">
+      <header
+        className="px-6 py-3 flex items-center justify-between text-sm"
+        style={{ borderBottom: "1px solid var(--border)" }}
+      >
+        <div className="flex items-baseline gap-3">
+          <h1 className="text-base font-semibold">{process.env.NEXT_PUBLIC_TITLE ?? "Transmodal Workstation"}</h1>
+        </div>
+        <button
+          onClick={clearAll}
+          className="text-xs px-2 py-1 rounded hover:underline"
+          style={{ color: "var(--ink-soft)" }}
+        >
+          清空历史
+        </button>
+      </header>
+
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6">
+        <div className="max-w-3xl mx-auto flex flex-col gap-5">
+          {messages.length === 0 && (
+            <div className="text-center mt-20" style={{ color: "var(--ink-soft)" }}>
+              <p className="text-sm">和工作台聊点什么吧。</p>
+              <p className="text-xs mt-2">
+                Enter 发送 · Shift+Enter 换行 · 粘贴 / 拖拽图片可附加
+              </p>
+            </div>
+          )}
+          {messages.map((m) => (
+            <MessageBubble key={m.id} message={m} pending={pending} />
+          ))}
+        </div>
+      </div>
+
+      <div className="px-6 pb-5 pt-2">
+        <div className="max-w-3xl mx-auto">
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={onDrop}
+            className="rounded-2xl px-3 py-2 flex flex-col gap-1.5 shadow-sm"
+            style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
+          >
+            {attachments.length > 0 && (
+              <div className="flex flex-wrap gap-2 px-1 pt-1">
+                {attachments.map((a, i) => (
+                  <div
+                    key={i}
+                    className="relative rounded overflow-hidden"
+                    style={{ border: "1px solid var(--border)" }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={a.dataUrl} alt={a.name} className="w-16 h-16 object-cover" />
+                    <button
+                      onClick={() => setAttachments((p) => p.filter((_, j) => j !== i))}
+                      className="absolute top-0 right-0 px-1 text-xs leading-none rounded-bl"
+                      style={{ background: "var(--err)", color: "white" }}
+                      type="button"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="flex items-end gap-2">
+              <textarea
+                ref={textareaRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={onKey}
+                onPaste={onPaste}
+                placeholder="输入消息…(可粘贴 / 拖拽图片)"
+                rows={2}
+                className="flex-1 resize-none bg-transparent outline-none px-2 py-2 text-sm font-sans leading-relaxed"
+                style={{ minHeight: "48px" }}
+                disabled={pending}
+              />
+              <button
+                onClick={send}
+                disabled={pending || (!input.trim() && attachments.length === 0)}
+                className="px-3 py-1.5 rounded text-sm font-medium disabled:opacity-40 shrink-0"
+                style={{ background: "var(--accent)", color: "white" }}
+              >
+                {pending ? "…" : "发送"}
+              </button>
+            </div>
+
+            <SettingsBar
+              settings={settings}
+              onChange={setSettings}
+              contextPercent={contextPercent}
+              onAttachImage={onPickImages}
+            />
+          </div>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            onChange={onFilesChosen}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** "用时 1m 23s" / "用时 7s" — only shown after the turn completes */
+function elapsed(message: Message): string | null {
+  if (!message.doneAt || !message.ts) return null;
+  const sec = Math.round((message.doneAt - message.ts) / 1000);
+  if (sec < 60) return `用时 ${sec}s`;
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return s ? `用时 ${m}m ${s}s` : `用时 ${m}m`;
+}
+
+function MessageBubble({ message, pending }: { message: Message; pending: boolean }) {
+  if (message.role === "user") return <UserBubble message={message} />;
+  return <AssistantBubble message={message} pending={pending} />;
+}
+
+function UserBubble({ message }: { message: Message }) {
+  return (
+    <div className="flex justify-end">
+      <div
+        className="max-w-[85%] px-4 py-2.5 rounded-xl text-sm break-words flex flex-col gap-2"
+        style={{ background: "var(--accent-soft)", color: "var(--ink)" }}
+      >
+        {message.images && message.images.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {message.images.map((img, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={i}
+                src={img.dataUrl}
+                alt={img.name}
+                className="max-w-[160px] max-h-[160px] rounded object-cover"
+              />
+            ))}
+          </div>
+        )}
+        {message.content && <div className="whitespace-pre-wrap">{message.content}</div>}
+      </div>
+    </div>
+  );
+}
+
+function AssistantBubble({ message, pending }: { message: Message; pending: boolean }) {
+  const blocks = message.blocks ?? [];
+  const hasContent = blocks.length > 0;
+  const timing = elapsed(message);
+
+  return (
+    <div className="flex justify-start">
+      <div className="w-full max-w-[100%] text-sm">
+        {/* Header — sparkle icon + name (matches Claudian) */}
+        <div className="flex items-center gap-1.5 mb-1.5 text-xs">
+          <SparkleIcon />
+          <span className="font-semibold" style={{ color: "var(--ink)" }}>
+            工作台
+          </span>
+        </div>
+
+        {/* Body */}
+        <div className="pl-5 flex flex-col gap-2">
+          {!hasContent && pending && (
+            <div style={{ color: "var(--ink-soft)" }}>
+              <span className="inline-block animate-pulse">思考中…</span>
+            </div>
+          )}
+
+          {hasContent &&
+            blocks.map((b, i) =>
+              b.type === "text" ? (
+                b.text.trim() ? (
+                  <MessageBody key={i} text={b.text} />
+                ) : null
+              ) : (
+                <ToolCallCard key={b.id ?? i} block={b} />
+              ),
+            )}
+
+          {/* Footer */}
+          {timing && (
+            <div
+              className="text-[11px] italic mt-1"
+              style={{ color: "var(--ink-soft)" }}
+            >
+              {timing}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SparkleIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      style={{ color: "var(--accent)" }}
+      aria-hidden
+    >
+      <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" />
+    </svg>
+  );
+}
