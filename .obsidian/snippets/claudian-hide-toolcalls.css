@@ -1,0 +1,27 @@
+/* claudian-hide-toolcalls.css
+ *
+ * 隐藏 Claudian 聊天里的工具调用气泡（ToolSearch / MCP 工具 / Bash / Read 等），
+ * 让中间过程不再露在对话流里，只保留 Claudian 自带的 "thinking" pulse 指示器。
+ *
+ * 启用方式：Obsidian 设置 → 外观 → CSS 代码片段 → 打开 "claudian-hide-toolcalls" 开关。
+ * 关掉开关即可恢复显示，不破坏插件本体（main.js 不动），插件升级不会覆盖此文件。
+ *
+ * 维护：marx — 2026-05-27
+ */
+
+/* 1) 工具调用气泡本体 */
+.claudian-container .claudian-tool-call {
+  display: none !important;
+}
+
+/* 2) 因相邻选择器（如 .claudian-text-block + .claudian-tool-call）产生的
+ *    上下间距残留，连带清理一下，避免出现奇怪的空行。 */
+.claudian-container .claudian-text-block + .claudian-tool-call,
+.claudian-container .claudian-tool-call + .claudian-text-block,
+.claudian-container .claudian-thinking-block + .claudian-tool-call,
+.claudian-container .claudian-tool-call + .claudian-thinking-block,
+.claudian-container .claudian-tool-call + .claudian-subagent-list,
+.claudian-container .claudian-subagent-list + .claudian-tool-call {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
