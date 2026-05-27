@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lessons · IP 创作操作台</title>
+<style>
+  :root {
+    --bg: #faf8f4; --surface: #ffffff; --ink: #1a1814; --ink-soft: #6b665e;
+    --border: #e8e2d6; --accent: #c8722a; --accent-soft: #f5e9d8;
+    --ok: #5a8a3a; --warn: #b8651c; --err: #b03a3a;
+    --diff-add: #e8f3da; --diff-add-ink: #2c5a14;
+    --diff-del: #fbe2dc; --diff-del-ink: #7a1a1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1814; --surface: #25221d; --ink: #f5f0e6; --ink-soft: #a8a195;
+      --border: #3a352d; --accent: #d4894a; --accent-soft: #3a2f22;
+      --diff-add: #1f3318; --diff-add-ink: #a3d27b;
+      --diff-del: #3a1f1f; --diff-del-ink: #e89090;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.55;
+    display: flex; flex-direction: column; height: 100vh;
+  }
+  header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  header h1 .accent { color: var(--accent); }
+  header .meta { color: var(--ink-soft); font-size: 11px; margin-left: auto; font-family: ui-monospace, monospace; }
+  header .back { font-size: 12px; color: var(--accent); text-decoration: none; }
+  header .back:hover { text-decoration: underline; }
+
+  .layout { display: flex; flex: 1; overflow: hidden; }
+
+  /* Sidebar */
+  aside {
+    width: 320px; min-width: 260px;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    overflow-y: auto;
+    display: flex; flex-direction: column;
+  }
+  aside .group { padding: 6px 0 10px; }
+  aside .group-header {
+    padding: 8px 14px 4px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--ink-soft); font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+  }
+  aside .group-header .badge {
+    font-size: 9px; padding: 1px 6px; border-radius: 3px;
+    background: var(--accent-soft); color: var(--accent);
+    font-weight: 600; letter-spacing: 0.5px;
+  }
+  aside .group .root-path {
+    padding: 0 14px 6px;
+    font-family: ui-monospace, monospace;
+    font-size: 10px; color: var(--ink-soft);
+    word-break: break-all;
+  }
+  aside .group .empty { padding: 6px 14px; color: var(--ink-soft); font-size: 11.5px; font-style: italic; }
+  aside ul { list-style: none; margin: 0; padding: 0; }
+  aside li {
+    padding: 7px 14px; cursor: pointer;
+    border-left: 3px solid transparent;
+    font-size: 12.5px;
+    transition: background 0.1s;
+  }
+  aside li:hover { background: var(--accent-soft); }
+  aside li.active { border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  aside li .filename { display: block; }
+  aside li .meta {
+    display: block; font-size: 10px; color: var(--ink-soft);
+    margin-top: 2px; font-family: ui-monospace, monospace;
+  }
+
+  aside .new-row {
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+    display: flex; gap: 6px; flex-direction: column;
+  }
+  aside .new-row select, aside .new-row input, aside .new-row button {
+    background: var(--bg); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 5px;
+    padding: 5px 8px; font-family: inherit; font-size: 12px;
+  }
+  aside .new-row button {
+    background: var(--accent); color: white; border-color: var(--accent);
+    font-weight: 600; cursor: pointer;
+  }
+  aside .new-row button:hover { opacity: 0.9; }
+
+  /* Editor */
+  main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .editor-toolbar {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 8px; align-items: center;
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+  .editor-toolbar .path {
+    font-family: ui-monospace, monospace; font-size: 11px;
+    color: var(--ink-soft);
+    flex: 1; word-break: break-all;
+  }
+  .editor-toolbar .dirty {
+    color: var(--warn); font-size: 11px; font-weight: 600;
+  }
+  .editor-toolbar button {
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 12px; font-family: inherit; font-size: 12px; cursor: pointer;
+  }
+  .editor-toolbar button.primary {
+    background: var(--accent); color: white; border-color: var(--accent); font-weight: 600;
+  }
+  .editor-toolbar button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  textarea#editor {
+    flex: 1;
+    background: var(--bg); color: var(--ink);
+    border: none; outline: none;
+    padding: 16px 20px;
+    font-family: ui-monospace, monospace;
+    font-size: 13px; line-height: 1.6;
+    resize: none;
+  }
+  .empty-state {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    color: var(--ink-soft); font-style: italic; text-align: center; padding: 40px;
+  }
+  .empty-state .hint { font-size: 12px; margin-top: 10px; }
+
+  /* Status bar */
+  .statusbar {
+    padding: 4px 16px; font-size: 11px; color: var(--ink-soft);
+    border-top: 1px solid var(--border); background: var(--surface);
+  }
+  .statusbar.ok { color: var(--ok); }
+  .statusbar.err { color: var(--err); }
+  .statusbar.warn { color: var(--warn); }
+
+  /* Modal */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: none; align-items: center; justify-content: center; z-index: 100;
+  }
+  .modal-mask.show { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: 12px;
+    padding: 22px 26px; width: min(720px, 92%); max-height: 80vh;
+    display: flex; flex-direction: column;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 16px; }
+  .modal .sub { color: var(--ink-soft); font-size: 12px; margin-bottom: 12px; word-break: break-all; }
+  .modal .diff {
+    flex: 1; overflow-y: auto;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px 12px;
+    font-family: ui-monospace, monospace; font-size: 11.5px; line-height: 1.45;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .modal .diff .add { background: var(--diff-add); color: var(--diff-add-ink); display: block; }
+  .modal .diff .del { background: var(--diff-del); color: var(--diff-del-ink); display: block; }
+  .modal .diff .ctx { color: var(--ink-soft); display: block; }
+  .modal .diff .hunk { color: var(--accent); display: block; padding-top: 4px; }
+  .modal .btn-row {
+    display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px;
+  }
+  .modal button {
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 14px; font-family: inherit; font-size: 13px; cursor: pointer;
+  }
+  .modal button.primary {
+    background: var(--accent); color: white; border-color: var(--accent); font-weight: 600;
+  }
+  .modal button.danger {
+    background: var(--err); color: white; border-color: var(--err);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="accent">📒</span> Lessons</h1>
+  <span id="ctx-label" class="meta">…</span>
+  <a class="back" href="/">← 回操作台</a>
+</header>
+
+<div class="layout">
+  <aside>
+    <div id="groups"></div>
+    <div class="new-row">
+      <label style="font-size:11px;color:var(--ink-soft);">+ 新建 lesson</label>
+      <select id="new-scope">
+        <option value="ip">IP 层(2-领域 Areas/…/task/lessons)</option>
+        <option value="story">故事层(1-项目 Projects/…/task/lessons)</option>
+      </select>
+      <input id="new-filename" type="text" placeholder="L-XXX-标题.md">
+      <button id="new-create">建空文件并打开</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="empty-state" class="empty-state">
+      <div>
+        <div>从左边选一条 lesson 打开</div>
+        <div class="hint">只能编辑当前 IP / 故事范围内的 lessons。保存前会弹 diff 让你确认。</div>
+      </div>
+    </div>
+
+    <div id="editor-wrap" style="display:none; flex:1; flex-direction:column; overflow:hidden;">
+      <div class="editor-toolbar">
+        <span class="path" id="cur-path">—</span>
+        <span class="dirty" id="dirty-flag" style="display:none;">● 未保存</span>
+        <button id="reload-btn">重读</button>
+        <button class="primary" id="save-btn" disabled>保存…</button>
+      </div>
+      <textarea id="editor" spellcheck="false" placeholder="(空文件 / 加载中…)"></textarea>
+    </div>
+
+    <div class="statusbar" id="status">就绪</div>
+  </main>
+</div>
+
+<!-- Save confirmation modal -->
+<div class="modal-mask" id="save-modal">
+  <div class="modal">
+    <h3>确认保存这条 lesson?</h3>
+    <div class="sub" id="modal-path"></div>
+    <div class="sub" style="color:var(--warn);">
+      ⚠️ task/lessons/ 按 CLAUDE.md 规则属"默认禁止 AI 写入"。你点确认即视为人工授权写盘。
+    </div>
+    <div class="diff" id="diff-view">(没有变化)</div>
+    <div class="btn-row">
+      <button id="modal-cancel">取消</button>
+      <button class="primary" id="modal-confirm">确认写盘</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+const params = new URLSearchParams(location.search);
+const state = {
+  ip: params.get("ip") || "",
+  story: params.get("story") || "",
+  groups: [],
+  current: null,        // { rel_path, original, mtime }
+};
+
+function setStatus(text, kind) {
+  const el = $("#status");
+  el.textContent = text;
+  el.className = "statusbar" + (kind ? " " + kind : "");
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function fetchJSON(url, opts) {
+  const r = await fetch(url, opts);
+  const t = await r.text();
+  let j;
+  try { j = JSON.parse(t); } catch { throw new Error(`${r.status}: ${t.slice(0,200)}`); }
+  if (!r.ok && !j.error) throw new Error(`${r.status}`);
+  return j;
+}
+
+function ctxLabel() {
+  const parts = [];
+  parts.push(`IP: ${state.ip || "—"}`);
+  parts.push(`故事: ${state.story || "—"}`);
+  return parts.join(" · ");
+}
+
+async function loadGroups() {
+  $("#ctx-label").textContent = ctxLabel();
+  if (!state.ip) {
+    $("#groups").innerHTML = `<div style="padding:14px;color:var(--err);font-size:12px;">URL 缺 ip 参数 — 回操作台从左上 IP 选择器进。</div>`;
+    return;
+  }
+  setStatus("加载 lessons 清单 …");
+  try {
+    const url = `/api/lessons?ip=${encodeURIComponent(state.ip)}${state.story ? "&story=" + encodeURIComponent(state.story) : ""}`;
+    const d = await fetchJSON(url);
+    state.groups = d.groups || [];
+    renderGroups();
+    setStatus("就绪", "ok");
+  } catch (e) {
+    setStatus("加载失败: " + e.message, "err");
+  }
+}
+
+function renderGroups() {
+  const root = $("#groups");
+  root.innerHTML = "";
+  state.groups.forEach(g => {
+    const scopeLabel = g.scope === "ip" ? "IP 层" : "故事层";
+    const wrap = document.createElement("div");
+    wrap.className = "group";
+    let html = `<div class="group-header">${esc(scopeLabel)} <span class="badge">${g.items.length}</span></div>
+                <div class="root-path">${esc(g.root)}${g.exists ? "" : " (目录不存在)"}</div>`;
+    if (!g.items.length) {
+      html += `<div class="empty">${g.exists ? "(空)" : "(还没建过)"}</div>`;
+    } else {
+      html += "<ul>";
+      g.items.forEach(it => {
+        const isActive = state.current && state.current.rel_path === it.rel_path;
+        const sub = [];
+        if (it.scope) sub.push(`scope:${it.scope}`);
+        if (it.tags) sub.push(`tags:${it.tags}`);
+        sub.push(`${(it.size/1024).toFixed(1)}KB`);
+        html += `<li class="${isActive?'active':''}" data-path="${esc(it.rel_path)}">
+          <span class="filename">${esc(it.filename)}</span>
+          <span class="meta">${esc(sub.join(" · "))}</span>
+        </li>`;
+      });
+      html += "</ul>";
+    }
+    wrap.innerHTML = html;
+    wrap.querySelectorAll("li").forEach(li => {
+      li.addEventListener("click", () => openLesson(li.dataset.path));
+    });
+    root.appendChild(wrap);
+  });
+}
+
+async function openLesson(relPath) {
+  if (isDirty()) {
+    if (!confirm("当前文件有未保存改动,放弃这些改动并打开新文件?")) return;
+  }
+  setStatus("打开 " + relPath + " …");
+  try {
+    const url = `/api/lesson?ip=${encodeURIComponent(state.ip)}${state.story ? "&story=" + encodeURIComponent(state.story) : ""}&path=${encodeURIComponent(relPath)}`;
+    const d = await fetchJSON(url);
+    if (!d.ok) throw new Error(d.error || "读取失败");
+    state.current = { rel_path: relPath, original: d.content, mtime: d.mtime };
+    $("#empty-state").style.display = "none";
+    $("#editor-wrap").style.display = "flex";
+    $("#cur-path").textContent = relPath;
+    $("#editor").value = d.content;
+    $("#save-btn").disabled = true;
+    $("#dirty-flag").style.display = "none";
+    setStatus("已打开", "ok");
+    renderGroups(); // re-render to mark active
+  } catch (e) {
+    setStatus("打开失败: " + e.message, "err");
+  }
+}
+
+function isDirty() {
+  return state.current && $("#editor").value !== state.current.original;
+}
+
+$("#editor").addEventListener("input", () => {
+  const dirty = isDirty();
+  $("#save-btn").disabled = !dirty;
+  $("#dirty-flag").style.display = dirty ? "" : "none";
+});
+
+$("#reload-btn").addEventListener("click", () => {
+  if (!state.current) return;
+  if (isDirty() && !confirm("放弃当前改动并重新读盘?")) return;
+  openLesson(state.current.rel_path);
+});
+
+// === Save with diff modal ===
+function makeLineDiff(oldText, newText) {
+  // 简化版按行 diff(LCS),给人眼看用,不追求 unified-format
+  const A = oldText.split("\n");
+  const B = newText.split("\n");
+  const m = A.length, n = B.length;
+  // LCS DP — 对中小文件够用(lessons 通常 < 200 行)
+  const dp = Array.from({length: m+1}, () => new Uint16Array(n+1));
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = A[i-1] === B[j-1] ? dp[i-1][j-1] + 1 : Math.max(dp[i-1][j], dp[i][j-1]);
+    }
+  }
+  // backtrace
+  const out = [];
+  let i = m, j = n;
+  while (i > 0 && j > 0) {
+    if (A[i-1] === B[j-1]) { out.push({type:"ctx", text:A[i-1]}); i--; j--; }
+    else if (dp[i-1][j] >= dp[i][j-1]) { out.push({type:"del", text:A[i-1]}); i--; }
+    else { out.push({type:"add", text:B[j-1]}); j--; }
+  }
+  while (i > 0) { out.push({type:"del", text:A[i-1]}); i--; }
+  while (j > 0) { out.push({type:"add", text:B[j-1]}); j--; }
+  out.reverse();
+  return out;
+}
+
+function renderDiff(diff) {
+  // 折叠太长的 ctx 段(只保留前后 2 行)
+  const lines = [];
+  let ctxBuf = [];
+  function flushCtx(isHead, isTail) {
+    if (!ctxBuf.length) return;
+    if (ctxBuf.length <= 5) {
+      ctxBuf.forEach(t => lines.push({type:"ctx", text:t}));
+    } else {
+      if (!isHead) ctxBuf.slice(0,2).forEach(t => lines.push({type:"ctx", text:t}));
+      lines.push({type:"hunk", text:`@@ … 省略 ${ctxBuf.length - (isHead?0:2) - (isTail?0:2)} 行 …`});
+      if (!isTail) ctxBuf.slice(-2).forEach(t => lines.push({type:"ctx", text:t}));
+    }
+    ctxBuf = [];
+  }
+  diff.forEach((d, idx) => {
+    if (d.type === "ctx") { ctxBuf.push(d.text); return; }
+    flushCtx(lines.length === 0, false);
+    lines.push(d);
+  });
+  flushCtx(false, true);
+
+  if (!lines.length || lines.every(l => l.type === "ctx")) return "(没有变化)";
+
+  return lines.map(l => {
+    const prefix = l.type === "add" ? "+ " : l.type === "del" ? "- " : l.type === "hunk" ? "" : "  ";
+    return `<span class="${l.type}">${esc(prefix + l.text)}</span>`;
+  }).join("");
+}
+
+$("#save-btn").addEventListener("click", () => {
+  if (!state.current || !isDirty()) return;
+  const oldText = state.current.original;
+  const newText = $("#editor").value;
+  const diff = makeLineDiff(oldText, newText);
+  $("#modal-path").textContent = state.current.rel_path;
+  $("#diff-view").innerHTML = renderDiff(diff);
+  $("#save-modal").classList.add("show");
+});
+
+$("#modal-cancel").addEventListener("click", () => $("#save-modal").classList.remove("show"));
+$("#save-modal").addEventListener("click", e => {
+  if (e.target === $("#save-modal")) $("#save-modal").classList.remove("show");
+});
+
+$("#modal-confirm").addEventListener("click", async () => {
+  if (!state.current) return;
+  setStatus("写盘中 …");
+  $("#modal-confirm").disabled = true;
+  try {
+    const body = {
+      ip: state.ip,
+      story: state.story || null,
+      path: state.current.rel_path,
+      content: $("#editor").value,
+    };
+    const d = await fetchJSON("/api/lesson", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!d.ok) throw new Error(d.error || "保存失败");
+    state.current.original = $("#editor").value;
+    state.current.mtime = d.mtime;
+    $("#save-btn").disabled = true;
+    $("#dirty-flag").style.display = "none";
+    $("#save-modal").classList.remove("show");
+    setStatus(`已保存(${(d.size/1024).toFixed(1)} KB)`, "ok");
+    // 重读列表(可能新建了文件)
+    loadGroups();
+  } catch (e) {
+    setStatus("保存失败: " + e.message, "err");
+    alert("保存失败: " + e.message);
+  } finally {
+    $("#modal-confirm").disabled = false;
+  }
+});
+
+// === New file ===
+$("#new-create").addEventListener("click", () => {
+  const scope = $("#new-scope").value;
+  let name = $("#new-filename").value.trim();
+  if (!name) { alert("没填文件名"); return; }
+  if (!name.endsWith(".md")) name += ".md";
+  if (/[\\/:*?"<>|]/.test(name)) { alert("文件名含非法字符"); return; }
+  if (scope === "story" && !state.story) { alert("故事层 lesson 必须先在操作台选好故事"); return; }
+  const group = state.groups.find(g => g.scope === scope);
+  if (!group) { alert("找不到目标目录"); return; }
+  const relPath = group.root + "/" + name;
+  // 检查重名
+  if (group.items.some(it => it.filename === name)) {
+    if (!confirm(`${name} 已存在,直接打开?`)) return;
+    openLesson(relPath);
+    return;
+  }
+  // 内存里造一份空草稿(还没写盘,改动后点保存才落)
+  if (isDirty() && !confirm("当前文件有未保存改动,放弃并新建?")) return;
+  const template = `---\ntags: [lesson, candidate-team]\nscope: project\ncreated: ${new Date().toISOString().slice(0,10)}\n---\n\n# ${name.replace(/\.md$/, "")}\n\n## 现象\n\n## 根因\n\n## 改动\n`;
+  state.current = { rel_path: relPath, original: "", mtime: 0 };
+  $("#empty-state").style.display = "none";
+  $("#editor-wrap").style.display = "flex";
+  $("#cur-path").textContent = relPath + "  (新文件,未写盘)";
+  $("#editor").value = template;
+  $("#save-btn").disabled = false;
+  $("#dirty-flag").style.display = "";
+  setStatus("已生成草稿,点「保存…」并确认 diff 才真正写盘", "warn");
+  $("#new-filename").value = "";
+});
+
+// === Boot ===
+loadGroups();
+
+// Ctrl/Cmd+S 触发保存
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+    e.preventDefault();
+    if (!$("#save-btn").disabled) $("#save-btn").click();
+  }
+});
+
+// 防止误关
+window.addEventListener("beforeunload", e => {
+  if (isDirty()) { e.preventDefault(); e.returnValue = ""; }
+});
+</script>
+</body>
+</html>

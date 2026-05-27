@@ -3,590 +3,966 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IP 创作操作台 · PoC</title>
+<title>IP 创作操作台</title>
 <style>
-  /* warm-minimal palette,移植自 transmodal-workstation/globals.css */
   :root {
-    --bg: #faf8f4;
-    --surface: #ffffff;
-    --ink: #1a1814;
-    --ink-soft: #6b665e;
-    --border: #e8e2d6;
-    --accent: #c8722a;
-    --accent-soft: #f5e9d8;
-    --ok: #5a8a3a;
-    --warn: #b8651c;
-    --err: #b03a3a;
+    --bg: #faf8f4; --surface: #ffffff; --ink: #1a1814; --ink-soft: #6b665e;
+    --border: #e8e2d6; --accent: #c8722a; --accent-soft: #f5e9d8;
+    --ok: #5a8a3a; --warn: #b8651c; --err: #b03a3a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1a1814;
-      --surface: #25221d;
-      --ink: #f5f0e6;
-      --ink-soft: #a8a195;
-      --border: #3a352d;
-      --accent: #d4894a;
-      --accent-soft: #3a2f22;
+      --bg: #1a1814; --surface: #25221d; --ink: #f5f0e6; --ink-soft: #a8a195;
+      --border: #3a352d; --accent: #d4894a; --accent-soft: #3a2f22;
     }
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; }
   body {
-    background: var(--bg);
-    color: var(--ink);
+    background: var(--bg); color: var(--ink);
     font-family: -apple-system, "PingFang SC", "Segoe UI", system-ui, sans-serif;
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 14px; line-height: 1.55;
+    display: flex; flex-direction: column;
+    height: 100vh;
   }
-  .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
 
   /* Header */
   header {
-    display: flex; align-items: center; gap: 16px;
-    padding-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 24px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 20px;
-  }
-  header h1 {
-    margin: 0;
-    font-size: 18px; font-weight: 600;
-    letter-spacing: 0.5px;
-  }
-  header .accent { color: var(--accent); }
-  header .meta { color: var(--ink-soft); font-size: 12px; margin-left: auto; }
-
-  /* Top selector bar */
-  .selector {
-    display: flex; gap: 12px; align-items: center;
-    padding: 14px 16px;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 20px;
+  }
+  header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  header h1 .accent { color: var(--accent); }
+  header .meta { color: var(--ink-soft); font-size: 11px; margin-left: auto; font-family: ui-monospace, monospace; }
+
+  /* Top bar */
+  .top-bar {
+    display: flex; gap: 10px; align-items: center;
+    padding: 10px 24px;
+    border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
-  }
-  .selector label { color: var(--ink-soft); font-size: 12px; }
-  .selector select {
-    background: transparent;
-    color: var(--accent);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .selector select:hover { background: var(--accent-soft); }
-
-  /* Layout */
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 20px;
-  }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-
-  /* Panel */
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 18px;
-  }
-  .panel h2 {
-    font-size: 13px;
-    margin: 0 0 12px;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 600;
-  }
-
-  /* State panel rows */
-  .row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; }
-  .row .k { color: var(--ink-soft); }
-  .row .v { font-weight: 500; }
-  .row .v.ok { color: var(--ok); }
-  .row .v.warn { color: var(--warn); }
-  .row .v.err { color: var(--err); }
-
-  /* Used experts chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .chip {
-    background: var(--accent-soft);
-    color: var(--ink);
-    padding: 2px 9px;
-    border-radius: 12px;
-    font-size: 12px;
-  }
-  .chip.empty { background: transparent; color: var(--ink-soft); font-style: italic; }
-
-  /* Trigger buttons */
-  .triggers { display: flex; flex-direction: column; gap: 10px; }
-  .trigger-btn {
-    text-align: left;
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
-    transition: all 0.15s ease;
-  }
-  .trigger-btn:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .trigger-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  .trigger-btn .label {
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-  .trigger-btn .desc { color: var(--ink-soft); font-size: 12px; }
-  .trigger-btn .phase-tag {
-    display: inline-block;
-    background: var(--accent);
-    color: white;
-    font-size: 10px;
-    padding: 1px 6px;
-    border-radius: 4px;
-    margin-right: 8px;
-    font-weight: 600;
-  }
-
-  /* Dry-run result */
-  #dryrun-result {
-    margin-top: 16px;
     background: var(--bg);
-    border: 1px dashed var(--border);
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 12px;
-    line-height: 1.6;
-    display: none;
   }
-  #dryrun-result.show { display: block; }
-  .verdict { font-weight: 600; padding: 6px 0; }
-  .verdict.ok { color: var(--ok); }
-  .verdict.err { color: var(--err); }
+  .top-bar label { color: var(--ink-soft); font-size: 12px; }
+  .top-bar select, .top-bar button {
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 10px; font-size: 13px; font-family: inherit; cursor: pointer;
+  }
+  .top-bar select { font-weight: 600; color: var(--accent); }
+  .top-bar select:hover, .top-bar button:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .top-bar #status { margin-left: auto; font-size: 11px; color: var(--ink-soft); }
 
-  .check-item {
-    display: flex; gap: 8px;
-    padding: 4px 0;
-    border-bottom: 1px dotted var(--border);
+  /* Chat area */
+  .chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex; flex-direction: column;
+    gap: 14px;
   }
+  .chat-area .empty {
+    margin: auto;
+    color: var(--ink-soft);
+    font-style: italic;
+    text-align: center;
+    max-width: 480px;
+    padding: 40px 20px;
+  }
+  .chat-area .empty .hint { font-size: 12px; margin-top: 8px; }
+
+  /* Message bubble */
+  .msg { max-width: 760px; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.65; }
+  .msg.user {
+    align-self: flex-end;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-soft);
+  }
+  .msg.assistant {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 760px;
+  }
+  .msg .role-tag {
+    font-size: 10px; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .msg .role-tag svg { display: block; }
+  .msg .content { white-space: pre-wrap; }
+  .msg .content code {
+    font-family: ui-monospace, monospace; font-size: 0.85em;
+    background: var(--accent-soft); padding: 0.1em 0.35em; border-radius: 4px;
+  }
+  .msg .blink { display: inline-block; width: 7px; height: 14px; background: var(--accent); animation: blink 1s infinite; vertical-align: middle; margin-left: 2px; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Sparkle-twinkle: 镜像超模态 globals.css —— assistant streaming 时
+     ✦ 一边慢转一边 fade in/out。3 秒一个周期 + 轻微缩放强化"在工作"。
+     单一 animation 同时驱动旋转 + 透明度,避免叠加只有一个生效。 */
+  @keyframes sparkle-twinkle {
+    0%, 100% { opacity: 1; transform: rotate(0deg) scale(1); }
+    50%      { opacity: 0.45; transform: rotate(180deg) scale(1.1); }
+  }
+  .sparkle-twinkle { animation: sparkle-twinkle 3s ease-in-out infinite; transform-origin: center; }
+
+  /* 思考中文本(pulse,慢节奏) */
+  @keyframes thinking-pulse {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 1; }
+  }
+  .thinking-indicator {
+    display: inline-block;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-style: italic;
+    animation: thinking-pulse 1.6s ease-in-out infinite;
+  }
+
+  /* Tool call card */
+  .tool-card {
+    margin: 6px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    font-size: 11px;
+  }
+  .tool-card summary {
+    padding: 6px 10px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-family: ui-monospace, monospace;
+    display: flex; align-items: center; gap: 6px;
+    list-style: none;
+  }
+  .tool-card summary::-webkit-details-marker { display: none; }
+  .tool-card summary::before { content: "▸"; }
+  .tool-card[open] summary::before { content: "▾"; }
+  .tool-card summary .name { color: var(--accent); font-weight: 600; }
+  .tool-card summary .badge.err { color: var(--err); }
+  .tool-card pre {
+    margin: 0; padding: 8px 12px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+
+  /* dry-run inline (legacy fallback) */
+  .dry-run .verdict { font-weight: 600; padding: 4px 0 8px; }
+  .dry-run .verdict.ok { color: var(--ok); }
+  .dry-run .verdict.err { color: var(--err); }
+  .dry-run .sub-info { color: var(--ink-soft); font-size: 11px; margin-bottom: 8px; }
+  .check-item { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px dotted var(--border); }
   .check-item:last-child { border-bottom: none; }
-  .check-item .badge {
-    display: inline-block; width: 18px; text-align: center; font-weight: bold;
-  }
+  .check-item .badge { width: 18px; text-align: center; font-weight: bold; }
   .check-item .badge.ok { color: var(--ok); }
   .check-item .badge.err { color: var(--err); }
-
+  .check-item .detail { color: var(--ink-soft); font-size: 11px; }
   .load-section { margin-top: 12px; }
-  .load-section h4 {
-    margin: 8px 0 4px;
-    font-size: 11px;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .load-list {
-    margin: 0; padding-left: 0; list-style: none;
-    font-family: ui-monospace, "JetBrains Mono", monospace;
-    font-size: 11px;
-  }
-  .load-list li {
-    padding: 2px 0;
-    color: var(--ink);
-    word-break: break-all;
-  }
+  .load-section h4 { margin: 8px 0 4px; font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 1px; }
+  .load-list { margin: 0; padding-left: 0; list-style: none; font-family: ui-monospace, monospace; font-size: 11px; }
+  .load-list li { padding: 2px 0; word-break: break-all; }
   .load-list li.missing { color: var(--err); }
   .load-list li::before { content: "▸ "; color: var(--ink-soft); }
   .load-list li.missing::before { content: "✗ "; color: var(--err); }
 
-  /* Canon lint tester */
-  .lint-box { display: flex; gap: 8px; margin-top: 8px; }
-  .lint-box input {
-    flex: 1;
+  /* === Input panel (无分割线,全融合) === */
+  .input-panel {
+    padding: 0 24px 16px;
     background: var(--bg);
+  }
+  .input-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 6px 10px 8px;
+    transition: border-color 0.2s;
+  }
+  .input-shell:focus-within { border-color: var(--accent); }
+
+  /* Skill chips row */
+  .skill-row {
+    display: flex; gap: 6px;
+    padding: 4px 4px 6px;
+    overflow-x: auto;
+  }
+  .skill-btn {
+    background: transparent;
     color: var(--ink);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 6px 10px;
-    font-family: ui-monospace, monospace;
-    font-size: 12px;
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
   }
-  .lint-box button {
+  .skill-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .skill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .skill-btn .phase {
+    display: inline-block; background: var(--accent); color: white;
+    font-size: 9px; padding: 1px 4px; border-radius: 3px;
+    margin-right: 4px; font-weight: 600; vertical-align: middle;
+  }
+
+  /* Textarea */
+  .input-row { display: flex; gap: 8px; align-items: flex-end; padding: 2px 4px; }
+  .input-row textarea {
+    flex: 1;
+    background: transparent;
+    color: var(--ink);
+    border: none;
+    padding: 8px 4px;
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: none;
+    min-height: 28px;
+    max-height: 220px;
+    outline: none;
+  }
+  .input-row .send-btn {
     background: var(--accent);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     padding: 6px 14px;
-    cursor: pointer;
+    height: 32px;
+    align-self: flex-end;
     font-family: inherit;
     font-weight: 600;
     font-size: 12px;
+    cursor: pointer;
   }
-  .lint-box button:hover { opacity: 0.9; }
-  #lint-result {
-    margin-top: 10px;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    display: none;
-  }
-  #lint-result.show { display: block; }
-  #lint-result.ok { background: rgba(90, 138, 58, 0.08); color: var(--ok); border: 1px solid var(--ok); }
-  #lint-result.err { background: rgba(176, 58, 58, 0.08); color: var(--err); border: 1px solid var(--err); }
+  .input-row .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .input-row .send-btn.stop { background: var(--err); }
 
-  /* Artifacts grid */
-  .artifacts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 12px; }
-  .artifacts .a-row {
-    display: flex; justify-content: space-between;
-    padding: 2px 0;
+  /* SettingsBar (Model / Effort / Context% / Attach / YOLO) */
+  .settings-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 4px 6px;
+    font-size: 11.5px;
     color: var(--ink-soft);
+    flex-wrap: wrap;
   }
-  .artifacts .a-row.has { color: var(--ink); }
-
-  .empty-state {
-    text-align: center; color: var(--ink-soft); font-style: italic;
-    padding: 20px 0;
+  .settings-row label { color: var(--ink-soft); display: inline-flex; align-items: center; gap: 4px; }
+  .settings-row select {
+    background: transparent;
+    color: var(--accent);
+    border: none;
+    font-weight: 600;
+    font-size: 11.5px;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 2px 4px;
   }
-
-  /* Footer note */
-  .note {
-    margin-top: 20px;
-    padding: 12px 14px;
-    background: var(--accent-soft);
-    border-radius: 8px;
-    font-size: 11px;
+  .settings-row select:hover { text-decoration: underline; }
+  .settings-row .spacer { flex: 1; }
+  .icon-btn {
+    background: transparent;
+    border: none;
     color: var(--ink-soft);
-    line-height: 1.6;
+    padding: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
   }
-  .note .accent { color: var(--accent); font-weight: 600; }
+  .icon-btn:hover { background: var(--accent-soft); color: var(--ink); }
+  /* YOLO toggle */
+  .yolo-wrap { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .yolo-label.on { color: var(--accent); }
+  .yolo-toggle {
+    position: relative; width: 32px; height: 18px;
+    border-radius: 9px;
+    background: var(--border);
+    border: none; cursor: pointer; transition: background 0.15s;
+    padding: 0;
+  }
+  .yolo-toggle.on { background: var(--accent); }
+  .yolo-toggle::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: white; transition: transform 0.15s;
+  }
+  .yolo-toggle.on::after { transform: translateX(14px); }
 
-  /* spinner */
-  .spinner {
-    display: inline-block;
-    width: 12px; height: 12px;
-    border: 2px solid var(--accent-soft);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    vertical-align: middle;
+  /* Context ring */
+  .ctx-ring { display: inline-flex; align-items: center; gap: 4px; }
+  .ctx-ring svg { display: block; }
+
+  /* Modal */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    display: none; align-items: center; justify-content: center; z-index: 100;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  .modal-mask.show { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: 12px;
+    padding: 22px 26px; max-width: 480px; width: 90%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 16px; }
+  .modal p { margin: 8px 0; color: var(--ink-soft); font-size: 13px; }
+  .modal input {
+    width: 100%; background: var(--bg); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px 10px; font-family: inherit; font-size: 13px;
+    margin: 6px 0 10px;
+  }
+  .modal .preview {
+    background: var(--bg); border: 1px dashed var(--border);
+    border-radius: 6px; padding: 10px 12px;
+    font-family: ui-monospace, monospace; font-size: 11px;
+    margin: 8px 0; color: var(--ink-soft); white-space: pre-wrap;
+  }
+  .modal .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .modal button {
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 14px; font-family: inherit; font-size: 13px; cursor: pointer;
+  }
+  .modal button.primary {
+    background: var(--accent); color: white; border-color: var(--accent); font-weight: 600;
+  }
 </style>
 </head>
 <body>
-<div class="container">
 
 <header>
-  <h1><span class="accent">✦</span> IP 创作操作台 <span style="color:var(--ink-soft);font-weight:400;font-size:13px;">· PoC</span></h1>
+  <h1><span class="accent">✦</span> IP 创作操作台</h1>
   <div class="meta" id="vault-info">…</div>
 </header>
 
-<div class="selector">
+<div class="top-bar">
   <label>IP:</label>
-  <select id="ip-select">
-    <option value="">— 选 IP —</option>
-  </select>
+  <select id="ip-select"><option value="">— 选 IP —</option></select>
 
   <label>故事:</label>
-  <select id="story-select">
-    <option value="">— 先选 IP —</option>
-  </select>
+  <select id="story-select"><option value="">— 先选 IP —</option></select>
+  <button id="new-story-btn">+ 新建</button>
 
-  <span style="flex:1"></span>
+  <button id="state-btn">📊 当前状态</button>
+  <button id="clear-chat-btn">🗑 清对话</button>
 
-  <span style="color:var(--ink-soft);font-size:11px;" id="status">就绪</span>
+  <span id="status">就绪</span>
 </div>
 
-<div class="grid">
-
-  <!-- LEFT: State panel -->
-  <div class="panel" id="state-panel">
-    <h2>当前状态</h2>
-    <div id="state-content">
-      <div class="empty-state">选定故事后,显示其阶段 / gate / 已用专家 / 产物清单</div>
-    </div>
+<div class="chat-area" id="chat">
+  <div class="empty">
+    <div>选 IP + 故事后,点下方 P1/P2/P3 按钮或直接打字</div>
+    <div class="hint">现在已接真 Claude(本机 CLI)。每个故事一个独立会话。</div>
   </div>
+</div>
 
-  <!-- RIGHT: Triggers + dry-run -->
-  <div class="panel" id="trigger-panel">
-    <h2>触发语 → Skill 试调度</h2>
-    <div class="triggers">
-      <button class="trigger-btn" data-skill="ip-expert-reviewer">
-        <span class="phase-tag">P1</span>
-        <span class="label">[故事]结构稿提交审稿</span>
-        <div class="desc">→ ip-expert-reviewer · 评论审稿大师 · stage 5 · gate 1</div>
+<div class="input-panel">
+  <div class="input-shell">
+
+    <!-- Skill chips -->
+    <div class="skill-row">
+      <button class="skill-btn" data-skill="ip-expert-reviewer" data-trigger="结构稿提交审稿" disabled>
+        <span class="phase">P1</span>评论审稿大师
       </button>
-      <button class="trigger-btn" data-skill="ip-expert-writer">
-        <span class="phase-tag">P2</span>
-        <span class="label">[故事]开始写作执行</span>
-        <div class="desc">→ ip-expert-writer · 写作执行大师 · stage 6</div>
+      <button class="skill-btn" data-skill="ip-expert-writer" data-trigger="开始写作执行" disabled>
+        <span class="phase">P2</span>写作执行大师
       </button>
-      <button class="trigger-btn" data-skill="ip-expert-editor">
-        <span class="phase-tag">P3</span>
-        <span class="label">[故事]进入责编</span>
-        <div class="desc">→ ip-expert-editor · 责编大师 · stage 12 · gate 2</div>
+      <button class="skill-btn" data-skill="ip-expert-editor" data-trigger="进入责编" disabled>
+        <span class="phase">P3</span>责编大师
+      </button>
+      <button class="skill-btn lessons-btn" id="lessons-btn" type="button" title="查看 / 编辑 lessons(IP 层 + 故事层)">
+        📒 lessons
       </button>
     </div>
 
-    <div id="dryrun-result"></div>
-  </div>
+    <!-- Textarea + send -->
+    <div class="input-row">
+      <textarea id="input" placeholder="提示词或触发语,例如「[杯水]结构稿提交审稿」… (Enter 发送 / Shift+Enter 换行)" rows="1"></textarea>
+      <button class="send-btn" id="send-btn">发送</button>
+    </div>
 
+    <!-- SettingsBar -->
+    <div class="settings-row">
+      <label>
+        <select id="model-select" title="模型">
+          <option value="sonnet">Sonnet</option>
+          <option value="opus">Opus</option>
+          <option value="haiku">Haiku</option>
+        </select>
+      </label>
+      <label>Effort:
+        <select id="effort-select" title="思考强度">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high" selected>High</option>
+          <option value="xhigh">XHigh</option>
+          <option value="max">Max</option>
+        </select>
+      </label>
+
+      <span class="ctx-ring" id="ctx-ring" style="display:none">
+        <svg width="14" height="14" viewBox="0 0 16 16">
+          <circle cx="8" cy="8" r="6" fill="none" stroke="var(--border)" stroke-width="2"></circle>
+          <circle id="ctx-ring-arc" cx="8" cy="8" r="6" fill="none" stroke="var(--accent)" stroke-width="2"
+            stroke-dasharray="0 38" stroke-linecap="round" transform="rotate(-90 8 8)"></circle>
+        </svg>
+        <span id="ctx-percent">0%</span>
+      </span>
+
+      <span class="spacer"></span>
+
+      <button class="icon-btn" id="attach-btn" title="附加图片(待支持)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+        </svg>
+      </button>
+
+      <div class="yolo-wrap" id="yolo-wrap" title="YOLO = 自动同意所有工具调用">
+        <span class="yolo-label" id="yolo-label">YOLO</span>
+        <button class="yolo-toggle" id="yolo-toggle" type="button"></button>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- Canon lint quick test -->
-<div class="panel" style="margin-top: 20px;">
-  <h2>ip-canon-lint 实测</h2>
-  <div style="color:var(--ink-soft);font-size:12px;margin-bottom:6px;">输入相对路径,直接跑 <code>lint.py</code> 看会不会被拦</div>
-  <div class="lint-box">
-    <input type="text" id="lint-input" placeholder="例:2-领域 Areas/IDB-IP/canon/IDB世界观-主-v2.1.md(应该 BLOCK)">
-    <button id="lint-btn">跑 lint</button>
+<!-- New story modal -->
+<div class="modal-mask" id="new-story-modal">
+  <div class="modal">
+    <h3>新建故事</h3>
+    <p>在 <strong id="modal-ip-display"></strong> 下创建一个新故事。</p>
+    <label style="font-size:12px;color:var(--ink-soft);">故事名(不含 / \ : * ? " &lt; &gt; |):</label>
+    <input type="text" id="new-story-name" placeholder="例:暗河">
+    <div style="font-size:11px;color:var(--ink-soft);margin-top:4px;">将创建:</div>
+    <div class="preview" id="new-story-preview">(填了名字后会显示)</div>
+    <div class="btn-row">
+      <button id="new-story-cancel">取消</button>
+      <button class="primary" id="new-story-confirm">确认创建</button>
+    </div>
   </div>
-  <div style="margin-top: 6px; font-size: 11px; color: var(--ink-soft);">
-    快速样本:
-    <a href="#" class="lint-sample" data-path="2-领域 Areas/IDB-IP/canon/test.md">canon/...(应 BLOCK)</a> ·
-    <a href="#" class="lint-sample" data-path="2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/foo.md">超canon/...(应 BLOCK)</a> ·
-    <a href="#" class="lint-sample" data-path="2-领域 Areas/Mnemosyne银河遗纪-IP/纪元-摇篮纪/_canon-摇篮纪特定/bar.md">_canon-X特定/...(应 BLOCK)</a> ·
-    <a href="#" class="lint-sample" data-path="1-项目 Projects/IDB/杯水/.work/test.md">.work/...(应 OK)</a>
-  </div>
-  <div id="lint-result"></div>
-</div>
-
-<div class="note">
-  <span class="accent">PoC 说明:</span>
-  本面板是 <strong>dry-run 调度器</strong>——点触发语<strong>不会实际让 Claude 跑 skill</strong>,只显示「如果让 Claude 跑,它会按 SKILL.md 加载哪些文件、写到哪里、canon-lint 会不会拦」。
-  目的:在你 Move skill 到 <code>.claude/skills/</code> 之前,先验证调度逻辑、L-011 校验、canon 保护是否合理。
-  下一步如果验证 OK,可以参考 transmodal-workstation 的做法,把 dry-run 接入真实 <code>claude</code> CLI 让 Claude 实际跑。
-</div>
-
 </div>
 
 <script>
-const API = "";  // same origin
-const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => document.querySelectorAll(sel);
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 
-let currentState = null;
+const state = {
+  ip: localStorage.getItem("setting:ip") || "",
+  story: localStorage.getItem("setting:story") || "",
+  sending: false,
+  abortController: null,
+  // settings
+  model: localStorage.getItem("setting:model") || "sonnet",
+  effort: localStorage.getItem("setting:effort") || "high",
+  yolo: localStorage.getItem("setting:yolo") !== "false",
+};
 
+// === Boot settings UI ===
+$("#model-select").value = state.model;
+$("#effort-select").value = state.effort;
+function syncYoloUi() {
+  const on = state.yolo;
+  $("#yolo-toggle").classList.toggle("on", on);
+  $("#yolo-label").classList.toggle("on", on);
+}
+syncYoloUi();
+
+$("#model-select").addEventListener("change", e => {
+  state.model = e.target.value; localStorage.setItem("setting:model", state.model);
+});
+$("#effort-select").addEventListener("change", e => {
+  state.effort = e.target.value; localStorage.setItem("setting:effort", state.effort);
+});
+$("#yolo-toggle").addEventListener("click", () => {
+  state.yolo = !state.yolo; localStorage.setItem("setting:yolo", state.yolo);
+  syncYoloUi();
+});
+
+// === Utilities ===
 function setStatus(s, kind) {
-  const el = $("#status");
-  el.textContent = s;
+  const el = $("#status"); el.textContent = s;
   el.style.color = kind === "err" ? "var(--err)" : kind === "ok" ? "var(--ok)" : "var(--ink-soft)";
 }
-
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 async function fetchJSON(url, options) {
   const r = await fetch(url, options);
-  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  if (!r.ok) { const t = await r.text().catch(()=>""); throw new Error(`${r.status}: ${t.slice(0,120)}`); }
   return await r.json();
 }
 
-// === Init: load IPs ===
+function updateSkillButtons() {
+  const enabled = state.ip && state.story && !state.sending;
+  $$(".skill-btn[data-skill]").forEach(b => b.disabled = !enabled);
+  // lessons 按钮只要有 IP 就能用(故事可选)
+  $("#lessons-btn").disabled = !state.ip || state.sending;
+  $("#state-btn").disabled = !state.ip || !state.story;
+}
+
+// === Context ring ===
+function setContextPercent(pct) {
+  const ring = $("#ctx-ring");
+  if (pct == null) { ring.style.display = "none"; return; }
+  ring.style.display = "inline-flex";
+  const arc = $("#ctx-ring-arc");
+  const c = 2 * Math.PI * 6;
+  arc.setAttribute("stroke-dasharray", `${(pct/100)*c} ${c}`);
+  $("#ctx-percent").textContent = `${pct.toFixed(0)}%`;
+}
+
+// === Init ===
 async function init() {
-  setStatus("加载 IP …");
   try {
     const d = await fetchJSON("/api/ips");
     const sel = $("#ip-select");
     d.ips.forEach(ip => {
-      const opt = document.createElement("option");
-      opt.value = ip;
-      opt.textContent = ip;
-      sel.appendChild(opt);
+      const o = document.createElement("option");
+      o.value = ip; o.textContent = ip; sel.appendChild(o);
     });
-    $("#vault-info").textContent = `IPs: ${d.ips.join(" · ")}`;
+    $("#vault-info").textContent = `IPs: ${d.ips.join(" · ")} · live claude`;
     setStatus("就绪");
+
+    // === 恢复上次选择(localStorage 持久化)===
+    if (state.ip && d.ips.includes(state.ip)) {
+      sel.value = state.ip;
+      const savedStory = state.story;
+      await reloadStories(savedStory || undefined);
+      // reloadStories 内部已根据 selectAfter 设置 state.story
+      renderChat();
+    } else if (state.ip) {
+      // localStorage 里的 IP 已经不在列表里了,清掉
+      state.ip = "";
+      state.story = "";
+      localStorage.removeItem("setting:ip");
+      localStorage.removeItem("setting:story");
+    }
   } catch (e) {
-    setStatus("启动失败:" + e.message, "err");
+    setStatus("启动失败: " + e.message, "err");
   }
+  updateSkillButtons();
 }
 
-// === IP changed ===
-$("#ip-select").addEventListener("change", async (e) => {
-  const ip = e.target.value;
-  const storySel = $("#story-select");
-  storySel.innerHTML = '<option value="">— 加载中 —</option>';
-  $("#state-content").innerHTML = '<div class="empty-state">选定故事后,显示其阶段 / gate / 已用专家 / 产物清单</div>';
-  $("#dryrun-result").classList.remove("show");
-
-  if (!ip) {
-    storySel.innerHTML = '<option value="">— 先选 IP —</option>';
-    return;
+// === IP / Story ===
+$("#ip-select").addEventListener("change", async e => {
+  state.ip = e.target.value; state.story = "";
+  if (state.ip) localStorage.setItem("setting:ip", state.ip);
+  else localStorage.removeItem("setting:ip");
+  localStorage.removeItem("setting:story");
+  const ss = $("#story-select");
+  ss.innerHTML = '<option value="">— 加载中 —</option>';
+  if (!state.ip) {
+    ss.innerHTML = '<option value="">— 先选 IP —</option>';
+    updateSkillButtons(); renderChat(); return;
   }
+  await reloadStories();
+  renderChat();
+});
+
+async function reloadStories(selectAfter) {
   setStatus("加载故事 …");
   try {
-    const d = await fetchJSON(`/api/stories?ip=${encodeURIComponent(ip)}`);
-    storySel.innerHTML = '<option value="">— 选故事 —</option>';
+    const d = await fetchJSON(`/api/stories?ip=${encodeURIComponent(state.ip)}`);
+    const ss = $("#story-select");
+    ss.innerHTML = '<option value="">— 选故事 —</option>';
     d.stories.forEach(s => {
-      const opt = document.createElement("option");
-      opt.value = s;
-      opt.textContent = s;
-      storySel.appendChild(opt);
+      const o = document.createElement("option");
+      o.value = s; o.textContent = s; ss.appendChild(o);
     });
+    if (selectAfter && d.stories.includes(selectAfter)) {
+      ss.value = selectAfter;
+      state.story = selectAfter;
+      localStorage.setItem("setting:story", selectAfter);
+    } else {
+      // 保存的故事已不存在(或没传) —— 清掉 state.story 防止脏值
+      state.story = "";
+      localStorage.removeItem("setting:story");
+    }
     setStatus("就绪");
+    updateSkillButtons();
   } catch (e) {
-    setStatus("加载故事失败:" + e.message, "err");
+    setStatus("加载故事失败: " + e.message, "err");
   }
-});
-
-// === Story changed ===
-$("#story-select").addEventListener("change", async (e) => {
-  const ip = $("#ip-select").value;
-  const story = e.target.value;
-  $("#dryrun-result").classList.remove("show");
-  if (!story) {
-    $("#state-content").innerHTML = '<div class="empty-state">选定故事后,显示其阶段 / gate / 已用专家 / 产物清单</div>';
-    return;
-  }
-  setStatus("加载状态 …");
-  try {
-    const d = await fetchJSON(`/api/state?ip=${encodeURIComponent(ip)}&story=${encodeURIComponent(story)}`);
-    currentState = d;
-    renderState(d);
-    setStatus("就绪", "ok");
-  } catch (e) {
-    setStatus("加载状态失败:" + e.message, "err");
-  }
-});
-
-function renderState(d) {
-  const stateExists = d.state_dir_exists;
-  const cur = d.current || {};
-  const used = d.used_experts || [];
-  const arts = d.artifacts || {};
-  const works = d.work_files || [];
-
-  const usedChips = used.length
-    ? used.map(u => `<span class="chip">${u.expert || JSON.stringify(u)}${u.stage ? " · stage " + u.stage : ""}</span>`).join("")
-    : '<span class="chip empty">还没用过任何大师</span>';
-
-  const artsHtml = Object.keys(arts).length
-    ? `<div class="artifacts">${Object.entries(arts).map(([f, s]) =>
-        `<div class="a-row has"><span>${f}</span><span style="color:var(--ink-soft)">${(s/1024).toFixed(1)} KB</span></div>`
-      ).join("")}</div>`
-    : '<div class="empty-state" style="padding: 8px 0;">无 .md 产物</div>';
-
-  const worksHtml = works.length
-    ? works.map(w => `<div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--warn);">⚠ ${w}</div>`).join("")
-    : '<div style="font-size:11px;color:var(--ink-soft);">.work/ 空</div>';
-
-  $("#state-content").innerHTML = `
-    <div class="row"><span class="k">故事目录</span><span class="v" style="font-family:ui-monospace,monospace;font-size:11px;">${d.story_dir || "—"}</span></div>
-    <div class="row"><span class="k">state/ 子目录</span><span class="v ${stateExists ? 'ok' : 'warn'}">${stateExists ? "已建" : "未建(本 PoC 不读到状态)"}</span></div>
-    <div class="row"><span class="k">当前 stage</span><span class="v">${cur.stage || "—"}</span></div>
-    <div class="row"><span class="k">当前 phase</span><span class="v">${cur.phase || "—"}</span></div>
-
-    <h4 style="font-size:11px;color:var(--ink-soft);margin:14px 0 4px;text-transform:uppercase;letter-spacing:1px;">已用大师(L-011)</h4>
-    <div class="chips">${usedChips}</div>
-
-    <h4 style="font-size:11px;color:var(--ink-soft);margin:14px 0 4px;text-transform:uppercase;letter-spacing:1px;">产物文件</h4>
-    ${artsHtml}
-
-    <h4 style="font-size:11px;color:var(--ink-soft);margin:14px 0 4px;text-transform:uppercase;letter-spacing:1px;">.work/ 待 review</h4>
-    ${worksHtml}
-  `;
 }
 
-// === Trigger click → dry-run ===
-$$(".trigger-btn").forEach(btn => {
-  btn.addEventListener("click", async () => {
-    const ip = $("#ip-select").value;
-    const story = $("#story-select").value;
-    const skill = btn.dataset.skill;
-    if (!ip || !story) {
-      alert("先选 IP 和故事");
-      return;
-    }
-    setStatus("dry-run …");
-    $("#dryrun-result").classList.remove("show");
-    try {
-      const d = await fetchJSON(`/api/dry-run?ip=${encodeURIComponent(ip)}&story=${encodeURIComponent(story)}&skill=${encodeURIComponent(skill)}`);
-      renderDryRun(d);
-      setStatus("就绪", d.ok ? "ok" : "err");
-    } catch (e) {
-      setStatus("dry-run 失败:" + e.message, "err");
-    }
-  });
+$("#story-select").addEventListener("change", e => {
+  state.story = e.target.value;
+  if (state.story) localStorage.setItem("setting:story", state.story);
+  else localStorage.removeItem("setting:story");
+  updateSkillButtons();
+  renderChat();
+  // 故事切了重置 ctx ring
+  const sid = sessionIdKey();
+  setContextPercent(null);
 });
 
-function renderDryRun(d) {
-  const checksHtml = d.checks.map(c => `
-    <div class="check-item">
-      <span class="badge ${c.ok ? 'ok' : 'err'}">${c.ok ? "✓" : "✗"}</span>
-      <span style="flex:1">
-        <strong>${c.name}</strong><br>
-        <span style="color:var(--ink-soft);font-size:11px;">${c.detail}</span>
-      </span>
-    </div>
-  `).join("");
-
-  const loadHtml = ["STANDARDS", "NOVEL", "MANUSCRIPTS"].map(layer => {
-    const items = d.loaded[layer] || [];
-    if (!items.length) return "";
-    return `
-      <div class="load-section">
-        <h4>${layer}</h4>
-        <ul class="load-list">
-          ${items.map(it => `<li class="${it.exists ? '' : 'missing'}">${it.path}${it.size ? ` <span style="color:var(--ink-soft);">(${(it.size/1024).toFixed(1)} KB)</span>` : ""}</li>`).join("")}
-        </ul>
-      </div>
-    `;
-  }).join("");
-
-  $("#dryrun-result").innerHTML = `
-    <div class="verdict ${d.ok ? 'ok' : 'err'}">${d.verdict}</div>
-    <div style="color:var(--ink-soft);font-size:11px;margin-bottom:8px;">
-      ${d.expert} · ${d.phase} · stage ${d.stage} · skill <code>${d.skill}</code>
-    </div>
-    <div style="margin: 8px 0;">${checksHtml}</div>
-    ${loadHtml}
-    <div class="load-section">
-      <h4>写入目标(经 canon-lint 校验)</h4>
-      <ul class="load-list"><li>${d.write_target}</li></ul>
-    </div>
-  `;
-  $("#dryrun-result").classList.add("show");
-}
-
-// === Canon lint quick test ===
-$("#lint-btn").addEventListener("click", runLint);
-$("#lint-input").addEventListener("keydown", e => { if (e.key === "Enter") runLint(); });
-$$(".lint-sample").forEach(a => {
-  a.addEventListener("click", e => {
-    e.preventDefault();
-    $("#lint-input").value = a.dataset.path;
-    runLint();
-  });
+$("#state-btn").addEventListener("click", () => {
+  if (!state.ip || !state.story) return;
+  window.open(`/state.html?ip=${encodeURIComponent(state.ip)}&story=${encodeURIComponent(state.story)}`, "_blank");
 });
 
-async function runLint() {
-  const path = $("#lint-input").value.trim();
-  if (!path) return;
-  setStatus("lint …");
+// === New story modal ===
+const modal = $("#new-story-modal");
+const newNameInput = $("#new-story-name");
+const newPreview = $("#new-story-preview");
+
+$("#new-story-btn").addEventListener("click", () => {
+  if (!state.ip) { alert("先选 IP"); return; }
+  $("#modal-ip-display").textContent = state.ip;
+  newNameInput.value = "";
+  newPreview.textContent = "(填了名字后会显示)";
+  modal.classList.add("show");
+  setTimeout(() => newNameInput.focus(), 50);
+});
+$("#new-story-cancel").addEventListener("click", () => modal.classList.remove("show"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("show"); });
+newNameInput.addEventListener("input", () => {
+  const name = newNameInput.value.trim();
+  if (!name) { newPreview.textContent = "(填了名字后会显示)"; return; }
+  if (/[\\/:*?"<>|]/.test(name)) { newPreview.textContent = "✗ 含非法字符"; return; }
+  const ipDir = state.ip === "IDB" ? "IDB" : "Mnemosyne-银河遗纪";
+  newPreview.textContent = `1-项目 Projects/${ipDir}/${name}/
+├── state/current.md
+├── timeline/history.md
+└── .work/`;
+});
+$("#new-story-confirm").addEventListener("click", async () => {
+  const name = newNameInput.value.trim();
+  if (!name) { alert("没填名字"); return; }
+  if (/[\\/:*?"<>|]/.test(name)) { alert("名字含非法字符"); return; }
+  setStatus("创建中 …");
   try {
-    const d = await fetchJSON("/api/lint", {
+    const r = await fetchJSON("/api/create-story", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path }),
+      body: JSON.stringify({ ip: state.ip, story: name })
     });
-    const el = $("#lint-result");
-    el.className = d.ok ? "show ok" : "show err";
-    el.textContent = `[${d.ok ? "OK" : "BLOCK"}] code=${d.code} · ${d.stdout || d.stderr}`;
-    setStatus("就绪", d.ok ? "ok" : "err");
+    if (!r.ok) throw new Error(r.error || "创建失败");
+    modal.classList.remove("show");
+    setStatus("已创建 " + name, "ok");
+    await reloadStories(name);
+    renderChat();
   } catch (e) {
-    setStatus("lint 失败:" + e.message, "err");
+    setStatus("创建失败: " + e.message, "err");
+    alert("创建失败: " + e.message);
+  }
+});
+
+// === Chat persistence (per IP × story) ===
+function chatKey() { return `chat:${state.ip}:${state.story}`; }
+function sessionIdKey() { return `sid:${state.ip}:${state.story}`; }
+function getChat() {
+  if (!state.ip || !state.story) return [];
+  try { return JSON.parse(localStorage.getItem(chatKey()) || "[]"); } catch { return []; }
+}
+function saveChat(msgs) {
+  if (!state.ip || !state.story) return;
+  localStorage.setItem(chatKey(), JSON.stringify(msgs));
+}
+function getSessionId() { return state.ip && state.story ? localStorage.getItem(sessionIdKey()) : null; }
+function setSessionId(sid) {
+  if (!state.ip || !state.story) return;
+  localStorage.setItem(sessionIdKey(), sid);
+}
+
+function renderChat() {
+  const c = $("#chat");
+  c.innerHTML = "";
+  if (!state.ip || !state.story) {
+    const e = document.createElement("div"); e.className = "empty";
+    e.innerHTML = `<div>选 IP + 故事后,点下方 P1/P2/P3 按钮或直接打字</div>
+      <div class="hint">已接真 Claude(本机 CLI)。每个故事一个独立会话。</div>`;
+    c.appendChild(e); return;
+  }
+  const msgs = getChat();
+  if (msgs.length === 0) {
+    const e = document.createElement("div"); e.className = "empty";
+    e.innerHTML = `<div><strong>${state.ip} · ${state.story}</strong> 还没有对话</div>
+      <div class="hint">点下方 P1/P2/P3 按钮自动发触发语,或直接打字。</div>`;
+    c.appendChild(e); return;
+  }
+  msgs.forEach(m => c.appendChild(renderMsg(m)));
+  c.scrollTop = c.scrollHeight;
+}
+
+function sparkleIcon(active) {
+  // 静态 ✦ vs 动效 ✦ —— 镜像超模态 SparkleIcon 组件
+  const color = active ? "#fbbf24" : "var(--accent)";
+  const cls = active ? "sparkle-twinkle" : "";
+  return `<svg width="13" height="13" viewBox="0 0 24 24" fill="${color}" class="${cls}" aria-hidden="true">
+    <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/>
+  </svg>`;
+}
+
+function isAssistantEmpty(m) {
+  if (!Array.isArray(m.blocks)) return !m.content;
+  for (const b of m.blocks) {
+    if (b.type === "text" && b.text && b.text.trim()) return false;
+    // tool 块对用户隐藏,不算"非空" —— streaming 时让"思考中…"继续显示
+  }
+  return true;
+}
+
+function renderMsg(m) {
+  const el = document.createElement("div");
+  el.className = `msg ${m.role}`;
+
+  let roleTagHtml;
+  if (m.role === "user") {
+    roleTagHtml = `<div class="role-tag">你</div>`;
+  } else {
+    // streaming === true 时 sparkle 金色 + 转;旧消息维持静态 ✦
+    const active = !!m.streaming;
+    roleTagHtml = `<div class="role-tag">${sparkleIcon(active)}<span>Claudian</span></div>`;
+  }
+
+  let body;
+  if (m.type === "dry-run" && m.dry_run) {
+    body = renderDryRun(m.dry_run);
+  } else if (m.type === "text-error") {
+    body = `<div style="color:var(--err);white-space:pre-wrap;">${escapeHtml(m.content)}</div>`;
+  } else if (m.role === "assistant" && Array.isArray(m.blocks)) {
+    if (m.streaming && isAssistantEmpty(m)) {
+      // 还没收到任何文本/工具事件 —— 显示思考中
+      body = `<div class="thinking-indicator">思考中…</div>`;
+    } else {
+      body = m.blocks.map(renderBlock).join("");
+    }
+  } else {
+    body = `<div class="content">${escapeHtml(m.content || "")}</div>`;
+  }
+  el.innerHTML = `${roleTagHtml}${body}`;
+  return el;
+}
+
+function renderBlock(b) {
+  if (b.type === "text") return `<div class="content">${escapeHtml(b.text || "")}</div>`;
+  if (b.type === "tool") {
+    // 工具调用过程对用户隐藏 —— 不渲染 Bash/Read/Grep/Agent 等噪音
+    return "";
+  }
+  return "";
+}
+
+function renderDryRun(d) {
+  const checks = (d.checks || []).map(c => `
+    <div class="check-item"><span class="badge ${c.ok?'ok':'err'}">${c.ok?'✓':'✗'}</span>
+      <span style="flex:1"><strong>${escapeHtml(c.name)}</strong><br>
+      <span class="detail">${escapeHtml(c.detail)}</span></span></div>`).join("");
+  const layers = ["STANDARDS", "NOVEL", "MANUSCRIPTS"].map(layer => {
+    const items = (d.loaded && d.loaded[layer]) || [];
+    if (!items.length) return "";
+    return `<div class="load-section"><h4>${layer}</h4><ul class="load-list">${items.map(i =>
+      `<li class="${i.exists?'':'missing'}">${escapeHtml(i.path)}${i.size?` <span style="color:var(--ink-soft);">(${(i.size/1024).toFixed(1)} KB)</span>`:""}</li>`
+    ).join("")}</ul></div>`;
+  }).join("");
+  return `<div class="dry-run">
+    <div class="verdict ${d.ok?'ok':'err'}">${escapeHtml(d.verdict||"")}</div>
+    <div class="sub-info">${escapeHtml(d.expert||"")} · ${escapeHtml(d.phase||"")} · stage ${d.stage||"?"} · <code>${escapeHtml(d.skill||"")}</code></div>
+    ${checks}${layers}</div>`;
+}
+
+// === Send (streaming via /api/chat-stream) ===
+async function send(message) {
+  if (!state.ip || !state.story) { alert("先选 IP 和故事"); return; }
+  if (!message.trim() || state.sending) return;
+
+  state.sending = true;
+  state.abortController = new AbortController();
+  $("#send-btn").textContent = "停止";
+  $("#send-btn").classList.add("stop");
+  updateSkillButtons();
+  setStatus("Claude 在跑 …");
+
+  const msgs = getChat();
+  msgs.push({ role: "user", type: "text", content: message, ts: Date.now() });
+  // Pre-add an empty assistant message with blocks
+  const assistantIdx = msgs.length;
+  const assistantMsg = { role: "assistant", blocks: [{ type: "text", text: "" }], ts: Date.now(), streaming: true };
+  msgs.push(assistantMsg);
+  saveChat(msgs);
+  renderChat();
+
+  try {
+    const r = await fetch("/api/chat-stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ip: state.ip,
+        story: state.story,
+        message,
+        sessionId: getSessionId(),
+        model: state.model,
+        effort: state.effort,
+        yolo: state.yolo,
+      }),
+      signal: state.abortController.signal,
+    });
+    if (!r.ok) {
+      const t = await r.text().catch(()=>""); throw new Error(`${r.status}: ${t.slice(0,200)}`);
+    }
+    const reader = r.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    let textBlock = assistantMsg.blocks[0];
+    let toolBlocks = {}; // id → block
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop() || "";
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        let ev;
+        try { ev = JSON.parse(line); } catch { continue; }
+
+        if (ev.session_id) setSessionId(ev.session_id);
+        if (ev.delta) {
+          // If last block isn't text, append a new text block
+          if (assistantMsg.blocks[assistantMsg.blocks.length-1].type !== "text") {
+            assistantMsg.blocks.push({ type: "text", text: "" });
+          }
+          assistantMsg.blocks[assistantMsg.blocks.length-1].text += ev.delta;
+          textBlock = assistantMsg.blocks[assistantMsg.blocks.length-1];
+          rerenderAssistant(assistantIdx);
+        }
+        if (ev.tool_use) {
+          const block = { type: "tool", id: ev.tool_use.id, name: ev.tool_use.name, input: ev.tool_use.input, result: null, is_error: false };
+          toolBlocks[ev.tool_use.id] = block;
+          assistantMsg.blocks.push(block);
+          // start a new text block after the tool for next deltas
+          assistantMsg.blocks.push({ type: "text", text: "" });
+          rerenderAssistant(assistantIdx);
+        }
+        if (ev.tool_result) {
+          const b = toolBlocks[ev.tool_result.tool_use_id];
+          if (b) {
+            b.result = ev.tool_result.content;
+            b.is_error = ev.tool_result.is_error;
+            rerenderAssistant(assistantIdx);
+          }
+        }
+        if (ev.usage) {
+          setContextPercent(ev.usage.contextPercent);
+        }
+        if (ev.error) {
+          msgs[assistantIdx] = { role: "assistant", type: "text-error", content: ev.error, ts: Date.now() };
+          saveChat(msgs); renderChat();
+          setStatus("出错: " + ev.error, "err");
+          return;
+        }
+        if (ev.done) {
+          assistantMsg.streaming = false;
+          saveChat(msgs); renderChat();
+          setStatus("完成", "ok");
+        }
+      }
+    }
+  } catch (e) {
+    if (e.name === "AbortError") {
+      setStatus("已停止", "warn");
+    } else {
+      msgs.push({ role: "assistant", type: "text-error", content: "发送失败: " + e.message, ts: Date.now() });
+      saveChat(msgs); renderChat();
+      setStatus("失败: " + e.message, "err");
+    }
+  } finally {
+    state.sending = false;
+    state.abortController = null;
+    $("#send-btn").textContent = "发送";
+    $("#send-btn").classList.remove("stop");
+    updateSkillButtons();
+    // Trim final empty text block
+    if (assistantMsg.blocks.length > 0 &&
+        assistantMsg.blocks[assistantMsg.blocks.length-1].type === "text" &&
+        !assistantMsg.blocks[assistantMsg.blocks.length-1].text) {
+      assistantMsg.blocks.pop();
+      saveChat(msgs); renderChat();
+    }
   }
 }
+
+function rerenderAssistant(idx) {
+  // For streaming perf, only re-render the last assistant message
+  const msgs = getChat();
+  if (!msgs[idx]) return;
+  saveChat(msgs);
+  const c = $("#chat");
+  const all = c.querySelectorAll(".msg");
+  if (all.length > 0) {
+    const newEl = renderMsg(msgs[idx]);
+    all[all.length - 1].replaceWith(newEl);
+    c.scrollTop = c.scrollHeight;
+  }
+}
+
+// === Input handlers ===
+const input = $("#input");
+function autosize() {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 220) + "px";
+}
+input.addEventListener("input", autosize);
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    const v = input.value;
+    if (!state.sending) { input.value = ""; autosize(); send(v); }
+  }
+});
+$("#send-btn").addEventListener("click", () => {
+  if (state.sending) {
+    state.abortController?.abort();
+    return;
+  }
+  const v = input.value;
+  input.value = ""; autosize();
+  send(v);
+});
+
+// Skill buttons (P1/P2/P3 触发语,不含 lessons)
+$$(".skill-btn[data-skill]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (!state.ip || !state.story || btn.disabled) return;
+    const trigger = btn.dataset.trigger;
+    const skill = btn.dataset.skill;
+    const msg = `[${state.story}]${trigger}\n\n(请先 Read 20_Members/marx/Drafts/skills/${skill}/SKILL.md 再按其加载顺序执行)`;
+    send(msg);
+  });
+});
+
+// Lessons 按钮:新开页签,把当前 IP / 故事带过去
+$("#lessons-btn").addEventListener("click", () => {
+  if (!state.ip) { alert("先选 IP"); return; }
+  const qs = new URLSearchParams({ ip: state.ip });
+  if (state.story) qs.set("story", state.story);
+  window.open(`/lessons.html?${qs.toString()}`, "_blank");
+});
+
+// Clear chat
+$("#clear-chat-btn").addEventListener("click", () => {
+  if (!state.ip || !state.story) return;
+  if (!confirm(`清空 ${state.ip} · ${state.story} 的对话历史 + session?(只清浏览器,不动 vault)`)) return;
+  localStorage.removeItem(chatKey());
+  localStorage.removeItem(sessionIdKey());
+  setContextPercent(null);
+  renderChat();
+});
+
+$("#attach-btn").addEventListener("click", () => {
+  alert("图片附加功能待 v0.2 加(后端已预留 images 字段)");
+});
 
 init();
 </script>

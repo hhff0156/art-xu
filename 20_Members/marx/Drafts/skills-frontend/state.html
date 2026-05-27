@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>当前状态 · IP 创作操作台</title>
+<style>
+  :root {
+    --bg: #faf8f4; --surface: #ffffff; --ink: #1a1814; --ink-soft: #6b665e;
+    --border: #e8e2d6; --accent: #c8722a; --accent-soft: #f5e9d8;
+    --ok: #5a8a3a; --warn: #b8651c; --err: #b03a3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1814; --surface: #25221d; --ink: #f5f0e6; --ink-soft: #a8a195;
+      --border: #3a352d; --accent: #d4894a; --accent-soft: #3a2f22;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "PingFang SC", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.55;
+  }
+  .container { max-width: 920px; margin: 0 auto; padding: 28px 32px; }
+
+  h1 {
+    margin: 0 0 4px; font-size: 18px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .accent { color: var(--accent); }
+  .breadcrumb { color: var(--ink-soft); font-size: 12px; margin-bottom: 20px; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+  .panel h2 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .row {
+    display: flex; justify-content: space-between;
+    padding: 5px 0; font-size: 13px;
+    border-bottom: 1px dotted var(--border);
+  }
+  .row:last-child { border-bottom: none; }
+  .row .k { color: var(--ink-soft); }
+  .row .v { font-weight: 500; }
+  .row .v.ok { color: var(--ok); }
+  .row .v.warn { color: var(--warn); }
+  .row .v.err { color: var(--err); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    background: var(--accent-soft); color: var(--ink);
+    padding: 3px 10px; border-radius: 12px; font-size: 12px;
+  }
+  .chip.empty { background: transparent; color: var(--ink-soft); font-style: italic; }
+
+  .file-list { font-family: ui-monospace, monospace; font-size: 12px; }
+  .file-row { display: flex; justify-content: space-between; padding: 3px 0; }
+  .file-row .name { color: var(--ink); word-break: break-all; }
+  .file-row .size { color: var(--ink-soft); }
+
+  .empty-state {
+    text-align: center; color: var(--ink-soft); font-style: italic;
+    padding: 20px 0;
+  }
+
+  /* canon-lint */
+  .lint-box { display: flex; gap: 8px; margin-top: 8px; }
+  .lint-box input {
+    flex: 1; background: var(--bg); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 10px; font-family: ui-monospace, monospace; font-size: 12px;
+  }
+  .lint-box button {
+    background: var(--accent); color: white; border: none; border-radius: 6px;
+    padding: 6px 14px; cursor: pointer; font-weight: 600; font-size: 12px;
+  }
+  #lint-result {
+    margin-top: 10px; padding: 8px 10px; border-radius: 6px;
+    font-family: ui-monospace, monospace; font-size: 11px; display: none;
+  }
+  #lint-result.show { display: block; }
+  #lint-result.ok { background: rgba(90, 138, 58, 0.08); color: var(--ok); border: 1px solid var(--ok); }
+  #lint-result.err { background: rgba(176, 58, 58, 0.08); color: var(--err); border: 1px solid var(--err); }
+
+  .quick-samples { font-size: 11px; color: var(--ink-soft); margin-top: 6px; }
+  .quick-samples a { color: var(--accent); margin-right: 8px; text-decoration: none; }
+  .quick-samples a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1><span class="accent">✦</span> 当前状态 <span id="title-tail" style="color:var(--ink-soft);font-weight:400;font-size:13px;"></span></h1>
+<div class="breadcrumb">
+  <a href="/">← 返回主对话</a>
+</div>
+
+<div class="panel">
+  <h2>基础信息</h2>
+  <div id="basic-info"><div class="empty-state">加载中…</div></div>
+</div>
+
+<div class="panel">
+  <h2>已用大师(L-011)</h2>
+  <div id="used-experts"><div class="empty-state">加载中…</div></div>
+</div>
+
+<div class="panel">
+  <h2>产物文件</h2>
+  <div id="artifacts"><div class="empty-state">加载中…</div></div>
+</div>
+
+<div class="panel">
+  <h2>.work/ 待 review</h2>
+  <div id="work-files"><div class="empty-state">加载中…</div></div>
+</div>
+
+<div class="panel">
+  <h2>ip-canon-lint 实测</h2>
+  <div style="color:var(--ink-soft);font-size:12px;margin-bottom:6px;">输入路径,跑 lint.py 看会不会被拦</div>
+  <div class="lint-box">
+    <input type="text" id="lint-input" placeholder="例:2-领域 Areas/IDB-IP/canon/test.md(应 BLOCK)">
+    <button id="lint-btn">跑 lint</button>
+  </div>
+  <div class="quick-samples">
+    样本:
+    <a href="#" class="lint-sample" data-path="2-领域 Areas/IDB-IP/canon/test.md">canon/...</a>
+    <a href="#" class="lint-sample" data-path="2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/foo.md">超canon/...</a>
+    <a href="#" class="lint-sample" data-path="2-领域 Areas/Mnemosyne银河遗纪-IP/纪元-摇篮纪/_canon-摇篮纪特定/bar.md">_canon-X特定/...</a>
+    <a href="#" class="lint-sample" data-path="1-项目 Projects/IDB/杯水/.work/test.md">.work/(应 OK)</a>
+  </div>
+  <div id="lint-result"></div>
+</div>
+
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+const qs = new URLSearchParams(location.search);
+const ip = qs.get("ip") || "";
+const story = qs.get("story") || "";
+
+if (!ip || !story) {
+  document.body.innerHTML = `<div style="padding:40px;text-align:center;color:var(--ink-soft);">缺少 ip / story 参数。<a href="/">回主页</a></div>`;
+} else {
+  $("#title-tail").textContent = ` · ${ip} · ${story}`;
+  document.title = `${ip} · ${story} · 当前状态`;
+  loadState();
+}
+
+async function loadState() {
+  try {
+    const r = await fetch(`/api/state?ip=${encodeURIComponent(ip)}&story=${encodeURIComponent(story)}`);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    renderState(d);
+  } catch (e) {
+    document.body.innerHTML = `<div style="padding:40px;color:var(--err);">加载失败: ${e.message}</div>`;
+  }
+}
+
+function renderState(d) {
+  const cur = d.current || {};
+
+  $("#basic-info").innerHTML = `
+    <div class="row"><span class="k">IP</span><span class="v">${ip}</span></div>
+    <div class="row"><span class="k">故事</span><span class="v">${story}</span></div>
+    <div class="row"><span class="k">故事目录</span><span class="v" style="font-family:ui-monospace,monospace;font-size:11px;">${d.story_dir || "—"}</span></div>
+    <div class="row"><span class="k">state/ 子目录</span><span class="v ${d.state_dir_exists?'ok':'warn'}">${d.state_dir_exists?"已建":"未建"}</span></div>
+    <div class="row"><span class="k">当前 stage</span><span class="v">${cur.stage || "—"}</span></div>
+    <div class="row"><span class="k">当前 phase</span><span class="v">${cur.phase || "—"}</span></div>
+  `;
+
+  const used = d.used_experts || [];
+  $("#used-experts").innerHTML = used.length
+    ? `<div class="chips">${used.map(u => `<span class="chip">${u.expert || JSON.stringify(u)}${u.stage?" · stage "+u.stage:""}</span>`).join("")}</div>`
+    : '<div class="chips"><span class="chip empty">还没用过任何大师</span></div>';
+
+  const arts = d.artifacts || {};
+  const artKeys = Object.keys(arts);
+  $("#artifacts").innerHTML = artKeys.length
+    ? `<div class="file-list">${artKeys.map(f => `<div class="file-row"><span class="name">${f}</span><span class="size">${(arts[f]/1024).toFixed(1)} KB</span></div>`).join("")}</div>`
+    : '<div class="empty-state">无 .md 产物</div>';
+
+  const works = d.work_files || [];
+  $("#work-files").innerHTML = works.length
+    ? `<div class="file-list">${works.map(w => `<div class="file-row"><span class="name" style="color:var(--warn)">⚠ ${w}</span></div>`).join("")}</div>`
+    : '<div style="font-size:12px;color:var(--ink-soft);">.work/ 空(无待 review 项)</div>';
+}
+
+// canon-lint
+async function runLint() {
+  const p = $("#lint-input").value.trim();
+  if (!p) return;
+  try {
+    const r = await fetch("/api/lint", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: p })
+    });
+    const d = await r.json();
+    const el = $("#lint-result");
+    el.className = d.ok ? "show ok" : "show err";
+    el.textContent = `[${d.ok?"OK":"BLOCK"}] code=${d.code} · ${d.stdout || d.stderr}`;
+  } catch (e) {
+    const el = $("#lint-result");
+    el.className = "show err";
+    el.textContent = "lint 失败: " + e.message;
+  }
+}
+$("#lint-btn").addEventListener("click", runLint);
+$("#lint-input").addEventListener("keydown", e => { if (e.key === "Enter") runLint(); });
+$$(".lint-sample").forEach(a => {
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    $("#lint-input").value = a.dataset.path;
+    runLint();
+  });
+});
+</script>
+</body>
+</html>
