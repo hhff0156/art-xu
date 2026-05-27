@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779892036120-zm2q248ls",
+  "providerId": "claude",
+  "title": "Explain OS layer reference in context",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779892036120,
+  "updatedAt": 1779892064135,
+  "lastResponseAt": 1779892064135,
+  "sessionId": "ec8879a4-3053-4805-8784-87806e659c73",
+  "providerState": {
+    "providerSessionId": "ec8879a4-3053-4805-8784-87806e659c73"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 20399,
+    "cacheReadInputTokens": 18108,
+    "contextWindow": 1000000,
+    "contextTokens": 38513,
+    "percentage": 4,
+    "contextWindowIsAuthoritative": true
+  }
+}

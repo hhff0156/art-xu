@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779891247575-u00x309e7",
+  "providerId": "claude",
+  "title": "Design copywriting workbench for team collabora...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779891247575,
+  "updatedAt": 1779892490230,
+  "lastResponseAt": 1779892490230,
+  "sessionId": "093bdaf3-54ec-4f63-8636-8ae472cfa9d5",
+  "providerState": {
+    "providerSessionId": "093bdaf3-54ec-4f63-8636-8ae472cfa9d5"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 11241,
+    "cacheReadInputTokens": 77541,
+    "contextWindow": 1000000,
+    "contextTokens": 88783,
+    "percentage": 9,
+    "contextWindowIsAuthoritative": true
+  }
+}
