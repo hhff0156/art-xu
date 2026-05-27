@@ -69,102 +69,80 @@ Canon 在不同 IP 下可能有不同物理位置（模式 A：`{IP}/canon/`；�
 
 # 图片 / 视频生成工作流（Claudian 行为规则）
 
-本节解决一个已知坑：`vault-media` 这类 MCP 媒体服务**把生成结果以「内嵌数据」返回**，当前 Claudian（2.0.16）**不保证把它落盘成 vault 文件，且内嵌渲染可能不显示**。表现就是用户「只看到文字、看不到图，库里也找不到文件」。
+`vault-media` MCP 服务（部署在团队共享服务器 `mcp.swgn100k.com`）已升级为**「生成 → 自动上传腾讯云 COS → 返回公读 URL」**。媒体**不再落本地、不进 git 仓库**：笔记里只放一行 URL、内联从 COS 显示——既看得见、又不占盘、不撑大仓库，且队友 pull 后都能直接看。
 
-> 为什么这条规则写在 CLAUDE.md，而不是改插件配置：`.claude/mcp.json`、`.claudian/claudian-settings.json` 都已被 `.gitignore` 忽略（防令牌泄露、因机器而异），改它们**不会随 git 分发给团队**。只有 CLAUDE.md 等被跟踪的笔记会随 git 分发，所以修复落在这里。
+> 为什么规则写在 CLAUDE.md：`.claude/mcp.json`、`.claudian/claudian-settings.json` 已被 `.gitignore` 忽略（防令牌泄露、因机器而异），改它们不会随 git 分发；服务器是共享的、已统一返回 COS URL。能随 git 发给全员的只有 CLAUDE.md。
 
 ## 硬性规则
 
-1. **凡是要交付给用户「一张能打开的图」，不能只调 `mcp__vault-media__generate_image`**（它的返回值无法被你写盘）。必须用下面的「直接 HTTP」方式生成，拿到图片字节后自己落盘。
-2. **落盘位置**：`20_Members/{当前用户}/attachments/`，目录不存在就先创建。**不要**写到根目录 `attachments/`（公共区，不在 AI 写权限白名单内）。
-3. **文件命名**：描述性英文/拼音 + 日期，如 `ghibli-countryside-20260525.png`，避免覆盖。
-4. 落盘后用 `![[20_Members/{当前用户}/attachments/文件名]]` 在回复里嵌入，并同时报告**相对路径**与**绝对路径**，方便用户在文件系统里找到。
-5. **不要改 `.claude/mcp.json` 里的 `contextSaving`**。它管的是「省 context 模式」（`false`=工具常驻可用，`true`=只有 `@` 提及该服务时才加载），与存图毫无关系。
-6. 视频生成（`image_to_video` / `text_to_video`）有两点不同，见下方「图生视频补充」：① 请求体不能太大（nginx 限约 1MB，参考图须先压缩），② 接口返回的是**有时效的下载 URL（约 1 周后失效）**而非 base64，必须**生成后立刻 `curl` 下载**到 `20_Members/{当前用户}/attachments/`——本地 mp4 才是长期资产，那个 URL 不可当永久地址记录或分享。
-7. **标注模型**：每次生成媒体后，必须在结果里注明所用模型，建议在结果表格固定加一行「模型」。对应关系（以 vault-media 工具定义为准，经 `api.apiyi.com` 代理调用，返回数据本身不带模型字段）：
-   - `generate_image`（文生图）→ **GPT-image-2**
-   - `image_to_video`（图生视频）/ `text_to_video`（文生视频）→ **Seedance 2.0**
+1. **生成媒体 = 调 `vault-media` 工具，用服务器返回的 COS 公读 URL**（`generate_image` / `image_to_video` / `text_to_video`）。服务器已把文件传进 COS，返回的是**永久公读 URL**（形如 `https://trbucket-….cos.ap-shanghai.myqcloud.com/obsidian-media/...`）。**不要再 base64 解码、不要再下载到本地 `attachments/`**——那是旧流程、已废弃（会占盘、撑大仓库）。
+2. **内联嵌入**（让用户直接看见，不是裸链接）：
+   - 图片：`![](COS_URL)`
+   - 视频：`<video controls src="COS_URL" width="640"></video>`（**阅读模式**才渲染成播放器）
+3. **登记 URL**：每次生成后把 URL 追加进当前用户的记录本（不存在就按模板新建：表头 `日期 | 描述 | 模型 | COS URL` + 预览区）：
+   - 图片 → `20_Members/{当前用户}/attachments/图片URL.md`
+   - 视频 → `20_Members/{当前用户}/attachments/视频URL.md`
+   - **只记用户主动让生成的；测试 / 废弃的不进表。**
+4. **标注模型**：`generate_image`→**GPT-image-2**；`image_to_video` / `text_to_video`→**Seedance 2.0**（经 `api.apiyi.com` / 火山方舟，返回数据不带模型字段，以工具定义为准）。
+5. **不要改 `.claude/mcp.json` 的 `contextSaving`**（省 context 模式，与存图无关）。
+6. 图生视频的参考图须先压缩（见下「图生视频补充」），否则被 nginx 413 拦。
 
-## 标准操作步骤（直接 HTTP 调 MCP 服务）
+## 标准操作步骤（直接 HTTP 调 MCP，取 COS URL）
 
-凭据每人不同，运行时从各自的 `.claude/mcp.json` 读 `url` 与 `Authorization`，用户名从 `.claudian/claudian-settings.json` 的 `userName` 读，因此对每个员工自动适配：
+凭据从各自 `.claude/mcp.json` 读，自动适配每个员工：
 
 ```bash
 URL=$(python3 -c "import json;print(json.load(open('.claude/mcp.json'))['mcpServers']['vault-media']['url'])")
 AUTH=$(python3 -c "import json;print(json.load(open('.claude/mcp.json'))['mcpServers']['vault-media']['headers']['Authorization'])")
-
-# 握手拿 session id
-SID=$(curl -sS -D - -o /dev/null -X POST "$URL" \
-  -H "Authorization: $AUTH" -H "Content-Type: application/json" \
+SID=$(curl -sS -D - -o /dev/null -X POST "$URL" -H "Authorization: $AUTH" -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"cli","version":"1"}}}' \
   | tr -d '\r' | awk -F': ' '/^mcp-session-id/{print $2}')
-
 curl -sS -X POST "$URL" -H "Authorization: $AUTH" -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" -H "mcp-session-id: $SID" \
   -d '{"jsonrpc":"2.0","method":"notifications/initialized"}' >/dev/null
-
-# 调 generate_image，SSE 响应存临时文件（size 用 1024x1024 最稳；偶发 400 就重试）
+# 调 generate_image（size 1024x1024 最稳；偶发 400 / 限流就重试或回退 1024）
 curl -sS -X POST "$URL" -H "Authorization: $AUTH" -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" -H "mcp-session-id: $SID" \
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"generate_image","arguments":{"prompt":"<英文提示词>","size":"1024x1024"}}}' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"generate_image","arguments":{"prompt":"<英文提示词>","size":"1536x1024"}}}' \
   -o /tmp/vm_resp.txt
-
-# 解析 SSE、base64 解码、落盘到当前用户的 attachments/
+# 从返回文本提取 COS 图片 URL
 python3 - <<'PY'
-import json,base64,os
+import json,re
 raw=open('/tmp/vm_resp.txt',encoding='utf-8',errors='replace').read()
-msg=next(o for l in raw.splitlines() if l.startswith('data:') and l[5:].strip().startswith('{')
-         for o in [json.loads(l[5:])] if o.get('id')==2)
-img=next(c['data'] for c in msg['result']['content'] if c.get('type')=='image')
-user=json.load(open('.claudian/claudian-settings.json'))['userName']
-d=f"20_Members/{user}/attachments"; os.makedirs(d,exist_ok=True)
-out=f"{d}/<描述名>-<YYYYMMDD>.png"
-open(out,'wb').write(base64.b64decode(img)); print("SAVED",out)
+msg=next(o for l in raw.splitlines() if l.startswith('data:') and l[5:].strip().startswith('{') for o in [json.loads(l[5:])] if o.get('id')==2)
+txt=" ".join(c.get('text','') for c in msg['result']['content'] if c.get('type')=='text')
+print(re.search(r'https?://\S+?\.(?:png|jpg|jpeg|webp)', txt).group(0))
 PY
 ```
 
-要点：`size` 只用接口支持的值（`1024x1024` 最稳，`1536x1024`/`2048x2048`/`3840x2160` 偶发 400，失败就重试或回退到 1024）。
+拿到 URL → 回复里 `![](URL)` 嵌入 + 追加进 `图片URL.md`。
 
 ## 图生视频补充（image_to_video / text_to_video）
 
-与图片相比有两个额外的坑：
-
-1. **请求体大小**：参考图 base64 太大会被 nginx 拦截（`413 Request Entity Too Large`，上限约 1MB）。先把参考图压成小 JPEG 再传——一张 1024² PNG（约 1.8MB）压成「最长边 640px、质量 60」的 JPEG 约 100KB，base64 约 145KB，远低于上限，且不影响成片清晰度（视频本就 480/720p）。
-2. **返回形式 = 有时效的 URL**：接口不返回 base64，而是返回一段**约 1 周后失效**的下载 URL（即便它自称"不过期"也别信）。所以**生成后必须立刻下载**到 `20_Members/{当前用户}/attachments/`，本地 mp4 才是长期资产；不要把该 URL 当永久地址记录或分享给用户。
+1. **参考图压缩**（避免 nginx 413，上限约 1MB）：`sips -s format jpeg -s formatOptions 60 -Z 640 <源图> --out /tmp/vm_ref.jpg`。一张 1024² PNG（~1.8MB）压成最长边 640 的 JPEG 约 100KB。
+2. 视频同样返回 **COS 公读 URL**（`.mp4`）。用 `<video controls src="URL" width="640"></video>` 嵌入 + 追加进 `视频URL.md`；图生视频可用**源图当封面**：`<video controls poster="源图URL" src="视频URL">`。
 
 ```bash
-# 前置：URL / AUTH / SID 握手同上一节
-# 1) 压缩参考图（macOS 自带 sips；最长边 640、JPEG 质量 60）
-sips -s format jpeg -s formatOptions 60 -Z 640 "<源图路径>" --out /tmp/vm_ref.jpg >/dev/null
-
-# 2) 构造请求体（base64 走文件避免命令行长度限制），调 image_to_video
+# 前置：URL / AUTH / SID 握手同上
 python3 - <<'PY'
 import json,base64
 b64=base64.b64encode(open('/tmp/vm_ref.jpg','rb').read()).decode()
-body={"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"image_to_video",
-  "arguments":{"image_base64":b64,"duration":5,"resolution":"480p","ratio":"16:9","prompt":"<运动提示词>"}}}
-json.dump(body,open('/tmp/vm_vreq.json','w'))
+json.dump({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"image_to_video",
+  "arguments":{"image_base64":b64,"duration":5,"resolution":"480p","ratio":"16:9","prompt":"<运动提示词>"}}}, open('/tmp/vm_vreq.json','w'))
 PY
 curl -sS -X POST "$URL" -H "Authorization: $AUTH" -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" -H "mcp-session-id: $SID" \
   --data-binary @/tmp/vm_vreq.json -o /tmp/vm_vresp.txt
-
-# 3) 从返回文本里取出 mp4 URL，立刻下载到当前用户的 attachments/
 python3 - <<'PY'
-import json,re,os,subprocess
+import json,re
 raw=open('/tmp/vm_vresp.txt',encoding='utf-8',errors='replace').read()
-txt=next(c['text'] for l in raw.splitlines() if l.startswith('data:') and l[5:].strip().startswith('{')
-         for o in [json.loads(l[5:])] if o.get('id')==2 for c in o['result']['content'] if c.get('type')=='text')
-url=re.search(r'https?://\S+?\.mp4',txt).group(0)
-user=json.load(open('.claudian/claudian-settings.json'))['userName']
-d=f"20_Members/{user}/attachments"; os.makedirs(d,exist_ok=True)
-out=f"{d}/<描述名>-<YYYYMMDD>.mp4"
-subprocess.run(["curl","-sSL","-o",out,url],check=True); print("SAVED",out)
+txt=next(c['text'] for l in raw.splitlines() if l.startswith('data:') and l[5:].strip().startswith('{') for o in [json.loads(l[5:])] if o.get('id')==2 for c in o['result']['content'] if c.get('type')=='text')
+print(re.search(r'https?://\S+?\.mp4', txt).group(0))
 PY
 ```
 
-参数：`duration` 默认 5；`resolution` 用 `480p` / `720p`；`ratio` 默认 `16:9`，源图是方图、想保留全画面就用 `1:1`。
+参数：`duration` 默认 5；`resolution` `480p` / `720p`；`ratio` 默认 `16:9`，方图想保留全画面用 `1:1`。
 
 ---
 
