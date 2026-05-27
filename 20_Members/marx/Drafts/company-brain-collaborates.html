@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collaborates — Company Brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset ─────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Tokens ─────────────────────────────────── */
+  :root {
+    --cream:        #F7F4ED;
+    --paper:        #FFFFFF;
+    --vellum:       #FBF9F4;
+    --ink:          #1D1D1B;
+    --ink-2:        #4A4A47;
+    --ink-3:        #7A7975;
+    --ink-4:        #A8A6A0;
+    --line:         #E8E4DA;
+    --line-soft:    #EFECE3;
+    --accent:       #2D5BFF;
+    --accent-soft:  #E8EEFF;
+    --positive:     #2D6E3E;
+    --positive-bg:  #E8F1EB;
+    --negative:     #B91C1C;
+    --negative-bg:  #FBE9E9;
+    --warning:      #B45309;
+    --warning-bg:   #FBF1E0;
+    --font-sans:    'Inter Tight', system-ui, -apple-system, sans-serif;
+    --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+    --font-serif:   'Instrument Serif', serif;
+    --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-xl: 14px;
+  }
+
+  /* ── Base ─────────────────────────────────── */
+  html { font-size: 16px; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .mono { font-family: var(--font-mono); }
+  .serif { font-family: var(--font-serif); }
+  .eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ── Top Bar ─────────────────────────────────── */
+  .topbar {
+    height: 56px;
+    border-bottom: 1px solid var(--line);
+    background: var(--cream);
+    display: flex; align-items: center;
+    padding: 0 32px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .topbar-logo {
+    font-size: 15px; font-weight: 600; letter-spacing: -0.02em;
+    color: var(--ink); margin-right: 40px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .topbar-logo span { color: var(--ink-3); font-weight: 400; }
+  .logo-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ink);
+  }
+  nav { display: flex; align-items: center; gap: 4px; flex: 1; }
+  nav a {
+    font-size: 13px; color: var(--ink-3); text-decoration: none;
+    padding: 6px 12px; border-radius: var(--r-md);
+    transition: color 0.1s, background 0.1s;
+  }
+  nav a:hover { color: var(--ink); background: var(--vellum); }
+  nav a.active { color: var(--ink); font-weight: 500; background: var(--vellum); }
+  .topbar-right { display: flex; align-items: center; gap: 16px; }
+  .topbar-search {
+    width: 200px; height: 32px;
+    border: 1px solid var(--line); border-radius: var(--r-md);
+    background: var(--paper);
+    padding: 0 12px;
+    font: 13px var(--font-sans); color: var(--ink);
+    letter-spacing: -0.005em;
+    outline: none;
+  }
+  .topbar-search::placeholder { color: var(--ink-4); }
+  .topbar-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--ink); color: var(--paper);
+    font-size: 11px; font-weight: 600; letter-spacing: 0;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  /* ── Layout ─────────────────────────────────── */
+  .page { max-width: 1240px; margin: 0 auto; padding: 0 32px 80px; }
+
+  /* ── Page Header ─────────────────────────────── */
+  .page-header { padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+  .page-header-meta {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+  }
+  .page-title {
+    font-size: 28px; font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.2;
+    margin: 8px 0 6px;
+  }
+  .page-subtitle { font-size: 14px; color: var(--ink-3); }
+  .header-actions { display: flex; gap: 8px; padding-top: 8px; }
+  .btn {
+    height: 34px; padding: 0 16px;
+    font: 500 13px var(--font-sans); letter-spacing: -0.005em;
+    border-radius: var(--r-md); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none; border: none;
+    transition: opacity 0.1s;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-secondary:hover { background: var(--vellum); opacity: 1; }
+
+  /* ── Stats Strip ─────────────────────────────── */
+  .stats-strip {
+    display: flex; gap: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--paper);
+    margin: 32px 0 0;
+    overflow: hidden;
+  }
+  .stat-cell {
+    flex: 1; padding: 20px 24px;
+    border-right: 1px solid var(--line);
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-value {
+    font: 500 28px/1 var(--font-mono);
+    letter-spacing: -0.02em; color: var(--ink);
+    margin: 8px 0 4px;
+  }
+  .stat-delta { font-size: 13px; color: var(--ink-3); }
+  .delta-pos { color: var(--positive); }
+  .delta-neg { color: var(--negative); }
+
+  /* ── Two-col body ─────────────────────────────── */
+  .body-cols {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 40px;
+    margin-top: 40px;
+    align-items: start;
+  }
+
+  /* ── Section label ─────────────────────────────── */
+  .section-label {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .section-label .eyebrow { color: var(--ink-3); }
+  .section-label a {
+    font-size: 12px; color: var(--accent);
+    text-decoration: none; letter-spacing: -0.005em;
+  }
+  .section-label a:hover { text-decoration: underline; }
+
+  /* ── Collaborators list ──────────────────────── */
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .collab-row {
+    display: flex; align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line-soft);
+    transition: background 0.1s;
+    cursor: pointer;
+  }
+  .collab-row:last-child { border-bottom: none; }
+  .collab-row:hover { background: var(--vellum); }
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0; margin-right: 14px;
+  }
+  .dot-online  { background: var(--positive); }
+  .dot-away    { background: var(--warning); }
+  .dot-offline { background: var(--ink-4); }
+  .avatar-sm {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--paper);
+    flex-shrink: 0; margin-right: 12px;
+    letter-spacing: 0;
+  }
+  .collab-info { flex: 1; min-width: 0; }
+  .collab-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .collab-role { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+  .collab-meta {
+    text-align: right; flex-shrink: 0;
+    margin-left: 16px;
+  }
+  .collab-count {
+    font: 500 14px var(--font-mono);
+    letter-spacing: -0.01em; color: var(--ink);
+  }
+  .collab-unit { font-size: 11px; color: var(--ink-4); margin-top: 1px; }
+
+  /* ── Co-edits timeline ───────────────────────── */
+  .timeline { margin-top: 40px; }
+  .timeline-row {
+    display: flex; align-items: flex-start;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line-soft);
+    transition: background 0.1s;
+    gap: 12px;
+  }
+  .timeline-row:last-child { border-bottom: none; }
+  .timeline-row:hover { background: var(--vellum); }
+  .tl-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600; color: var(--paper);
+    flex-shrink: 0; margin-top: 1px;
+    letter-spacing: 0;
+  }
+  .tl-content { flex: 1; min-width: 0; }
+  .tl-text { font-size: 13px; color: var(--ink); line-height: 1.4; }
+  .tl-text strong { font-weight: 500; }
+  .tl-text .doc-link { color: var(--accent); text-decoration: none; }
+  .tl-text .doc-link:hover { text-decoration: underline; }
+  .tl-time {
+    font: 400 11px var(--font-mono);
+    color: var(--ink-4);
+    white-space: nowrap;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .tl-badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 500;
+    padding: 1px 7px; border-radius: var(--r-sm);
+    letter-spacing: 0;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .badge-edit { background: var(--accent-soft); color: var(--accent); }
+  .badge-comment { background: var(--positive-bg); color: var(--positive); }
+  .badge-link { background: var(--warning-bg); color: var(--warning); }
+
+  /* ── Workspaces table ────────────────────────── */
+  .ws-table { width: 100%; border-collapse: collapse; }
+  .ws-table thead tr { border-bottom: 1px solid var(--line); }
+  .ws-table th {
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-3);
+    padding: 10px 20px;
+    text-align: left;
+  }
+  .ws-table th:last-child { text-align: right; }
+  .ws-table tbody tr {
+    border-bottom: 1px solid var(--line-soft);
+    transition: background 0.1s; cursor: pointer;
+  }
+  .ws-table tbody tr:last-child { border-bottom: none; }
+  .ws-table tbody tr:hover { background: var(--vellum); }
+  .ws-table td { padding: 14px 20px; vertical-align: middle; }
+  .ws-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .ws-desc { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+  .avatar-stack { display: flex; }
+  .avatar-stack .avatar-xs {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--paper);
+    font-size: 9px; font-weight: 600; color: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    margin-left: -6px;
+    letter-spacing: 0;
+  }
+  .avatar-stack .avatar-xs:first-child { margin-left: 0; }
+  .ws-count {
+    font: 500 13px var(--font-mono);
+    color: var(--ink); text-align: right;
+  }
+  .ws-updated { font-size: 12px; color: var(--ink-3); text-align: right; }
+  .progress-wrap { width: 80px; }
+  .progress-bar-bg {
+    height: 2px; background: var(--line);
+    border-radius: 1px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 1px;
+    background: var(--ink);
+  }
+  .progress-pct {
+    font: 400 11px var(--font-mono);
+    color: var(--ink-3); margin-top: 4px;
+    text-align: right;
+  }
+
+  /* ── Sidebar ─────────────────────────────────── */
+  .sidebar-section { margin-bottom: 32px; }
+  .sidebar-stat-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .sidebar-stat-row:last-child { border-bottom: none; }
+  .ss-label { font-size: 13px; color: var(--ink-3); }
+  .ss-value { font: 500 14px var(--font-mono); color: var(--ink); letter-spacing: -0.01em; }
+  .ss-delta { font-size: 12px; color: var(--positive); margin-left: 6px; }
+
+  /* ── Suggested connections ───────────────────── */
+  .suggestion-row {
+    display: flex; align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line-soft);
+    gap: 10px;
+  }
+  .suggestion-row:last-child { border-bottom: none; }
+  .sg-info { flex: 1; min-width: 0; }
+  .sg-name { font-size: 13px; font-weight: 500; }
+  .sg-reason { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+  .btn-connect {
+    font-size: 12px; font-weight: 500; padding: 4px 10px;
+    border: 1px solid var(--line); border-radius: var(--r-md);
+    background: transparent; color: var(--ink);
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.1s;
+  }
+  .btn-connect:hover { background: var(--vellum); }
+
+  /* ── Entry animation ─────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-1 { animation: fadeUp 180ms ease-out both; }
+  .fade-2 { animation: fadeUp 180ms 60ms ease-out both; }
+  .fade-3 { animation: fadeUp 180ms 120ms ease-out both; }
+  .fade-4 { animation: fadeUp 180ms 180ms ease-out both; }
+</style>
+</head>
+<body>
+
+<!-- ── Top Bar ──────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-dot"></div>
+    Company Brain <span>/ Collaborates</span>
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Knowledge</a>
+    <a href="#" class="active">Collaborates</a>
+    <a href="#">Insights</a>
+  </nav>
+  <div class="topbar-right">
+    <input class="topbar-search" type="text" placeholder="Search people, docs…">
+    <div class="topbar-avatar">MX</div>
+  </div>
+</header>
+
+<!-- ── Page ─────────────────────────────────────── -->
+<main class="page">
+
+  <!-- Page Header -->
+  <div class="page-header fade-1">
+    <div class="page-header-meta">
+      <div>
+        <p class="eyebrow">Team · 12 members</p>
+        <h1 class="page-title">Collaborates</h1>
+        <p class="page-subtitle">Knowledge activity across all shared workspaces — updated 2 min ago.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary">Export</button>
+        <button class="btn btn-primary">＋ Invite member</button>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <p class="eyebrow">Co-edits this week</p>
+        <p class="stat-value mono">284</p>
+        <p class="stat-delta">↗ <span class="delta-pos">+38</span> vs last week</p>
+      </div>
+      <div class="stat-cell">
+        <p class="eyebrow">Active threads</p>
+        <p class="stat-value mono">47</p>
+        <p class="stat-delta">↗ <span class="delta-pos">+12</span> vs last week</p>
+      </div>
+      <div class="stat-cell">
+        <p class="eyebrow">Knowledge links created</p>
+        <p class="stat-value mono">136</p>
+        <p class="stat-delta">↗ <span class="delta-pos">+29</span> vs last week</p>
+      </div>
+      <div class="stat-cell">
+        <p class="eyebrow">Active collaborators</p>
+        <p class="stat-value mono">9</p>
+        <p class="stat-delta">of 12 members online today</p>
+      </div>
+    </div>
+  </div><!-- /page-header -->
+
+  <!-- Body columns -->
+  <div class="body-cols">
+
+    <!-- ── Left column ───────────────────────────── -->
+    <div class="left-col">
+
+      <!-- Active Collaborators -->
+      <div class="fade-2">
+        <div class="section-label">
+          <span class="eyebrow">Active collaborators</span>
+          <a href="#">View all →</a>
+        </div>
+        <div class="panel">
+
+          <div class="collab-row">
+            <span class="status-dot dot-online"></span>
+            <div class="avatar-sm" style="background:#3B5BDB;">AN</div>
+            <div class="collab-info">
+              <div class="collab-name">An Wei</div>
+              <div class="collab-role">Creative Director · IP-Mnemosyne</div>
+            </div>
+            <div class="collab-meta">
+              <div class="collab-count">64</div>
+              <div class="collab-unit">edits this week</div>
+            </div>
+          </div>
+
+          <div class="collab-row">
+            <span class="status-dot dot-online"></span>
+            <div class="avatar-sm" style="background:#2D6E3E;">MX</div>
+            <div class="collab-info">
+              <div class="collab-name">Marx</div>
+              <div class="collab-role">Producer · Strategy</div>
+            </div>
+            <div class="collab-meta">
+              <div class="collab-count">51</div>
+              <div class="collab-unit">edits this week</div>
+            </div>
+          </div>
+
+          <div class="collab-row">
+            <span class="status-dot dot-online"></span>
+            <div class="avatar-sm" style="background:#7048E8;">ZL</div>
+            <div class="collab-info">
+              <div class="collab-name">Ziling</div>
+              <div class="collab-role">IP Writer · Lore &amp; Canon</div>
+            </div>
+            <div class="collab-meta">
+              <div class="collab-count">47</div>
+              <div class="collab-unit">edits this week</div>
+            </div>
+          </div>
+
+          <div class="collab-row">
+            <span class="status-dot dot-away"></span>
+            <div class="avatar-sm" style="background:#B45309;">KR</div>
+            <div class="collab-info">
+              <div class="collab-name">Kira</div>
+              <div class="collab-role">Research · Resources</div>
+            </div>
+            <div class="collab-meta">
+              <div class="collab-count">38</div>
+              <div class="collab-unit">edits this week</div>
+            </div>
+          </div>
+
+          <div class="collab-row">
+            <span class="status-dot dot-away"></span>
+            <div class="avatar-sm" style="background:#C92A2A;">SY</div>
+            <div class="collab-info">
+              <div class="collab-name">Shiyun</div>
+              <div class="collab-role">Design · Visual Identity</div>
+            </div>
+            <div class="collab-meta">
+              <div class="collab-count">27</div>
+              <div class="collab-unit">edits this week</div>
+            </div>
+          </div>
+
+          <div class="collab-row">
+            <span class="status-dot dot-offline"></span>
+            <div class="avatar-sm" style="background:#495057;">HL</div>
+            <div class="collab-info">
+              <div class="collab-name">Haoling</div>
+              <div class="collab-role">Operations · Admin</div>
+            </div>
+            <div class="collab-meta">
+              <div class="collab-count">19</div>
+              <div class="collab-unit">edits this week</div>
+            </div>
+          </div>
+
+        </div><!-- /panel -->
+      </div>
+
+      <!-- Shared Workspaces -->
+      <div class="timeline fade-3" style="margin-top:40px;">
+        <div class="section-label">
+          <span class="eyebrow">Shared workspaces</span>
+          <a href="#">Manage →</a>
+        </div>
+        <div class="panel">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Workspace</th>
+                <th>Members</th>
+                <th>Docs</th>
+                <th style="text-align:right;">Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="ws-name">Mnemosyne · World Bible</div>
+                  <div class="ws-desc">IP core docs, lore, character sheets</div>
+                </td>
+                <td>
+                  <div class="avatar-stack">
+                    <div class="avatar-xs" style="background:#3B5BDB;">A</div>
+                    <div class="avatar-xs" style="background:#7048E8;">Z</div>
+                    <div class="avatar-xs" style="background:#2D6E3E;">M</div>
+                    <div class="avatar-xs" style="background:#495057;">+4</div>
+                  </div>
+                </td>
+                <td><span class="ws-count">213</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:78%"></div></div>
+                    <div class="progress-pct">78%</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="ws-name">Strategy · 2026 Roadmap</div>
+                  <div class="ws-desc">OKRs, milestones, team decisions</div>
+                </td>
+                <td>
+                  <div class="avatar-stack">
+                    <div class="avatar-xs" style="background:#2D6E3E;">M</div>
+                    <div class="avatar-xs" style="background:#B45309;">K</div>
+                    <div class="avatar-xs" style="background:#C92A2A;">S</div>
+                  </div>
+                </td>
+                <td><span class="ws-count">87</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:54%"></div></div>
+                    <div class="progress-pct">54%</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="ws-name">Visual · Style Guide</div>
+                  <div class="ws-desc">Brand tokens, color, typography</div>
+                </td>
+                <td>
+                  <div class="avatar-stack">
+                    <div class="avatar-xs" style="background:#C92A2A;">S</div>
+                    <div class="avatar-xs" style="background:#3B5BDB;">A</div>
+                  </div>
+                </td>
+                <td><span class="ws-count">44</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:91%"></div></div>
+                    <div class="progress-pct">91%</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="ws-name">Lessons · Team Knowledge</div>
+                  <div class="ws-desc">Retrospectives, lessons, methodology</div>
+                </td>
+                <td>
+                  <div class="avatar-stack">
+                    <div class="avatar-xs" style="background:#3B5BDB;">A</div>
+                    <div class="avatar-xs" style="background:#2D6E3E;">M</div>
+                    <div class="avatar-xs" style="background:#7048E8;">Z</div>
+                    <div class="avatar-xs" style="background:#B45309;">K</div>
+                  </div>
+                </td>
+                <td><span class="ws-count">156</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:63%"></div></div>
+                    <div class="progress-pct">63%</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Co-edits -->
+      <div class="timeline fade-4" style="margin-top:40px;">
+        <div class="section-label">
+          <span class="eyebrow">Recent co-edits</span>
+          <a href="#">All activity →</a>
+        </div>
+        <div class="panel">
+
+          <div class="timeline-row">
+            <div class="tl-avatar" style="background:#3B5BDB;">AN</div>
+            <div class="tl-content">
+              <div class="tl-text">
+                <strong>An Wei</strong> edited
+                <a class="doc-link" href="#">Mnemosyne · Character Arc — S2E03</a>
+                <span class="tl-badge badge-edit">edit</span>
+              </div>
+            </div>
+            <div class="tl-time">09:41</div>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-avatar" style="background:#7048E8;">ZL</div>
+            <div class="tl-content">
+              <div class="tl-text">
+                <strong>Ziling</strong> commented on
+                <a class="doc-link" href="#">超canon · World-building Glossary</a>
+                <span class="tl-badge badge-comment">comment</span>
+              </div>
+            </div>
+            <div class="tl-time">09:18</div>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-avatar" style="background:#2D6E3E;">MX</div>
+            <div class="tl-content">
+              <div class="tl-text">
+                <strong>Marx</strong> linked
+                <a class="doc-link" href="#">Strategy · Q3 OKR Review</a>
+                → <a class="doc-link" href="#">Lessons · Milestone Retrospective</a>
+                <span class="tl-badge badge-link">link</span>
+              </div>
+            </div>
+            <div class="tl-time">08:55</div>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-avatar" style="background:#B45309;">KR</div>
+            <div class="tl-content">
+              <div class="tl-text">
+                <strong>Kira</strong> edited
+                <a class="doc-link" href="#">Resources · Competitive Research 2026</a>
+                <span class="tl-badge badge-edit">edit</span>
+              </div>
+            </div>
+            <div class="tl-time">08:30</div>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-avatar" style="background:#3B5BDB;">AN</div>
+            <div class="tl-content">
+              <div class="tl-text">
+                <strong>An Wei</strong> and <strong>Ziling</strong> co-edited
+                <a class="doc-link" href="#">Mnemosyne · Opening Sequence Draft</a>
+                <span class="tl-badge badge-edit">edit</span>
+              </div>
+            </div>
+            <div class="tl-time">昨天</div>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-avatar" style="background:#C92A2A;">SY</div>
+            <div class="tl-content">
+              <div class="tl-text">
+                <strong>Shiyun</strong> linked
+                <a class="doc-link" href="#">Visual · Color Token Changelog</a>
+                → <a class="doc-link" href="#">Mnemosyne · Visual Identity</a>
+                <span class="tl-badge badge-link">link</span>
+              </div>
+            </div>
+            <div class="tl-time">昨天</div>
+          </div>
+
+        </div><!-- /panel -->
+      </div>
+
+    </div><!-- /left-col -->
+
+    <!-- ── Sidebar ────────────────────────────────── -->
+    <aside class="sidebar fade-3">
+
+      <!-- This Week -->
+      <div class="sidebar-section">
+        <div class="section-label" style="margin-bottom:12px;">
+          <span class="eyebrow">This week</span>
+        </div>
+        <div class="panel">
+          <div class="sidebar-stat-row">
+            <span class="ss-label">Co-edits</span>
+            <span><span class="ss-value">284</span><span class="ss-delta">+38</span></span>
+          </div>
+          <div class="sidebar-stat-row">
+            <span class="ss-label">Active threads</span>
+            <span><span class="ss-value">47</span><span class="ss-delta">+12</span></span>
+          </div>
+          <div class="sidebar-stat-row">
+            <span class="ss-label">Knowledge links</span>
+            <span><span class="ss-value">136</span><span class="ss-delta">+29</span></span>
+          </div>
+          <div class="sidebar-stat-row">
+            <span class="ss-label">Docs touched</span>
+            <span><span class="ss-value">92</span></span>
+          </div>
+          <div class="sidebar-stat-row">
+            <span class="ss-label">New pages</span>
+            <span><span class="ss-value">18</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top contributor -->
+      <div class="sidebar-section">
+        <div class="section-label" style="margin-bottom:12px;">
+          <span class="eyebrow">Top contributor</span>
+        </div>
+        <div class="panel">
+          <div style="padding:20px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+              <div class="avatar-sm" style="background:#3B5BDB;width:40px;height:40px;font-size:14px;">AN</div>
+              <div>
+                <div style="font-size:14px;font-weight:500;">An Wei</div>
+                <div style="font-size:12px;color:var(--ink-3);">Creative Director</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:20px;">
+              <div>
+                <div style="font:500 20px/1 var(--font-mono);letter-spacing:-0.02em;">64</div>
+                <div style="font-size:11px;color:var(--ink-3);margin-top:3px;">edits</div>
+              </div>
+              <div>
+                <div style="font:500 20px/1 var(--font-mono);letter-spacing:-0.02em;">23</div>
+                <div style="font-size:11px;color:var(--ink-3);margin-top:3px;">links</div>
+              </div>
+              <div>
+                <div style="font:500 20px/1 var(--font-mono);letter-spacing:-0.02em;">11</div>
+                <div style="font-size:11px;color:var(--ink-3);margin-top:3px;">threads</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested connections -->
+      <div class="sidebar-section">
+        <div class="section-label" style="margin-bottom:12px;">
+          <span class="eyebrow">Suggested connections</span>
+        </div>
+        <div class="panel">
+
+          <div class="suggestion-row">
+            <div class="avatar-sm" style="background:#7048E8;width:28px;height:28px;font-size:10px;">ZL</div>
+            <div class="sg-info">
+              <div class="sg-name">Ziling</div>
+              <div class="sg-reason">Edits same canon docs as you</div>
+            </div>
+            <button class="btn-connect">Connect</button>
+          </div>
+
+          <div class="suggestion-row">
+            <div class="avatar-sm" style="background:#B45309;width:28px;height:28px;font-size:10px;">KR</div>
+            <div class="sg-info">
+              <div class="sg-name">Kira</div>
+              <div class="sg-reason">Linked 3 docs you authored</div>
+            </div>
+            <button class="btn-connect">Connect</button>
+          </div>
+
+          <div class="suggestion-row">
+            <div class="avatar-sm" style="background:#495057;width:28px;height:28px;font-size:10px;">HL</div>
+            <div class="sg-info">
+              <div class="sg-name">Haoling</div>
+              <div class="sg-reason">Active in Strategy workspace</div>
+            </div>
+            <button class="btn-connect">Connect</button>
+          </div>
+
+        </div>
+      </div>
+
+    </aside><!-- /sidebar -->
+
+  </div><!-- /body-cols -->
+
+</main>
+
+</body>
+</html>

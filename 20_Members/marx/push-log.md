@@ -379,3 +379,50 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-27 11:45:35 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `4a41fc0` Merge branch 'main' of https://github.com/swgn100k/company-brain — marx
+- `942fd24` vault backup: 2026-05-27 11:09:42 — marx
+
+**Changes:**
+
+```
+ .../conv-1779810497716-oyjyhpyyy.meta.json         |  12 +-
+ .../conv-1779848324332-hv4drd4sf.meta.json         |  13 +-
+ .../素材/logo-assets/mnm-a2-galaxy-hook-20260527.png | Bin 0 -> 767309 bytes
+ .../素材/logo-assets/mnm-a3-broken-spear-20260527.png | Bin 0 -> 733212 bytes
+ .../素材/logo-assets/mnm-b1-chu-phoenix-20260527.png | Bin 0 -> 667315 bytes
+ .../素材/logo-assets/mnm-b2-iron-fist-20260527.png | Bin 0 -> 573424 bytes
+ .../素材/logo-assets/mnm-b3-entropy-serpent-20260527.png | Bin 0 -> 709727 bytes
+ .../素材/logo-assets/mnm-c2-exodus-arrow-20260527.png | Bin 0 -> 556500 bytes
+ .../素材/logo-assets/mnm-c3-gap-ring-20260527.png  | Bin 0 -> 639351 bytes
+ .../素材/logo-assets/mnm-d1-broken-wing-20260527.png | Bin 0 -> 790898 bytes
+ .../logo-assets/mnm-d2-broken-sword-standing-20260527.png | Bin 0 -> 722278 bytes
+ .../素材/logo-assets/mnm-e2-mech-spine-20260527.png | Bin 0 -> 780843 bytes
+ .../素材/logo-assets/mnm-e3-badge-gold-20260527.png | Bin 0 -> 1019590 bytes
+ .../logo-assets/mnm-e3-dragon-silhouette-20260527.png | Bin 0 -> 786635 bytes
+ .../素材/logo-assets/mnm-e3-final-dark-20260527.png | Bin 0 -> 803477 bytes
+ .../素材/logo-assets/mnm-e3-final-light-20260527.png | Bin 0 -> 774928 bytes
+ .../素材/logo-assets/mnm-f1-double-gap-ring-20260527.png | Bin 0 -> 636741 bytes
+ .../素材/logo-assets/mnm-f3-five-notch-ring-20260527.png | Bin 0 -> 793991 bytes
+ .../素材/logo-assets/mnm-g4-badge-crimson-20260527.png | Bin 0 -> 742409 bytes
+ .../logo-assets/mnm-g4-broken-wing-phoenix-20260527.png | Bin 0 -> 674314 bytes
+ .../素材/logo-assets/mnm-g4-final-dark-20260527.png | Bin 0 -> 386594 bytes
+ .../素材/logo-assets/mnm-g4-final-light-20260527.png | Bin 0 -> 669146 bytes
+ .../素材/logo-assets/mnm-g8-badge-blue-20260527.png | Bin 0 -> 1563576 bytes
+ .../素材/logo-assets/mnm-g8-final-dark-20260527.png | Bin 0 -> 804759 bytes
+ .../素材/logo-assets/mnm-g8-final-light-20260527.png | Bin 0 -> 665271 bytes
+ .../素材/logo-assets/mnm-g8-top-notch-ring-20260527.png | Bin 0 -> 707986 bytes
+ .../素材/银河遗纪-Logo-视觉资产库.md               | 236 +++++++++
+ 20_Members/marx/beishui-gallery.html               | 567 +++++++++++++++++++++
+ 20_Members/marx/push-log.md                        | 166 ++++++
+ 29 files changed, 982 insertions(+), 12 deletions(-)
+```
+
+---
