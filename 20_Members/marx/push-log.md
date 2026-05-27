@@ -632,3 +632,30 @@ aliases: [Push 日志, git push log]
 - `3f69eb9` vault backup: 2026-05-27 07:29:50 — marx
 
 ---
+
+## 2026-05-27 18:00:59 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `99ce24f` vault backup: 2026-05-27 17:37:55 — marx
+
+**Changes:**
+
+```
+ .../conv-1779871998495-aqk4mqziu.meta.json         |  12 +-
+ .../conv-1779872513274-q660uw60s.meta.json         |  12 +-
+ .../conv-1779872863543-duvvkxajw.meta.json         |  23 ++++
+ 20_Members/ff4551987/Drafts/README.md              |  15 +++
+ 20_Members/ff4551987/Lessons/README.md             |   9 ++
+ 20_Members/ff4551987/Memory/README.md              |   9 ++
+ 20_Members/ff4551987/README.md                     |  34 +++++
+ .../Drafts/vault-sync-skill/README-移动指引.md     |  65 +++++++++
+ 20_Members/marx/Drafts/vault-sync-skill/SKILL.md   | 149 +++++++++++++++++++++
+ 20_Members/marx/push-log.md                        |  30 +++++
+ 10 files changed, 346 insertions(+), 12 deletions(-)
+```
+
+---
