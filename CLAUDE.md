@@ -128,7 +128,7 @@ PY
 
    输出路径打印在 stdout（mac 通常是 `/tmp/vm_ref.jpg`，Windows 通常是 `%TEMP%\vm_ref.jpg`）；下游 base64 编码读这个路径即可。一张 1024² PNG（~1.8MB）压成最长边 640 的 JPEG 约 100KB。
    > 旧 mac-only 写法 `sips -s format jpeg -s formatOptions 60 -Z 640 <源图> --out /tmp/vm_ref.jpg` 已按 §5 第 7 条作废。
-2. 视频同样返回 **COS 公读 URL**（`.mp4`）。用 `<video controls src="URL" width="640"></video>` 嵌入 + 追加进 `视频URL.md`；图生视频可用**源图当封面**：`<video controls poster="源图URL" src="视频URL">`。
+2. 视频同样返回 **COS 公读 URL**（`.mp4`）。用 `<video controls src="URL" width="640"></video>` 嵌入 + 追加进 `视频URL.md`；图生视频可用**源图当封面**：`<video controls poster="源图URL" src="视频URL">`。**`poster=` 的唯一合法来源是「本次 `image_to_video` 调用入参的那张源图 URL」**（即本会话上一步真正喂给视频生成的图）。跨会话引用旧视频、或拿不到当时的入参源图时，**一律不加 `poster=`**，让浏览器用 mp4 第一帧当封面——宁可没封面，也不要错封面。`text_to_video` 没有入参源图，**永远不加 `poster=`**。
 
 ```bash
 # 前置：URL / AUTH / SID 握手同上
