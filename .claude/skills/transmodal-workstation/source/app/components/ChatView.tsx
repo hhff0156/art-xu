@@ -611,9 +611,10 @@ function AssistantBubble({ message, pending }: { message: Message; pending: bool
   return (
     <div className="flex justify-start">
       <div className="w-full max-w-[100%] text-sm">
-        {/* Header — sparkle icon + name (matches Claudian) */}
+        {/* Header — sparkle icon + name (matches Claudian). Sparkle pulses
+            only on the actively-thinking message: pending + no doneAt. */}
         <div className="flex items-center gap-1.5 mb-1.5 text-xs">
-          <SparkleIcon />
+          <SparkleIcon active={pending && !message.doneAt} />
           <span className="font-semibold" style={{ color: "var(--ink)" }}>
             工作台
           </span>
@@ -653,7 +654,10 @@ function AssistantBubble({ message, pending }: { message: Message; pending: bool
   );
 }
 
-function SparkleIcon() {
+function SparkleIcon({ active = false }: { active?: boolean }) {
+  // `active` pulses the sparkle (opacity 1 → 0.4 → 1 in a continuous loop) so
+  // the user sees the model is still thinking. Tailwind `animate-pulse` is
+  // identical in tempo to "思考中…" below it, intentionally so they blink in sync.
   return (
     <svg
       width="14"
@@ -661,6 +665,7 @@ function SparkleIcon() {
       viewBox="0 0 24 24"
       fill="currentColor"
       style={{ color: "var(--accent)" }}
+      className={active ? "animate-pulse" : ""}
       aria-hidden
     >
       <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" />
