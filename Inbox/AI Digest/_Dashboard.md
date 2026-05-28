@@ -1,7 +1,7 @@
 ---
 type: ai-digest-dashboard
 auto_updated: true
-last_updated: 2026-05-28T07:04:46
+last_updated: 2026-05-29T07:03:51
 tags: [ai-digest, dashboard, do-not-edit-manually]
 ---
 
@@ -16,9 +16,9 @@ tags: [ai-digest, dashboard, do-not-edit-manually]
 | 项目 | 值 |
 |---|---|
 | 触发时间 | **每天 07:00 Asia/Shanghai**(由 launchd plist 控制) |
-| Digest 落点 | `Inbox/AI Digest/`(`config.json` subfolder) |
-| 拆分笔记落点 | `Inbox/AI Digest Items/<YYYY-MM-DD>/` |
-| 归档目的地(自动 · >7 天且无反链) | `3-资源 Resources/AI Digest/` + `3-资源 Resources/AI Digest Items/` |
+| Digest 落点 | `3-资源 Resources/AI Digest/`(`config.json` subfolder) |
+| 拆分笔记落点 | `3-资源 Resources/AI Digest Items/<YYYY-MM-DD>/` |
+| 归档目的地(自动 · ≥7 天且无反链) | `4-归档 Archives/AI Digest/` + `4-归档 Archives/AI Digest Items/` |
 | 配置文件 | `~/.follow-builders/config.json` |
 | Launchd plist | `~/Library/LaunchAgents/com.user.follow-builders.plist` |
 | 运行脚本 | `~/.follow-builders/run-digest.sh` |
@@ -31,36 +31,38 @@ tags: [ai-digest, dashboard, do-not-edit-manually]
 
 | 日期 | 状态 | 时间 | 文件大小 | items 数 | 位置 |
 |---|---|---|---|---|---|
-| 2026-05-28 | ❓ in-progress? | 07:00:04 | 27.0 KB | 12 | Inbox |
-| 2026-05-27 | ❓ in-progress? | 08:41:19 | 12.4 KB | 7 | Inbox |
+| 2026-05-29 | ❌ (1) | 07:00:05 | 3.2 KB | 0 | Resources |
+| 2026-05-28 | ✅ | 07:00:04 | 27.0 KB | 12 | Resources |
+| 2026-05-27 | ❓ in-progress? | 08:41:19 | 12.4 KB | 7 | Resources |
 | 2026-05-26 | ✅ | 07:00:01 | 15.3 KB | 9 | Resources |
 | 2026-05-25 | ✅ | 07:00:02 | 15.8 KB | 8 | Resources |
 | 2026-05-24 | ✅ | 07:00:04 | 18.2 KB | 7 | Resources |
 | 2026-05-23 | ✅ | 07:00:04 | 25.8 KB | 11 | Resources |
-| 2026-05-22 | ✅ | 07:00:02 | 23.5 KB | 11 | Resources |
 
 > items 数 = 主 digest 里 `### H3` 标题数(每个 builder 推文 / 每篇 blog / 每集 podcast 算一个)
 
 ## ⚠️ 当前异常
 
-_(无)_
+- ❌ Digest 生成失败:`2026-05-29 ❌ Digest Failed.md`
 
-## 🗄️ 上次自动归档(2026-05-28)
+## 🗄️ 上次自动归档(2026-05-29)
 
-_(今天没有需要归档的文件 · 自动归档规则:>7 天 且 无反链)_
+| 文件 | 动作 | 备注 |
+|---|---|---|
+| `2026-05-22 AI Builders Digest.md` | ⏸️ skipped | 有 18 个反链: AI builder 谈未来工作形态-对话框还是 agent 编队.md, MCP-server设计与公司大脑工作流.md, 概念_Forward_Deployed_Engineer.md... |
 
 ## 📦 待归档候选(实时 · Dataview)
 
 > [!tip] 自动归档规则
-> 每天 `run-digest.sh` 跑完后,Inbox 里 **>7 天 且 无反链** 的 digest 自动 move 到 Resources。本表展示 Inbox 当前剩余的 digest 与它们距离自动归档还有多久。
-> 想立刻提前归档:在 Obsidian 里用 **Move file**(`Cmd+P` → "Move current file") 把它拖到 `3-资源 Resources/AI Digest/`。
+> 每天 `run-digest.sh` 跑完后，**第 8 天到了（age≥7）且无反链** 的 digest 自动从 Resources move 到 Archives，列表始终保持最近 7 天。
+> 想立刻提前归档：在 Obsidian 里用 **Move file**(`Cmd+P` → "Move current file") 把它拖到 `4-归档 Archives/AI Digest/`。
 
 ```dataview
 TABLE WITHOUT ID
   file.link AS "文件",
   (date(today) - date(file.frontmatter.date)).days AS "年龄(天)",
-  choice((date(today) - date(file.frontmatter.date)).days > 7, "🟡 待自动归档(待下次脚本跑)", "⏳ 还需 " + (7 - (date(today) - date(file.frontmatter.date)).days) + " 天") AS "状态"
-FROM "Inbox/AI Digest"
+  choice((date(today) - date(file.frontmatter.date)).days >= 7, "🟡 将在今日脚本归档", "⏳ 还需 " + (7 - (date(today) - date(file.frontmatter.date)).days) + " 天") AS "状态"
+FROM "3-资源 Resources/AI Digest"
 WHERE file.frontmatter.type = "ai-digest"
 SORT file.frontmatter.date ASC
 ```
