@@ -1674,3 +1674,32 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 18:49:57 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `460ef5d` vault backup: 2026-05-28 18:27:58 — marx
+- `1ab9dc3` vault backup: 2026-05-28 16:27:55 — marx
+
+**Changes:**
+
+```
+ .../conv-1779949642228-6hpxsao3p.meta.json         |  15 +-
+ .../conv-1779953964591-m3g9zvu2e.meta.json         |  23 +
+ .../conv-1779962570778-dv6lucgee.meta.json         |  23 +
+ .../CLAUDE-压缩-20260528/00-压缩说明与落地步骤.md  |  81 +++
+ .../Drafts/CLAUDE-压缩-20260528/CLAUDE.压缩草稿.md | 239 ++++++++
+ .../CLAUDE-压缩-20260528/平台层-MCP操作SOP.md      | 113 ++++
+ 20_Members/marx/push-log.md                        | 103 ++++
+ .../AI Digest wiki/概念/概念_AI_Infra垂直化.md     | 162 ++++++
+ .../AI Digest wiki/概念/概念_IP护城河.md           |  89 +++
+ ...026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河.md | 120 ++++
+ ...�论纪要-AI Infra 垂直化与 IP 护城河.reveal.js.html | 624 +++++++++++++++++++++
+ 11 files changed, 1585 insertions(+), 7 deletions(-)
+```
+
+---

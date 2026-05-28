@@ -4,8 +4,8 @@
   "title": "接力优化Claude会话冷启动与token压缩",
   "titleGenerationStatus": "success",
   "createdAt": 1779962570778,
-  "updatedAt": 1779963992295,
-  "lastResponseAt": 1779963992295,
+  "updatedAt": 1779964530146,
+  "lastResponseAt": 1779964530146,
   "sessionId": "3456ea25-5a24-4a1e-9d97-a391de104bfd",
   "providerState": {
     "providerSessionId": "3456ea25-5a24-4a1e-9d97-a391de104bfd"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 658,
-    "cacheReadInputTokens": 182268,
+    "cacheCreationInputTokens": 1655,
+    "cacheReadInputTokens": 219241,
     "contextWindow": 1000000,
-    "contextTokens": 182928,
-    "percentage": 18,
+    "contextTokens": 220898,
+    "percentage": 22,
     "contextWindowIsAuthoritative": true
   }
 }
