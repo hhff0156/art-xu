@@ -194,7 +194,7 @@ Seedance / Veo 都**不支持显式 negative prompt**,但可以在 prompt 里反
 
 ## 10. 相关
 
-- [[03-skill-B-video-storyboard-helper]] — 故事板分镜 / 批量任务管理
-- [[04-skill-C-video-studio-web]] — 网页版图形化操作
+- [[video-storyboard-helper]] — 故事板分镜 / 批量任务管理
+- [[video-studio-web]] — 网页版图形化操作
 - vault [[CLAUDE.md]] §"图片/视频生成工作流" — 顶层硬性规则
 - 上游 skill [[claudian-media-mcp-setup]] — vault-media MCP 部署

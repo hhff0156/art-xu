@@ -15,6 +15,10 @@
 > 2026-05-27 新增 `lyric-writing`:**自研 MIT**,中英双语,姐妹 skill 跟 `music-composition` 互补。补齐中文歌词的「字调对位 / 倒字诊断 / 中华新韵 18 部」与全语种的「vocal direction(换气/力度/belt/melisma)」 — 后两者在 music-composition 里都是空白。详见 [[lyric-vocal-upgrade-proposal]]。
 >
 > 2026-05-28 新增 `concept-designer`:**自研 MIT**,战锤 40K 级 grimdark/gothic sci-fi 概念设计师。强制 6 段管线(philosophy→reference→silhouette→thumbnail→blockout→detail→polish)+ 商标安全词自动翻译(GPT-image-2 拒 Warhammer/Space Marine,自动 paraphrase)+ Mnemosyne IP 自动识别(楚汉×哥特)+ 本机网页工作台(`scripts/server.py` 跑 `localhost:7878`)+ 复现登记。配 15 个 aesthetic pack(8 grimdark + 5 Mnemosyne 纪元 + 2 remix)。端到端实测通过。详见 [[concept-designer-入选提案]]。
+>
+> 2026-05-28 新增 **视频三件套**(`video-prompt-craft` / `video-storyboard-helper` / `video-studio-web`):**自研 MIT**。A=单镜 prompt 工程手册(Seedance/Veo 决策树 + 镜头语言词库),B=故事板分镜 + 角色卡 + 批量 + 反写笔记,C=本机网页版视频工作台(Next.js,5 tab:文生/图生/Veo/生图/✂️合成拼接,~4K LOC)。三者共享 `characters.json` + `gallery.jsonl` 数据模型。C 含 `setup.py`(跨平台)+ `setup.sh`(bash)+ Composer 拼接(系统 ffmpeg)。调研借鉴全球 Top5(生成向 LTX/Higgsfield/Runway/Pika/fal + 剪辑向 Remotion/WhisperX/Auto-Editor/ffmpeg.wasm)。端到端实测通过(生图 + 4 段拼接)。详见 [[video-studio-双件套-skills-20260528/05-验收报告]]、[[video-studio-双件套-skills-20260528/06-composer增量补充-验收]]。
+>
+> 2026-05-28 新增 **电影海报双件套**(`movie-poster-maker` / `poster-studio-web`):**自研 MIT**。A=海报 prompt 工程 skill(Ideogram 7 段式骨架 + 双语「类型 × 导演锚」enum,28 类型 × 30 导演,含 王家卫/张艺谋/徐克/毕赣/是枝裕和/伯格曼 等中华&东亚作者锚 + GPT-image-2 文字渲染规则 + 一稿四出 + 5 个运动海报预设);B=本机网页版「海报工作台」(Next.js,固定端口 3010,双击启动器,复用 `video-studio` 的 lib 架构,~3.9K LOC)。调研借鉴全球 Top5(Ideogram / getimg.ai / Civitai FLUX Genre Switcher / AI Motion Poster / 优设+Lettercrafted)。端到端实测通过(筹码 2:3 单页 + 大橡树 motion poster)。已知上游限制:Seedance 拒绝把含写实真人脸的图做成视频(运动海报源图用背影/剪影/物体特写/stylized)。详见 [[poster-studio-双件套-skills-20260528/00-总体设计]]、[[poster-studio-双件套-skills-20260528/04-验收报告]]。
 
 | Skill | 来源 | License | 触发词 | 大小 | 含脚本 |
 |---|---|---|---|---|---|
@@ -30,6 +34,11 @@
 | `music-composition` | 引入 [SJY051/music-composition](https://github.com/SJY051/music-composition) v1.0(2026-05-27 接入,description 已本地扩展为带 lyric/vocal/中文触发词) | CC BY 4.0(文档) + MIT(脚本) | "写歌" / "作曲" / "songwriting" / "chord progression" / "harmony" / "melody" / "音乐理论" / "ii-V-I" / 模糊创作问题如"chorus 太弱" / "lyrics" / "vocal direction" | 1.5M | ✅ Python stdlib `music_theory_sanity_check.py` 618 行(maintainer 用,可选) |
 | `lyric-writing` | marx 自研(2026-05-27 接入) | MIT(纯自研,无 NC 风险) | "改这段歌词" / "押韵" / "字调对位" / "倒字" / "vocal direction" / "演唱指导" / "换气点" / "副歌的词不对" / "write lyrics for ..." | 100K | — |
 | `concept-designer` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "画 grimdark" / "画 40k" / "画 warhammer" / "做 concept art" / "出 hero shot" / "设计派系徽" / "画 Mnemosyne" / "画银河遗纪" / "画熵烬纪" / "画拉普拉斯" | 292K | ✅ Python stdlib `scripts/server.py` 本机网页工作台 + `start.sh` |
+| `video-prompt-craft` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "生成一段视频" / "帮我用 Seedance" / "用 Veo" / "把这张图变成视频" / "文生视频" | 16K | — |
+| `video-storyboard-helper` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "做一段故事板" / "帮我分镜" / "把这段剧本切成镜头" / "批量生成视频" / "角色一致性" / "storyboard" / "反写回笔记" | 16K | — |
+| `video-studio-web` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "搭一个视频生成工作台" / "video studio" / "网页版生视频" / "浏览器里跑 Seedance" / "视频生成 GUI" | 200K | ✅ `setup.py`(跨平台)+ `setup.sh`(bash)+ 完整 Next.js(~4K LOC,含 Composer 合成拼接 / 系统 ffmpeg) |
+| `movie-poster-maker` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "做张海报" / "出张海报" / "主视觉" / "概念图" / "一稿四出" / "运动海报" / "电影海报" / "key art" / "movie poster" / "给{故事}做张海报" | 88K | — |
+| `poster-studio-web` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "搭一个海报工具" / "网页版海报" / "海报工作台" / "poster studio" / "浏览器里出海报" / "海报 GUI" | 248K | ✅ bash `setup.sh` 一键部署 + 双击启动器 `启动海报工作台.command`(固定端口 3010)+ 完整 Next.js(~3.9K LOC) |
 
 ### an 批次（PR #26 合入 2026-05-26，admin merge，未走 review）
 

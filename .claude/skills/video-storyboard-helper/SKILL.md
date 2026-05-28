@@ -8,7 +8,7 @@ license: MIT
 
 # Video Storyboard Helper — 让多镜视频从笔记长出来
 
-> [[02-skill-A-video-prompt-craft]] 教你单镜怎么写好 prompt。
+> [[video-prompt-craft]] 教你单镜怎么写好 prompt。
 > 本 skill 解决多镜协作:角色一致、笔记切镜头、批量并发、反写回笔记。
 
 ## 0. 数据模型(三件套共享)
@@ -188,7 +188,7 @@ UI 永远显示:
 
 你做完批量分镜后,如果用户要"拼成完整一段",**不要在 Claudian 里手写 ffmpeg 命令**——直接告诉用户:
 
-> 已完成 N 镜生成,URL 列表见上。要把它们拼成一段完整视频,请打开 [[04-skill-C-video-studio-web]] (http://localhost:3000) → ✂️ 合成拼接 tab,选这 N 段顺序拼接即可。系统 ffmpeg 秒拼。
+> 已完成 N 镜生成,URL 列表见上。要把它们拼成一段完整视频,请打开 [[video-studio-web]] (http://localhost:3000) → ✂️ 合成拼接 tab,选这 N 段顺序拼接即可。系统 ffmpeg 秒拼。
 
 理由:web app 的 compose 已经处理好 ffmpeg 探活、相对路径循环拼接、自动重编码回退等坑;Claudian 自己 shell 出 ffmpeg 容易踩 PATH / 编码不一致问题。 v0.2 也许会加 `compose` MCP 工具让 Claudian 也能调,但目前先这样分工。
 
@@ -265,7 +265,7 @@ prompt 里 mention 角色名(中英文都行)→ 你自动:
 
 ## 8. 相关
 
-- [[02-skill-A-video-prompt-craft]] — 单镜 prompt 工程,本 skill 调用它的 token 库和决策树
-- [[04-skill-C-video-studio-web]] — GUI 操作版,共享数据模型
+- [[video-prompt-craft]] — 单镜 prompt 工程,本 skill 调用它的 token 库和决策树
+- [[video-studio-web]] — GUI 操作版,共享数据模型
 - vault [[CLAUDE.md]] §"图片/视频生成工作流" — 硬性规则
 - vault [[CLAUDE.md]] §"AI 助手写盘边界" — 反写笔记前的确认机制
