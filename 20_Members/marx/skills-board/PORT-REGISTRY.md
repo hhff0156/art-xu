@@ -32,7 +32,7 @@ tags: [skill-registry, port-registry]
 | 3010 | poster-studio-web | Next.js | 海报工作台 | `启动海报工作台.command` / `npm run dev` | 源码 package.json 已固定 -p 3010 |
 | 3020 | video-studio-web | Next.js | 视频生成工作台 | `npm run dev` | 源码 package.json 已固定 -p 3020 |
 | 7878 | concept-designer | Python | 概念设计 webapp | `scripts/server.py`(`PORT=` 可覆盖) | 已隔离 |
-| 8731 | skills-frontend | Python | 文案工作台 dry-run 面板 | `python server.py` | marx 个人 PoC,已隔离 |
+| 8731 | skills-frontend | Python | 文案工作台 / IP 创作 dry-run 面板 | `WORKSTATION_USER=<你> python .claude/skills/skills-frontend/server.py` | 团队 skill(user/IP 自适应);8731 被占自动顺延到 8740 |
 | 8740 | skills-board | Python(可选) | 本看板的可选 live server | `python serve.py` | 看板 HTML 可直接 file:// 打开,无需起服务 |
 
 ## 非本机 app 的端口引用(不在隔离范围,仅备注)
