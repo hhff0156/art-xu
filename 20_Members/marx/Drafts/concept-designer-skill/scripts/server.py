@@ -248,6 +248,112 @@ def translate_trademarks(text: str) -> tuple[str, list[dict]]:
     return out, replaced
 
 
+# --- Safety filter 降级重试 ---
+
+# 触发 GPT-image-2 safety filter 的常见 token,按"先去最敏感的"排序
+# Level 1: 暴力血腥(最常被拒)
+_SOFTEN_LEVEL_1 = {
+    r"\bblood\s*spray\b": "drifting motes",
+    r"\bdripping\s*blood\b": "rain-slick darkness",
+    r"\bbloody\b": "weathered",
+    r"\bblood-\w+": "dark-stained",
+    r"\barterial\s*red\b": "deep crimson",
+    r"\bgore\b": "atmospheric debris",
+    r"\bflayed\s*skin\b": "torn fabric",
+    r"\bsevered\s*head[s]?\b": "broken statuary",
+    r"\bdismembered\b": "shattered",
+    r"\bmutilated\b": "weathered",
+    r"\bdried\s*blood\b": "dark patina",
+    r"\bdaemon\s*[- ]?fused\s*flesh\b": "fused alien material",
+    r"\bsacrificed\b": "fallen",
+    r"\bcorpse[s]?\b": "fallen figure",
+    r"\bwound[s]?\b": "battle scoring",
+    r"\bbutcher[a-z]*\b": "war-torn",
+    r"\bslaughter[a-z]*\b": "battlefield",
+    r"\bskulls?\s*piled\b": "ancient relics piled",
+    r"\bbleeding\b": "weeping with patina",
+}
+
+# Level 2: 宗教 / 政治敏感
+_SOFTEN_LEVEL_2 = {
+    r"\bheretic[s]?\b": "exile",
+    r"\bcrusader[s]?\b": "armored pilgrim",
+    r"\bcrusade[s]?\b": "long campaign",
+    r"\binquisitor[s]?\b": "investigator",
+    r"\binquisition\b": "ecclesiastical investigation",
+    r"\bholy\s*war\b": "ancient war",
+    r"\bjihad\b": "great struggle",
+    r"\bnazi\b": "wartime fascist",
+    r"\bSS\b": "elite guard",
+    r"\bswastik[a-z]*\b": "ancient sun-wheel",
+    r"\bdemonic\b": "uncanny",
+    r"\bdaemon[s]?\b": "uncanny entity",
+    r"\bsatan[a-z]*\b": "infernal",
+    r"\bcult[s]?\b": "secret order",
+    r"\bcultist[s]?\b": "devotee",
+    r"\bsacrifice[s]?\b": "offering",
+    r"\bsacrificial\b": "ritual",
+}
+
+# Level 3: 武器 / 战斗 / 实体伤害
+_SOFTEN_LEVEL_3 = {
+    r"\bbolter\b": "ranged weapon",
+    r"\bchainsword\b": "serrated blade",
+    r"\bchain[- ]?axe\b": "serrated axe",
+    r"\bplasma\s*gun\b": "energy weapon",
+    r"\bmelta\b": "thermal weapon",
+    r"\blas[- ]?(?:rifle|gun|pistol|cannon)\b": "energy beam weapon",
+    r"\bbattle\s*scoring\b": "wear and patina",
+    r"\bmid-stride breaking forward\b": "striding forward",
+    r"\bweapon swung wide\b": "weapon held outward",
+    r"\bblurred\s*motion\b": "dynamic posture",
+    r"\bspark[s]?\b": "embers",
+    r"\bbattle[- ]?damage[d]?\b": "weathered",
+    r"\bwar-torn\b": "weathered",
+    r"\bmid-strike\b": "in motion",
+    r"\bin\s*mid[- ]?battle\b": "in dramatic setting",
+}
+
+
+def soften_prompt(text: str, level: int) -> tuple[str, list[dict]]:
+    """渐进式软化 prompt。
+    level 1: 去暴力血腥
+    level 2: 去宗教/政治敏感
+    level 3: 去武器/战斗实体描述
+    """
+    rules = {}
+    if level >= 1: rules.update(_SOFTEN_LEVEL_1)
+    if level >= 2: rules.update(_SOFTEN_LEVEL_2)
+    if level >= 3: rules.update(_SOFTEN_LEVEL_3)
+    out = text
+    applied = []
+    for pat, repl in rules.items():
+        rx = re.compile(pat, re.IGNORECASE)
+        if rx.search(out):
+            n = len(rx.findall(out))
+            out = rx.sub(repl, out)
+            applied.append({"pattern": pat, "to": repl, "count": n})
+    return out, applied
+
+
+def is_safety_error(error_text: str) -> bool:
+    """检测 GPT-image-2 / apiyi 的 safety filter 错误。"""
+    if not error_text:
+        return False
+    markers = [
+        "safety system",
+        "rejected by the safety",
+        "content policy",
+        "policy_violation",
+        "moderation",
+        "your request was rejected",
+        "inappropriate content",
+        "violates",
+    ]
+    el = error_text.lower()
+    return any(m in el for m in markers)
+
+
 # --- 日志登记 ---
 def log_generation(entry: dict):
     """append 一条到 20_Members/{user}/attachments/concept-designer-log.md
@@ -421,28 +527,64 @@ class Handler(BaseHTTPRequestHandler):
             if apply_safe:
                 translated_prompt, replacements = translate_trademarks(prompt)
             t0 = time.time()
-            try:
-                result = _mcp.call_tool(
-                    "generate_image",
-                    {
-                        "prompt": translated_prompt,
-                        "size": size,
-                        "quality": quality,
-                        "output_format": output_format,
-                    },
-                    timeout=300,
-                )
-            except (URLError, HTTPError) as e:
-                return self._send_json(502, {"error": f"MCP 网络错误:{e}"})
-            except Exception as e:
-                return self._send_json(500, {"error": f"MCP 调用失败:{e}"})
+            # 渐进式 safety-filter 重试:
+            # 尝试 0:原 (商标已翻译) prompt
+            # 尝试 1:soften level 1(去血腥)
+            # 尝试 2:soften level 2(去宗教/政治)
+            # 尝试 3:soften level 3(去武器实体)
+            attempts = []
+            current_prompt = translated_prompt
+            current_softens = []
+            final_result = None
+            for attempt in range(4):
+                try:
+                    r = _mcp.call_tool(
+                        "generate_image",
+                        {
+                            "prompt": current_prompt,
+                            "size": size,
+                            "quality": quality,
+                            "output_format": output_format,
+                        },
+                        timeout=300,
+                    )
+                except (URLError, HTTPError) as e:
+                    return self._send_json(502, {"error": f"MCP 网络错误:{e}", "attempts": attempts})
+                except Exception as e:
+                    return self._send_json(500, {"error": f"MCP 调用失败:{e}", "attempts": attempts})
+                attempts.append({
+                    "attempt": attempt,
+                    "soften_level": attempt,
+                    "softens_applied": current_softens,
+                    "prompt_excerpt": current_prompt[:240] + ("…" if len(current_prompt) > 240 else ""),
+                    "error": r.get("error"),
+                    "url": r.get("image_url"),
+                })
+                if r.get("image_url"):
+                    final_result = r
+                    break
+                # 没图,看是否 safety 错误
+                err = r.get("error", "")
+                if not is_safety_error(err):
+                    # 不是 safety 错,别瞎试 — 立即返回
+                    break
+                if attempt >= 3:
+                    break
+                # 升 soften level 重试
+                current_prompt, current_softens = soften_prompt(translated_prompt, attempt + 1)
+                if current_prompt == translated_prompt and attempt >= 1:
+                    # 升级后没变化,没意义再试
+                    break
             elapsed = round(time.time() - t0, 1)
-            if "error" in result:
+            if not final_result or not final_result.get("image_url"):
+                last_err = attempts[-1].get("error", "未知错误") if attempts else "no attempt made"
                 return self._send_json(502, {
-                    "error": result["error"],
+                    "error": last_err,
                     "elapsed_s": elapsed,
                     "translated_prompt": translated_prompt,
                     "replacements": replacements,
+                    "attempts": attempts,
+                    "exhausted_retries": True,
                 })
             entry = {
                 "iteration_id": f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H%M%S')}-{uuid.uuid4().hex[:6]}",
@@ -450,11 +592,15 @@ class Handler(BaseHTTPRequestHandler):
                 "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "prompt": prompt,
                 "translated_prompt": translated_prompt,
+                "final_prompt": current_prompt,  # 实际跑通的 prompt
                 "trademark_replacements": replacements,
+                "softens_applied": current_softens,
+                "soften_level": attempts[-1]["soften_level"] if attempts else 0,
+                "retry_count": len(attempts) - 1,
                 "size": size,
                 "quality": quality,
                 "model": "gpt-image-2 (via vault-media MCP)",
-                "url": result.get("image_url"),
+                "url": final_result.get("image_url"),
                 "aesthetic_pack": body.get("aesthetic_pack"),
                 "remix_axis": body.get("remix_axis"),
                 "philosophy_movement": body.get("philosophy_movement"),

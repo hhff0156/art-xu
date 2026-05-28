@@ -28,10 +28,21 @@ cross-tool: false
 
 ## 一键部署
 
+**推荐(跨平台)** —— Python 3 stdlib,macOS / Linux / Windows 通吃:
+
 ```bash
-# 在 vault 根目录(因为 setup.sh 在 .claude/skills/video-studio-web/ 下)
+# 在 vault 根目录
+python3 .claude/skills/video-studio-web/setup.py
+# 选项:--force(清旧)  --dest=/path(改部署位置)  --skip-npm-install(只拷不装)
+```
+
+**或 bash 版**(只 macOS / Linux,与 transmodal-workstation 风格一致):
+
+```bash
 bash .claude/skills/video-studio-web/setup.sh
 ```
+
+两版功能完全等价,**只是 setup.py 跨平台**(按 vault [[CLAUDE.md]] §5.x 跨平台脚本基线,团队共享脚本优先 Python/Node 实现)。
 
 脚本会做:
 1. 检测 `node ≥ 20` + `npm`
@@ -126,7 +137,10 @@ NEXT_PUBLIC_TITLE=我的视频工作室
 ## 升级 / 重新部署
 
 ```bash
-# 拉新版 vault → 重跑 setup
+# 推荐:用 --force 一行搞定(自动清旧 + 重装)
+python3 .claude/skills/video-studio-web/setup.py --force
+
+# 或 bash 版:
 rm -rf ~/work/video-studio       # ⚠️ 会清掉 node_modules
 bash .claude/skills/video-studio-web/setup.sh
 ```
@@ -160,14 +174,11 @@ bash .claude/skills/video-studio-web/setup.sh
 按 vault CLAUDE.md §5.x 跨平台基线:
 
 - ✅ Web app 本身是 Next.js,三平台跑得动
-- ⚠️ `setup.sh` 是 bash,mac/Linux only。Windows 同学暂时手动:
-  1. 把 `source/` 拷到 `~/work/video-studio/`
-  2. `cd ~/work/video-studio && cp .env.local.example .env.local`
-  3. 手填 `VAULT_ROOT` 和 `STUDIO_USER`
-  4. `npm install && npm run dev`
+- ✅ **`setup.py`(推荐)**:Python 3 stdlib,跨平台 mac/Linux/Windows 一行 `python3 setup.py`
+- ⚠️ `setup.sh` 是 bash 平替版,仅 mac/Linux,保留以兼容旧文档
 - ⚠️ **合成拼接需要系统 ffmpeg**(可选依赖,不影响其他 4 个 tab):
   - mac: `brew install ffmpeg`
   - linux: `sudo apt install ffmpeg`
   - windows: `winget install ffmpeg`
   - 没装时 UI 直接显示安装命令 + "⟳ 重试检测" 按钮,装完点一下即可,不用重启 dev server
-- v0.2 计划:出一份 `setup.py`(Python 跨平台版)替代 bash
+- ~~v0.2 计划:出一份 `setup.py`(Python 跨平台版)替代 bash~~ —— **已交付**,见上方

@@ -66,3 +66,5 @@ created: 2026-05-27
 ![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5886caa09fe5598bc9f50c52.png)
 | 2026-05-27 | 端到端 sanity test from web app | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d29310a72847d0a160181409.png |
 | 2026-05-27 | Mnemosyne 熵烬纪 sanity test — 断翼凤守卫 in 楚汉哥特废墟 | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/585865e1fd20110e3f32bf24.png |
+| 2026-05-28 |  | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/2a9cc6966d21be7c86ee290b.png |
+| 2026-05-28 |  | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/32042919f0f9cdfe9a76dc6b.png |

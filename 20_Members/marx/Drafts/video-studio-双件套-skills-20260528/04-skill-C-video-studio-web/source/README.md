@@ -2,7 +2,7 @@
 
 一个本机 `localhost` Next.js 小站,直接调 vault-media MCP HTTP,用 GUI 跑 Seedance 2.0 / Veo 3.1 / GPT-image-2 出图出视频。
 
-## 三个 tab
+## 五个 tab
 
 | Tab | 工具 | 模型 | 说明 |
 |---|---|---|---|
@@ -10,6 +10,7 @@
 | 图生视频 | `image_to_video` | Seedance 2.0 | 上传 / URL → 自动压缩 + base64,客户端干完 |
 | Veo 8s | `veo_text_to_video` | Veo 3.1 | 固定 8s,带强同步音轨,Fast 档省钱 |
 | 文生图 | `generate_image` | GPT-image-2 | 出图,直接 → 用作图生视频参考图 |
+| ✂️ 合成拼接 | `compose` | 系统 ffmpeg | 选画廊里 2-30 段视频,顺序拼成一段 mp4 落 `~/work/video-studio/public/composed/`,本机播放 |
 
 ## 一键开跑
 

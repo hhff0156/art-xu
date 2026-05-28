@@ -168,6 +168,7 @@ app/components/
 | Health pill 红 `MCP 不通` | `.claude/mcp.json` 没 `vault-media` 条目 / token 失效 | 检查 vault 根 `.claude/mcp.json`;参考 `claudian-media-mcp-setup` skill |
 | 一稿四出有 1-2 张 429 失败 | apiyi 上游 rate-limit | UI 上点单张 "重试"(只 retry 失败那张) |
 | image_to_video 等很久(>3min) | Seedance 异步排队 | 等;5 min 还没回 → 任务 abort 重来 |
+| image_to_video 失败 `InputImageSensitiveContentDetected.PrivacyInformation` | Seedance 拒绝生成"含真人脸"的视频(上游策略) | 用风景 / 背影 / 剪影 / 动画风源图。详见 [[../02-skill-A-movie-poster-maker/references/motion-poster-presets#已知上游限制]] |
 | 中文标题渲染成乱码 | GPT-image-2 中文识别有限 | 标题 ≤4 字最稳;加 Latin 副标做 anchor;接受少量错字,后期 PS |
 | 生成的图比例不对 | GPT-image-2 不支持任意 aspect | 用 `1024×1024` / `1024×1536` / `1536×1024` 最稳 |
 | 上传源图 > 1MB 失败 | nginx 413 | 后端已自动用 sharp(Node.js)压缩到 longest 640 |

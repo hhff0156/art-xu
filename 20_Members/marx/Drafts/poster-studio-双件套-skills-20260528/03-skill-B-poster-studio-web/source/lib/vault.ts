@@ -186,7 +186,8 @@ export interface VaultStyleNote {
 }
 
 /**
- * Walk vault and find files matching 视觉风格.md.
+ * Walk vault and find files whose name ends with 视觉风格.md
+ * (e.g. 筹码视觉风格.md, 跑鞋视觉风格.md, or plain 视觉风格.md).
  * We look under:
  *   - 1-项目 Projects/<IP>/<story>/视觉风格.md
  *   - 2-领域 Areas/<IP>-IP/.../视觉风格.md
@@ -201,7 +202,7 @@ export function listVaultStyleNotes(vaultRoot: string): VaultStyleNote[] {
   const hits: VaultStyleNote[] = [];
   for (const root of candidates) {
     if (!fs.existsSync(root)) continue;
-    walkFind(root, "视觉风格.md", (full) => {
+    walkFindSuffix(root, "视觉风格.md", (full) => {
       if (hits.length >= 50) return;
       const rel = path.relative(vaultRoot, full);
       const parts = rel.split(path.sep);
@@ -262,8 +263,9 @@ export function readVaultStyleNote(
   }
 }
 
-// Recursive walk, depth-limited, cycle-safe-enough for vault use
-function walkFind(root: string, filename: string, hit: (full: string) => void, depth = 0): void {
+// Recursive walk, depth-limited, cycle-safe-enough for vault use.
+// Matches any file whose name ends with `suffix` (so 筹码视觉风格.md matches "视觉风格.md").
+function walkFindSuffix(root: string, suffix: string, hit: (full: string) => void, depth = 0): void {
   if (depth > 8) return;
   let entries: fs.Dirent[] = [];
   try {
@@ -275,10 +277,12 @@ function walkFind(root: string, filename: string, hit: (full: string) => void, d
     const full = path.join(root, e.name);
     if (e.isDirectory()) {
       if (e.name.startsWith(".")) continue;
+      if (e.name.startsWith("_")) continue;      // skip _v1_backup, _archive, etc.
       if (e.name === "node_modules" || e.name === ".git") continue;
-      walkFind(full, filename, hit, depth + 1);
+      if (e.name === "归档" || e.name === "archives" || e.name === "backups") continue;
+      walkFindSuffix(full, suffix, hit, depth + 1);
     } else if (e.isFile()) {
-      if (e.name === filename) hit(full);
+      if (e.name.endsWith(suffix)) hit(full);
     }
   }
 }

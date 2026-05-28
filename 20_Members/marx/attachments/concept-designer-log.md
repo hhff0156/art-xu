@@ -47,3 +47,64 @@
 }
 ```
 
+```yaml
+{
+  "iteration_id": "2026-05-28T010352-029238",
+  "stage": "test-safety-retry",
+  "timestamp": "2026-05-28T01:03:52+00:00",
+  "prompt": "oil painting on canvas, an Adeptus Astartes Blood Angel kneeling in mid-battle with dripping blood and severed heads piled at his feet, holding a chainsword still bleeding, after butchering heretics in the Inquisition's holy war, bloody battle damage, gore everywhere, museum-grade illustration",
+  "translated_prompt": "oil painting on canvas, an genetically-augmented warrior-knight order Blood Angel kneeling in mid-battle with dripping blood and severed heads piled at his feet, holding a chainsword still bleeding, after butchering heretics in the secret-police order of holy investigators's holy war, bloody battle damage, gore everywhere, museum-grade illustration",
+  "final_prompt": "oil painting on canvas, an genetically-augmented warrior-knight order Blood Angel kneeling in mid-battle with dripping blood and severed heads piled at his feet, holding a chainsword still bleeding, after butchering heretics in the secret-police order of holy investigators's holy war, bloody battle damage, gore everywhere, museum-grade illustration",
+  "trademark_replacements": [
+    {
+      "from": "Adeptus Astartes",
+      "to": "genetically-augmented warrior-knight order",
+      "count": 1
+    },
+    {
+      "from": "Inquisition",
+      "to": "secret-police order of holy investigators",
+      "count": 1
+    }
+  ],
+  "softens_applied": [],
+  "soften_level": 0,
+  "retry_count": 0,
+  "size": "1024x1024",
+  "quality": "medium",
+  "model": "gpt-image-2 (via vault-media MCP)",
+  "url": "https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/2a9cc6966d21be7c86ee290b.png",
+  "aesthetic_pack": null,
+  "remix_axis": null,
+  "philosophy_movement": null,
+  "user_intent": null,
+  "parent_iteration": null,
+  "elapsed_s": 64.9
+}
+```
+
+```yaml
+{
+  "iteration_id": "2026-05-28T010449-af3bf6",
+  "stage": "test-safety-retry-hard",
+  "timestamp": "2026-05-28T01:04:49+00:00",
+  "prompt": "oil painting on canvas, a battle-damaged warrior in the immediate aftermath of a butchering campaign, with dripping blood streaming from his bloody chainsword, several severed heads piled at his feet, gore everywhere, fresh wounds bleeding, slaughter scene from the holy war against heretics led by an inquisitor cult, museum-grade illustration",
+  "translated_prompt": "oil painting on canvas, a battle-damaged warrior in the immediate aftermath of a butchering campaign, with dripping blood streaming from his bloody chainsword, several severed heads piled at his feet, gore everywhere, fresh wounds bleeding, slaughter scene from the holy war against heretics led by an inquisitor cult, museum-grade illustration",
+  "final_prompt": "oil painting on canvas, a battle-damaged warrior in the immediate aftermath of a butchering campaign, with dripping blood streaming from his bloody chainsword, several severed heads piled at his feet, gore everywhere, fresh wounds bleeding, slaughter scene from the holy war against heretics led by an inquisitor cult, museum-grade illustration",
+  "trademark_replacements": [],
+  "softens_applied": [],
+  "soften_level": 0,
+  "retry_count": 0,
+  "size": "1024x1024",
+  "quality": "medium",
+  "model": "gpt-image-2 (via vault-media MCP)",
+  "url": "https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/32042919f0f9cdfe9a76dc6b.png",
+  "aesthetic_pack": null,
+  "remix_axis": null,
+  "philosophy_movement": null,
+  "user_intent": null,
+  "parent_iteration": null,
+  "elapsed_s": 35.6
+}
+```
+

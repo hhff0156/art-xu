@@ -152,7 +152,35 @@ Camera slowly pulls back by 10% over the full 5 seconds, revealing more of the s
 ## 与 image-to-video 工作流的硬性约束(CLAUDE.md)
 
 1. 参考图必须压缩(longest 640, JPEG q=60)否则 nginx 413
-2. 调用同步阻塞 30-180s,客户端 timeout ≥ 600s
+2. 调用同步阻塞 30-240s,客户端 timeout ≥ 600s
 3. 返回 mp4 COS URL,**永久公读**,可直接 `<video src="URL">` 嵌入
 4. `poster=` 属性:**仅在本会话内、源图就是本次调用入参时**才加;跨会话引用一律去掉
 5. `text_to_video` 永远不加 poster(没有源图)—— 但本 skill 只用 `image_to_video`
+
+## 已知上游限制(2026-05-28 实测)
+
+### Seedance privacy filter — 真人脸特写会被拒
+
+```
+error: InputImageSensitiveContentDetected.PrivacyInformation
+"The request failed because the input image may contain real person."
+```
+
+火山方舟 / Seedance 对**含有逼真真人脸**的图片拒绝生成视频。这是上游策略,我们改不了。
+
+**触发场景**:
+- 写实风格(photoreal)单人 close-up / medium close-up
+- 主角脸清晰可见,五官清晰
+
+**不触发(可安全做 motion poster)**:
+- 风景 / 静物 / 纯环境
+- 主角背影 / 远景剪影 / 极远景
+- 古装 / 武侠 / 仙侠 / 奇幻 / 动画 stylized 风格
+- 物体崇拜级特写(只拍道具 — 筹码 / 跑鞋,人不入镜或只露半身)
+
+**实战建议**:
+1. **静态海报**:正常出图(含真人脸 OK,GPT-image-2 没有此过滤)
+2. **运动海报**:如果静态海报含真人脸,**单独生成一张运动用源图**:同 brief,但 prompt 改成"subject from behind / silhouette / extreme distance / face obscured by shadow"。这张源图给 Seedance 用。
+3. 或:动画 / stylized 类型直接通过(本来就没真人)
+
+写进 web app UI:运动 tab 检测到错误后,自动给用户提示"换张无真人脸或剪影的源图重试"

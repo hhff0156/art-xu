@@ -1,7 +1,7 @@
 ---
 type: ai-digest-dashboard
 auto_updated: true
-last_updated: 2026-05-26T08:40:01+0800
+last_updated: 2026-05-28T07:04:46
 tags: [ai-digest, dashboard, do-not-edit-manually]
 ---
 
@@ -31,13 +31,13 @@ tags: [ai-digest, dashboard, do-not-edit-manually]
 
 | 日期 | 状态 | 时间 | 文件大小 | items 数 | 位置 |
 |---|---|---|---|---|---|
+| 2026-05-28 | ❓ in-progress? | 07:00:04 | 27.0 KB | 12 | Inbox |
+| 2026-05-27 | ❓ in-progress? | 08:41:19 | 12.4 KB | 7 | Inbox |
 | 2026-05-26 | ✅ | 07:00:01 | 15.3 KB | 9 | Resources |
 | 2026-05-25 | ✅ | 07:00:02 | 15.8 KB | 8 | Resources |
 | 2026-05-24 | ✅ | 07:00:04 | 18.2 KB | 7 | Resources |
 | 2026-05-23 | ✅ | 07:00:04 | 25.8 KB | 11 | Resources |
 | 2026-05-22 | ✅ | 07:00:02 | 23.5 KB | 11 | Resources |
-| 2026-05-21 | ✅ | 07:00:01 | 35.0 KB | 16 | Resources |
-| 2026-05-20 | ✅ | 20:33:45 | 26.0 KB | 16 | Resources |
 
 > items 数 = 主 digest 里 `### H3` 标题数(每个 builder 推文 / 每篇 blog / 每集 podcast 算一个)
 
@@ -45,7 +45,7 @@ tags: [ai-digest, dashboard, do-not-edit-manually]
 
 _(无)_
 
-## 🗄️ 上次自动归档(2026-05-26)
+## 🗄️ 上次自动归档(2026-05-28)
 
 _(今天没有需要归档的文件 · 自动归档规则:>7 天 且 无反链)_
 

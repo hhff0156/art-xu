@@ -152,11 +152,25 @@ Skill 自动:
 
 ---
 
+
+### 增强:safety-filter 渐进降级重试(2026-05-28 加)
+
+`server.py` `/api/generate` 现在自动检测 GPT-image-2 的 safety filter 拒绝,逐级软化重试(最多 4 次):
+
+| 尝试 | 软化级 | 替换内容 |
+|---|---|---|
+| 0 | none | 商标翻译后的原 prompt |
+| 1 | L1 | 暴力血腥词(dripping blood / gore / flayed skin / severed heads / dismembered / 等 19 个) |
+| 2 | L2 | + 宗教/政治敏感词(heretic / crusade / inquisition / daemon / cult / 等 17 个) |
+| 3 | L3 | + 武器实体词(bolter / chainsword / plasma gun / 等 14 个) |
+
+返回值新增 `retry_count` / `soften_level` / `softens_applied` / `attempts`(每次尝试的 prompt 摘要 + 错误)字段。capacity / network 错误不触发 retry(只对 safety 错触发)。单元测试 8 个 `is_safety_error` case + 3 个 `soften_prompt` level 全过。
+
 ## 已知坑 & 后续工作
 
 | 优先级 | 项 | 说明 |
 |---|---|---|
-| P0 | GPT-image-2 偶尔拒非商标词 | 含 `blood spray` / `gore` / `flayed skin` 等也可能触发。SKILL.md 内置 3 次降级重试逻辑,但还没在 server.py 里实装——下一步加 |
+| P0 ✅ | safety-filter retry | 2026-05-28 已实装,4 级降级,见上一节 |
 | P1 | webapp 没做 mobile 适配 | 当前 1200px 以下塌成单列,900px 以下藏侧栏。够用但不优雅 |
 | P1 | `edit_image` 比 `generate_image` 慢 2-3x | 是 GPT-image-2 限速,无能为力 |
 | P2 | 没做 keyboard shortcut(Cmd+Enter 触发生成等) | 后续加 |

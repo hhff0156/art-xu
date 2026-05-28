@@ -4,8 +4,8 @@
   "title": "构建网页版电影海报生成应用",
   "titleGenerationStatus": "success",
   "createdAt": 1779902407386,
-  "updatedAt": 1779905432595,
-  "lastResponseAt": 1779905432595,
+  "updatedAt": 1779930396828,
+  "lastResponseAt": 1779930396828,
   "sessionId": "99fe5865-ddf7-4b0d-ab9b-276032a2d02d",
   "providerState": {
     "providerSessionId": "99fe5865-ddf7-4b0d-ab9b-276032a2d02d",
@@ -611,10 +611,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 648,
-    "cacheReadInputTokens": 66500,
-    "contextWindow": 200000,
-    "contextTokens": 67149,
-    "percentage": 34
+    "cacheCreationInputTokens": 986,
+    "cacheReadInputTokens": 328348,
+    "contextWindow": 1000000,
+    "contextTokens": 329335,
+    "percentage": 33,
+    "contextWindowIsAuthoritative": true
   }
 }

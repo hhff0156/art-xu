@@ -4,8 +4,8 @@
   "title": "Build Warhammer 40K concept designer skill system",
   "titleGenerationStatus": "success",
   "createdAt": 1779902723944,
-  "updatedAt": 1779910191658,
-  "lastResponseAt": 1779905278172,
+  "updatedAt": 1779930516638,
+  "lastResponseAt": 1779930516638,
   "sessionId": "6fbbab92-b267-4971-8c2e-e8f89d5f163b",
   "providerState": {
     "providerSessionId": "6fbbab92-b267-4971-8c2e-e8f89d5f163b",
@@ -924,10 +924,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 1837,
-    "cacheReadInputTokens": 71995,
-    "contextWindow": 200000,
-    "contextTokens": 73833,
-    "percentage": 37
+    "cacheCreationInputTokens": 7796,
+    "cacheReadInputTokens": 375037,
+    "contextWindow": 1000000,
+    "contextTokens": 382834,
+    "percentage": 38,
+    "contextWindowIsAuthoritative": true
   }
 }
