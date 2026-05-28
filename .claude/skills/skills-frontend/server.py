@@ -5,13 +5,13 @@
 
 启动:
   cd <vault 根目录>
-  python 20_Members/marx/Drafts/skills-frontend/server.py
+  WORKSTATION_USER=<你在 20_Members 下的目录名> python .claude/skills/skills-frontend/server.py
   → 浏览器打开 http://localhost:8731
 
 提供的 endpoint:
   GET  /                       → serve index.html
-  GET  /api/ips                → 列出 IP
-  GET  /api/stories?ip=IDB     → 列出该 IP 下的故事
+  GET  /api/ips                → 列出自动发现的 IP(扫 2-领域 Areas/*-IP/)
+  GET  /api/stories?ip=<IP>    → 列出该 IP 下的故事
   GET  /api/state?ip=&story=   → 读 state/current.md + used-experts.md
   GET  /api/skill?name=        → 解析 skill 草稿的 SKILL.md (frontmatter + body)
   GET  /api/dry-run?ip=&story=&skill=
@@ -44,29 +44,101 @@ PORT_BASE = 8731       # 优先端口
 PORT_RANGE = 10        # 试 8731 .. 8740,第一个空闲的赢
 PORT = PORT_BASE       # 实际端口,启动时被 pick_port() 改写
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
-WORKSTATION_USER = os.environ.get("WORKSTATION_USER", "marx")
 VAULT_ROOT = Path.cwd()
 HTML_FILE = Path(__file__).parent / "index.html"
 STATE_HTML_FILE = Path(__file__).parent / "state.html"
 LESSONS_HTML_FILE = Path(__file__).parent / "lessons.html"
-DRAFTS_SKILLS = VAULT_ROOT / "20_Members" / "marx" / "Drafts" / "skills"
 
-# 两个 IP 的目录映射
-IP_DIRS = {
-    "IDB": {
-        "canon": VAULT_ROOT / "2-领域 Areas" / "IDB-IP" / "canon",
-        "method_bank": VAULT_ROOT / "2-领域 Areas" / "IDB-IP" / "方法论银行",
-        "projects": VAULT_ROOT / "1-项目 Projects" / "IDB",
-    },
-    "Mnemosyne": {
-        "super_canon": VAULT_ROOT / "2-领域 Areas" / "Mnemosyne银河遗纪-IP" / "超canon",
-        "method_bank": VAULT_ROOT / "2-领域 Areas" / "Mnemosyne银河遗纪-IP" / "方法论银行",
-        "projects": VAULT_ROOT / "1-项目 Projects" / "Mnemosyne-银河遗纪",
-    },
-}
-
+AREAS = VAULT_ROOT / "2-领域 Areas"
+PROJECTS = VAULT_ROOT / "1-项目 Projects"
+CROSS_IP_TASTE = AREAS / "创作管线方法论" / "作者品味-跨IP.md"
 PLATFORM_TALENT = VAULT_ROOT / "3-资源 Resources" / "平台层-人才库"
 PLATFORM_METHOD = VAULT_ROOT / "3-资源 Resources" / "平台层-方法论银行"
+
+
+def detect_user() -> str:
+    """确定当前成员目录名:环境变量 > 唯一成员目录自动取 > 留空(UI 提示配置)。"""
+    u = os.environ.get("WORKSTATION_USER", "").strip()
+    if u:
+        return u
+    members = VAULT_ROOT / "20_Members"
+    if members.is_dir():
+        dirs = [d.name for d in members.iterdir() if d.is_dir() and not d.name.startswith(".")]
+        if len(dirs) == 1:
+            return dirs[0]
+    return ""
+
+
+WORKSTATION_USER = detect_user()
+DRAFTS_SKILLS = (
+    VAULT_ROOT / "20_Members" / WORKSTATION_USER / "Drafts" / "skills"
+    if WORKSTATION_USER else None
+)
+
+# IP→项目目录的可选覆盖:同目录 ip-map.json = { "<IP key>": "<1-项目 Projects 下的目录名>" }
+_IP_MAP_OVERRIDE: dict = {}
+_ip_map_file = Path(__file__).parent / "ip-map.json"
+if _ip_map_file.exists():
+    try:
+        _IP_MAP_OVERRIDE = json.loads(_ip_map_file.read_text(encoding="utf-8"))
+    except Exception:
+        _IP_MAP_OVERRIDE = {}
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[-_\s]", "", s)
+
+
+def _match_project_dir(ip_key: str) -> Path:
+    """把 IP key 对到 1-项目 Projects 下的目录:覆盖表 > 精确 > 归一化相等 > 归一化包含;都不中回退 PROJECTS/key。"""
+    if ip_key in _IP_MAP_OVERRIDE:
+        return PROJECTS / _IP_MAP_OVERRIDE[ip_key]
+    fallback = PROJECTS / ip_key
+    if not PROJECTS.is_dir():
+        return fallback
+    if (PROJECTS / ip_key).is_dir():
+        return PROJECTS / ip_key
+    nk = _norm(ip_key)
+    dirs = [d for d in PROJECTS.iterdir() if d.is_dir() and not d.name.startswith(".")]
+    for d in dirs:
+        if _norm(d.name) == nk:
+            return d
+    for d in dirs:
+        nd = _norm(d.name)
+        if nk and (nk in nd or nd in nk):
+            return d
+    return fallback
+
+
+def discover_ips() -> dict:
+    """扫 2-领域 Areas/*-IP/,自动发现 IP + canon 模式(canon=A / 超canon=B)+ 项目目录。"""
+    out: dict = {}
+    if not AREAS.is_dir():
+        return out
+    for area in sorted(AREAS.iterdir()):
+        if not area.is_dir() or not area.name.endswith("-IP"):
+            continue
+        key = area.name[:-3]  # 去掉结尾 "-IP"
+        if (area / "canon").is_dir():
+            canon_dir, canon_mode = area / "canon", "A"
+        elif (area / "超canon").is_dir():
+            canon_dir, canon_mode = area / "超canon", "B"
+        else:
+            canon_dir, canon_mode = None, None
+        proj = _match_project_dir(key)
+        out[key] = {
+            "area_dir": area,
+            "canon_dir": canon_dir,
+            "canon_mode": canon_mode,
+            "method_bank": area / "方法论银行",
+            "projects": proj,
+            "project_name": proj.name,
+        }
+    return out
+
+
+IP_DIRS = discover_ips()
+IP_DIR_NAME = {k: v["project_name"] for k, v in IP_DIRS.items()}
 
 
 # ============================================================
@@ -143,11 +215,10 @@ def read_story_state(ip: str, story: str) -> dict:
 
 
 def read_skill(name: str) -> dict:
-    """读 skill 草稿(优先 Drafts/skills/,fallback .claude/skills/)"""
-    candidates = [
-        DRAFTS_SKILLS / name / "SKILL.md",
-        VAULT_ROOT / ".claude" / "skills" / name / "SKILL.md",
-    ]
+    """读 skill(优先团队 .claude/skills/,fallback 当前成员 Drafts/skills/)"""
+    candidates = [VAULT_ROOT / ".claude" / "skills" / name / "SKILL.md"]
+    if DRAFTS_SKILLS:
+        candidates.append(DRAFTS_SKILLS / name / "SKILL.md")
     for p in candidates:
         if p.exists():
             text = p.read_text(encoding="utf-8")
@@ -164,9 +235,9 @@ def read_skill(name: str) -> dict:
 
 def run_canon_lint(target_path: str) -> dict:
     """跑 ip-canon-lint/lint.py"""
-    lint_py = DRAFTS_SKILLS / "ip-canon-lint" / "lint.py"
-    if not lint_py.exists():
-        lint_py = VAULT_ROOT / ".claude" / "skills" / "ip-canon-lint" / "lint.py"
+    lint_py = VAULT_ROOT / ".claude" / "skills" / "ip-canon-lint" / "lint.py"
+    if not lint_py.exists() and DRAFTS_SKILLS:
+        lint_py = DRAFTS_SKILLS / "ip-canon-lint" / "lint.py"
     if not lint_py.exists():
         return {"ok": False, "code": -1, "stdout": "", "stderr": "lint.py 找不到"}
     r = subprocess.run(
@@ -196,16 +267,6 @@ EXPERT_LOAD_PLAN: dict[str, dict] = {
             "3-资源 Resources/平台层-人才库/评论审稿大师.md",
             "3-资源 Resources/平台层-方法论银行/审稿方法.md",
         ],
-        "novel_idb": [
-            "2-领域 Areas/IDB-IP/canon/IDB世界观-主-v2.1.md",
-            "2-领域 Areas/IDB-IP/canon/lessons-IDB特定.md",
-            "2-领域 Areas/IDB-IP/canon/永久不解释清单-IDB-v1.1.md",
-            "2-领域 Areas/IDB-IP/canon/名词索引-IDB-v1.1.md",
-        ],
-        "novel_mnm": [
-            "2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/README.md",
-            "2-领域 Areas/Mnemosyne银河遗纪-IP/方法论银行/Mnemosyne-方法论银行-MOC.md",
-        ],
         "manuscript_required": ["{story}树状图.md", "{story}鱼骨图.md"],
         "write_target": "1-项目 Projects/{ip_dir}/{story}/.work/{story}-审稿-{timestamp}.md",
     },
@@ -219,14 +280,6 @@ EXPERT_LOAD_PLAN: dict[str, dict] = {
             "3-资源 Resources/平台层-方法论银行/人物方法.md",
             "3-资源 Resources/平台层-方法论银行/冲突方法.md",
             "3-资源 Resources/平台层-方法论银行/结构方法.md",
-        ],
-        "novel_idb": [
-            "2-领域 Areas/IDB-IP/canon/IDB世界观-主-v2.1.md",
-            "2-领域 Areas/创作管线方法论/作者品味-跨IP.md",
-        ],
-        "novel_mnm": [
-            "2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/README.md",
-            "2-领域 Areas/创作管线方法论/作者品味-跨IP.md",
         ],
         "manuscript_required": [
             "{story}树状图.md",
@@ -245,19 +298,10 @@ EXPERT_LOAD_PLAN: dict[str, dict] = {
             "3-资源 Resources/平台层-方法论银行/节奏方法.md",
             "3-资源 Resources/平台层-方法论银行/人物方法.md",
         ],
-        "novel_idb": [
-            "2-领域 Areas/IDB-IP/canon/IDB世界观-主-v2.1.md",
-            "2-领域 Areas/创作管线方法论/作者品味-跨IP.md",
-        ],
-        "novel_mnm": [
-            "2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/README.md",
-        ],
         "manuscript_required": ["{story}小说.md"],
         "write_target": "1-项目 Projects/{ip_dir}/{story}/.work/{story}小说责编-v{N}.md",
     },
 }
-
-IP_DIR_NAME = {"IDB": "IDB", "Mnemosyne": "Mnemosyne-银河遗纪"}
 
 # 触发语 → skill 名 的关键词匹配表
 # 顺序敏感:先匹配到的赢
@@ -285,9 +329,7 @@ def _lesson_roots(ip: str, story: str | None) -> list[tuple[str, Path]]:
         return []
     roots: list[tuple[str, Path]] = []
     # IP 层(canon 边的 task/lessons)
-    ip_lessons = VAULT_ROOT / "2-领域 Areas" / f"{ip}-IP" / "task" / "lessons"
-    if ip == "Mnemosyne":
-        ip_lessons = VAULT_ROOT / "2-领域 Areas" / "Mnemosyne银河遗纪-IP" / "task" / "lessons"
+    ip_lessons = IP_DIRS[ip]["area_dir"] / "task" / "lessons"
     roots.append(("ip", ip_lessons))
     # 故事层
     if story:
@@ -372,7 +414,8 @@ def write_lesson(rel_path: str, content: str, ip: str, story: str | None) -> dic
     # 备份原文(如果有)到 .work/ 下,避免误覆盖无法回滚
     if p.exists():
         try:
-            backup_dir = VAULT_ROOT / "20_Members" / WORKSTATION_USER / "Drafts" / "skills-frontend" / ".lesson-backups"
+            _buser = WORKSTATION_USER or "_shared"
+            backup_dir = VAULT_ROOT / "20_Members" / _buser / ".workstation" / "skills-frontend-lesson-backups"
             backup_dir.mkdir(parents=True, exist_ok=True)
             import datetime as _dt
             stamp = _dt.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -450,7 +493,7 @@ type: timeline-history
 # Claude CLI 实时流(镜像 transmodal-workstation 的实现)
 # ============================================================
 def build_current_context(ip: str, story: str) -> str:
-    """显式告诉 claude 当前操作的 IP × Story —— 必须每轮都新拼,不能依赖 SYSTEM_PROMPT 静态变量"""
+    """显式告诉 claude 当前操作的 IP × Story —— 必须每轮都新拼,不能依赖静态 system prompt"""
     ip_dir = IP_DIR_NAME.get(ip, ip)
     return f"""
 
@@ -465,9 +508,9 @@ def build_current_context(ip: str, story: str) -> str:
 **一律解释为上面这个 Active Story / Active IP**,不许擅自换成其它故事。
 
 特别注意:
-- 即使 vault 里其它故事(比如 杯水)有更齐备的产物,也**不准跑去读它们的目录**
+- 即使 vault 里其它故事有更齐备的产物,也**不准跑去读它们的目录**
 - 即使触发语没显式带故事名(比如用户只说"开始写作执行"),也按 Active Story = **{story}** 解释
-- 跨故事读取(比如想参考杯水的鱼骨图)必须先**显式问用户**确认
+- 跨故事读取(比如想参考别的故事的鱼骨图)必须先**显式问用户**确认
 =================================================="""
 
 
@@ -480,7 +523,7 @@ def build_claude_args(
     effort: str | None,
     yolo: bool,
 ) -> list[str]:
-    full_system_prompt = SYSTEM_PROMPT + build_current_context(ip, story)
+    full_system_prompt = system_prompt() + build_current_context(ip, story)
     args = [
         "-p",
         "--input-format", "stream-json",
@@ -503,27 +546,27 @@ def build_claude_args(
     return args
 
 
-SYSTEM_PROMPT = f"""[文案工作台 · runtime context]
-You are inside marx's Obsidian vault at {VAULT_ROOT}.
-Current user: {WORKSTATION_USER} (workspace: 20_Members/{WORKSTATION_USER}/).
+def system_prompt() -> str:
+    """运行时构建系统提示:用自动发现的 IP 列表 + 当前成员,不写死任何 IP / 用户名。"""
+    ip_list = " / ".join(IP_DIRS.keys()) or "(尚未发现 IP — 检查 2-领域 Areas/*-IP/)"
+    user = WORKSTATION_USER or "(未设置 — 请设 WORKSTATION_USER 环境变量)"
+    return f"""[文案工作台 · runtime context]
+You are inside {user}'s Obsidian vault at {VAULT_ROOT}.
+Current user: {user} (workspace: 20_Members/{user}/).
 
-This vault drives narrative IP production for two IPs: IDB and Mnemosyne 银河遗纪.
+This vault drives narrative IP production. IPs auto-discovered in this vault: {ip_list}.
 Strict workflow conventions live in CLAUDE.md — read it ONCE per session if you haven't seen it in the transcript yet.
 
-[Skill drafts available — read on demand]
+[Skills — read on demand; prefer .claude/skills/<name>/, fallback 20_Members/{user}/Drafts/skills/<name>/]
 When the user sends a trigger phrase, FIRST read the matching SKILL.md, THEN follow its loading order:
-- "结构稿提交审稿" / "开始审稿"   → 20_Members/{WORKSTATION_USER}/Drafts/skills/ip-expert-reviewer/SKILL.md
-- "开始写作执行" / "跑写执"        → 20_Members/{WORKSTATION_USER}/Drafts/skills/ip-expert-writer/SKILL.md
-- "进入责编" / "跑责编"            → 20_Members/{WORKSTATION_USER}/Drafts/skills/ip-expert-editor/SKILL.md
-
-Other supporting skill drafts (read when relevant):
-- ip-canon-lint  · 20_Members/{WORKSTATION_USER}/Drafts/skills/ip-canon-lint/SKILL.md + lint.py
-- ip-experts-roster · 20_Members/{WORKSTATION_USER}/Drafts/skills/ip-experts-roster/SKILL.md
-- ip-pipeline-router · 20_Members/{WORKSTATION_USER}/Drafts/skills/ip-pipeline-router/SKILL.md
+- "结构稿提交审稿" / "开始审稿"   → ip-expert-reviewer
+- "开始写作执行" / "跑写执"        → ip-expert-writer
+- "进入责编" / "跑责编"            → ip-expert-editor
+Supporting skills (read when relevant): ip-canon-lint (+ lint.py), ip-experts-roster, ip-pipeline-router.
 
 [Hard rules — never violate]
-1. Canon path protection: NEVER write to paths matching CLAUDE.md "Canon 路径的特殊保护" — `canon` / `超canon` / `_canon-*`. If unsure, run `python 20_Members/{WORKSTATION_USER}/Drafts/skills/ip-canon-lint/lint.py <target>` first.
-2. Governance class changes (CLAUDE.md / SOUL.md / canon files / .gitignore / team-shared configs): only DRAFT to 20_Members/{WORKSTATION_USER}/Drafts/, never directly Edit/Write.
+1. Canon path protection: NEVER write to paths matching CLAUDE.md "Canon 路径的特殊保护" — `canon` / `超canon` / `_canon-*`. If unsure, run ip-canon-lint's lint.py on the target first.
+2. Governance class changes (CLAUDE.md / SOUL.md / canon files / .gitignore / team-shared configs): only DRAFT to 20_Members/{user}/Drafts/, never directly Edit/Write.
 3. L-011: same expert cannot be reused within one story. Check `{{故事}}/state/used-experts.md` before invoking an expert role.
 4. Skill outputs go to `{{故事}}/.work/` first, NEVER directly to `{{故事}}/`. Only the user moves them out.
 
@@ -712,6 +755,19 @@ def handle_chat(ip: str, story: str, message: str) -> dict:
     }
 
 
+def novel_for_ip(ip: str) -> list[str]:
+    """该 IP 的 canon 语境:动态列出 canon/超canon 目录下的 .md + 跨 IP 品味文件(若存在)。"""
+    info = IP_DIRS.get(ip) or {}
+    out: list[str] = []
+    canon_dir = info.get("canon_dir")
+    if canon_dir and Path(canon_dir).is_dir():
+        for p in sorted(Path(canon_dir).glob("*.md")):
+            out.append(str(p.relative_to(VAULT_ROOT)))
+    if CROSS_IP_TASTE.exists():
+        out.append(str(CROSS_IP_TASTE.relative_to(VAULT_ROOT)))
+    return out
+
+
 def dry_run(ip: str, story: str, skill_name: str) -> dict:
     plan = EXPERT_LOAD_PLAN.get(skill_name)
     if not plan:
@@ -758,7 +814,7 @@ def dry_run(ip: str, story: str, skill_name: str) -> dict:
     })
 
     # === Load plan ===
-    novel = plan["novel_idb"] if ip == "IDB" else plan["novel_mnm"]
+    novel = novel_for_ip(ip)
     loaded = {
         "STANDARDS": [{"path": p, "exists": (VAULT_ROOT / p).exists()} for p in plan["standards"]],
         "NOVEL": [{"path": p, "exists": (VAULT_ROOT / p).exists()} for p in novel],
@@ -823,7 +879,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/lessons.html":
             self._send_html(LESSONS_HTML_FILE)
         elif path == "/api/ips":
-            self._send_json({"ips": list(IP_DIRS.keys())})
+            self._send_json({"ips": list(IP_DIRS.keys()), "ip_dirs": IP_DIR_NAME})
         elif path == "/api/stories":
             ip = qs.get("ip", [""])[0]
             if ip not in IP_DIRS:
@@ -964,8 +1020,9 @@ def main():
     PORT = pick_port()
 
     # 健康检查 + 大字提示
-    drafts_ok = DRAFTS_SKILLS.exists()
+    drafts_ok = bool(DRAFTS_SKILLS and DRAFTS_SKILLS.exists())
     vault_looks_right = (VAULT_ROOT / "CLAUDE.md").exists()
+    ip_summary = " / ".join(IP_DIRS.keys()) or "(none — 检查 2-领域 Areas/*-IP/)"
 
     bar = "=" * 60
     print(bar)
@@ -973,7 +1030,9 @@ def main():
     print(bar)
     print(f"  VAULT_ROOT   = {VAULT_ROOT}")
     print(f"  CLAUDE.md    = {'✓ 找到(像 vault 根目录)' if vault_looks_right else '✗ 没找到 ← cwd 可能不对!'}")
-    print(f"  Drafts/skills = {'✓ 找到' if drafts_ok else '✗ 没找到 ← skill 草稿可能没生成'}")
+    print(f"  WORKSTATION_USER = {WORKSTATION_USER or '✗ 未设置 ← 设 WORKSTATION_USER 环境变量(成员相关功能受限)'}")
+    print(f"  发现的 IP     = {ip_summary}")
+    print(f"  Drafts/skills = {'✓ 找到' if drafts_ok else '— 未用到(团队 .claude/skills/ 优先)'}")
     print(bar)
     print(f"")
     print(f"   👉  在浏览器打开:  http://localhost:{PORT}/")

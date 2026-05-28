@@ -386,7 +386,7 @@
 
     <!-- Textarea + send -->
     <div class="input-row">
-      <textarea id="input" placeholder="提示词或触发语,例如「[杯水]结构稿提交审稿」… (Enter 发送 / Shift+Enter 换行)" rows="1"></textarea>
+      <textarea id="input" placeholder="提示词或触发语,例如「[故事名]结构稿提交审稿」… (Enter 发送 / Shift+Enter 换行)" rows="1"></textarea>
       <button class="send-btn" id="send-btn">发送</button>
     </div>
 
@@ -524,6 +524,7 @@ function setContextPercent(pct) {
 async function init() {
   try {
     const d = await fetchJSON("/api/ips");
+    state.ipDirs = d.ip_dirs || {};
     const sel = $("#ip-select");
     d.ips.forEach(ip => {
       const o = document.createElement("option");
@@ -629,7 +630,7 @@ newNameInput.addEventListener("input", () => {
   const name = newNameInput.value.trim();
   if (!name) { newPreview.textContent = "(填了名字后会显示)"; return; }
   if (/[\\/:*?"<>|]/.test(name)) { newPreview.textContent = "✗ 含非法字符"; return; }
-  const ipDir = state.ip === "IDB" ? "IDB" : "Mnemosyne-银河遗纪";
+  const ipDir = (state.ipDirs && state.ipDirs[state.ip]) || state.ip;
   newPreview.textContent = `1-项目 Projects/${ipDir}/${name}/
 ├── state/current.md
 ├── timeline/history.md
@@ -937,7 +938,7 @@ $$(".skill-btn[data-skill]").forEach(btn => {
     if (!state.ip || !state.story || btn.disabled) return;
     const trigger = btn.dataset.trigger;
     const skill = btn.dataset.skill;
-    const msg = `[${state.story}]${trigger}\n\n(请先 Read 20_Members/marx/Drafts/skills/${skill}/SKILL.md 再按其加载顺序执行)`;
+    const msg = `[${state.story}]${trigger}\n\n(请先读 ${skill} 的 SKILL.md 再按其加载顺序执行)`;
     send(msg);
   });
 });
