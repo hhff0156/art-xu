@@ -1730,3 +1730,32 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 21:01:15 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `8aa8ae1` docs(marx): 存档 CLAUDE.md 压缩的规范 commit message,标记压缩提案已落地 — marx
+- `eafbfb2` vault backup: 2026-05-28 20:56:28 — marx
+- `ff91214` vault backup: 2026-05-28 20:26:28 — marx
+
+**Changes:**
+
+```
+ .../conv-1779953964591-m3g9zvu2e.meta.json         |   2 +-
+ .../conv-1779962570778-dv6lucgee.meta.json         |  12 +-
+ .../conv-1779969523791-yryswrqtj.meta.json         |  22 +
+ .../conv-1779970896197-d3cd1f7pg.meta.json         | 452 ++++++++++++++++++++
+ .../conv-1779970952810-nxcav3yjw.meta.json         |  22 +
+ .../conv-1779972775187-1sdssaiwq.meta.json         |   9 +
+ ...�要-企业落地 治理权限合规集成 builder共识与分歧.md | 470 +++++++++++++++++++++
+ ...�要-企业落地 治理权限合规集成 builder共识与分歧.md | 162 +++++++
+ .../CLAUDE-压缩-20260528/00-压缩说明与落地步骤.md  |  30 +-
+ 20_Members/marx/push-log.md                        |  27 ++
+ 10 files changed, 1197 insertions(+), 11 deletions(-)
+```
+
+---

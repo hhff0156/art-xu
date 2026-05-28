@@ -1,0 +1,50 @@
+# 默认 AI-slop 词表(每行一词/词组,# 起注释)
+# 原则:只放"普适的 AI 腔 / 营销公文腔 / 翻译腔",
+#       不放 IDB 故意用的克制句式(那是 feature 不是 bug)。
+# 用法:python qc.py 稿件.md --slop slop-default.txt
+#       某词在你的 IP 是合法手法 → 在该故事 config 的 "slop_allow" 里列出即可豁免。
+
+# —— 英文 AI tell(翻译腔最常漏进中文稿)——
+delve
+tapestry
+testament to
+vibrant
+pivotal
+realm of
+navigate the
+a profound sense
+barely above a whisper
+sent shivers
+it's not just
+in today's
+
+# —— 中文营销/公文腔 ——
+值得注意的是
+众所周知
+不言而喻
+总而言之
+综上所述
+无疑
+进一步
+在某种程度上
+彰显
+赋能
+闭环
+抓手
+深耕
+助力
+
+# —— 中文创作陈词(网文/AI 高频套路;按 IP 口味删减)——
+# 注:IDB 偏极简克制,以下多为"端着的"通用网文腔,默认开启;
+#     若与某故事的合法笔法冲突,用 slop_allow 豁免。
+嘴角勾起
+嘴角勾起一抹
+眼底闪过
+眼中闪过一丝
+不易察觉地
+仿佛要将
+空气仿佛凝固
+时间仿佛静止
+心中五味杂陈
+不由自主地
+深吸一口气

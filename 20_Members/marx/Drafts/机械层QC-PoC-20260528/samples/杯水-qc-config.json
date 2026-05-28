@@ -1,0 +1,8 @@
+{
+  "story": "杯水",
+  "_说明": "v1.3 把『傻瓜』全替换成『傻宝77』。用本 config 验证分区感知:正文应 0 残留,2 处『傻瓜』只在 changelog(元区→INFO,不误报)。",
+  "banned": ["傻瓜"],
+  "forbidden": [],
+  "slop_extra": [],
+  "slop_allow": ["她笑了"]
+}

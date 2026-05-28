@@ -4,8 +4,8 @@
   "title": "Analyze AI enterprise governance builder consen...",
   "titleGenerationStatus": "success",
   "createdAt": 1779970896198,
-  "updatedAt": 1779972914329,
-  "lastResponseAt": 1779972914329,
+  "updatedAt": 1779975262631,
+  "lastResponseAt": 1779974764749,
   "sessionId": "79356585-ba30-4f53-b2a3-8677bb868143",
   "providerState": {
     "providerSessionId": "79356585-ba30-4f53-b2a3-8677bb868143",
@@ -442,11 +442,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 22205,
-    "cacheReadInputTokens": 167829,
+    "cacheCreationInputTokens": 1361,
+    "cacheReadInputTokens": 267503,
     "contextWindow": 1000000,
-    "contextTokens": 190036,
-    "percentage": 19,
+    "contextTokens": 268866,
+    "percentage": 27,
     "contextWindowIsAuthoritative": true
   }
 }
