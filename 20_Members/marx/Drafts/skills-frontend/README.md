@@ -2,11 +2,14 @@
 date: 2026-05-27
 type: poc
 status: draft · marx 试运行
-parent: "[[IP创作操作台-A骨架B语言-总体设计-草稿-20260527]]"
-tags: [PoC, 工作台, 前端]
+parent: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
+tags:
+  - PoC
+  - 工作台
+  - 前端
 ---
 
-# IP 创作操作台 · 前端 PoC
+# 文案工作台 · 前端 PoC
 
 ## 这是什么
 
@@ -78,7 +81,7 @@ python "20_Members/marx/Drafts/skills-frontend/server.py"
 
 ## 下一步(如果 dry-run 验证 OK)
 
-按 [[IP创作操作台-A骨架B语言-总体设计-草稿-20260527]] §9 的节奏:
+按 [[文案工作台-A骨架B语言-总体设计-草稿-20260527]] §9 的节奏:
 1. 你 review [[skills/README]] 列的 9 个 skill 草稿
 2. P1 三件套(canon-lint / experts-roster / expert-reviewer)Move 到 `.claude/skills/`
 3. 选 [[杯水]] 真跑一次 P1

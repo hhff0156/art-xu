@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-IP 创作操作台 · 本机 PoC 后端(Python 3 标准库,0 依赖)
+文案工作台 · 本机 PoC 后端(Python 3 标准库,0 依赖)
 ==========================================================
 
 启动:
@@ -416,7 +416,7 @@ created: {__import__('datetime').datetime.now().isoformat(timespec='seconds')}
 
 # {story} · 状态笔记
 
-由 IP 创作操作台 PoC 自动初始化。每次通过 gate 后,本文件 frontmatter 由对应 skill 更新。
+由 文案工作台 PoC 自动初始化。每次通过 gate 后,本文件 frontmatter 由对应 skill 更新。
 """,
         encoding="utf-8",
     )
@@ -503,7 +503,7 @@ def build_claude_args(
     return args
 
 
-SYSTEM_PROMPT = f"""[IP 创作操作台 · runtime context]
+SYSTEM_PROMPT = f"""[文案工作台 · runtime context]
 You are inside marx's Obsidian vault at {VAULT_ROOT}.
 Current user: {WORKSTATION_USER} (workspace: 20_Members/{WORKSTATION_USER}/).
 
@@ -969,7 +969,7 @@ def main():
 
     bar = "=" * 60
     print(bar)
-    print(f"  IP 创作操作台 · PoC")
+    print(f"  文案工作台 · PoC")
     print(bar)
     print(f"  VAULT_ROOT   = {VAULT_ROOT}")
     print(f"  CLAUDE.md    = {'✓ 找到(像 vault 根目录)' if vault_looks_right else '✗ 没找到 ← cwd 可能不对!'}")
