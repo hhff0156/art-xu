@@ -22,8 +22,20 @@ created: 2026-05-27
 | 2026-05-27 | 银河遗纪 派系徽 · 虚空行者（黑紫 #4A2882，四芒罗盘星 + 轨迹斜线） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/bcb8810bc135b6083e22a201.png |
 | 2026-05-27 | 大橡树独立立于草地，黄金时分阳光穿透绿叶，真实感风格 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5b67bbd344ac679f9c895208.png |
 | 2026-05-27 18:00 | 筹码 · 现代心理-赌徒 · 毕赣+PTA · 2:3-one-sheet · poster-studio e2e 测试 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5886caa09fe5598bc9f50c52.png |
+| 2026-05-28 | 银河遗纪 中式概念 · 楚式凤鸟甲守卫 跪姿（鱼鳞甲/山文甲 + 断翼凤盔冠 + 汉篆军旗 + 飞檐宫殿废墟）2:3 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/e4e963834587b0e5220cc86a.png |
+| 2026-05-28 | 银河遗纪 中式概念 · 大繁荣纪要塞城（重檐殿宇 + 螭吻龙脊 + 青铜鼎阵 + 龍字旗 + 长城）3:2 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/f28d2f139e4247c5c182933f.png |
 
 ## 预览区
+
+### 2026-05-28 · 银河遗纪 中式概念（楚汉 × 哥特）
+
+**楚式凤鸟甲守卫**（鱼鳞甲 + 断翼凤盔冠 + 汉篆军旗 + 飞檐红柱斗拱宫殿废墟 + 破顶冷蓝熵光）
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/e4e963834587b0e5220cc86a.png)
+
+**大繁荣纪 中式要塞城**（层叠重檐殿宇 + 金色螭吻龙脊 + 巨型青铜鼎阵 + 龍字竖旗 + 长城入暮 + 渺小朝圣人群）
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/f28d2f139e4247c5c182933f.png)
 
 ### 2026-05-27 · 银河遗纪 字标锁定版
 
