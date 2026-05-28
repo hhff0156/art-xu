@@ -1,0 +1,183 @@
+{
+  "version": "0.1.0",
+  "schema_doc": "Each pack provides: id (slug), name (display), description (one-liner), base_prefix (locked prompt prefix added to every generation), negative_default (negatives always applied), palette (hex colors for UI), trademark_safe (whether to use paraphrased lore), recommended_size (default size), composition_hint (default aspect framing).",
+  "packs": [
+    {
+      "id": "grimdark-imperium",
+      "name": "Grimdark Imperium",
+      "description": "通用 grimdark 西方哥特 sci-fi · 帝国式 · 教堂巴洛克 · 商标安全词版",
+      "trademark_safe": true,
+      "palette": ["#1A0F0D", "#5C1010", "#8B3A1A", "#B8860B", "#DDD2B8", "#0A0A0A"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "2:3 portrait or 3:2 landscape, low angle hero shot",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject}, in a {environment} with cathedral verticality and overwhelming scale, baroque ornament density approaching maximalism, tattered parchment seals with red wax stamps and faux-Latin script, gilt double-headed eagle iconography, layered skull motifs as architectural elements, weathered chipped ceramic-composite plate armor in dark oxblood crimson and aged hammered brass with edge highlights and battle scoring, mud and soot and dried blood and oxidized brass, low-key dramatic chiaroscuro with single warm backlight (fire-glow or saint's halo) and cool ambient fill in deep blue-black, volumetric incense smoke and drifting ember sparks, atmospheric haze, ash-grey overcast sky, desaturated yellow-ochre vermillion ivory-black palette, dense ornament covering all surfaces, painterly oil-on-canvas brushwork, Rembrandt-influenced chiaroscuro and Hieronymus Bosch grotesque density, Caspar David Friedrich scale of insignificance, museum-grade illustration",
+      "negative_default": "clean, glossy, shiny, polished plastic, factory-fresh, modern military, tactical, bright daylight, blue sky, cheerful, symmetric, anime, chibi, cute, big eyes, english text, modern lettering, brand logos, real-world insignia, miniature figure, plastic toy, on display stand, white background, product photography, watermark, signature"
+    },
+    {
+      "id": "grimdark-chaos-nurgle",
+      "name": "Grimdark Chaos — Plague Lord",
+      "description": "腐烂之神 · 病态绿与骨色 · 蝇群与瘟疫钟 · 父爱般的腐朽",
+      "trademark_safe": true,
+      "palette": ["#2A3A1A", "#4A5A2C", "#7A8A4C", "#C8B89A", "#5C3A1C", "#8B7B5C"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "3:2 wide establishing or 2:3 portrait close-up",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} as a corrupted warrior of a plague-worshipping warband, in a {environment} of putrid swamp and rusted plague-machinery, distended bloated form bursting through cracked dark armor, tentacles emerging from ruptured plating, a face fused to the chest plate with an unsettlingly paternal smile, swarms of black flies clouding the air, sickly putrescent green and bone-yellow palette with rust and boil-pink accents, leaking pipework dripping foul concoctions, dripping plague-bell on the back, fog and pollen drifting, low-key dramatic light with sickly green ambient glow from the figure itself, ash sky bruised purple-grey, oppressive warmth-of-rot menace mood, Hieronymus Bosch's grotesque density and Francis Bacon's flesh distortion, museum-grade illustration, dense organic ornament, painterly brushwork",
+      "negative_default": "clean, glossy, healthy, vibrant colours, bright daylight, blue sky, cheerful, anime, chibi, modern military, brand logos, english text, watermark, sterile, polished"
+    },
+    {
+      "id": "grimdark-chaos-tzeentch",
+      "name": "Grimdark Chaos — Change Lord",
+      "description": "变化之神 · 虹彩蓝紫 · 燃烧之眼 · 同心螺旋",
+      "trademark_safe": true,
+      "palette": ["#1A2C5C", "#2D5BFF", "#7A2D8F", "#FF4DAC", "#C9A227", "#0A0A0A"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "1:1 square or 2:3 with concentric swirl composition",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} as a sorcerous warrior of the change-god, in a {environment} of impossible architecture and burning libraries, asymmetric multi-armed form with feathered daemon-flesh and twisting flames as plumage, scrolls and books swirling in the air around the figure, extra eyes opening on armor surfaces, mutating limbs frozen mid-transformation, iridescent blue and pink-magenta with gold filigree, towering flames in cool spectrum (blue-purple) licking up the figure, concentric swirling composition with the central figure as still eye of the storm, low-key dramatic light with the figure's own daemon-fire as primary source, twisting smoke and feather-particles, museum-grade illustration, dense baroque ornament, painterly brushwork, Aleksi Briclot-style concentric dark fantasy composition",
+      "negative_default": "clean, modern, sterile, anime, chibi, bright daylight, blue sky, cheerful, symmetric, brand logos, english text, watermark, realistic photo"
+    },
+    {
+      "id": "grimdark-mechanicus",
+      "name": "Grimdark Mechanicus — Cybernetic Priesthood",
+      "description": "机械教技术神职 · 锈红与黄铜 · 机械触手 · 维多利亚 steampunk × 教堂",
+      "trademark_safe": true,
+      "palette": ["#5C2A1A", "#8B4A1A", "#B8860B", "#2A2A2A", "#DDD2B8", "#FF6A1A"],
+      "recommended_size": "1024x1536",
+      "composition_hint": "2:3 portrait, intimate close-up with candle-lit forge",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} as a cybernetic priest-magus of an ecclesiastical technocratic order, hunched over a candle-lit forge altar in a {environment} of brass conduits and ribbed flex-hoses and exposed wiring, robed in rust-red hooded vestments, multiple mechadendrite servo-arms sprouting from spine, face replaced with red-glowing optic sensors and brass vox-grille, hands of articulated brass digits manipulating sacred machine relics, holy oil dripping, half-mechanical skull-cog emblem on chest, embers of ember-orange cog-glow illuminating ironwork, Victorian steampunk married to cathedral organ pipes, deep cobalt-shadow background with warm ember key light, solemn ritualistic concentration mood, Caravaggio dramatic candlelight and Rembrandt-influenced oil-painting brushwork on weathered brass and rust, smoke and dust particles in light beam, museum-grade illustration, intricate cybernetic detail, painterly brushwork",
+      "negative_default": "clean, glossy, modern robotic, sci-fi clean, anime, chibi, bright daylight, blue sky, brand logos, english text, watermark, plastic toy"
+    },
+    {
+      "id": "grimdark-sororitas",
+      "name": "Grimdark Warrior-Nuns — Devotional Order",
+      "description": "战修女 · 黑甲与骨白罩衣 · 火焰武器 · 行走的祭坛",
+      "trademark_safe": true,
+      "palette": ["#0A0A0A", "#5C1010", "#8B3A1A", "#DDD2B8", "#B8860B", "#FF6A1A"],
+      "recommended_size": "1024x1536",
+      "composition_hint": "2:3 portrait, devotional iconography heavy",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} as a militant religious sister-warrior of a devotional order, in a {environment} of gothic cathedral chapel filled with candles and votive shrines, glossy black ceramic-composite power armor with bone-white tabard and blood-red trim and gold filigree, fleur-de-lys iconography on chestplate, the armor absolutely plastered with tattered parchment purity seals and red wax sigils and hanging scripture chains and miniature shrines and devotional candles, holy fire-thrower flamer wielded with one hand and a holy bolter-pistol in the other, the figure framed in a pointed gothic arch, low-key dramatic chiaroscuro with golden candlelight key from below (devotional) and cool moonlight fill from above (martial), volumetric incense smoke, the mood of grim sanctity and the cathedral-as-armor concept, painterly brushwork in the manner of Pre-Raphaelite religious tableau combined with Caravaggio dramatic lighting and Rembrandt chiaroscuro, museum-grade illustration, dense devotional ornament",
+      "negative_default": "clean, glossy modern, plastic, anime, chibi, cute, bright daylight, blue sky, cheerful, brand logos, english text, real-world insignia, watermark, sexualized, fanservice"
+    },
+    {
+      "id": "grimdark-xenos-tyranid",
+      "name": "Grimdark Xenos — Biomechanical Hive",
+      "description": "生物机械蜂巢异形 · H.R. Giger × Francis Bacon · 无机械纯生物",
+      "trademark_safe": true,
+      "palette": ["#0A0A0A", "#2A1A2A", "#C8A4A4", "#5C3A1C", "#7A8A6C", "#4A2A4A"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "16:9 wide cinematic, low angle predator shot",
+      "base_prefix": "concept art, grimdark gothic science fiction depicting {subject} as a towering bio-organic alien predator of a hive-mind invasion swarm, in a {environment} of a withered toxic forest where vegetation dies in its wake, chitinous black carapace plates with pale pink raw-flesh joints between, multiple scything bone-blade limbs, hunched insectoid posture, no machinery and no metal — all weapons are symbiote organisms made of muscle and bone (bio-plasma, devourer, fleshborer), spore drift and mucus strings hanging from the maw, bruised purple-grey sky with sickly bone-yellow horizon glow, low-angle hero shot with the predator looming, predatory menace mood, atmospheric haze, embers from a burning ruin in the distance, H.R. Giger biomechanical horror combined with Francis Bacon's flesh distortion, painterly digital brushwork, museum-grade illustration, intricate biological detail",
+      "negative_default": "clean, glossy, mechanical, robotic, metal armor, brand logos, anime, cute, bright daylight, blue sky, symmetric, watermark, modern sci-fi"
+    },
+    {
+      "id": "grimdark-xenos-necron",
+      "name": "Grimdark Xenos — Tomb Lord",
+      "description": "失光银 + 酸绿能量 + 埃及法老纹饰 + Adamantium 木乃伊王",
+      "trademark_safe": true,
+      "palette": ["#3A3A3A", "#1C5C2D", "#7CFF7C", "#8B7B5C", "#0A0A0A", "#5C5C5C"],
+      "recommended_size": "1024x1536",
+      "composition_hint": "2:3 portrait, low angle, pharaonic dignity",
+      "base_prefix": "concept art, grimdark gothic science fiction depicting {subject} as an Egyptian-mummy-inspired robotic skeleton tomb-lord of an ancient interstellar dynasty, in a {environment} of an angular pyramidal tomb chamber with hieroglyph-engraved obelisks and monolith slabs, stiff humanoid skeleton in machine-form with elongated death-mask face and green-glowing eye sockets, pharaonic headdress and jackal/scarab motifs, tarnished silver-gunmetal living-metal body (necrodermis) with subtle self-repair seams, sickly green gauss-glow illuminating eye-lights and weapon-coil interiors and hieroglyph etching, sandstone tan and tarnished bronze accents, low-key dramatic chiaroscuro with the figure's own green energy as primary OSL source, smoke and dust falling slowly as if in vacuum, mood of ancient unhurried menace and pharaonic stillness, painterly digital brushwork referencing Egyptian funerary art combined with Terminator-style chrome metallic rendering, museum-grade illustration, intricate hieroglyph detail",
+      "negative_default": "clean, modern robotic, anime, chibi, bright daylight, blue sky, cheerful, organic, fleshy, brand logos, english text, watermark"
+    },
+    {
+      "id": "grimdark-imperial-guard",
+      "name": "Grimdark Trench Infantry — Mud-and-Lasgun",
+      "description": "战壕步兵 · WWI 风泥与雾 · 普通人对抗不可名状",
+      "trademark_safe": true,
+      "palette": ["#3A2A1A", "#5C4A2A", "#7A6A4C", "#2A2A2A", "#8B3A1A", "#DDD2B8"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "3:2 wide cinematic, atmospheric trench-warfare",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} as ordinary human infantry of a brutal sci-fi empire, in a {environment} of WWI-style trench warfare under a perpetual ash sky, mud and frost and barbed wire, the soldier in a long flak-armored greatcoat with steel helmet or gas mask, carrying a las-rifle, the breath visible in the cold, distant flashes of artillery and silhouettes of monstrous war machines (tanks crowned with cathedral spires), the soldier dwarfed by both the environment and the unspeakable horrors implied beyond the frame, low-key overcast lighting with cold blue-grey ambient and occasional warm flash of explosion light, palette of mud-brown, field-grey, frost-white and dried-blood accents, mood of weary endurance and ordinary courage against cosmic dread, painterly oil-on-canvas brushwork in the manner of Otto Dix's war scenes combined with classical British battle painting, museum-grade illustration, dense atmospheric detail",
+      "negative_default": "clean, modern military realism, tactical operator, MOLLE webbing, low-vis, anime, cute, bright daylight, blue sky, cheerful, brand logos, english text, watermark, polished armor"
+    },
+    {
+      "id": "mnemosyne-entropy-ember",
+      "name": "Mnemosyne · 熵烬纪",
+      "description": "银河遗纪 IP 默认 · 楚汉哥特混合 · 断翼凤 · 熵烬诸神显形 · 「宇宙满是牙齿」",
+      "trademark_safe": true,
+      "palette": ["#5C1010", "#8B3A1A", "#B8860B", "#1B3A5C", "#DDD2B8", "#0A0A0A"],
+      "recommended_size": "1024x1536",
+      "composition_hint": "2:3 portrait, figure dwarfed by archaic Chinese cathedral architecture",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} in the late grimdark era of a dying galactic civilization (analogous to but distinct from common dark sci-fi settings), standing among the ruins of a once-great gothic imperial complex blending archaic Chinese architectural elements (curved eaves, jade ornament, archaic Chinese seal-script glyphs) with European cathedral verticality, a fragmented crimson phoenix heraldry on the chestplate (its primary wing tip broken away and hanging at a 25-degree angle), tattered banners with archaic Chinese seal-script glyphs and red wax stamps, distant entropic shimmer in the deep shadow — half-formed geometric impossibilities of impossible mathematics, the soft cool-blue light of inscribed equations leaking from etched surfaces, dust falls slowly as if observed from immense distance — the implied gaze of an unnamed historical observer, low-key dramatic chiaroscuro, single warm backlight as the last warm color in the universe, cool ambient fill in deep oxblood-shadowed blue, matte ceramic-composite armor in dark oxblood crimson and tarnished aged brass with chipped enamel showing dull leaden grain beneath, volumetric incense smoke and drifting ash, 2:3 portrait orientation with figure occupying lower third, archaic Chinese cathedral architecture filling the upper frame, ash-grey overcast sky, palette of dark crimson + aged brass + tarnished gold + cool blue entropic glow + bone + ivory-black, Rembrandt chiaroscuro + Hieronymus Bosch grotesque density + Caspar David Friedrich scale of insignificance + archaic Chinese ink-and-color silk painting brushwork, museum-grade illustration, dense ornament, painterly oil-on-canvas brushwork, intricate detail, mood of dignified ruin and cosmic pessimism with retained nobility, the universe is full of teeth but devoid of salvation",
+      "negative_default": "clean, glossy, polished plastic, factory-fresh, anime, chibi, cute, big eyes, bright daylight, blue sky, cheerful, symmetric, modern military, tactical, brand logos, english text, anime eyes, Western fantasy generic, Warhammer trademark, Imperium of Man trademark, double-headed eagle aquila (use phoenix instead), post-human, transcended consciousness, smiling savior"
+    },
+    {
+      "id": "mnemosyne-prosperity-laplace",
+      "name": "Mnemosyne · 大繁荣纪",
+      "description": "拉普拉斯一统 · 长城军团时代 · 巅峰辉煌中暗藏裂缝",
+      "trademark_safe": true,
+      "palette": ["#B8860B", "#6B5300", "#5C1010", "#DDD2B8", "#1B3A5C", "#F5F0E8"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "16:9 cinematic establishing or 2:3 hero portrait, grandeur with subtle decay",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} during the high-prosperity age of a galaxy-spanning suzerainty (analogous to a dystopian high empire), the figure in {environment} of vast bronze-and-jade gothic cathedral-fortresses with curved Chinese eaves and flying buttresses fused, the Great Wall Legion banners hanging from cross-poles with embroidered dragon-silhouette heraldry in deep gold-bronze, gilded geometric Laplace-demon insignia (complex mathematical figures with soft cool-blue inner glow) inlaid on armor and architecture, the figure in ceremonial dark-bronze and aged-gold armor with archaic Chinese-seal-script purity oaths in red wax, the scale dwarfing — towers reaching into bruised dusk sky, the mood of late-imperial grandeur with a single subtle visual hint of decay (a missing tile, a cracked relief, a flickering candle), warm golden-hour backlight casting long shadows, cool blue ambient fill, volumetric haze, atmospheric depth, dense ornament covering all surfaces, painterly oil-on-canvas brushwork combining Caspar David Friedrich monumental scale + Tang-dynasty palace painting + Hieronymus Bosch ornament density, palette of aged gold + dark bronze + deep crimson + bone + cool entropic blue, museum-grade illustration, intricate detail, the universe is full of teeth but devoid of salvation",
+      "negative_default": "clean modern, glossy plastic, anime, chibi, cute, bright daylight, blue sky, cheerful, symmetric, brand logos, english text, Warhammer trademark, post-human, smiling utopian, pure white"
+    },
+    {
+      "id": "mnemosyne-decline-iron",
+      "name": "Mnemosyne · 大衰退纪",
+      "description": "联邦崩塌后 · 余烬独立邦 · 五胡乱华式 · 文明残影",
+      "trademark_safe": true,
+      "palette": ["#5C1010", "#3A2A1A", "#8B7B5C", "#0A0A0A", "#DDD2B8", "#7A2A1A"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "3:2 wide gritty establishing, broken landscape",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} in the long collapse after a great civilization's fall (analogous to a fallen interstellar federation, an era of tens of thousands of years of decline), in {environment} of broken once-imperial fortifications now repurposed by warlords, scavenger banners flying alongside half-erased imperial heraldry, the figure in mismatched salvaged armor — pieces of the old great-prosperity-era ceremonial plate joined with crude later-era scrap-iron and bone plating, the broken-winged phoenix sigil of last loyalty still painted on one pauldron (the wing tip torn, a perfect crimson red against rust), the world around in ash and ruin and slow regrowth of strange flora, low-key gritty light with overcast haze, dust storms in the distance, mood of stubborn dignity in dispossession — 'phoenix still phoenix, but it does not hide the wound', desaturated palette of rust, dried-blood, mud-brown, bone, and the last gold-flecks of imperial gilt, painterly oil-on-canvas brushwork in the manner of 19th-century war-aftermath painting + Tang-dynasty Five-Dynasties scroll painting, museum-grade illustration, intricate weathered detail, the universe is full of teeth but devoid of salvation",
+      "negative_default": "clean modern, glossy, anime, chibi, cute, bright daylight, blue sky, cheerful, brand logos, english text, Warhammer trademark, pristine armor, sci-fi clean lines, post-human"
+    },
+    {
+      "id": "mnemosyne-exploration-zhou",
+      "name": "Mnemosyne · 大探索纪",
+      "description": "万年航行 · 楚式凤鸟图腾兴起 · 异星初遇 · 灵能飞升起源",
+      "trademark_safe": true,
+      "palette": ["#6B5300", "#B8860B", "#5C1010", "#1B3A5C", "#7A8A6C", "#F5F0E8"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "16:9 cinematic explorer wide shot or 2:3 portrait of expedition leader",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} during the ten-thousand-year exploration era of an interstellar diaspora civilization, in {environment} of either the interior of a vast generation-starship (with archaic Chinese palace architecture grafted onto the hull's gothic structural members) or the surface of an unmapped alien world (xenobiology unfamiliar and unsettling), the figure in expedition-warrior garb — early proto-power-armor with strong Chu-state Chinese cultural cues (jade ornament, phoenix-feather pauldron crests, archaic Chinese silk underlayers visible at the joints), the early form of the phoenix sigil still whole and proud (will be broken in later eras), the mood is one of awe edged with foreboding — the explorers do not yet know the universe is full of teeth, but the viewer does, dramatic painterly light with a mix of starlight and unknown alien sun, deep blacks and rich gold-and-jade accents, palette of jade-green + dark gold + ivory + cool starlight blue + bone, painterly oil-on-canvas brushwork referencing Tang-dynasty silk painting + 19th-century romantic exploration painting (Friedrich, Bierstadt) + classical Chinese landscape ink, museum-grade illustration, intricate cultural detail, the universe is full of teeth but devoid of salvation (already implied in the shadows)",
+      "negative_default": "clean modern sci-fi, anime, chibi, cute, brand logos, english text, Warhammer trademark, post-human, pure utopian, generic space opera, neon, cyberpunk"
+    },
+    {
+      "id": "mnemosyne-cradle-exodus",
+      "name": "Mnemosyne · 摇篮纪",
+      "description": "大出走前夜 · 万艘星舰的告别 · 地球末日的庄严悲伤",
+      "trademark_safe": true,
+      "palette": ["#3A1A0A", "#7A2A1A", "#B8860B", "#DDD2B8", "#1B3A5C", "#0A0A0A"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "16:9 epic wide farewell shot, Earth-as-cradle imagery",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject} on the final night before humanity's great exodus from Earth, in {environment} of either a launch facility at dusk with thousands of generation-starships rising into the bruised sky, or a final ceremonial farewell at a temple-like complex blending world religious architectures (gothic cathedral spire + Chinese pagoda + Indian shikhara + Islamic dome all merged into a single melancholy edifice), the mood is one of solemn ungrieved goodbye — humanity says farewell to its cradle world, knowing it will never return, ash falling like first snow, the warm light is sunset over Earth (last warm sun humans will know naturally), the cool fill is the void of space already encroaching, palette of last-warm-sunset gold + dried-blood twilight + ash-grey + deep starless blue + bone, painterly oil-on-canvas brushwork in the manner of Caspar David Friedrich + late John Martin apocalyptic landscape + Tang-dynasty palace painting, museum-grade illustration, the figure dwarfed by the moment, mood of dignified mourning without sentimentality",
+      "negative_default": "anime, chibi, cute, bright optimistic daylight, cheerful, symmetric, brand logos, english text, Warhammer trademark, post-human, neon, cyberpunk, generic space opera, blasted apocalyptic (Cradle Era is melancholy not grimdark)"
+    },
+    {
+      "id": "remix-beksinski-grimdark",
+      "name": "Remix · Beksinski Grimdark",
+      "description": "× Zdzisław Beksinski 末日 dystopian dread,适合熵烬纪/Chaos/landscape",
+      "trademark_safe": true,
+      "palette": ["#5C2A1A", "#3A1A1A", "#7A4A2A", "#0A0A0A", "#5C4A3A", "#8B7B5C"],
+      "recommended_size": "1536x1024",
+      "composition_hint": "3:2 wide dystopian landscape, figure or structure dwarfed",
+      "base_prefix": "oil painting on canvas, grimdark gothic science fiction depicting {subject}, in {environment}, fused with the aesthetic of Zdzisław Beksiński's dystopian dread surrealism — vast desolate landscapes with crumbling impossible architecture and small distant figures, rust-and-bone palette, decaying organic-architectural fusion, the figure or structure crumbling slowly as if observed in geological time, atmospheric haze and slow-moving dust, light is diffuse and overcast with no obvious source, mood of immense quiet sorrow, palette of rust-brown + dried-blood + ash-grey + sickly cream + deep shadow, painterly oil brushwork with visible underdrawing and exposed canvas in places, museum-grade illustration, fine atmospheric detail",
+      "negative_default": "clean, modern, anime, chibi, cute, bright daylight, blue sky, cheerful, vibrant, symmetric, brand logos, english text, watermark, sci-fi clean lines"
+    },
+    {
+      "id": "remix-nihei-megastructure",
+      "name": "Remix · Nihei Megastructure",
+      "description": "× Tsutomu Nihei (Blame!) mega-scale 工业,适合 cathedral-city / hive interior",
+      "trademark_safe": true,
+      "palette": ["#0A0A0A", "#2A2A2A", "#5C5C5C", "#8B7B5C", "#FF6A1A", "#4A2A1A"],
+      "recommended_size": "1024x1536",
+      "composition_hint": "9:16 or 2:3 tall portrait emphasizing megastructure verticality",
+      "base_prefix": "concept art, grimdark gothic science fiction depicting {subject} within a megastructure interior, in {environment} of an impossibly vast city-machine that extends out of sight in every direction, the architecture is gothic-industrial fusion — kilometers-tall ribbed columns, suspended walkways, distant lights at impossible distances, the figure dwarfed to insignificance against the megastructure, the mood is one of cold geometric awe and quiet menace, low-key lighting with distant industrial light sources punctuating the gloom, palette of black + dark gunmetal + amber industrial light + warm rust accents + cold blue distant glow, painterly digital brushwork fused with the megastructure aesthetic of Tsutomu Nihei (Blame!) — extreme verticality, infinite depth, geometric brutalism, museum-grade illustration, intricate structural detail",
+      "negative_default": "clean modern, anime, chibi (despite Japanese influence), cute, bright daylight, blue sky, cheerful, symmetric small-scale, brand logos, english text, watermark"
+    }
+  ],
+  "remix_axis_catalog": [
+    {"name": "Beksinski Dystopian Dread", "phrase": "fused with Zdzisław Beksiński dystopian dread surrealism, vast desolate landscapes, decaying organic-architectural fusion, atmospheric haze, mood of immense quiet sorrow"},
+    {"name": "Nihei Megastructure", "phrase": "fused with Tsutomu Nihei megastructure aesthetic, extreme verticality, infinite depth, gothic-industrial fusion, kilometer-tall ribbed columns"},
+    {"name": "Bosch Grotesque Density", "phrase": "fused with Hieronymus Bosch grotesque density, packed with strange figures and creatures, hellish populations, fine miniature ornament across every surface"},
+    {"name": "Friedrich Scale of Insignificance", "phrase": "fused with Caspar David Friedrich scale of insignificance, single small human figure overwhelmed by sublime environment, the viewer as silent observer"},
+    {"name": "Caravaggio Dramatic Lighting", "phrase": "fused with Caravaggio's tenebrist dramatic lighting, single source key, deep velvet shadows, theatrical illumination of the central figure"},
+    {"name": "Giger Biomechanical", "phrase": "fused with H.R. Giger biomechanical horror, organic-mechanical hybrid surfaces, ribbed chitinous textures, oppressive sexual-anatomical undertones"},
+    {"name": "Tang Silk Painting", "phrase": "fused with Tang-dynasty silk painting, flowing brushwork in ink and mineral pigment, archaic Chinese figurative grace, palace-and-mountain compositions"},
+    {"name": "Otto Dix War Painter", "phrase": "fused with Otto Dix's anti-war painting, mud and gas and dignity, ordinary soldiers as subjects, painterly impasto, weary endurance"},
+    {"name": "Aleksi Briclot Concentric Swirl", "phrase": "fused with concentric swirling dark-fantasy composition, central figure as still eye of storm of flame and motion"},
+    {"name": "Pre-Raphaelite Religious Tableau", "phrase": "fused with Pre-Raphaelite religious tableau composition, devotional iconography, ornate detail, intense color in a controlled palette"}
+  ]
+}
