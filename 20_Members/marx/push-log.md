@@ -1162,3 +1162,166 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 12:49:50 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `76a0fc8` vault backup: 2026-05-28 12:41:53 — marx
+- `791cd95` vault backup: 2026-05-28 10:11:52 — marx
+
+**Changes:**
+
+```
+ .../conv-1779901850347-3amxgul0u.meta.json         |  14 +-
+ .../conv-1779902723943-kk60yp2ny.meta.json         |  14 +-
+ ...ansmodal-前端idle-watchdog-补丁草稿-20260528.md | 269 +++++++++++++++++++++
+ 20_Members/marx/attachments/图片URL.md             |  12 +
+ 20_Members/marx/push-log.md                        |  53 ++++
+ ...why-ai-raises-expectations-not-unemployment-原.md |   0
+ ...ai-generated-impersonation-原推文-https-x-com-.md |   0
+ ...osopher-amanda-askell-on-fake-blog-posts-under.md |   0
+ ...x-ceo-aaron-levie-on-why-ai-will-not-kill-jobs.md |   0
+ ...an-burazin-on-why-aws-and-azure-cannot-run-aut.md |   0
+ .../every-ceo-dan-shipper-on-the-pope-s-ai-moment.md |   0
+ ...s-partner-nikunj-kothari-on-why-vcs-must-build.md |   0
+ ...-self-improving-agent-recipe-with-llm-as-judge.md |   0
+ ...n-the-mad-podcast-why-aws-and-azure-cannot-run.md |   0
+ ...-vcs-who-ship-code-原推文-https-x-com-nikunj-s.md |   0
+ ...ainer-peter-steinberger-on-dependency-diets-an.md |   0
+ ...ger-on-dependency-dieting-and-token-efficient-.md |   0
+ ...tokenmaxxing-system-building-and-codex-vs-clau.md |   0
+ ...-pm-peter-yang-on-tokenmaxxing-and-skill-files.md |   0
+ ...-why-aws-and-azure-cannot-run-autonomous-ai-原.md |   0
+ ...-cannot-run-autonomous-ai-人物_ivan_burazin-公.md |   0
+ ...eo-garry-tan-on-using-three-frontier-models-as.md |   0
+ ...��物_aaron_levie-ceo-of-公司_box-on-ai-and-jobs.md |   0
+ ...-on-why-ai-will-not-kill-jobs-原推-https-x-com-l.md |   0
+ ...-why-ai-doesn-t-kill-jobs-it-raises-everyone-s-2.md |   0
+ ...ie-why-ai-doesn-t-kill-jobs-it-raises-everyone-s.md |   0
+ .../2026-05-27/人物_aaron_levie-公司_box-ceo-2.md  |   0
+ ...�_aaron_levie-公司_box-ceo-on-ai-就业与-无限期待.md |   0
+ ...-公司_box-ceo-why-the-ai-kills-jobs-thesis-keeps.md |   0
+ .../2026-05-27/人物_aaron_levie-公司_box-ceo.md    |   0
+ .../人物_aaron_levie-反驳-ai-抢工作-的悲观论.md    |   0
+ ...kell-disclaims-any-blog-posts-attributed-to-her-.md |   0
+ ...skell-philosopher-and-ethicist-at-公司_anthropic.md |   0
+ ...manda_askell-philosopher-ethicist-公司_anthropic.md |   0
+ ...ll-public-notice-on-fake-blog-posts-under-her--2.md |   0
+ ...kell-public-notice-on-fake-blog-posts-under-her-.md |   0
+ ...ll-公司_anthropic-philosopher-ethicist-a-short-i.md |   0
+ ...manda_askell-公司_anthropic-philosopher-ethicist.md |   0
+ ...公司_anthropic-哲学家提醒-那些-我写的博客-不是我.md |   0
+ .../2026-05-27/人物_amanda_askell-防冒名声明.md    |   0
+ ...notices-the-pope-echoing-公司_every-from-2024-原.md |   0
+ ...dan_shipper-the-pope-babel-and-every-from-2024-2.md |   0
+ ...�_dan_shipper-the-pope-babel-and-every-from-2024.md |   0
+ ...ipper-公司_every-ceo-the-pope-accidentally-on-ai.md |   0
+ .../人物_dan_shipper-公司_every-ceo-的两条引用.md  |   0
+ .../2026-05-27/人物_dan_shipper-公司_every-ceo.md  |   0
+ ...-on-making-agents-self-improve-via-skill-files-a.md |   0
+ ...sident-ceo-of-公司_y_combinator-on-running-概念_.md |   0
+ ...urn-skill-files-into-self-improving-systems-wi-2.md |   0
+ ...-turn-skill-files-into-self-improving-systems-wi.md |   0
+ ...公司_y_combinator-ceo-详解-llm-as-judge-评测闭环.md |   0
+ .../人物_garry_tan-公司_y_combinator-ceo.md        |   0
+ ...人物_garry_tan-公司_y_combinator-president-ceo.md |   0
+ ...��司_ycombinator-president-ceo-use-frontier-model.md |   0
+ ..._garry_tan-用三个前沿模型当评委逼-skill-自我迭代.md |   0
+ ...daytona-on-人物_matt_turck-why-aws-and-azure-c-2.md |   0
+ ...n-daytona-on-人物_matt_turck-why-aws-and-azure-c.md |   0
+ ...zin-on-mad-podcast-why-aws-and-azure-cannot-run-.md |   0
+ ...n-on-人物_matt_turck-s-mad-podcast-why-aws-and-a.md |   0
+ ...n-公司_daytona-ceo-on-the-mad-podcast-why-aws-an.md |   0
+ ...公司_daytona-ceo-on-人物_matt_turck-s-mad-podcas.md |   0
+ ...interviews-人物_ivan_burazin-on-the-mad-podcast-.md |   0
+ ...��_ivan_burazin-why-公司_aws-and-公司_microsoft_az.md |   0
+ ...ari-on-why-a-vc-has-to-build-原推-https-x-com-ni.md |   0
+ ...�物_nikunj_kothari-partner-at-公司_fpv_ventures.md |   0
+ .../人物_nikunj_kothari-why-this-vc-builds-2.md    |   0
+ .../人物_nikunj_kothari-why-this-vc-builds.md      |   0
+ ...�物_nikunj_kothari-为什么-vc-也得亲自下场写代码.md |   0
+ ...ari-公司_fpv_ventures-partner-on-why-vcs-should-.md |   0
+ ...ari-公司_fpv_ventures-partner-why-this-vc-keeps-.md |   0
+ .../人物_nikunj_kothari-公司_fpv_ventures-partner.md |   0
+ ...thari-公司_fpv_ventures-合伙人-vc-必须亲自-build.md |   0
+ ...��_peter_steinberger-maintainer-of-产品_openclaw.md |   0
+ ...berger-on-the-产品_openclaw-dependency-purge-and.md |   0
+ ...rger-purging-deps-from-产品_openclaw-and-a-war-2.md |   0
+ ...berger-purging-deps-from-产品_openclaw-and-a-war.md |   0
+ ...berger-产品_openclaw-creator-killing-fat-deps-wr.md |   0
+ ...��_peter_steinberger-产品_openclaw-公司_openai-2.md |   0
+ ...rger-产品_openclaw-公司_openai-on-dep-bloat-and-.md |   0
+ ...�物_peter_steinberger-产品_openclaw-公司_openai.md |   0
+ ...teinberger-产品_openclaw-的依赖瘦身与-skill-减肥.md |   0
+ ...inberger-给-公司_openclaw-瘦身-给-skill-作者提醒.md |   0
+ ...codex-vs-claude-tokenmaxxing-and-systems-first-2.md |   0
+ ...g-codex-vs-claude-tokenmaxxing-and-systems-first.md |   0
+ ..._yang-codex-vs-claude-tokenmaxxing-systems-first.md |   0
+ ...g-on-codex-vs-claude-tokenmaxxing-and-shipping-w.md |   0
+ ...oduct-at-公司_roblox-on-coding-agents-概念_token.md |   0
+ .../人物_peter_yang-product-at-公司_roblox.md      |   0
+ .../人物_peter_yang-product-公司_roblox.md         |   0
+ ...公司_roblox-pm-ai-newsletter-operator-codex-vs-c.md |   0
+ ...-公司_roblox-pm-runs-a-140k-reader-ai-newsletter.md |   0
+ ...�_peter_yang-公司_roblox-pm-先建系统才是新的-mvp.md |   0
+ .../2026-05-27/公司_box-ceo-人物_aaron_levie.md    |   0
+ .../2026-05-27/公司_every-ceo-人物_dan_shipper.md  |   0
+ .../公司_fpv_ventures-partner-人物_nikunj_kothari.md |   0
+ .../公司_y_combinator-ceo-人物_garry_tan.md        |   0
+ ...tures-partner-人物_nikunj_kothari-on-application.md |   0
+ ...�司_cursor-trained-模型_composer_2-on-公司_fire.md |   0
+ .../人物_garry_tan-on-playing-the-new-game.md      |   0
+ .../人物_peter_steinberger-on-agentic-dev-tooling.md |   0
+ .../人物_swyx-on-ai-infra-going-vertical.md        |   0
+ ...on-using-产品_claude_code-for-non-technical-work.md |   0
+ ...zara_zhang-on-her-shifting-coding-agent-workflow.md |   0
+ ...-engineering-how-we-contain-claude-across-produc.md |   0
+ ...物_aaron_levie-on-why-ai-hasn-t-stopped-enterpris.md |   0
+ ...ark-vc-人物_matt_turck-on-the-boring-ai-scenario.md |   0
+ ...eplit-ceo-人物_amjad_masad-receives-jordan-medal.md |   0
+ ...人物_guillermo_rauch-on-feedback-and-next-js-nig.md |   0
+ .../AI Digest/2026-05-27 AI Builders Digest.md     |   0
+ .../AI Digest/2026-05-28 AI Builders Digest.md     |   0
+ ...evie-token-cost-is-the-new-enterprise-pain-point.md |   0
+ .../2026-05-20/andrej-karpathy-joins-anthropic.md  |   0
+ ...gineering-scaling-managed-agents-decoupling-the-.md |   0
+ ...new-in-claude-managed-agents-self-hosted-sandbox.md |   0
+ .../claude-the-problem-solvers-featuring-scott-wu.md |   0
+ ...garry-tan-tokenmaxxing-winfs-revisited-as-gbrain.md |   0
+ ...-project-genie-expansion-computational-discovery.md |   0
+ ...uch-vercel-s-new-cdn-pricing-claude-managed-agen.md |   0
+ ...woodward-gemini-spark-google-s-personal-ai-agent.md |   0
+ .../matt-turck-gemini-3-5-flash-benchmark-take.md  |   0
+ .../nikunj-kothari-we-ve-entered-the-diffusion-era.md |   0
+ .../peter-yang-builder-muscle-vs-influencer-reflex.md |   0
+ .../ryo-lu-composer-2-5-as-a-cursor-all-rounder.md |   0
+ .../sam-altman-capacity-commits-and-yc-token-grants.md |   0
+ .../2026-05-20/swyx-a-4-step-ai-sdlc.md            |   0
+ ...a-rebuilding-it-from-the-ground-up-for-the-ai-ag.md |   0
+ ...ring-scaling-managed-agents-把-大脑-和-双手-解耦.md |   0
+ ...ed-agents-新增自托管-sandbox-与-产品_mcp_tunnels.md |   0
+ .../人物_andrej_karpathy-加入-公司_anthropic.md    |   0
+ ...物_jake_stauch-on-training-data-重建-ai-时代的-it.md |   0
+ .../人物_peter_yang-谈-builder-与-90-天-roadmap.md |   0
+ .../2026-05-21/人物_swyx-的-ai-sdlc-四步法.md      |   0
+ ...的-claude-账号-problem-solvers-系列-自托管-sandbox.md |   0
+ ...o-人物_aaron_levie-token-成本是-cio-桌上的头号话题.md |   0
+ ...or-设计师-人物_ryo_lu-模型_composer_2-5-全流程通吃.md |   0
+ ...capital-人物_matt_turck-模型_gemini_3-5_flash-真香.md |   0
+ ...��物_nikunj_kothari-从-assistant-到自主-worker-的-d.md |   0
+ ...-labs-产品_project_genie-更新-产品_alphaevolve-era.md |   0
+ ...oogle-vp-人物_josh_woodward-发布-产品_gemini_spark.md |   0
+ ...ceo-人物_sam_altman-给-yc-在营批次每家-2m-的-token.md |   0
+ ...物_guillermo_rauch-cdn-平滑定价-managed-agents-集成.md |   0
+ ...ceo-人物_garry_tan-winfs-终于成真了-叫-产品_gbrain.md |   0
+ .../AI Digest/2026-05-20 AI Builders Digest (20-41).md |   0
+ .../AI Digest/2026-05-20 AI Builders Digest.md     |   0
+ .../AI Digest/2026-05-21 AI Builders Digest.md     |   0
+ 145 files changed, 348 insertions(+), 14 deletions(-)
+```
+
+---
