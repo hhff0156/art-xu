@@ -1571,3 +1571,106 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 15:49:55 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `dda0c51` vault backup: 2026-05-28 15:31:54 — marx
+
+**Changes:**
+
+```
+ .claude/skills/ip-canon-lint/LICENSE               |  21 ++
+ .claude/skills/ip-cross-ip-broadcast/LICENSE       |  21 ++
+ .claude/skills/ip-expert-editor/LICENSE            |  21 ++
+ .claude/skills/ip-expert-reviewer/LICENSE          |  21 ++
+ .claude/skills/ip-expert-writer/LICENSE            |  21 ++
+ .claude/skills/ip-experts-roster/LICENSE           |  21 ++
+ .claude/skills/ip-lessons-bifurcate/LICENSE        |  21 ++
+ .claude/skills/ip-pipeline-router/LICENSE          |  21 ++
+ .claude/skills/ip-stage-planner/LICENSE            |  21 ++
+ .../conv-1779901850347-3amxgul0u.meta.json         |  12 +-
+ .../conv-1779902407386-i8t0rpclp.meta.json         |  14 +-
+ .../conv-1779902487651-lnxxr3ris.meta.json         |  14 +-
+ .../conv-1779902723943-kk60yp2ny.meta.json         |  12 +-
+ .../conv-1779949642228-6hpxsao3p.meta.json         |  22 ++
+ .../marx/Drafts/ip-skills-落盘执行包-20260528.md   | 133 +++++++++++
+ .../00-总体设计.md                                 |   2 +-
+ .../03-skill-B-poster-studio-web/SKILL.md          |   4 +-
+ .../03-skill-B-poster-studio-web/setup.sh          |  23 +-
+ .../source/.env.local.example                      |   4 +-
+ .../source/app/components/Studio.tsx               |   2 +-
+ .../source/app/layout.tsx                          |   2 +-
+ .../source/启动海报工作台.command                  |  78 +++++++
+ .../04-验收报告.md                                 |  24 +-
+ 20_Members/marx/Drafts/skills/README.md            |  10 +-
+ .../marx/Drafts/skills/ip-canon-lint/LICENSE       |  21 ++
+ .../marx/Drafts/skills/ip-canon-lint/SKILL.md      |   2 +-
+ .../Drafts/skills/ip-cross-ip-broadcast/LICENSE    |  21 ++
+ .../Drafts/skills/ip-cross-ip-broadcast/SKILL.md   |   2 +-
+ .../marx/Drafts/skills/ip-expert-editor/LICENSE    |  21 ++
+ .../marx/Drafts/skills/ip-expert-editor/SKILL.md   |   2 +-
+ .../marx/Drafts/skills/ip-expert-reviewer/LICENSE  |  21 ++
+ .../marx/Drafts/skills/ip-expert-reviewer/SKILL.md |   2 +-
+ .../marx/Drafts/skills/ip-expert-writer/LICENSE    |  21 ++
+ .../marx/Drafts/skills/ip-expert-writer/SKILL.md   |   2 +-
+ .../marx/Drafts/skills/ip-experts-roster/LICENSE   |  21 ++
+ .../marx/Drafts/skills/ip-experts-roster/SKILL.md  |   2 +-
+ .../Drafts/skills/ip-lessons-bifurcate/LICENSE     |  21 ++
+ .../Drafts/skills/ip-lessons-bifurcate/SKILL.md    |   2 +-
+ .../marx/Drafts/skills/ip-pipeline-router/LICENSE  |  21 ++
+ .../marx/Drafts/skills/ip-pipeline-router/SKILL.md |   2 +-
+ .../marx/Drafts/skills/ip-stage-planner/LICENSE    |  21 ++
+ .../marx/Drafts/skills/ip-stage-planner/SKILL.md   |   2 +-
+ .../marx/Drafts/夜跑执行报告-20260528-claudian.md  |   8 +-
+ 20_Members/marx/push-log.md                        | 246 +++++++++++++++++++++
+ 44 files changed, 949 insertions(+), 57 deletions(-)
+```
+
+---
+
+## 2026-05-28 15:50:46 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `1a2c13f` feat(skills-frontend): 文案工作台 generalized → 团队 skill(user/IP 自动发现) — marx
+
+**Changes:**
+
+```
+ .../skills}/skills-frontend/README.md              |  36 ++--
+ .claude/skills/skills-frontend/SKILL.md            |  57 ++++++
+ .../skills}/skills-frontend/index.html             |   7 +-
+ .../skills}/skills-frontend/lessons.html           |   0
+ .../skills}/skills-frontend/server.py              | 221 +++++++++++++--------
+ .../skills}/skills-frontend/state.html             |  10 +-
+ 6 files changed, 224 insertions(+), 107 deletions(-)
+```
+
+---
+
+## 2026-05-28 15:57:46 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `bd25084` chore(skills-board): 台账同步 skills-frontend 升级为团队 skill — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/skills-board/PORT-REGISTRY.md  | 2 +-
+ 20_Members/marx/skills-board/skills-board.html | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+```
+
+---

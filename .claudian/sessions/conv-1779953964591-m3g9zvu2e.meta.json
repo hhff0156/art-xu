@@ -1,0 +1,24 @@
+{
+  "id": "conv-1779953964591-m3g9zvu2e",
+  "providerId": "claude",
+  "title": "Explain AI infra vertical integration trend",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779953964591,
+  "updatedAt": 1779955784160,
+  "lastResponseAt": 1779955784160,
+  "sessionId": "c83a4a42-610e-4287-8424-691580cf17cc",
+  "providerState": {
+    "providerSessionId": "c83a4a42-610e-4287-8424-691580cf17cc"
+  },
+  "currentNote": "3-资源 Resources/AI Digest/2026-05-28 AI Builders Digest.md",
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 731,
+    "cacheReadInputTokens": 161844,
+    "contextWindow": 1000000,
+    "contextTokens": 162577,
+    "percentage": 16,
+    "contextWindowIsAuthoritative": true
+  }
+}

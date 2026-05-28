@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+<style>
+/* ============================================================
+ * obsidian-md-to-revealjs · 中文演示稿主题
+ *
+ * 参考: PARA 结构解读-reveal.html 的精装样式 (米色调 + 4 色 accent +
+ *      衬线标题 + 无衬线正文)
+ *
+ * 命名空间: 全部样式都在 .reveal 选择器下,不会影响其它非 reveal 页面。
+ * 可直接复制 :root 变量并改色,得到自己的主题。
+ * ========================================================== */
+
+:root {
+  /* Neutral palette */
+  --bg: #FAF7F2;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #8A8A8A;
+  --line: #D8D2C6;
+  --line-soft: #E8E3D8;
+  --paper: #FFFFFF;
+
+  /* 4-color accent palette (semantic-neutral, 仅作"调色板序号 1-4")
+   * 1 红 / 2 绿 / 3 金 / 4 灰 — 区分度高,中文演示友好。 */
+  --c-1: #C73E1D; --c-1-bg: #FBE8E2;
+  --c-2: #1B5E5E; --c-2-bg: #DCEBE8;
+  --c-3: #B8860B; --c-3-bg: #F8EDD0;
+  --c-4: #5A5A5A; --c-4-bg: #E5E2DC;
+
+  /* Aliases (与参考 PARA 风格一致,方便迁移已有调色) */
+  --c-project:  var(--c-1); --c-project-bg:  var(--c-1-bg);
+  --c-area:     var(--c-2); --c-area-bg:     var(--c-2-bg);
+  --c-resource: var(--c-3); --c-resource-bg: var(--c-3-bg);
+  --c-archive:  var(--c-4); --c-archive-bg:  var(--c-4-bg);
+}
+
+/* ===== Reveal viewport background ===== */
+
+body.reveal-viewport,
+.reveal-viewport {
+  background: var(--bg) !important;
+}
+
+/* ===== Reveal base ===== */
+
+.reveal {
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0 0 18px 0;
+  border: none;
+}
+.reveal h1 { font-size: 60px; font-weight: 700; }
+.reveal h1 .accent { color: var(--c-1); font-style: italic; }
+.reveal h2 { font-size: 42px; font-weight: 700; }
+.reveal h3 { font-size: 26px; font-weight: 700; color: var(--ink); }
+.reveal h4 { font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+
+.reveal p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.reveal ul, .reveal ol {
+  font-size: 19px;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  margin: 0 0 12px 0;
+  display: block;
+}
+.reveal li { margin: 4px 0; }
+.reveal li.task { list-style: none; margin-left: -1.4em; }
+.reveal li.task input { margin-right: 6px; transform: translateY(1px); }
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); font-style: italic; }
+
+.reveal a {
+  color: var(--c-2);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--c-2);
+}
+.reveal a:hover { color: var(--c-1); border-bottom-color: var(--c-1); }
+
+/* ===== Decorative bits ===== */
+
+.reveal .eyebrow {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reveal .section-chip {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reveal .page-badge {
+  position: absolute;
+  top: 24px;
+  right: 50px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.reveal .divider {
+  width: 80px;
+  height: 3px;
+  background: var(--c-1);
+  margin: 18px 0;
+}
+
+.reveal .subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 920px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.reveal .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+}
+
+/* ===== Slide layouts ===== */
+
+.reveal section.deck-cover,
+.reveal section.source-cover,
+.reveal section.summary-slide,
+.reveal section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal section.deck-cover h1 { font-size: 64px; }
+
+.reveal section.source-cover .src-path {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+.reveal section.center-slide { align-items: center; text-align: center; }
+.reveal section.center-slide .subtitle { max-width: 900px; text-align: center; }
+
+/* ===== Tables ===== */
+
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  margin: 10px 0;
+  box-shadow: none;
+}
+
+.reveal table.md-table th,
+.reveal table th {
+  background: #F4F0E8;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.reveal table.md-table td,
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--ink);
+  border-left: none;
+  border-right: none;
+}
+
+.reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Code blocks ===== */
+
+.reveal code {
+  font-family: "SF Mono", Consolas, monospace;
+  background: #F4F0E8;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.reveal pre {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow: auto;
+  max-height: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reveal pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* ===== Blockquote ===== */
+
+.reveal blockquote {
+  margin: 12px 0;
+  padding: 10px 18px;
+  background: #F4F0E8;
+  border-left: 3px solid var(--ink-mute);
+  color: var(--ink-soft);
+  font-style: normal;
+  width: auto;
+  box-shadow: none;
+  font-size: 18px;
+}
+.reveal blockquote p:first-child { margin-top: 0; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout (Obsidian > [!type] title) ===== */
+
+.reveal .callout {
+  margin: 14px 0;
+  border-left: 4px solid var(--c-4);
+  background: var(--c-4-bg);
+  padding: 14px 20px;
+  border-radius: 0 4px 4px 0;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.reveal .callout-icon::before { content: "📌"; }
+.reveal .callout-body > p:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+.reveal .callout-body p,
+.reveal .callout-body li { font-size: 17px; line-height: 1.6; }
+
+.reveal .callout-note,
+.reveal .callout-info,
+.reveal .callout-tip,
+.reveal .callout-hint,
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary,
+.reveal .callout-todo        { background: var(--c-2-bg); border-color: var(--c-2); }
+.reveal .callout-warning,
+.reveal .callout-caution     { background: var(--c-3-bg); border-color: var(--c-3); }
+.reveal .callout-important,
+.reveal .callout-danger      { background: var(--c-1-bg); border-color: var(--c-1); }
+.reveal .callout-quote,
+.reveal .callout-cite {
+  background: var(--paper);
+  border-color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.reveal .callout-note     .callout-icon::before,
+.reveal .callout-info     .callout-icon::before { content: "ℹ️"; }
+.reveal .callout-tip      .callout-icon::before,
+.reveal .callout-hint     .callout-icon::before { content: "💡"; }
+.reveal .callout-warning  .callout-icon::before,
+.reveal .callout-caution  .callout-icon::before { content: "⚠️"; }
+.reveal .callout-important .callout-icon::before,
+.reveal .callout-danger    .callout-icon::before { content: "❗"; }
+.reveal .callout-quote    .callout-icon::before,
+.reveal .callout-cite     .callout-icon::before { content: "❝"; }
+.reveal .callout-example  .callout-icon::before { content: "📘"; }
+.reveal .callout-abstract .callout-icon::before,
+.reveal .callout-summary  .callout-icon::before { content: "📄"; }
+.reveal .callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Wikilink chip ===== */
+
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--c-2-bg);
+  color: var(--c-2);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.reveal .wl:hover { border-color: var(--c-2); }
+.reveal .wl.wl-broken {
+  background: var(--c-1-bg);
+  color: var(--c-1);
+  cursor: help;
+  border-style: dashed;
+}
+
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--c-3-bg);
+  color: var(--c-3);
+  font-size: 0.92em;
+}
+
+/* ===== Frontmatter (compact on source-cover) ===== */
+
+.reveal details.frontmatter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter summary {
+  cursor: pointer;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter table.fm-table {
+  margin: 8px 0 0;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+.reveal details.frontmatter table.fm-table th,
+.reveal details.frontmatter table.fm-table td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 8px;
+}
+.reveal details.frontmatter table.fm-table th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  width: 130px;
+}
+
+/* ===== Tag chip ===== */
+
+.reveal .tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 2px 2px 2px 0;
+  border-radius: 10px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ===== Reveal controls / progress / slide number ===== */
+
+.reveal .progress {
+  color: var(--c-1);
+  height: 3px;
+}
+.reveal .controls { color: var(--ink-mute); }
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink-mute);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ===== Scrollable slide (for long content) ===== */
+
+.reveal section[data-state="scrollable"],
+.reveal section.scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section[data-state="scrollable"]::-webkit-scrollbar,
+.reveal section.scrollable::-webkit-scrollbar { width: 6px; }
+.reveal section[data-state="scrollable"]::-webkit-scrollbar-thumb,
+.reveal section.scrollable::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 3px;
+}
+
+/* ===== Hr ===== */
+
+.reveal hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* ===== Mermaid ===== */
+
+.reveal pre.mermaid {
+  background: var(--paper);
+  text-align: center;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  padding: 16px;
+  white-space: normal;
+  overflow: visible;
+  max-height: none;
+}
+.reveal pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== Print to PDF ===== */
+@media print {
+  .reveal section { padding: 36px 48px; }
+  .reveal pre, .reveal table, .reveal .callout { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<section class="source-cover" id="sec-2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">COVER</div><h2>2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河</h2><div class="src-path">📄 3-资源 Resources/AI Digest/2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>date</th><td>2026-05-28</td></tr><tr><th>type</th><td>discussion-notes</td></tr><tr><th>topic</th><td>AI Infra 垂直化 → 团队自检 → IP 护城河</td></tr><tr><th>participants</th><td><span class="tag">marx</span> <span class="tag">Claudian</span></td></tr><tr><th>tags</th><td><span class="tag">ai-digest</span> <span class="tag">讨论纪要</span> <span class="tag">垂直整合</span> <span class="tag">IP护城河</span> <span class="tag">战略</span></td></tr><tr><th>related</th><td><span class="tag">[[概念_AI_Infra垂直化]]</span> <span class="tag">[[概念_IP护城河]]</span> <span class="tag">[[2026-05-28 AI Builders Digest]]</span></td></tr></table></details><h1 id="AI-Infra-垂直化-团队自检-IP-护城河">AI Infra 垂直化 → 团队自检 → IP 护城河</h1><h4 id="2026-05-28-marx-Claudian-讨论纪要">2026-05-28 · marx × Claudian 讨论纪要</h4><blockquote><p>缘起:<span class="wl wl-broken" title="2026-05-28 AI Builders Digest">2026-05-28 AI Builders Digest</span> 里 <span class="wl wl-broken" title="人物_Swyx">人物_Swyx</span> 一条两词推文 <strong>"ai infra is going VERTICAL"</strong>。从"这是什么意思"一路推演到"我们的 IP 才是最不可复制的价值"。</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">01 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="缘起-一条两词推文">缘起:一条两词推文</h2><ul><li><span class="wl wl-broken" title="人物_Swyx">人物_Swyx</span>:<strong>"ai infra is going VERTICAL"</strong></li><li>起点问题:VERTICAL 化到底什么意思?</li><li>推演路径:<strong>概念 → 团队自检 → 往下打一层 → IP 才是源头</strong></li></ul></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">02 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="什么是-垂直化-横向-vs-纵向">什么是「垂直化」:横向 vs 纵向</h2><table class="md-table">
+<thead><tr>
+<th></th>
+<th>横向 Horizontal</th>
+<th>纵向 Vertical</th>
+</tr></thead><tbody>
+<tr>
+<td>打法</td>
+<td>只做<strong>一层</strong>,卖给所有人</td>
+<td>做<strong>整条 stack</strong>,只为一个场景</td>
+</tr>
+<tr>
+<td>PC 时代</td>
+<td>Intel 芯片 / 微软 OS / Dell 组装</td>
+<td>Apple:芯片+OS+硬件+商店全栈自包</td>
+</tr>
+<tr>
+<td>优势</td>
+<td>规模、通用</td>
+<td>端到端优化、护城河、成本极低</td>
+</tr>
+</tbody></table><blockquote><p>一句话:AI 世界正从「Intel/微软/Dell 各管一层」滑向「Apple 全栈自包」。</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">03 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="原本以为-AI-是横向分层的">原本以为 AI 是横向分层的</h2><pre><code>应用层    Cursor / Harvey / Perplexity …   ← 调 API(套壳)
+中间件    LangChain / 向量库 / RL 环境
+基建层    GPU 云 / 推理服务
+模型层    OpenAI / Anthropic 卖 API 给所有人</code></pre><p>套壳没护城河 → 应用公司开始往下打穿。</p></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">04 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="两种-垂直-差一层">两种「垂直」,差一层</h2><ul><li><strong>① infra / 模型层垂直化</strong>(Swyx 原义):自训模型 + 自建基建 —— <span class="wl wl-broken" title="公司_Cursor">公司_Cursor</span> / <span class="wl wl-broken" title="模型_Composer_2">模型_Composer_2</span></li><li><strong>② 垂直 AI 应用</strong>:吃下整条工作流,骑在横向模型上 —— Harvey、<strong>你们的工作台</strong></li></ul></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">05 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="教科书案例-Cursor-训-Composer-2">教科书案例:Cursor 训 Composer 2</h2><ul><li>应用公司(代码编辑器)→ <strong>自训模型 + 自建全球 RL 基建</strong></li><li>金句:"模型是块<strong>存储盘</strong>,把所有 bit 砸在一件事上"</li><li>结果:coding 场景比 <span class="wl wl-broken" title="模型_Claude_Opus">模型_Claude_Opus</span> <strong>便宜一个数量级</strong></li></ul></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">06 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="团队自检-工作台-②-强符合">团队自检:工作台 = ② 强符合</h2><p><code>obsidian-claudian-openclaw-Hermes</code> + 各专业工作台,<strong>只为 AI 电影 / 广告片</strong>。</p><table class="md-table">
+<thead><tr>
+<th>层</th>
+<th>自有 / 租用</th>
+</tr></thead><tbody>
+<tr>
+<td>vault(canon / 方法论银行 / lessons)</td>
+<td>✅ 自有(护城河)</td>
+</tr>
+<tr>
+<td>Claudian / OpenClaw / Hermes / 工作台</td>
+<td>✅ 自有编排、治理</td>
+</tr>
+<tr>
+<td>模型权重</td>
+<td>❌ 未碰 ← 与 ① 的唯一差距</td>
+</tr>
+</tbody></table><p><strong>差一步到 ①</strong>:已满足 Cursor 三要素——产 token + reward(Hermes 打分)+ 独占数据。</p></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">07 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="往下打一层-角色库小模型-跨进-①">往下打一层:角色库小模型 = 跨进 ①?</h2><ul><li><strong>算 —— 前提:真训权重(LoRA / 微调),不是角色卡 RAG</strong></li><li>分档:L0 prompt/RAG(②)→ L1 LoRA → L2 微调小模型 → L3 自建基建 + Hermes 当 reward(①)</li><li>质变:<strong>数据护城河 → 权重护城河</strong>(数据公司的数据变成了权重)</li></ul></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">08 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="可垂直下沉候选-先摘审稿模型">可垂直下沉候选(先摘审稿模型)</h2><table class="md-table">
+<thead><tr>
+<th>候选</th>
+<th>下沉成</th>
+<th>优先级</th>
+</tr></thead><tbody>
+<tr>
+<td>审稿模型</td>
+<td>蒸馏 IP 专用 judge 小模型</td>
+<td>★★★ 最先摘</td>
+</tr>
+<tr>
+<td>作家风格模型</td>
+<td>IDB / 银河遗纪 文风微调</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>角色库小模型</td>
+<td>视觉一致性 LoRA + 人设微调</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>大师 / 分镜 / 视觉风格</td>
+<td>各自专用 LoRA</td>
+<td>★★ / ★</td>
+</tr>
+</tbody></table><p>先摘审稿:reward 最干净、数据最结构化、顺手治「judge 漂移」。</p></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">09 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="再往底层-三层护城河">再往底层:三层护城河</h2><pre><code>① IP canon(IDB / 银河遗纪)   ← 最不可复制(价值在此创造)
+② 方法论 / 方法论银行 / 大师
+③ 工作台 / 微调权重           ← 最易复制(价值在此压缩/防御)</code></pre><p><strong>「沉淀浓缩」横跨三层,但本体在 ①。</strong></p></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">10 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="①-canon-为什么最硬">① canon 为什么最硬</h2><table class="md-table">
+<thead><tr>
+<th>维度</th>
+<th>③ 工具/权重</th>
+<th>① IP canon</th>
+</tr></thead><tbody>
+<tr>
+<td>法律</td>
+<td>无保护</td>
+<td><strong>版权</strong>,连合法 copy 都不行</td>
+</tr>
+<tr>
+<td>复利</td>
+<td>会过时</td>
+<td>世界观 compounding</td>
+</tr>
+<tr>
+<td>情感</td>
+<td>无忠诚</td>
+<td>观众与角色绑定</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>canon 下游产物</td>
+<td><strong>源头</strong></td>
+</tr>
+</tbody></table></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">11 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="鹅-vs-蛋-权重固化">鹅 vs 蛋 + 权重固化</h2><ul><li><strong>鹅</strong>(canon + 创作力)&gt; <strong>蛋</strong>(微调模型):鹅最不可复制,蛋可被新鹅再下</li><li>权重只<strong>结晶过去</strong>的 canon,<strong>不发明 IP 的未来</strong>——下一步永远靠人扩 canon</li><li>别本末倒置:模型为 canon 服务</li></ul></section>
+<section class="content-slide scrollable" data-source-slug="2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河"><div class="page-badge">12 / 12 · 2026-05-28-讨论纪要-ai-infra-垂直化与-ip-护城河</div><div class="section-chip">— 2026-05-28 讨论纪要-AI Infra 垂直化与 IP 护城河 —</div><h2 id="收束">收束</h2><ul><li><strong>上一问</strong>(怎么压缩 / 防御价值)→ 下沉成权重(③)</li><li><strong>这一问</strong>(价值在哪创造)→ IP canon(①)</li><li>行动:<strong>死守并持续加厚 canon + 能扩 canon 的创作系统</strong>;②③ 是撬动更大杠杆的工具</li><li>沉淀:<span class="wl wl-broken" title="概念_AI_Infra垂直化">概念_AI_Infra垂直化</span> · <span class="wl wl-broken" title="概念_IP护城河">概念_IP护城河</span></li></ul><hr><blockquote><p>讨论纪要 · 2026-05-28 · 由 Claudian 整理。配套概念页见 <span class="wl wl-broken" title="概念_AI_Infra垂直化">概念_AI_Infra垂直化</span> 与 <span class="wl wl-broken" title="概念_IP护城河">概念_IP护城河</span>。</p></blockquote></section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "transitionSpeed": "default", "width": 1280, "height": 800, "margin": 0.04, "minScale": 0.2, "maxScale": 2.0, "keyboard": true, "overview": true, "touch": true});
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+    });
+    const renderMermaid = (root) => {
+      const scope = root || document;
+      const nodes = scope.querySelectorAll('pre.mermaid:not([data-processed])');
+      if (!nodes.length) return;
+      try { mermaid.run({ nodes: Array.from(nodes) }); }
+      catch (e) { console.warn('mermaid render skipped:', e); }
+    };
+    Reveal.on('ready', () => renderMermaid());
+    Reveal.on('slidechanged', e => renderMermaid(e.currentSlide));
+  }
+</script>
+</body>
+</html>
