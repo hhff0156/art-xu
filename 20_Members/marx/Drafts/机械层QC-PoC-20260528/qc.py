@@ -212,19 +212,61 @@ def load_config(path):
 
 
 def load_slop(slop_path, cfg):
-    terms = []
-    if slop_path:
-        p = pathlib.Path(slop_path)
-        if p.exists():
-            for ln in p.read_text(encoding="utf-8").splitlines():
-                ln = ln.strip()
-                if ln and not ln.startswith("#"):
-                    terms.append(ln)
-    if not terms:
-        terms = list(DEFAULT_SLOP_FALLBACK)
-    terms += cfg.get("slop_extra", [])
+    """返回三档 {1:[...],2:[...],3:[...]}。
+    词表文件里用整行 [TIER1] / [TIER2] / [TIER3] 切档;无标记则全归 tier1。
+    Tier1=见即杀(任一出现报),Tier2=成簇可疑(同段≥3 次才报),Tier3=废话短语(任一出现报)。"""
+    tiers = {1: [], 2: [], 3: []}
+    cur = 1
+    lines = []
+    if slop_path and pathlib.Path(slop_path).exists():
+        lines = pathlib.Path(slop_path).read_text(encoding="utf-8").splitlines()
+    if not lines:
+        tiers[1] = list(DEFAULT_SLOP_FALLBACK)
+    else:
+        for ln in lines:
+            s = ln.strip()
+            if not s or s.startswith("#"):
+                continue
+            m = re.match(r"\[TIER([123])\]", s)
+            if m:
+                cur = int(m.group(1))
+                continue
+            tiers[cur].append(s)
+    tiers[1] += cfg.get("slop_extra", [])         # 故事级"务必抓"进 tier1
     allow = set(cfg.get("slop_allow", []))
-    return [t for t in terms if t not in allow]
+    for k in tiers:
+        tiers[k] = [t for t in tiers[k] if t not in allow]
+    return tiers
+
+
+def check_slop(zoned, slop_tiers):
+    """三档 slop 检查(只扫正文)。Tier1/3 任一出现即 WARN;Tier2 同一段落≥3 次才 WARN。"""
+    findings = []
+    body = [(n, z, l) for (n, z, l) in zoned if z == Z_BODY]
+    for tier, label in ((1, "AI-slop·见即杀"), (3, "AI-slop·废话")):
+        findings += find_terms(body, slop_tiers.get(tier, []), label, "WARN", "WARN")
+    t2 = [t for t in slop_tiers.get(2, []) if t]
+    if t2:
+        pat = re.compile("|".join(re.escape(t) for t in t2))
+
+        def flush(buf):
+            hits = []
+            for (n, z, l) in buf:
+                for m in pat.finditer(l):
+                    hits.append((n, z, m.group(0), snippet(l, m.start(), m.end())))
+            if len(hits) >= 3:                     # 成簇阈值:同段 ≥3
+                for (n, z, term, snip) in hits:
+                    findings.append(mk(f"AI-slop·成簇({len(hits)}/段)", "WARN", n, z, term, snip))
+
+        para = []
+        for (n, z, l) in body:
+            if l.strip() == "":
+                flush(para)
+                para = []
+            else:
+                para.append((n, z, l))
+        flush(para)
+    return findings
 
 
 def main():
@@ -250,17 +292,16 @@ def main():
     cfg = load_config(a.config)
     banned = list(cfg.get("banned", [])) + a.banned
     forbidden = list(cfg.get("forbidden", [])) + a.forbidden
-    slop = [] if a.no_slop else load_slop(a.slop, cfg)
+    slop_tiers = {1: [], 2: [], 3: []} if a.no_slop else load_slop(a.slop, cfg)
+    slop_n = sum(len(v) for v in slop_tiers.values())
 
     findings = []
     # 永不揭项:正文出现即 CRITICAL,元区出现也算 WARN(连状态行都不该写)
     findings += find_terms(zoned, forbidden, "永不揭·L-014", "CRITICAL", "WARN")
     # cascade 残留:正文 ERROR,元区(changelog/状态行)只 INFO
     findings += find_terms(zoned, banned, "cascade·残留词", "ERROR", "INFO")
-    # slop:只扫正文
-    if slop:
-        body_zoned = [(n, z, l) for (n, z, l) in zoned if z == Z_BODY]
-        findings += find_terms(body_zoned, slop, "AI-slop", "WARN", "WARN")
+    # slop:三档(Tier1/3 见即报,Tier2 成簇才报),只扫正文
+    findings += check_slop(zoned, slop_tiers)
     if not a.no_punct:
         findings += check_punct(zoned)
     uni_findings, uni_stat = check_uniformity(zoned)
@@ -270,7 +311,7 @@ def main():
 
     counts = Counter(f["sev"] for f in findings)
     report = render_report(src, cfg, counts, findings, uni_stat,
-                           {"banned": banned, "forbidden": forbidden, "slop_n": len(slop)})
+                           {"banned": banned, "forbidden": forbidden, "slop_n": slop_n})
 
     print(report)
     if a.out:

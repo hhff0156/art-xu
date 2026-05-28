@@ -1,50 +1,92 @@
-# 默认 AI-slop 词表(每行一词/词组,# 起注释)
-# 原则:只放"普适的 AI 腔 / 营销公文腔 / 翻译腔",
-#       不放 IDB 故意用的克制句式(那是 feature 不是 bug)。
+# AI-slop 默认词表 · 三档结构 v2
+# 结构借自 NousResearch/autonovel 的 ANTI-SLOP.md(Tier1/2/3),按 IDB 中文场景改写。
 # 用法:python qc.py 稿件.md --slop slop-default.txt
-#       某词在你的 IP 是合法手法 → 在该故事 config 的 "slop_allow" 里列出即可豁免。
+#
+# 三档语义(qc.py 按档处理):
+#   [TIER1] 见即杀     —— 任一出现即 WARN(几乎不会是好句)
+#   [TIER2] 成簇可疑   —— 单个无妨,同一段落 ≥3 次才 WARN(AI 腔的"成簇"特征)
+#   [TIER3] 废话短语   —— 任一出现即 WARN(零信息的口头禅)
+#
+# 纪律:某词在你的 IP 是合法手法 → 在该故事 config 的 "slop_allow" 里豁免。
+#   IDB 提醒:韩江式「她笑了」克制、Machado 列举句法 是 feature,别误伤(放 slop_allow)。
+# 中文词条要靠你自己的口味长;数据源可参考 slop-forensics / EQ-Bench Slop Score。
 
-# —— 英文 AI tell(翻译腔最常漏进中文稿)——
+[TIER1]
+# —— 英文 AI tell(翻译腔最常漏进中文稿;见即杀)——
 delve
+utilize
+leverage
 tapestry
 testament to
-vibrant
-pivotal
-realm of
-navigate the
-a profound sense
-barely above a whisper
-sent shivers
-it's not just
-in today's
-
-# —— 中文营销/公文腔 ——
-值得注意的是
-众所周知
-不言而喻
-总而言之
-综上所述
-无疑
-进一步
-在某种程度上
+elucidate
+multifaceted
+paradigm
+synergy
+holistic
+juxtapose
+plethora
+myriad
+# —— 中文公文/营销腔(见即杀)——
 彰显
 赋能
 闭环
 抓手
 深耕
 助力
+打造
+矩阵
+生态位
+强强联合
 
-# —— 中文创作陈词(网文/AI 高频套路;按 IP 口味删减)——
-# 注:IDB 偏极简克制,以下多为"端着的"通用网文腔,默认开启;
-#     若与某故事的合法笔法冲突,用 slop_allow 豁免。
+[TIER2]
+# —— 中文创作陈词(单个无妨,成簇=AI 腔;同段 ≥3 才报)——
 嘴角勾起
-嘴角勾起一抹
+嘴角微微
 眼底闪过
-眼中闪过一丝
-不易察觉地
-仿佛要将
-空气仿佛凝固
-时间仿佛静止
+眼中闪过
+眼神复杂
+不易察觉
+仿佛
+似乎
+彷佛
+空气仿佛
+时间仿佛
 心中五味杂陈
-不由自主地
+不由自主
 深吸一口气
+微微一怔
+顿了顿
+苦笑
+轻笑
+勾唇
+眸光
+# —— 英文成簇嫌疑(翻译腔)——
+robust
+seamless
+intricate
+profound
+resonate
+underscore
+
+[TIER3]
+# —— 零信息废话短语(见即杀)——
+值得注意的是
+值得一提的是
+不难发现
+不难看出
+众所周知
+不言而喻
+毋庸置疑
+总而言之
+综上所述
+总的来说
+换句话说
+某种程度上
+某种意义上
+事实上
+说白了
+# —— 英文 filler ——
+it's worth noting
+it's important to note
+in conclusion
+needless to say

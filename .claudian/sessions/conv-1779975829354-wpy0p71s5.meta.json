@@ -4,8 +4,8 @@
   "title": "Optimize IP创作写作执行责编评审流程",
   "titleGenerationStatus": "success",
   "createdAt": 1779975829355,
-  "updatedAt": 1779977509378,
-  "lastResponseAt": 1779977509378,
+  "updatedAt": 1779979116648,
+  "lastResponseAt": 1779979116648,
   "sessionId": "a5de7c80-60a2-4319-8e7a-452d9e064c6e",
   "providerState": {
     "providerSessionId": "a5de7c80-60a2-4319-8e7a-452d9e064c6e",
@@ -253,10 +253,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 13714,
-    "cacheReadInputTokens": 73047,
-    "contextWindow": 200000,
-    "contextTokens": 86763,
-    "percentage": 43
+    "cacheCreationInputTokens": 2788,
+    "cacheReadInputTokens": 279876,
+    "contextWindow": 1000000,
+    "contextTokens": 282666,
+    "percentage": 28,
+    "contextWindowIsAuthoritative": true
   }
 }
