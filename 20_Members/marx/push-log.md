@@ -1703,3 +1703,30 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 20:00:32 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `96f555d` vault backup: 2026-05-28 19:56:27 — marx
+
+**Changes:**
+
+```
+ .../conv-1779953964591-m3g9zvu2e.meta.json         |  12 +-
+ .../conv-1779962570778-dv6lucgee.meta.json         |  12 +-
+ .../CLAUDE-压缩-20260528/00-压缩说明与落地步骤.md  |   8 +-
+ .../CLAUDE.原文备份-20260528.md                    | 465 +++++++++++++
+ .../README-起草说明.md                             |  51 ++
+ .../app/api/chat/route.ts                          | 479 ++++++++++++++
+ .../app/components/ChatView.tsx                    | 723 +++++++++++++++++++++
+ 20_Members/marx/push-log.md                        |  29 +
+ .../平台层-MCP操作SOP.md                           |   0
+ CLAUDE.md                                          | 472 ++++----------
+ 10 files changed, 1888 insertions(+), 363 deletions(-)
+```
+
+---
