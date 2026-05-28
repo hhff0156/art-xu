@@ -1109,3 +1109,56 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 09:49:47 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `d08667a` vault backup: 2026-05-28 09:41:52 — marx
+- `e5a81a7` vault backup: 2026-05-28 09:11:52 — marx
+- `cf63a3c` vault backup: 2026-05-28 07:22:55 — marx
+- `5974f75` vault backup: 2026-05-28 06:22:52 — marx
+
+**Changes:**
+
+```
+ .../conv-1779901850347-3amxgul0u.meta.json         |  12 +-
+ .../conv-1779902407386-i8t0rpclp.meta.json         |  15 +-
+ .../conv-1779902487651-lnxxr3ris.meta.json         |  12 +-
+ .../conv-1779902723943-kk60yp2ny.meta.json         |  15 +-
+ .../marx/Drafts/concept-designer-skill/README.md   |  16 +-
+ .../concept-designer-skill/scripts/server.py       | 182 ++++++++++--
+ .../references/motion-poster-presets.md            |  30 +-
+ .../03-skill-B-poster-studio-web/SKILL.md          |   1 +
+ .../03-skill-B-poster-studio-web/source/lib/vault.ts |  16 +-
+ .../04-验收报告.md                                 | 244 ++++++++++++++++
+ .../00-总体设计.md                                 |  36 ++-
+ .../03-skill-B-video-storyboard-helper/SKILL.md    |   8 +
+ .../04-skill-C-video-studio-web/SKILL.md           |  27 +-
+ .../04-skill-C-video-studio-web/setup.py           | 323 +++++++++++++++++++++
+ .../04-skill-C-video-studio-web/source/README.md   |   3 +-
+ .../marx/Drafts/十万光年企业介绍-软信版.docx       | Bin 0 -> 44168 bytes
+ .../marx/attachments/concept-designer-log.md       |  61 ++++
+ 20_Members/marx/attachments/图片URL.md             |   2 +
+ 20_Members/marx/push-log.md                        |  24 ++
+ ...res-partner-人物_nikunj_kothari-on-application.md |  29 ++
+ ...��_cursor-trained-模型_composer_2-on-公司_fire.md |  65 +++++
+ .../人物_garry_tan-on-playing-the-new-game.md      |  33 +++
+ ...��物_peter_steinberger-on-agentic-dev-tooling.md |  34 +++
+ .../人物_swyx-on-ai-infra-going-vertical.md        |  32 ++
+ ...-using-产品_claude_code-for-non-technical-work.md |  34 +++
+ ...ra_zhang-on-her-shifting-coding-agent-workflow.md |  32 ++
+ ...ngineering-how-we-contain-claude-across-produc.md |  60 ++++
+ ...�_aaron_levie-on-why-ai-hasn-t-stopped-enterpris.md |  39 +++
+ ...k-vc-人物_matt_turck-on-the-boring-ai-scenario.md |  30 ++
+ ...lit-ceo-人物_amjad_masad-receives-jordan-medal.md |  29 ++
+ ...�物_guillermo_rauch-on-feedback-and-next-js-nig.md |  32 ++
+ Inbox/AI Digest/2026-05-28 AI Builders Digest.md   | 213 ++++++++++++++
+ Inbox/AI Digest/_Dashboard.md                      |   8 +-
+ 33 files changed, 1616 insertions(+), 81 deletions(-)
+```
+
+---
