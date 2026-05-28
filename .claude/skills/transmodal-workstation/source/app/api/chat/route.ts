@@ -24,12 +24,68 @@
 
 import { NextResponse } from "next/server";
 import { spawn } from "node:child_process";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { config, assertVaultRoot } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 600;
 
 const CLAUDE_BIN = process.env.CLAUDE_BIN ?? "claude";
+
+/**
+ * Cold-start profile pre-injection (opt 1).
+ *
+ * Instead of instructing the model to Read README.md / SOUL.md on its first
+ * turn (2–3 tool-call round-trips + an extra assistant turn, all flowing into
+ * context), we read those files here in Node and splice their contents straight
+ * into the system prompt. The model arrives already knowing who the user is —
+ * no round-trip, no "let me read your profile" narration, lower latency.
+ *
+ * Files are re-read per request (cheap; a few KB) so edits to SOUL.md are
+ * picked up on the next turn. The produced string is deterministic, so Claude's
+ * prompt cache still treats the system prompt as a stable prefix across turns
+ * of one session.
+ */
+function loadMemberProfile(vaultRoot: string, member: string): string {
+  const memberDir = join(vaultRoot, "20_Members", member);
+  const parts: string[] = [];
+
+  const tryFile = (rel: string) => {
+    const abs = join(memberDir, rel);
+    try {
+      if (existsSync(abs)) {
+        const text = readFileSync(abs, "utf8").trim();
+        if (text) parts.push(`#### 20_Members/${member}/${rel}\n${text}`);
+      }
+    } catch {
+      /* unreadable file → skip; the model can ask if it needs it */
+    }
+  };
+
+  tryFile("README.md");
+  tryFile("hermes-workspace/SOUL.md");
+
+  // Memory/: inject filenames ONLY (not contents) so the model knows what's
+  // available and can Read a specific file on demand — cheap, and avoids
+  // dumping every memory file into every session.
+  try {
+    const memDir = join(memberDir, "Memory");
+    if (existsSync(memDir)) {
+      const files = readdirSync(memDir).filter((f) => !f.startsWith("."));
+      if (files.length) {
+        parts.push(
+          `#### 20_Members/${member}/Memory/ (filenames only — Read a file when relevant)\n` +
+            files.map((f) => `- ${f}`).join("\n"),
+        );
+      }
+    }
+  } catch {
+    /* no Memory dir → fine */
+  }
+
+  return parts.join("\n\n");
+}
 
 interface InMessage {
   role: "user" | "assistant" | "system";
@@ -128,16 +184,18 @@ export async function POST(req: Request) {
       ];
       const member = (process.env.WORKSTATION_USER || "").trim();
       if (member) {
+        const profile = loadMemberProfile(config.vaultRoot, member);
         base.push(
           "",
-          "[User identity warm-up]",
-          `The user of this dashboard is **${member}** — a team member whose workspace is at 20_Members/${member}/.`,
-          "On the FIRST turn of a fresh session (no prior tool calls in transcript), read these files ONCE to load their profile, then acknowledge in 1–2 sentences (e.g. \"I know you're <name>, recently working on …\") BEFORE handling the user message:",
-          `  1. 20_Members/${member}/README.md                       (entry index — always read first if it exists)`,
-          `  2. 20_Members/${member}/hermes-workspace/SOUL.md        (read ONLY IF the file exists; identity + 3-tool division-of-labor)`,
-          `  3. List 20_Members/${member}/Memory/                    (skim filenames if dir exists; read a file only when relevant to the user's message)`,
-          "If --resume restored a prior session and the transcript shows you already read these, DO NOT re-read — rely on session memory.",
-          "Treat the member's existing projects (PARA folder structure, IDB / IP conventions, lessons workflow) as default context. Never invent a profile — if README / SOUL is silent on something, ask.",
+          "[User identity — PRE-LOADED by the server; do NOT re-read these files]",
+          `The user of this dashboard is **${member}** — a team member whose workspace is at 20_Members/${member}/. Their profile (README + SOUL + Memory index) has already been read for you and is embedded below. Treat it as authoritative context and silently fold it into how you respond.`,
+          `Do NOT call Read on 20_Members/${member}/README.md or 20_Members/${member}/hermes-workspace/SOUL.md to re-fetch this — it is already here. Read other vault files (or a specific Memory/ file) only when the user's actual request needs them. Don't narrate "let me read your profile"; just answer, using this context.`,
+          "Treat the member's existing projects (PARA folder structure, IDB / IP conventions, lessons workflow) as default context. Never invent a profile — if the embedded files are silent on something, ask.",
+          "",
+          "----- BEGIN USER PROFILE -----",
+          profile ||
+            `(no profile files found under 20_Members/${member}/ — ask the user about their setup)`,
+          "----- END USER PROFILE -----",
         );
       } else {
         base.push(

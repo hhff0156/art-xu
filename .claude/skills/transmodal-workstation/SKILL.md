@@ -2,7 +2,7 @@
 name: transmodal-workstation
 description: 给团队成员搭一个本机网页版工作台,在浏览器里跟 Claudian 一样跟 Claude 聊,自动用本人 Claude Code 凭据,自动接 vault tools + vault-media MCP(出图/出视频)。触发关键词:"搭一个我自己的工作台 / 装个本机 dashboard / transmodal workstation / 网页版 claudian / 浏览器里跑 claude code". 不适用:服务器/远程部署(本 skill 只为单机 localhost)。
 owner: marx
-version: 0.1
+version: 0.2
 cross-tool: false
 ---
 
@@ -177,6 +177,14 @@ bash .claude/skills/transmodal-workstation/setup.sh
 >    ~/work/transmodal-workstation/app/components/ChatView.tsx
 > ```
 > `.env.local` 不会被覆盖。Next dev HMR 通常会自动捕获新文件;没生效就浏览器 `Cmd+Shift+R` 硬刷。
+
+## 更新日志
+
+- **v0.2（2026-05-28）**
+  - **opt1 冷启动 profile 服务端预注入**：`source/app/api/chat/route.ts` 在 Node 端直接读 `20_Members/{member}/README.md` + `hermes-workspace/SOUL.md` + `Memory/` 文件名，拼进 `--append-system-prompt`；新 session 不再让模型自己 Read 这些文件（省 2–3 次工具往返 + 一轮"读你档案"的回合）。
+  - **opt3 🔄 重置会话按钮**：`source/app/components/ChatView.tsx` header 新增按钮，断开 claude `--resume` 的 session（下一条消息从空上下文重开）但**保留当前对话显示**，context% 飙高时一键清场，不必开新 tab。
+  - **老用户升级**：重跑 `setup.sh`，或按上节「升级 / 重新部署」单文件 cp `route.ts` + `ChatView.tsx`。
+- **v0.1** —— 初版。
 
 ## 谁可以改 / 谁可以提 PR
 

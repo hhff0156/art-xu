@@ -412,6 +412,29 @@ export function ChatView() {
     window.open(url, "_blank", "noopener");
   };
 
+  // 🔄 重置会话:丢掉 claude --resume 的 sessionId(下一条消息从空上下文重开),
+  // 但保留 UI 里已有的消息显示。context% 飙高时一键清场,不必开新 tab。
+  // 与 clearAll 的区别:clearAll 连消息一起清空;这里只断 session、留历史。
+  const resetSession = () => {
+    if (!convId || pending) return;
+    sessionIdRef.current = null;
+    try {
+      localStorage.removeItem(`${SESSION_PREFIX}:${convId}`);
+    } catch {}
+    setContextPercent(null);
+    // 插一条系统分隔提示,让用户看见"从这里开始上下文清空了"。
+    setMessages((m) => [
+      ...m,
+      {
+        id: crypto.randomUUID(),
+        role: "system",
+        ts: Date.now(),
+        content:
+          "🔄 已重置会话 — 以上对话仅保留显示,下一条消息将从空上下文重新开始(claude session 已断开)。",
+      },
+    ]);
+  };
+
   return (
     <div className="flex flex-col h-screen">
       <header
@@ -431,6 +454,15 @@ export function ChatView() {
           )}
         </div>
         <div className="flex items-center gap-3">
+          <button
+            onClick={resetSession}
+            disabled={pending}
+            className="text-xs px-2 py-1 rounded hover:underline disabled:opacity-40"
+            style={{ color: "var(--ink-soft)" }}
+            title="重置会话:断开 claude session(下一条消息从空上下文重开),但保留当前对话显示。context% 太高时一键清场,不用开新 tab"
+          >
+            🔄 重置会话
+          </button>
           <button
             onClick={newConvTab}
             className="text-xs px-2 py-1 rounded hover:underline"
@@ -564,8 +596,23 @@ function elapsed(message: Message): string | null {
 }
 
 function MessageBubble({ message, pending }: { message: Message; pending: boolean }) {
+  if (message.role === "system") return <SystemDivider message={message} />;
   if (message.role === "user") return <UserBubble message={message} />;
   return <AssistantBubble message={message} pending={pending} />;
+}
+
+/** 居中分隔线 + 说明文字,用于 🔄 重置会话 这类系统事件提示。 */
+function SystemDivider({ message }: { message: Message }) {
+  return (
+    <div
+      className="flex items-center gap-3 my-1 text-[11px]"
+      style={{ color: "var(--ink-soft)" }}
+    >
+      <span className="flex-1 h-px" style={{ background: "var(--border)" }} />
+      <span className="shrink-0">{message.content}</span>
+      <span className="flex-1 h-px" style={{ background: "var(--border)" }} />
+    </div>
+  );
 }
 
 function UserBubble({ message }: { message: Message }) {
