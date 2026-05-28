@@ -188,7 +188,7 @@ UI 永远显示:
 
 你做完批量分镜后,如果用户要"拼成完整一段",**不要在 Claudian 里手写 ffmpeg 命令**——直接告诉用户:
 
-> 已完成 N 镜生成,URL 列表见上。要把它们拼成一段完整视频,请打开 [[video-studio-web]] (http://localhost:3000) → ✂️ 合成拼接 tab,选这 N 段顺序拼接即可。系统 ffmpeg 秒拼。
+> 已完成 N 镜生成,URL 列表见上。要把它们拼成一段完整视频,请打开 [[video-studio-web]] (http://localhost:3020) → ✂️ 合成拼接 tab,选这 N 段顺序拼接即可。系统 ffmpeg 秒拼。
 
 理由:web app 的 compose 已经处理好 ffmpeg 探活、相对路径循环拼接、自动重编码回退等坑;Claudian 自己 shell 出 ffmpeg 容易踩 PATH / 编码不一致问题。 v0.2 也许会加 `compose` MCP 工具让 Claudian 也能调,但目前先这样分工。
 
