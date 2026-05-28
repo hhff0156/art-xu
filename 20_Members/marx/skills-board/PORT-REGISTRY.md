@@ -1,0 +1,50 @@
+---
+type: registry
+title: 本机 skill localhost 端口分配表
+status: active
+created: 2026-05-28
+updated: 2026-05-28
+tags: [skill-registry, port-registry]
+---
+
+# 本机 skill localhost 端口分配表(单一数据源)
+
+> [!important] 为什么要这张表
+> 多个 skill 都会在本机起 localhost 服务。以前各 skill 的源码默认全是 `npm run dev → :3000`,
+> 谁先起占谁、后起的撞端口或被路由到错的 app(串台)。本表是**唯一权威**:
+> 每个会起本机服务的 skill 固定一个**互不重叠**的端口,源码 / 启动器 / 文档都以本表为准。
+>
+> 改端口 = 改本表 + 同步对应 skill 源(`.claude/skills/{skill}` 属团队共享,走治理类 review)。
+
+## 分配规则
+
+- **Next.js 工作台类**:`30xx` 段,每个间隔 10(3000 / 3010 / 3020 …),给热重载/子服务留余量
+- **Python 单文件 server 类**:`78xx` / `87xx` 段
+- 新增本机 web skill → 在本表领取下一个空位,**不要**复用 `npm run dev` 默认的 3000
+
+## 当前分配
+
+<!-- machine-readable: 列顺序固定 port | skill | stack | role | 启动 | 备注 -->
+
+| port | skill | stack | role | 启动方式 | 备注 |
+|------|-------|-------|------|----------|------|
+| 3000 | transmodal-workstation | Next.js | 网页版 Claudian 聊天工作台 | `npm run dev` | 锚点端口,不动 |
+| 3010 | poster-studio-web | Next.js | 海报工作台 | `启动海报工作台.command` / `npm run dev` | 源码 package.json 已固定 -p 3010 |
+| 3020 | video-studio-web | Next.js | 视频生成工作台 | `npm run dev` | 源码 package.json 已固定 -p 3020 |
+| 7878 | concept-designer | Python | 概念设计 webapp | `scripts/server.py`(`PORT=` 可覆盖) | 已隔离 |
+| 8731 | skills-frontend | Python | 文案工作台 dry-run 面板 | `python server.py` | marx 个人 PoC,已隔离 |
+| 8740 | skills-board | Python(可选) | 本看板的可选 live server | `python serve.py` | 看板 HTML 可直接 file:// 打开,无需起服务 |
+
+## 非本机 app 的端口引用(不在隔离范围,仅备注)
+
+这些是**部署教程 / 服务端示例**里出现的端口,不是本机 skill app,无需隔离:
+
+| 端口 | 出处 | 性质 |
+|------|------|------|
+| 3001 / 5432 | tencent-cvm-deploy | 远程 CVM 部署示例(Node backend / Postgres) |
+| 3001 | apikey-platformize | B2B API 服务端示例 |
+
+## 关联
+
+- 看板:`skills-board.html`(由 `build_board.py` 生成,含实时占用探测)
+- 跨平台约束:见 [[CLAUDE.md]] §5.x — 本目录脚本均为 Python 3 标准库,0 依赖
