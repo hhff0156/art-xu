@@ -1,9 +1,9 @@
 ---
 文档编号: 平台-审-Hermes-000
 文档类型: 系统总入口
-版本: v2.0
+版本: v2.1
 状态: 活跃
-最后更新: 2026-05-27
+最后更新: 2026-05-28
 ACCESS LEVEL: PLATFORM
 tags:
   - 审稿系统
@@ -47,6 +47,18 @@ aliases:
 - **记录模板**：`Hermes成稿打分层/打分记录.md.template`
 - **profile 模板**：`Hermes成稿打分层/profile模板/scorer-{opus,gpt,gemini}.yaml.template`（Hermes 守护进程路径,可选）
 
+## gate2 四角色收口（v2.1 · 2026-05-28 · L-039）
+
+| 角色 | 谁 | 出什么 | gate |
+|---|---|---|---|
+| ① 结构 | 人工 checklist（树状图+鱼骨图标准）| 放行/退回 | gate1（结构稿审稿）|
+| ② 责编 craft | 评论家 + 责编双 persona（含原 L-026 川端/走走/滨口/坂元）| 责编 QC-6维 + 行级修改意见（**不出裁决分**）| 软 gate（评论审稿 ⑧，可回炉 ≤3）|
+| ③ gate2 裁决 | Hermes 三异构模型（Opus/GPT/Gemini）| 6维对齐校准锚的三份独立 scorecard | 硬 gate（小说定稿 ⑨）|
+| ④ 拍板 | 人工（争议升 4 人委员会）| 看三份分 + ②craft 签 verdict | — |
+
+- **标尺**：校准基准集 5 锚（天花板用外部真人顶级短篇），4 人委员会一次性 + 季度刷新「作者」；真人不做日常逐篇打分。
+- **收口变更（L-039）**：原 L-026「四人盲审委员会做 gate2 裁决」(PROJECT LAW) → 四 persona 降为 ② 责编 craft；gate2 数字裁决移交 ③ Hermes。详见 [[平台-档-2026-16STAGE 16 阶段流水线|16STAGE]] §2 + 责编大师 §6。
+
 ## 成员怎么用（push/pull 即用）
 
 本目录随 git 分发,成员 pull 后**标准/SOP/打分脚本/记忆全到位,无需各自重写**。脚本零 pip 依赖、无写死本机路径,**pull 即用**。成员唯一要做的一步(约 30 秒)——配自己的 apiyi key:
@@ -71,6 +83,7 @@ mkdir -p ~/.hermes && printf 'APIYI_API_KEY=sk-换成你的key\nAPIYI_BASE_URL=h
 
 ## Changelog
 
+- **v2.1** · 2026-05-28 · L-039 · 写入 gate2 四角色收口 · L-026 降级为 ② 责编 craft · 裁决归 ③ Hermes 三模型。
 - **v2.0** · 2026-05-27 · 目录升级为「审稿系统-Hermes」·拆两层(结构稿审稿层 / Hermes成稿打分层)·新增 gate2 三模型评委会打分 loop。
 - v1.0 · 2026-05-14/21 · 结构稿审稿层落地(原 平台层-审稿系统)。
 
