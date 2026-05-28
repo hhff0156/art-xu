@@ -149,16 +149,31 @@ echo "→ wrote $DEST/.env.local"
 echo "→ npm install (1-2 min)…"
 cd "$DEST" && npm install --silent 2>&1 | tail -5
 
+# --- enable double-click launcher (macOS) ---
+LAUNCHER="$DEST/启动海报工作台.command"
+if [ -f "$LAUNCHER" ]; then
+  chmod +x "$LAUNCHER"
+  # Strip quarantine so Gatekeeper doesn't block the locally-created script
+  xattr -d com.apple.quarantine "$LAUNCHER" 2>/dev/null || true
+  # Drop a copy on the Desktop for easy double-click access (macOS only)
+  if [ -d "$HOME/Desktop" ]; then
+    cp "$LAUNCHER" "$HOME/Desktop/启动海报工作台.command"
+    chmod +x "$HOME/Desktop/启动海报工作台.command"
+    xattr -d com.apple.quarantine "$HOME/Desktop/启动海报工作台.command" 2>/dev/null || true
+    echo "→ 双击启动器已放到桌面:~/Desktop/启动海报工作台.command"
+  fi
+fi
+
 # --- done ---
 cat <<EOF
 
 ✓ Poster Studio Web deployed at $DEST
 
-To start:
-  cd $DEST
-  npm run dev
+启动方式(二选一):
+  A) 双击桌面的「启动海报工作台.command」(自动起 server + 开浏览器)
+  B) 终端:cd $DEST && npm run dev
 
-Then open  http://localhost:3000  in your browser.
+固定端口 http://localhost:3010(双击启动器走这个口)。
 
 The top-bar health pill should show "vault-media · 5 工具 · @${MEMBER:-未配置}".
 If red, check $VAULT_ROOT/.claude/mcp.json (see skill: claudian-media-mcp-setup).

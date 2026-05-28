@@ -4,8 +4,8 @@
   "title": "Research and build web-based video editing skil...",
   "titleGenerationStatus": "success",
   "createdAt": 1779902487651,
-  "updatedAt": 1779930267847,
-  "lastResponseAt": 1779930267847,
+  "updatedAt": 1779948551550,
+  "lastResponseAt": 1779948494670,
   "sessionId": "96f331a7-5d36-465a-9b7a-4574b8843e84",
   "providerState": {
     "providerSessionId": "96f331a7-5d36-465a-9b7a-4574b8843e84",
@@ -261,12 +261,12 @@
   },
   "usage": {
     "model": "opus",
-    "inputTokens": 1,
-    "cacheCreationInputTokens": 1972,
-    "cacheReadInputTokens": 373342,
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 903,
+    "cacheReadInputTokens": 448002,
     "contextWindow": 1000000,
-    "contextTokens": 375315,
-    "percentage": 38,
+    "contextTokens": 448907,
+    "percentage": 45,
     "contextWindowIsAuthoritative": true
   }
 }

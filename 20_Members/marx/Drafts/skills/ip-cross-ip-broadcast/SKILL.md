@@ -4,7 +4,7 @@ description: (v0.2 stub)IDB ↔ Mnemosyne 修改广播脚手架。当一个 IP �
 Platform: cross-platform
 version: 0.2-stub
 status: stub · 等首个跨 IP 改动真实发生后再起完整草稿
-parent_proposal: "[[IP创作操作台-A骨架B语言-总体设计-草稿-20260527]]"
+parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
 upstream:
   - "[[跨IP修改广播协议-10人轻量版]]"
   - "[[轻重提案二轨规范]]"

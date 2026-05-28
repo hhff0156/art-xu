@@ -4,7 +4,7 @@ description: (v0.2 stub)在每个故事完成阶段后,把对话尾部用户口�
 Platform: cross-platform
 version: 0.2-stub
 status: stub · 等 lessons 分类规则在 P1-P3 实战中沉淀后再起完整草稿
-parent_proposal: "[[IP创作操作台-A骨架B语言-总体设计-草稿-20260527]]"
+parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
 upstream:
   - "[[跨纪元-创作lessons-v1.0]] · 二分原则"
   - "[[CLAUDE]] · Lesson 工作流指令映射"

@@ -2,11 +2,15 @@
 date: 2026-05-27
 type: draft-index
 status: draft · 等 marx review
-parent: "[[IP创作操作台-A骨架B语言-总体设计-草稿-20260527]]"
-tags: [提案, 治理类, 工作台, skills]
+parent: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
+tags:
+  - 提案
+  - 治理类
+  - 工作台
+  - skills
 ---
 
-# IP 创作操作台 · 9 个 skill 草稿索引
+# 文案工作台 · 9 个 skill 草稿索引
 
 > [!warning] 治理边界
 > 这 9 个 SKILL.md 都是**团队共享 skill** 的草稿。AI **只起草、不 Move**;marx review 后**由 marx 用 Obsidian Move file** 把每个目录搬到 `.claude/skills/{skill 名}/`。

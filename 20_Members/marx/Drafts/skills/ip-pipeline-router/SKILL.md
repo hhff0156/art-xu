@@ -6,7 +6,7 @@ version: 0.1-draft
 upstream:
   - "[[平台-档-2026-TRIG 触发语驱动协议]]"
   - "[[平台-档-2026-16STAGE 16 阶段流水线]]"
-parent_proposal: "[[IP创作操作台-A骨架B语言-总体设计-草稿-20260527]]"
+parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
 ---
 
 # ip-pipeline-router · 触发语路由中枢

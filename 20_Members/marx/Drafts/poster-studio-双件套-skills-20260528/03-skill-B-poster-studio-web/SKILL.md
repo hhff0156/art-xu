@@ -7,7 +7,7 @@ license: MIT
 cross-tool: false
 ---
 
-# Poster Studio Web —— 本机网页版电影海报工坊
+# Poster Studio Web —— 本机网页版电影海报工作台
 
 > 一个跑在 `localhost:3000` 的 Next.js 小站,把 [[../02-skill-A-movie-poster-maker]] 的 7 段式骨架 + 类型 × 导演 enum + 文字渲染规则 全部做成表单。后端直连 vault-media MCP HTTP,出图 / 出运动海报。
 > 视觉:warm minimal(Mercury-design palette,与 transmodal / video-studio 同源)。
@@ -74,7 +74,7 @@ npm run dev
 部署后改 `~/work/poster-studio/.env.local`:
 
 ```bash
-NEXT_PUBLIC_TITLE=老张海报工坊
+NEXT_PUBLIC_TITLE=老张海报工作台
 NEXT_PUBLIC_VAULT_NAME=Obsidian Vault
 ```
 

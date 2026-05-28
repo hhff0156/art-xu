@@ -6,7 +6,7 @@ version: 0.1-draft
 upstream:
   - "[[评论审稿大师]] · L-011"
   - "[[IDB-方法论银行-MOC]] · 子代理纪律"
-parent_proposal: "[[IP创作操作台-A骨架B语言-总体设计-草稿-20260527]]"
+parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
 ---
 
 # ip-experts-roster · L-011 同故事不复用专家状态机

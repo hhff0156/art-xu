@@ -1,0 +1,22 @@
+{
+  "id": "conv-1779949642228-6hpxsao3p",
+  "providerId": "claude",
+  "title": "比较超模态工作台与对话窗口功能差异",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779949642229,
+  "updatedAt": 1779953382795,
+  "lastResponseAt": 1779953382795,
+  "sessionId": "14f6fb38-f30a-4b88-93d9-a3118020ee33",
+  "providerState": {
+    "providerSessionId": "14f6fb38-f30a-4b88-93d9-a3118020ee33"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 6032,
+    "cacheReadInputTokens": 199896,
+    "contextWindow": 200000,
+    "contextTokens": 205930,
+    "percentage": 100
+  }
+}

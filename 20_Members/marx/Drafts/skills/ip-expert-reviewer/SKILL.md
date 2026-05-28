@@ -7,7 +7,7 @@ upstream:
   - "[[评论审稿大师]]"
   - "[[树状图+鱼骨图审稿标准-v1]]"
   - "[[故事结构稿自检表-v1]]"
-parent_proposal: "[[IP创作操作台-A骨架B语言-总体设计-草稿-20260527]]"
+parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
 ---
 
 # ip-expert-reviewer · 评论审稿大师 skill

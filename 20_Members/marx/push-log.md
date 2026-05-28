@@ -1325,3 +1325,249 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-28 14:01:45 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `4dd7565` feat(skills): add concept-designer skill (grimdark/40K concept art, MIT, self-authored) — marx
+- `0f48e2d` vault backup: 2026-05-28 13:41:53 — marx
+- `a7befd1` vault backup: 2026-05-28 13:11:53 — marx
+
+**Changes:**
+
+```
+ .claude/skills/README.md                           |   5 +
+ .claude/skills/concept-designer/LICENSE            |  40 +
+ .claude/skills/concept-designer/README.md          | 199 +++++
+ .claude/skills/concept-designer/SKILL.md           | 380 +++++++++
+ .../concept-designer/assets/style-packs.json       | 183 +++++
+ .../references/40k-design-language.md              | 333 ++++++++
+ .../concept-designer/references/anti-patterns.md   |  99 +++
+ .../references/concept-pipeline.md                 | 355 +++++++++
+ .../references/mnemosyne-ip-profile.md             | 210 +++++
+ .../concept-designer/references/prompt-formulas.md | 301 +++++++
+ .../references/world-class-skills-shortlist.md     | 241 ++++++
+ .claude/skills/concept-designer/scripts/server.py  | 734 +++++++++++++++++
+ .claude/skills/concept-designer/scripts/start.sh   |  28 +
+ .claude/skills/concept-designer/webapp/README.md   | 142 ++++
+ .claude/skills/concept-designer/webapp/app.css     | 738 +++++++++++++++++
+ .claude/skills/concept-designer/webapp/app.js      | 875 +++++++++++++++++++++
+ .claude/skills/concept-designer/webapp/index.html  | 315 ++++++++
+ .../source/app/api/open-folder/route.ts            |  35 +
+ .../source/app/components/MessageBody.tsx          |  36 +-
+ .../conv-1779901850347-3amxgul0u.meta.json         |  10 +-
+ 20_Members/marx/push-log.md                        | 163 ++++
+ 21 files changed, 5408 insertions(+), 14 deletions(-)
+```
+
+---
+
+## 2026-05-28 14:15:40 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `2447941` feat(skills): land poster duo + IP workstation suite (11 skills, MIT) — marx
+- `ce09177` feat(skills): land video-studio trio (video-prompt-craft + video-storyboard-helper + video-studio-web, MIT, self-authored) — marx
+
+**Changes:**
+
+```
+ .claude/skills/README.md                           |  22 +
+ .claude/skills/ip-canon-lint/SKILL.md              |  71 +++
+ .claude/skills/ip-canon-lint/lint.py               |  54 ++
+ .claude/skills/ip-cross-ip-broadcast/SKILL.md      |  37 ++
+ .claude/skills/ip-expert-editor/SKILL.md           | 110 ++++
+ .claude/skills/ip-expert-reviewer/SKILL.md         | 129 ++++
+ .claude/skills/ip-expert-writer/SKILL.md           | 105 ++++
+ .claude/skills/ip-experts-roster/SKILL.md          | 117 ++++
+ .claude/skills/ip-lessons-bifurcate/SKILL.md       |  39 ++
+ .claude/skills/ip-pipeline-router/SKILL.md         |  75 +++
+ .claude/skills/ip-stage-planner/SKILL.md           |  34 ++
+ .claude/skills/movie-poster-maker/LICENSE          |  21 +
+ .claude/skills/movie-poster-maker/SKILL.md         | 206 +++++++
+ .../movie-poster-maker/assets/prompt-templates.md  | 133 ++++
+ .../references/7-block-schema.md                   |  79 +++
+ .../references/aspect-adaptation.md                | 100 +++
+ .../references/genre-director-table.md             | 104 ++++
+ .../references/motion-poster-presets.md            | 186 ++++++
+ .../references/typography-rules.md                 | 126 ++++
+ .../references/vault-ip-binding.md                 | 125 ++++
+ .claude/skills/poster-studio-web/LICENSE           |  21 +
+ .claude/skills/poster-studio-web/SKILL.md          | 211 +++++++
+ .claude/skills/poster-studio-web/setup.sh          | 180 ++++++
+ .../poster-studio-web/source/.env.local.example    |  16 +
+ .claude/skills/poster-studio-web/source/.gitignore |  42 ++
+ .claude/skills/poster-studio-web/source/README.md  |  48 ++
+ .../source/app/api/gallery/route.ts                |  32 +
+ .../source/app/api/generate/route.ts               | 314 ++++++++++
+ .../source/app/api/health/route.ts                 |  33 +
+ .../poster-studio-web/source/app/api/meta/route.ts |  35 ++
+ .../source/app/api/preview/route.ts                |  46 ++
+ .../source/app/api/promote/route.ts                |  70 +++
+ .../source/app/api/styles/route.ts                 |  25 +
+ .../source/app/api/tasks/[id]/route.ts             |  42 ++
+ .../source/app/components/GalleryDrawer.tsx        | 160 +++++
+ .../source/app/components/MediaCard.tsx            | 217 +++++++
+ .../source/app/components/MediaLightbox.tsx        |  98 +++
+ .../source/app/components/MotionTab.tsx            | 165 +++++
+ .../source/app/components/PosterForm.tsx           | 322 ++++++++++
+ .../source/app/components/PromptPreview.tsx        | 172 ++++++
+ .../source/app/components/Studio.tsx               | 475 +++++++++++++++
+ .../source/app/components/TopBar.tsx               |  63 ++
+ .../poster-studio-web/source/app/globals.css       | 309 ++++++++++
+ .../skills/poster-studio-web/source/app/layout.tsx |  22 +
+ .../skills/poster-studio-web}/source/app/page.tsx  |   0
+ .../poster-studio-web}/source/eslint.config.mjs    |   0
+ .../skills/poster-studio-web/source/lib/config.ts  |  93 +++
+ .../poster-studio-web/source/lib/poster-prompt.ts  | 675 +++++++++++++++++++++
+ .../skills/poster-studio-web/source/lib/tasks.ts   |  88 +++
+ .../poster-studio-web/source/lib/vault-media.ts    | 162 +++++
+ .../skills/poster-studio-web/source/lib/vault.ts   | 288 +++++++++
+ .../skills/poster-studio-web/source/next-env.d.ts  |   5 +
+ .../skills/poster-studio-web/source/next.config.ts |  13 +
+ .../skills/poster-studio-web/source/package.json   |  29 +
+ .../poster-studio-web}/source/postcss.config.mjs   |   0
+ .../skills/poster-studio-web/source/tsconfig.json  |  34 ++
+ .../source/启动海报工作台.command                  |  78 +++
+ .claude/skills/video-prompt-craft/LICENSE          |  21 +
+ .../skills/video-prompt-craft}/SKILL.md            |   4 +-
+ .claude/skills/video-storyboard-helper/LICENSE     |  21 +
+ .../skills/video-storyboard-helper}/SKILL.md       |   8 +-
+ .claude/skills/video-studio-web/LICENSE            |  21 +
+ .../skills/video-studio-web}/SKILL.md              |   0
+ .../skills/video-studio-web}/setup.py              |   0
+ .../skills/video-studio-web}/setup.sh              |   0
+ .../video-studio-web}/source/.env.local.example    |   0
+ .../skills/video-studio-web}/source/.gitignore     |   0
+ .../skills/video-studio-web}/source/README.md      |   0
+ .../source/app/api/characters/route.ts             |   0
+ .../video-studio-web}/source/app/api/compose/route.ts |   0
+ .../video-studio-web}/source/app/api/gallery/route.ts |   0
+ .../source/app/api/generate/route.ts               |   0
+ .../video-studio-web}/source/app/api/health/route.ts |   0
+ .../video-studio-web}/source/app/api/refine/route.ts |   0
+ .../source/app/api/tasks/[id]/route.ts             |   0
+ .../source/app/components/CharacterPanel.tsx       |   0
+ .../source/app/components/Composer.tsx             |   0
+ .../source/app/components/GenerateForm.tsx         |   0
+ .../source/app/components/MediaCard.tsx            |   0
+ .../source/app/components/MediaLightbox.tsx        |   0
+ .../source/app/components/Studio.tsx               |   0
+ .../source/app/components/TopBar.tsx               |   0
+ .../skills/video-studio-web}/source/app/globals.css |   0
+ .../skills/video-studio-web}/source/app/layout.tsx |   0
+ .../skills/video-studio-web/source/app/page.tsx    |   5 +
+ .../video-studio-web/source/eslint.config.mjs      |  14 +
+ .../skills/video-studio-web}/source/lib/compose.ts |   0
+ .../skills/video-studio-web}/source/lib/config.ts  |   0
+ .../skills/video-studio-web}/source/lib/tasks.ts   |   0
+ .../video-studio-web}/source/lib/vault-media.ts    |   0
+ .../skills/video-studio-web}/source/lib/vault.ts   |   0
+ .../skills/video-studio-web}/source/next.config.ts |   0
+ .../skills/video-studio-web}/source/package.json   |   0
+ .../video-studio-web/source/postcss.config.mjs     |   7 +
+ .../skills/video-studio-web}/source/tsconfig.json  |   0
+ 95 files changed, 6551 insertions(+), 6 deletions(-)
+```
+
+---
+
+## 2026-05-28 14:38:44 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `71e1d3a` feat(transmodal-workstation): inject Claudian persona into dashboard system prompt — marx
+
+**Changes:**
+
+```
+ .../skills/transmodal-workstation/source/app/api/chat/route.ts   | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+```
+
+---
+
+## 2026-05-28 14:48:46 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `00326f5` docs(video-storyboard-helper): point video-studio-web ref to :3020 — marx
+- `8ddfff5` fix(video-studio-web): move dev/start to port 3020 — marx
+- `e5344b8` fix(poster-studio-web): move dev/start to port 3010 — marx
+- `fae72b2` fix(transmodal-workstation): pin dev/start to port 3000 — marx
+
+**Changes:**
+
+```
+ .claude/skills/poster-studio-web/SKILL.md                 | 6 +++---
+ .claude/skills/poster-studio-web/source/README.md         | 2 +-
+ .claude/skills/poster-studio-web/source/package.json      | 4 ++--
+ .claude/skills/transmodal-workstation/source/package.json | 4 ++--
+ .claude/skills/video-storyboard-helper/SKILL.md           | 2 +-
+ .claude/skills/video-studio-web/SKILL.md                  | 4 ++--
+ .claude/skills/video-studio-web/setup.py                  | 2 +-
+ .claude/skills/video-studio-web/setup.sh                  | 2 +-
+ .claude/skills/video-studio-web/source/README.md          | 2 +-
+ .claude/skills/video-studio-web/source/package.json       | 4 ++--
+ 10 files changed, 16 insertions(+), 16 deletions(-)
+```
+
+---
+
+## 2026-05-28 14:56:16 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `b909a39` chore(marx): add skills-board port registry + dashboard — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/skills-board/PORT-REGISTRY.md  |  50 +++++
+ 20_Members/marx/skills-board/README.md         |  54 ++++++
+ 20_Members/marx/skills-board/build_board.py    | 257 +++++++++++++++++++++++++
+ 20_Members/marx/skills-board/serve.py          |  39 ++++
+ 20_Members/marx/skills-board/skills-board.html |  27 +++
+ 5 files changed, 427 insertions(+)
+```
+
+---
+
+## 2026-05-28 15:02:24 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `a88a6af` refactor(skills-frontend): rename IP 创作操作台 → 文案工作台 — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/Drafts/skills-frontend/README.md              | 11 +++++++----
+ 20_Members/marx/Drafts/skills-frontend/index.html             |  4 ++--
+ 20_Members/marx/Drafts/skills-frontend/lessons.html           |  2 +-
+ 20_Members/marx/Drafts/skills-frontend/server.py              |  8 ++++----
+ 20_Members/marx/Drafts/skills-frontend/state.html             |  2 +-
+ ...��-草稿-20260527.md => 文案工作台-A骨架B语言-总体设计-草稿-20260527.md} |  6 +++---
+ 6 files changed, 18 insertions(+), 15 deletions(-)
+```
+
+---

@@ -35,7 +35,7 @@ interface TaskState {
 type Tab = "single" | "four-up" | "motion";
 
 export function Studio() {
-  const title = process.env.NEXT_PUBLIC_TITLE ?? "Poster Studio";
+  const title = process.env.NEXT_PUBLIC_TITLE ?? "海报工作台";
 
   // ---- health
   const [health, setHealth] = useState<{
