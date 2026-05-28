@@ -154,7 +154,7 @@ To start:
   cd $DEST
   npm run dev
 
-Then open  http://localhost:3000  in your browser.
+Then open  http://localhost:3020  in your browser.
 
 If MCP says "not connected", check that $VAULT_ROOT/.claude/mcp.json has a
 "vault-media" entry — run the claudian-media-mcp-setup skill if missing.

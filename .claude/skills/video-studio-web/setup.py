@@ -312,7 +312,7 @@ def main() -> None:
     print(f"  cd {dest}")
     print("  npm run dev")
     print()
-    print("Then open  http://localhost:3000  in your browser.")
+    print("Then open  http://localhost:3020  in your browser.")
     print()
     print("If MCP says \"not connected\", check that")
     print(f"  {vault_root}/.claude/mcp.json")

@@ -9,7 +9,7 @@ cross-tool: false
 
 # Video Studio — 本机网页版视频生成工作台
 
-> 一个跑在 `localhost:3000` 的 Next.js 小站,GUI 调你 vault 的 `vault-media` MCP,把"出图 → 出视频 → 入画廊"做成 30 秒能上手的工作流。
+> 一个跑在 `localhost:3020` 的 Next.js 小站,GUI 调你 vault 的 `vault-media` MCP,把"出图 → 出视频 → 入画廊"做成 30 秒能上手的工作流。
 > 视觉:warm minimal,跟 [[transmodal-workstation]] 同一色系。
 > **依赖前置**:你 vault 的 `.claude/mcp.json` 里得有 `vault-media` 条目(看 [[claudian-media-mcp-setup]])。
 
@@ -58,7 +58,7 @@ bash .claude/skills/video-studio-web/setup.sh
 
 ```bash
 cd ~/work/video-studio
-npm run dev          # → http://localhost:3000
+npm run dev          # → http://localhost:3020
 ```
 
 ## 主要功能

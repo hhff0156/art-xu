@@ -26,7 +26,7 @@ cp .env.local.example .env.local
 # 然后改 VAULT_ROOT + STUDIO_USER
 
 # 4. 跑:
-npm run dev          # → http://localhost:3000
+npm run dev          # → http://localhost:3020
 ```
 
 ## 必填环境变量
