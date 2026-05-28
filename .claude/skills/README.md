@@ -19,6 +19,8 @@
 > 2026-05-28 新增 **视频三件套**(`video-prompt-craft` / `video-storyboard-helper` / `video-studio-web`):**自研 MIT**。A=单镜 prompt 工程手册(Seedance/Veo 决策树 + 镜头语言词库),B=故事板分镜 + 角色卡 + 批量 + 反写笔记,C=本机网页版视频工作台(Next.js,5 tab:文生/图生/Veo/生图/✂️合成拼接,~4K LOC)。三者共享 `characters.json` + `gallery.jsonl` 数据模型。C 含 `setup.py`(跨平台)+ `setup.sh`(bash)+ Composer 拼接(系统 ffmpeg)。调研借鉴全球 Top5(生成向 LTX/Higgsfield/Runway/Pika/fal + 剪辑向 Remotion/WhisperX/Auto-Editor/ffmpeg.wasm)。端到端实测通过(生图 + 4 段拼接)。详见 [[video-studio-双件套-skills-20260528/05-验收报告]]、[[video-studio-双件套-skills-20260528/06-composer增量补充-验收]]。
 >
 > 2026-05-28 新增 **电影海报双件套**(`movie-poster-maker` / `poster-studio-web`):**自研 MIT**。A=海报 prompt 工程 skill(Ideogram 7 段式骨架 + 双语「类型 × 导演锚」enum,28 类型 × 30 导演,含 王家卫/张艺谋/徐克/毕赣/是枝裕和/伯格曼 等中华&东亚作者锚 + GPT-image-2 文字渲染规则 + 一稿四出 + 5 个运动海报预设);B=本机网页版「海报工作台」(Next.js,固定端口 3010,双击启动器,复用 `video-studio` 的 lib 架构,~3.9K LOC)。调研借鉴全球 Top5(Ideogram / getimg.ai / Civitai FLUX Genre Switcher / AI Motion Poster / 优设+Lettercrafted)。端到端实测通过(筹码 2:3 单页 + 大橡树 motion poster)。已知上游限制:Seedance 拒绝把含写实真人脸的图做成视频(运动海报源图用背影/剪影/物体特写/stylized)。详见 [[poster-studio-双件套-skills-20260528/00-总体设计]]、[[poster-studio-双件套-skills-20260528/04-验收报告]]。
+>
+> 2026-05-28 新增 **IP 创作工作台套件**(9 个 `ip-*`,**自研 MIT,v0.1-0.2 draft**):IDB + 银河遗纪 IP 的分阶段创作流水线骨架。`ip-pipeline-router`(触发语→IP×故事×phase 路由中枢,第一个被调用,只读)/ `ip-stage-planner`(P1 立项脚手架,stub)/ `ip-expert-reviewer`(P1 结构稿审稿,4 层 25 项 gate)/ `ip-expert-writer`(P2 写作执行,gate1 后)/ `ip-expert-editor`(P3 责编,gate2 综合分≥8)/ `ip-experts-roster`(L-011 同故事专家不复用状态机)/ `ip-canon-lint`(**写盘前 canon 路径强保护,Python `lint.py`**)/ `ip-lessons-bifurcate`(lessons 分 meta/in-world,stub)/ `ip-cross-ip-broadcast`(IDB↔Mnemosyne 修改广播,stub)。⚠️ **强绑 marx 的 IP 工作流**(触发词是「[故事名]开始写作执行」等 IP 专用语,不会误触发到无关工作);`upstream` 引用平台层方法论文档(写作执行大师/责编大师/评论审稿大师等)。仍是 draft,后续随工作台跑通迭代。详见 [[文案工作台-A骨架B语言-总体设计-草稿-20260527]]。
 
 | Skill | 来源 | License | 触发词 | 大小 | 含脚本 |
 |---|---|---|---|---|---|
@@ -39,6 +41,15 @@
 | `video-studio-web` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "搭一个视频生成工作台" / "video studio" / "网页版生视频" / "浏览器里跑 Seedance" / "视频生成 GUI" | 200K | ✅ `setup.py`(跨平台)+ `setup.sh`(bash)+ 完整 Next.js(~4K LOC,含 Composer 合成拼接 / 系统 ffmpeg) |
 | `movie-poster-maker` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "做张海报" / "出张海报" / "主视觉" / "概念图" / "一稿四出" / "运动海报" / "电影海报" / "key art" / "movie poster" / "给{故事}做张海报" | 88K | — |
 | `poster-studio-web` | marx 自研(2026-05-28 接入) | MIT(纯自研) | "搭一个海报工具" / "网页版海报" / "海报工作台" / "poster studio" / "浏览器里出海报" / "海报 GUI" | 248K | ✅ bash `setup.sh` 一键部署 + 双击启动器 `启动海报工作台.command`(固定端口 3010)+ 完整 Next.js(~3.9K LOC) |
+| `ip-pipeline-router` | marx 自研(2026-05-28,**v0.1 draft**) | MIT | 任意 IP 创作触发语 → 路由中枢(只读,第一个被调用) | 2K | — |
+| `ip-stage-planner` | marx 自研(2026-05-28,**v0.2 stub**) | MIT | "[故事]立项" / "[故事]开始 P1" | 1K | — |
+| `ip-expert-reviewer` | marx 自研(2026-05-28,**v0.1 draft**) | MIT | "[故事名]结构稿提交审稿" / "跑审稿大师" / "[故事]开始审稿"(P1) | 4K | — |
+| `ip-expert-writer` | marx 自研(2026-05-28,**v0.1 draft**) | MIT | "[故事名]开始写作执行" / "跑写作执行大师"(P2) | 3K | — |
+| `ip-expert-editor` | marx 自研(2026-05-28,**v0.1 draft**) | MIT | "[故事名]进入责编" / "跑责编大师"(P3) | 3K | — |
+| `ip-experts-roster` | marx 自研(2026-05-28,**v0.1 draft**) | MIT | (内部)L-011 同故事专家不复用状态机,ip-expert-* 启动时 query | 3K | — |
+| `ip-canon-lint` | marx 自研(2026-05-28,**v0.1 draft**) | MIT | (内部)任何 ip-* 写盘前必跑,canon 路径强保护 | 3K | ✅ 跨平台 Python `lint.py` |
+| `ip-lessons-bifurcate` | marx 自研(2026-05-28,**v0.2 stub**) | MIT | (内部)阶段完成后 lessons 分 meta / in-world | 1K | — |
+| `ip-cross-ip-broadcast` | marx 自研(2026-05-28,**v0.2 stub**) | MIT | (内部)IDB↔Mnemosyne 跨 IP 修改广播 | 1K | — |
 
 ### an 批次（PR #26 合入 2026-05-26，admin merge，未走 review）
 
@@ -140,3 +151,5 @@ Claude Code 加载本目录所有 `<skill-name>/SKILL.md`，把 description 喂�
 | 2026-05-26 | 合入 an PR #26：12 个 an 批次 skill（admin force-merge，绕过 review；3 个含可执行脚本；均未带 LICENSE） | marx |
 | 2026-05-27 | 新增 music-composition + lyric-writing（词曲双 skill） | marx |
 | 2026-05-28 | 新增 concept-designer（战锤 40K 级 grimdark 概念设计师 + 网页工作台，自研 MIT） | marx |
+| 2026-05-28 | 新增视频三件套（video-prompt-craft / -storyboard-helper / -studio-web）+ 海报双件套（movie-poster-maker / poster-studio-web），均自研 MIT | marx |
+| 2026-05-28 | 新增 IP 创作工作台套件 9 个 ip-*（v0.1-0.2 draft，强绑 IDB+银河遗纪 IP 工作流，自研 MIT） | marx |
