@@ -1,0 +1,23 @@
+{
+  "id": "conv-1779980393354-grebtf2yx",
+  "providerId": "claude",
+  "title": "Diagnose unclear error report",
+  "titleGenerationStatus": "success",
+  "createdAt": 1779980393354,
+  "updatedAt": 1779981126317,
+  "lastResponseAt": 1779981126317,
+  "sessionId": "dc103167-9734-4c78-98fd-60f3e351b069",
+  "providerState": {
+    "providerSessionId": "dc103167-9734-4c78-98fd-60f3e351b069"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 1123,
+    "cacheReadInputTokens": 65375,
+    "contextWindow": 1000000,
+    "contextTokens": 66500,
+    "percentage": 7,
+    "contextWindowIsAuthoritative": true
+  }
+}

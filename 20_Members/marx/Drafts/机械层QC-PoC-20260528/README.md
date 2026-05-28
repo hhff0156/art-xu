@@ -45,11 +45,25 @@ python qc.py samples/_合成坏样例.md --slop slop-default.txt --banned 银戒
 |---|---|---|---|
 | 🟥 CRITICAL | 永不揭·L-014 | forbidden 词出现在**正文** → 合规红线 | 失败(1) |
 | 🟧 ERROR | cascade·残留词 | banned 词出现在**正文** → 上游改了下游没跟 | 失败(1) |
-| 🟨 WARN | AI-slop / 标点 | slop 词、叠标点、中英标点混用 | `--strict` 才失败 |
+| 🟨 WARN | AI-slop / 标点 | slop 词(三档,见下)、叠标点、中英标点混用 | `--strict` 才失败 |
 | ⬜ INFO | 元区提及 / 句式统计 | banned 词只在 changelog/状态行(无害);句子开头分布 | 不失败 |
 
 **分区感知**是关键:脚本把稿子切成 frontmatter / 代码块 / changelog / 相关笔记 / 状态行 / **正文**,
 同一个词在正文是 ERROR、在元区只是 INFO。这就是它不是一条蠢 grep 的原因。
+
+## AI-slop 三档(v2 · 借自 autonovel ANTI-SLOP.md)
+
+`slop-default.txt` 用整行 `[TIER1]`/`[TIER2]`/`[TIER3]` 切档,qc.py 分档处理:
+
+| 档 | 语义 | 触发 | 例 |
+|---|---|---|---|
+| **Tier1 见即杀** | 几乎不会是好句 | 任一出现即 WARN | delve / 彰显 / 赋能 |
+| **Tier2 成簇可疑** | 单个无妨,成簇=AI 腔 | **同一段落 ≥3 次**才 WARN | 仿佛 / 不由自主 / 深吸一口气 |
+| **Tier3 废话** | 零信息口头禅 | 任一出现即 WARN | 值得注意的是 / 综上所述 |
+
+- **为什么分档**:平表会把孤立的「仿佛」「深吸一口气」也报警(误伤);三档让这类**只在成簇时**才报,误报大降(实测合成样例 slop WARN 6→2、充电宝 1→0)。
+- **IDB 提醒**:韩江式「她笑了」、Machado 列举句法是**合法手法**,放该故事 config 的 `slop_allow` 豁免。
+- 中文词条靠你口味长;数据源参考 `slop-forensics`(GitHub)、EQ-Bench Slop Score。
 
 ## 每故事配置(qc-config.json)
 
