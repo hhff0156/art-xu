@@ -4,6 +4,19 @@
   "title": "构建AI拟人写作风格skill的需求探索",
   "titleGenerationStatus": "success",
   "createdAt": 1779970952811,
-  "updatedAt": 1779970959114,
-  "sessionId": null
+  "updatedAt": 1779972434123,
+  "lastResponseAt": 1779972434123,
+  "sessionId": "aa9cdd0c-fb9d-4671-a509-532ceab90892",
+  "providerState": {
+    "providerSessionId": "aa9cdd0c-fb9d-4671-a509-532ceab90892"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 2959,
+    "cacheReadInputTokens": 52453,
+    "contextWindow": 200000,
+    "contextTokens": 55414,
+    "percentage": 28
+  }
 }
