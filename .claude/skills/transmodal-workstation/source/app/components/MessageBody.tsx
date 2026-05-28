@@ -96,15 +96,33 @@ export function MessageBody({ text }: { text: string }) {
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={{
-                    a: (props) => (
-                      <a
-                        {...props}
-                        target={
-                          props.href?.startsWith("obsidian://") ? "_self" : "_blank"
-                        }
-                        rel="noopener noreferrer"
-                      />
-                    ),
+                    a: ({ href, children, ...rest }) => {
+                      if (href?.startsWith("/api/open-folder")) {
+                        return (
+                          <a
+                            {...rest}
+                            href={href}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              fetch(href).catch(() => {});
+                            }}
+                            style={{ cursor: "pointer" }}
+                          >
+                            {children}
+                          </a>
+                        );
+                      }
+                      return (
+                        <a
+                          {...rest}
+                          href={href}
+                          target={href?.startsWith("obsidian://") ? "_self" : "_blank"}
+                          rel="noopener noreferrer"
+                        >
+                          {children}
+                        </a>
+                      );
+                    },
                   }}
                 >
                   {seg.text}
