@@ -1,6 +1,6 @@
 ---
 name: poster-studio-web
-description: Deploy a local web app (Next.js, http://localhost:3000) for generating cinematic movie / TV / story posters via vault-media MCP. Form-based UI for logline + genre × director picker + typography + aspect ratio → calls GPT-image-2 → renders preview → "pin to vault" writes URL into 图片URL.md. Supports one-brief-four-deliverables (2:3 / 16:9 / 1:1 / 9:16) and motion posters via Seedance image_to_video with 5 named presets. Use this skill WHEN the user wants a GUI for poster generation (not a chat conversation), wants to share a tool with non-prompt-engineer teammates (美术 / 制片 / 编剧), or says "搭一个海报工具 / 网页版海报 / poster studio / 浏览器里出海报 / 海报 GUI / poster maker web app / 装个海报站 / 用网页生成海报". 不适用:服务器/远程部署(本 skill 只为单机 localhost);视频内容生成(用 video-studio);通用聊天(用 transmodal-workstation)。Platform:macOS / Linux(Windows 同学走手动步骤,setup.sh 是 bash)。
+description: Deploy a local web app (Next.js, http://localhost:3010) for generating cinematic movie / TV / story posters via vault-media MCP. Form-based UI for logline + genre × director picker + typography + aspect ratio → calls GPT-image-2 → renders preview → "pin to vault" writes URL into 图片URL.md. Supports one-brief-four-deliverables (2:3 / 16:9 / 1:1 / 9:16) and motion posters via Seedance image_to_video with 5 named presets. Use this skill WHEN the user wants a GUI for poster generation (not a chat conversation), wants to share a tool with non-prompt-engineer teammates (美术 / 制片 / 编剧), or says "搭一个海报工具 / 网页版海报 / poster studio / 浏览器里出海报 / 海报 GUI / poster maker web app / 装个海报站 / 用网页生成海报". 不适用:服务器/远程部署(本 skill 只为单机 localhost);视频内容生成(用 video-studio);通用聊天(用 transmodal-workstation)。Platform:macOS / Linux(Windows 同学走手动步骤,setup.sh 是 bash)。
 owner: marx
 version: 0.1
 license: MIT
@@ -9,7 +9,7 @@ cross-tool: false
 
 # Poster Studio Web —— 本机网页版电影海报工作台
 
-> 一个跑在 `localhost:3000` 的 Next.js 小站,把 [[../02-skill-A-movie-poster-maker]] 的 7 段式骨架 + 类型 × 导演 enum + 文字渲染规则 全部做成表单。后端直连 vault-media MCP HTTP,出图 / 出运动海报。
+> 一个跑在 `localhost:3010` 的 Next.js 小站,把 [[../02-skill-A-movie-poster-maker]] 的 7 段式骨架 + 类型 × 导演 enum + 文字渲染规则 全部做成表单。后端直连 vault-media MCP HTTP,出图 / 出运动海报。
 > 视觉:warm minimal(Mercury-design palette,与 transmodal / video-studio 同源)。
 
 ## 适用 / 不适用
@@ -48,7 +48,7 @@ bash .claude/skills/poster-studio-web/setup.sh
 
 ```bash
 cd ~/work/poster-studio
-npm run dev          # → http://localhost:3000
+npm run dev          # → http://localhost:3010
 ```
 
 第一次打开浏览器:

@@ -9,7 +9,7 @@ cd ~/work/poster-studio       # wherever setup.sh dropped it
 cp .env.local.example .env.local
 # edit .env.local — set VAULT_ROOT and STUDIO_USER
 npm install
-npm run dev                   # → http://localhost:3000
+npm run dev                   # → http://localhost:3010
 ```
 
 ## How it works
