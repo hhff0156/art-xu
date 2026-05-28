@@ -317,7 +317,7 @@ def _sse_result(body, call_id):
         return None
 
 
-def remote_score(url, auth, draft, rubric, upstream, context, memory, story, version):
+def remote_score(url, auth, draft, rubric, upstream, context, memory, story, version, anchors=""):
     H = {"Authorization": auth, "Content-Type": "application/json",
          "Accept": "application/json, text/event-stream"}
 
@@ -335,7 +335,7 @@ def remote_score(url, auth, draft, rubric, upstream, context, memory, story, ver
     r.read()
     post({"jsonrpc": "2.0", "method": "notifications/initialized"}, sid=sid, timeout=30).read()
     args = {"draft": draft, "rubric": rubric, "upstream": upstream, "context": context,
-            "memory": memory, "story": story, "version": str(version)}
+            "memory": memory, "story": story, "version": str(version), "anchors": anchors}
     body = post({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                  "params": {"name": "score_draft", "arguments": args}}, sid=sid, timeout=300).read().decode("utf-8", "replace")
     result = _sse_result(body, 3)
@@ -414,6 +414,7 @@ def main():
     ap.add_argument("draft")
     ap.add_argument("--upstream", nargs="*", default=[], help="故事级上游:鱼骨图/写执/结构稿审稿")
     ap.add_argument("--context", nargs="*", default=[], help="B·IP级背景:作者品味-跨IP/lessons 等")
+    ap.add_argument("--anchors", nargs="*", default=[], help="校准锚样本(校准基准集);默认仓库内 校准锚-{IP}.md")
     ap.add_argument("--ip", default="IDB")
     ap.add_argument("--story", default=None)
     ap.add_argument("--version", default="1")
@@ -429,6 +430,7 @@ def main():
     draft = read(a.draft)
     upstream = [(pathlib.Path(p).name, read(p)) for p in a.upstream]
     context = [(pathlib.Path(p).name, read(p)) for p in a.context]
+    anchors = [(pathlib.Path(p).name, read(p)) for p in a.anchors]
 
     mem_p = None if a.no_memory else mem_md_path(a.ip, a.memory)
     detail = load_detail(detail_path(a.ip)) if mem_p else {"rounds": []}
@@ -459,9 +461,10 @@ def main():
         url, auth = find_mcp_config()
         up_str = "\n\n".join(f"【上游 anchor:{n}】\n{c}" for n, c in upstream)
         ctx_str = "\n\n".join(f"【IP context:{n}】\n{c}" for n, c in context)
+        anc_str = "\n\n".join(f"【校准锚:{n}】\n{c}" for n, c in anchors)
         mem_arg = hint if (mem_p and mem_p.exists()) else ""
         print(f"远程委托 score-mcp 服务({url}) · 三模型并行打分(约 2 分钟,无需本地 apiyi key)…")
-        results = remote_score(url, auth, draft, rubric, up_str, ctx_str, mem_arg, story, a.version)
+        results = remote_score(url, auth, draft, rubric, up_str, ctx_str, mem_arg, story, a.version, anc_str)
         for seat, model, data, raw in results:
             print(f"  [{seat}] {model} {'✓' if data else '✗'} 综合={(data or {}).get('composite', '—')}")
 

@@ -4,8 +4,8 @@
   "title": "Diagnose unclear error report",
   "titleGenerationStatus": "success",
   "createdAt": 1779980393354,
-  "updatedAt": 1779981126317,
-  "lastResponseAt": 1779981126317,
+  "updatedAt": 1779982875055,
+  "lastResponseAt": 1779982875055,
   "sessionId": "dc103167-9734-4c78-98fd-60f3e351b069",
   "providerState": {
     "providerSessionId": "dc103167-9734-4c78-98fd-60f3e351b069"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 1123,
-    "cacheReadInputTokens": 65375,
+    "cacheCreationInputTokens": 1209,
+    "cacheReadInputTokens": 97832,
     "contextWindow": 1000000,
-    "contextTokens": 66500,
-    "percentage": 7,
+    "contextTokens": 99043,
+    "percentage": 10,
     "contextWindowIsAuthoritative": true
   }
 }

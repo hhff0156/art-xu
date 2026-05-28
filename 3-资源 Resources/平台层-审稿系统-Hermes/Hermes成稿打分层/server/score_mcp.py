@@ -74,14 +74,18 @@ def ssl_context():
 _SSL = ssl_context()
 
 
-def build_prompt(rubric, draft, upstream, context, memory, story, version):
+def build_prompt(rubric, draft, upstream, context, memory, story, version, anchors=""):
     up = f"【上游 anchor】\n{upstream}" if upstream else "(未提供上游档案)"
     ctx = f"【IP 审美/经验 context】\n{context}" if context else "(未提供 IP context)"
     mem = memory if memory else "(无历史记忆,本次为首评)"
+    anc = anchors if anchors else "(本次未提供校准锚样本——无尺可对,所有分仅供参考)"
     return f"""你是成稿审稿评委之一。请严格按下面的《成稿打分标准》给一篇小说成稿打分。
 
 ==================== 评分标准(权威源)====================
 {rubric}
+
+==================== 已锁校准锚样本(同 IP 已定档的真实样本 · 打分前先读 · 这是你的刻度)====================
+{anc}
 
 ==================== IP 审美 / 经验 context ====================
 {ctx}
@@ -97,6 +101,9 @@ def build_prompt(rubric, draft, upstream, context, memory, story, version):
 
 ==================== 你的任务 ====================
 按上面标准的六维 + 四档校准锚点逐维打分。各打各的,不要揣测其他评委。
+【打分前必读 · 两条硬规则】
+1) 先读【已锁校准锚样本】,逐维找到最接近的锚样本,先定位本稿在该维的"档位"(对标哪一篇),再给分;不得脱离锚样本凭印象打分。
+2) 任一维度若给不出稿中"具体场号/段落/句子"作依据,该维禁止给到 7 分及以上(最高 6)——杜绝无证据的"中间安全分"。
 {OUT_SCHEMA}"""
 
 
@@ -144,14 +151,15 @@ mcp = FastMCP("score-mcp")
 
 @mcp.tool
 def score_draft(draft: str, rubric: str, upstream: str = "", context: str = "",
-                memory: str = "", story: str = "story", version: str = "1") -> dict:
+                memory: str = "", story: str = "story", version: str = "1",
+                anchors: str = "") -> dict:
     """三模型(Opus 4.7 / GPT-5.5 / Gemini 3.1 Pro)各自独立按 rubric 给一篇小说成稿打分。
     各打各的、不聚合,返回三份 scorecard(六维分 + Top3 改稿优先级 + 总评)。
     入参均为文本:draft=小说稿;rubric=成稿打分-rubric-v1 全文;upstream=鱼骨图/写执等;
-    context=作者品味等;memory=历史记忆(MEMORY.md 内容)。记忆/落盘由客户端管。"""
+    context=作者品味等;memory=历史记忆(MEMORY.md 内容);anchors=已锁校准锚样本(校准基准集,作打分刻度)。记忆/落盘由客户端管。"""
     if not APIYI_KEY:
         return {"error": "服务器未配置 APIYI_API_KEY"}
-    prompt = build_prompt(rubric, draft, upstream, context, memory, story, version)
+    prompt = build_prompt(rubric, draft, upstream, context, memory, story, version, anchors)
     results = []
     with cf.ThreadPoolExecutor(max_workers=3) as ex:
         futs = [ex.submit(score_one, s, m, prompt) for s, m in PANEL]
