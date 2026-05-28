@@ -4,8 +4,8 @@
   "title": "构建网页版视频生成辅助skills应用",
   "titleGenerationStatus": "success",
   "createdAt": 1779901850347,
-  "updatedAt": 1779930594032,
-  "lastResponseAt": 1779930594032,
+  "updatedAt": 1779931138933,
+  "lastResponseAt": 1779931138933,
   "sessionId": "1e1b0827-39be-4789-91a3-cba9205ca1fa",
   "providerState": {
     "providerSessionId": "1e1b0827-39be-4789-91a3-cba9205ca1fa",
@@ -137,11 +137,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 1,
-    "cacheCreationInputTokens": 125,
-    "cacheReadInputTokens": 323040,
+    "cacheCreationInputTokens": 1443,
+    "cacheReadInputTokens": 340277,
     "contextWindow": 1000000,
-    "contextTokens": 323166,
-    "percentage": 32,
+    "contextTokens": 341721,
+    "percentage": 34,
     "contextWindowIsAuthoritative": true
   }
 }
