@@ -3,6 +3,7 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { MediaLightbox, MediaThumb, type MediaItem } from "./MediaLightbox";
+import { useMediaStatus, getStatus, persistStatus } from "@/lib/mediaStore";
 
 /**
  * Renders an assistant text block with Markdown + Claudian-style media cards.
@@ -131,6 +132,25 @@ export function MessageBody({ text }: { text: string }) {
   const processed = preprocessWikilinks(text);
   const segments = parseSegments(processed);
 
+  // All image items in THIS message — used for "star one → draft the rest".
+  const siblingImages: MediaItem[] = segments
+    .filter((s): s is { kind: "media"; item: MediaItem } => s.kind === "media")
+    .map((s) => s.item)
+    .filter((it) => it.kind === "image");
+
+  const toggleStar = (item: MediaItem) => {
+    const nextStarred = getStatus(item.url) !== "star"; // toggle
+    persistStatus(item, nextStarred);
+    if (nextStarred && item.kind === "image") {
+      // Auto-draft any sibling image not yet decided.
+      for (const sib of siblingImages) {
+        if (sib.url !== item.url && getStatus(sib.url) === undefined) {
+          persistStatus(sib, false);
+        }
+      }
+    }
+  };
+
   return (
     <>
       <div className="flex flex-wrap gap-3 items-start">
@@ -204,15 +224,63 @@ export function MessageBody({ text }: { text: string }) {
             );
           }
           return (
-            <MediaThumb
+            <ConnectedThumb
               key={i}
               item={seg.item}
-              onClick={() => setLightbox(seg.item)}
+              onOpen={() => setLightbox(seg.item)}
+              onToggleStar={() => toggleStar(seg.item)}
             />
           );
         })}
       </div>
-      {lightbox && <MediaLightbox item={lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox && (
+        <ConnectedLightbox
+          item={lightbox}
+          onToggleStar={() => toggleStar(lightbox)}
+          onClose={() => setLightbox(null)}
+        />
+      )}
     </>
+  );
+}
+
+/** Subscribes to one url's star status so the card re-renders on toggle. */
+function ConnectedThumb({
+  item,
+  onOpen,
+  onToggleStar,
+}: {
+  item: MediaItem;
+  onOpen: () => void;
+  onToggleStar: () => void;
+}) {
+  const status = useMediaStatus(item.url);
+  return (
+    <MediaThumb
+      item={item}
+      onClick={onOpen}
+      status={status}
+      onToggleStar={onToggleStar}
+    />
+  );
+}
+
+function ConnectedLightbox({
+  item,
+  onToggleStar,
+  onClose,
+}: {
+  item: MediaItem;
+  onToggleStar: () => void;
+  onClose: () => void;
+}) {
+  const status = useMediaStatus(item.url);
+  return (
+    <MediaLightbox
+      item={item}
+      status={status}
+      onToggleStar={onToggleStar}
+      onClose={onClose}
+    />
   );
 }

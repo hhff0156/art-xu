@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import type { MediaStatus } from "@/lib/mediaStore";
 
 export interface MediaItem {
   kind: "image" | "video" | "audio";
@@ -8,11 +9,60 @@ export interface MediaItem {
   alt?: string;
 }
 
+/** A small gold/outline star toggle reused by thumb + lightbox. */
+function StarButton({
+  status,
+  onToggle,
+  size = 28,
+  className = "",
+}: {
+  status: MediaStatus;
+  onToggle: () => void;
+  size?: number;
+  className?: string;
+}) {
+  const starred = status === "star";
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggle();
+      }}
+      aria-label={starred ? "取消标星" : "标星"}
+      title={starred ? "已标星（保留）· 点击取消" : "标星保留（其余落草稿）"}
+      className={`flex items-center justify-center rounded-full transition ${className}`}
+      style={{
+        width: size,
+        height: size,
+        background: starred ? "rgba(0,0,0,0.35)" : "rgba(0,0,0,0.45)",
+        backdropFilter: "blur(2px)",
+      }}
+    >
+      <svg
+        width={size * 0.6}
+        height={size * 0.6}
+        viewBox="0 0 24 24"
+        fill={starred ? "#fbbf24" : "none"}
+        stroke={starred ? "#fbbf24" : "white"}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      >
+        <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" />
+      </svg>
+    </button>
+  );
+}
+
 export function MediaLightbox({
   item,
+  status,
+  onToggleStar,
   onClose,
 }: {
   item: MediaItem;
+  status?: MediaStatus;
+  onToggleStar?: () => void;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -41,6 +91,14 @@ export function MediaLightbox({
       >
         ×
       </button>
+      {onToggleStar && (
+        <div className="absolute top-4 left-4 flex items-center gap-2">
+          <StarButton status={status} onToggle={onToggleStar} size={36} />
+          {status === "draft" && (
+            <span className="text-xs text-white/60">已存草稿</span>
+          )}
+        </div>
+      )}
       <div
         onClick={(e) => e.stopPropagation()}
         className="cursor-default max-w-[95vw] max-h-[90vh] flex items-center justify-center"
@@ -78,13 +136,16 @@ export function MediaLightbox({
 export function MediaThumb({
   item,
   onClick,
+  status,
+  onToggleStar,
 }: {
   item: MediaItem;
   onClick: () => void;
+  status?: MediaStatus;
+  onToggleStar?: () => void;
 }) {
   return (
-    <button
-      type="button"
+    <div
       onClick={onClick}
       className="group relative block rounded-lg overflow-hidden cursor-zoom-in shrink-0"
       style={{
@@ -92,7 +153,10 @@ export function MediaThumb({
         minWidth: "240px",
         aspectRatio: "16 / 10",
         background: "var(--surface)",
-        border: "1px solid var(--border)",
+        border:
+          status === "star"
+            ? "2px solid #fbbf24"
+            : "1px solid var(--border)",
       }}
       title={item.url}
     >
@@ -141,6 +205,22 @@ export function MediaThumb({
           </span>
         </>
       )}
-    </button>
+
+      {/* Star toggle (top-right) */}
+      {onToggleStar && (
+        <div className="absolute top-1.5 right-1.5 opacity-90 group-hover:opacity-100">
+          <StarButton status={status} onToggle={onToggleStar} size={26} />
+        </div>
+      )}
+      {/* Draft badge (top-left) */}
+      {status === "draft" && (
+        <span
+          className="absolute top-1.5 left-1.5 text-[10px] font-medium text-white px-1.5 py-0.5 rounded"
+          style={{ background: "rgba(0,0,0,0.5)" }}
+        >
+          草稿
+        </span>
+      )}
+    </div>
   );
 }
