@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780033530000-au8p7o09s",
+  "providerId": "claude",
+  "title": "检查当前 session 对话状态",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780033530000,
+  "updatedAt": 1780033551258,
+  "lastResponseAt": 1780033551258,
+  "sessionId": "1ccf23d2-26f7-44fb-8fa0-1807856d7547",
+  "providerState": {
+    "providerSessionId": "1ccf23d2-26f7-44fb-8fa0-1807856d7547"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 25654,
+    "cacheReadInputTokens": 18082,
+    "contextWindow": 1000000,
+    "contextTokens": 43738,
+    "percentage": 4,
+    "contextWindowIsAuthoritative": true
+  }
+}
