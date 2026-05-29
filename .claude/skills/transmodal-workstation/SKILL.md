@@ -4,6 +4,7 @@ description: 给团队成员搭一个本机网页版工作台,在浏览器里跟
 owner: marx
 version: 0.2.2
 cross-tool: false
+last-verified-against-source: "v0.2.2 (2026-05-29) · 同步 source/ 时必须更新"
 ---
 
 # Transmodal Workstation —— 本机网页版 Claudian
@@ -46,6 +47,16 @@ bash .claude/skills/transmodal-workstation/setup.sh
 cd ~/work/transmodal-workstation
 npm run dev          # → http://localhost:3000
 ```
+
+## 首次使用须知(Read Before First Open)
+
+> 本 skill 加入 vault 后 2-3 天内连出 7 个体验 hotfix(per-user 身份 / 多 tab / 跨会话引用 / ESC 中断 / sparkle 反馈)。下面 5 条是它们的**最终态**,首次打开浏览器前读完,少踩一周的坑:
+
+1. **每个浏览器 tab = 一个独立对话**。要并行多个任务(策划 / 写作 / 调试)就点 header 的 **+ 新会话** 开新 tab,各 tab 互不干扰、各自独立 `--resume` session。别让两个 tab 都停在 `#conv=default`(会撞 storage)。详见下方「多会话」节。
+2. **历史自动落盘 + 可跨 tab 引用**。当前对话会自动写到 `20_Members/{WORKSTATION_USER}/.workstation/convs/{convId}.md`(已在 `.gitignore`,不污染 git)。在另一个 tab 里说 `conv=<前 8 位>` 或贴完整 URL,模型会 Read 出那段历史。详见下方「跨会话引用」节。
+3. **思考态看 sparkle**。右上角 sparkle 图标**金色慢转**就是 Claude 正在工作——**不要重复点发送**。看不到视觉反馈多半是旧 bundle,`Cmd+Shift+R` 硬刷。
+4. **ESC / 停止 中断**。pending 时按 **ESC** 或点红色 **停止** 按钮即杀掉 claude 子进程,中断不丢上下文,下条消息接着聊。详见下方「中断当前 turn」节。
+5. **身份是 per-user**。`setup.sh` 已把你写进 `.env.local` 的 `WORKSTATION_USER`(= 你在 `20_Members/` 下的目录名);要换人改这行重启即可。首次打开可先问一句「我是谁 / 当前 vault 是哪个 / 能看到 vault-media MCP 吗」做冒烟测试。
 
 ## 自定义 brand(可选)
 
@@ -137,6 +148,8 @@ URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;hea
 
 ## 中断当前 turn(停止 / ESC)
 
+> TL;DR:pending 时右上 sparkle 图标金色慢转 = 正在工作;按 **ESC** 或点 **停止** 即中断。
+
 模型回得太慢、跑歪了、或你只是想换个问法,不想等它写完整段:
 
 | 操作 | 效果 |
@@ -165,6 +178,7 @@ URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;hea
 | 上传图大于 ~1MB | vault-media nginx 413 | 客户端 base64 直接传 claude CLI,大图它会自己用 sips 压;一般无感 |
 | 长时间无输出忽然报 `aborted: no output for <N>s` | 服务端 idle watchdog 触发(claude / MCP 卡死)。普通回合 180s、出图/出视频在途 480s | 直接发新消息;频繁出现 → 检查 vault-media MCP 服务器健康,或调大 `WORKSTATION_MEDIA_IDLE_MS` |
 | 出图/出视频被 `no output for 180s` 杀掉(旧 bug)| 旧版 watchdog 不区分"卡死"和"正在生成",180s 一刀切 | v0.2.1 起媒体在途自动放宽到 8min,已修复;旧实例重跑 setup.sh 或单文件 cp `route.ts` |
+| 看到 sparkle 没动 / 思考态没视觉反馈 | 旧 bundle 没刷新(Next dev HMR 没热替换 module 级常量) | `Cmd+Shift+R` 硬刷;sparkle 金色慢转行为见 commit 0d2ff9d / 482ee5a |
 
 ## 升级 / 重新部署
 

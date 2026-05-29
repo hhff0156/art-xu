@@ -1,6 +1,6 @@
 ---
 name: obsidian-md-to-revealjs
-description: Convert one OR multiple Obsidian-flavored Markdown notes into a single-file reveal.js HTML slide deck with a Chinese-friendly, beige + 4-accent serif theme inspired by Tiago Forte's PARA reveal slides. Triggers on requests like "做成幻灯片 / 演示文稿 / 展示用 HTML / slide deck / reveal.js / 给团队演示 / 投屏 / 演讲版". Each `## H2` becomes its own independent slide; multiple sources are linked by a deck cover + per-source section covers. Reuses obsidian-md-to-html's parser (no code duplication). Output is a single .reveal.js.html file (CDN-only deps).
+description: Convert one OR multiple Obsidian-flavored Markdown notes into a single-file reveal.js HTML slide deck with a Chinese-friendly, beige + 4-accent serif theme inspired by Tiago Forte's PARA reveal slides. Triggers on requests like "做成幻灯片 / 演示文稿 / 展示用 HTML / slide deck / reveal.js / 给团队演示 / 投屏 / 演讲版". Each `## H2` becomes its own independent slide; multiple sources are linked by a deck cover + per-source section covers. Reuses obsidian-md-to-html's parser (no code duplication). Output is a single .reveal.js.html file (CDN-only deps). HOW TO INVOKE (agent): always flag-based — python3 convert.py --source <in.md> --output <out.reveal.js.html>; positional args or -o shorthand are rejected.
 ---
 
 # obsidian-md-to-revealjs
@@ -8,6 +8,19 @@ description: Convert one OR multiple Obsidian-flavored Markdown notes into a sin
 把一份或多份 Obsidian Markdown 转成**单文件 reveal.js 演讲稿**(`*.reveal.js.html`)。可直接在浏览器全屏播放、键盘翻页、导出 PDF。
 
 每个 `## H2` 自动成为一张独立 slide;多个 source 合并时自动加 deck 总封面 + 各 source 的 section cover。
+
+## Quick Usage(给 agent · 第一屏必读)
+
+**flag-based,不接受位置参数**。单 source 最小命令:
+
+```bash
+python3 .claude/skills/obsidian-md-to-revealjs/convert.py \
+  --source "path/to/note.md" \
+  --output "path/to/note.reveal.js.html"
+```
+
+多 source → 用 `--config deck.json`(见下方「用法 §B」)。
+✗ 不支持:`convert.py note.md -o out.html`(位置参数 / `-o` 简写 → argparse 报 `unrecognized arguments`)。
 
 ## 何时触发
 

@@ -166,4 +166,11 @@ Then open  http://localhost:3000  in your browser.
 First request will spawn ~/.local/bin/claude (or wherever \`claude\` is on PATH)
 in --print mode. Your existing Claude Code OAuth session does the auth — no API
 key needed.
+
+─── FIRST-RUN TIPS(首次使用须知 · 详见 SKILL.md 同名章节)───
+  1. 每个浏览器 tab = 一个独立对话;并行任务点 "+ 新会话"。
+  2. 历史自动落 20_Members/<你>/.workstation/convs/,可跨 tab 用 conv=<id> 引用。
+  3. 思考态右上 sparkle 金色慢转 = 正在工作,别重复点发送。
+  4. pending 时按 ESC 或点 "停止" 可中断当前 turn(不丢上下文)。
+  5. 身份是 per-user(WORKSTATION_USER);首次可先问 "我是谁 / 当前 vault / 能看到 vault-media 吗"。
 EOF

@@ -4,8 +4,8 @@
   "title": "全色系交叉测试六大派系图标生成方案",
   "titleGenerationStatus": "success",
   "createdAt": 1780039474224,
-  "updatedAt": 1780043300677,
-  "lastResponseAt": 1780043300677,
+  "updatedAt": 1780044814506,
+  "lastResponseAt": 1780044814506,
   "sessionId": "073b3f0c-e0e1-4607-92f2-eec598e8e879",
   "providerState": {
     "providerSessionId": "073b3f0c-e0e1-4607-92f2-eec598e8e879"
@@ -14,11 +14,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 4254,
-    "cacheReadInputTokens": 248511,
+    "cacheCreationInputTokens": 247,
+    "cacheReadInputTokens": 299677,
     "contextWindow": 1000000,
-    "contextTokens": 252767,
-    "percentage": 25,
+    "contextTokens": 299926,
+    "percentage": 30,
     "contextWindowIsAuthoritative": true
   }
 }

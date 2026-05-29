@@ -4,8 +4,8 @@
   "title": "查询候选评审队列与待审技能",
   "titleGenerationStatus": "success",
   "createdAt": 1780042173565,
-  "updatedAt": 1780042424187,
-  "lastResponseAt": 1780042424187,
+  "updatedAt": 1780044807821,
+  "lastResponseAt": 1780044807821,
   "sessionId": "4ed2fffd-deca-4ee7-8997-114e7cb4d660",
   "providerState": {
     "providerSessionId": "4ed2fffd-deca-4ee7-8997-114e7cb4d660"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 2468,
-    "cacheReadInputTokens": 71982,
+    "cacheCreationInputTokens": 3862,
+    "cacheReadInputTokens": 306834,
     "contextWindow": 1000000,
-    "contextTokens": 74452,
-    "percentage": 7,
+    "contextTokens": 310698,
+    "percentage": 31,
     "contextWindowIsAuthoritative": true
   }
 }
