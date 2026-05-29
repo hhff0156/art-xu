@@ -2,7 +2,11 @@
 tags: [proposal, governance, transmodal-workstation, skill]
 created: 2026-05-29
 scope: project
-status: draft
+status: executed-2026-05-29
+execution_notes:
+  - 本体(本地图渲染)已 cp 进 source 并推:commit d648e37(GOVERNANCE_PUSH_OK 放行,连带 9 个 obsidian-git backup commit)
+  - §11 后续 1+2 已实现并推:HTTP Range(route.ts 流式 206/416)+ mp3/音频内联播放器(MessageBody/MediaLightbox,MediaItem 加 audio kind);route MIME 补 m4a/aac/flac;~/work 实测 206/416/audio(m4a 200)全过
+  - 待办1(收紧 obsidian-git 自动备份)结论:维持现状(方案A)——pre-push 闸已在 push 层兜住治理改动,本地 auto-commit 噪音无害
 target_files:
   - .claude/skills/transmodal-workstation/source/app/api/vault-file/route.ts  # 新增
   - .claude/skills/transmodal-workstation/source/app/components/MessageBody.tsx  # 改写 preprocessWikilinks

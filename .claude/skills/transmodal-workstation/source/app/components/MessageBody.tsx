@@ -32,6 +32,7 @@ type Segment =
 // bytes through /api/vault-file. (obsidian:// URLs can't be loaded by <img>.)
 const IMG_EXT = /\.(png|jpe?g|gif|webp|svg|avif|bmp|ico)$/i;
 const VID_EXT = /\.(mp4|webm|mov|m4v)$/i;
+const AUD_EXT = /\.(mp3|wav|ogg|m4a|aac|flac)$/i;
 
 function preprocessWikilinks(md: string): string {
   // The leading `!` (bang) distinguishes an embed `![[x]]` from a link `[[x]]`.
@@ -47,6 +48,7 @@ function preprocessWikilinks(md: string): string {
         const url = `/api/vault-file?path=${encodeURIComponent(file)}`;
         if (IMG_EXT.test(file)) return `![${display}](${url})`;
         if (VID_EXT.test(file)) return `<video controls src="${url}" width="640"></video>`;
+        if (AUD_EXT.test(file)) return `<audio controls src="${url}"></audio>`;
       }
 
       // Everything else (note embeds, plain wikilinks) → open-in-Obsidian link.
@@ -59,7 +61,7 @@ function preprocessWikilinks(md: string): string {
 }
 
 const MEDIA_RE =
-  /(!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\))|(<video\b[^>]*>(?:[\s\S]*?<\/video>)?)/g;
+  /(!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\))|(<video\b[^>]*>(?:[\s\S]*?<\/video>)?)|(<audio\b[^>]*>(?:[\s\S]*?<\/audio>)?)/g;
 
 function attr(tag: string, name: string): string | undefined {
   const m = new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i").exec(tag);
@@ -108,6 +110,12 @@ function parseSegments(raw: string): Segment[] {
           kind: "media",
           item: { kind: "video", url: src, poster: attr(tag, "poster") },
         });
+      }
+    } else if (m[5]) {
+      // audio tag
+      const src = attr(m[5], "src");
+      if (src) {
+        out.push({ kind: "media", item: { kind: "audio", url: src } });
       }
     }
     lastIdx = MEDIA_RE.lastIndex;
@@ -181,6 +189,18 @@ export function MessageBody({ text }: { text: string }) {
                   {seg.text}
                 </ReactMarkdown>
               </div>
+            );
+          }
+          if (seg.item.kind === "audio") {
+            // Audio has no thumbnail / lightbox — render an inline player.
+            return (
+              <audio
+                key={i}
+                controls
+                src={seg.item.url}
+                className="w-full"
+                style={{ minWidth: "240px" }}
+              />
             );
           }
           return (

@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 
 export interface MediaItem {
-  kind: "image" | "video";
+  kind: "image" | "video" | "audio";
   url: string;
   poster?: string;
   alt?: string;
