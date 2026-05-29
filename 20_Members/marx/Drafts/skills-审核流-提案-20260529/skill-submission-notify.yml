@@ -1,0 +1,40 @@
+# 部署位置：.github/workflows/skill-submission-notify.yml
+# 配套脚本：.github/scripts/skill_submission_notify.py（同提案目录）
+# 依赖 Secret：FEISHU_WEBHOOK（飞书群自定义机器人 webhook URL）
+
+name: skill-submission-notify
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    paths:
+      - "10_Submissions/skills-待审核/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify-feishu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 需要历史做 base...HEAD diff
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Notify marx on Feishu
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_USER: ${{ github.event.pull_request.user.login }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+        run: python3 .github/scripts/skill_submission_notify.py
