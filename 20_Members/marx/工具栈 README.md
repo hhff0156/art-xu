@@ -8,7 +8,7 @@ tags:
   - hermes
   - 决策锚点
 created: 2026-05-25
-updated: 2026-05-26
+updated: 2026-05-29
 aliases:
   - AI 工具栈 README
   - 工具栈
@@ -98,6 +98,7 @@ aliases:
 > [!warning] vault 数据保护(我的核心资产)
 > - OpenClaw / Hermes 的 SOUL.md **必须**写"涉及 vault 只读"。
 > - 写操作只走 Claudian(已知边界、可审计、按 [[CLAUDE.md]] 规则)。
+> - **codex / GPT 及一切第三方 AI:对 vault 只读 + 只建议,绝不写盘** —— 意见经我拍板、由 Claude 系(Claudian / Claude Code)落地。分工细则见 [[20_Members/marx/AI 协作分工]]。
 > - 任何 AI 想动 `1-项目 Projects/{IP}/task/lessons/` / canon → 走人工 review。
 
 ## 我现在最该决定的事
@@ -115,6 +116,7 @@ aliases:
 ## 关联资料(vault 内)
 
 ### 直接相关
+- [[20_Members/marx/AI 协作分工|AI 协作分工(多 agent 接入同一 vault · codex/GPT 副审接入)]]
 - [[Hermes-Agent从入门到精通]]
 - [[OpenClaw完全指南]]
 - [[Claude-Code_vs_OpenClaw_vs_Hermes]]
@@ -142,3 +144,4 @@ aliases:
 |---|---|
 | 2026-05-25 | 初稿:决策矩阵 + 部署里程碑 + 避坑清单(基于和 Claudian 的全局梳理对话) |
 | 2026-05-26 | **OpenClaw + Hermes 双双完工**:阶段 1 + 2 勾打上 · 决策表全部落定(飞书替 Telegram,本机替 VPS,apiyi 替 Ollama) · 阶段 3 桥接 skill 留作下周观察后再决定 |
+| 2026-05-29 | 新增姊妹页 [[20_Members/marx/AI 协作分工\|AI 协作分工]](codex/GPT 副审接入);"vault 数据保护"补"第三方 AI 只读 + 只建议、绝不写盘"一条 |
