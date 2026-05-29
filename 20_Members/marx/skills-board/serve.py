@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-skills-board · 可选 live server(端口 8740,见 PORT-REGISTRY.md)
+skills-board · 可选 live server(端口 3030,见 PORT-REGISTRY.md)
 每次请求都重新生成看板,实时反映各端口占用 / 串台状态。
-纯标准库,跨平台。用法:  python serve.py   然后开 http://localhost:8740
+纯标准库,跨平台。用法:  python serve.py   然后开 http://localhost:3030
 看板也可不起服务、直接 file:// 打开 skills-board.html(那是静态快照)。
 """
 import http.server, socketserver, importlib.util
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PORT = 8740
+PORT = 3030
 
 spec = importlib.util.spec_from_file_location("build_board", HERE / "build_board.py")
 bb = importlib.util.module_from_spec(spec)

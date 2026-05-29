@@ -2063,3 +2063,266 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-29 17:24:55 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `46ec245` feat(银河遗纪): 政体/派系/飞升入 canon 并轨收口 + 广播稿 — marx
+- `5a32ab1` vault backup: 2026-05-29 17:06:12 — marx
+- `1abd2e8` vault backup: 2026-05-29 16:36:11 — marx
+
+**Changes:**
+
+```
+ .claude/skills/git-commit-helper/SKILL.md          |  51 ++++-
+ .claude/skills/lyric-writing/SKILL.md              |  43 ++--
+ .../skills/lyric-writing/assets/中华新韵-18部.md   |  16 +-
+ .../skills/lyric-writing/references/zh/押韵分类.md |   2 +-
+ .claude/skills/obsidian-md-to-revealjs/SKILL.md    |  15 +-
+ .claude/skills/transmodal-workstation/SKILL.md     |  14 ++
+ .claude/skills/transmodal-workstation/setup.sh     |   7 +
+ .../conv-1780027141830-el0bsd4mr.meta.json         |  12 +-
+ .../conv-1780038204216-71f5vtqbr.meta.json         |  12 +-
+ .../conv-1780039474223-z00tkaekp.meta.json         |  12 +-
+ .../conv-1780041721020-8lev2e2qh.meta.json         | 236 +++++++++++++++++++++
+ .../conv-1780042173565-9ohc6ukgi.meta.json         |  23 ++
+ .../conv-1780044963826-90082wnwd.meta.json         |   9 +
+ .../Mnemosyne银河遗纪-IP/素材/势力与思潮/README.md |  92 ++++++++
+ .../素材/势力与思潮/_迭代稿/主要势力+思潮0405 .1.xlsx | Bin 0 -> 15300 bytes
+ .../势力与思潮/_迭代稿/主要势力+思潮0405（重要）.xlsx | Bin 0 -> 18491 bytes
+ .../势力与思潮/_迭代稿/主要势力+思潮_补全版0405.xlsx | Bin 0 -> 11891 bytes
+ .../势力与思潮/_迭代稿/主要势力+思潮_补全版0410.1.xlsx | Bin 0 -> 14632 bytes
+ .../素材/势力与思潮/_迭代稿/主要势力-重要.xlsx     | Bin 0 -> 13062 bytes
+ .../素材/势力与思潮/_迭代稿/主要思潮0405 .2.xlsx   | Bin 0 -> 13390 bytes
+ .../势力与思潮/_迭代稿/各时代思潮发展对照表0405.xlsx | Bin 0 -> 8068 bytes
+ .../素材/势力与思潮/主要势力+思潮_补全版0411.xlsx  | Bin 0 -> 12958 bytes
+ .../势力与思潮/主要国家+思潮+政治军事（定稿0405）.xlsx | Bin 0 -> 15774 bytes
+ .../素材/势力与思潮/主要时间线045思潮事件线.xlsx   | Bin 0 -> 30618 bytes
+ .../素材/势力与思潮/人类各时代思潮与宗教发展总结1.1.docx | Bin 0 -> 33891 bytes
+ .../素材/势力与思潮/各时代思潮发展对照表1.1.xlsx   | Bin 0 -> 14177 bytes
+ .../太空时代·星际诸子文明势力世界观设定文档0405.docx | Bin 0 -> 13128 bytes
+ .../太空时代主要宗教思想的发展与演变（含阴阳家）.docx | Bin 0 -> 9391 bytes
+ .../太空时代主要宗教思想的发展与演变（萨满等）.docx | Bin 0 -> 8212 bytes
+ .../素材/势力与思潮/岗位内分工学习书单0405.xlsx    | Bin 0 -> 9642 bytes
+ .../素材/势力与思潮/星际诸子-11政体总表.md         |  80 +++++++
+ .../势力与思潮/星际诸子-思潮通史与六势力（早期版）.md |  59 ++++++
+ .../势力与思潮/星际诸子思潮通史（正式无世界观版）.docx | Bin 0 -> 9215 bytes
+ .../素材/势力与思潮/设计需求方向0411.1.xlsx        | Bin 0 -> 11159 bytes
+ .../Mnemosyne银河遗纪-IP/素材/历史对标/README.md   |  41 ++--
+ .../大探索纪/星际大航海·原创理论体系（儒释道法兵融合版）.docx | Bin 0 -> 8025 bytes
+ .../大探索纪/星际大航海·原创理论体系（规范版）.docx | Bin 0 -> 5908 bytes
+ .../群星参考/《群星》（Stellaris）群星文明全设定汇总.docx | Bin 0 -> 29617 bytes
+ .../群星参考/《群星（Stellaris）核心事件故事汇总》1.1.docx | Bin 0 -> 31255 bytes
+ .../历史对标/大探索纪/群星参考/全新的事件和情节0403.csv |  12 ++
+ .../历史对标/大探索纪/群星参考/群星文明起源表格0403-1.csv |  23 ++
+ .../历史对标/大探索纪/群星参考/群星文明起源表格0403-2.csv |  23 ++
+ .../素材/历史对标/大探索纪/群星参考/群星起源0403-1.docx | Bin 0 -> 22086 bytes
+ ...（Stellaris）全飞升路径完整指南（含分支+科技+巨构+危机适配）.docx | Bin 0 -> 16128 bytes
+ .../大繁荣纪/源稿/世界民族解放运动20位英雄人物梳理表.docx | Bin 0 -> 7145 bytes
+ .../源稿/大唐崩溃史英雄人物整理（表格版，适配Excel）.docx | Bin 0 -> 12545 bytes
+ .../源稿/大唐崩溃史英雄人物整理（表格版，适配Excel）.pdf | Bin 0 -> 317160 bytes
+ .../大繁荣纪/源稿/西进运动相关10位英雄人物梳理表.docx | Bin 0 -> 11146 bytes
+ .../源稿/北魏末年群雄（尔朱_贺拔_武川_怀朔）完整时间线总表.docx | Bin 0 -> 15757 bytes
+ .../素材/历史对标/大衰退纪/源稿/十六国.csv         |  17 ++
+ .../大衰退纪/源稿/十六国十六位雄主_英雄 时间线梳理表.docx | Bin 0 -> 6852 bytes
+ .../源稿/十六国十六位雄主_英雄 时间线梳理表（含政权更迭节点）.docx | Bin 0 -> 5972 bytes
+ .../历史对标/大衰退纪/源稿/南北朝时间线_20260404.csv |  12 ++
+ .../源稿/南北朝最具一统潜力雄主对比表（含时间线·Word优化版）.docx | Bin 0 -> 11625 bytes
+ .../大衰退纪/源稿/尔朱荣、贺拔岳武川系核心人物详细对照表.docx | Bin 0 -> 27260 bytes
+ .../大衰退纪/源稿/日本战国史悲剧英雄及补充人物整理表.docx | Bin 0 -> 7031 bytes
+ .../素材/历史对标/大衰退纪/源稿/欧洲中古史悲剧英雄.csv |   9 +
+ .../历史对标/大衰退纪/源稿/欧洲近代悲剧英雄人物整理.docx | Bin 0 -> 8128 bytes
+ .../源稿/罗马帝国崩溃史英雄人物整理（表格版，适配Excel）.docx | Bin 0 -> 11074 bytes
+ .../源稿/人类主要哲学流派及代表人物（按时间线整理表）.docx | Bin 0 -> 6051 bytes
+ .../源稿/人类主要宗教流派及代表人物（时间线整理表）.docx | Bin 0 -> 10154 bytes
+ .../源稿/人类历史哲学_宗教_学术大师60人整理表（Excel可导出）.docx | Bin 0 -> 19943 bytes
+ .../超canon/跨纪元-名词索引-v1.0.md                |  34 ++-
+ .../超canon/银河遗纪-超世界观-v1.1.md              |  13 +-
+ .../广播稿-银河遗纪政体派系入canon-20260529.md     |  87 ++++++++
+ ...-faction-psyker-ascendphoenix-jade-20260529.png | Bin 0 -> 62446 bytes
+ ...faction-psyker-ascendphoenix-white-20260529.png | Bin 0 -> 56642 bytes
+ .../mnm-faction-psyker-preview-20260529.png        | Bin 0 -> 67036 bytes
+ .../mnm-faction-symbiotic-coil-green-20260529.png  | Bin 0 -> 50933 bytes
+ .../mnm-faction-symbiotic-coil-white-20260529.png  | Bin 0 -> 79672 bytes
+ .../mnm-faction-trio-preview-20260529.png          | Bin 0 -> 113759 bytes
+ .../mnm-faction-void-eclipse-blue-20260529.png     | Bin 0 -> 59854 bytes
+ .../mnm-faction-void-eclipse-white-20260529.png    | Bin 0 -> 51905 bytes
+ .../attachments/mnm-phoenix-compare-20260529.png   | Bin 0 -> 96655 bytes
+ 20_Members/marx/attachments/图片URL.md             |   3 +
+ 20_Members/marx/push-log.md                        |  63 ++++++
+ 20_Members/marx/银河遗纪-派系重设-试产预览.md      |  84 ++++++++
+ .../队列/git-commit-helper/evals/gch-001.md        |   4 +-
+ .../git-commit-helper/field-reports/20260527-090000.md |   2 +-
+ .../队列/git-commit-helper/提案/进化提案-2026-05-27.md |  15 +-
+ .../队列/lyric-writing/evals/check-assets.py       |  98 +++++++++
+ .../队列/lyric-writing/evals/lw-001.md             |  33 +++
+ .../队列/lyric-writing/field-reports/20260528-002817.md |   2 +-
+ .../队列/lyric-writing/提案/进化提案-2026-05-28.md |  15 +-
+ .../队列/obsidian-md-to-revealjs/evals/omr-001.md  |  30 +++
+ .../队列/obsidian-md-to-revealjs/evals/omr-check.py |  47 ++++
+ .../field-reports/20260528-002817.md               |   2 +-
+ .../obsidian-md-to-revealjs/提案/进化提案-2026-05-28.md |  11 +-
+ .../队列/transmodal-workstation/evals/tmw-001.md   |  33 +++
+ .../队列/transmodal-workstation/evals/tmw-check.py |  63 ++++++
+ .../transmodal-workstation/field-reports/20260528-002817.md |   2 +-
+ .../transmodal-workstation/提案/进化提案-2026-05-28.md |  14 +-
+ 92 files changed, 1387 insertions(+), 88 deletions(-)
+```
+
+---
+
+## 2026-05-29 17:44:34 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `2d8f3c8` Merge remote-tracking branch 'origin/main' — marx
+- `ee4a809` docs(CLAUDE): 增治理改动语义 commit 预授权(AI 边做边提交) — marx
+
+**Changes:**
+
+```
+ .../AI边做边语义commit-工作流优化提案-20260529.md  | 64 ++++++++++++++++++++++
+ CLAUDE.md                                          | 15 +++++
+ 2 files changed, 79 insertions(+)
+```
+
+---
+
+## 2026-05-29 17:45:55 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `98cee25` feat(skills-审核流): 建 skill 待审核区 + PR 飞书提醒提案 — marx
+
+**Changes:**
+
+```
+ 10_Submissions/skills-待审核/README.md             |  75 ++++++++++++++
+ 10_Submissions/skills-待审核/_待审核看板.md        |  61 +++++++++++
+ 10_Submissions/skills-待审核/_提交模板/提交说明.md |  65 ++++++++++++
+ .../skills-审核流-提案-20260529/00-提案说明.md     |  93 +++++++++++++++++
+ .../skill-submission-notify.yml                    |  40 ++++++++
+ .../skill_submission_notify.py                     | 112 +++++++++++++++++++++
+ 6 files changed, 446 insertions(+)
+```
+
+---
+
+## 2026-05-29 18:10:12 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+
+
+---
+
+## 2026-05-29 18:11:50 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `0dbc82d` feat(skills-审核流): 部署 PR 飞书提醒 Action — marx
+
+**Changes:**
+
+```
+ .github/scripts/skill_submission_notify.py    | 112 ++++++++++++++++++++++++++
+ .github/workflows/skill-submission-notify.yml |  40 +++++++++
+ 2 files changed, 152 insertions(+)
+```
+
+---
+
+## 2026-05-29 18:13:42 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/test/skill-notify-e2e` → `refs/heads/test/skill-notify-e2e` (new branch, last 20 commits)
+
+**Commits:**
+
+- `2a25c5e` test(skills-审核流): 端到端验证飞书提醒(临时,勿合并) — marx
+- `0dbc82d` feat(skills-审核流): 部署 PR 飞书提醒 Action — marx
+- `e44adc8` Merge PR #38: jingle-master v0.1 skill + vault-media mirror_url_to_cos proposal — nbswgn100k-boop
+- `2fb4e66` feat(jingle-master): v0.1 skill + vault-media mirror_url_to_cos proposal + onboarding 产物 — xingdonghao
+- `98cee25` feat(skills-审核流): 建 skill 待审核区 + PR 飞书提醒提案 — marx
+- `2d8f3c8` Merge remote-tracking branch 'origin/main' — marx
+- `ee4a809` docs(CLAUDE): 增治理改动语义 commit 预授权(AI 边做边提交) — marx
+- `f5d504a` feat(transmodal-workstation): 生成媒体标星功能（标星=保留/未标星=草稿） — q283hc
+- `46ec245` feat(银河遗纪): 政体/派系/飞升入 canon 并轨收口 + 广播稿 — marx
+- `5a32ab1` vault backup: 2026-05-29 17:06:12 — marx
+- `1abd2e8` vault backup: 2026-05-29 16:36:11 — marx
+- `dbc1003` chore(诗文图创作): 清理芒种题画诗中间产物 — marx
+- `17704ef` feat(诗文图创作): 芒种题画诗定稿 — 真·瘦金体题画诗 + 登记 — marx
+- `2e52a39` feat(transmodal-workstation): vault-file 支持 HTTP Range + mp3/音频内联播放器 — marx
+- `afb9b99` vault backup: 2026-05-29 16:01:11 — marx
+- `d648e37` feat(transmodal-workstation): 本地附件图/视频在网页里可渲染(新增 /api/vault-file) — marx
+- `c68d167` vault backup: 2026-05-29 15:19:11 — marx
+- `a3966aa` vault backup: 2026-05-29 14:49:10 — marx
+- `6b8e3b3` vault backup: 2026-05-29 14:19:10 — marx
+- `19a12d6` vault backup: 2026-05-29 13:49:10 — marx
+
+---
+
+## 2026-05-29 18:30:57 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/test/skill-approve-bot` → `refs/heads/test/skill-approve-bot` (new branch, last 20 commits)
+
+**Commits:**
+
+- `4a21811` test(skills-审核流): 验证飞书审批 bot(临时,勿合并/激活) — marx
+- `0dbc82d` feat(skills-审核流): 部署 PR 飞书提醒 Action — marx
+- `e44adc8` Merge PR #38: jingle-master v0.1 skill + vault-media mirror_url_to_cos proposal — nbswgn100k-boop
+- `2fb4e66` feat(jingle-master): v0.1 skill + vault-media mirror_url_to_cos proposal + onboarding 产物 — xingdonghao
+- `98cee25` feat(skills-审核流): 建 skill 待审核区 + PR 飞书提醒提案 — marx
+- `2d8f3c8` Merge remote-tracking branch 'origin/main' — marx
+- `ee4a809` docs(CLAUDE): 增治理改动语义 commit 预授权(AI 边做边提交) — marx
+- `f5d504a` feat(transmodal-workstation): 生成媒体标星功能（标星=保留/未标星=草稿） — q283hc
+- `46ec245` feat(银河遗纪): 政体/派系/飞升入 canon 并轨收口 + 广播稿 — marx
+- `5a32ab1` vault backup: 2026-05-29 17:06:12 — marx
+- `1abd2e8` vault backup: 2026-05-29 16:36:11 — marx
+- `dbc1003` chore(诗文图创作): 清理芒种题画诗中间产物 — marx
+- `17704ef` feat(诗文图创作): 芒种题画诗定稿 — 真·瘦金体题画诗 + 登记 — marx
+- `2e52a39` feat(transmodal-workstation): vault-file 支持 HTTP Range + mp3/音频内联播放器 — marx
+- `afb9b99` vault backup: 2026-05-29 16:01:11 — marx
+- `d648e37` feat(transmodal-workstation): 本地附件图/视频在网页里可渲染(新增 /api/vault-file) — marx
+- `c68d167` vault backup: 2026-05-29 15:19:11 — marx
+- `a3966aa` vault backup: 2026-05-29 14:49:10 — marx
+- `6b8e3b3` vault backup: 2026-05-29 14:19:10 — marx
+- `19a12d6` vault backup: 2026-05-29 13:49:10 — marx
+
+---
+
+## 2026-05-29 18:32:08 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `d07260a` chore(skills-审核流): 清理飞书审批 bot 测试残留 (_test-approve-bot) — marx
+
+**Changes:**
+
+```
+ .../skills-待审核/_test-approve-bot/SKILL.md          |  8 --------
+ .../skills-待审核/_test-approve-bot/提交说明.md       | 19 -------------------
+ 2 files changed, 27 deletions(-)
+```
+
+---

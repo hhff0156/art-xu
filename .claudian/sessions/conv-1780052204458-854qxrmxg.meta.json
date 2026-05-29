@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780052204458-854qxrmxg",
+  "providerId": "claude",
+  "title": "查询Vault中的节点数量",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780052204459,
+  "updatedAt": 1780058589894,
+  "lastResponseAt": 1780052289309,
+  "sessionId": "8ac20a7a-a105-49e7-9634-7c5f228fa237",
+  "providerState": {
+    "providerSessionId": "8ac20a7a-a105-49e7-9634-7c5f228fa237"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 2082,
+    "cacheReadInputTokens": 46210,
+    "contextWindow": 1000000,
+    "contextTokens": 48294,
+    "percentage": 5,
+    "contextWindowIsAuthoritative": true
+  }
+}

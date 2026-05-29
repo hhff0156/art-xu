@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780061055046-1uy7e7mix",
+  "providerId": "claude",
+  "title": "Evaluate dual-agent Vault architecture design",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780061055046,
+  "updatedAt": 1780061375723,
+  "lastResponseAt": 1780061375723,
+  "sessionId": "b796d253-e393-4070-997d-1fc33411f0d1",
+  "providerState": {
+    "providerSessionId": "b796d253-e393-4070-997d-1fc33411f0d1"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 4653,
+    "cacheReadInputTokens": 43309,
+    "contextWindow": 1000000,
+    "contextTokens": 47964,
+    "percentage": 5,
+    "contextWindowIsAuthoritative": true
+  }
+}

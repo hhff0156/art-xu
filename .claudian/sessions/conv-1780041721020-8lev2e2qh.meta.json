@@ -4,8 +4,8 @@
   "title": "归档银河遗纪素材库ZIP至Vault",
   "titleGenerationStatus": "success",
   "createdAt": 1780041721021,
-  "updatedAt": 1780044789618,
-  "lastResponseAt": 1780044789618,
+  "updatedAt": 1780046806290,
+  "lastResponseAt": 1780046725119,
   "sessionId": "c0ef1f66-8d27-4784-9960-80f8fcbe2883",
   "providerState": {
     "providerSessionId": "c0ef1f66-8d27-4784-9960-80f8fcbe2883",
@@ -226,11 +226,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 2393,
-    "cacheReadInputTokens": 315953,
+    "cacheCreationInputTokens": 883,
+    "cacheReadInputTokens": 381214,
     "contextWindow": 1000000,
-    "contextTokens": 318348,
-    "percentage": 32,
+    "contextTokens": 382099,
+    "percentage": 38,
     "contextWindowIsAuthoritative": true
   }
 }

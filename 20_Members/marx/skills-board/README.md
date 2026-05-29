@@ -15,7 +15,7 @@ tags: [skill-registry, port-registry, 看板]
 |------|------|
 | `PORT-REGISTRY.md` | **单一数据源**:每个会起本机服务的 skill 固定一个互不重叠的端口。改端口先改这里。 |
 | `build_board.py` | 扫 `.claude/skills/` 全量 skill + 读端口表 + socket 探测占用 → 生成 `skills-board.html`。0 依赖。 |
-| `serve.py` | 可选 live server（:8740），每次请求重新探测，实时状态。不起也行。 |
+| `serve.py` | 可选 live server（:3030），每次请求重新探测，实时状态。不起也行。 |
 
 ## 怎么用
 
@@ -25,7 +25,7 @@ python build_board.py
 # 然后直接双击 / file:// 打开 skills-board.html
 
 # 或实时版
-python serve.py        # → http://localhost:8740
+python serve.py        # → http://localhost:3030
 ```
 
 ## 看板能看到什么
@@ -44,11 +44,12 @@ python serve.py        # → http://localhost:8740
 | 3000 | transmodal-workstation(锚点) |
 | 3010 | poster-studio-web |
 | 3020 | video-studio-web |
+| 3030 | skills-board(本看板可选 server) |
 | 7878 | concept-designer |
 | 8731 | skills-frontend(文案 dry-run) |
-| 8740 | skills-board(本看板可选 server) |
 
 ## 变更记录
 
+- 2026-05-29:skills-board 自身的可选 live server 从 **8740 → 3030**(固定端口,挪进工作台家族 30xx 段,跟 transmodal 3000 / poster 3010 / video 3020 同段好记)。`serve.py` / `PORT-REGISTRY.md` / 本 README 已同步。顺带腾空 8740(原是 skills-frontend 8731 顺延范围的顶端,现彻底无重叠)。
 - 2026-05-28:poster→3010 / video→3020 / transmodal→3000 已写进各自 `package.json`(`next dev/start -p`)+ SKILL.md/README/setup 文档同步。串台 DRIFT 清零。
   - 注:`~/work/` 下已有的安装副本(如 video-studio-test:3002)是本机旧实例,重新 `setup` 后会跟新端口;要立刻生效就重启对应 app。

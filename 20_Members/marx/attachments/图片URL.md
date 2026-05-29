@@ -31,6 +31,11 @@ created: 2026-05-27
 | 2026-05-29 | 银河遗纪 派系重设·灵能圣殿「升灵凤」简化版定调（正面升凤 + 顶部灵能光盘，极简厚剪影；玉白版为本地 PIL 衍生 `![[mnm-faction-psyker-ascendphoenix-jade-20260529.png]]`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/482d897451660a748994310e.png |
 | 2026-05-29 | 银河遗纪 派系重设·共生联合体「蜮缠」定调（三钩爪螺旋归一/三巴纹变体，白剪影；病态绿版为本地 PIL 衍生 `![[mnm-faction-symbiotic-coil-green-20260529.png]]`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/2e5f6d3f1ca92d3fc1b35ee8.png |
 | 2026-05-29 | 银河遗纪 派系重设·虚空行者「蚀」定调（日蚀残月 + 钻石环爆点，白剪影；冷蓝版为本地 PIL 衍生 `![[mnm-faction-void-eclipse-blue-20260529.png]]`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/8615b8c56ae8132608094e92.png |
+| 2026-05-29 | 拉普拉斯徽演化·基（摇篮纪·地球）衔尾蛇 整齐锯齿齿环（白剪影；上色版本地 PIL 衍生） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/b58ac4cc70527f117748a8e3.png |
+| 2026-05-29 | 拉普拉斯徽演化·G1（大探索纪）尊格·生角 齿环衔尾·头生一对后掠角 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/328e3871693c7b2d5bfa84d6.png |
+| 2026-05-29 | 拉普拉斯徽演化·G2（大繁荣·初）尊格·戴冠鬃 角壮+头颈脊鬃 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/583334d8ca23cab808a0a294.png |
+| 2026-05-29 | 拉普拉斯徽演化·G3（大繁荣·盛）尊格·龙首 角+鬃+须中式龙化 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/0478000c9335e4de9a7c00da.png |
+| 2026-05-29 | 拉普拉斯徽演化·G4（顶点·永镇）尊格·龙化登基 满威龙首 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/fb1e75a8f1792280d2ef726d.png |
 
 ## 预览区
 

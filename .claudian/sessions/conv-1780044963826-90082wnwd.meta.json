@@ -4,6 +4,20 @@
   "title": "审查并提交团队 skills 审批状态",
   "titleGenerationStatus": "success",
   "createdAt": 1780044963826,
-  "updatedAt": 1780044969014,
-  "sessionId": null
+  "updatedAt": 1780049354920,
+  "lastResponseAt": 1780048991940,
+  "sessionId": "b65116dd-56c7-430d-bf23-72a511324866",
+  "providerState": {
+    "providerSessionId": "b65116dd-56c7-430d-bf23-72a511324866"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 620,
+    "cacheReadInputTokens": 211097,
+    "contextWindow": 1000000,
+    "contextTokens": 211719,
+    "percentage": 21,
+    "contextWindowIsAuthoritative": true
+  }
 }

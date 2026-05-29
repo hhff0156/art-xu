@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780046949220-cxm3srnpq",
+  "providerId": "claude",
+  "title": "Design skill审核提交与提醒工作流",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780046949220,
+  "updatedAt": 1780058622828,
+  "lastResponseAt": 1780051021307,
+  "sessionId": "70c369b1-b805-4401-a5f7-f063e225f427",
+  "providerState": {
+    "providerSessionId": "70c369b1-b805-4401-a5f7-f063e225f427"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 3167,
+    "cacheReadInputTokens": 264047,
+    "contextWindow": 1000000,
+    "contextTokens": 267216,
+    "percentage": 27,
+    "contextWindowIsAuthoritative": true
+  }
+}
