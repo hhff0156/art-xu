@@ -53,6 +53,21 @@ Canon 物理位置因 IP 而异（模式 A：`{IP}/canon/`；模式 B / Mnemosyn
 | 发起人本机配置 | `~/.openclaw/`、`~/.claude/settings.local.json` | 发起人授权后可执行（非团队共享） |
 | 发起人主导的内容创作 | IDB 剧本 / 鱼骨图 / 笔记内容 | 按常规白名单 |
 
+### 治理改动的语义 commit 预授权（AI 边做边提交）
+
+**为什么**：Obsidian Git 每 30 min auto-commit（`vault: auto-sync`）会把 AI 未提交的成体系改动打包进无语义 backup commit，本地历史不可追溯。pre-push hook 已拦治理 push，故**本地 commit 无对外风险**。
+
+**预授权（对上表「执行：❌ 自动 git commit 治理改动」的有限松绑）**：AI 做治理类 / `.claude/skills/` / 多文件成体系改动时，**每完成一个逻辑单元，可自主 `git commit` 一个语义 commit**，无需逐次征求授权——条件全部满足：
+
+1. **只 commit，绝不 push**。治理 push 仍一律人工 `GOVERNANCE_PUSH_OK=1`，pre-push gate 不变。
+2. **精确 add**：只 `git add` 本逻辑单元涉及的文件（改前已在对话里列过路径），**禁止 `git add -A` / `git add .`**（避免卷入 Obsidian Git 待备份的其他散改动 / 他人素材）。
+3. **语义 message**：走 `git-commit-helper` 规范（`type(scope): ≤72 字 subject` + 空行 + body 说明 why + `Co-Authored-By` 尾注）。
+4. **抢周期**：逻辑单元一完成立即 commit（抢在 30 min auto-commit 前）；长任务分多个 commit；auto-commit 仅兜底未提交的散改动。
+5. **canon / 超canon / `_canon-` 仍默认禁止 AI 写**；本预授权不含 canon 内容的创建或提交。
+6. **仍禁止**：改 git config、`--amend`、`reset`、`push`、`--no-verify`。
+
+**回滚**：删除本节即恢复「治理改动需逐次授权 commit」。
+
 ---
 
 # 图片 / 视频生成工作流（Claudian 行为规则）
