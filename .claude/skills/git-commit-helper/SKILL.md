@@ -1,6 +1,6 @@
 ---
 name: git-commit-helper
-description: Generate conventional commit messages from the staged git diff. 触发关键词:"写 commit message / 帮我写提交信息 / 生成 commit / 规范化提交" 或 "git commit / write commit message / conventional commit". 不适用:真正执行 push/开 PR(只生成信息);不改代码、不解决冲突。
+description: Generate conventional commit messages from the staged git diff. 触发关键词:"写 commit message / 帮我写提交信息 / 生成 commit / 规范化提交" 或 "git commit / write commit message / conventional commit". 不适用:真正执行 push/开 PR(只生成信息);不改代码、不解决冲突。输出必须为规范化 commit(type 前缀 + ≤72 字 subject + 空行 + body + Co-Authored-By 尾注),严禁散文式整段说明。
 allowed-tools: Bash, Read
 ---
 
@@ -21,6 +21,27 @@ Generate conventional commit messages from your git diff.
 - ✅ Staged changes exist
 - ✅ User mentions commit or conventional commits
 - ✅ Before creating commits
+
+## MUST(强制输出契约)
+
+> 不可绕过的硬规则。违反任一条 = 失败,必须重写后再交付。
+
+1. **首行**必须匹配 `^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\(.+\))?: .+`,且长度 **≤72** 字符。
+2. 首行之后必须空一行,再接 body。
+3. body 解释 **WHY**(为何改 / 影响),不复述 HOW;可用 `-` 列点。
+4. 必须以 **`Co-Authored-By: <name> <email>`** 尾注结尾(团队约定;有配置身份用配置值,否则保留占位提示用户替换)。
+5. 首行**不得**以 `.` / `。` 结尾;type 后小写;祈使语气(add 而非 added)。
+6. 输出**仅** commit message 本身——不得夹带解释性散文、markdown 包裹、"更新了……"式叙述段落。
+
+### 唯一标准模板(照此产出,勿另堆多套格式)
+
+```
+<type>(<scope>): <≤72 字祈使 subject>
+
+<为什么改 / 影响;可用 - 列点>
+
+Co-Authored-By: <name> <email>
+```
 
 ## What I Generate
 
@@ -63,6 +84,8 @@ feat(auth): add JWT-based user authentication
 - Add unit tests for auth service
 
 Closes #42
+
+Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
 ### Bug Fix
@@ -78,6 +101,8 @@ Fixed subscription not being cleaned up in useEffect,
 causing memory leak when component unmounts.
 
 Closes #156
+
+Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
 ### Breaking Change
@@ -110,6 +135,16 @@ docs: update API documentation with authentication examples
 - Document error responses
 ```
 
+## 反例(禁止输出)
+
+一次真实失败输出(field report 20260527-090000),**禁止**这样产出:
+
+```
+更新了 score_mcp.py 把 max_tokens 从 4000 提到 8000 因为 Gemini 这种推理模型会先消耗大量 reasoning token 导致返回的 JSON 被中途截断解析失败
+```
+
+错在:① 整段散文、无 ≤72 字 subject 行;② 无 type 前缀(应 `fix:`);③ 首行后无空行;④ 漏 `Co-Authored-By:` 尾注。正确写法见上方「MUST 唯一标准模板」,该场景标准答案见回归用例 `gch-001`。
+
 ## Analysis Process
 
 ### Step 1: Check Staged Changes
@@ -134,9 +169,9 @@ git diff --staged
 ### Step 4: Generate Message
 
 **Subject line:**
-- Max 50 characters
+- **≤72 字符(硬上限);目标 ≤50**,超 72 必须重写(消除旧版 50/72 混淆:72 是硬上限,50 是建议)
 - Imperative mood ("add" not "added")
-- No period at end
+- No period at end(首行不以 `.` 或 `。` 结尾)
 - Lowercase after type
 
 **Body:**
@@ -147,6 +182,16 @@ git diff --staged
 **Footer:**
 - Breaking changes: `BREAKING CHANGE: description`
 - Issue references: `Closes #123`, `Fixes #456`
+- **必含 `Co-Authored-By: <name> <email>` 尾注**(团队约定)
+
+### Step 5: Self-Check(交付前逐项自检,任一不过则重写)
+
+- [ ] 首行匹配 `^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\(.+\))?: ` 且 ≤72 字
+- [ ] 首行与 body 间有一个空行
+- [ ] body 说明 WHY 而非仅复述 diff
+- [ ] 结尾含 `Co-Authored-By:` 尾注
+- [ ] 首行不以 `.` / `。` 结尾
+- [ ] 输出只有 commit message,无散文式解释
 
 ## Message Components
 

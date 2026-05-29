@@ -2000,3 +2000,66 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-29 16:06:21 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `17704ef` feat(诗文图创作): 芒种题画诗定稿 — 真·瘦金体题画诗 + 登记 — marx
+- `2e52a39` feat(transmodal-workstation): vault-file 支持 HTTP Range + mp3/音频内联播放器 — marx
+- `afb9b99` vault backup: 2026-05-29 16:01:11 — marx
+
+**Changes:**
+
+```
+ .../source/app/api/vault-file/route.ts             |  71 +++++++++++++--
+ .../source/app/components/MediaLightbox.tsx        |   2 +-
+ .../source/app/components/MessageBody.tsx          |  22 ++++-
+ .../conv-1780027141830-el0bsd4mr.meta.json         |  12 +--
+ .../conv-1780035525375-8k6wcrpin.meta.json         |  12 +--
+ .../conv-1780038204216-71f5vtqbr.meta.json         |  12 +--
+ .../conv-1780039474223-z00tkaekp.meta.json         |  24 +++++
+ .../素材/logo-assets/mnm-crosscolor-matrix-20260529.png | Bin 0 -> 495789 bytes
+ .../素材/logo-assets/mnm-e3-blue-20260529.png      | Bin 0 -> 403556 bytes
+ .../素材/logo-assets/mnm-e3-crimson-20260529.png   | Bin 0 -> 313905 bytes
+ .../素材/logo-assets/mnm-e3-gold-20260529.png      | Bin 0 -> 337374 bytes
+ .../素材/logo-assets/mnm-g4-blue-20260529.png      | Bin 0 -> 181345 bytes
+ .../素材/logo-assets/mnm-g4-crimson-20260529.png   | Bin 0 -> 136146 bytes
+ .../素材/logo-assets/mnm-g4-gold-20260529.png      | Bin 0 -> 143778 bytes
+ .../素材/logo-assets/mnm-g8-blue-20260529.png      | Bin 0 -> 317574 bytes
+ .../素材/logo-assets/mnm-g8-crimson-20260529.png   | Bin 0 -> 260549 bytes
+ .../素材/logo-assets/mnm-g8-gold-20260529.png      | Bin 0 -> 269902 bytes
+ .../素材/银河遗纪-Logo-视觉资产库.md               | 100 ++++++++++++++++++---
+ ...kstation-本地图渲染-同步source-提案-20260529.md |   6 +-
+ .../民革提案-中美大模型差距建言-20260529.docx      | Bin 48626 -> 47877 bytes
+ .../Drafts/民革提案-中美大模型差距建言-20260529.md |  57 +++---------
+ 20_Members/marx/attachments/_芒种_cfg.json         |   8 +-
+ 20_Members/marx/attachments/图片URL.md             |   8 +-
+ 20_Members/marx/attachments/芒种题画诗_瘦金.png    | Bin 0 -> 1052345 bytes
+ 20_Members/marx/push-log.md                        |  58 ++++++++++++
+ 25 files changed, 299 insertions(+), 93 deletions(-)
+```
+
+---
+
+## 2026-05-29 16:26:12 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `dbc1003` chore(诗文图创作): 清理芒种题画诗中间产物 — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/attachments/_芒种_src.png  | Bin 1242945 -> 0 bytes
+ 20_Members/marx/attachments/芒种题画诗.png | Bin 1058509 -> 0 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+```
+
+---

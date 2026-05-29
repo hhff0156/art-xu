@@ -28,6 +28,7 @@ created: 2026-05-27
 | 2026-05-29 | 团队徽「前1%」稿B · 巅峰之锋 暗红（上冲尖峰 + 顶端切口分离高亮 · 借断翼凤切口语言） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/22a359af6e4b9460fe91fe48.png |
 | 2026-05-29 | 团队徽「前1%」稿C · 百刻环独占其一 冷蓝（百刻度仅顶端一刻点亮 · 借偏刻环 G8） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/0df3cee0c017c6e6afbba529.png |
 | 2026-05-29 | 芒种题画诗（✅ 定稿）· 古风留白底图题《芒种》七绝（竖排 + 落款丙午芒种 + 朱文印「芒」，**真·瘦金体** ShouJinTi.ttf，精确合成·零乱码·原图零重画） | 本地 Pillow 合成（诗文图创作 skill，非 COS） | 本地成图 `![[20_Members/marx/attachments/芒种题画诗_瘦金.png]]`（早期 Songti 版 `![[20_Members/marx/attachments/芒种题画诗.png]]` 已被弃用） ｜ 底图 COS：https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/271853e1c2e1bf1416415c75.png |
+| 2026-05-29 | 银河遗纪 派系重设·灵能圣殿「升灵凤」简化版定调（正面升凤 + 顶部灵能光盘，极简厚剪影；玉白版为本地 PIL 衍生 `![[mnm-faction-psyker-ascendphoenix-jade-20260529.png]]`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/482d897451660a748994310e.png |
 
 ## 预览区
 

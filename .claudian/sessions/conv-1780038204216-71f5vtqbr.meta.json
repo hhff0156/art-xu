@@ -4,8 +4,8 @@
   "title": "排查页面图片无法显示问题",
   "titleGenerationStatus": "success",
   "createdAt": 1780038204217,
-  "updatedAt": 1780041561204,
-  "lastResponseAt": 1780041561204,
+  "updatedAt": 1780042012417,
+  "lastResponseAt": 1780042012417,
   "sessionId": "4bfb90e1-59d3-4f2b-aaa3-0776f1fb4cf1",
   "providerState": {
     "providerSessionId": "4bfb90e1-59d3-4f2b-aaa3-0776f1fb4cf1"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 3083,
-    "cacheReadInputTokens": 228645,
+    "cacheCreationInputTokens": 1209,
+    "cacheReadInputTokens": 252760,
     "contextWindow": 1000000,
-    "contextTokens": 231730,
-    "percentage": 23,
+    "contextTokens": 253971,
+    "percentage": 25,
     "contextWindowIsAuthoritative": true
   }
 }

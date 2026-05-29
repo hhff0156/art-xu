@@ -4,8 +4,8 @@
   "title": "Diagnose and propose global fixes for issue",
   "titleGenerationStatus": "success",
   "createdAt": 1780027141831,
-  "updatedAt": 1780041472078,
-  "lastResponseAt": 1780041472078,
+  "updatedAt": 1780042149608,
+  "lastResponseAt": 1780042009072,
   "sessionId": "d2837a61-5224-4038-992a-126523768cbd",
   "providerState": {
     "providerSessionId": "d2837a61-5224-4038-992a-126523768cbd"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 572,
-    "cacheReadInputTokens": 330946,
+    "cacheCreationInputTokens": 2885,
+    "cacheReadInputTokens": 363989,
     "contextWindow": 1000000,
-    "contextTokens": 331520,
-    "percentage": 33,
+    "contextTokens": 366876,
+    "percentage": 37,
     "contextWindowIsAuthoritative": true
   }
 }
