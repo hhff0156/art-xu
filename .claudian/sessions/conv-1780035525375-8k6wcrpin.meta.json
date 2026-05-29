@@ -4,8 +4,8 @@
   "title": "打开视频工作台",
   "titleGenerationStatus": "success",
   "createdAt": 1780035525375,
-  "updatedAt": 1780035660088,
-  "lastResponseAt": 1780035660088,
+  "updatedAt": 1780038212339,
+  "lastResponseAt": 1780038212339,
   "sessionId": "3b4dfefd-dbdf-4f7f-9eec-421bf94c9493",
   "providerState": {
     "providerSessionId": "3b4dfefd-dbdf-4f7f-9eec-421bf94c9493"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 1658,
-    "cacheReadInputTokens": 53136,
+    "cacheCreationInputTokens": 509,
+    "cacheReadInputTokens": 77062,
     "contextWindow": 1000000,
-    "contextTokens": 54796,
-    "percentage": 5,
+    "contextTokens": 77573,
+    "percentage": 8,
     "contextWindowIsAuthoritative": true
   }
 }
