@@ -4,8 +4,8 @@
   "title": "Clarify Claude Opus version update and workspac...",
   "titleGenerationStatus": "success",
   "createdAt": 1780016582249,
-  "updatedAt": 1780017258738,
-  "lastResponseAt": 1780017258738,
+  "updatedAt": 1780020421741,
+  "lastResponseAt": 1780020421741,
   "sessionId": "8f8242ff-a996-42cb-9f2f-5cb32c6d12a2",
   "providerState": {
     "providerSessionId": "8f8242ff-a996-42cb-9f2f-5cb32c6d12a2"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 2713,
-    "cacheReadInputTokens": 88290,
+    "cacheCreationInputTokens": 3680,
+    "cacheReadInputTokens": 145977,
     "contextWindow": 1000000,
-    "contextTokens": 91005,
-    "percentage": 9,
+    "contextTokens": 149659,
+    "percentage": 15,
     "contextWindowIsAuthoritative": true
   }
 }

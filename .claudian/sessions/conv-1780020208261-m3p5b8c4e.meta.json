@@ -1,0 +1,24 @@
+{
+  "id": "conv-1780020208261-m3p5b8c4e",
+  "providerId": "claude",
+  "title": "审查修复 AI Builders 中文翻译缺失问题",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780020208261,
+  "updatedAt": 1780021624356,
+  "lastResponseAt": 1780021624356,
+  "sessionId": "30d45ca0-e009-44e5-a11d-0c4aec587cbc",
+  "providerState": {
+    "providerSessionId": "30d45ca0-e009-44e5-a11d-0c4aec587cbc"
+  },
+  "currentNote": "3-资源 Resources/AI Digest/2026-05-29 AI Builders Digest.md",
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 2332,
+    "cacheReadInputTokens": 185006,
+    "contextWindow": 1000000,
+    "contextTokens": 187340,
+    "percentage": 19,
+    "contextWindowIsAuthoritative": true
+  }
+}

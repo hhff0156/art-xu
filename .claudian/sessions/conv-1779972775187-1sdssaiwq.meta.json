@@ -4,8 +4,8 @@
   "title": "Evaluate Obsidian Claudian workflow fit and opt...",
   "titleGenerationStatus": "success",
   "createdAt": 1779972775187,
-  "updatedAt": 1780017026520,
-  "lastResponseAt": 1780017026520,
+  "updatedAt": 1780020254299,
+  "lastResponseAt": 1780020254299,
   "sessionId": "1b9371ca-8d28-4437-86f4-69a3fcdf6e77",
   "providerState": {
     "providerSessionId": "1b9371ca-8d28-4437-86f4-69a3fcdf6e77",
@@ -818,11 +818,11 @@
   "usage": {
     "model": "opus",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 3736,
-    "cacheReadInputTokens": 510183,
+    "cacheCreationInputTokens": 4725,
+    "cacheReadInputTokens": 543482,
     "contextWindow": 1000000,
-    "contextTokens": 513921,
-    "percentage": 51,
+    "contextTokens": 548209,
+    "percentage": 55,
     "contextWindowIsAuthoritative": true
   }
 }

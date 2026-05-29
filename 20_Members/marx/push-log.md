@@ -1759,3 +1759,121 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-29 09:53:46 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `23f9ca7` vault backup: 2026-05-29 09:52:39 — marx
+- `39814c1` vault backup: 2026-05-29 09:22:39 — marx
+- `f222ad2` vault backup: 2026-05-29 07:16:44 — marx
+- `e310ad6` vault backup: 2026-05-29 00:16:29 — marx
+- `035b090` vault backup: 2026-05-28 23:46:29 — marx
+- `a15e5c3` vault backup: 2026-05-28 23:16:29 — marx
+- `0daef59` vault backup: 2026-05-28 22:46:29 — marx
+- `508b725` vault backup: 2026-05-28 22:16:28 — marx
+
+**Changes:**
+
+```
+ .../conv-1779962570778-dv6lucgee.meta.json         |  12 +-
+ .../conv-1779970896197-d3cd1f7pg.meta.json         |  12 +-
+ .../conv-1779970952810-nxcav3yjw.meta.json         | 504 ++++++++++++-
+ .../conv-1779972775187-1sdssaiwq.meta.json         | 823 ++++++++++++++++++++-
+ .../conv-1779975829354-wpy0p71s5.meta.json         | 263 +++++++
+ .../conv-1779978826041-mnh2iza44.meta.json         |  23 +
+ .../conv-1779980393354-grebtf2yx.meta.json         |  23 +
+ .../conv-1780016582248-7pyafoi5a.meta.json         |  23 +
+ .../conv-1780017056349-y4vu86vlf.meta.json         |  23 +
+ .../TODO-IDB-评审委员会与校准基准集-v1.0.md        |   7 +
+ 2-领域 Areas/IDB-IP/_admin/剧本-README-IDB.md      |   6 +-
+ ...�要-企业落地 治理权限合规集成 builder共识与分歧.md |   8 +-
+ ...��地 治理权限合规集成 builder共识与分歧.reveal.js.html | 650 ++++++++++++++++
+ .../Drafts/Claudian全栈方案适配度评估-20260528.md  | 137 ++++
+ .../Hermes校准锚注入+四角色收口-diff包-20260528.md | 221 ++++++
+ .../P1启动包-打分系统收口+三决策推荐-20260528.md   | 122 +++
+ .../gate2收口-完整canon-diff包+广播稿-20260528.md  | 220 ++++++
+ .../skill台账收口+README漂移修正-提案-20260528.md  | 191 +++++
+ .../README-起草说明.md                             |  51 --
+ .../app/api/chat/route.ts                          | 479 ------------
+ .../app/components/ChatView.tsx                    | 723 ------------------
+ .../Drafts/写作执行与评审流程-现状图解-20260528.md | 138 ++++
+ .../十万光年-秀水街五四青年发言稿-20260605.docx    | Bin 0 -> 40029 bytes
+ .../十万光年-秀水街五四青年发言稿-20260605.md      |  84 +++
+ .../marx/Drafts/提案-Opus4.8版本bump-20260529.md   | 102 +++
+ .../Drafts/提案-gate2-pairwise对锚-20260528.md     | 186 +++++
+ .../Drafts/提案-写执foundation-gate-20260528.md    | 130 ++++
+ ...提案-责编评论自检清单-autonovel提炼-20260528.md | 112 +++
+ .../marx/Drafts/机械层QC-PoC-20260528/README.md    | 120 +++
+ .../Drafts/机械层QC-PoC-20260528/gen_banned.py     |  85 +++
+ 20_Members/marx/Drafts/机械层QC-PoC-20260528/qc.py | 366 +++++++++
+ .../机械层QC-PoC-20260528/samples/_合成坏样例.md   |  18 +
+ .../samples/充电宝-qc-config.json                  |   8 +
+ .../samples/化妆镜-qc-config.json                  |   8 +
+ .../samples/夹层-qc-config.json                    |   8 +
+ .../samples/杯水-qc-config.json                    |   8 +
+ .../samples/站台-qc-config.json                    |   8 +
+ .../samples/筹码-qc-config.json                    |   8 +
+ .../samples/跑鞋-qc-config.json                    |   8 +
+ .../Drafts/机械层QC-PoC-20260528/scan_vault.py     | 142 ++++
+ .../Drafts/机械层QC-PoC-20260528/slop-default.txt  |  92 +++
+ .../全库扫描-IDB-全config覆盖.md                   |  21 +
+ .../机械层QC-PoC-20260528/化妆镜-QC报告-样例.md    |  26 +
+ 20_Members/marx/Drafts/校准基准集-评分表-空白.csv  |  43 ++
+ .../marx/Drafts/校准基准集-锁定脚手架-20260528.md  | 152 ++++
+ .../校准基准集-阶段1-可执行checklist-20260528.md   | 205 +++++
+ .../Drafts/校准锚-IDB-容器-待阶段1填充-20260528.md |  80 ++
+ .../marx/attachments/充电宝小说-html/style.css     | 511 +++++++++++++
+ .../attachments/充电宝小说-html/充电宝小说.html    | 539 ++++++++++++++
+ 20_Members/marx/autonovel/ANTI-SLOP.md             | 345 +++++++++
+ 20_Members/marx/autonovel/CRAFT.md                 | 386 ++++++++++
+ 20_Members/marx/autonovel/SOURCE.md                |  60 ++
+ 20_Members/marx/autonovel/program.md               | 214 ++++++
+ 20_Members/marx/push-log.md                        |  29 +
+ .../AI Digest wiki/人物/人物_Ali_Ghodsi.md         |  33 +
+ .../AI Digest wiki/人物/人物_Arvind_Jain.md        |  33 +
+ .../AI Digest wiki/人物/人物_Bret_Taylor.md        |  33 +
+ .../AI Digest wiki/人物/人物_Clem_Delangue.md      |  33 +
+ .../AI Digest wiki/人物/人物_Harrison_Chase.md     |  33 +
+ .../AI Digest wiki/人物/人物_Ivan_Burazin.md       |  33 +
+ .../AI Digest wiki/人物/人物_Jonathan_Frankle.md   |  34 +
+ .../AI Digest wiki/人物/人物_Madhu_Guru.md         |  31 +
+ .../AI Digest wiki/人物/人物_May_Habib.md          |  33 +
+ .../AI Digest wiki/人物/人物_Ryan_Carson.md        |  33 +
+ .../AI Digest wiki/人物/人物_Scott_Wu.md           |  25 +-
+ .../AI Digest wiki/人物/人物_Thariq.md             |  33 +
+ .../AI Digest wiki/概念/概念_AI治理.md             |  92 +++
+ .../AI Digest/2026-05-29 AI Builders Digest.md     |  57 ++
+ 3-资源 Resources/平台层-人才库/责编大师.md         |   9 +-
+ .../Hermes成稿打分层/scripts/score.py              |   9 +-
+ .../Hermes成稿打分层/server/score_mcp.py           |  24 +-
+ 3-资源 Resources/平台层-审稿系统-Hermes/README.md  |  17 +-
+ .../平台-档-2026-16STAGE 16 阶段流水线.md          |  22 +-
+ CLAUDE.md                                          |   3 +-
+ Inbox/AI Digest/2026-05-29 ❌ Digest Failed.md     |  28 +
+ Inbox/AI Digest/_Dashboard.md                      |  30 +-
+ 76 files changed, 8117 insertions(+), 1324 deletions(-)
+```
+
+---
+
+## 2026-05-29 10:26:35 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `da0f3f1` docs(score-mcp): 记录 gate2/skill 评委 Opus 4.7→4.8 bump 提案与执行 — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/Drafts/提案-Opus4.8版本bump-20260529.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+```
+
+---
