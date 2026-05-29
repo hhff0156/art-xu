@@ -6,7 +6,7 @@
   "lines": ["绿野平铺接远天", "芒种时节雨如烟", "一声布谷催农急", "白鹭斜飞过暮田"],
   "signature": "丙午芒种",
   "seal": "芒",
-  "font": "/Users/marx13738460375/.cache/shiwentu-fonts/ShouJinTi.ttf",
+  "font": "瘦金体",
   "ink": [40, 36, 32],
   "seal_color": [168, 52, 42],
   "ink_bleed": true,
