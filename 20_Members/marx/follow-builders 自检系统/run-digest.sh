@@ -498,7 +498,19 @@ if [ "$VERIFY_FAILED" -eq 1 ]; then
     exit 2
 elif [ "$DIGEST_PRODUCED" -eq 1 ] && [ "$VERIFY_CODE" -eq 0 ]; then
     echo "[$TS] SUCCESS" >> "$LOG_FILE"
-    notify "Follow Builders ✅" "今天的 AI Builders Digest 已就绪并通过自检($TODAY_BUILDERS items, $TODAY_SIZE)"
+    # ---- 自检 PASS → 推送飞书(只有通过审核才推;隔离/未判定一律不推) ----
+    FEISHU_NOTE=""
+    if [ -f "$LOG_DIR/push-feishu.py" ]; then
+        echo "[$TS] ===== 推送飞书 push-feishu.py =====" >> "$LOG_FILE"
+        if python3 "$LOG_DIR/push-feishu.py" --digest "$DIGEST_FILE" >> "$LOG_FILE" 2>&1; then
+            echo "[$TS] 飞书推送成功 ✅" >> "$LOG_FILE"
+            FEISHU_NOTE=" · 已推飞书"
+        else
+            echo "[$TS] WARN: 飞书推送失败(digest 已在 vault,可手动重推:python3 ~/.follow-builders/push-feishu.py --digest \"$DIGEST_FILE\")" >> "$LOG_FILE"
+            FEISHU_NOTE=" · 飞书推送失败"
+        fi
+    fi
+    notify "Follow Builders ✅" "今天的 AI Builders Digest 已就绪并通过自检($TODAY_BUILDERS items, $TODAY_SIZE)$FEISHU_NOTE"
     exit 0
 elif [ "$DIGEST_PRODUCED" -eq 1 ]; then
     # 产出了文件但自检无法判定(feed 抓取失败等),保留待人工核对

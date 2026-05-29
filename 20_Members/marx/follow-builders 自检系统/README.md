@@ -28,7 +28,8 @@ tags:
 | 文件 | 平台 | 作用 |
 |---|---|---|
 | `verify-digest.py` | 跨平台(Python 3 标准库,无依赖) | **自检闸门**。只读、零副作用。把 digest 里每个外链跟真实 feed 快照逐一溯源;查假 URL 指纹、双 frontmatter、语言合规(bilingual 必须中英都够量)、内容真实性边界。退出码:0=PASS / 2=FAIL(有硬伤) / 3=无法判定。 |
-| `run-digest.sh` | **macOS only**(zsh + launchd + osascript + `stat -f`) | launchd 每天 07:00 调用的主脚本。生成前抓 feed 快照 → `claude -p` 生成(失败自动重试,`FB_MAX_ATTEMPTS` 可调) → 跑 `verify-digest.py` 自检 → PASS 留下 / FAIL 隔离到 `quarantine/` 并在 Inbox 写醒目告警 → 更新 Dashboard。 |
+| `push-feishu.py` | 跨平台(Python 3 标准库,无依赖;依赖本机装好 `openclaw` CLI) | **飞书推送**。仅在自检 PASS 后由主脚本调用。把 Obsidian 版清洗成飞书可读(去 frontmatter、`[[公司_X]]`→`X`、去 callout 标记),过长按 `##` 段切多条,用 `openclaw message send --channel feishu` 发到 owner。target open_id 运行时从 `~/.openclaw/openclaw.json` 的 `channels.feishu.allowFrom[0]` 自动读,**不硬编码、无密钥**。 |
+| `run-digest.sh` | **macOS only**(zsh + launchd + osascript + `stat -f`) | launchd 每天 07:00 调用的主脚本。生成前抓 feed 快照 → `claude -p` 生成(失败自动重试,`FB_MAX_ATTEMPTS` 可调) → 跑 `verify-digest.py` 自检 → **PASS 留下并推送飞书** / FAIL 隔离到 `quarantine/`+Inbox 告警(不推) → 更新 Dashboard。 |
 
 ## 自检闸门检查项(任一硬伤即拦截)
 
@@ -45,13 +46,25 @@ URL 比对做了 host 归一化(`twitter.com`↔`x.com`、去 `www.`、`http`↔
 ```bash
 mkdir -p ~/.follow-builders
 cp "verify-digest.py" ~/.follow-builders/verify-digest.py
+cp "push-feishu.py"   ~/.follow-builders/push-feishu.py
 cp "run-digest.sh"    ~/.follow-builders/run-digest.sh
 chmod +x ~/.follow-builders/run-digest.sh
 # 还需单独补回(不在本备份里,含密钥/本机配置):
 #   ~/.follow-builders/.env          (token,绝不进 git)
 #   ~/.follow-builders/config.json   (delivery/语言等配置)
 #   ~/Library/LaunchAgents/com.user.follow-builders.plist  (07:00 触发器)
+# 飞书推送还依赖(本机,非本备份):
+#   openclaw CLI 已装 + gateway 运行 + ~/.openclaw/openclaw.json 的 channels.feishu 已配置
 ```
+
+## 飞书推送(每天读手机)
+
+自检 PASS 后,`run-digest.sh` 调 `push-feishu.py` 把当天 digest 推到 owner 的飞书(OpenClaw `feishu` channel)。
+
+- **只推通过审核的**:FAIL 隔离、code 3 未判定都不推,绝不把坏稿推到手机。
+- **清洗**:去 frontmatter、wikilink 转可读、去 callout 标记;URL 保留(可点)。
+- **分条**:超 4000 字按 `##` 段切多条,标 `（k/N）`。
+- **手动重推**:`python3 ~/.follow-builders/push-feishu.py --digest "<某篇 digest.md>"`(加 `--preview` 只看不发)。
 
 ## 相关
 
