@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主题曲大师 README</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header class="topbar topbar-merged">
+  <div class="brand">📚 主题曲大师 README</div>
+</header>
+<main class="content content-merged">
+<h1 class="doc-title">主题曲大师 README</h1>
+<nav class="toc" aria-label="目录"><div class="toc-head">📑 目录</div><ol class="toc-list"><li><a href="#sec-theme-song-master">主题曲大师 · Theme Song Master</a></li></ol></nav>
+<section class="doc-section" id="sec-theme-song-master"><header class="section-head"><div class="section-index">01 / 01</div><h2 class="section-title">主题曲大师 · Theme Song Master</h2><p class="section-source">📄 <code>20_Members/marx/主题曲大师 README.md</code></p></header><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>tags</th><td><span class="tag">skill</span> <span class="tag">songwriting</span> <span class="tag">lyric</span> <span class="tag">vocal</span> <span class="tag">workstation</span> <span class="tag">marx</span> <span class="tag">product-overview</span></td></tr><tr><th>created</th><td>2026-05-28</td></tr><tr><th>owner</th><td>marx</td></tr><tr><th>status</th><td>v0.1.1 已上线</td></tr><tr><th>related</th><td><span class="tag">[[CLAUDE]]</span> <span class="tag">[[工具栈 README]]</span> <span class="tag">[[songwriting-skills-shortlist]]</span> <span class="tag">[[songwriting-skill-integration-proposal]]</span> <span class="tag">[[lyric-vocal-upgrade-proposal]]</span></td></tr></table></details><h1 id="主题曲大师-Theme-Song-Master">🎵 主题曲大师 · Theme Song Master</h1>
+<blockquote><p>端到端歌曲创作工作台。 立意 → 中英文歌词 → 和弦 + 旋律 + 编曲 → vocal direction(换气/力度/belt/melisma)。</p></blockquote>
+<hr>
+<h2 id="是什么">是什么</h2>
+<p>「主题曲大师」是基于 Claude Code 搭的<strong>整曲创作系统</strong>,不是单个 skill,是 3 个组件协同:</p>
+<table class="md-table">
+<thead><tr>
+<th>组件</th>
+<th>角色</th>
+<th>位置</th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>music-composition</code> skill</strong></td>
+<td>底座 — 和声/旋律/对位/编曲/24+ genre</td>
+<td><code>.claude/skills/music-composition/</code></td>
+</tr>
+<tr>
+<td><strong><code>lyric-writing</code> skill</strong></td>
+<td>姐妹 skill — 中英文歌词工艺 + vocal direction</td>
+<td><code>.claude/skills/lyric-writing/</code></td>
+</tr>
+<tr>
+<td><strong>song-master 工作台</strong></td>
+<td>浏览器 chat UI,定制起步 prompt</td>
+<td><code>~/work/song-master/</code>,跑在 <code>localhost:3001</code></td>
+</tr>
+<tr>
+<td><strong>(辅助) prompt 速查表</strong></td>
+<td>单文件 HTML,20 张 prompt 卡片复制即用</td>
+<td><code>20_Members/marx/Drafts/music-composition-tryout.html</code></td>
+</tr>
+</tbody></table>
+<p>两个 skill 自动协同:用户问"写一首中文歌",<strong>两个 skill 同时触发</strong>,各负责自己擅长的层。</p>
+<hr>
+<h2 id="怎么用-3-种入口">怎么用(3 种入口)</h2>
+<h3 id="入口-①-song-master-工作台-推荐">入口 ① · song-master 工作台(推荐)</h3>
+<pre><code class="lang-bash"># 起服务(首次)
+cd ~/work/song-master &amp;&amp; npx next dev -p 3001
+# 之后打开
+open http://localhost:3001</code></pre>
+<p>首屏 6 个起步 prompt(🎤 中文整曲 / 改稿 / Vocal direction / 副歌诊断 / Genre 对比 / 和弦进行),点按钮自动填进输入框。</p>
+<h3 id="入口-②-Obsidian-内的-Claudian-面板">入口 ② · Obsidian 内的 Claudian 面板</h3>
+<p>直接用,2 个 skill 自动加载。问任何整曲 / 歌词 / vocal 类问题即触发。</p>
+<h3 id="入口-③-任意-Claude-Code-CLI-会话">入口 ③ · 任意 Claude Code CLI 会话</h3>
+<p>在 vault 根目录起 <code>claude</code>,问对应 prompt 即可。</p>
+<hr>
+<h2 id="能力清单">能力清单</h2>
+<h3 id="擅长">✅ 擅长</h3>
+<table class="md-table">
+<thead><tr>
+<th>类别</th>
+<th>能力</th>
+<th>主责 skill</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>整曲创作</strong></td>
+<td>中/英文完整 verse-pre-chorus-chorus-bridge,词曲同诊</td>
+<td>两个 skill 协同</td>
+</tr>
+<tr>
+<td><strong>中文歌词</strong></td>
+<td>字调对位(避免倒字)、中华新韵 18 部、字数与句法、留白技巧</td>
+<td><code>lyric-writing</code> ★ 独有</td>
+</tr>
+<tr>
+<td><strong>英文歌词</strong></td>
+<td>prosody(word-stress vs beat)、押韵 7 种类型、imagery、POV</td>
+<td><code>lyric-writing</code></td>
+</tr>
+<tr>
+<td><strong>作曲</strong></td>
+<td>和弦进行、reharmonization、modulation、对位、形式设计</td>
+<td><code>music-composition</code></td>
+</tr>
+<tr>
+<td><strong>旋律设计</strong></td>
+<td>topline contour、动机发展、音域规划</td>
+<td><code>music-composition</code></td>
+</tr>
+<tr>
+<td><strong>编曲</strong></td>
+<td>配器、织体、密度、动态曲线、24+ genre 调性</td>
+<td><code>music-composition</code></td>
+</tr>
+<tr>
+<td><strong>Vocal direction</strong></td>
+<td>换气标注(<code>/</code> <code>//</code>)、力度(<code>p</code>-<code>ff</code>)、belt vs head vs falsetto、melisma 5 种用法</td>
+<td><code>lyric-writing</code> ★ 独有</td>
+</tr>
+<tr>
+<td><strong>Hook 设计</strong></td>
+<td>5 物理特征 + ear-worm 机制 + 副歌反复变化</td>
+<td>两 skill 都有(主推 <code>lyric-writing/hook-craft.md</code>)</td>
+</tr>
+<tr>
+<td><strong>诊断</strong></td>
+<td>"副歌弱 / 转场怪 / 太俗气 / 字调打架 / 副歌不抓人" 等模糊问题→可行动方案</td>
+<td>两 skill 协同</td>
+</tr>
+</tbody></table>
+<h3 id="不擅长-不做">❌ 不擅长 / 不做</h3>
+<ul><li><strong>Rap 复杂 flow</strong>(多押三押 / triplet flow)— 现有 skill 只覆盖一般 rap 词,不替代专业 rap skill</li><li><strong>音频工程</strong>(EQ / 压缩 / 混音 / 母带)— 那是后期,不是创作</li><li><strong>DAW 操作</strong>(Ableton / Logic / Cubase 快捷键 / 插件参数)</li><li><strong>MIDI 文件生成</strong>(skill 输出文字方案,不生成 .mid 文件)</li><li><strong>直接出音频</strong>(skill 不接 Suno / Udio,你拿方案自己跑生成器)</li><li><strong>粤语歌</strong>(9 声协音规则跟普通话完全不同,目前 <code>zh/声调对位.md</code> 只覆盖普通话)</li></ul>
+<hr>
+<h2 id="起步-prompt-实战常用-6-条">起步 prompt(实战常用 6 条)</h2>
+<pre><code class="lang-text">1. 帮我写一首关于深夜独自开车的中文流行歌:完整结构 + 押韵 +
+   字调对位检查 + 和弦走向 + vocal melody contour + 演唱指导。
+
+2. 这段中文歌词有没有倒字 / 字调对位问题:「我的梦想飞向远方」
+   ,逐字诊断并给 2 种改稿。
+
+3. 我的副歌听起来比主歌还弱。从 6 个维度(melodic range / harmonic
+   surprise / dynamic contrast / arrangement density / rhythmic activity
+   / syllable density)诊断,按影响力排序给 3 条修复。
+
+4. 8 寒韵 我可以用哪些字尾?给我 3 个阴平 / 3 个阳平 / 3 个上声 / 3
+   个去声,避免连续四个去声句尾。
+
+5. Write a sad chord progression in C in 3 styles: classical chamber,
+   neo-soul, K-pop ballad. Show voicing / rhythm / chromatic differences.
+
+6. 这是我一段副歌的旋律和歌词,给完整演唱指导:换气点、力度、
+   belt/head 选择、melisma 放哪、第二遍重复怎么变化避免单调。</code></pre>
+<p>20 张完整 prompt 速查表见 <span class="wl wl-broken" title="Drafts/music-composition-tryout.html">Drafts/music-composition-tryout.html</span>。</p>
+<hr>
+<h2 id="系统架构-协作图">系统架构(协作图)</h2>
+<pre><code>┌────────────────────────────────────────────────────────────┐
+│              song-master 工作台 (localhost:3001)            │
+│        定制首屏 · 6 起步 prompt · localStorage 对话历史      │
+└─────────────────────────┬──────────────────────────────────┘
+                          │ Claude Code CLI
+                          ▼
+            ┌──────────────────────────────┐
+            │   Skill 自动协同(2 个)      │
+            ├──────────────────────────────┤
+            │                              │
+            │  music-composition           │
+            │  ─ 和弦 / 旋律 / 对位 / 形式   │
+            │  ─ 编曲 / 24+ genre          │
+            │  ─ 已扩 lyric/vocal 触发器    │
+            │                              │
+            │  ↕ pair-trigger              │
+            │                              │
+            │  lyric-writing               │
+            │  ─ 中文字调对位 ★            │
+            │  ─ 中华新韵 18 部 ★           │
+            │  ─ 英文 prosody / rhyme      │
+            │  ─ Vocal direction ★         │
+            │  ─ Hook craft / workflow     │
+            │                              │
+            └──────────────────────────────┘
+                  ★ = lyric-writing 独有,music-composition 没有</code></pre>
+<hr>
+<h2 id="完整文件索引">完整文件索引</h2>
+<h3 id="Skill-资产-进-git-团队共享">Skill 资产(进 git,团队共享)</h3>
+<pre><code>.claude/skills/music-composition/        ← 1.5M,引入 SJY051/music-composition v1.0
+├── SKILL.md                              · description 已本地扩展(commit dd015b3)
+├── UPSTREAM.md                           · 记录 upstream SHA + local modifications
+├── references/songwriting/               · 已有 44K(hooks / lyric / topline)
+├── references/{harmony,melody,form,...}/ · 完整作曲层
+└── assets/                               · 16 个 cheatsheet
+
+.claude/skills/lyric-writing/            ← 100K,自研 MIT
+├── SKILL.md                              · v0.1.1,中英双语 description
+├── LICENSE                               · MIT
+├── references/
+│   ├── workflow.md                       · 立意→词 / 曲→词 / 同步 三流程
+│   ├── hook-craft.md                     · 5 物理特征 + ear-worm 机制
+│   ├── vocal-direction.md          ★    · 换气/力度/belt/melisma
+│   ├── en/{prosody, rhyme-techniques, imagery-and-pov}.md
+│   └── zh/
+│       ├── 声调对位.md             ★    · 普通话 4 声 vs 旋律 6 走向
+│       ├── 押韵分类.md                   · 中华新韵 18 部 + 各韵情绪色
+│       └── 字数与句法.md                 · 长短句 / 虚实词比 / 留白
+└── assets/
+    ├── 中华新韵-18部.md                  · 18 部速查 + 字调分组
+    ├── rhyme-cheatsheet-en.md            · 英文常用韵尾库
+    └── vocal-direction-glossary.md       · 演唱术语简表 + 物理 checklist</code></pre>
+<h3 id="工作台-前端-本机部署-不进-git-主线">工作台 / 前端(本机部署,不进 git 主线)</h3>
+<pre><code>~/work/song-master/                      ← Next.js,fork from transmodal-workstation
+├── .env.local                            · NEXT_PUBLIC_TITLE=🎵 主题曲大师
+│                                          · NEXT_PUBLIC_PERSONA=song-master
+└── app/components/ChatView.tsx           · 改了 empty state + 6 起步 prompt</code></pre>
+<h3 id="文档与起草-marx-自由区">文档与起草(marx 自由区)</h3>
+<pre><code>20_Members/marx/
+├── 主题曲大师 README.md                  ← 本文件(产品总览)
+└── Drafts/
+    ├── songwriting-skills-shortlist.md           · 7 个候选评估
+    ├── songwriting-skill-integration-proposal.md · music-composition 接入方案
+    ├── lyric-vocal-upgrade-proposal.md           · Layer 1-3 升级方案
+    └── music-composition-tryout.html             · 20 张 prompt 卡片速查表</code></pre>
+<hr>
+<h2 id="协作分工规则">协作分工规则</h2>
+<table class="md-table">
+<thead><tr>
+<th>场景</th>
+<th>主责 skill</th>
+<th>协同</th>
+</tr></thead><tbody>
+<tr>
+<td>「写一首中文歌」</td>
+<td>双 skill 协同</td>
+<td>lyric-writing 出词 + vocal direction;music-composition 出和弦 + 旋律 + 形式</td>
+</tr>
+<tr>
+<td>「这段中文歌词有没有倒字」</td>
+<td>lyric-writing</td>
+<td>独立(zh/声调对位.md)</td>
+</tr>
+<tr>
+<td>「副歌冲不起来」</td>
+<td>双 skill</td>
+<td>lyric-writing 诊断词 / hook;music-composition 诊断旋律 / 织体</td>
+</tr>
+<tr>
+<td>「这段英文 lyric 改稿」</td>
+<td>lyric-writing</td>
+<td>独立(en/)</td>
+</tr>
+<tr>
+<td>「写个 chord progression 给我」</td>
+<td>music-composition</td>
+<td>独立</td>
+</tr>
+<tr>
+<td>「给我整段 vocal direction」</td>
+<td>lyric-writing</td>
+<td>独立(vocal-direction.md)</td>
+</tr>
+<tr>
+<td>「主题曲 / 片尾曲」整曲</td>
+<td>双 skill 协同</td>
+<td>同"写一首中文歌"</td>
+</tr>
+<tr>
+<td>「reharmonize this」</td>
+<td>music-composition</td>
+<td>独立</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="已知限制">已知限制</h2>
+<ol><li><strong>粤语歌</strong>:9 声协音规则跟普通话完全不同,<code>zh/声调对位.md</code> 暂只覆盖普通话。粤语写词请先告知模型。</li><li><strong>Rap 高级 flow</strong>:多押三押 / triplet flow / pocket 设计深度不足,只能写一般 rap 词。</li><li><strong><code>lyric-writing</code> 是 v0.1.1</strong>:实战验证不多,触发不准 / 文件没读到 / 内容写不对路 等情况欢迎反馈。</li><li><strong>不输出音频</strong>:输出方案文字。要 demo 自己拿去 Suno / Udio / 真人录唱。</li><li><strong>song-master 工作台只跑 localhost</strong>:没做 auth,不能对外开放。</li></ol>
+<hr>
+<h2 id="Roadmap-v0-2-待办-按优先级">Roadmap(v0.2 待办,按优先级)</h2>
+<table class="md-table">
+<thead><tr>
+<th>优先级</th>
+<th>项</th>
+<th>工作量</th>
+</tr></thead><tbody>
+<tr>
+<td>★★★</td>
+<td>实战 5-10 首歌后回溯 → 修订 <code>zh/声调对位.md</code> 和 <code>vocal-direction.md</code></td>
+<td>累积</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>加 <code>references/zh/粤语九声.md</code></td>
+<td>1-2 天</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>加 <code>references/rap-flow.md</code>(多押 / pocket / triplet)</td>
+<td>1-2 天</td>
+</tr>
+<tr>
+<td>★</td>
+<td>加 <code>references/zh/古风词.md</code>(平仄 / 古韵 / 古风套语)</td>
+<td>1 天</td>
+</tr>
+<tr>
+<td>★</td>
+<td>song-master 工作台加 launchd 守护,开机自启 3001</td>
+<td>半天</td>
+</tr>
+<tr>
+<td>★</td>
+<td>加 <code>references/genres/K-pop conventions.md</code> 中英文桥接</td>
+<td>1 天</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="License-Attribution">License / Attribution</h2>
+<table class="md-table">
+<thead><tr>
+<th>组件</th>
+<th>License</th>
+<th>备注</th>
+</tr></thead><tbody>
+<tr>
+<td><code>music-composition</code> 文档</td>
+<td>CC BY 4.0</td>
+<td>上游 <a class="ext" href="https://github.com/SJY051/music-composition" target="_blank" rel="noopener">SJY051/music-composition</a> v1.0</td>
+</tr>
+<tr>
+<td><code>music-composition</code> 脚本</td>
+<td>MIT</td>
+<td>上游同上</td>
+</tr>
+<tr>
+<td><code>lyric-writing</code>(全)</td>
+<td>MIT</td>
+<td>marx 自研,纯净商用</td>
+</tr>
+<tr>
+<td>song-master 工作台</td>
+<td>MIT</td>
+<td>fork from transmodal-workstation(marx 自写)</td>
+</tr>
+<tr>
+<td>辅助页 HTML</td>
+<td>—</td>
+<td>marx 个人草稿,未署明 license</td>
+</tr>
+</tbody></table>
+<p><strong>CC BY 4.0 署名义务</strong>:若把 <code>music-composition</code> 产出物对外发布,在元数据加一行:</p>
+<blockquote><p>Composition guidance based on "Music Composition Agent Skill v1.0" by SJY051 and contributors, licensed under CC BY 4.0.</p></blockquote>
+<hr>
+<h2 id="维护">维护</h2>
+<h3 id="改-description-触发词">改 description / 触发词</h3>
+<ul><li>治理类改动,改 <code>.claude/skills/*/SKILL.md</code>,要 commit + 在 <code>UPSTREAM.md</code>(若是引入的 skill)记录 local modification</li></ul>
+<h3 id="加新-references">加新 references</h3>
+<ul><li>在 <code>references/</code> 下放新 .md,在 SKILL.md 的 "Top-level structure" 区块加一行</li></ul>
+<h3 id="升级上游-music-composition">升级上游 music-composition</h3>
+<ul><li>见 <code>.claude/skills/music-composition/UPSTREAM.md</code> 末尾的「Updating from upstream」步骤</li></ul>
+<h3 id="实战反馈回流">实战反馈回流</h3>
+<ul><li>在 IDB / 项目工作区写歌时,把"哪个 prompt skill 触发不准 / 哪段方案不对路"记到 <span class="wl wl-broken" title="20_Members/marx/Lessons">20_Members/marx/Lessons</span> 或本文件末尾的 Roadmap</li></ul>
+<hr>
+<h2 id="Commit-历史-写歌方向">Commit 历史(写歌方向)</h2>
+<pre><code>810b342  fix(skills/lyric-writing): trigger coverage 56%→100% + 18 韵部数据清理
+a572c71  feat(skills): add lyric-writing skill (bilingual ZH/EN, MIT, self-authored)
+dd015b3  feat(skills/music-composition): broaden description to trigger lyric/vocal sub-modules
+d19c9ba  feat(skills): document music-composition skill integration
++ vault auto-backup commits</code></pre>
+<hr>
+<h2 id="维护者-联系">维护者 · 联系</h2>
+<ul><li><strong>owner</strong>:marx</li><li><strong>创建日期</strong>:2026-05-27(<code>music-composition</code> 接入)</li><li><strong>当前版本</strong>:v0.1.1(2026-05-28,触发覆盖修复)</li><li><strong>下次重大版本</strong>:v0.2 — 需积累 5-10 首歌实战数据后修订</li></ul>
+<blockquote><p>反馈渠道:在 Claudian / song-master 聊"用主题曲大师试了 X,但 Y 不对",AI 会自动归档到 Roadmap。</p></blockquote><p class="back-to-top"><a href="#top">↑ 回顶</a></p></section>
+</main>
+<footer>
+  <p>源:Obsidian Vault · 自动生成 · 仅供阅读 / 打印 / 分享</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  }
+</script>
+</body>
+</html>
