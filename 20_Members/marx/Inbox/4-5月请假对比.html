@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-5月请假对比</title>
+<style>
+/* ========================================================
+ * PARA 资料集 · 阅读样式
+ * 设计目标:简洁、对中文友好、可打印、callout/mermaid 一眼可辨
+ * ====================================================== */
+
+:root {
+  --c-bg: #fafaf7;
+  --c-surface: #ffffff;
+  --c-text: #1a1a1a;
+  --c-muted: #6b6b6b;
+  --c-border: #e3e3dc;
+  --c-accent: #1b5e5e;
+  --c-accent-soft: #dceae8;
+  --c-link: #1b5e5e;
+  --c-link-hover: #0d3b3b;
+  --c-code-bg: #f3f1ea;
+  --c-tag-bg: #eef0ec;
+  --c-tag-fg: #4a5a4a;
+  --c-wl-bg: #e9ecf3;
+  --c-wl-fg: #2c3e6b;
+  --c-wl-broken-bg: #f5e9e9;
+  --c-wl-broken-fg: #9a4b4b;
+
+  /* Callout 调色 */
+  --co-note-bg: #eef3f8;     --co-note-bd: #5a86b8;
+  --co-tip-bg: #ecf6ee;      --co-tip-bd: #4a8d57;
+  --co-warning-bg: #fbf2db;  --co-warning-bd: #c89220;
+  --co-important-bg: #f5e7f3; --co-important-bd: #9c4a99;
+  --co-quote-bg: #f3f1ea;    --co-quote-bd: #888;
+  --co-example-bg: #eef3f8;  --co-example-bd: #5a86b8;
+  --co-abstract-bg: #e9f1ee; --co-abstract-bd: #2f7a6e;
+  --co-todo-bg: #eef3f8;     --co-todo-bd: #5a86b8;
+  --co-default-bg: #f1f0eb;  --co-default-bd: #7a7a7a;
+
+  --radius: 6px;
+  --shadow-soft: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+a { color: var(--c-link); text-decoration: none; }
+a:hover { color: var(--c-link-hover); text-decoration: underline; }
+
+/* ===== Topbar ===== */
+
+.topbar {
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow-soft);
+}
+.topbar .brand a {
+  font-weight: 600;
+  font-size: 1.05em;
+  color: var(--c-text);
+}
+.topnav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.topnav li a {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  font-size: 0.9em;
+  color: var(--c-muted);
+}
+.topnav li.active a,
+.topnav li a:hover {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  text-decoration: none;
+}
+
+/* ===== Main content ===== */
+
+main.content {
+  max-width: 880px;
+  margin: 32px auto;
+  padding: 32px 40px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.doc-title {
+  margin-top: 0;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--c-accent);
+  font-size: 1.6em;
+  color: var(--c-accent);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+  color: var(--c-text);
+}
+h1 { font-size: 1.5em; }
+h2 {
+  font-size: 1.3em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--c-border);
+}
+h3 { font-size: 1.12em; color: var(--c-accent); }
+h4 { font-size: 1.0em; }
+
+p { margin: 0.6em 0; }
+hr {
+  border: none;
+  border-top: 1px dashed var(--c-border);
+  margin: 1.5em 0;
+}
+
+/* ===== Lists ===== */
+
+ul, ol { padding-left: 1.6em; margin: 0.5em 0; }
+li { margin: 0.25em 0; }
+li.task {
+  list-style: none;
+  margin-left: -1.4em;
+  padding-left: 0;
+}
+li.task input { margin-right: 6px; }
+
+/* ===== Code ===== */
+
+code {
+  font-family: "SF Mono", "JetBrains Mono", "Menlo", monospace;
+  background: var(--c-code-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+pre {
+  background: var(--c-code-bg);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-size: 0.88em;
+  line-height: 1.55;
+}
+pre code { background: transparent; padding: 0; font-size: 1em; }
+
+pre.mermaid {
+  background: #fff;
+  border: 1px solid var(--c-border);
+  text-align: center;
+  font-family: inherit;
+}
+
+/* ===== Blockquote ===== */
+
+blockquote {
+  margin: 0.8em 0;
+  padding: 8px 16px;
+  background: var(--c-code-bg);
+  border-left: 3px solid var(--c-muted);
+  color: var(--c-muted);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+blockquote p:first-child { margin-top: 0; }
+blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout ===== */
+
+.callout {
+  margin: 1em 0;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--co-default-bd);
+  background: var(--co-default-bg);
+  padding: 10px 16px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.callout-icon::before { content: "📌"; }
+.callout-body > p:first-child { margin-top: 0; }
+.callout-body > *:last-child { margin-bottom: 0; }
+
+.callout-note     { background: var(--co-note-bg);     border-color: var(--co-note-bd); }
+.callout-tip      { background: var(--co-tip-bg);      border-color: var(--co-tip-bd); }
+.callout-hint     { background: var(--co-tip-bg);      border-color: var(--co-tip-bd); }
+.callout-warning  { background: var(--co-warning-bg);  border-color: var(--co-warning-bd); }
+.callout-caution  { background: var(--co-warning-bg);  border-color: var(--co-warning-bd); }
+.callout-important { background: var(--co-important-bg); border-color: var(--co-important-bd); }
+.callout-quote    { background: var(--co-quote-bg);    border-color: var(--co-quote-bd); }
+.callout-cite     { background: var(--co-quote-bg);    border-color: var(--co-quote-bd); }
+.callout-example  { background: var(--co-example-bg);  border-color: var(--co-example-bd); }
+.callout-abstract { background: var(--co-abstract-bg); border-color: var(--co-abstract-bd); }
+.callout-summary  { background: var(--co-abstract-bg); border-color: var(--co-abstract-bd); }
+.callout-todo     { background: var(--co-todo-bg);     border-color: var(--co-todo-bd); }
+
+.callout-note     .callout-icon::before { content: "ℹ️"; }
+.callout-tip      .callout-icon::before { content: "💡"; }
+.callout-hint     .callout-icon::before { content: "💡"; }
+.callout-warning  .callout-icon::before { content: "⚠️"; }
+.callout-caution  .callout-icon::before { content: "⚠️"; }
+.callout-important .callout-icon::before { content: "❗"; }
+.callout-quote    .callout-icon::before { content: "❝"; }
+.callout-cite     .callout-icon::before { content: "❝"; }
+.callout-example  .callout-icon::before { content: "📘"; }
+.callout-abstract .callout-icon::before { content: "📄"; }
+.callout-summary  .callout-icon::before { content: "📄"; }
+.callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Tables ===== */
+
+table.md-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.94em;
+}
+table.md-table th,
+table.md-table td {
+  border: 1px solid var(--c-border);
+  padding: 8px 12px;
+  vertical-align: top;
+}
+table.md-table thead {
+  background: var(--c-accent-soft);
+}
+table.md-table th {
+  color: var(--c-accent);
+  font-weight: 600;
+}
+table.md-table tbody tr:nth-child(even) { background: #f7f7f3; }
+
+/* ===== Wikilink / Tags / Frontmatter ===== */
+
+.wl {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--c-wl-bg);
+  color: var(--c-wl-fg);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.wl:hover { border-color: var(--c-wl-fg); text-decoration: none; }
+.wl.wl-broken {
+  background: var(--c-wl-broken-bg);
+  color: var(--c-wl-broken-fg);
+  cursor: help;
+  border-style: dashed;
+  border-color: transparent;
+}
+.wl.wl-broken:hover { border-color: var(--c-wl-broken-fg); }
+
+.embed {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--c-code-bg);
+  color: var(--c-muted);
+  font-size: 0.92em;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 2px 2px 2px 0;
+  border-radius: 3px;
+  background: var(--c-tag-bg);
+  color: var(--c-tag-fg);
+  font-size: 0.85em;
+  font-family: monospace;
+}
+
+details.frontmatter {
+  margin: 0.5em 0 1.5em;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: #fdfdf8;
+}
+details.frontmatter summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 0.92em;
+  color: var(--c-muted);
+  user-select: none;
+}
+details.frontmatter[open] summary {
+  border-bottom: 1px solid var(--c-border);
+}
+table.fm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+table.fm-table th,
+table.fm-table td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--c-border);
+  text-align: left;
+  vertical-align: top;
+}
+table.fm-table th {
+  width: 160px;
+  color: var(--c-muted);
+  font-weight: 500;
+  background: #faf9f3;
+}
+table.fm-table tr:last-child th,
+table.fm-table tr:last-child td { border-bottom: none; }
+
+/* ===== Index page ===== */
+
+ul.index-list {
+  list-style: none;
+  padding: 0;
+  margin: 1em 0;
+}
+ul.index-list li {
+  margin: 8px 0;
+}
+ul.index-list li a {
+  display: block;
+  padding: 14px 18px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: #fdfdf8;
+  color: var(--c-text);
+}
+ul.index-list li a:hover {
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent);
+  text-decoration: none;
+}
+ul.index-list small {
+  color: var(--c-muted);
+  font-family: monospace;
+  font-size: 0.82em;
+}
+
+/* ===== Merge mode: TOC + sections ===== */
+
+.topbar-merged {
+  justify-content: flex-start;
+}
+.topbar-merged .brand {
+  font-size: 1.1em;
+}
+
+nav.toc {
+  margin: 1em 0 2em;
+  padding: 16px 20px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: #fdfdf8;
+}
+nav.toc .toc-head {
+  font-weight: 600;
+  color: var(--c-accent);
+  margin-bottom: 8px;
+  font-size: 1.02em;
+}
+nav.toc ol.toc-list {
+  margin: 0;
+  padding-left: 1.4em;
+}
+nav.toc ol.toc-list li {
+  margin: 4px 0;
+  line-height: 1.55;
+}
+nav.toc ol.toc-list a {
+  color: var(--c-text);
+  text-decoration: none;
+}
+nav.toc ol.toc-list a:hover {
+  color: var(--c-accent);
+  text-decoration: underline;
+}
+
+section.doc-section {
+  margin: 3em 0;
+  padding-top: 1em;
+  scroll-margin-top: 80px; /* 抵消 sticky topbar */
+}
+section.doc-section + section.doc-section {
+  border-top: 4px double var(--c-border);
+  padding-top: 2em;
+}
+.section-head {
+  margin-bottom: 1.5em;
+  padding: 16px 20px;
+  background: var(--c-accent-soft);
+  border-left: 4px solid var(--c-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.section-index {
+  display: inline-block;
+  padding: 1px 8px;
+  background: var(--c-accent);
+  color: #fff;
+  font-size: 0.75em;
+  font-family: monospace;
+  border-radius: 3px;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+.section-title {
+  margin: 0 0 6px 0;
+  font-size: 1.4em;
+  color: var(--c-accent);
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section-source {
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--c-muted);
+}
+.section-source code {
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 0.95em;
+}
+p.back-to-top {
+  text-align: right;
+  font-size: 0.85em;
+  margin-top: 2em;
+}
+p.back-to-top a {
+  color: var(--c-muted);
+  padding: 4px 10px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+p.back-to-top a:hover {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  border-color: var(--c-accent);
+  text-decoration: none;
+}
+
+/* merge 模式下,section 内部的源文档 h1 视觉降级避免和 section-title 抢戏 */
+section.doc-section > h1 {
+  font-size: 1.15em;
+  border-bottom: 1px dashed var(--c-border);
+  color: var(--c-muted);
+  margin-top: 0;
+}
+
+/* ===== Footer ===== */
+
+footer {
+  text-align: center;
+  color: var(--c-muted);
+  font-size: 0.85em;
+  margin: 24px 0 32px;
+}
+
+/* ===== Print ===== */
+
+@media print {
+  body { background: #fff; }
+  .topbar, footer { display: none; }
+  main.content {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+  pre, table.md-table, .callout, blockquote { break-inside: avoid; }
+}
+
+/* ===== Small screen ===== */
+
+@media (max-width: 720px) {
+  main.content { margin: 16px 0; padding: 20px 16px; border-radius: 0; }
+  .topbar { padding: 10px 16px; }
+  table.md-table { font-size: 0.88em; }
+  table.md-table th, table.md-table td { padding: 6px 8px; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><a href="index.html">📚 4-5月请假情况对比</a></div>
+  <nav class="topnav"><ul><li class="active"><a href="4-5月请假对比.html">4-5月请假对比</a></li></ul></nav>
+</header>
+<main class="content">
+<h1 class="doc-title">4-5月请假对比</h1>
+<details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>title</th><td>4-5月请假情况对比</td></tr><tr><th>date</th><td>2026-05-29</td></tr><tr><th>tags</th><td><span class="tag">HR</span> <span class="tag">考勤</span> <span class="tag">请假统计</span></td></tr></table></details>
+<h1 id="4月-5月-请假情况对比">4月 &amp; 5月 请假情况对比</h1>
+<blockquote><p>数据来源：考勤记录表（图1：4-5月请假汇总；图2：5月打卡明细补充）</p></blockquote>
+<hr>
+<h2 id="一-对比总览">一、对比总览</h2>
+<table class="md-table">
+<thead><tr>
+<th>姓名</th>
+<th>部门</th>
+<th>4月请假</th>
+<th>5月请假</th>
+<th>原因</th>
+</tr></thead><tbody>
+<tr>
+<td>张翔</td>
+<td>剪辑组</td>
+<td>—</td>
+<td>5.9 半天、5.14、5.15 半天、5.21 半天、5.28 半天</td>
+<td>陪护老人</td>
+</tr>
+<tr>
+<td>王子腾</td>
+<td>—</td>
+<td>4.20 全天</td>
+<td>5.8、5.9 全天</td>
+<td>病假（5月发烧）</td>
+</tr>
+<tr>
+<td>赵涵依</td>
+<td>—</td>
+<td>—</td>
+<td>5.11–5.15（5天）</td>
+<td>回学校</td>
+</tr>
+<tr>
+<td>路致琰</td>
+<td>剧本编剧组</td>
+<td>4.30 半天</td>
+<td>5.18 全天</td>
+<td>4.30 事假；5.18 病假（突发肠胃炎）</td>
+</tr>
+<tr>
+<td>杨舒涵</td>
+<td>剧本编剧组</td>
+<td>4.21 全天</td>
+<td>5.25 全天</td>
+<td>5月回学校答辩</td>
+</tr>
+<tr>
+<td>魏昊天</td>
+<td>生成组</td>
+<td>4.10 全天</td>
+<td>5.8、5.18–5.22、5.25</td>
+<td>回学校（5月含答辩）</td>
+</tr>
+<tr>
+<td>缪昌铅</td>
+<td>—</td>
+<td>4.16、4.17 全天</td>
+<td>—</td>
+<td>事假（缪总具事假）</td>
+</tr>
+<tr>
+<td>张纯垚</td>
+<td>—</td>
+<td>4.20、4.27 全天</td>
+<td>5.18 半天</td>
+<td>回学校</td>
+</tr>
+<tr>
+<td>徐玉洁</td>
+<td>美术组</td>
+<td>4.16、4.30 全天</td>
+<td>5.25、5.26、5.27</td>
+<td>4.16 病假；4.30 事假；5月爷爷去世</td>
+</tr>
+<tr>
+<td>丁安</td>
+<td>—</td>
+<td>—</td>
+<td>5.18 两小时</td>
+<td>家人突然身体不适，回去看下</td>
+</tr>
+<tr>
+<td>邢栋豪</td>
+<td>生成组</td>
+<td>—</td>
+<td>5.28 全天</td>
+<td>陪家人去医院</td>
+</tr>
+<tr>
+<td>赵子豪</td>
+<td>生成组</td>
+<td>—</td>
+<td>5.29 全天</td>
+<td>陪家人去医院</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二-4月请假明细">二、4月请假明细</h2>
+<h3 id="按人汇总">按人汇总</h3>
+<table class="md-table">
+<thead><tr>
+<th>姓名</th>
+<th>日期</th>
+<th>时长</th>
+<th>类型</th>
+<th>原因</th>
+</tr></thead><tbody>
+<tr>
+<td>王子腾</td>
+<td>4.20</td>
+<td>1天</td>
+<td>病假</td>
+<td>—</td>
+</tr>
+<tr>
+<td>路致琰</td>
+<td>4.30</td>
+<td>半天</td>
+<td>事假</td>
+<td>—</td>
+</tr>
+<tr>
+<td>杨舒涵</td>
+<td>4.21</td>
+<td>1天</td>
+<td>事假</td>
+<td>—</td>
+</tr>
+<tr>
+<td>魏昊天</td>
+<td>4.10</td>
+<td>1天</td>
+<td>事假</td>
+<td>回学校</td>
+</tr>
+<tr>
+<td>缪昌铅</td>
+<td>4.16、4.17</td>
+<td>2天</td>
+<td>事假</td>
+<td>—</td>
+</tr>
+<tr>
+<td>张纯垚</td>
+<td>4.20、4.27</td>
+<td>2天</td>
+<td>事假</td>
+<td>回学校</td>
+</tr>
+<tr>
+<td>徐玉洁</td>
+<td>4.16</td>
+<td>1天</td>
+<td>病假</td>
+<td>—</td>
+</tr>
+<tr>
+<td>徐玉洁</td>
+<td>4.30</td>
+<td>1天</td>
+<td>事假</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>4月合计：约 10 天</strong></p>
+<hr>
+<h2 id="三-5月请假明细">三、5月请假明细</h2>
+<h3 id="按人汇总">按人汇总</h3>
+<table class="md-table">
+<thead><tr>
+<th>姓名</th>
+<th>日期</th>
+<th>时长</th>
+<th>类型</th>
+<th>原因</th>
+</tr></thead><tbody>
+<tr>
+<td>张翔</td>
+<td>5.9 半天</td>
+<td>0.5天</td>
+<td>事假</td>
+<td>陪护老人</td>
+</tr>
+<tr>
+<td>张翔</td>
+<td>5.14、5.15</td>
+<td>1天（各半天）</td>
+<td>事假</td>
+<td>陪护老人</td>
+</tr>
+<tr>
+<td>张翔</td>
+<td>5.21</td>
+<td>半天</td>
+<td>事假</td>
+<td>陪护老人</td>
+</tr>
+<tr>
+<td>张翔</td>
+<td>5.28</td>
+<td>半天</td>
+<td>事假</td>
+<td>陪护老人</td>
+</tr>
+<tr>
+<td>王子腾</td>
+<td>5.8、5.9</td>
+<td>2天</td>
+<td>病假</td>
+<td>发烧</td>
+</tr>
+<tr>
+<td>赵涵依</td>
+<td>5.11–5.15</td>
+<td>5天</td>
+<td>事假</td>
+<td>回学校</td>
+</tr>
+<tr>
+<td>路致琰</td>
+<td>5.18</td>
+<td>1天</td>
+<td>病假</td>
+<td>突发肠胃炎</td>
+</tr>
+<tr>
+<td>魏昊天</td>
+<td>5.8</td>
+<td>1天</td>
+<td>事假</td>
+<td>回学校</td>
+</tr>
+<tr>
+<td>魏昊天</td>
+<td>5.18–5.22</td>
+<td>5天</td>
+<td>事假</td>
+<td>回学校答辩</td>
+</tr>
+<tr>
+<td>魏昊天</td>
+<td>5.25</td>
+<td>1天</td>
+<td>事假</td>
+<td>回学校答辩</td>
+</tr>
+<tr>
+<td>张纯垚</td>
+<td>5.18</td>
+<td>半天</td>
+<td>事假</td>
+<td>回学校</td>
+</tr>
+<tr>
+<td>杨舒涵</td>
+<td>5.25</td>
+<td>1天</td>
+<td>事假</td>
+<td>回学校答辩</td>
+</tr>
+<tr>
+<td>徐玉洁</td>
+<td>5.25、5.26、5.27</td>
+<td>3天</td>
+<td>丧假</td>
+<td>爷爷去世</td>
+</tr>
+<tr>
+<td>丁安</td>
+<td>5.18</td>
+<td>2小时</td>
+<td>事假</td>
+<td>家人突然身体不适，回去看下</td>
+</tr>
+<tr>
+<td>邢栋豪</td>
+<td>5.28</td>
+<td>1天</td>
+<td>事假</td>
+<td>陪家人去医院</td>
+</tr>
+<tr>
+<td>赵子豪</td>
+<td>5.29</td>
+<td>1天</td>
+<td>事假</td>
+<td>陪家人去医院</td>
+</tr>
+</tbody></table>
+<p><strong>5月合计：约 25 天</strong>（含半天和小时折算）</p>
+<hr>
+<h2 id="四-月度对比图-人数-天数">四、月度对比图（人数 &amp; 天数）</h2>
+<h3 id="请假人数对比">请假人数对比</h3>
+<pre><code>4月请假人数：8 人
+5月请假人数：13 人  ↑ +5 人</code></pre>
+<h3 id="请假天数对比">请假天数对比</h3>
+<pre><code>4月  ██████████░░░░░░░░░░░░░░░░░░░░  约 10 天
+5月  █████████████████████████░░░░░  约 25 天   ↑ +150%</code></pre>
+<h3 id="请假原因占比">请假原因占比</h3>
+<table class="md-table">
+<thead><tr>
+<th>原因类别</th>
+<th>4月</th>
+<th>5月</th>
+</tr></thead><tbody>
+<tr>
+<td>事假（回学校 / 答辩）</td>
+<td>4 人次</td>
+<td>5 人次（含3人答辩）</td>
+</tr>
+<tr>
+<td>事假（陪护家属 / 陪家人就医）</td>
+<td>0</td>
+<td>4 人次（张翔陪老人、邢栋豪/赵子豪陪家人就医、丁安家人身体不适）</td>
+</tr>
+<tr>
+<td>丧假</td>
+<td>0</td>
+<td>1 人次（徐玉洁，爷爷去世）</td>
+</tr>
+<tr>
+<td>病假</td>
+<td>2 人次（王子腾、徐玉洁）</td>
+<td>2 人次（王子腾发烧、路致琰突发肠胃炎）</td>
+</tr>
+<tr>
+<td>其他事假</td>
+<td>4 人次</td>
+<td>2 人次</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="五-关键观察">五、关键观察</h2>
+<ol><li><strong>5月请假量显著上升</strong>：相比4月，5月总请假天数增长150%（约25天 vs 10天），请假人数从8人增至13人。</li><li><strong>"回学校 / 答辩"是5月主要原因</strong>：魏昊天（答辩）、杨舒涵（答辩）、张纯垚、赵涵依共占5月请假天数约 <strong>12.5 天</strong>（一半）。说明团队中学生身份成员较多，5月正值毕业季。</li><li><strong>家庭事件集中爆发</strong>：5月家庭相关请假累计 <strong>约 7.8 天</strong> —— 张翔陪护老人（2.5天）+ 邢栋豪/赵子豪陪家人就医（各1天）+ 丁安家人身体不适（2小时）+ <strong>徐玉洁爷爷去世</strong>（3天丧假）。HR 建议慰问。</li><li><strong>病假集中</strong>：王子腾4月、5月均有病假（5月发烧2天）；路致琰5.18突发肠胃炎；徐玉洁4月病假。</li><li><strong>生成组请假最多</strong>：5月生成组（魏昊天、邢栋豪、赵子豪）出勤压力大。</li><li><strong>5月请假原因已全部明确</strong>，无待补项。</li></ol>
+<hr>
+<h2 id="六-原始备注-出自图1">六、原始备注（出自图1）</h2>
+<blockquote><ol><li>王子腾：都是病假</li><li>赵涵依：5天是回学校</li><li>路致琰：4.30 事假请假半天，5.18 病假</li><li>杨舒涵：4.21 请假</li><li>魏昊天：请假都是回学校</li><li>张纯垚：请假都是回学校</li><li>徐玉洁：4.16 病假，4.30 事假</li><li>附：张翔是陪护老人，缪总具事假</li></ol></blockquote>
+<hr>
+<p><em>文档生成时间：2026-05-29</em></p>
+</main>
+<footer>
+  <p>源:Obsidian Vault · 自动生成 · 仅供阅读 / 打印 / 分享</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  }
+</script>
+</body>
+</html>
