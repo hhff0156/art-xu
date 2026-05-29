@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780017056349-y4vu86vlf",
+  "providerId": "claude",
+  "title": "制作十万光年5分钟团队分享演示文稿",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780017056350,
+  "updatedAt": 1780017636404,
+  "lastResponseAt": 1780017636404,
+  "sessionId": "680da9aa-4418-4654-a142-51bb6495cbe2",
+  "providerState": {
+    "providerSessionId": "680da9aa-4418-4654-a142-51bb6495cbe2"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 126,
+    "cacheReadInputTokens": 113258,
+    "contextWindow": 1000000,
+    "contextTokens": 113386,
+    "percentage": 11,
+    "contextWindowIsAuthoritative": true
+  }
+}
