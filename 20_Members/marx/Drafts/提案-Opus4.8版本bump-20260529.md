@@ -1,7 +1,7 @@
 ---
 tags: [提案, 模型版本, gate2, 治理]
 created: 2026-05-29
-status: 待执行
+status: vault源已改 · 待部署+冒烟(Step3-5,marx 在服务器做)
 作者: claudian(起草) → marx(执行)
 ---
 
@@ -74,9 +74,9 @@ Claude Opus 升到 4.8。全局只读审计后,真正写死 `claude-opus-4-7` / 
 
 ## 5. 执行 checklist(marx)
 
-- [ ] **Step 0** 核 apiyi 的 Opus 4.8 确切 model ID(见 §4)
-- [ ] **Step 1** Edit `score_mcp.py` 4 处(§3.A)
-- [ ] **Step 2** Edit `CLAUDE.md` L78(§3.B,治理类,自己拍板)
+- [x] **Step 0** 核 apiyi 的 Opus 4.8 确切 model ID —— marx 已核实 = `claude-opus-4-8`(2026-05-29)
+- [x] **Step 1** Edit `score_mcp.py` 4 处(§3.A)—— claudian 已改,grep 验证零 4.7 残留
+- [x] **Step 2** Edit `CLAUDE.md` L78(§3.B)—— claudian 已改(marx 本会话授权)
 - [ ] **Step 3** 把改后的 `score_mcp.py` **部署到服务器 `mcp.swgn100k.com`**（改 vault 源不自动生效,见 SOP）
 - [ ] **Step 4** 验证:`health` 探活 + 跑一次 `score_draft` 冒烟,确认三份 scorecard 都回来、Opus 那份 `ok:true`
 - [ ] **Step 5** `git commit`(谁改谁 commit,记操作者)
