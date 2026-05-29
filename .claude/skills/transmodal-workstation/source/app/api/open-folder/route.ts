@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "missing path" }, { status: 400 });
   }
 
-  // Guard: path must be an absolute path inside skills root (or any absolute path when VAULT_PATH unset)
+  // Guard: path must be inside skills root (or unrestricted when VAULT_ROOT unset)
   if (SKILLS_ROOT && !path.startsWith(SKILLS_ROOT)) {
     return NextResponse.json({ error: "path not allowed" }, { status: 403 });
   }
