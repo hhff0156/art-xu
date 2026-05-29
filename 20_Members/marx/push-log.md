@@ -1942,3 +1942,61 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-29 15:38:45 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `d648e37` feat(transmodal-workstation): 本地附件图/视频在网页里可渲染(新增 /api/vault-file) — marx
+- `c68d167` vault backup: 2026-05-29 15:19:11 — marx
+- `a3966aa` vault backup: 2026-05-29 14:49:10 — marx
+- `6b8e3b3` vault backup: 2026-05-29 14:19:10 — marx
+- `19a12d6` vault backup: 2026-05-29 13:49:10 — marx
+- `0eaf049` vault backup: 2026-05-29 13:19:10 — marx
+- `4d5e0dd` vault backup: 2026-05-29 12:48:42 — marx
+- `7ab32c5` vault backup: 2026-05-29 12:18:41 — marx
+- `a3b53e6` vault backup: 2026-05-29 11:48:41 — marx
+- `af378e1` vault backup: 2026-05-29 11:18:41 — marx
+
+**Changes:**
+
+```
+ .claude/skills/transmodal-workstation/SKILL.md     |  23 +-
+ .../source/app/api/chat/route.ts                   |  52 ++-
+ .../source/app/api/vault-file/route.ts             | 163 +++++++++
+ .../source/app/components/ChatView.tsx             | 122 ++++++-
+ .../source/app/components/MessageBody.tsx          |  71 +++-
+ .../source/app/s/[skill]/page.tsx                  |  10 +
+ .../conv-1779972775187-1sdssaiwq.meta.json         |  20 +-
+ .../conv-1780016582248-7pyafoi5a.meta.json         |   2 +-
+ .../conv-1780017056349-y4vu86vlf.meta.json         |   2 +-
+ .../conv-1780020208261-m3p5b8c4e.meta.json         |  16 +-
+ .../conv-1780022710088-k0sl34igh.meta.json         |  23 ++
+ .../conv-1780027141830-el0bsd4mr.meta.json         |  23 ++
+ .../conv-1780029986297-gbv28he51.meta.json         |  23 ++
+ .../conv-1780033530000-au8p7o09s.meta.json         |  23 ++
+ .../conv-1780035525375-8k6wcrpin.meta.json         |  23 ++
+ .../conv-1780038204216-71f5vtqbr.meta.json         |  23 ++
+ .gitignore                                         |   3 +
+ 20_Members/marx/Drafts/IDB-16阶段流程图.mmd        |  53 +++
+ 20_Members/marx/Drafts/IDB-16阶段流程图.png        | Bin 0 -> 558674 bytes
+ ...kstation-本地图渲染-同步source-提案-20260529.md | 373 +++++++++++++++++++++
+ .../提案-vault-media-upload_image工具-20260529.md  |  78 +++++
+ .../民革提案-中美大模型差距建言-20260529.docx      | Bin 0 -> 48626 bytes
+ .../Drafts/民革提案-中美大模型差距建言-20260529.md | 234 +++++++++++++
+ 20_Members/marx/Drafts/诗文图创作-skill/SKILL.md   |  86 +++++
+ .../references/layout-conventions.md               | 106 ++++++
+ .../诗文图创作-skill/scripts/compose_text_image.py | 207 ++++++++++++
+ 20_Members/marx/attachments/_芒种_cfg.json         |  17 +
+ 20_Members/marx/attachments/_芒种_src.png          | Bin 0 -> 1242945 bytes
+ 20_Members/marx/attachments/图片URL.md             |  24 ++
+ 20_Members/marx/attachments/芒种题画诗-毛笔楷.png  | Bin 0 -> 1064986 bytes
+ 20_Members/marx/attachments/芒种题画诗.png         | Bin 0 -> 1058509 bytes
+ 20_Members/marx/push-log.md                        |  65 ++++
+ 32 files changed, 1814 insertions(+), 51 deletions(-)
+```
+
+---

@@ -1,0 +1,24 @@
+{
+  "id": "conv-1780039474223-z00tkaekp",
+  "providerId": "claude",
+  "title": "全色系交叉测试六大派系图标生成方案",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780039474224,
+  "updatedAt": 1780040485328,
+  "lastResponseAt": 1780040485328,
+  "sessionId": "073b3f0c-e0e1-4607-92f2-eec598e8e879",
+  "providerState": {
+    "providerSessionId": "073b3f0c-e0e1-4607-92f2-eec598e8e879"
+  },
+  "currentNote": "2-领域 Areas/Mnemosyne银河遗纪-IP/素材/银河遗纪-Logo-视觉资产库.md",
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 1103,
+    "cacheReadInputTokens": 139989,
+    "contextWindow": 1000000,
+    "contextTokens": 141094,
+    "percentage": 14,
+    "contextWindowIsAuthoritative": true
+  }
+}

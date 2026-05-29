@@ -27,15 +27,15 @@ created: 2026-05-27
 | 2026-05-29 | 团队徽「前1%」稿A · 字标徽 深金（居中 1% Trajan衬线 + 圆形章印 · 借银河遗纪风格） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/a95004aff9fc8c3a43e49e73.png |
 | 2026-05-29 | 团队徽「前1%」稿B · 巅峰之锋 暗红（上冲尖峰 + 顶端切口分离高亮 · 借断翼凤切口语言） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/22a359af6e4b9460fe91fe48.png |
 | 2026-05-29 | 团队徽「前1%」稿C · 百刻环独占其一 冷蓝（百刻度仅顶端一刻点亮 · 借偏刻环 G8） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/0df3cee0c017c6e6afbba529.png |
-| 2026-05-29 | 芒种题画诗 · 古风留白底图题《芒种》七绝（竖排 + 落款丙午芒种 + 朱文印「芒」，Songti 近瘦金体，精确合成·零乱码·原图零重画） | 本地 Pillow 合成（诗文图创作 skill，非 COS） | 本地成图 `![[20_Members/marx/attachments/芒种题画诗.png]]` ｜ 底图 COS：https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/271853e1c2e1bf1416415c75.png |
+| 2026-05-29 | 芒种题画诗 · 古风留白底图题《芒种》七绝（竖排 + 落款丙午芒种 + 朱文印「芒」，**真·瘦金体** ShouJinTi.ttf，精确合成·零乱码·原图零重画） | 本地 Pillow 合成（诗文图创作 skill，非 COS） | 本地成图 `![[20_Members/marx/attachments/芒种题画诗_瘦金.png]]`（早期 Songti 版 `![[20_Members/marx/attachments/芒种题画诗.png]]` 已被弃用） ｜ 底图 COS：https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/271853e1c2e1bf1416415c75.png |
 
 ## 预览区
 
 ### 2026-05-29 · 芒种题画诗（诗文图创作 · 本地 Pillow 精确合成 · 非 COS）
 
-**《芒种》七绝题于古风留白处**（Songti 近瘦金体 · 竖排右起：题「芒种」→ 正文四句 → 落款「丙午芒种」→ 朱文印「芒」 · 字 100% 准、原画零重画）
+**《芒种》七绝题于古风留白处**（**真·瘦金体** ShouJinTi · 竖排右起：题「芒种」→ 正文四句 → 落款「丙午芒种」→ 朱文印「芒」 · 字 100% 准、原画零重画）
 
-![[20_Members/marx/attachments/芒种题画诗.png]]
+![[20_Members/marx/attachments/芒种题画诗_瘦金.png]]
 
 ### 2026-05-29 · 团队号召徽「前 1%」（借银河遗纪章印风格 · 与 IP 无关）
 
