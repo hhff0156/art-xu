@@ -28,15 +28,34 @@ type Segment =
   | { kind: "text"; text: string }
   | { kind: "media"; item: MediaItem };
 
+// Local-attachment extensions we can render in the browser by streaming the
+// bytes through /api/vault-file. (obsidian:// URLs can't be loaded by <img>.)
+const IMG_EXT = /\.(png|jpe?g|gif|webp|svg|avif|bmp|ico)$/i;
+const VID_EXT = /\.(mp4|webm|mov|m4v)$/i;
+
 function preprocessWikilinks(md: string): string {
-  return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_full, target, label) => {
-    const file = String(target).trim();
-    const display = String(label ?? file.split("/").pop()).trim();
-    const url = `obsidian://open?vault=${encodeURIComponent(
-      VAULT_NAME,
-    )}&file=${encodeURIComponent(file.replace(/\.md$/, ""))}`;
-    return `[${display}](${url})`;
-  });
+  // The leading `!` (bang) distinguishes an embed `![[x]]` from a link `[[x]]`.
+  return md.replace(
+    /(!?)\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
+    (_full, bang, target, label) => {
+      const file = String(target).trim();
+      const display = String(label ?? file.split("/").pop()).trim();
+
+      // Embedded local media → serve through the app so the browser can fetch
+      // the actual bytes (these become an image/video card downstream).
+      if (bang === "!") {
+        const url = `/api/vault-file?path=${encodeURIComponent(file)}`;
+        if (IMG_EXT.test(file)) return `![${display}](${url})`;
+        if (VID_EXT.test(file)) return `<video controls src="${url}" width="640"></video>`;
+      }
+
+      // Everything else (note embeds, plain wikilinks) → open-in-Obsidian link.
+      const url = `obsidian://open?vault=${encodeURIComponent(
+        VAULT_NAME,
+      )}&file=${encodeURIComponent(file.replace(/\.md$/, ""))}`;
+      return `[${display}](${url})`;
+    },
+  );
 }
 
 const MEDIA_RE =
