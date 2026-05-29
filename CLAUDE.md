@@ -75,7 +75,8 @@ Canon 物理位置因 IP 而异（模式 A：`{IP}/canon/`；模式 B / Mnemosyn
 
 # 成稿打分工作流 · gate2 三模型评委会（Claudian 行为规则）
 
-小说**成稿**打分（gate2）走共享 MCP `score-mcp`（团队服务器 `mcp.swgn100k.com`，与 vault-media 同机、同一套 Bearer 鉴权）。三模型 **Opus 4.7 / GPT-5.5 / Gemini 3.1 Pro** 经 apiyi 各自独立按统一 rubric 打分、**互不通气、不聚合**，返回三份 scorecard。系统见 [[审稿系统-Hermes]]，流程见 [[打分loop-SOP]]，rubric 见 [[成稿打分-rubric-v1]]。
+小说**成稿**打分（gate2）走共享 MCP `score-mcp`（团队服务器 `mcp.swgn100k.com`，与 vault-media 同机、同一套 Bearer 鉴权）。三模型 **Opus 4.8 / GPT-5.5 / Gemini 3.1 Pro** 经 apiyi 各自独立按统一 rubric 打分、**互不通气、不聚合**，返回三份 scorecard。系统见 [[审稿系统-Hermes]]，流程见 [[打分loop-SOP]]，rubric 见 [[成稿打分-rubric-v1]]。
+
 
 ## 硬性规则
 

@@ -10,7 +10,7 @@ Bearer 白名单)。成员在 Claudian 里像调 vault-media 一样调它,不必
 - **无密钥内嵌**:APIYI key 从服务器本机 .env / 环境变量读(同 vault-media)。
 - **stateless**:只接收 draft/rubric/upstream/context/memory 文本,返回三份独立 scorecard。
   记忆/rubric/打分记录仍由客户端(Claudian + git 仓库)管理——服务器只当"打分引擎"。
-- 三模型(Opus 4.7 / GPT-5.5 / Gemini 3.1 Pro)经 apiyi 单 key 并行调用、各打各的、不聚合。
+- 三模型(Opus 4.8 / GPT-5.5 / Gemini 3.1 Pro)经 apiyi 单 key 并行调用、各打各的、不聚合。
 - 镜像 vault-media:fastmcp + transport="http" + 127.0.0.1:本机端口,pm2 管,nginx 600s 超时。
 
 本机依赖(venv):fastmcp、httpx 可选(这里只用 urllib)、python-dotenv、certifi。
@@ -33,7 +33,7 @@ from fastmcp import FastMCP
 
 # ── 三评委(apiyi 上各厂商当前最强推理档;勿用 Flash/mini 速度档)──
 PANEL = [
-    ("Opus",   "claude-opus-4-7"),       # 注:opus-4-7 经 Bedrock,不接受 temperature
+    ("Opus",   "claude-opus-4-8"),       # 注:opus-4-8 经 Bedrock,不接受 temperature
     ("GPT",    "gpt-5.5"),
     ("Gemini", "gemini-3.1-pro-preview"),
 ]
@@ -108,7 +108,7 @@ def build_prompt(rubric, draft, upstream, context, memory, story, version, ancho
 
 
 def call_model(model, prompt):
-    # 不传 temperature:opus-4-7 等经 Bedrock 的模型会因该参数 400
+    # 不传 temperature:opus-4-8 等经 Bedrock 的模型会因该参数 400
     # max_tokens 给足 8000:推理模型(Gemini/GPT)先烧 reasoning token,4000 会把 JSON 截断
     body = json.dumps({
         "model": model, "max_tokens": 8000,
@@ -153,7 +153,7 @@ mcp = FastMCP("score-mcp")
 def score_draft(draft: str, rubric: str, upstream: str = "", context: str = "",
                 memory: str = "", story: str = "story", version: str = "1",
                 anchors: str = "") -> dict:
-    """三模型(Opus 4.7 / GPT-5.5 / Gemini 3.1 Pro)各自独立按 rubric 给一篇小说成稿打分。
+    """三模型(Opus 4.8 / GPT-5.5 / Gemini 3.1 Pro)各自独立按 rubric 给一篇小说成稿打分。
     各打各的、不聚合,返回三份 scorecard(六维分 + Top3 改稿优先级 + 总评)。
     入参均为文本:draft=小说稿;rubric=成稿打分-rubric-v1 全文;upstream=鱼骨图/写执等;
     context=作者品味等;memory=历史记忆(MEMORY.md 内容);anchors=已锁校准锚样本(校准基准集,作打分刻度)。记忆/落盘由客户端管。"""
