@@ -95,6 +95,48 @@ body {
   border-radius: 0;
   font-size: 1em;
 }
+/* Code block + Claude-style copy button (pinned top-right, like Claude's). */
+.md-body .code-block {
+  position: relative;
+  margin: 0.5em 0;
+}
+.md-body .code-block > pre {
+  margin: 0;
+}
+.code-copy-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.md-body .code-block:hover .code-copy-btn {
+  opacity: 1;
+}
+.code-copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.code-copy-btn.is-copied {
+  color: var(--ok);
+  border-color: var(--ok);
+  opacity: 1;
+}
+.code-copy-btn svg {
+  display: block;
+}
 .md-body hr {
   border: none;
   border-top: 1px solid var(--border);

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { MediaLightbox, MediaThumb, type MediaItem } from "./MediaLightbox";
@@ -127,6 +127,93 @@ function parseSegments(raw: string): Segment[] {
   return out;
 }
 
+/**
+ * Fenced code block with a Claude-style one-click copy button pinned to the
+ * top-right corner. Inline `code` (no <pre> wrapper) is untouched.
+ *
+ * The button reads the rendered text via a ref on the inner <pre>, so it copies
+ * exactly what's shown (trailing newline trimmed). localhost is a secure context
+ * so the async Clipboard API works; a textarea+execCommand fallback covers the
+ * rest.
+ */
+function CodeBlock(props: React.ComponentPropsWithoutRef<"pre">) {
+  const preRef = useRef<HTMLPreElement>(null);
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    const text = (preRef.current?.textContent ?? "").replace(/\n$/, "");
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch {
+        /* clipboard unavailable — silently no-op */
+      }
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1500);
+  }
+
+  return (
+    <div className="code-block">
+      <button
+        type="button"
+        className={`code-copy-btn${copied ? " is-copied" : ""}`}
+        onClick={copy}
+        title={copied ? "已复制" : "复制代码"}
+        aria-label={copied ? "已复制" : "复制代码"}
+      >
+        {copied ? (
+          <>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            已复制
+          </>
+        ) : (
+          <>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            复制
+          </>
+        )}
+      </button>
+      <pre ref={preRef} {...props} />
+    </div>
+  );
+}
+
 export function MessageBody({ text }: { text: string }) {
   const [lightbox, setLightbox] = useState<MediaItem | null>(null);
   const processed = preprocessWikilinks(text);
@@ -204,6 +291,10 @@ export function MessageBody({ text }: { text: string }) {
                         </a>
                       );
                     },
+                    // Fenced code blocks get a top-right copy button.
+                    pre: ({ node: _node, ...preProps }) => (
+                      <CodeBlock {...preProps} />
+                    ),
                   }}
                 >
                   {seg.text}
