@@ -82,6 +82,9 @@ __pycache__/
 20_Members/marx/attachments/feishu-*.png
 20_Members/marx/attachments/feishu-*.gif
 
+# --- 个人账号密码本(明文私密,本机专属,不进 git) ---
+20_Members/marx/Drafts/私人账号本/
+
 # --- 凭据 / 密钥(2026-05-24 加强) ---
 # 详细治理见 [[平台-档-2026-SEC 敏感内容治理]]
 *.pem
