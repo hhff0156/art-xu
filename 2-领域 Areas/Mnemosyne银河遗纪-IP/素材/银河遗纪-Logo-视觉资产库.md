@@ -1,9 +1,9 @@
 ---
 tags: [银河遗纪, logo, 视觉资产, IP设计]
 created: 2026-05-27
-updated: 2026-05-29
+updated: 2026-05-30
 status: active
-version: v1.2
+version: v1.3
 ---
 
 # 银河遗纪 IP Logo 视觉资产库
@@ -187,7 +187,7 @@ version: v1.2
 
 > 银河遗纪六大派系的专属徽记。沿用 §1.1 设计哲学（1 形状 / 1 色 / 5 笔以内 / 5mm 可辨），每派一个主导剪影 + 一种专属色，构成区别于 IP 三色的**派系色谱**。
 >
-> 来源：第 ②批 探索生成（2026-05-27，GPT-image-2），本轮挑定版并归档。本节图标尚未做单色 / 徽章化处理。
+> 来源：第 ②批 探索生成（2026-05-27，GPT-image-2），本轮挑定版并归档。**2026-05-30 已补齐单色（黑 / 白）+ 徽章版**，达到与三大核心图标同级的定稿完成度，详见 §4.1 / §4.2。
 
 | 派系        |                              图标                               | 专属色  | 图形 / 语义             |
 | --------- | :-----------------------------------------------------------: | ---- | ------------------- |
@@ -205,7 +205,51 @@ version: v1.2
 - ⚠️ `mnm-faction-void-badge-darkpurple` 与 `void-walker` 经校验为**同一文件**（MD5 一致），建议后续清理其一（删除需确认）。
 - **派系色谱**（钢灰 / 灵能紫 / 赭金 / 虚空暗紫 / 共生青 / 铂白）与 IP 三色（暗红 / 深金 / 冷蓝）相互独立，分别承载「阵营识别」与「IP 主视觉」两套语言。
 
-**待办**：六派系单色（黑 / 白）版与统一徽章化，可比照 §三 字标流程后续补齐。
+---
+
+### 4.1 单色版（黑底 / 白底）
+
+> 沿用 §三 字标的单色逻辑：黑底 = 白图标（屏显 / 正式），白底 = 黑图标（印刷 / 压印）。单色独立成立、不依赖颜色（§1.1）。
+
+| 派系 | 黑底（白图标） | 白底（黑图标） |
+|---|:---:|:---:|
+| **铁躯神教** | ![[素材/logo-assets/mnm-faction-iron-steel-mono-dark-20260530.png]] | ![[素材/logo-assets/mnm-faction-iron-steel-mono-light-20260530.png]] |
+| **灵能圣殿** | ![[素材/logo-assets/mnm-faction-psyker-purple-mono-dark-20260530.png]] | ![[素材/logo-assets/mnm-faction-psyker-purple-mono-light-20260530.png]] |
+| **源初氏族** | ![[素材/logo-assets/mnm-faction-primal-ochre-mono-dark-20260530.png]] | ![[素材/logo-assets/mnm-faction-primal-ochre-mono-light-20260530.png]] |
+| **虚空行者** | ![[素材/logo-assets/mnm-faction-void-darkpurple-mono-dark-20260530.png]] | ![[素材/logo-assets/mnm-faction-void-darkpurple-mono-light-20260530.png]] |
+| **共生联合体** | ![[素材/logo-assets/mnm-faction-symbiotic-teal-mono-dark-20260530.png]] | ![[素材/logo-assets/mnm-faction-symbiotic-teal-mono-light-20260530.png]] |
+| **纯能神使** | ![[素材/logo-assets/mnm-faction-pure-platinum-mono-dark-20260530.png]] | ![[素材/logo-assets/mnm-faction-pure-platinum-mono-light-20260530.png]] |
+
+---
+
+### 4.2 彩色徽章版（专属色圆章 + 刻度环）
+
+> Heraldic 圆形章印：同色系三明度（暗盘 / 专属色双环 + 24 刻度点 / 亮图标）。**刻度环**呼应 IP「刻度」母题（G8 偏刻环 · 拉普拉斯刻度蛇），把六派系收进 IP 视觉 DNA。透明背景 PNG，深 / 浅主题通用。
+> **不加自创英文名** —— 派系命名须 IP lead 批准（超世界观 §6.6），且与「六派系裸图标成套」惯例一致（见上「定版备注」虚空行者条）。
+
+| 派系 | 徽章 | 专属色 HEX |
+|---|:---:|---|
+| **铁躯神教** | ![[素材/logo-assets/mnm-faction-iron-steel-badge-20260530.png]] | 钢灰 `#8B919C` |
+| **灵能圣殿** | ![[素材/logo-assets/mnm-faction-psyker-purple-badge-20260530.png]] | 灵能紫 `#8545B6` |
+| **源初氏族** | ![[素材/logo-assets/mnm-faction-primal-ochre-badge-20260530.png]] | 赭金 `#C38A1F` |
+| **虚空行者** | ![[素材/logo-assets/mnm-faction-void-darkpurple-badge-20260530.png]] | 虚空暗紫 `#5B3395` |
+| **共生联合体** | ![[素材/logo-assets/mnm-faction-symbiotic-teal-badge-20260530.png]] | 共生青 `#219983` |
+| **纯能神使** | ![[素材/logo-assets/mnm-faction-pure-platinum-badge-20260530.png]] | 铂白 `#DCD9C9` |
+
+> **派系色谱 HEX（定值）**：钢灰 `#8B919C` · 灵能紫 `#8545B6` · 赭金 `#C38A1F` · 虚空暗紫 `#5B3395` · 共生青 `#219983` · 铂白 `#DCD9C9`。取自各派系裸图标非黑像素中位色，与 IP 三色（暗红 / 深金 / 冷蓝）相互独立，分别承载「阵营识别」与「IP 主视觉」两套语言。
+
+---
+
+### 4.3 制作工艺备忘
+
+- **源**：§四 六派系彩色裸图标（2026-05-27 定版）。
+- **提剪影**：纯黑底 → 每像素 `max(R,G,B)` 作 alpha（暗紫等低明度图标也完整保留），去噪 + 轻拉伸。
+- **单色**：alpha 平涂 白(245) / 黑(20)，over 黑底 / 白底。
+- **徽章**：专属色 = 非黑像素中位色；暗盘 ×0.16 / 环 + 刻点 ×1.08 / 图标 ×1.28；外环 w20 + 24 刻度点 + 内细环 w6；图标 tight-crop → LANCZOS 缩放居中（透明底）。
+- **零 MCP**：全程本地 PIL，pixel 级保留原形，**不** `generate_image` 重画（避免漂移），与 §2.4 / §三 工艺一致。
+- **5mm 校验**：六派系单色版缩 110 / 64 / 34px 均守住剪影（细节优雅退化为边缘）。
+
+**待办**：派系徽章如需「字标锁定版」（圆章 + 拉丁 / 中文名），须先经 IP lead 核定各派系对外名，再比照 §3.2 流程合成。
 
 ---
 
@@ -269,7 +313,7 @@ version: v1.2
 
 - [x] **字标版**：将三大核心图标与 `MNEMOSYNE` 字标组合为横版 / 竖版锁定版 *(已完成，见 §3)*
 - [x] **全色系交叉测试**：每个图标测试全部三种颜色（暗红 / 深金 / 冷蓝）*(已完成，见 §2.4)*
-- [x] **六大派系图标**：铁躯神教 / 灵能圣殿 / 源初氏族 / 虚空行者 / 共生联合体 / 纯能神使各自的专属图标 *(批次② 已挑定版并归档，见 §四)*
+- [x] **六大派系图标**：铁躯神教 / 灵能圣殿 / 源初氏族 / 虚空行者 / 共生联合体 / 纯能神使各自的专属图标 *(批次② 已挑定版并归档，见 §四；单色 + 徽章 2026-05-30 定稿，见 §4.1 / §4.2)*
 - [ ] **纪元专属图标**：五个纪元各自的章印（目前 G8 偏刻环偏向全 IP 层） *(批次③待开)*
 - [ ] **动态版本**：适用于视频片头 / 游戏加载画面的简单动效方案 *(建议单独立项：CSS/SVG 动效 或 Seedance 视频片头)*
 
@@ -361,3 +405,21 @@ version: v1.2
 | `mnm-faction-symbiotic-teal-20260527.png` | 派系图标 | 共生联合体 共生青（定版） |
 | `mnm-faction-pure-platinum-v2-20260527.png` | 派系图标 | 纯能神使 铂白（定版 v2） |
 | `mnm-faction-pure-platinum-20260527.png` | 派系图标 | 纯能神使 v1（留存） |
+| `mnm-faction-iron-steel-mono-dark-20260530.png` | 派系单色 | 铁躯神教 黑底白图标 |
+| `mnm-faction-iron-steel-mono-light-20260530.png` | 派系单色 | 铁躯神教 白底黑图标 |
+| `mnm-faction-iron-steel-badge-20260530.png` | 派系徽章 | 铁躯神教 钢灰圆章（刻度环） |
+| `mnm-faction-psyker-purple-mono-dark-20260530.png` | 派系单色 | 灵能圣殿 黑底白图标 |
+| `mnm-faction-psyker-purple-mono-light-20260530.png` | 派系单色 | 灵能圣殿 白底黑图标 |
+| `mnm-faction-psyker-purple-badge-20260530.png` | 派系徽章 | 灵能圣殿 灵能紫圆章（刻度环） |
+| `mnm-faction-primal-ochre-mono-dark-20260530.png` | 派系单色 | 源初氏族 黑底白图标 |
+| `mnm-faction-primal-ochre-mono-light-20260530.png` | 派系单色 | 源初氏族 白底黑图标 |
+| `mnm-faction-primal-ochre-badge-20260530.png` | 派系徽章 | 源初氏族 赭金圆章（刻度环） |
+| `mnm-faction-void-darkpurple-mono-dark-20260530.png` | 派系单色 | 虚空行者 黑底白图标 |
+| `mnm-faction-void-darkpurple-mono-light-20260530.png` | 派系单色 | 虚空行者 白底黑图标 |
+| `mnm-faction-void-darkpurple-badge-20260530.png` | 派系徽章 | 虚空行者 虚空暗紫圆章（刻度环） |
+| `mnm-faction-symbiotic-teal-mono-dark-20260530.png` | 派系单色 | 共生联合体 黑底白图标 |
+| `mnm-faction-symbiotic-teal-mono-light-20260530.png` | 派系单色 | 共生联合体 白底黑图标 |
+| `mnm-faction-symbiotic-teal-badge-20260530.png` | 派系徽章 | 共生联合体 共生青圆章（刻度环） |
+| `mnm-faction-pure-platinum-mono-dark-20260530.png` | 派系单色 | 纯能神使 黑底白图标 |
+| `mnm-faction-pure-platinum-mono-light-20260530.png` | 派系单色 | 纯能神使 白底黑图标 |
+| `mnm-faction-pure-platinum-badge-20260530.png` | 派系徽章 | 纯能神使 铂白圆章（刻度环） |
