@@ -226,8 +226,27 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
+      // Once the HTTP response stream is torn down (client disconnected / tab
+      // closed), enqueueing throws "Invalid state: Controller is already
+      // closed" as an uncaughtException. Guard every emit so a late event
+      // (e.g. proc.on("close") firing after an abort) can't crash the worker.
+      let streamClosed = false;
       const emit = (ev: object) => {
-        controller.enqueue(encoder.encode(JSON.stringify(ev) + "\n"));
+        if (streamClosed) return;
+        try {
+          controller.enqueue(encoder.encode(JSON.stringify(ev) + "\n"));
+        } catch {
+          streamClosed = true;
+        }
+      };
+      const closeStream = () => {
+        if (streamClosed) return;
+        streamClosed = true;
+        try {
+          controller.close();
+        } catch {
+          /* already closed */
+        }
       };
 
       let proc;
@@ -239,7 +258,7 @@ export async function POST(req: Request) {
         });
       } catch (e) {
         emit({ error: `failed to spawn claude: ${(e as Error).message}` });
-        controller.close();
+        closeStream();
         return;
       }
 
@@ -265,14 +284,20 @@ export async function POST(req: Request) {
       const onAbort = () => killChild("client disconnected");
       req.signal.addEventListener("abort", onAbort);
 
-      const IDLE_MS = 180_000;
+      // Idle watchdog. Normally 180s of total silence means claude wedged.
+      // BUT a vault-media tool call (generate_image / *_to_video) legitimately
+      // produces NO stdout for the whole upstream generation window, so while
+      // one is in flight we widen the tolerance to MEDIA_IDLE_MS and restore
+      // the normal window once its tool_result arrives. Both are env-tunable.
+      const IDLE_MS = Number(process.env.WORKSTATION_IDLE_MS) || 180_000;
+      const MEDIA_IDLE_MS =
+        Number(process.env.WORKSTATION_MEDIA_IDLE_MS) || 480_000;
+      const mediaToolIds = new Set<string>();
       let idleTimer: NodeJS.Timeout | null = null;
       const resetIdle = () => {
         if (idleTimer) clearTimeout(idleTimer);
-        idleTimer = setTimeout(
-          () => killChild(`no output for ${IDLE_MS / 1000}s`),
-          IDLE_MS,
-        );
+        const ms = mediaToolIds.size > 0 ? MEDIA_IDLE_MS : IDLE_MS;
+        idleTimer = setTimeout(() => killChild(`no output for ${ms / 1000}s`), ms);
       };
       resetIdle();
 
@@ -332,7 +357,7 @@ export async function POST(req: Request) {
           emit({ error: `claude exited (${code}): ${detail}` });
         }
         emit({ done: true });
-        controller.close();
+        closeStream();
       });
 
       function handleEvent(ev: Record<string, unknown>) {
@@ -374,6 +399,13 @@ export async function POST(req: Request) {
             if (!msg?.content) return;
             for (const block of msg.content) {
               if (block.type === "tool_use" && block.id && block.name) {
+                // A vault-media generation is about to block claude's stdout
+                // for the whole upstream window — widen the idle watchdog
+                // until this tool_use's result comes back.
+                if (block.name.startsWith("mcp__vault-media__")) {
+                  mediaToolIds.add(block.id);
+                  resetIdle();
+                }
                 emit({
                   tool_use: {
                     id: block.id,
@@ -400,6 +432,10 @@ export async function POST(req: Request) {
             if (!msg?.content) return;
             for (const block of msg.content) {
               if (block.type === "tool_result" && block.tool_use_id) {
+                // Media call returned → drop back to the normal idle window.
+                if (mediaToolIds.delete(block.tool_use_id)) {
+                  resetIdle();
+                }
                 const raw =
                   typeof block.content === "string"
                     ? block.content
