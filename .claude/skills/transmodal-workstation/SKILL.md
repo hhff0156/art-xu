@@ -2,7 +2,7 @@
 name: transmodal-workstation
 description: 给团队成员搭一个本机网页版工作台,在浏览器里跟 Claudian 一样跟 Claude 聊,自动用本人 Claude Code 凭据,自动接 vault tools + vault-media MCP(出图/出视频)。触发关键词:"搭一个我自己的工作台 / 装个本机 dashboard / transmodal workstation / 网页版 claudian / 浏览器里跑 claude code". 不适用:服务器/远程部署(本 skill 只为单机 localhost)。
 owner: marx
-version: 0.2.1
+version: 0.2.2
 cross-tool: false
 ---
 
@@ -186,6 +186,11 @@ bash .claude/skills/transmodal-workstation/setup.sh
 
 ## 更新日志
 
+- **v0.2.2（2026-05-29）** —— 前端 watchdog 媒体感知 + 重复图修复 + 本机改动回灌源
+  - **前端 idle watchdog 也媒体感知**（`source/app/components/ChatView.tsx`）：前端静默 watchdog 旧版固定 240s（= 后端 180s + 60s 缓冲）。后端媒体窗口抬到 480s 后，240s 的前端反而先 abort、把还在出图/题诗（`edit_image`）的后端一起 SIGTERM 掉（症状：`⚠️ 连接静默超过 240s 无数据`）。现前端也按 `mcp__vault-media__*` 在途放宽到 540s（= 后端 480s + 60s），保住"健康连接下后端先报、前端只兜底"的不变量。中断提示同步改为显示实际生效窗口（240/540）。
+  - **同一张图重复渲染两次修复**（`source/app/components/MessageBody.tsx`）：`parseSegments` 旧版在原始文本上抓 `![](url)`，连代码块里的也抓 —— 模型给的"可粘贴保存"代码片段被渲成第二张缩略图，还残留一个空代码块。现 `parseSegments` 代码块 / 行内代码感知，里面的媒体语法保持字面量、只渲染真正的内联图。
+  - **本机领先改动回灌源**：把本机实例领先于源的 `ChatView.tsx`（前端 watchdog、`skill` prop、重置会话等 5/28 功能）、`MessageBody.tsx`（obsidian:// 链接处理）、`app/s/[skill]/page.tsx`（skill 专属页路由）一并回灌进 `source/`，消除"重跑 `setup.sh` 会丢本机修复"的漂移。现 `source/` 与本机实例逐字节一致。
+  - **老用户升级**：重跑 `setup.sh`，或单文件 cp `ChatView.tsx` + `MessageBody.tsx`；客户端组件改动需浏览器 `Cmd+Shift+R` 硬刷才生效（Next dev HMR 不一定热替换 module 级常量）。
 - **v0.2.1（2026-05-29）** —— watchdog 修两个 bug（`source/app/api/chat/route.ts`）
   - **出图/出视频不再被误杀**:idle watchdog 旧版 180s 一刀切,出图(GPT-image-2)/出视频(Seedance)生成期间 claude 无 stdout,>180s 就被当"卡死"杀掉(症状:`aborted: no output for 180s`)。现改为**媒体感知**:检测到 `mcp__vault-media__*` 工具在途时静默窗口放宽到 480s(8min),`tool_result` 回来即恢复 180s;普通回合的卡死检测不变。两窗口可用 `WORKSTATION_IDLE_MS` / `WORKSTATION_MEDIA_IDLE_MS` 调。
   - **修 `Controller is already closed` 未捕获异常**:客户端断开后 `proc.on("close")` 仍 `emit` → `controller.enqueue` 抛 `ERR_INVALID_STATE` uncaughtException。现 `emit()` 加 `streamClosed` 标志 + `try/catch`,`controller.close()` 收进 `closeStream()` 守护,彻底消除。
