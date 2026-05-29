@@ -224,6 +224,10 @@ export async function POST(req: Request) {
   if (effort) args.push("--effort", effort);
 
   const encoder = new TextEncoder();
+  // Hoisted so the stream's cancel() (client disconnect / downstream pipe error)
+  // can reach into start()'s closure to kill the child + clear timers, instead
+  // of relying solely on req.signal aborting.
+  let onCancel: (() => void) | null = null;
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
       // Once the HTTP response stream is torn down (client disconnected / tab
@@ -300,6 +304,15 @@ export async function POST(req: Request) {
         idleTimer = setTimeout(() => killChild(`no output for ${ms / 1000}s`), ms);
       };
       resetIdle();
+
+      // Second teardown path besides req.signal abort: if the response stream
+      // is canceled by the platform, kill the child and stop the timer.
+      // streamClosed=true first so killChild's error emit is a silent no-op.
+      onCancel = () => {
+        streamClosed = true;
+        if (idleTimer) clearTimeout(idleTimer);
+        killChild("response stream canceled");
+      };
 
       // Build user message content as a stream-json input event.
       // If images attached, content is an array; otherwise a plain string.
@@ -502,6 +515,11 @@ export async function POST(req: Request) {
             return;
         }
       }
+    },
+    // Called when the consumer cancels (client disconnected, or downstream pipe
+    // errored). start() has already assigned onCancel by the time this fires.
+    cancel() {
+      onCancel?.();
     },
   });
 

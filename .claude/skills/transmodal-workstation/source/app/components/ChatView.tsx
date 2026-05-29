@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CONV_EVENT } from "@/lib/convNav";
 import { SettingsBar, DEFAULT_SETTINGS, type ChatSettings } from "./SettingsBar";
 import { ToolCallCard, type ToolBlock } from "./ToolCallCard";
 import { MessageBody } from "./MessageBody";
@@ -84,6 +85,57 @@ export function ChatView({ skill }: { skill?: string } = {}) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // Mirror of convId for use inside window-event listeners (avoids stale
+  // closures). Kept in sync both here and synchronously inside loadConvState.
+  const convIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    convIdRef.current = convId;
+  }, [convId]);
+
+  // In-place conversation switch (no full page reload). Reads the target conv's
+  // persisted messages / session from localStorage and swaps them in. setState
+  // calls batch (React 19), so the persistence effect writes the TARGET conv —
+  // never the previous conv's messages under the new id.
+  const loadConvState = useCallback((id: string) => {
+    if (convIdRef.current === id) return; // already here; ignore duplicate events
+    convIdRef.current = id; // sync immediately to dedupe popstate+hashchange double-fire
+    abortRef.current?.abort(); // a turn streaming in the old conv is abandoned
+    let msgs: Message[] = [];
+    try {
+      const raw = localStorage.getItem(`${STORAGE_PREFIX}:${id}`);
+      if (raw) msgs = JSON.parse(raw);
+    } catch {}
+    try {
+      sessionIdRef.current = localStorage.getItem(`${SESSION_PREFIX}:${id}`);
+    } catch {
+      sessionIdRef.current = null;
+    }
+    autoInvokeFiredRef.current = true; // manual switch must not trigger ?invoke= auto-send
+    setMessages(msgs);
+    setContextPercent(null);
+    setConvId(id);
+  }, []);
+
+  // Conversation navigation: smooth switches (pushState + CONV_EVENT from the
+  // sidebar), plus browser back/forward (popstate) and manual hash edits.
+  useEffect(() => {
+    const onNav = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (id) loadConvState(id);
+    };
+    const onPopOrHash = () => {
+      const id = readConvIdFromHash();
+      if (id) loadConvState(id);
+    };
+    window.addEventListener(CONV_EVENT, onNav);
+    window.addEventListener("popstate", onPopOrHash);
+    window.addEventListener("hashchange", onPopOrHash);
+    return () => {
+      window.removeEventListener(CONV_EVENT, onNav);
+      window.removeEventListener("popstate", onPopOrHash);
+      window.removeEventListener("hashchange", onPopOrHash);
+    };
+  }, [loadConvState]);
 
   useEffect(() => {
     // Resolve conversation id from URL hash. If absent, fall back to "default"
@@ -159,13 +211,8 @@ export function ChatView({ skill }: { skill?: string } = {}) {
       .then((d) => setBackend(d.backend ?? "unknown"))
       .catch(() => {});
 
-    // If user manually rewrites the hash to a different conv, reload so
-    // every piece of state (messages / sessionId / scroll) resets cleanly.
-    const onHashChange = () => {
-      if (readConvIdFromHash() !== id) window.location.reload();
-    };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    // Hash-driven conv switching is handled by the dedicated listener effect
+    // above (loadConvState) — no full reload here anymore.
   }, []);
 
   useEffect(() => {

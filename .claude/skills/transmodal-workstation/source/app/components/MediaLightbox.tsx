@@ -145,7 +145,8 @@ export function MediaThumb({
   onToggleStar?: () => void;
 }) {
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
       className="group relative block rounded-lg overflow-hidden cursor-zoom-in shrink-0"
       style={{
@@ -221,6 +222,6 @@ export function MediaThumb({
           草稿
         </span>
       )}
-    </div>
+    </button>
   );
 }

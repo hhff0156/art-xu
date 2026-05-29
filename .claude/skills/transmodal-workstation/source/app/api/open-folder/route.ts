@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 const sh = promisify(exec);
 
 // Only allow paths inside the vault's .claude/skills/ to prevent arbitrary open
-const SKILLS_ROOT = process.env.VAULT_PATH
-  ? `${process.env.VAULT_PATH}/.claude/skills`
+const SKILLS_ROOT = process.env.VAULT_ROOT
+  ? `${process.env.VAULT_ROOT}/.claude/skills`
   : null;
 
 export async function GET(req: NextRequest) {
