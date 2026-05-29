@@ -1877,3 +1877,68 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-29 10:35:52 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `aa914d7` vault backup: 2026-05-29 10:29:40 — marx
+
+**Changes:**
+
+```
+ .../conv-1779972775187-1sdssaiwq.meta.json         |  12 +--
+ .../conv-1780016582248-7pyafoi5a.meta.json         |  12 +--
+ .../conv-1780017056349-y4vu86vlf.meta.json         |  12 +--
+ .../conv-1780020208261-m3p5b8c4e.meta.json         |  24 +++++
+ .../十万光年-秀水街五四青年发言稿-20260605.docx    | Bin 40029 -> 40676 bytes
+ .../十万光年-秀水街五四青年发言稿-20260605.md      |  66 ++++++------
+ 20_Members/marx/push-log.md                        | 118 +++++++++++++++++++++
+ .../AI Digest/2026-05-29 AI Builders Digest.md     |  75 +++++++------
+ 8 files changed, 238 insertions(+), 81 deletions(-)
+```
+
+---
+
+## 2026-05-29 10:38:49 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `9e20e08` feat(follow-builders): 备份 digest 自检系统脚本到 vault — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/follow-builders 自检系统/README.md |  62 +++
+ .../marx/follow-builders 自检系统/run-digest.sh    | 510 +++++++++++++++++++++
+ .../marx/follow-builders 自检系统/verify-digest.py | 307 +++++++++++++
+ 3 files changed, 879 insertions(+)
+```
+
+---
+
+## 2026-05-29 10:48:12 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `ae321fc` feat(follow-builders): digest 自检 PASS 后自动推送飞书 — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/follow-builders 自检系统/README.md |  15 +-
+ .../marx/follow-builders 自检系统/push-feishu.py   | 174 +++++++++++++++++++++
+ .../marx/follow-builders 自检系统/run-digest.sh    |  14 +-
+ 3 files changed, 201 insertions(+), 2 deletions(-)
+```
+
+---

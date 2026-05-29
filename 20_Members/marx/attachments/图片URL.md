@@ -24,8 +24,25 @@ created: 2026-05-27
 | 2026-05-27 18:00 | 筹码 · 现代心理-赌徒 · 毕赣+PTA · 2:3-one-sheet · poster-studio e2e 测试 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5886caa09fe5598bc9f50c52.png |
 | 2026-05-28 | 银河遗纪 中式概念 · 楚式凤鸟甲守卫 跪姿（鱼鳞甲/山文甲 + 断翼凤盔冠 + 汉篆军旗 + 飞檐宫殿废墟）2:3 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/e4e963834587b0e5220cc86a.png |
 | 2026-05-28 | 银河遗纪 中式概念 · 大繁荣纪要塞城（重檐殿宇 + 螭吻龙脊 + 青铜鼎阵 + 龍字旗 + 长城）3:2 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/f28d2f139e4247c5c182933f.png |
+| 2026-05-29 | 团队徽「前1%」稿A · 字标徽 深金（居中 1% Trajan衬线 + 圆形章印 · 借银河遗纪风格） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/a95004aff9fc8c3a43e49e73.png |
+| 2026-05-29 | 团队徽「前1%」稿B · 巅峰之锋 暗红（上冲尖峰 + 顶端切口分离高亮 · 借断翼凤切口语言） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/22a359af6e4b9460fe91fe48.png |
+| 2026-05-29 | 团队徽「前1%」稿C · 百刻环独占其一 冷蓝（百刻度仅顶端一刻点亮 · 借偏刻环 G8） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/0df3cee0c017c6e6afbba529.png |
 
 ## 预览区
+
+### 2026-05-29 · 团队号召徽「前 1%」（借银河遗纪章印风格 · 与 IP 无关）
+
+**稿 A · 字标徽 × 深金**（居中纪念碑式 `1%`）
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/a95004aff9fc8c3a43e49e73.png)
+
+**稿 B · 巅峰之锋 × 暗红**（顶端 1% 切口分离、悬浮高亮）
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/22a359af6e4b9460fe91fe48.png)
+
+**稿 C · 百刻环独占其一 × 冷蓝**（百刻度仅顶端一刻点亮）
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/0df3cee0c017c6e6afbba529.png)
 
 ### 2026-05-28 · 银河遗纪 中式概念（楚汉 × 哥特）
 
