@@ -1,0 +1,53 @@
+flowchart TD
+    START(["新开故事"]) --> S1
+
+    subgraph TRACK1["① 结构轨  阶段 1-5"]
+        S1["阶段 1  新开故事<br/>五锚点：Logline / Theme<br/>Tone / Target / Want vs Need"]
+        S2["阶段 2  树状图<br/>故事核心树状图，继承 canon 母模板"]
+        S3["阶段 3  方法论选定<br/>推荐 7 大作家库<br/>需用户「采用 X」才启动"]
+        S4["阶段 4  鱼骨图<br/>结构展开，继承树状图 + 方法论"]
+        S5{{"阶段 5  结构稿审稿<br/>GATE 1 · PROJECT LAW<br/>满分门槛 4 层 + 选择性 6 层"}}
+        S1 --> S2 --> S3 --> S4 --> S5
+    end
+
+    subgraph TRACK2["② 写作 prose 轨  阶段 6-9"]
+        S6["阶段 6  写作执行文档<br/>鱼骨审稿通过后才开"]
+        S7["阶段 7  小说<br/>继承写执 + 上游全部已锁文档"]
+        S8{{"阶段 8  评论审稿<br/>软 gate · 严厉诊断<br/>可触发阶段 7 重写循环，最多 3 次"}}
+        S9{{"阶段 9  小说定稿评分<br/>GATE 2 · Hermes 6 维<br/>综合 ≥48/60 且无维 ≤4"}}
+        S6 --> S7 --> S8 --> S9
+    end
+
+    subgraph TRACK3["③ 影视准备轨  阶段 10-14"]
+        S10["阶段 10  视觉风格"]
+        S11["阶段 11  角色关系图"]
+        S12["阶段 12  故事线（时间线）"]
+        S13["阶段 13  剧本<br/>十五文件预读 + 对齐后才下笔"]
+        S14{{"阶段 14  剧本定稿评分<br/>GATE 3 · 5DIM 剧本版<br/>综合 ≥8 且任一维 ≥7"}}
+        S10 --> S11 --> S12 --> S13 --> S14
+    end
+
+    subgraph TRACK4["④ 制片落地轨  阶段 15-16"]
+        S15["阶段 15  分集分场"]
+        S16["阶段 16  分镜表"]
+        S15 --> S16
+    end
+
+    S5 -->|"通过"| S6
+    S5 -->|"退回"| S4
+    S8 -->|"退回"| S7
+    S9 -->|"通过"| S10
+    S9 -->|"退回"| S7
+    S14 -->|"通过"| S15
+    S14 -->|"退回"| S13
+    S16 --> END(["故事完成"])
+
+    RULE["铁律<br/>触发语驱动：无「确定/通过/采用」不跳阶<br/>动笔前读所有上游已锁文档<br/>gate 签字仅 marx 人工执行"]
+
+    style S5 fill:#FF6B35,color:#fff,stroke:#cc4400
+    style S8 fill:#FFB347,color:#333,stroke:#e09020
+    style S9 fill:#FF6B35,color:#fff,stroke:#cc4400
+    style S14 fill:#FF6B35,color:#fff,stroke:#cc4400
+    style START fill:#4CAF50,color:#fff,stroke:#388E3C
+    style END fill:#4CAF50,color:#fff,stroke:#388E3C
+    style RULE fill:#F5F5F5,stroke:#bbb,color:#555
