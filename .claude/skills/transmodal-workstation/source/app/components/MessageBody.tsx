@@ -47,11 +47,30 @@ function attr(tag: string, name: string): string | undefined {
   return m?.[1];
 }
 
+// Spans covered by fenced code blocks (``` fences) or inline code (single
+// backticks). Media syntax inside these must stay LITERAL — a snippet like
+// "paste ![](url) to save" is documentation, not a second image to render.
+function codeRegions(raw: string): Array<[number, number]> {
+  const regions: Array<[number, number]> = [];
+  const CODE_RE = /```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]+`/g;
+  let c: RegExpExecArray | null;
+  while ((c = CODE_RE.exec(raw)) !== null) {
+    regions.push([c.index, c.index + c[0].length]);
+  }
+  return regions;
+}
+
 function parseSegments(raw: string): Segment[] {
+  const regions = codeRegions(raw);
+  const inCode = (i: number) => regions.some(([s, e]) => i >= s && i < e);
   const out: Segment[] = [];
   let lastIdx = 0;
   let m: RegExpExecArray | null;
+  MEDIA_RE.lastIndex = 0;
   while ((m = MEDIA_RE.exec(raw)) !== null) {
+    // Media inside a code span/fence is a literal snippet — skip it so it
+    // renders as copyable text, not a duplicate thumbnail.
+    if (inCode(m.index)) continue;
     if (m.index > lastIdx) {
       out.push({ kind: "text", text: raw.slice(lastIdx, m.index) });
     }
@@ -112,11 +131,26 @@ export function MessageBody({ text }: { text: string }) {
                           </a>
                         );
                       }
+                      if (href?.startsWith("obsidian://")) {
+                        return (
+                          <a
+                            {...rest}
+                            href={href}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              window.location.href = href;
+                            }}
+                            style={{ cursor: "pointer" }}
+                          >
+                            {children}
+                          </a>
+                        );
+                      }
                       return (
                         <a
                           {...rest}
                           href={href}
-                          target={href?.startsWith("obsidian://") ? "_self" : "_blank"}
+                          target="_blank"
                           rel="noopener noreferrer"
                         >
                           {children}

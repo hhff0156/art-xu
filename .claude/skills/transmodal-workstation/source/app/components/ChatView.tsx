@@ -40,6 +40,17 @@ const SETTINGS_KEY = "transmodal.chat.settings.v1";
 const LEGACY_STORAGE_KEY = "transmodal.chat.v1";
 const LEGACY_SESSION_KEY = "transmodal.chat.session.v1";
 
+// 前端 idle watchdog 上限。后端 idle watchdog(见 app/api/chat/route.ts):普通
+// 回合 180s,vault-media 出图/出视频在途时放宽到 480s。正常情况下后端先 kill
+// claude 并经 SSE emit done/error;本前端 watchdog 是「SSE 本身静默断裂」的安全网
+// —— 当 TCP 半开 / 浏览器被冻结 / 网络切换导致 reader.read() 永久 hang 时,N 秒无
+// 数据就主动 abort,避免 UI 永远卡在 pending。
+// 不变量:前端窗口必须 > 对应的后端窗口(留 60s 缓冲),确保健康连接下后端的
+// done/error 先到、不误杀慢 turn。所以前端也「媒体感知」,与后端两档对齐:
+//   普通 240s = 后端 180s + 60s;媒体 540s = 后端 480s + 60s。
+const FRONTEND_IDLE_MS = 240_000;
+const FRONTEND_MEDIA_IDLE_MS = 540_000;
+
 function readConvIdFromHash(): string | null {
   if (typeof window === "undefined") return null;
   const m = window.location.hash.match(/conv=([\w-]+)/);
@@ -52,7 +63,7 @@ function newConvId(): string {
   return crypto.randomUUID();
 }
 
-export function ChatView() {
+export function ChatView({ skill }: { skill?: string } = {}) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
@@ -65,6 +76,11 @@ export function ChatView() {
 
   const sessionIdRef = useRef<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const autoInvokeRef = useRef<string | null>(null);
+  const autoInvokeFiredRef = useRef(false);
+  // 见 FRONTEND_IDLE_MS:静默超时自动 abort 的计时器 + 标记本次 abort 是否由它触发
+  const watchdogRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const watchdogTrippedRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -73,6 +89,41 @@ export function ChatView() {
     // Resolve conversation id from URL hash. If absent, fall back to "default"
     // (matches legacy single-conv behavior) and pin it in the URL so the user
     // can see / share / bookmark which conv this tab is on.
+    // Skill-scoped page (/s/[skill]): pin conv to skill-<name> + auto-invoke.
+    if (skill) {
+      autoInvokeRef.current = `/${skill}`;
+      const sid = `skill-${skill}`;
+      try {
+        if (readConvIdFromHash() !== sid) {
+          history.replaceState(null, "", `${location.pathname}${location.search}#conv=${sid}`);
+        }
+      } catch {}
+      setConvId(sid);
+      try {
+        const raw = localStorage.getItem(`${STORAGE_PREFIX}:${sid}`);
+        if (raw) setMessages(JSON.parse(raw));
+        sessionIdRef.current = localStorage.getItem(`${SESSION_PREFIX}:${sid}`);
+        const s = localStorage.getItem(SETTINGS_KEY);
+        if (s) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(s) });
+      } catch {}
+      fetch("/api/chat/backend")
+        .then((r) => r.json())
+        .then((d) => setBackend(d.backend ?? "unknown"))
+        .catch(() => {});
+      return;
+    }
+
+    // Read ?invoke=skill-name before touching the URL
+    try {
+      const u = new URL(location.href);
+      const inv = u.searchParams.get("invoke");
+      if (inv) {
+        autoInvokeRef.current = `/${inv}`;
+        u.searchParams.delete("invoke");
+        history.replaceState(null, "", u.toString());
+      }
+    } catch {}
+
     let id = readConvIdFromHash();
     if (!id) {
       id = "default";
@@ -285,8 +336,20 @@ export function ChatView() {
     );
   };
 
-  const send = async () => {
-    const text = input.trim();
+  // Auto-invoke: when ?invoke=skill-name was in the URL, send the command
+  // once convId resolves and the conversation is brand-new (empty).
+  useEffect(() => {
+    if (!convId || autoInvokeFiredRef.current || !autoInvokeRef.current) return;
+    if (messages.length > 0) return; // existing conv — don't auto-send
+    autoInvokeFiredRef.current = true;
+    const cmd = autoInvokeRef.current;
+    autoInvokeRef.current = null;
+    send(cmd);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [convId, messages.length]);
+
+  const send = async (overrideText?: string) => {
+    const text = (overrideText !== undefined ? overrideText : input).trim();
     if ((!text && attachments.length === 0) || pending) return;
 
     const userMsg: Message = {
@@ -301,8 +364,10 @@ export function ChatView() {
     const next = [...messages, userMsg];
     setMessages(next);
     const sentImages = attachments;
-    setInput("");
-    setAttachments([]);
+    if (overrideText === undefined) {
+      setInput("");
+      setAttachments([]);
+    }
     setPending(true);
 
     const assistantId = crypto.randomUUID();
@@ -313,6 +378,21 @@ export function ChatView() {
 
     const ac = new AbortController();
     abortRef.current = ac;
+    watchdogTrippedRef.current = false;
+    // 在途的 vault-media 工具调用(generate_image / *_to_video / edit_image)。
+    // 非空时把静默窗口放宽到 FRONTEND_MEDIA_IDLE_MS,与后端的媒体窗口对齐。
+    const mediaInflight = new Set<string>();
+    let activeIdleMs = FRONTEND_IDLE_MS;
+    const armWatchdog = () => {
+      if (watchdogRef.current) clearTimeout(watchdogRef.current);
+      activeIdleMs =
+        mediaInflight.size > 0 ? FRONTEND_MEDIA_IDLE_MS : FRONTEND_IDLE_MS;
+      watchdogRef.current = setTimeout(() => {
+        watchdogTrippedRef.current = true;
+        ac.abort(); // 让 reader.read() reject(AbortError),打破死循环
+      }, activeIdleMs);
+    };
+    armWatchdog();
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -338,6 +418,7 @@ export function ChatView() {
       while (true) {
         const { value, done } = await reader.read();
         if (done) break;
+        armWatchdog(); // 收到 chunk,重置静默计时
         buf += decoder.decode(value, { stream: true });
         const lines = buf.split("\n");
         buf = lines.pop() ?? "";
@@ -355,9 +436,21 @@ export function ChatView() {
             appendTextDelta(assistantId, ev.delta);
           }
           if (ev.tool_use && typeof ev.tool_use.id === "string") {
+            // vault-media 生成会让后端长时间静默 —— 放宽前端静默窗口直到结果返回。
+            if (
+              typeof ev.tool_use.name === "string" &&
+              ev.tool_use.name.startsWith("mcp__vault-media__")
+            ) {
+              mediaInflight.add(ev.tool_use.id);
+              armWatchdog();
+            }
             addToolUse(assistantId, ev.tool_use);
           }
           if (ev.tool_result && typeof ev.tool_result.tool_use_id === "string") {
+            // 媒体调用返回 → 恢复普通静默窗口。
+            if (mediaInflight.delete(ev.tool_result.tool_use_id)) {
+              armWatchdog();
+            }
             completeToolUse(assistantId, ev.tool_result);
           }
           if (ev.usage && typeof ev.usage.contextPercent === "number") {
@@ -367,11 +460,22 @@ export function ChatView() {
       }
     } catch (e) {
       const err = e as Error;
-      // AbortError from user-initiated 停止 — show a quieter notice instead of ❌.
-      const note = err.name === "AbortError" ? "\n\n⏹ 已停止" : `\n\n❌ ${err.message}`;
+      // AbortError 有两种来源:用户点停止/ESC,或前端 idle watchdog 静默超时。
+      let note: string;
+      if (err.name === "AbortError") {
+        note = watchdogTrippedRef.current
+          ? `\n\n⚠️ 连接静默超过 ${activeIdleMs / 1000}s 无数据,已自动停止。后端可能已完成(刷新页面看 conv 历史),或直接发新消息继续。`
+          : "\n\n⏹ 已停止";
+      } else {
+        note = `\n\n❌ ${err.message}`;
+      }
       appendTextDelta(assistantId, note);
     } finally {
       abortRef.current = null;
+      if (watchdogRef.current) {
+        clearTimeout(watchdogRef.current);
+        watchdogRef.current = null;
+      }
       setMessages((m) =>
         m.map((msg) =>
           msg.id === assistantId ? { ...msg, doneAt: Date.now() } : msg,
@@ -442,7 +546,7 @@ export function ChatView() {
         style={{ borderBottom: "1px solid var(--border)" }}
       >
         <div className="flex items-baseline gap-3">
-          <h1 className="text-base font-semibold">{process.env.NEXT_PUBLIC_TITLE ?? "Transmodal Workstation"}</h1>
+          <h1 className="text-base font-semibold">{skill ? `${skill} · 工作台` : (process.env.NEXT_PUBLIC_TITLE ?? "Transmodal Workstation")}</h1>
           {convId && (
             <span
               className="text-xs px-1.5 py-0.5 rounded font-mono"
@@ -553,7 +657,7 @@ export function ChatView() {
                 </button>
               ) : (
                 <button
-                  onClick={send}
+                  onClick={() => send()}
                   disabled={!input.trim() && attachments.length === 0}
                   className="px-3 py-1.5 rounded text-sm font-medium disabled:opacity-40 shrink-0"
                   style={{ background: "var(--accent)", color: "white" }}

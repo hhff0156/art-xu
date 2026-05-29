@@ -2,7 +2,7 @@
 name: transmodal-workstation
 description: 给团队成员搭一个本机网页版工作台,在浏览器里跟 Claudian 一样跟 Claude 聊,自动用本人 Claude Code 凭据,自动接 vault tools + vault-media MCP(出图/出视频)。触发关键词:"搭一个我自己的工作台 / 装个本机 dashboard / transmodal workstation / 网页版 claudian / 浏览器里跑 claude code". 不适用:服务器/远程部署(本 skill 只为单机 localhost)。
 owner: marx
-version: 0.2
+version: 0.2.1
 cross-tool: false
 ---
 
@@ -146,7 +146,12 @@ URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;hea
 
 中断后会在助手气泡尾部追加一行 `⏹ 已停止`(非 `❌` 错误);该 turn 的会话上下文已落在 claude `--resume` session 里,下条消息继续会沿用。
 
-**idle watchdog**(180 秒无输出自动 kill):防 claude 或下游 MCP 卡死成"17 分钟僵尸进程"。命中时报 `aborted: no output for 180s`,直接发新消息再来即可。
+**idle watchdog**(无输出自动 kill):防 claude 或下游 MCP 卡死成"17 分钟僵尸进程"。
+
+- **普通回合**:`180s` 无任何 stdout 输出即 kill(默认值)。
+- **出图 / 出视频在途时自动放宽**:一旦检测到 `mcp__vault-media__*`(generate_image / image_to_video / text_to_video / edit_image)工具在途,静默窗口临时放宽到 `480s`(8min)——因为生成期间 claude 本来就没有 stdout,不该被误杀;对应 `tool_result` 一回来就恢复 180s。
+- 命中时报 `aborted: no output for <N>s`(N 取当时生效的窗口)。直接发新消息再来即可。
+- **两个窗口都可用环境变量调**(写进 `~/work/transmodal-workstation/.env.local`,重启 `npm run dev` 生效):`WORKSTATION_IDLE_MS`(默认 180000)、`WORKSTATION_MEDIA_IDLE_MS`(默认 480000,须 < `maxDuration` 的 600s 上限)。
 
 ## 几个坑 & 工程笔记
 
@@ -154,11 +159,12 @@ URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;hea
 |---|---|---|
 | 浏览器看不到新代码 | Next dev HMR 偶尔接不上,旧 JS 一直在跑 | `Cmd+Shift+R` 硬刷 |
 | backend: unknown | 浏览器拉 `/api/chat/backend` 失败,通常因为 `claude` 不在 PATH | 在 `.env.local` 设 `CLAUDE_BIN=/abs/path/claude` |
-| 视频生成等很久(>2min)| vault-media MCP 上游 Seedance 排队/算力 | 多等几分钟;5min 还没回手动 `kill` 重来 |
+| 视频生成等很久(>2min)| vault-media MCP 上游 Seedance 排队/算力 | watchdog 在媒体在途时已放宽到 8min,正常等即可;>8min 还没回再手动 `kill` 重来 |
 | 模型走 Bash 手工 curl 出图 | 模型读到 vault `CLAUDE.md §媒体工作流` 里的 shell 脚本,把它当标准路径 | 本 skill 已经 `--append-system-prompt` 把它纠正过来。如果未来 CLAUDE.md 改了脚本,这条 nudge 可能要同步更新 |
 | `image_to_video` 把一张图分拆成 5+ 次 Bash 调用磨蹭 | 模型习惯了多步 curl + base64 + 压缩拆开走 | 本 skill 已在 system prompt 写死 `[image_to_video FAST PATH]`:**一条 Python 一行命令完成下载+压缩+base64,然后直接调 MCP image_to_video**。硬上限 3 次 Bash 调用,超了自动报错 |
 | 上传图大于 ~1MB | vault-media nginx 413 | 客户端 base64 直接传 claude CLI,大图它会自己用 sips 压;一般无感 |
-| 长时间无输出忽然报 `aborted: no output for 180s` | 服务端 idle watchdog 触发(claude / MCP 卡死),不是网络或你的问题 | 直接发新消息;频繁出现 → 检查 vault-media MCP 服务器健康 |
+| 长时间无输出忽然报 `aborted: no output for <N>s` | 服务端 idle watchdog 触发(claude / MCP 卡死)。普通回合 180s、出图/出视频在途 480s | 直接发新消息;频繁出现 → 检查 vault-media MCP 服务器健康,或调大 `WORKSTATION_MEDIA_IDLE_MS` |
+| 出图/出视频被 `no output for 180s` 杀掉(旧 bug)| 旧版 watchdog 不区分"卡死"和"正在生成",180s 一刀切 | v0.2.1 起媒体在途自动放宽到 8min,已修复;旧实例重跑 setup.sh 或单文件 cp `route.ts` |
 
 ## 升级 / 重新部署
 
@@ -180,6 +186,10 @@ bash .claude/skills/transmodal-workstation/setup.sh
 
 ## 更新日志
 
+- **v0.2.1（2026-05-29）** —— watchdog 修两个 bug（`source/app/api/chat/route.ts`）
+  - **出图/出视频不再被误杀**:idle watchdog 旧版 180s 一刀切,出图(GPT-image-2)/出视频(Seedance)生成期间 claude 无 stdout,>180s 就被当"卡死"杀掉(症状:`aborted: no output for 180s`)。现改为**媒体感知**:检测到 `mcp__vault-media__*` 工具在途时静默窗口放宽到 480s(8min),`tool_result` 回来即恢复 180s;普通回合的卡死检测不变。两窗口可用 `WORKSTATION_IDLE_MS` / `WORKSTATION_MEDIA_IDLE_MS` 调。
+  - **修 `Controller is already closed` 未捕获异常**:客户端断开后 `proc.on("close")` 仍 `emit` → `controller.enqueue` 抛 `ERR_INVALID_STATE` uncaughtException。现 `emit()` 加 `streamClosed` 标志 + `try/catch`,`controller.close()` 收进 `closeStream()` 守护,彻底消除。
+  - **老用户升级**:重跑 `setup.sh`,或单文件 cp `route.ts`(见「升级 / 重新部署」)。
 - **v0.2（2026-05-28）**
   - **opt1 冷启动 profile 服务端预注入**：`source/app/api/chat/route.ts` 在 Node 端直接读 `20_Members/{member}/README.md` + `hermes-workspace/SOUL.md` + `Memory/` 文件名，拼进 `--append-system-prompt`；新 session 不再让模型自己 Read 这些文件（省 2–3 次工具往返 + 一轮"读你档案"的回合）。
   - **opt3 🔄 重置会话按钮**：`source/app/components/ChatView.tsx` header 新增按钮，断开 claude `--resume` 的 session（下一条消息从空上下文重开）但**保留当前对话显示**，context% 飙高时一键清场，不必开新 tab。
