@@ -68,6 +68,10 @@ Canon 物理位置因 IP 而异（模式 A：`{IP}/canon/`；模式 B / Mnemosyn
 
 **回滚**：删除本节即恢复「治理改动需逐次授权 commit」。
 
+### 治理改动 push 优先走 PR
+
+治理类改动（`CLAUDE.md` / `AGENTS.md` / 各成员 `SOUL.md` / canon / 团队共享配置）即便能用 `GOVERNANCE_PUSH_OK=1` 直接 push main，也**优先开 PR 走评审**，不缺省 bypass 仓库「改动须经 PR」的分支保护。直接 push 仅限发起人明确决定 / 紧急场景，事后补 PR 说明。
+
 ---
 
 # 图片 / 视频生成工作流（Claudian 行为规则）

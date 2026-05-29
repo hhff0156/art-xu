@@ -114,10 +114,21 @@ credentials.json
 *.sublime-workspace
 .fleet/
 
-# --- 大型二进制(如有视频 / 音频原始素材,走 Git LFS 或本机) ---
-# *.mp4
-# *.mov
-# *.wav
+# --- 生成类媒体走 COS 不进 git(CLAUDE.md「媒体工作流」政策止血)· 2026-05-29 ---
+# 说明:gitignore 只拦未来 untracked 媒体;已 track 的在用图与 .obsidian 插件资源不受影响。
+#       历史里已堆积的 ~222M 媒体需另走 filter-repo 清理(治理操作,本次未做)。
+#       个别确需入库的图:git add -f 强制。
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+*.mov
+*.mp3
+*.wav
+# 个人附件区的文档 PDF 不进 git(如公文);知识库资源区 PDF 不在此列,可继续提交
+20_Members/*/attachments/*.pdf
 
 # --- transmodal-workstation per-conv runtime snapshots ---
 # 每个 workstation tab 的对话历史会落盘到 20_Members/<user>/.workstation/convs/<convId>.md,
