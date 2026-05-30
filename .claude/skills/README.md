@@ -155,6 +155,7 @@ Claude Code 加载本目录所有 `<skill-name>/SKILL.md`，把 description 喂�
 | 2026-05-28 | 新增 IP 创作工作台套件 9 个 ip-*（v0.1-0.2 draft，强绑 IDB+银河遗纪 IP 工作流，自研 MIT） | marx |
 | 2026-05-30 | 追加「审计台账」章节（41 个 skill 全审计：Owner / Source / Platform / writes_vault / LICENSE / Status / Risk）；落地 marx 决议 6「写盘型 / 团队共享型 skill 必须经 marx 审核」 | marx |
 | 2026-05-30 | transmodal-workstation v0.2.3：安全收口(open-folder/media-star/vault-file)+ 端口对齐 PORT-REGISTRY + 跨平台 setup.py + LICENSE 已补 | marx |
+| 2026-05-30 | workstations+skills-board 专项收口:端口对齐 PORT-REGISTRY、setup 跨平台化(poster +setup.py)、server 绑 127.0.0.1(concept/skills-frontend/skills-board)、build_board.py --check 模式、版本统一 patch(poster/video 0.1→0.1.1, concept 0.1.0→0.1.1, skills-frontend 0.2→0.2.1, skill-board 首发 0.1.0) | marx |
 
 ---
 
