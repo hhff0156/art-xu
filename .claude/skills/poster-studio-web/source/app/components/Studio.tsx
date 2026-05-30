@@ -91,6 +91,23 @@ export function Studio() {
 
   // ---- toast
   const [toast, setToast] = useState<string | null>(null);
+
+  // ---- 会话控制(和超模台 ChatView 一致):清空当前时 bump 一下 formKey,
+  // 强制 PosterForm / MotionTab 等子组件重挂载丢内部输入 state
+  const [formKey, setFormKey] = useState(0);
+  function newConvTab() {
+    window.open(location.pathname + location.search, "_blank", "noopener");
+  }
+  function clearCurrent() {
+    if (!confirm("清空本 tab 的表单和本次生成任务?(画廊不受影响)")) return;
+    setForm(DEFAULT_FORM);
+    setTasks([]);
+    setLightboxItem(null);
+    setMotionSourceUrl("");
+    setToast(null);
+    setTab("single");
+    setFormKey((k) => k + 1);
+  }
   useEffect(() => {
     if (!toast) return;
     const handle = setTimeout(() => setToast(null), 3000);
@@ -334,7 +351,7 @@ export function Studio() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <TopBar title={title} health={health} />
+      <TopBar title={title} health={health} onNewConv={newConvTab} onClearCurrent={clearCurrent} />
 
       <div className="flex-1 flex">
         <GalleryDrawer
@@ -402,6 +419,7 @@ export function Studio() {
 
           {tab === "motion" && meta && (
             <MotionTab
+              key={`motion-${formKey}`}
               presets={meta.motion_presets}
               initialSourceUrl={motionSourceUrl}
               onGenerate={generateMotion}
