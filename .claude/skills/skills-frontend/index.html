@@ -353,9 +353,11 @@
   <button id="new-story-btn">+ 新建</button>
 
   <button id="state-btn">📊 当前状态</button>
-  <button id="clear-chat-btn">🗑 清对话</button>
+  <button id="new-conv-btn" title="开新 tab 起一段独立会话(同 IP+故事)">+ 新会话</button>
+  <button id="clear-chat-btn" title="只清当前会话,不影响其他 tab">🗑 清空当前</button>
 
   <span id="status">就绪</span>
+  <span id="conv-tag" title="" style="display:none; font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-soft); margin-left:auto; padding:2px 6px; border:1px solid var(--border); border-radius:4px;"></span>
 </div>
 
 <div class="chat-area" id="chat">
@@ -455,9 +457,20 @@
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 
+// 会话 id 来自 URL hash #conv=<uuid>;没有就是 "default"(沿用旧 localStorage key,
+// 保证升级前的对话历史不丢)。每个 conv 自己的对话和 claude session 互相独立。
+function readConvFromHash() {
+  const m = (location.hash || "").match(/(?:^#|&)conv=([^&]+)/);
+  return m ? decodeURIComponent(m[1]) : "default";
+}
+function newConvId() {
+  return (crypto.randomUUID ? crypto.randomUUID() : "c-" + Math.random().toString(36).slice(2, 10));
+}
+
 const state = {
   ip: localStorage.getItem("setting:ip") || "",
   story: localStorage.getItem("setting:story") || "",
+  conv: readConvFromHash(),
   sending: false,
   abortController: null,
   // settings
@@ -658,9 +671,18 @@ $("#new-story-confirm").addEventListener("click", async () => {
   }
 });
 
-// === Chat persistence (per IP × story) ===
-function chatKey() { return `chat:${state.ip}:${state.story}`; }
-function sessionIdKey() { return `sid:${state.ip}:${state.story}`; }
+// === Chat persistence (per IP × story × conv) ===
+// conv === "default" 沿用老 key,避免升级后老对话历史断链;其他 conv 带 :${conv} 后缀。
+function chatKey() {
+  return state.conv && state.conv !== "default"
+    ? `chat:${state.ip}:${state.story}:${state.conv}`
+    : `chat:${state.ip}:${state.story}`;
+}
+function sessionIdKey() {
+  return state.conv && state.conv !== "default"
+    ? `sid:${state.ip}:${state.story}:${state.conv}`
+    : `sid:${state.ip}:${state.story}`;
+}
 function getChat() {
   if (!state.ip || !state.story) return [];
   try { return JSON.parse(localStorage.getItem(chatKey()) || "[]"); } catch { return []; }
@@ -951,15 +973,40 @@ $("#lessons-btn").addEventListener("click", () => {
   window.open(`/lessons.html?${qs.toString()}`, "_blank");
 });
 
-// Clear chat
+// 清空当前(只清当前 conv,不影响其他 tab 的 conv)
 $("#clear-chat-btn").addEventListener("click", () => {
   if (!state.ip || !state.story) return;
-  if (!confirm(`清空 ${state.ip} · ${state.story} 的对话历史 + session?(只清浏览器,不动 vault)`)) return;
+  const convLabel = state.conv === "default" ? "默认会话" : `会话 ${state.conv.slice(0, 8)}`;
+  if (!confirm(`清空 ${state.ip} · ${state.story} · ${convLabel} 的对话历史 + session?(只清浏览器当前会话,不动 vault)`)) return;
   localStorage.removeItem(chatKey());
   localStorage.removeItem(sessionIdKey());
   setContextPercent(null);
   renderChat();
 });
+
+// + 新会话:开新 tab + 新 #conv= UUID(与 transmodal.newConvTab 对齐)
+$("#new-conv-btn").addEventListener("click", () => {
+  const id = newConvId();
+  const url = `${location.pathname}${location.search}#conv=${id}`;
+  window.open(url, "_blank", "noopener");
+});
+
+// hashchange:用户在同一 tab 里手改 hash 或前进后退时切 conv
+function refreshConvTag() {
+  const tag = $("#conv-tag");
+  if (!tag) return;
+  if (state.conv === "default") { tag.style.display = "none"; tag.textContent = ""; return; }
+  tag.style.display = "inline-flex";
+  tag.textContent = state.conv.slice(0, 8);
+  tag.title = `本 tab 的会话 ID:${state.conv}(完整写在 URL #conv= 后面)`;
+}
+window.addEventListener("hashchange", () => {
+  state.conv = readConvFromHash();
+  refreshConvTag();
+  setContextPercent(null);
+  renderChat();
+});
+refreshConvTag();
 
 $("#attach-btn").addEventListener("click", () => {
   alert("图片附加功能待 v0.2 加(后端已预留 images 字段)");
