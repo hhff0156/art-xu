@@ -142,9 +142,14 @@ export function ChatView({ skill }: { skill?: string } = {}) {
     // (matches legacy single-conv behavior) and pin it in the URL so the user
     // can see / share / bookmark which conv this tab is on.
     // Skill-scoped page (/s/[skill]): pin conv to skill-<name> + auto-invoke.
+    // 但「+ 新会话」开的新 tab 会带 #conv=<uuid> —— 这种情况下尊重 hash,
+    // 让同一 skill 也能有多个独立会话(否则新 tab 永远被强制回到 skill-<name>
+    // 这一个 conv,「+ 新会话」就废了)。skill 名仍记录,auto-invoke 仍触发。
     if (skill) {
       autoInvokeRef.current = `/${skill}`;
-      const sid = `skill-${skill}`;
+      const hashConv = readConvIdFromHash();
+      // 默认走 skill-<name>(向后兼容,书签/分享稳定);带了 hash UUID 就用 UUID。
+      const sid = hashConv || `skill-${skill}`;
       try {
         if (readConvIdFromHash() !== sid) {
           history.replaceState(null, "", `${location.pathname}${location.search}#conv=${sid}`);

@@ -31,14 +31,18 @@ export interface Workstation {
 // (20_Members/marx/skills-board/PORT-REGISTRY.md):
 //   3000 transmodal-workstation (hub, this app), 3010 poster-studio-web,
 //   3020 video-studio-web, 3030 skills-board (python serve.py), 8731
-//   skills-frontend 文案工作台. song-master has NO registered port; it's
-//   intentionally absent from SEED until PORT-REGISTRY assigns it one.
+//   skills-frontend 文案工作台. song-master 没有自己的端口,复用 hub 的
+//   /s/[skill] 路由(同一份 ChatView,新会话/清空当前/auto-invoke 全免费),
+//   所以也不占用 PORT-REGISTRY。
 // Order here = render order in the rail.
 const SEED: Workstation[] = [
   { id: "skills-board", label: "skills 看板", emoji: "🛠", url: "http://localhost:3030", group: "main", kind: "app" },
   { id: "copywriting", label: "文案工作台", emoji: "✍️", url: "http://localhost:8731", group: "main", kind: "app" },
   { id: "video", label: "视频工作台", emoji: "🎬", url: "http://localhost:3020", group: "main", kind: "app" },
   { id: "poster", label: "海报工作台", emoji: "🖼", url: "http://localhost:3010", group: "main", kind: "app" },
+  // 主题曲大师 chat 壳:直接复用 hub 的 /s/jingle-master 路由(ChatView 自带
+  // 「+ 新会话」「清空当前」「重置会话」三键),不需要为它新开服务器和端口。
+  { id: "song-master", label: "主题曲大师", emoji: "🎵", url: "http://localhost:3000/s/jingle-master", group: "other", kind: "chat" },
 ];
 
 function dataFile(): string {
