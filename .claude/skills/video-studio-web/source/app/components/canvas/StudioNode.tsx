@@ -21,10 +21,18 @@ export function StudioNode({ id, data, selected }: NodeProps) {
       </div>
 
       <div className="rf-node-body">
-        {d.variant === "prompt" || d.variant === "char" ? (
-          <div className="rf-prompt">
-            {d.prompt || (d.variant === "char" ? "（角色一致性参考）" : "（输入提示词…）")}
-          </div>
+        {d.variant === "prompt" ? (
+          <div className="rf-prompt">{d.prompt || "（输入提示词…）"}</div>
+        ) : d.variant === "char" ? (
+          d.characterUrl ? (
+            <div className="rf-preview">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={d.characterUrl} alt="" className="rf-media" />
+              <span className="rf-meta">角色参考</span>
+            </div>
+          ) : (
+            <div className="rf-prompt">{d.prompt || "（在检查器里选一张角色卡作参考）"}</div>
+          )
         ) : d.status === "running" ? (
           <div className="rf-running"><span className="rf-spinner" />生成中 · {m.model}…</div>
         ) : d.status === "done" && d.resultUrl ? (

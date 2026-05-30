@@ -16,7 +16,8 @@ export interface StudioNodeData {
   poster?: string;
   taskId?: string;
   error?: string;
-  characterUrl?: string; // for char node (P4)
+  characterId?: string; // for char node (P4) — which character card
+  characterUrl?: string; // for char node (P4) — its reference image URL
   // React Flow requires node.data to be an index-able record
   [k: string]: unknown;
 }
