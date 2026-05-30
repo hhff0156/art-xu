@@ -1015,6 +1015,14 @@ def pick_port() -> int:
     )
 
 
+class LoopbackOnlyServer(ThreadingHTTPServer):
+    """ThreadingHTTPServer with SO_REUSEADDR set.
+
+    Always bound to 127.0.0.1 only — no external exposure, no auth.
+    """
+    allow_reuse_address = True
+
+
 def main():
     global PORT
     PORT = pick_port()
@@ -1041,7 +1049,7 @@ def main():
     print(bar)
     sys.stdout.flush()
 
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    server = LoopbackOnlyServer(("127.0.0.1", PORT), Handler)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

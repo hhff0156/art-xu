@@ -19,7 +19,22 @@ import fs from "node:fs";
 import path from "node:path";
 
 const VAULT_ROOT = process.env.VAULT_ROOT ?? "";
-const STUDIO_USER = process.env.STUDIO_USER ?? "";
+const RAW_STUDIO_USER = process.env.STUDIO_USER ?? "";
+
+/**
+ * SAFE_USER regex: only [A-Za-z0-9_-]{1,32}.
+ * Anything else (slashes, dots, unicode) is rejected to guarantee paths
+ * stay strictly within 20_Members/<validated_user>/...
+ */
+export const SAFE_USER = /^[A-Za-z0-9_-]{1,32}$/;
+const STUDIO_USER = SAFE_USER.test(RAW_STUDIO_USER) ? RAW_STUDIO_USER : "";
+if (RAW_STUDIO_USER && !STUDIO_USER) {
+  // eslint-disable-next-line no-console
+  console.error(
+    `[video-studio config] STUDIO_USER="${RAW_STUDIO_USER}" failed SAFE_USER ` +
+      "regex; treating as unset to prevent path escape.",
+  );
+}
 
 interface McpCreds {
   url: string;

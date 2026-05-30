@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "kind must be 'image' or 'video'" }, { status: 400 });
   }
   try {
-    const written = registerMedia({
+    const written = await registerMedia({
       kind: body.kind,
       url: body.url,
       description: body.description ?? "",

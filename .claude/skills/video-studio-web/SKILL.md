@@ -2,7 +2,7 @@
 name: video-studio-web
 description: 给团队成员搭一个本机网页版视频生成工作台。一键 setup 到 ~/work/video-studio,在浏览器里跑 Seedance 2.0(文/图生视频)+ Veo 3.1(8s 强音轨)+ GPT-image-2(出图/参考图),自动连本人 vault 的 vault-media MCP,生成结果落 COS + 入画廊 + 可一键内联到笔记。视觉:Mercury warm minimal。触发关键词:"搭一个视频生成工作台 / video studio / 网页版生视频 / 浏览器里跑 Seedance / 视频生成 GUI / 本机视频生成站点". 不适用:服务器/远程部署(只为单机 localhost);不教如何装 vault-media MCP(看 claudian-media-mcp-setup)。
 owner: marx
-version: 0.1
+version: 0.1.1
 license: MIT
 cross-tool: false
 ---
@@ -28,21 +28,21 @@ cross-tool: false
 
 ## 一键部署
 
-**推荐(跨平台)** —— Python 3 stdlib,macOS / Linux / Windows 通吃:
+**推荐(跨平台)** —— Python 3 stdlib,macOS / Linux 直接跑;Windows 用 WSL:
 
 ```bash
 # 在 vault 根目录
-python3 .claude/skills/video-studio-web/setup.py
-# 选项:--force(清旧)  --dest=/path(改部署位置)  --skip-npm-install(只拷不装)
+python .claude/skills/video-studio-web/setup.py
+# 选项:--force(备份旧装,绝不 rm -rf)  --dest /path(改部署位置)  --skip-npm-install(只拷不装)
 ```
 
-**或 bash 版**(只 macOS / Linux,与 transmodal-workstation 风格一致):
+`setup.sh` 现在是 thin wrapper,底层 `exec python setup.py`,与 setup.py 完全等价:
 
 ```bash
 bash .claude/skills/video-studio-web/setup.sh
 ```
 
-两版功能完全等价,**只是 setup.py 跨平台**(按 vault [[CLAUDE.md]] §5.x 跨平台脚本基线,团队共享脚本优先 Python/Node 实现)。
+按 vault [[CLAUDE.md]] §5.x 跨平台脚本基线,团队共享安装器只走 Python/Node;mac 同学需要把 `python` 指向 Python 3(或自己 `alias python=python3`)。
 
 脚本会做:
 1. 检测 `node ≥ 20` + `npm`
@@ -128,7 +128,7 @@ NEXT_PUBLIC_TITLE=我的视频工作室
 | 桌面通知不弹 | 没授权 / 系统勿扰 | 浏览器地址栏 → 网站设置 → 允许通知 |
 | 角色卡没保存 | `STUDIO_USER` 没设 | 改 `.env.local` 加 `STUDIO_USER=<你 20_Members 下的目录名>` 重启 |
 | 跑完发现 `视频URL.md` 没追加 | "登记到 .md" toggle 关掉了,或 attachments/ 目录权限不对 | 表单底下勾上;或手动 `mkdir 20_Members/你/attachments/` |
-| Next.js 编译报 .next 权限 | macOS 偶发文件 watcher 问题 | `rm -rf .next` 重新 `npm run dev` |
+| Next.js 编译报 .next 权限 | macOS 偶发文件 watcher 问题 | 先停 dev server(Ctrl+C),再 `rm -rf .next` 清缓存,然后 `npm run dev`。⚠️ 这是 destructive 操作,只在 HMR 真的卡死时用 |
 | 浏览器看不到新代码 | HMR 接不上 | `Cmd+Shift+R` 硬刷 |
 | ✂️ 合成 tab 显示"⚠️ 需要安装 ffmpeg" | 本机没装 system ffmpeg | mac: `brew install ffmpeg` / linux: `sudo apt install ffmpeg` / windows: `winget install ffmpeg`,装完点 UI 上的"⟳ 重试检测"(后端会重新探 PATH + 常见路径,不用重启 dev server) |
 | 合成报"Failed to parse URL from /composed/..." | 旧版 bug(v0.1 已修):后端 fetch 接相对 URL 失败 | 升级 `lib/compose.ts` 到 v0.1+;关键 patch:`downloadTo()` 开头加 `if (url.startsWith("/"))` 走 copyFile |
@@ -137,12 +137,9 @@ NEXT_PUBLIC_TITLE=我的视频工作室
 ## 升级 / 重新部署
 
 ```bash
-# 推荐:用 --force 一行搞定(自动清旧 + 重装)
-python3 .claude/skills/video-studio-web/setup.py --force
-
-# 或 bash 版:
-rm -rf ~/work/video-studio       # ⚠️ 会清掉 node_modules
-bash .claude/skills/video-studio-web/setup.sh
+# 推荐:--force 把旧装备份成 ~/work/video-studio.backup-<时间戳>,绝不 rm -rf
+python .claude/skills/video-studio-web/setup.py --force
+# 等价:bash .claude/skills/video-studio-web/setup.sh --force
 ```
 
 `20_Members/你/.video-studio/` 下的画廊和角色卡不会被 setup 动(它们在 vault 里,不在 `~/work/`)。
@@ -175,10 +172,15 @@ bash .claude/skills/video-studio-web/setup.sh
 
 - ✅ Web app 本身是 Next.js,三平台跑得动
 - ✅ **`setup.py`(推荐)**:Python 3 stdlib,跨平台 mac/Linux/Windows 一行 `python3 setup.py`
-- ⚠️ `setup.sh` 是 bash 平替版,仅 mac/Linux,保留以兼容旧文档
+- ⚠️ `setup.sh` 现在是 thin wrapper(`exec python setup.py`),保留仅为兼容旧文档
 - ⚠️ **合成拼接需要系统 ffmpeg**(可选依赖,不影响其他 4 个 tab):
   - mac: `brew install ffmpeg`
   - linux: `sudo apt install ffmpeg`
   - windows: `winget install ffmpeg`
   - 没装时 UI 直接显示安装命令 + "⟳ 重试检测" 按钮,装完点一下即可,不用重启 dev server
 - ~~v0.2 计划:出一份 `setup.py`(Python 跨平台版)替代 bash~~ —— **已交付**,见上方
+
+## 更新日志
+
+- v0.1.1 (2026-05-30) — `setup.sh` 退为 thin wrapper(`exec python setup.py`);`setup.py --force` 改为备份(`~/work/video-studio.backup-<ts>`)而非 `rm -rf`;文档命令统一 `python`(去 `python3` 硬编码,符合 §5.x);`.next` 清缓存说明加 destructive 注释。
+- v0.1 (2026-05-28) — 首版起草。

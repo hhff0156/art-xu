@@ -174,7 +174,7 @@ function startImageGeneration(body: GenerateBody, aspect: PosterAspect) {
       updateTask(task.id, { status: "done", completedAt, url, rawResult: raw });
 
       try {
-        appendGallery({
+        await appendGallery({
           id: task.id,
           kind: "image",
           model: "GPT-image-2",
@@ -277,7 +277,7 @@ function startMotionGeneration(body: GenerateBody, preset: { id: string; label_z
       updateTask(task.id, { status: "done", completedAt, url, rawResult: raw });
 
       try {
-        appendGallery({
+        await appendGallery({
           id: task.id,
           kind: "video",
           model: "Seedance 2.0",

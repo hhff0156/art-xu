@@ -7,6 +7,44 @@ import fs from "node:fs";
 import path from "node:path";
 import { studioDir, attachmentsDir } from "./config";
 
+// ── per-path write lock chain (serialize concurrent writers / double-clicks) ──
+// Keep light: one Promise per absolute path. Callers replace the slot atomically.
+const _writeLocks = new Map<string, Promise<void>>();
+
+function withLock<T>(target: string, fn: () => Promise<T> | T): Promise<T> {
+  const prev = _writeLocks.get(target) ?? Promise.resolve();
+  const next = prev.then(async () => {
+    return await fn();
+  });
+  // Keep the chain alive even on rejection so the next caller still serializes.
+  _writeLocks.set(target, next.then(() => undefined, () => undefined));
+  return next;
+}
+
+// ── atomic write helpers (write to .tmp then rename) ──
+function atomicWriteFileSync(target: string, body: string): void {
+  const tmp = target + ".tmp";
+  fs.writeFileSync(tmp, body, "utf-8");
+  fs.renameSync(tmp, target);
+}
+
+function atomicAppendFileSync(target: string, body: string): void {
+  // No real atomic append on POSIX without O_APPEND + small writes.
+  // We approximate: read-then-rewrite under lock when caller wants strict.
+  // For JSONL append we keep regular fs.appendFileSync (lock chain prevents
+  // interleaving from this process; cross-process risk is accepted — single
+  // user runs this locally).
+  fs.appendFileSync(target, body, "utf-8");
+}
+
+// Cap user-supplied text to keep markdown table rows from blowing up.
+function sanitizeCell(input: string, limit: number): string {
+  return (input ?? "")
+    .replace(/[\r\n\t|]/g, " ")
+    .trim()
+    .slice(0, limit);
+}
+
 // ---- gallery.jsonl ----------------------------------------------------------
 
 export interface GalleryEntry {
@@ -31,10 +69,13 @@ function galleryPath(): string {
   return path.join(studioDir(), "gallery.jsonl");
 }
 
-export function appendGallery(entry: GalleryEntry): void {
+export function appendGallery(entry: GalleryEntry): Promise<void> {
   const dir = studioDir();
   fs.mkdirSync(dir, { recursive: true });
-  fs.appendFileSync(galleryPath(), JSON.stringify(entry) + "\n", "utf-8");
+  const target = galleryPath();
+  return withLock(target, () => {
+    atomicAppendFileSync(target, JSON.stringify(entry) + "\n");
+  });
 }
 
 export function loadGallery(limit = 500): GalleryEntry[] {
@@ -80,10 +121,13 @@ function briefsPath(): string {
   return path.join(studioDir(), "briefs.jsonl");
 }
 
-export function appendBrief(brief: PosterBrief): void {
+export function appendBrief(brief: PosterBrief): Promise<void> {
   const dir = studioDir();
   fs.mkdirSync(dir, { recursive: true });
-  fs.appendFileSync(briefsPath(), JSON.stringify(brief) + "\n", "utf-8");
+  const target = briefsPath();
+  return withLock(target, () => {
+    atomicAppendFileSync(target, JSON.stringify(brief) + "\n");
+  });
 }
 
 export function loadBriefs(limit = 200): PosterBrief[] {
@@ -126,51 +170,57 @@ function ensureRegistrationFile(p: string, kind: "image" | "video"): void {
 
 /**
  * Append one row to the registration table + a preview block below.
+ * Serialized per-path; atomic write (.tmp + rename).
  */
-export function registerMedia(args: {
+export async function registerMedia(args: {
   kind: "image" | "video";
   url: string;
   description: string;
   model: string;
   poster?: string;
-}): string | null {
+}): Promise<string | null> {
   const p = registrationPath(args.kind);
   if (!p) return null;
   ensureRegistrationFile(p, args.kind);
   const date = new Date().toISOString().slice(0, 16).replace("T", " ");
-  const desc = args.description.replace(/\|/g, "/").replace(/\n/g, " ").trim().slice(0, 100) || "(无描述)";
-  const row = `| ${date} | ${desc} | ${args.model} | ${args.url} |\n`;
+  const desc = sanitizeCell(args.description, 500) || "(无描述)";
+  const model = sanitizeCell(args.model, 100) || "?";
+  const url = sanitizeCell(args.url, 2048);
+  const poster = args.poster ? sanitizeCell(args.poster, 2048) : undefined;
+  const row = `| ${date} | ${desc} | ${model} | ${url} |\n`;
 
-  const existing = fs.readFileSync(p, "utf-8");
-  // Robust marker match — vault may have evolved from "## 预览" (older video-studio)
-  // to "## 预览区" (current). Match either, prefer the earliest occurrence.
-  const candidates = ["\n## 预览区\n", "\n## 预览\n"];
-  let idx = -1;
-  let marker = candidates[0];
-  for (const cand of candidates) {
-    const where = existing.indexOf(cand);
-    if (where !== -1 && (idx === -1 || where < idx)) {
-      idx = where;
-      marker = cand;
+  await withLock(p, () => {
+    const existing = fs.readFileSync(p, "utf-8");
+    // Robust marker match — vault may have evolved from "## 预览" (older video-studio)
+    // to "## 预览区" (current). Match either, prefer the earliest occurrence.
+    const candidates = ["\n## 预览区\n", "\n## 预览\n"];
+    let idx = -1;
+    let marker = candidates[0];
+    for (const cand of candidates) {
+      const where = existing.indexOf(cand);
+      if (where !== -1 && (idx === -1 || where < idx)) {
+        idx = where;
+        marker = cand;
+      }
     }
-  }
-  let preview: string;
-  if (args.kind === "image") {
-    preview = `\n### ${date} · ${desc}\n\n![](${args.url})\n`;
-  } else if (args.poster) {
-    preview = `\n### ${date} · ${desc}\n\n<video controls poster="${args.poster}" src="${args.url}" width="640"></video>\n`;
-  } else {
-    preview = `\n### ${date} · ${desc}\n\n<video controls src="${args.url}" width="640"></video>\n`;
-  }
-  let next: string;
-  if (idx === -1) {
-    next = existing + row + candidates[0] + preview;
-  } else {
-    const head = existing.slice(0, idx);
-    const tail = existing.slice(idx + marker.length);
-    next = head + row + marker + tail + preview;
-  }
-  fs.writeFileSync(p, next, "utf-8");
+    let preview: string;
+    if (args.kind === "image") {
+      preview = `\n### ${date} · ${desc}\n\n![](${url})\n`;
+    } else if (poster) {
+      preview = `\n### ${date} · ${desc}\n\n<video controls poster="${poster}" src="${url}" width="640"></video>\n`;
+    } else {
+      preview = `\n### ${date} · ${desc}\n\n<video controls src="${url}" width="640"></video>\n`;
+    }
+    let next: string;
+    if (idx === -1) {
+      next = existing + row + candidates[0] + preview;
+    } else {
+      const head = existing.slice(0, idx);
+      const tail = existing.slice(idx + marker.length);
+      next = head + row + marker + tail + preview;
+    }
+    atomicWriteFileSync(p, next);
+  });
   return p;
 }
 

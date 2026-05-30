@@ -2,7 +2,7 @@
 name: poster-studio-web
 description: Deploy a local web app (Next.js, http://localhost:3010) for generating cinematic movie / TV / story posters via vault-media MCP. Form-based UI for logline + genre × director picker + typography + aspect ratio → calls GPT-image-2 → renders preview → "pin to vault" writes URL into 图片URL.md. Supports one-brief-four-deliverables (2:3 / 16:9 / 1:1 / 9:16) and motion posters via Seedance image_to_video with 5 named presets. Use this skill WHEN the user wants a GUI for poster generation (not a chat conversation), wants to share a tool with non-prompt-engineer teammates (美术 / 制片 / 编剧), or says "搭一个海报工具 / 网页版海报 / poster studio / 浏览器里出海报 / 海报 GUI / poster maker web app / 装个海报站 / 用网页生成海报". 不适用:服务器/远程部署(本 skill 只为单机 localhost);视频内容生成(用 video-studio);通用聊天(用 transmodal-workstation)。Platform:macOS / Linux(Windows 同学走手动步骤,setup.sh 是 bash)。
 owner: marx
-version: 0.1
+version: 0.1.1
 license: MIT
 cross-tool: false
 ---
@@ -30,10 +30,14 @@ cross-tool: false
 ## 一键部署
 
 ```bash
-# 在 vault 根目录(因为 setup.sh 在 .claude/skills/poster-studio-web/ 下,本 README 假设 skill 已被 Move 到 .claude/skills/。
-# 在 Drafts 阶段则跑:bash <Drafts 路径>/03-skill-B-poster-studio-web/setup.sh)
+# 在 vault 根目录
 bash .claude/skills/poster-studio-web/setup.sh
+# 等价跨平台入口(setup.sh 是 thin wrapper,底层调用 setup.py;Windows 用户请用 WSL)
+python .claude/skills/poster-studio-web/setup.py
 ```
+
+> 媒体生成由 vault-media MCP 执行(GPT-image-2 / Seedance),本 skill 只负责
+> prompt 拼装、UI 编排、URL 登记、本机预览。**不在本进程内调用模型 API。**
 
 脚本会做:
 1. 检测 `node >= 20`,`npm`,vault `.claude/mcp.json` 里有 `vault-media` 条目
@@ -176,11 +180,12 @@ app/components/
 ## 升级 / 重新部署
 
 ```bash
-rm -rf ~/work/poster-studio
-bash .claude/skills/poster-studio-web/setup.sh
+# 推荐:--force 会把旧装备份成 ~/work/poster-studio.backup-<时间戳>,绝不 rm -rf
+bash .claude/skills/poster-studio-web/setup.sh --force
+# 等价:python .claude/skills/poster-studio-web/setup.py --force
 ```
 
-`localStorage` 里的设置不会被 setup.sh 动(那在浏览器里)。
+`localStorage` 里的设置不会被 setup 动(那在浏览器里)。
 要清画廊:`rm 20_Members/{你}/.poster-studio/gallery.jsonl`(或在 UI 上点 "清空画廊")。
 
 > 单文件 cp 升级:
@@ -209,3 +214,4 @@ bash .claude/skills/poster-studio-web/setup.sh
 | 日期 | 改动 | 操作人 |
 |---|---|---|
 | 2026-05-28 | v0.1 首版起草(完整 source/ + setup.sh) | marx(AI 起草) |
+| 2026-05-30 | v0.1.1 跨平台 setup.py(`setup.sh` 退为 thin wrapper) + `--force` 改备份不删除 + 端口/文档跨平台基线对齐(CLAUDE.md §5.x) | marx |

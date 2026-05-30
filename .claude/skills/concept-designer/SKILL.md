@@ -2,7 +2,7 @@
 name: concept-designer
 description: 战锤 40K 级 grimdark / gothic sci-fi 概念设计师。用户说"画一个概念图 / 设计一个角色 / 做 concept art / 给我一张 hero shot / 设计派系徽 / 出一张 keyframe / 画 Mnemosyne / 画银河遗纪 / 画熵烬纪 / 画拉普拉斯 / 画 grimdark / 画战锤风 / 画 warhammer / 画 40k"等触发本 skill。**强制走 6 段管线**(philosophy → reference → silhouette → thumbnail → blockout → detail → polish),**强制商标安全化**(GPT-image-2 会拒 Warhammer/Space Marine 等词,自动翻译成描述性 lore-paraphrase),**强制结合 vault-media MCP**(`generate_image` + `edit_image`),**强制识别 Mnemosyne IP**(用户提银河遗纪相关词时自动切到 IP profile)。出图同时附**网页版工作台**(`webapp/index.html`,本地起 `scripts/server.py` 跑 `localhost:7878`)。不适用于:照片级写实人脸 / 卡通可爱风 / 纯抽象生成艺术 / DAW/3D 建模操作。
 owner: marx
-version: 0.1.0
+version: 0.1.1
 license: MIT
 ---
 
@@ -212,10 +212,10 @@ mcp__vault-media__edit_image(
 
 ```bash
 cd .claude/skills/concept-designer
-python3 scripts/server.py
+python scripts/server.py
 ```
 
-(或在团队 share 后:`bash .claude/skills/concept-designer/scripts/start.sh`)
+(`start.sh` 是 thin wrapper,等价 `bash .claude/skills/concept-designer/scripts/start.sh`;Windows 同学走 `python scripts\server.py`)
 
 服务起在 `http://localhost:7878`。
 
@@ -362,6 +362,16 @@ Claude: [触发 concept-designer + 起 web app]
 MIT. 见 `LICENSE`。
 
 无外部依赖(Python 3 标准库 + vault `.claude/mcp.json` 的 vault-media token)。**跨平台**(mac/Win/Linux 都能跑——前端是浏览器,后端是 Python stdlib)。
+
+## 对外依赖
+
+- vault-media MCP(团队服务器 `mcp.swgn100k.com`):本 skill 通过 vault `.claude/mcp.json` 读 URL + Bearer token,经 HTTP 代理 `generate_image` / `edit_image`。无 API key 嵌在源码。
+- 本机 server 只绑 `127.0.0.1:7878`(不对外暴露;`HOST=` 可改但默认仅 loopback)。
+
+## 更新日志
+
+- v0.1.1 (2026-05-30) — server.py 明确仅绑 `127.0.0.1`(默认 HOST),文档 `python3 → python` 统一到 §5.x;`start.sh` 退为 thin wrapper(逻辑全在 `scripts/server.py`);新增"对外依赖"段。
+- v0.1.0 (2026-05-28) — 首版起草。
 
 ---
 

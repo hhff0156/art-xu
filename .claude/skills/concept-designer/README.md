@@ -63,10 +63,10 @@ bash .claude/skills/concept-designer/scripts/start.sh
 # 浏览器自动打开 http://127.0.0.1:7878
 ```
 
-或者:
+或者(跨平台,等价):
 
 ```bash
-python3 ".claude/skills/concept-designer/scripts/server.py"
+python .claude/skills/concept-designer/scripts/server.py
 ```
 
 UI 走法:

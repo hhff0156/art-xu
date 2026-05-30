@@ -177,11 +177,20 @@ def copy_source(source: Path, dest: Path, force: bool) -> None:
         if not force:
             raise SystemExit(
                 f"{dest} already exists.\n"
-                f"  Either:  rm -rf '{dest}'  &&  rerun\n"
-                f"  Or pass: --force  (will delete and re-deploy)"
+                f"  Re-run with --force to back up & redeploy.\n"
+                f"  (--force never deletes; it renames to a timestamped backup dir.)"
             )
-        info(f"--force: removing existing {dest}")
-        shutil.rmtree(dest)
+        ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        backup = dest.parent / f"{dest.name}.backup-{ts}"
+        info(f"--force: renaming existing {dest} -> {backup}")
+        dest.rename(backup)
+        env_in_backup = backup / ".env.local"
+        if env_in_backup.is_file():
+            print(
+                f"\n   Your previous .env.local is at {env_in_backup}\n"
+                "   — copy STUDIO_USER / MCP_URL / MCP_AUTH / NEXT_PUBLIC_* "
+                "values into the new .env.local if you customized them.\n"
+            )
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(source, dest)
 

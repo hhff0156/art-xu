@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   else list.push(card);
 
   try {
-    saveCharacters(list);
+    await saveCharacters(list);
     return NextResponse.json({ character: card });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 500 });
@@ -55,7 +55,7 @@ export async function DELETE(req: Request) {
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
   const list = loadCharacters().filter((c) => c.id !== id);
   try {
-    saveCharacters(list);
+    await saveCharacters(list);
     return NextResponse.json({ deleted: id });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 500 });

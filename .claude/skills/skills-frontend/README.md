@@ -95,3 +95,4 @@ WORKSTATION_USER=<你的目录名> python ".claude/skills/skills-frontend/server
 ## Changelog
 - v0.1 · 2026-05-27 · 起草
 - v0.2 · 2026-05-28 · generalize:去掉所有 marx / IDB / Mnemosyne 硬编码,改成按 WORKSTATION_USER + 自动发现 IP;进 `.claude/skills/` 成为团队 skill
+- v0.2.1 · 2026-05-30 · server 显式 `allow_reuse_address`;PORT-REGISTRY 描述修正为团队 SSOT(`20_Members/marx/skills-board/PORT-REGISTRY.md`,team-wide)

@@ -122,7 +122,7 @@ export async function POST(req: Request) {
       });
       // Append to gallery so the result is visible across page refresh
       try {
-        appendGallery({
+        await appendGallery({
           id: task.id,
           kind: "video",
           model: "ffmpeg concat",

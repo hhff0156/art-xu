@@ -120,7 +120,7 @@ export async function POST(req: Request) {
 
       // Persist to gallery.jsonl
       try {
-        appendGallery({
+        await appendGallery({
           id: task.id,
           kind,
           model: TOOL_TO_MODEL[body.tool] ?? body.tool,
@@ -140,7 +140,7 @@ export async function POST(req: Request) {
       // Optionally register to 视频URL.md / 图片URL.md
       if (body.register) {
         try {
-          registerMedia({
+          await registerMedia({
             kind,
             url,
             description: body.prompt ?? "",
