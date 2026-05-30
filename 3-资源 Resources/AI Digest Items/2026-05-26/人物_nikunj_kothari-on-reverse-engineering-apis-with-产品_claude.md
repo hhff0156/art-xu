@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Nikunj_Kothari]] on Reverse-Engineering APIs with [[产品_Claude_Code]] ([原推](https://x.com/nikunj/status/2058783316753686558)) #ai/agents #ai/codegen
 

@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:06:18.818Z
+placeholder_links: true
 ---
 # [[人物_Peter_Steinberger]] — 给 [[公司_OpenClaw]] 瘦身、给 skill 作者提醒
 

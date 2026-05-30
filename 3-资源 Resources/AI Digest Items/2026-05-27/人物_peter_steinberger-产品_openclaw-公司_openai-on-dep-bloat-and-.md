@@ -18,6 +18,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:16:41.657Z
+placeholder_links: true
 ---
 # [[人物_Peter_Steinberger]] ([[产品_OpenClaw]] / [[公司_OpenAI]]) on dep bloat and writing leaner [[概念_Skill_File]]s
 

@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:02:46.307Z
+placeholder_links: true
 ---
 # Anthropic philosopher Amanda Askell on fake blog posts under her name
 

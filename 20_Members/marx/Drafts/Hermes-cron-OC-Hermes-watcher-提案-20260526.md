@@ -6,6 +6,7 @@ type: 提案
 status: 已部署 · 等首次跑后回评
 aliases:
   - oc-hermes-watcher cron 提案
+placeholder_links: true
 ---
 
 > [!success] 已部署 · 2026-05-26

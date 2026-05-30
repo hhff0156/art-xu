@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:23:08.778Z
+placeholder_links: true
 ---
 # Nikunj Kothari on VCs who ship code ([原推文](https://x.com/nikunj/status/2058927145519562867))
 

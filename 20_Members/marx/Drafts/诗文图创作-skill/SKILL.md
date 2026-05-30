@@ -14,6 +14,7 @@ description: >-
 owner: marx
 version: 0.1
 license: MIT
+placeholder_links: true
 ---
 
 # 诗文图创作 —— 文字/诗 × 图 的合成工坊

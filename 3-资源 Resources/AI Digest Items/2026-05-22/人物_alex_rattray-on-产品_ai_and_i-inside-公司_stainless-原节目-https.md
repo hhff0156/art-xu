@@ -20,6 +20,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/人物/人物_Alex_Rattray]] on [[3-资源 Resources/AI Digest wiki/产品/产品_AI_and_I]]: Inside [[3-资源 Resources/AI Digest wiki/公司/公司_Stainless]] ([原节目](https://www.youtube.com/playlist?list=PLuMcoKK9mKgHtW_o9h5sGO2vXrffKHwJL))
 

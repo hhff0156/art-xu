@@ -78,7 +78,7 @@
 ## 关联产出
 
 - md 源（已升级到 PARA 正式位置）：[[MCP-API-Hooks-CLI 概念关系图解]]
-- 演示稿（vault 内）：[[MCP-API-Hooks-CLI 概念关系图解.reveal.js.html]]
+- 演示稿（vault 内）：`MCP-API-Hooks-CLI 概念关系图解.reveal.js.html`（HTML 演示资产）
 - 演示稿（离线包，单文件可独立播放）：`~/Downloads/MCP-API-Hooks-CLI-deck-20260525/`
 - 图片素材：`20_Members/marx/attachments/{concept-cover,api-foundation,cli-terminal,mcp-protocol,hooks-bell,matrix-2x2}-20260525.png`
 

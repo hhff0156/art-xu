@@ -22,6 +22,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-26T23:46:34.413Z
+placeholder_links: true
 ---
 # [[人物_Ivan_Burazin]] (Daytona) on [[人物_Matt_Turck]] — why AWS and Azure cannot run autonomous AI ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
 

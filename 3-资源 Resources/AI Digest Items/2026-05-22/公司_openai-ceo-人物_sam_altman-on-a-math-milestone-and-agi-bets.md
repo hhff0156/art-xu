@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/公司/公司_OpenAI]] CEO [[3-资源 Resources/AI Digest wiki/人物/人物_Sam_Altman]] on a math milestone and AGI bets ([原推文](https://x.com/sama/status/2057203171198636251))
 

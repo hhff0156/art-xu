@@ -15,6 +15,7 @@ related:
   - "[[20_Members/marx/openclaw-workspace/SOUL]]"
   - "[[20_Members/marx/hermes-workspace/SOUL]]"
   - "[[CLAUDE.md]]"
+placeholder_links: true
 ---
 
 # 团队级 Agent 部署模板包（草稿）

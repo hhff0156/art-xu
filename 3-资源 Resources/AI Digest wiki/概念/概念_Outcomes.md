@@ -8,6 +8,7 @@ created: 2026-05-24
 last_updated: 2026-05-24
 reference_count: 7
 tags: [ai-digest, 概念, minimal-content, anthropic]
+placeholder_links: true
 ---
 
 # Outcomes

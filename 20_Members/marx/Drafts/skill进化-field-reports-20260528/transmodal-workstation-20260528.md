@@ -6,6 +6,7 @@ date: "2026-05-28"
 severity: "难受"
 status: queued
 tags: [skill进化, field-report, hotfix-pattern]
+placeholder_links: true
 ---
 
 # Field Report · transmodal-workstation · 2026-05-28

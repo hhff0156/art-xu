@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Thariq]] on Distilling Legacy Codebases ([thread part 1](https://x.com/trq212/status/2058576195000660319) · [part 2](https://x.com/trq212/status/2058576196481200223)) #ai/codegen
 

@@ -22,6 +22,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Yann_LeCun]] on Leaving [[公司_Meta]], Breaking the LLM Paradigm, & Why [[人物_Geoffrey_Hinton]] Is Wrong ([[产品_Unsupervised_Learning]] Ep 86 — [Redpoint AI 频道](https://www.youtube.com/@RedpointAI)) #ai/world-models #ai/research
 

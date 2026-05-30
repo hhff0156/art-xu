@@ -34,8 +34,8 @@
 
 ## 提建议时必须尊重的 vault 约束
   - 这是 Obsidian vault，不是普通 repo；.md 按 Obsidian Flavored Markdown：
-    双链 [[笔记]]、嵌入 ![[..]]、callout > [!type]、YAML frontmatter、#标签。
-  - 不破坏已有链接：不要把 [[wikilink]] 改写成普通 Markdown 链接；
+    双链 [[笔记]]、嵌入 ![[..]]、callout > [!type]、YAML frontmatter、#标签。 <!-- placeholder: 三个 wikilink 是语法示例 -->
+  - 不破坏已有链接：不要把 [[wikilink]] 改写成普通 Markdown 链接； <!-- placeholder: wikilink 是语法示例 -->
     重命名 / 移动类建议必须先点出反向链接影响。
   - 核心资产红区（连"建议改动"都要标【高风险·必须人工 review】，不轻易给改它们的 diff）：
       · canon/  超canon/  _canon-* 路径（IP 根基，污染代价极高）；

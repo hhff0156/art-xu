@@ -18,6 +18,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:06:18.818Z
+placeholder_links: true
 ---
 # [[人物_Peter_Yang]] — Codex vs Claude、Tokenmaxxing、Systems-first
 

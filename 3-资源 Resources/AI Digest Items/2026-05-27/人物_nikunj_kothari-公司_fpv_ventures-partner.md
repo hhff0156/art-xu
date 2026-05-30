@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:31:31.874Z
+placeholder_links: true
 ---
 # [[人物_Nikunj_Kothari]] — [[公司_FPV_Ventures]] partner
 

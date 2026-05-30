@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # Mnemosyne 银河遗纪 IP — Concept Designer 专属档案
 
 > 这是 marx 自己的 IP「银河遗纪 / Mnemosyne」的视觉档案。当 skill 检测到用户在做 Mnemosyne 相关 concept art 时,**必须**加载这份档案而不是通用 grimdark pack。

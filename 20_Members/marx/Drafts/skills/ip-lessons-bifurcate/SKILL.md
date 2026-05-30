@@ -8,6 +8,7 @@ parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]
 upstream:
   - "[[跨纪元-创作lessons-v1.0]] · 二分原则"
   - "[[CLAUDE]] · Lesson 工作流指令映射"
+placeholder_links: true
 ---
 
 # ip-lessons-bifurcate · lessons 二分入库(v0.2 stub)

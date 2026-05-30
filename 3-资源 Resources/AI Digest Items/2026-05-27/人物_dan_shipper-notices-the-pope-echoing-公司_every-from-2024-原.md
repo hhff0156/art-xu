@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:54:32.927Z
+placeholder_links: true
 ---
 # [[人物_Dan_Shipper]] notices the Pope echoing [[公司_Every]] from 2024 ([原推](https://x.com/danshipper/status/2058962119287038145))
 

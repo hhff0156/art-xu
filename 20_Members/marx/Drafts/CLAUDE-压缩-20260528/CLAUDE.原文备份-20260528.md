@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # AI 助手写盘边界（团队协作规则）
 
 适用范围：本 vault 内所有 AI 写盘类插件（Claudian / Copilot / Smart Connections 等）。

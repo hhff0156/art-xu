@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # transmodal-workstation 跨会话引用提案
 
 - **状态**:草稿(governance-class,等 marx 确认/执行)

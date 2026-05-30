@@ -23,7 +23,8 @@ export interface LaunchSpec {
 
 const workApp = (name: string) => path.join(os.homedir(), "work", name);
 
-/** Map a localhost port to how to start the app that should own it. */
+/** Map a localhost port to how to start the app that should own it.
+ *  Authority: 20_Members/marx/skills-board/PORT-REGISTRY.md. */
 export function launchSpecForPort(port: number): LaunchSpec | null {
   switch (port) {
     case 3010:
@@ -31,17 +32,25 @@ export function launchSpecForPort(port: number): LaunchSpec | null {
     case 3020:
       return { cwd: workApp("video-studio"), cmd: "npm", args: ["run", "dev"] };
     case 3030:
-      return { cwd: workApp("song-master"), cmd: "npm", args: ["run", "dev"] };
-    case 3040:
-      return { cwd: workApp("marx-dashboard"), cmd: "npm", args: ["run", "dev"] };
+      // skills-board ships with a Python serve.py in the vault itself, not in
+      // ~/work. Run it from the vault path so build_board.py outputs and the
+      // HTML resolve.
+      return {
+        cwd: path.join(config.vaultRoot, "20_Members/marx/skills-board"),
+        cmd: "python",
+        args: ["serve.py"],
+      };
     case 8731:
       // 文案工作台 is a python server launched from the vault root.
       return {
         cwd: config.vaultRoot,
-        cmd: "python3",
+        cmd: "python",
         args: [".claude/skills/skills-frontend/server.py"],
       };
     default:
+      // Ports not in PORT-REGISTRY (e.g. 3040 marx-dashboard, 3001
+      // song-master) intentionally fall through to null — /go tells the user
+      // to start the app manually instead of binding the wrong process.
       return null;
   }
 }

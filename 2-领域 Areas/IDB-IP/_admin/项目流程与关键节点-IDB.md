@@ -15,9 +15,13 @@ ACCESS_LEVEL: CREATOR
 
 # IDB 项目流程与关键节点
 
+> [!info] 📌 路径别名约定（2026-05-30 治理批次添加）
+> 本文档中出现的 `剧本/{故事名}/` 是**逻辑别名**,实际写入路径为 `1-项目 Projects/IDB/{故事名}/`。
+> 详见 [[CLAUDE-IDB]] §动态映射 + [[README-IDB]] §3.3 实际路径表。
+
 > 文档编号：IDB-档-2026-FLW
 > 文档类型：流程总览 / 关键节点速查
-> 上游文档：`README.md`（IDB-档-2026-000）+ `剧本/README.md`（IDB-档-2026-SCR）
+> 上游文档：[[README-IDB]](IDB-档-2026-000) + [[剧本-README-IDB]](IDB-档-2026-SCR)
 > ACCESS LEVEL：CREATOR
 > 生效时间：2026-05-15
 

@@ -22,6 +22,7 @@ tags:
 aliases:
   - 未来工作 = 与 AI 对话框操作?
   - chat 框还是 agent 编队
+placeholder_links: true
 ---
 
 # AI builder 谈未来工作形态-对话框还是 agent 编队

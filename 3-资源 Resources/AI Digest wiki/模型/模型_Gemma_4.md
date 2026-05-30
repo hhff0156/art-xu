@@ -8,6 +8,7 @@ created: 2026-05-24
 last_updated: 2026-05-24
 reference_count: 34
 tags: [ai-digest, 模型, minimal-content]
+placeholder_links: true
 ---
 
 # Gemma 4

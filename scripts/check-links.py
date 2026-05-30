@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""
-company-brain vault 链接完整性巡检 v1.2
+r"""
+company-brain vault 链接完整性巡检 v1.3.1
 
 检查所有 markdown 文件中的 [[wikilink]] 是否能解析到实际存在的笔记。
 
@@ -26,12 +26,14 @@ company-brain vault 链接完整性巡检 v1.2
 - 归档文件**作为目标**可被解析(避免引用归档报 dangling)
 - 但**作为源**不扫描其内部 wikilink(归档本身不维护)
 
-豁免机制(v1.2):
+豁免机制(v1.3):
 1. 文件级:frontmatter 加 `placeholder_links: true` → 整文件所有 link 不计入 dangling
 2. 模式级:target 匹配以下模式之一即豁免:
    - 单字符占位:^[XYZ]$
-   - lesson 编号占位:^L-\\d{3}$
+   - lesson 编号占位:^L-\d{3}$
    - 文档编号 XXX 占位:.*-XXX$, ^LES-XXX$
+3. 行内级(v1.3 新增):同行含 `<!-- placeholder: ... -->` HTML 注释 → 该行所有 link 豁免
+   兑现 LINKS v1.2 文档 §3.2 承诺。
 
 输出:
 - 默认:human-readable 报告
@@ -51,15 +53,24 @@ VAULT_ROOT = Path(__file__).parent.parent.resolve()
 # v1.2:拆分 INDEX_SKIP / SCAN_SKIP
 # INDEX_SKIP:这些目录的文件不出现在 basename 索引里(无法被引用)
 # SCAN_SKIP:这些目录的 .md 不扫描其 wikilink(不作为源)
+#
+# v1.3.1 (2026-05-30):移除 "attachments" 从 INDEX_SKIP_DIRS。
+# 原假设:attachments 里只有图片,索引/不索引都不影响。实际:
+#   1. attachments 里的图片是 ![[image.png]] 嵌入的合法目标,不索引→误报
+#   2. marx 在 20_Members/marx/attachments/ 放了真实的 .md 日志(图片URL.md /
+#      concept-designer-log.md),作为目标被引用,不索引→误报
+# 经实测,移除该 skip 让 170 → 83 dangling(-87 误报)。
 INDEX_SKIP_DIRS = {
     ".obsidian", ".claude", ".claudian", ".git", ".github",
     "node_modules",
     # 注意:不再 skip "4-归档 Archives"(归档可作为引用目标)
-    # attachments 仍 skip 因为里面没 wikilink + 不影响目标解析
-    "attachments",
+    # 注意:不再 skip "attachments"(v1.3.1,图片+log.md 都是合法目标)
 }
+# scan-skip 仍包含 attachments(里面通常没有 wikilink 源,且 marx 的 log.md
+# 已被 placeholder_links 豁免兜底)
 SCAN_SKIP_DIRS = INDEX_SKIP_DIRS | {
     "4-归档 Archives",  # 归档作为「源」时不扫,但作为「目标」可被找到
+    "attachments",      # attachments 作为「源」不扫(里面通常无 wikilink)
 }
 
 # 匹配 wikilink:[[target]] 或 ![[target]]
@@ -68,6 +79,9 @@ WIKILINK_RE = re.compile(r"!?\[\[([^\]\n]+?)\]\]")
 # 代码块识别
 FENCE_RE = re.compile(r"^(?:```|~~~)")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+
+# v1.3:行内豁免注释——同行含 <!-- placeholder: ... --> 则该行 wikilink 全部豁免
+INLINE_PLACEHOLDER_RE = re.compile(r"<!--\s*placeholder:")
 
 # v1.2:豁免 target 模式
 EXEMPT_TARGET_PATTERNS = [
@@ -127,8 +141,10 @@ def collect_all_notes() -> Tuple[Set[str], Dict[str, List[Path]]]:
     return all_basenames, by_basename
 
 
-def extract_wikilinks(content: str) -> List[Tuple[int, str]]:
-    """从 markdown 内容里提取 wikilink,跳过代码块。返回 [(line_no, target), ...]"""
+def extract_wikilinks(content: str) -> List[Tuple[int, str, bool]]:
+    """从 markdown 内容里提取 wikilink,跳过代码块。返回 [(line_no, target, inline_exempt), ...]
+    inline_exempt: 该行是否含 <!-- placeholder: ... --> 注释(v1.3)
+    """
     results = []
     in_fenced = False
     for i, line in enumerate(content.splitlines(), start=1):
@@ -137,6 +153,8 @@ def extract_wikilinks(content: str) -> List[Tuple[int, str]]:
             continue
         if in_fenced:
             continue
+        # v1.3:行内豁免标记(在去 inline code 之前判断,允许豁免标记在反引号内或外)
+        inline_exempt = bool(INLINE_PLACEHOLDER_RE.search(line))
         cleaned = INLINE_CODE_RE.sub("", line)
         for m in WIKILINK_RE.finditer(cleaned):
             target = m.group(1).strip()
@@ -158,7 +176,7 @@ def extract_wikilinks(content: str) -> List[Tuple[int, str]]:
                 target = target.split(" §", 1)[0].strip()
             if not target:
                 continue
-            results.append((i, target))
+            results.append((i, target, inline_exempt))
     return results
 
 
@@ -208,7 +226,7 @@ def scan() -> Tuple[List[Dict], List[Dict], Dict]:
         if file_exempt:
             exempt_files_count += 1
 
-        for line_no, target in extract_wikilinks(content):
+        for line_no, target, inline_exempt in extract_wikilinks(content):
             total_wikilinks += 1
             if resolve_wikilink(target, all_basenames, by_basename):
                 continue
@@ -217,6 +235,10 @@ def scan() -> Tuple[List[Dict], List[Dict], Dict]:
             entry = {"file": rel_file, "line": line_no, "target": target}
             if file_exempt:
                 entry["reason"] = "file_frontmatter_placeholder_links"
+                exempted.append(entry)
+            elif inline_exempt:
+                # v1.3:行内豁免(同行 <!-- placeholder: ... -->)
+                entry["reason"] = "inline_placeholder_comment"
                 exempted.append(entry)
             elif is_pattern_exempt(target):
                 entry["reason"] = "pattern_placeholder"
@@ -238,7 +260,7 @@ def scan() -> Tuple[List[Dict], List[Dict], Dict]:
 
 
 def print_human(dangling: List[Dict], exempted: List[Dict], summary: Dict, show_exempted: bool) -> None:
-    print(f"📊 vault 链接巡检报告 (v1.2)")
+    print(f"📊 vault 链接巡检报告 (v1.3.1)")
     print(f"=" * 60)
     print(f"vault root:        {summary['vault_root']}")
     print(f"已索引笔记:        {summary['notes_indexed']}")

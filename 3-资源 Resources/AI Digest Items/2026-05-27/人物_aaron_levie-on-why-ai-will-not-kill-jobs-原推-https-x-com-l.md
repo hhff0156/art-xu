@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:54:32.927Z
+placeholder_links: true
 ---
 # [[人物_Aaron_Levie]] on why AI will not kill jobs ([原推](https://x.com/levie/status/2059025559896883489))
 

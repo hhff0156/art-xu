@@ -7,6 +7,7 @@ aliases: [浙创中心 OPC 公文版, OPC 运营请示]
 status: draft
 version: V2.0-公文版
 companion: "[[20_Members/marx/Drafts/浙创中心 AI 电影工业 OPC 社区运营建设方案.md]]"
+placeholder_links: true
 ---
 
 # 关于由宁波十万光年文创有限公司承接浙创中心 AI 电影工业 OPC 社区运营的请示报告

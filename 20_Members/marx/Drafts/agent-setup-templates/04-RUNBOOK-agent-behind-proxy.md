@@ -9,6 +9,7 @@ tags:
 created: 2026-05-26
 source: marx 版 RUNBOOK-agent-behind-proxy v0.2(团队级模板化)
 适用: Hermes / OpenClaw / Claude Code / 其它 agent 框架
+placeholder_links: true
 ---
 
 # RUNBOOK — 在本地 TUN 代理(Clash/Mihomo 类)下跑 Agent 框架的避坑指南

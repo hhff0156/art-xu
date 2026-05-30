@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780067193535-q8nnciedv",
+  "providerId": "claude",
+  "title": "评估Obsidian Vault迁移必要性与代价",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780067193536,
+  "updatedAt": 1780070703754,
+  "lastResponseAt": 1780070609930,
+  "sessionId": "117d3da1-9cfb-47f0-9d5c-f07bf97a44f7",
+  "providerState": {
+    "providerSessionId": "117d3da1-9cfb-47f0-9d5c-f07bf97a44f7"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 1362,
+    "cacheReadInputTokens": 158665,
+    "contextWindow": 1000000,
+    "contextTokens": 160029,
+    "percentage": 16,
+    "contextWindowIsAuthoritative": true
+  }
+}

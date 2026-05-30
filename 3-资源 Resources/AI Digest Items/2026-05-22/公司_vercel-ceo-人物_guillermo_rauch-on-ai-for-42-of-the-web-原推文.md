@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/公司/公司_Vercel]] CEO [[3-资源 Resources/AI Digest wiki/人物/人物_Guillermo_Rauch]] on AI for 42% of the web ([原推文](https://x.com/rauchg/status/2057212335811620987))
 

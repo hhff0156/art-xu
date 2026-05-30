@@ -16,6 +16,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:46:34.413Z
+placeholder_links: true
 ---
 # [[人物_Peter_Steinberger]] — purging deps from [[产品_OpenClaw]], and a warning on bloated skill descriptions
 

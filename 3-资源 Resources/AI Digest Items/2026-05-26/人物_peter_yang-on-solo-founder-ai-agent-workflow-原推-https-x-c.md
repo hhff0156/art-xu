@@ -17,6 +17,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Peter_Yang]] on Solo-Founder + AI Agent Workflow ([原推](https://x.com/petergyang/status/2058555226479866312)) #ai/agents #ai/products
 

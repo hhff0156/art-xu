@@ -15,6 +15,17 @@ description: >-
   needs Accessibility permission, and Claudian's focus-key has a quirk. Replies
   are read from the Claude Code transcript JSONL. 触发关键词:"把这段发给 Claudian / 让 Claudian 生成图或视频 / 问一下 Claudian / 飞书转发到 Obsidian Claudian" 或 "relay to Claudian / type into Claudian / drive Claudian". macOS only.
 allowed-tools: Bash, Read
+platform: macOS only
+risk: H
+writes_paths: []
+writes_external:
+  - macOS clipboard (pbcopy/pbpaste)
+  - Obsidian GUI window state (keyboard events → Claudian chat)
+  - reads from ~/.claude/projects/**/transcript.jsonl
+needs_user_confirmation: true   # 写盘前/首次触发前必须人工同意
+can_touch_canon: false
+rollback: "kill 当前对话 Obsidian Reload + 清剪贴板"
+audit_status: pending-review    # an 批次,marx 决议 6 待审核
 ---
 
 # Bridge an outside agent into Obsidian's Claudian chat

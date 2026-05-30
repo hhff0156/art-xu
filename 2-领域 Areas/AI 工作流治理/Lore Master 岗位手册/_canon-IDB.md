@@ -5,6 +5,7 @@ created: 2026-05-24
 created_for: "_canon-YAML-schema"
 tags: [lore-master, idb, canon, stub]
 aliases: ["IDB_canon"]
+placeholder_links: true
 ---
 
 # IDB_canon

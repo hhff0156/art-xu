@@ -12,6 +12,7 @@ related:
   - "[[CLAUDE.md]]"
   - "[[20_Members/marx/Drafts/team-claude-skills-入选提案/00-提案]]"
   - "[[20_Members/marx/Drafts/team-claude-skills-入选提案/README.draft]]"
+placeholder_links: true
 ---
 
 # CLAUDE.md §2.1 增补稿：明确 `.claude/skills/` 团队共享边界

@@ -12,6 +12,7 @@ sources:
   - https://x.com/swyx/status/2059463182297747527
 reference_count: 1
 tags: [ai-digest, 概念, full-content]
+placeholder_links: true
 ---
 
 # AI Infra 垂直化

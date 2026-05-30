@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/人物/人物_Nikunj_Kothari]] uses [[3-资源 Resources/AI Digest wiki/产品/产品_Claude]] to digest the SpaceX S-1 ([原推文](https://x.com/nikunj/status/2057242868293816569))
 

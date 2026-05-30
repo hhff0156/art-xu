@@ -17,6 +17,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:54:32.927Z
+placeholder_links: true
 ---
 # [[人物_Peter_Yang]] on Codex vs Claude, tokenmaxxing, and shipping with systems ([原推 1](https://x.com/petergyang/status/2059099566377693305) · [原推 2](https://x.com/petergyang/status/2059070818798465330) · [原推 3](https://x.com/petergyang/status/2059029752858775581))
 

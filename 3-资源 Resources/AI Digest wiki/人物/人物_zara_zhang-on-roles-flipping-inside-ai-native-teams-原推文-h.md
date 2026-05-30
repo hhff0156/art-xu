@@ -8,6 +8,7 @@ created: 2026-05-24
 last_updated: 2026-05-24
 reference_count: 2
 tags: [ai-digest, 人物, stub]
+placeholder_links: true
 ---
 
 # zara zhang-on-roles-flipping-inside-ai-native-teams-原推文-h

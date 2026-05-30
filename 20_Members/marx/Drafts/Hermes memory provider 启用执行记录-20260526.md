@@ -11,6 +11,7 @@ related:
   - "[[20_Members/marx/Drafts/Hermes #17350 修复方案与本机诊断 patch-20260526]]"
   - "[[20_Members/marx/Drafts/Hermes-Agent-安装报告-20260526]]"
 status: Step A + Step D 完成 · 等待真实使用观察
+placeholder_links: true
 ---
 
 # Hermes Memory Provider 启用执行记录 — 2026-05-26

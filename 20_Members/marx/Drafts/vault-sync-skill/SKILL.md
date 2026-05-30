@@ -2,6 +2,7 @@
 name: vault-sync
 description: 安全地把本地 vault 同步到团队最新版本（git pull）。自动处理本地未提交改动（stash → pull → pop）、检测 per-user 配置是否被覆盖、给出文件变更摘要、提示是否需要刷新 Obsidian。触发关键词："vault-sync / 同步 vault / 拉最新 vault / git pull vault / 更新 vault / 团队最新版本 / sync vault". 不适用：解决合并冲突（卡住时停下来让用户人工处理）；不做 push / 不开 PR；不动 .gitignore 之外的团队共享治理文件。
 allowed-tools: Bash, Read
+placeholder_links: true
 ---
 
 # Vault Sync Skill

@@ -21,6 +21,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-26T23:31:31.874Z
+placeholder_links: true
 ---
 # The MAD Podcast — Why AWS and Azure Cannot Run Autonomous AI ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
 

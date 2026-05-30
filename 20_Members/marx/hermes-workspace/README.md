@@ -70,7 +70,7 @@ Hermes 真正读的 SOUL 在 host 的 `~/.hermes/SOUL.md`,**不是** vault 内�
 - 改了 vault 内 → host 上自动跟着变(因为是软链)
 - Hermes 自己**不能改**这个软链指向的文件(SOUL 不可自改)
 
-具体软链命令在 [[20_Members/marx/hermes-workspace/config/deploy.sh|deploy.sh]] 里。
+具体软链命令在 `20_Members/marx/hermes-workspace/config/deploy.sh` 里。
 
 ## 当前状态(2026-05-26)
 

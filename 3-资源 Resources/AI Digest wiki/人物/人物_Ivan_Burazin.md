@@ -8,6 +8,7 @@ created: 2026-05-28
 last_updated: 2026-05-28
 reference_count: 2
 tags: [ai-digest, 人物, stub]
+placeholder_links: true
 ---
 
 # Ivan Burazin

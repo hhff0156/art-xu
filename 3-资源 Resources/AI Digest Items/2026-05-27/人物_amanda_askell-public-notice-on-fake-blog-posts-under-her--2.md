@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:46:34.413Z
+placeholder_links: true
 ---
 # [[人物_Amanda_Askell]] — public notice on fake blog posts under her name
 

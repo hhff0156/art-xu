@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Guillermo_Rauch]] on Brand ([原推](https://x.com/rauchg/status/2058750970998505505)) #brand
 

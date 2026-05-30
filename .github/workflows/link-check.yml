@@ -42,17 +42,19 @@ jobs:
       - name: Compare with main baseline
         id: main_check
         run: |
-          git stash --include-untracked || true
-          git checkout origin/main -- scripts/check-links.py 2>/dev/null || cp scripts/check-links.py /tmp/check-links-pr.py
-          # 切到 main 跑同一个脚本(用 PR 分支版本以保持脚本逻辑一致)
-          git checkout origin/main -- . 2>/dev/null || true
-          if [ -f /tmp/check-links-pr.py ]; then
-            cp /tmp/check-links-pr.py scripts/check-links.py
+          # v1.3 改进:用 git worktree 把 main 检出到独立目录,不动 PR 工作区(更稳健)
+          git fetch origin main --depth=1 || true
+          git worktree add /tmp/main-baseline origin/main 2>/dev/null || true
+          if [ -d /tmp/main-baseline ]; then
+            # 用 PR 版本的脚本(保持逻辑一致),针对 main 的内容跑
+            ( cd /tmp/main-baseline && python3 "$GITHUB_WORKSPACE/scripts/check-links.py" --json > /tmp/main-report.json ) \
+              || echo '{"summary":{"dangling_count":0,"total_wikilinks":0,"health_pct":100}}' > /tmp/main-report.json
+            git worktree remove /tmp/main-baseline --force 2>/dev/null || true
+          else
+            echo '{"summary":{"dangling_count":0,"total_wikilinks":0,"health_pct":100}}' > /tmp/main-report.json
           fi
-          python3 scripts/check-links.py --json > /tmp/main-report.json 2>/dev/null || echo '{"summary":{"dangling_count":0,"total_wikilinks":0,"health_pct":100}}' > /tmp/main-report.json
           MAIN_DANGLING=$(python3 -c "import json; print(json.load(open('/tmp/main-report.json'))['summary']['dangling_count'])")
           echo "main_dangling=$MAIN_DANGLING" >> $GITHUB_OUTPUT
-          git stash pop || true
 
       - name: Comment on PR
         uses: actions/github-script@v7

@@ -9,6 +9,7 @@ tags:
 created: 2026-05-26
 source: RUNBOOK-agent-behind-proxy.md §6
 status: 待 review-then-merge 到 SOUL.md
+placeholder_links: true
 ---
 
 # OpenClaw Phase 2 红线 · SOUL.md 增补草稿

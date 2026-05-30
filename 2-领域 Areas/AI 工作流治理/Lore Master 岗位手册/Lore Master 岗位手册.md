@@ -7,6 +7,7 @@
 最后更新: 2026-05-21
 maintainer: ["@marx"]
 ACCESS LEVEL: PLATFORM
+placeholder_links: true
 ---
 
 # Lore Master 岗位手册 · 入口

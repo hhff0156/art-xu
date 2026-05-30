@@ -13,6 +13,7 @@ related:
   - "[[CLAUDE.md]]"
   - "[[20_Members/marx/Drafts/CLAUDE-md-§2.1-增补-claude-skills团队共享-20260526]]"
   - "[[20_Members/marx/Drafts/team-claude-skills-入选提案/00-提案]]"
+placeholder_links: true
 ---
 
 # CLAUDE.md §5 增补稿：明确"工具偏好"的两个 HTML skill 已团队共享

@@ -12,6 +12,7 @@ tags:
   - AI-Digest
   - wikilink
   - 链接治理
+placeholder_links: true
 ---
 
 # AI Digest 链接命名规范

@@ -34,7 +34,7 @@ updated: 2026-05-20
 
 | Skill | 教 Claude Code 怎么 |
 |---|---|
-| `obsidian-markdown` | 处理 `.md` 文件（[[wikilinks]] / callouts / frontmatter 等 Obsidian 独有语法） |
+| `obsidian-markdown` | 处理 `.md` 文件（`[[wikilinks]]` / callouts / frontmatter 等 Obsidian 独有语法） |
 | `obsidian-bases` | 处理 `.base` 文件（Obsidian 的数据库功能） |
 | `json-canvas` | 处理 `.canvas` 文件（Obsidian 的空间笔记地图） |
 | `defuddle` | 网页内容清洗工具（去广告、导航栏，节省 token） |

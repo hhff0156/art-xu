@@ -13,6 +13,7 @@ target_files:
   - .claude/skills/transmodal-workstation/source/app/api/chat/route.ts
   - .claude/skills/transmodal-workstation/SKILL.md
 source_of_truth: ~/work/transmodal-workstation/(marx 本机验证已稳)
+placeholder_links: true
 ---
 
 # transmodal-workstation:把 abort + ESC 全套同步到 source/(提案)

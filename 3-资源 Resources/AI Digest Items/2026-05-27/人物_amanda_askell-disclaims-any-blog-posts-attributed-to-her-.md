@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:54:32.927Z
+placeholder_links: true
 ---
 # [[人物_Amanda_Askell]] disclaims any blog posts attributed to her ([原推](https://x.com/AmandaAskell/status/2058994218484338726))
 

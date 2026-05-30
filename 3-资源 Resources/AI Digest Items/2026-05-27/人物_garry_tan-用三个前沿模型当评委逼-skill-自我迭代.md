@@ -16,6 +16,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:06:18.818Z
+placeholder_links: true
 ---
 # [[人物_Garry_Tan]] — 用三个前沿模型当评委逼 skill 自我迭代
 

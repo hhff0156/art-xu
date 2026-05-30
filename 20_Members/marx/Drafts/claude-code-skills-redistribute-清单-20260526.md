@@ -15,6 +15,7 @@ related:
   - "[[20_Members/marx/Drafts/agent-setup-templates/05-skills-选用方法论]]"
   - "[[20_Members/marx/工具栈 README]]"
   - "[[CLAUDE.md]]"
+placeholder_links: true
 ---
 
 # Claude Code Skills · 团队 redistribute 可行性清单（仅起草）

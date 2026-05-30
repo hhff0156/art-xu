@@ -34,9 +34,9 @@
 
 ### 3. 执行裁决
 
-通过的：lead 对 Claudian 说 "把 [[lesson 标题]] 晋升到团队层"
+通过的：lead 对 Claudian 说 "把 [[lesson 标题]] 晋升到团队层" <!-- placeholder: 占位符,使用时替换为真实 lesson -->
 
-驳回的：lead 对 Claudian 说 "驳回 [[lesson 标题]]"，**并在该 lesson 笔记正文末尾追加一段"评审意见"**（手写，不让 Claudian 代笔），让作者下次知道改什么再来提名。
+驳回的：lead 对 Claudian 说 "驳回 [[lesson 标题]]" <!-- placeholder: 占位符,使用时替换 -->，**并在该 lesson 笔记正文末尾追加一段"评审意见"**（手写，不让 Claudian 代笔），让作者下次知道改什么再来提名。
 
 ### 4. 记录
 

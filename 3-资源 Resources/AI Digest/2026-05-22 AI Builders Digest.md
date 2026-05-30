@@ -9,6 +9,7 @@ tags:
   - follow-builders
 language: bilingual
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # AI Builders Digest — 2026-05-22
 

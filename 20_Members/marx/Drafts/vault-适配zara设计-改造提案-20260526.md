@@ -22,6 +22,7 @@ related:
 aliases:
   - vault 适配 zara 改造
   - zara 思路 vault 化
+placeholder_links: true
 ---
 
 # vault 适配 zara 设计 · 跨工具改造提案

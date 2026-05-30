@@ -16,6 +16,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:23:08.778Z
+placeholder_links: true
 ---
 # Garry Tan on a self-improving agent recipe with LLM-as-judge evals ([原推文](https://x.com/garrytan/status/2059148823403082154))
 

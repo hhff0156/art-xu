@@ -19,6 +19,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:23:08.778Z
+placeholder_links: true
 ---
 # Peter Yang on tokenmaxxing, system-building, and Codex vs Claude ([原推文](https://x.com/petergyang/status/2059029752858775581))
 

@@ -8,6 +8,7 @@ status: minimal-content
 created: 2026-05-25
 last_updated: 2026-05-26
 tags: [ai-digest, 概念, 训练范式, peft]
+placeholder_links: true
 ---
 
 # Fine-tuning(微调)

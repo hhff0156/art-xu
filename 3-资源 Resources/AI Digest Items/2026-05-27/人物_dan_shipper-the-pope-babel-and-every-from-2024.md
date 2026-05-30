@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:40:26.111Z
+placeholder_links: true
 ---
 # [[人物_Dan_Shipper]] — the Pope, Babel, and Every from 2024
 

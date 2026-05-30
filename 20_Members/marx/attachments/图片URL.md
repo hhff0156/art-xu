@@ -31,13 +31,48 @@ created: 2026-05-27
 | 2026-05-29 | 银河遗纪 派系重设·灵能圣殿「升灵凤」简化版定调（正面升凤 + 顶部灵能光盘，极简厚剪影；玉白版为本地 PIL 衍生 `![[mnm-faction-psyker-ascendphoenix-jade-20260529.png]]`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/482d897451660a748994310e.png |
 | 2026-05-29 | 银河遗纪 派系重设·共生联合体「蜮缠」定调（三钩爪螺旋归一/三巴纹变体，白剪影；病态绿版为本地 PIL 衍生 `![[mnm-faction-symbiotic-coil-green-20260529.png]]`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/2e5f6d3f1ca92d3fc1b35ee8.png |
 | 2026-05-29 | 银河遗纪 派系重设·虚空行者「蚀」定调（日蚀残月 + 钻石环爆点，白剪影；冷蓝版为本地 PIL 衍生 `![[mnm-faction-void-eclipse-blue-20260529.png]]`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/8615b8c56ae8132608094e92.png |
-| 2026-05-29 | 拉普拉斯徽演化·基（摇篮纪·地球）衔尾蛇 整齐锯齿齿环（白剪影；上色版本地 PIL 衍生） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/b58ac4cc70527f117748a8e3.png |
-| 2026-05-29 | 拉普拉斯徽演化·G1（大探索纪）尊格·生角 齿环衔尾·头生一对后掠角 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/328e3871693c7b2d5bfa84d6.png |
-| 2026-05-29 | 拉普拉斯徽演化·G2（大繁荣·初）尊格·戴冠鬃 角壮+头颈脊鬃 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/583334d8ca23cab808a0a294.png |
-| 2026-05-29 | 拉普拉斯徽演化·G3（大繁荣·盛）尊格·龙首 角+鬃+须中式龙化 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/0478000c9335e4de9a7c00da.png |
-| 2026-05-29 | 拉普拉斯徽演化·G4（顶点·永镇）尊格·龙化登基 满威龙首 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/fb1e75a8f1792280d2ef726d.png |
+| 2026-05-30 | 拉普拉斯宗主国徽（✅ 定稿）· 刻度仪器衔尾蛇（粗壮蛇环 + 蛇身刻度，接 G8 偏刻环；冷蓝；演化系列已放弃，定为单枚。本地版 `![[lap-laplace-final-blue-20260530.png]]`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/f3c28bdb828f3ccb8cb7b9f5.png |
+| 2026-05-30 | 银河遗纪 B层学派思潮 · **熵归**徽（✅定稿·向熵下坠崩散楔，熵光冷紫；本地 `mnm-school-entropy-descent-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/6d27baceed30299e8dc9c0f9.png |
+| 2026-05-30 | 银河遗纪 B层学派思潮 · **人本派**徽（✅定稿·挺立封印碑，骨色；与熵归镜像对峙；本地 `mnm-school-humanist-standing-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/224075c1fb7e681bb791910d.png |
+| 2026-05-30 | 银河遗纪 B层 · 诸子百家**统摄徽**（✅定稿·简册下端松脱；朱砂白文印；本地 `mnm-zhuzi-hundredschools-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/67f2999866b1d043a3fe3e35.png |
+| 2026-05-30 | 银河遗纪 B层 · 诸子分徽**儒**（圭表·万物皆数；本地 `mnm-zhuzi-ru-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/e4138e9d85e2e230380b5e5a.png |
+| 2026-05-30 | 银河遗纪 B层 · 诸子分徽**道**（太极开口环；本地 `mnm-zhuzi-dao-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/02a08c603decd44b669db656.png |
+| 2026-05-30 | 银河遗纪 B层 · 诸子分徽**墨**（矩+准绳，规避共济会误读；本地 `mnm-zhuzi-mo-20260530-*`；规矩备选稿 eebf1ddb8ae9b78a84c0d315） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/e848144d9f7161655b7e69f1.png |
+| 2026-05-30 | 银河遗纪 B层 · 诸子分徽**法**（权衡天平；本地 `mnm-zhuzi-fa-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/cbd2fe1bb99778907fdbf287.png |
+| 2026-05-30 | 银河遗纪 B层 · 诸子分徽**兵**（交叠戈钺；本地 `mnm-zhuzi-bing-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/ad9e4f69373b905e0e39d47c.png |
+| 2026-05-30 | 银河遗纪 B层 · 诸子分徽**阴阳**（五行环；本地 `mnm-zhuzi-yinyang-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5214f013236878d229cc35c4.png |
+| 2026-05-30 | 银河遗纪 C层 · 基因三子派**净化派**（赵·对称洁净兽颅；赭金；本地 `mnm-gene-purify-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/6da0bbc687f7ff608a2d0abc.png |
+| 2026-05-30 | 银河遗纪 C层 · 基因三子派**突变派**（魏·畸角分叉兽颅；赭金；本地 `mnm-gene-mutate-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/3b6d836e5d4a4b9bb1768031.png |
+| 2026-05-30 | 银河遗纪 C层 · 基因三子派**复制派**（韩·双颅克隆叠印；赭金；本地 `mnm-gene-clone-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/46fb1647da592fcf6c6fbae9.png |
+| 2026-05-30 | 银河遗纪 C层 · **摇篮印**（大出走·船群离世界；暮蓝；本地 `mnm-era-cradle-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/6d74dfa77a3c7a6b6501e496.png |
+| 2026-05-30 | 银河遗纪 C层 · **探索印**（分形航迹树；远航青；本地 `mnm-era-explore-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/722829bfff521a0a451c7dfb.png |
+| 2026-05-30 | 银河遗纪 C层 · **繁荣印**（星河长城环+日轮·永镇星河；深金；本地 `mnm-era-prosper-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/940f1af003d41789453568ec.png |
+| 2026-05-30 | 银河遗纪 C层 · **衰退印**（一统之环碎裂；锈红；本地 `mnm-era-decline-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/37bb9880fbea98ebd037f40c.png |
+| 2026-05-30 | 银河遗纪 C层 · **熵烬印**（星河旋臂断绝成孤岛；熵光冷紫；本地 `mnm-era-ember-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/11233580b784deccbd2dd5a1.png |
 
 ## 预览区
+
+### 2026-05-30 · 银河遗纪 学派思潮层(B) + 进阶批次(C) ✅定调
+
+> 设计哲学/路线图 [[20_Members/marx/银河遗纪徽记-设计哲学与路线图-20260530]]；分批定调：[[20_Members/marx/银河遗纪徽记-B1B2-熵归人本-定调预览|B1B2 熵归↔人本]] · [[20_Members/marx/银河遗纪徽记-B3-诸子百家-定调预览|B3 诸子百家]] · [[20_Members/marx/银河遗纪徽记-C1-基因三子派-定调预览|C1 基因三子派]] · [[20_Members/marx/银河遗纪徽记-C2-纪元章印-定调预览|C2 纪元章印]]
+
+**B · 熵归 ↔ 人本派（IP 主轴对峙）**
+
+| 熵归 | 人本派 |
+|:---:|:---:|
+| ![[mnm-school-entropy-descent-20260530-color.png]] | ![[mnm-school-humanist-standing-20260530-color.png]] |
+
+**B · 诸子百家 学派印谱**
+
+![[mnm-zhuzi-yinpu-20260530.png]]
+
+**C · 基因三子派（母徽→净化/突变/复制）**
+
+![[mnm-gene-trizu-strip-20260530.png]]
+
+**C · 五纪元章印 时间线**
+
+![[mnm-era-timeline-20260530.png]]
 
 ### 2026-05-29 · 芒种题画诗 ✅定稿（诗文图创作 · 本地 Pillow 精确合成 · 非 COS）
 

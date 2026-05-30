@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-23T03:07:06.997Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/人物/人物_Swyx]] on the local-first stack winning
 

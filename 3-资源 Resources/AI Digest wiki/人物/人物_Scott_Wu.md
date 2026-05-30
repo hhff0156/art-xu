@@ -8,6 +8,7 @@ created: 2026-05-24
 last_updated: 2026-05-28
 reference_count: 3
 tags: [ai-digest, 人物, full-content]
+placeholder_links: true
 ---
 
 # Scott Wu

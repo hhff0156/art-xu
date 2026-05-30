@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # marx · 草稿区
 
 Claudian / 其他 AI 工具默认把生成内容写到这里（按 CLAUDE.md「AI 助手写盘边界」章节）。

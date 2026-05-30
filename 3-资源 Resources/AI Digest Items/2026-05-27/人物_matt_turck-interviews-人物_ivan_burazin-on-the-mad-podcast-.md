@@ -20,6 +20,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-26T23:14:05.114Z
+placeholder_links: true
 ---
 # [[人物_Matt_Turck]] interviews [[人物_Ivan_Burazin]] on The MAD Podcast — "Why AWS and Azure Cannot Run Autonomous AI – Ivan Burazin (Daytona)" ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
 

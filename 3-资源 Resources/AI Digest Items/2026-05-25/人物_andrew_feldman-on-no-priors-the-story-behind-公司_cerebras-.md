@@ -17,6 +17,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-24T23:06:58.008Z
+placeholder_links: true
 ---
 # [[人物_Andrew_Feldman]] on No Priors: The Story Behind [[公司_Cerebras]]' $63B IPO ([原视频](https://www.youtube.com/watch?v=jeop9wfb9jU))
 

@@ -89,17 +89,22 @@ async function vaultIndex(root: string): Promise<string[]> {
 
 const toPosix = (p: string) => p.split(sep).join("/");
 
+type ResolveResult =
+  | { kind: "ok"; abs: string }
+  | { kind: "ambiguous"; candidates: string[] }
+  | { kind: "not-found" };
+
 async function resolveVaultPath(
   root: string,
   target: string,
-): Promise<string | null> {
+): Promise<ResolveResult> {
   const clean = toPosix(target).replace(/^\/+/, "");
 
   // 1) Exact path under the vault root (covers fully-rooted links).
   const direct = resolve(root, clean);
   if (direct === root || direct.startsWith(root + sep)) {
     try {
-      if ((await stat(direct)).isFile()) return direct;
+      if ((await stat(direct)).isFile()) return { kind: "ok", abs: direct };
     } catch {
       /* not a direct hit — fall through to index lookup */
     }
@@ -116,11 +121,20 @@ async function resolveVaultPath(
     if (relLc === targetLc || relLc.endsWith("/" + targetLc)) suffixHits.push(abs);
     else if (relLc.split("/").pop() === baseLc) baseHits.push(abs);
   }
-  // Prefer a path-suffix match; among ties, the shortest path (closest to
-  // Obsidian's "shortest unique path" behaviour).
-  const pick = (arr: string[]) =>
-    arr.length ? [...arr].sort((a, b) => a.length - b.length)[0] : null;
-  return pick(suffixHits) ?? pick(baseHits);
+  const toRel = (abs: string) => toPosix(abs.slice(root.length + 1));
+
+  // Suffix match wins over basename match. Refuse to silently pick when more
+  // than one file matches — old behaviour ("shortest path wins") could grab
+  // the wrong file and was a latent bug.
+  if (suffixHits.length === 1) return { kind: "ok", abs: suffixHits[0] };
+  if (suffixHits.length > 1) {
+    return { kind: "ambiguous", candidates: suffixHits.map(toRel) };
+  }
+  if (baseHits.length === 1) return { kind: "ok", abs: baseHits[0] };
+  if (baseHits.length > 1) {
+    return { kind: "ambiguous", candidates: baseHits.map(toRel) };
+  }
+  return { kind: "not-found" };
 }
 
 export async function GET(req: NextRequest) {
@@ -136,26 +150,36 @@ export async function GET(req: NextRequest) {
   }
 
   const root = resolve(config.vaultRoot);
-  const abs = await resolveVaultPath(root, target);
-  if (!abs) {
-    return NextResponse.json({ error: "not found" }, { status: 404 });
+  const resolved = await resolveVaultPath(root, target);
+  if (resolved.kind === "not-found") {
+    return NextResponse.json({ ok: false, error: "not found" }, { status: 404 });
   }
+  if (resolved.kind === "ambiguous") {
+    // Refuse to guess. Surface the candidate list so the caller (chat UI / a
+    // human pasting a wikilink) can disambiguate by full path.
+    return NextResponse.json(
+      { ok: false, error: "ambiguous", candidates: resolved.candidates },
+      { status: 409 },
+    );
+  }
+  const abs = resolved.abs;
 
   // Defense in depth: never serve anything outside the vault.
   if (abs !== root && !abs.startsWith(root + sep)) {
-    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
   }
 
-  const type = MIME[extname(abs).toLowerCase()];
+  const ext = extname(abs).toLowerCase();
+  const type = MIME[ext];
   if (!type) {
-    return NextResponse.json({ error: "unsupported file type" }, { status: 415 });
+    return NextResponse.json({ ok: false, error: "unsupported file type" }, { status: 415 });
   }
 
   let size: number;
   try {
     size = (await stat(abs)).size;
   } catch {
-    return NextResponse.json({ error: "read failed" }, { status: 500 });
+    return NextResponse.json({ ok: false, error: "read failed" }, { status: 500 });
   }
 
   const baseHeaders: Record<string, string> = {
@@ -163,6 +187,16 @@ export async function GET(req: NextRequest) {
     "Accept-Ranges": "bytes",
     "Cache-Control": "private, max-age=3600",
   };
+
+  // SVG and PDF can execute scripts when loaded as top-level documents. Lock
+  // them down so they can only be rendered passively (e.g. inside <img>) — no
+  // inline scripts, no external network. Adding nosniff prevents a browser
+  // from re-interpreting them as HTML based on payload sniffing.
+  if (ext === ".svg" || ext === ".pdf") {
+    baseHeaders["X-Content-Type-Options"] = "nosniff";
+    baseHeaders["Content-Security-Policy"] =
+      "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox";
+  }
 
   const toWeb = (start?: number, end?: number) =>
     Readable.toWeb(

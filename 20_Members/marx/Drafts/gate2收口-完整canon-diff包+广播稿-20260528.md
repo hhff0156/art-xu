@@ -17,6 +17,7 @@ tags:
   - 广播
   - hermes
   - 审稿系统
+placeholder_links: true
 ---
 
 # gate2 收口 · 完整 canon diff 包

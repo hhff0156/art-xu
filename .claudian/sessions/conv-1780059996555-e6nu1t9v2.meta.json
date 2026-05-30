@@ -4,6 +4,20 @@
   "title": "优化超模态工作台左侧导航栏功能设计",
   "titleGenerationStatus": "success",
   "createdAt": 1780059996556,
-  "updatedAt": 1780060001584,
-  "sessionId": null
+  "updatedAt": 1780071144669,
+  "lastResponseAt": 1780070829066,
+  "sessionId": "14e0a853-610f-4867-a208-afd7f68d8448",
+  "providerState": {
+    "providerSessionId": "14e0a853-610f-4867-a208-afd7f68d8448"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 626,
+    "cacheReadInputTokens": 478488,
+    "contextWindow": 1000000,
+    "contextTokens": 479116,
+    "percentage": 48,
+    "contextWindowIsAuthoritative": true
+  }
 }

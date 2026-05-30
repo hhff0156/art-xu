@@ -12,6 +12,7 @@ target_files:
   - .claude/skills/transmodal-workstation/source/app/components/MessageBody.tsx  # 改写 preprocessWikilinks
   - .claude/skills/transmodal-workstation/SKILL.md  # 可选:加一行说明
 source_of_truth: ~/work/transmodal-workstation/(marx 本机已验证 200/404/traversal)
+placeholder_links: true
 ---
 
 # transmodal-workstation:让本地附件图在网页里渲染,同步到 source/(提案)

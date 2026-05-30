@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # Vault IP 绑定(读 视觉风格.md 自动喂)
 
 > 用户的 vault 里每个 IP 都有 `视觉风格.md`(IDB 6 个故事都有,Mnemosyne 有派系徽 / 字标 / 星球设计)。本 reference 教 Claude 怎么把笔记里的"导演锚 + 色温 + 配色 + 镜头语言"映射到 7 段式骨架的槽位。

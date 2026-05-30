@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # vault-sync skill 草稿 — 移动指引
 
 按 [[CLAUDE.md]] §"治理类改动的执行边界"，新增团队共享 skill 属治理类改动，由 AI 起草、由你执行 Move + commit。

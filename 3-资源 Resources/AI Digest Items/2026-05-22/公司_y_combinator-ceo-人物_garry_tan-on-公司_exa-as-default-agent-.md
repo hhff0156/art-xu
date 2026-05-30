@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/公司/公司_Y_Combinator]] CEO [[3-资源 Resources/AI Digest wiki/人物/人物_Garry_Tan]] on [[3-资源 Resources/AI Digest wiki/公司/公司_Exa]] as default agent search ([原推文](https://x.com/garrytan/status/2057202833251000503))
 

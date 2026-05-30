@@ -18,6 +18,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:23:08.778Z
+placeholder_links: true
 ---
 # Peter Steinberger on dependency dieting and token-efficient skills ([原推文](https://x.com/steipete/status/2058922222790525272))
 

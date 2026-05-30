@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:46:34.413Z
+placeholder_links: true
 ---
 # [[人物_Aaron_Levie]] — why AI doesn't kill jobs, it raises everyone's expectations
 

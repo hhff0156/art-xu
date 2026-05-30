@@ -18,6 +18,7 @@ related:
   - "[[2-领域 Areas/Mnemosyne银河遗纪-IP/超canon/银河遗纪-超世界观-v1.1]]"
   - "[[2-领域 Areas/Mnemosyne银河遗纪-IP/素材/银河遗纪-Logo-视觉资产库]]"
   - "[[CLAUDE.md]]"
+placeholder_links: true
 ---
 
 # 提案: 把 `concept-designer` skill 入 vault `.claude/skills/`

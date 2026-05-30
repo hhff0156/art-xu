@@ -3,13 +3,21 @@ type: governance-proposal
 target: 00_Team/Onboarding/生图生视频-Claudian接入.md
 depends-on: 第一步（00_Team/工具基线/ 已落地）
 created: 2026-05-27
-author: ff4551987 via Claudian
-status: draft-awaiting-review
+original_author: ff4551987 via Claudian（已退场 2026-05-30）
+inherited_by: marx
+inherited_on: 2026-05-30
+inherited_reason: ff4551987 退场，原 owner 字段已转 marx，提案随之接手到 marx Drafts 继续推进
+status: inherited-awaiting-marx-decision
+placeholder_links: true
 ---
 
 # 第二步草案：让 Onboarding 文档指向「工具基线」
 
-> 前置条件：第一步（[[README]]、[[mcp.example.json]]、[[MCP-配置同步指南]]）已经被 Move 到 `00_Team/工具基线/`。
+> [!info] 接手记录（2026-05-30）
+> 本提案原由 ff4551987 起草于 2026-05-27 落 `20_Members/ff4551987/Drafts/工具基线/`。
+> ff4551987 2026-05-30 退场（不在 22 人 org），提案随 [[20_Members/marx/Drafts/审查执行-20260530/B7-ff4551987-迁移删除方案]] 接手到 marx Drafts；正文未做改动，等 marx 决定是否实际推进。
+
+> 前置条件：第一步（[[00_Team/工具基线/README|README]]、[[mcp.example.json]]、[[MCP-配置同步指南]]）已经被 Move 到 `00_Team/工具基线/`。
 
 ## 一、改动范围
 

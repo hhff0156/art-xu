@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:54:32.927Z
+placeholder_links: true
 ---
 # [[人物_Peter_Steinberger]] on the [[产品_OpenClaw]] dependency purge and token-efficient skills ([原推 1](https://x.com/steipete/status/2058922222790525272) · [原推 2](https://x.com/steipete/status/2058917897590673525))
 

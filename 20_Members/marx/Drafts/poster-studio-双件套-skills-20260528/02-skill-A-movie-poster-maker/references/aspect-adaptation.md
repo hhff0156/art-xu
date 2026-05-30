@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 一稿四出(Aspect Adaptation)
 
 > getimg.ai 的标志性 UX:同一个创意自动出 4 个交付件——单页 / banner / social / story。本 reference 解释怎么在 GPT-image-2 上实现。

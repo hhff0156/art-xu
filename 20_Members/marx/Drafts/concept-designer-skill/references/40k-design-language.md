@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # Warhammer 40K 视觉设计语言 — Concept Designer 工作参考
 
 > 本文档由 research agent 于 2026-05-28 调研产出,作为 `concept-designer` skill 的**核心美学引擎**。

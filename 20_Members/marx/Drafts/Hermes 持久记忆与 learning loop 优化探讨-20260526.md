@@ -17,6 +17,7 @@ sources:
   - https://vectorize.io/articles/hermes-agent-memory-providers-compared
   - https://nicolasbustamante.com/blog/agent-memory-engineering
   - https://hermes-agent.nousresearch.com/docs/
+placeholder_links: true
 ---
 
 # Hermes 持久记忆 & Learning Loop 优化探讨

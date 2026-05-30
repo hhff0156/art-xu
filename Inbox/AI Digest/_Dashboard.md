@@ -1,8 +1,9 @@
 ---
 type: ai-digest-dashboard
 auto_updated: true
-last_updated: 2026-05-29T07:03:51
+last_updated: 2026-05-30T07:07:06
 tags: [ai-digest, dashboard, do-not-edit-manually]
+placeholder_links: true
 ---
 
 # 📊 AI Digest Dashboard
@@ -31,13 +32,13 @@ tags: [ai-digest, dashboard, do-not-edit-manually]
 
 | 日期 | 状态 | 时间 | 文件大小 | items 数 | 位置 |
 |---|---|---|---|---|---|
-| 2026-05-29 | ❌ (1) | 07:00:05 | 3.2 KB | 0 | Resources |
+| 2026-05-30 | ❓ in-progress? | 07:00:02 | 15.3 KB | 9 | Resources |
+| 2026-05-29 | ❌ (1) | 07:00:05 | 8.0 KB | 5 | Resources |
 | 2026-05-28 | ✅ | 07:00:04 | 27.0 KB | 12 | Resources |
 | 2026-05-27 | ❓ in-progress? | 08:41:19 | 12.4 KB | 7 | Resources |
 | 2026-05-26 | ✅ | 07:00:01 | 15.3 KB | 9 | Resources |
 | 2026-05-25 | ✅ | 07:00:02 | 15.8 KB | 8 | Resources |
 | 2026-05-24 | ✅ | 07:00:04 | 18.2 KB | 7 | Resources |
-| 2026-05-23 | ✅ | 07:00:04 | 25.8 KB | 11 | Resources |
 
 > items 数 = 主 digest 里 `### H3` 标题数(每个 builder 推文 / 每篇 blog / 每集 podcast 算一个)
 
@@ -45,11 +46,12 @@ tags: [ai-digest, dashboard, do-not-edit-manually]
 
 - ❌ Digest 生成失败:`2026-05-29 ❌ Digest Failed.md`
 
-## 🗄️ 上次自动归档(2026-05-29)
+## 🗄️ 上次自动归档(2026-05-30)
 
 | 文件 | 动作 | 备注 |
 |---|---|---|
 | `2026-05-22 AI Builders Digest.md` | ⏸️ skipped | 有 18 个反链: AI builder 谈未来工作形态-对话框还是 agent 编队.md, MCP-server设计与公司大脑工作流.md, 概念_Forward_Deployed_Engineer.md... |
+| `2026-05-23 AI Builders Digest.md` | ⏸️ skipped | 有 4 个反链: AI builder 谈未来工作形态-对话框还是 agent 编队.md, 概念_RL.md, 模型_Claude_Sonnet_4.6.md... |
 
 ## 📦 待归档候选(实时 · Dataview)
 

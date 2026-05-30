@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/人物/人物_Zara_Zhang]] on roles flipping inside AI-native teams ([原推文](https://x.com/zarazhangrui/status/2057324988009685208))
 

@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:02:46.307Z
+placeholder_links: true
 ---
 # FPV Ventures partner Nikunj Kothari on why VCs must build
 

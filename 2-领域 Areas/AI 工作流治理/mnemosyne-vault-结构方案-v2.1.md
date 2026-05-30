@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # mnemosyne-vault · 结构方案 v2.1
 
 > 用途:9 人团队 IDB + 银河遗纪创作生产专用 vault

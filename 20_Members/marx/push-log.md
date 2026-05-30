@@ -2326,3 +2326,215 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-29 23:13:02 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `3ef65e8` docs(agents): AGENTS.md 重置为 codex/GPT 只读副审指令 — marx
+- `d7be68f` docs(协作分工): 加 codex/GPT 工作指令 SSOT 源文件 — marx
+- `63c538d` docs(协作分工): 新增多 agent 协作分工文档并强化第三方 AI 只读边界 — marx
+- `3d677f9` vault backup: 2026-05-29 21:31:37 — marx
+
+**Changes:**
+
+```
+ .../conv-1780039474223-z00tkaekp.meta.json         |  12 +-
+ .../conv-1780041721020-8lev2e2qh.meta.json         |  12 +-
+ .../conv-1780042173565-9ohc6ukgi.meta.json         |  12 +-
+ .../conv-1780044963826-90082wnwd.meta.json         |  18 +-
+ .../conv-1780046949220-cxm3srnpq.meta.json         |  23 ++
+ .../conv-1780050635915-3i5knw9tc.meta.json         |  23 ++
+ .../conv-1780052204458-854qxrmxg.meta.json         |  23 ++
+ .../conv-1780059996555-e6nu1t9v2.meta.json         |   9 +
+ .../conv-1780061055046-1uy7e7mix.meta.json         |  23 ++
+ 20_Members/marx/AI 协作分工.md                     | 127 ++++++++++
+ ...团队知会-CLAUDE治理语义commit预授权-20260529.md |  53 +++++
+ .../attachments/lap-directions-4up-20260529.png    | Bin 0 -> 357897 bytes
+ .../attachments/lap-levers-compare-20260529.png    | Bin 0 -> 165911 bytes
+ .../lap-ouroboros-base-probe-20260529.png          | Bin 0 -> 855247 bytes
+ .../lap-ouroboros-evolution-strip-20260529.png     | Bin 0 -> 250348 bytes
+ .../lap-ouroboros-g0-color-20260529.png            | Bin 0 -> 74188 bytes
+ .../lap-ouroboros-g0-white-20260529.png            | Bin 0 -> 74240 bytes
+ .../lap-ouroboros-g1-color-20260529.png            | Bin 0 -> 80226 bytes
+ .../lap-ouroboros-g1-white-20260529.png            | Bin 0 -> 75268 bytes
+ .../lap-ouroboros-g2-color-20260529.png            | Bin 0 -> 70326 bytes
+ .../lap-ouroboros-g2-white-20260529.png            | Bin 0 -> 70467 bytes
+ .../lap-ouroboros-g3-color-20260529.png            | Bin 0 -> 103252 bytes
+ .../lap-ouroboros-g3-white-20260529.png            | Bin 0 -> 94217 bytes
+ .../lap-ouroboros-g4-color-20260529.png            | Bin 0 -> 106559 bytes
+ .../lap-ouroboros-g4-white-20260529.png            | Bin 0 -> 94717 bytes
+ .../attachments/lap-step-base-to-g1-20260529.png   | Bin 0 -> 119560 bytes
+ 20_Members/marx/attachments/图片URL.md             |   5 +
+ 20_Members/marx/codex-GPT 工作指令.md              |  98 ++++++++
+ 20_Members/marx/push-log.md                        | 263 +++++++++++++++++++++
+ 20_Members/marx/skills-board/PORT-REGISTRY.md      |  10 +-
+ 20_Members/marx/skills-board/README.md             |   7 +-
+ 20_Members/marx/skills-board/serve.py              |   6 +-
+ 20_Members/marx/skills-board/skills-board.html     |   2 +-
+ 20_Members/marx/工具栈 README.md                   |   5 +-
+ 20_Members/marx/银河遗纪-拉普拉斯徽演化.md         |  93 ++++++++
+ AGENTS.md                                          |  58 +++++
+ 36 files changed, 849 insertions(+), 33 deletions(-)
+```
+
+---
+
+## 2026-05-29 23:32:19 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/governance/codex-onboarding-pr-rule` → `refs/heads/governance/codex-onboarding-pr-rule` (new branch, last 20 commits)
+
+**Commits:**
+
+- `db6ae09` docs(纪实): codex/GPT 副审接入完工纪实(2026-05-29) — marx
+- `36b85ed` docs(governance): CLAUDE.md 补「治理改动 push 优先走 PR」 — marx
+- `ecb0a84` chore(vault): 清理 6 个 0 引用孤儿媒体并补 .gitignore 止血 — marx
+- `3ef65e8` docs(agents): AGENTS.md 重置为 codex/GPT 只读副审指令 — marx
+- `d7be68f` docs(协作分工): 加 codex/GPT 工作指令 SSOT 源文件 — marx
+- `63c538d` docs(协作分工): 新增多 agent 协作分工文档并强化第三方 AI 只读边界 — marx
+- `3d677f9` vault backup: 2026-05-29 21:31:37 — marx
+- `d07260a` chore(skills-审核流): 清理飞书审批 bot 测试残留 (_test-approve-bot) — marx
+- `cd49396` merge: skill 提交 PR #41 _test-approve-bot（经飞书审批） — nbswgn100k-boop
+- `0dbc82d` feat(skills-审核流): 部署 PR 飞书提醒 Action — marx
+- `e44adc8` Merge PR #38: jingle-master v0.1 skill + vault-media mirror_url_to_cos proposal — nbswgn100k-boop
+- `2fb4e66` feat(jingle-master): v0.1 skill + vault-media mirror_url_to_cos proposal + onboarding 产物 — xingdonghao
+- `98cee25` feat(skills-审核流): 建 skill 待审核区 + PR 飞书提醒提案 — marx
+- `2d8f3c8` Merge remote-tracking branch 'origin/main' — marx
+- `ee4a809` docs(CLAUDE): 增治理改动语义 commit 预授权(AI 边做边提交) — marx
+- `f5d504a` feat(transmodal-workstation): 生成媒体标星功能（标星=保留/未标星=草稿） — q283hc
+- `46ec245` feat(银河遗纪): 政体/派系/飞升入 canon 并轨收口 + 广播稿 — marx
+- `5a32ab1` vault backup: 2026-05-29 17:06:12 — marx
+- `1abd2e8` vault backup: 2026-05-29 16:36:11 — marx
+- `dbc1003` chore(诗文图创作): 清理芒种题画诗中间产物 — marx
+
+---
+
+## 2026-05-29 23:39:40 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `HEAD` → `refs/heads/chore/vault-slim-governance-20260529` (new branch, last 20 commits)
+
+**Commits:**
+
+- `db6ae09` docs(纪实): codex/GPT 副审接入完工纪实(2026-05-29) — marx
+- `36b85ed` docs(governance): CLAUDE.md 补「治理改动 push 优先走 PR」 — marx
+- `ecb0a84` chore(vault): 清理 6 个 0 引用孤儿媒体并补 .gitignore 止血 — marx
+- `3ef65e8` docs(agents): AGENTS.md 重置为 codex/GPT 只读副审指令 — marx
+- `d7be68f` docs(协作分工): 加 codex/GPT 工作指令 SSOT 源文件 — marx
+- `63c538d` docs(协作分工): 新增多 agent 协作分工文档并强化第三方 AI 只读边界 — marx
+- `3d677f9` vault backup: 2026-05-29 21:31:37 — marx
+- `d07260a` chore(skills-审核流): 清理飞书审批 bot 测试残留 (_test-approve-bot) — marx
+- `cd49396` merge: skill 提交 PR #41 _test-approve-bot（经飞书审批） — nbswgn100k-boop
+- `0dbc82d` feat(skills-审核流): 部署 PR 飞书提醒 Action — marx
+- `e44adc8` Merge PR #38: jingle-master v0.1 skill + vault-media mirror_url_to_cos proposal — nbswgn100k-boop
+- `2fb4e66` feat(jingle-master): v0.1 skill + vault-media mirror_url_to_cos proposal + onboarding 产物 — xingdonghao
+- `98cee25` feat(skills-审核流): 建 skill 待审核区 + PR 飞书提醒提案 — marx
+- `2d8f3c8` Merge remote-tracking branch 'origin/main' — marx
+- `ee4a809` docs(CLAUDE): 增治理改动语义 commit 预授权(AI 边做边提交) — marx
+- `f5d504a` feat(transmodal-workstation): 生成媒体标星功能（标星=保留/未标星=草稿） — q283hc
+- `46ec245` feat(银河遗纪): 政体/派系/飞升入 canon 并轨收口 + 广播稿 — marx
+- `5a32ab1` vault backup: 2026-05-29 17:06:12 — marx
+- `1abd2e8` vault backup: 2026-05-29 16:36:11 — marx
+- `dbc1003` chore(诗文图创作): 清理芒种题画诗中间产物 — marx
+
+---
+
+## 2026-05-30 00:21:43 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `c5c55ff` feat(transmodal-workstation): 代码块加 Claude 式一键复制按钮 — marx
+- `af45d9e` chore(skill进化): 4 提案标记已通过 + 起草落地确认 — marx
+- `d5a7e60` docs(gitignore): 注释「8 人团队」改为「全员」避免人数过时 — marx
+
+**Changes:**
+
+```
+ .../source/app/components/MessageBody.tsx          | 93 +++++++++++++++++++++-
+ .../transmodal-workstation/source/app/globals.css  | 42 ++++++++++
+ .gitignore                                         |  2 +-
+ .../marx/Drafts/skill进化-落地确认-20260530.md     | 67 ++++++++++++++++
+ .../队列/git-commit-helper/提案/进化提案-2026-05-27.md |  2 +-
+ .../队列/lyric-writing/提案/进化提案-2026-05-28.md |  2 +-
+ .../obsidian-md-to-revealjs/提案/进化提案-2026-05-28.md |  2 +-
+ .../transmodal-workstation/提案/进化提案-2026-05-28.md |  2 +-
+ 8 files changed, 206 insertions(+), 6 deletions(-)
+```
+
+---
+
+## 2026-05-30 00:50:19 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `1050777` feat(transmodal-workstation): 双向 merge v0.2 — 多工作台启动器 ↔ star 媒体功能 — marx
+- `1a48e2b` feat(银河遗纪): 六派系图标补单色+徽章定稿(18图) — marx
+
+**Changes:**
+
+```
+ .../source/app/api/chat/route.ts                   |  18 +
+ .../source/app/api/launch/route.ts                 |  81 ++++
+ .../source/app/api/open-folder/route.ts            |   4 +-
+ .../source/app/api/sessions/route.ts               | 131 ++++++
+ .../source/app/api/workstations/route.ts           | 108 +++++
+ .../source/app/components/ChatView.tsx             |  63 ++-
+ .../source/app/components/MediaLightbox.tsx        |   5 +-
+ .../source/app/components/Sidebar.tsx              | 499 +++++++++++++++++++++
+ .../transmodal-workstation/source/app/go/page.tsx  | 144 ++++++
+ .../transmodal-workstation/source/app/layout.tsx   |  10 +-
+ .../transmodal-workstation/source/lib/convNav.ts   |  39 ++
+ .../transmodal-workstation/source/lib/launchers.ts |  72 +++
+ .../transmodal-workstation/source/lib/runtime.ts   |  38 ++
+ .../source/lib/workstations.ts                     |  88 ++++
+ .../logo-assets/mnm-faction-iron-steel-badge-20260530.png | Bin 0 -> 106178 bytes
+ .../mnm-faction-iron-steel-mono-dark-20260530.png  | Bin 0 -> 123167 bytes
+ .../mnm-faction-iron-steel-mono-light-20260530.png | Bin 0 -> 123189 bytes
+ .../mnm-faction-primal-ochre-badge-20260530.png    | Bin 0 -> 75682 bytes
+ .../mnm-faction-primal-ochre-mono-dark-20260530.png | Bin 0 -> 90630 bytes
+ .../mnm-faction-primal-ochre-mono-light-20260530.png | Bin 0 -> 90901 bytes
+ .../mnm-faction-psyker-purple-badge-20260530.png   | Bin 0 -> 50303 bytes
+ .../mnm-faction-psyker-purple-mono-dark-20260530.png | Bin 0 -> 77702 bytes
+ .../mnm-faction-psyker-purple-mono-light-20260530.png | Bin 0 -> 77547 bytes
+ .../mnm-faction-pure-platinum-badge-20260530.png   | Bin 0 -> 37222 bytes
+ .../mnm-faction-pure-platinum-mono-dark-20260530.png | Bin 0 -> 42923 bytes
+ .../mnm-faction-pure-platinum-mono-light-20260530.png | Bin 0 -> 42399 bytes
+ .../mnm-faction-symbiotic-teal-badge-20260530.png  | Bin 0 -> 57191 bytes
+ .../mnm-faction-symbiotic-teal-mono-dark-20260530.png | Bin 0 -> 63300 bytes
+ .../mnm-faction-symbiotic-teal-mono-light-20260530.png | Bin 0 -> 64196 bytes
+ .../mnm-faction-void-darkpurple-badge-20260530.png | Bin 0 -> 59674 bytes
+ .../mnm-faction-void-darkpurple-mono-dark-20260530.png | Bin 0 -> 68549 bytes
+ .../mnm-faction-void-darkpurple-mono-light-20260530.png | Bin 0 -> 68993 bytes
+ .../素材/银河遗纪-Logo-视觉资产库.md               |  72 ++-
+ 33 files changed, 1354 insertions(+), 18 deletions(-)
+```
+
+---
+
+## 2026-05-30 00:51:26 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `3509907` fix(transmodal-workstation): open-folder 注释 VAULT_PATH → VAULT_ROOT — marx
+
+**Changes:**
+
+```
+ .../skills/transmodal-workstation/source/app/api/open-folder/route.ts   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+---

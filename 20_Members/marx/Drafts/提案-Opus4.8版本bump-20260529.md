@@ -3,6 +3,7 @@ tags: [提案, 模型版本, gate2, 治理]
 created: 2026-05-29
 status: vault源已改 · 待部署+冒烟(Step3-5,marx 在服务器做)
 作者: claudian(起草) → marx(执行)
+placeholder_links: true
 ---
 
 # 提案 · Opus 4.7 → 4.8 全局版本 bump

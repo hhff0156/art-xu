@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:09:47.785Z
+placeholder_links: true
 ---
 # [[人物_Peter_Steinberger]] ([[产品_OpenClaw]] creator) — Killing fat deps & writing lean skills
 

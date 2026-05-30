@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:09:47.785Z
+placeholder_links: true
 ---
 # [[人物_Dan_Shipper]] ([[公司_Every]] CEO) — The Pope, accidentally, on AI
 

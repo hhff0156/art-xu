@@ -5,6 +5,7 @@ created: 2026-05-24
 created_for: "AI Digest 散文引用"
 tags: [ai-digest, 公司, stub]
 aliases: ["公司_Notion"]
+placeholder_links: true
 ---
 
 # 公司_Notion

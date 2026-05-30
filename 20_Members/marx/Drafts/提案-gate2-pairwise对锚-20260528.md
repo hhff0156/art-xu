@@ -15,6 +15,7 @@ related:
   - "[[成稿打分-rubric-v1]]"
   - "[[审稿系统-Hermes]]"
   - "[[打分loop-SOP]]"
+placeholder_links: true
 ---
 
 # 提案 · gate2 补 pairwise 对锚(治 hedging 的更稳一招)

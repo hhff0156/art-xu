@@ -12,6 +12,17 @@ description: >-
   server, and wiring it into Claudian. Follow this skill instead of improvising,
   because it already encodes the non-obvious fixes (async video API, API-Key vs
   AK/SK, macOS SSL certs, npm permissions) that otherwise cause hours of failure.
+platform: macOS + Linux
+risk: H
+writes_paths: []
+writes_external:
+  - 本机安装/运行 MCP server (Python venv + nodejs deps)
+  - 写本机 .claude/mcp.json 配置(含 API key,gitignored)
+  - 调用第三方 API (apiyi / 火山方舟) — 涉及计费
+needs_user_confirmation: true
+can_touch_canon: false
+rollback: "rm -rf venv + 还原 .claude/mcp.json + 撤销 API key"
+audit_status: pending-review    # an 批次,marx 决议 6 待审核
 ---
 
 # Deploy vault-media: 生图 + 生视频 for Claudian

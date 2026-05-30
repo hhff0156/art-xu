@@ -3,6 +3,7 @@ tags: [skills, songwriting, draft, shortlist]
 created: 2026-05-27
 author: marx
 status: 起草中-待 review
+placeholder_links: true
 ---
 
 # 全球写歌类 Claude Code Skills — 候选评估

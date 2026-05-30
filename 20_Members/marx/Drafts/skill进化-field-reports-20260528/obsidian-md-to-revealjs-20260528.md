@@ -6,6 +6,7 @@ date: "2026-05-28"
 severity: "难受"
 status: queued
 tags: [skill进化, field-report, dogfood]
+placeholder_links: true
 ---
 
 # Field Report · obsidian-md-to-revealjs · 2026-05-28

@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # concept-designer — 战锤 40K 级 grimdark 概念设计师 skill
 
 > **状态**: 起草版,放在 `20_Members/marx/Drafts/concept-designer-skill/`,等 review 后 Move 到 `.claude/skills/concept-designer/`。

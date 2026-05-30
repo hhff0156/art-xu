@@ -12,6 +12,7 @@ related:
   - "[[20_Members/marx/Drafts/Hermes memory provider 启用执行记录-20260526]]"
   - "[[20_Members/marx/Drafts/Hermes 持久记忆与 learning loop 优化探讨-20260526]]"
 status: PoC 完成 · 部分可用 · 等数据规模放大后复验
+placeholder_links: true
 ---
 
 # Hermes Step B：中文检索增强 PoC 执行报告

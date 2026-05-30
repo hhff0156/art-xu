@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # Concept Designer Anti-Pattern 清单 — 什么会让你的图塌成 generic AI slop
 
 > 这是负面清单。每次出图前 / 出图后,对照这条清单。**任何一条 hit 都视为不合格**。

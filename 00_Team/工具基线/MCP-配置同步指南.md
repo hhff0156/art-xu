@@ -3,13 +3,14 @@ type: team-baseline-doc
 target: .claude/mcp.json
 template: mcp.example.json
 created: 2026-05-27
-owner: ff4551987
+owner: marx
+previous_owner: ff4551987（已退场 2026-05-30）
 status: draft
 ---
 
 # MCP 配置同步指南
 
-> 配套模板：[[mcp.example.json]]
+> 配套模板：`mcp.example.json`（同目录,非 .md 资产,Obsidian 通过文件浏览器打开）
 > 目标本机文件：`<VAULT_ROOT>/.claude/mcp.json`（**已被 .gitignore，token 不会进 git**）
 
 ## 一、为什么 `.claude/mcp.json` 不进 git

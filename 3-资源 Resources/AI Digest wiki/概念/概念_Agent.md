@@ -8,6 +8,7 @@ created: 2026-05-24
 last_updated: 2026-05-27
 reference_count: 5
 tags: [ai-digest, 概念]
+placeholder_links: true
 ---
 
 # Agent

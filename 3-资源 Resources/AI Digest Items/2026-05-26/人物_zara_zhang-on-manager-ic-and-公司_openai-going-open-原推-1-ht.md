@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Zara_Zhang]] on Manager → IC, and [[公司_OpenAI]] Going Open ([原推 1](https://x.com/zarazhangrui/status/2058640897236140034) · [原推 2](https://x.com/zarazhangrui/status/2058604604422815832)) #ai/careers
 

@@ -2,6 +2,16 @@
 name: readme-updater
 description: Keep README files current with project changes. 触发关键词:"更新 README / 同步文档 / README 过期了 / 补安装说明" 或 "update readme / sync docs / refresh readme". 不适用:生成 API 接口文档(用 api-documenter);不写完整教程站点。
 allowed-tools: Read, Write, Edit, Grep
+platform: any
+risk: H
+writes_paths:
+  - "20_Members/{user}/**README.md"        # 默认只改本人区 README
+  - "1-项目 Projects/**/README.md"          # 项目区 README(团队区,需 marx 确认后才写)
+writes_external: []
+needs_user_confirmation: true   # 改任何团队区 README 前必须人工确认
+can_touch_canon: false
+rollback: "git diff + git checkout 撤销改动"
+audit_status: pending-review
 ---
 
 # README Updater Skill

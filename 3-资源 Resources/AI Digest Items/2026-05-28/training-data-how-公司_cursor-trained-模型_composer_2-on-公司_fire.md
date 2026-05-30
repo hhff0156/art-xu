@@ -18,6 +18,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-27T23:04:25.918Z
+placeholder_links: true
 ---
 # Training Data — How [[公司_Cursor]] Trained [[模型_Composer_2]] on [[公司_Fireworks]] ([原视频](https://www.youtube.com/watch?v=UDTr9yUnLUI))
 

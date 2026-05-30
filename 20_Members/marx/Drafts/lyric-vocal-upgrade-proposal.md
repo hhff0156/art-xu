@@ -4,6 +4,7 @@ created: 2026-05-27
 author: marx
 status: 起草中-待 marx 决定哪几条接
 related: "[[songwriting-skill-integration-proposal]]"
+placeholder_links: true
 ---
 
 # 主题曲大师 · 人声/歌词能力升级提案

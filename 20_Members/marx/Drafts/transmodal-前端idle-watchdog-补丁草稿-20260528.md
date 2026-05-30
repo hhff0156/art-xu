@@ -5,6 +5,7 @@ status: 起草中(待 review)
 owner: marx
 治理类: true
 影响: .claude/skills/transmodal-workstation/source/app/components/ChatView.tsx
+placeholder_links: true
 ---
 
 # 提案 · transmodal 前端 idle watchdog

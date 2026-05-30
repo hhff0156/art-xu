@@ -5,6 +5,7 @@ owner: marx
 version: 0.1
 license: MIT
 cross-tool: false
+placeholder_links: true
 ---
 
 # Poster Studio Web —— 本机网页版电影海报工作台

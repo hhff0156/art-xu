@@ -15,6 +15,7 @@ tags:
   - hermes
   - score-mcp
   - 跨平台脚本基线
+placeholder_links: true
 ---
 
 # 鼓 2 · Hermes 校准锚注入 + 四角色收口 · 精确 diff 包

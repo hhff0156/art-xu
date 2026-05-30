@@ -6,6 +6,7 @@ tags: [运营规划, 战略蓝图, 十万光年, AIGC, 短剧, OPC, HTJC]
 aliases: [十万光年战略蓝图, 运营规划整合版]
 status: final
 version: V1.1
+placeholder_links: true
 ---
 
 # 十万光年 AIGC 文化内容资产战略蓝图

@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 全库机械层扫描 · IDB
 
 | 故事 | 稿件 | 有config | 🟥CRIT | 🟧ERR | 🟨WARN | 判 |

@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-24T23:06:58.008Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/人物/人物_Peter_Steinberger]] on Codex as a long-running refactor partner
 

@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 运动海报预设(5 个)
 
 > 让静态海报"动起来"。AI Motion Poster Generator / Loopa Studio 的核心 UX = **不让用户写自由 prompt,只给 5 个具名预设**。我们在 Seedance 2.0 (`image_to_video`) 上实现同模式。

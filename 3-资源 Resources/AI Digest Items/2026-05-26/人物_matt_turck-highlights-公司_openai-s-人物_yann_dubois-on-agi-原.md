@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Matt_Turck]] highlights [[公司_OpenAI]]'s [[人物_Yann_Dubois]] on AGI ([原推](https://x.com/mattturck/status/2058659995311358332)) #ai/agi #ai/harness
 

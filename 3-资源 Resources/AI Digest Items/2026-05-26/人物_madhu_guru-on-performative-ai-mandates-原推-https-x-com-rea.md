@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Madhu_Guru]] on Performative AI Mandates ([原推](https://x.com/realmadhuguru/status/2058591611245011157)) #ai/enterprise
 

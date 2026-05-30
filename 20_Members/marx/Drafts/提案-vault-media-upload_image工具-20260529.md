@@ -4,6 +4,7 @@ status: draft
 created: 2026-05-29
 author: marx (via Claudian)
 type: 平台层/治理类（团队共享 MCP 服务端）
+placeholder_links: true
 ---
 
 # 提案：给 vault-media MCP 增加 `upload_image` 直传工具

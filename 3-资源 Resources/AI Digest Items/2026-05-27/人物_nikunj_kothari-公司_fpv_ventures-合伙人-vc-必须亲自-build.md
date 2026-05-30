@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:23:36.413Z
+placeholder_links: true
 ---
 # [[人物_Nikunj_Kothari]] — [[公司_FPV_Ventures]] 合伙人:VC 必须亲自 build
 

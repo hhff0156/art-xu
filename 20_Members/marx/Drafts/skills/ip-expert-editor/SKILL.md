@@ -8,6 +8,7 @@ upstream:
   - "[[审稿方法]]"
   - "[[节奏方法]]"
 parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
+placeholder_links: true
 ---
 
 # ip-expert-editor · 责编大师 skill

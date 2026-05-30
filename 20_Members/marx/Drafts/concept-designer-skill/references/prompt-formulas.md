@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # Concept Designer Prompt 配方 — 8 槽语法 & 商标安全词
 
 > 本文档是 skill 内最重要的**操作层**——所有图生成 prompt 必须走这套语法。

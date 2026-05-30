@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-25T23:08:08.594Z
+placeholder_links: true
 ---
 # [[人物_Aaron_Levie]] on CEO AI Psychosis ([原推](https://x.com/levie/status/2058582370253701432)) #ai/agents #ai/enterprise
 

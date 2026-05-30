@@ -27,16 +27,18 @@ export interface Workstation {
   kind: WsKind;
 }
 
-// First-run defaults. Ports confirmed live on this host 2026-05-29:
-//   3040 marx-dashboard (= skills 看板, per user), 8731 文案工作台 (python),
-//   3020 视频工作台, 3010 海报工作台, 3030 主题曲大师 (chat-type).
+// First-run defaults. Ports follow the single-source-of-truth PORT-REGISTRY
+// (20_Members/marx/skills-board/PORT-REGISTRY.md):
+//   3000 transmodal-workstation (hub, this app), 3010 poster-studio-web,
+//   3020 video-studio-web, 3030 skills-board (python serve.py), 8731
+//   skills-frontend 文案工作台. song-master has NO registered port; it's
+//   intentionally absent from SEED until PORT-REGISTRY assigns it one.
 // Order here = render order in the rail.
 const SEED: Workstation[] = [
-  { id: "skills-board", label: "skills 看板", emoji: "🛠", url: "http://localhost:3040", group: "main", kind: "app" },
+  { id: "skills-board", label: "skills 看板", emoji: "🛠", url: "http://localhost:3030", group: "main", kind: "app" },
   { id: "copywriting", label: "文案工作台", emoji: "✍️", url: "http://localhost:8731", group: "main", kind: "app" },
   { id: "video", label: "视频工作台", emoji: "🎬", url: "http://localhost:3020", group: "main", kind: "app" },
   { id: "poster", label: "海报工作台", emoji: "🖼", url: "http://localhost:3010", group: "main", kind: "app" },
-  { id: "song-master", label: "主题曲大师", emoji: "🎵", url: "http://localhost:3030", group: "other", kind: "chat" },
 ];
 
 function dataFile(): string {

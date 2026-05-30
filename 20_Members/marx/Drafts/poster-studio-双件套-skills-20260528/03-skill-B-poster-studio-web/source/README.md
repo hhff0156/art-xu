@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # Poster Studio Web
 
 A local Next.js web app for generating cinematic movie / TV / story posters via the team's `vault-media` MCP (GPT-image-2 + Seedance 2.0). Built on top of the [Ideogram-derived 7-block prompt schema](https://docs.ideogram.ai/using-ideogram/prompting-guide) with a bilingual genre × director-anchor enum covering 古装 / 民国 / 港风 / 仙侠 / 现代都市 + 王家卫 / 张艺谋 / 徐克 / 毕赣 / 是枝裕和 / 伯格曼 / Nolan / Villeneuve etc.

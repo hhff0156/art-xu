@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:54:32.927Z
+placeholder_links: true
 ---
 # [[人物_Nikunj_Kothari]] on why a VC has to build ([原推](https://x.com/nikunj/status/2058927145519562867))
 

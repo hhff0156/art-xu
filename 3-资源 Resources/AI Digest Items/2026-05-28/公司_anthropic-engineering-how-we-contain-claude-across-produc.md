@@ -16,6 +16,7 @@ tags:
   - ai-content-item
   - ai-source/blog
 generated_at: 2026-05-27T23:04:25.918Z
+placeholder_links: true
 ---
 # [[公司_Anthropic]] Engineering — How we contain Claude across products ([原文](https://www.anthropic.com/engineering/how-we-contain-claude))
 

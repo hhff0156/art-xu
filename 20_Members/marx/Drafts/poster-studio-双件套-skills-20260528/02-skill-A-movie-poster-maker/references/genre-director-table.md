@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 类型 × 导演锚 双语 enum(完整版)
 
 > 每条 tuple `(类型, 导演)` 解析为四元组 `(palette, lighting, visual-anchor, typography)`。这是英文向工具(Ideogram / getimg.ai / Civitai)都没覆盖到的中文 IP 空白。

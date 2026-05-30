@@ -102,7 +102,7 @@ open http://localhost:3001
    belt/head 选择、melisma 放哪、第二遍重复怎么变化避免单调。
 ```
 
-20 张完整 prompt 速查表见 [[Drafts/music-composition-tryout.html]]。
+20 张完整 prompt 速查表见 `Drafts/music-composition-tryout.html`（HTML 资产，浏览器打开）。
 
 ---
 

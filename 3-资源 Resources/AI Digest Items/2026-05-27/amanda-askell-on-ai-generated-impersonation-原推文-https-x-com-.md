@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:23:08.778Z
+placeholder_links: true
 ---
 # Amanda Askell on AI-generated impersonation ([原推文](https://x.com/AmandaAskell/status/2058994218484338726))
 

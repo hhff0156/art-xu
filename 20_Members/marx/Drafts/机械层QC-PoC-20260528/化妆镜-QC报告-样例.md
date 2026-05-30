@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 机械层 QC 报告 · 化妆镜叙事稿.md
 
 - 故事:化妆镜

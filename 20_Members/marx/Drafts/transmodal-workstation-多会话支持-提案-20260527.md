@@ -10,6 +10,7 @@ decisions:
 target_files:
   - .claude/skills/transmodal-workstation/source/app/components/ChatView.tsx
   - .claude/skills/transmodal-workstation/SKILL.md
+placeholder_links: true
 ---
 
 # transmodal-workstation 多会话支持(skill source 改造提案)

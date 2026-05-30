@@ -1,7 +1,7 @@
 # ======================================
 # Code Owners · company-brain vault
 # 创建:2026-05-23
-# 最后更新:2026-05-24(治理 pack v2 + Mnemosyne-银河遗纪 路径修正)
+# 最后更新:2026-05-30(移除已出 org 成员 xingyuwu717 + 补 Mnemosyne 红区保护 + 修 IDB canon 实际路径 + 加 .claude/skills/ 与 AGENTS.md 红区)
 # ======================================
 # 语法:路径(空格用 \ 转义) + owner GitHub 用户名(@开头)
 # 当 PR 触碰对应路径时,owner 会被自动请求 review
@@ -20,20 +20,38 @@
 /3-资源\ Resources/平台层-方法论银行/  @nbswgn100k-boop
 /3-资源\ Resources/方法论/             @nbswgn100k-boop
 
-# --- IDB 项目 / 银河遗纪项目 / IDB-IP 知识库:团队 member 可审 ---
-/1-项目\ Projects/IDB/         @dingan323424-dev @xingyuwu717
-/1-项目\ Projects/Mnemosyne-银河遗纪/    @dingan323424-dev @xingyuwu717
-/2-领域\ Areas/IDB-IP/         @dingan323424-dev @xingyuwu717
+# --- IDB 项目 / 银河遗纪项目 / IDB-IP / Mnemosyne-IP 知识库:团队 member 可审 ---
+# 2026-05-30 移除 @xingyuwu717(已出 org);@dingan323424-dev = 成员 an
+/1-项目\ Projects/IDB/                       @dingan323424-dev
+/1-项目\ Projects/Mnemosyne-银河遗纪/         @dingan323424-dev
+/2-领域\ Areas/IDB-IP/                       @dingan323424-dev
+/2-领域\ Areas/Mnemosyne银河遗纪-IP/          @dingan323424-dev
 
-# --- IP 核心 _canon / _admin:仍由 marx 把关(覆盖上一段的 IDB-IP/) ---
-/2-领域\ Areas/IDB-IP/_canon/ @nbswgn100k-boop
-/2-领域\ Areas/IDB-IP/_admin/ @nbswgn100k-boop
+# --- IP 核心 canon / 超canon / _canon-* / _admin:仍由 marx 把关(覆盖上一段) ---
+# IDB:实际 canon 路径为 canon/(不是 _canon/);保留 _canon/ 兼容历史
+/2-领域\ Areas/IDB-IP/canon/                          @nbswgn100k-boop
+/2-领域\ Areas/IDB-IP/_canon/                         @nbswgn100k-boop
+/2-领域\ Areas/IDB-IP/_admin/                         @nbswgn100k-boop
+# Mnemosyne:canon 模式 B(超canon/ + 各纪元 _canon-{X}特定/)
+/2-领域\ Areas/Mnemosyne银河遗纪-IP/超canon/           @nbswgn100k-boop
+/2-领域\ Areas/Mnemosyne银河遗纪-IP/_admin/            @nbswgn100k-boop
+# Mnemosyne 各纪元 _canon-* 子单元(任何路径段以 _canon- 开头都属红区)
+/2-领域\ Areas/Mnemosyne银河遗纪-IP/**/_canon-*/       @nbswgn100k-boop
+# 任意 IP 的 task/lessons 与方法论银行(按 vault CLAUDE.md §0 红区清单)
+/1-项目\ Projects/IDB/task/lessons/                   @nbswgn100k-boop
+/2-领域\ Areas/IDB-IP/方法论银行/                     @nbswgn100k-boop
+/2-领域\ Areas/Mnemosyne银河遗纪-IP/方法论银行/       @nbswgn100k-boop
 
 # --- 治理与协议:必须 marx 审 ---
-/CLAUDE.md   @nbswgn100k-boop
-/首页.md     @nbswgn100k-boop
-/.gitignore  @nbswgn100k-boop
-/.github/    @nbswgn100k-boop
+/CLAUDE.md      @nbswgn100k-boop
+/AGENTS.md      @nbswgn100k-boop
+/首页.md        @nbswgn100k-boop
+/.gitignore     @nbswgn100k-boop
+/.gitattributes @nbswgn100k-boop
+/.github/       @nbswgn100k-boop
+
+# --- 团队共享 Claude skill 资产:必须 marx 审 ---
+/.claude/skills/ @nbswgn100k-boop
 
 # --- 模板:必须 marx 审(改了影响全员) ---
 /_templates/ @nbswgn100k-boop

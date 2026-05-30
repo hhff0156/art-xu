@@ -8,6 +8,7 @@ tags:
   - 治理类
   - 工作台
   - skills
+placeholder_links: true
 ---
 
 # 文案工作台 · 9 个 skill 草稿索引

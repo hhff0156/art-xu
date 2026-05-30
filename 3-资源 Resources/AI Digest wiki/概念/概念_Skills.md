@@ -8,6 +8,7 @@ created: 2026-05-24
 last_updated: 2026-05-24
 reference_count: 53
 tags: [ai-digest, 概念, minimal-content]
+placeholder_links: true
 ---
 
 # Skills

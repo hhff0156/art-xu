@@ -1,6 +1,19 @@
 ---
 name: feishu-cc-bridge-deploy
 description: 在 macOS 上把 Feishu/Lark ↔ Claude 桥接部署成 launchd 后台轮询服务,让单一 owner 在飞书私聊里跟一个 LLM(默认 claude-sonnet-4-6 经 apiyi)对话,并自动接住 owner 发来的图片(下载/落盘到 vault attachments/喂多模态 LLM/写 inbox 索引)。同时提供 8 个工具:vault read / list / search、Mermaid 渲图、飞书云文档、reveal.js 演示、HTML 站、Obsidian Canvas。**这不是 upstream `lark-channel-bridge` npm 包**,是自研 Python polling bot,适合单设备私人 assistant 场景。触发关键词:"部署飞书 bot / marx openclaw 智能体 / 飞书私人助理 / 配 polling daemon"。
+platform: macOS only
+risk: H
+writes_paths:
+  - "20_Members/{user}/attachments/**"     # 飞书来图落盘
+  - "Inbox/**"                              # 图索引
+writes_external:
+  - launchd 服务 ai.openclaw.feishu-polling
+  - ~/.openclaw/feishu-polling-bot.py + 配置
+  - 调用飞书 Open API + apiyi LLM (计费)
+needs_user_confirmation: true
+can_touch_canon: false
+rollback: "launchctl unload + rm -rf ~/.openclaw"
+audit_status: pending-review
 ---
 
 # Deploy: Feishu polling-bot (macOS, always-on, single-owner)

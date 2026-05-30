@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:14:05.114Z
+placeholder_links: true
 ---
 # [[人物_Peter_Steinberger]] (maintainer of [[产品_OpenClaw]])
 

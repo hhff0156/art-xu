@@ -5,6 +5,7 @@ author: marx
 scope: project
 status: draft
 target: CLAUDE.md §"图片 / 视频生成工作流（Claudian 行为规则）" → "图生视频补充（image_to_video / text_to_video）" → 第 2 条
+placeholder_links: true
 ---
 
 # CLAUDE.md 微调提案：给 `<video poster=...>` 加一句跨会话约束

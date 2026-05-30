@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/人物/人物_Swyx]] on the [[3-资源 Resources/AI Digest wiki/概念/概念_Agent_Labs]] thesis ([原推文](https://x.com/swyx/status/2057119153337545096))
 

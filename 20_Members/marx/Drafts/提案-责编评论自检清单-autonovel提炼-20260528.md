@@ -14,6 +14,7 @@ related:
   - "[[评论审稿大师]]"
   - "[[成稿打分-rubric-v1]]"
   - "[[机械层QC-PoC-20260528/README]]"
+placeholder_links: true
 ---
 
 # 提案 · 责编/评论自检清单(autonovel 提炼)

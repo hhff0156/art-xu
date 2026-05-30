@@ -6,6 +6,7 @@ date: "2026-05-28"
 severity: "难受"
 status: queued
 tags: [skill进化, field-report, post-mortem]
+placeholder_links: true
 ---
 
 # Field Report · lyric-writing · 2026-05-28

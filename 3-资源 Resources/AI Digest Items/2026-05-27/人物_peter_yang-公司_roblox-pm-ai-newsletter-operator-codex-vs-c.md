@@ -17,6 +17,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:09:47.785Z
+placeholder_links: true
 ---
 # [[人物_Peter_Yang]] ([[公司_Roblox]] PM, AI newsletter operator) — Codex vs Claude, tokenmaxxing, and systems-first shipping
 

@@ -5,6 +5,7 @@ created: 2026-05-27
 author: marx (via Claudian)
 status: draft
 tags: [skill-spec, music, IP, 主题曲, draft]
+placeholder_links: true
 ---
 
 # 🎵 主题曲大师 · Skill 规格文档 v0.1

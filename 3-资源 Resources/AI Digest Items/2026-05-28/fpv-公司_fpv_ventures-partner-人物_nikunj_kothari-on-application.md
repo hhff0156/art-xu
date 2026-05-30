@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T23:04:25.918Z
+placeholder_links: true
 ---
 # FPV [[公司_FPV_Ventures]] partner [[人物_Nikunj_Kothari]] on application companies
 

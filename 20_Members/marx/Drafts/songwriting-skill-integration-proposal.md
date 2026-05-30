@@ -4,6 +4,7 @@ created: 2026-05-27
 author: marx
 status: 起草中-待 marx 执行
 related: "[[songwriting-skills-shortlist]]"
+placeholder_links: true
 ---
 
 # 接入 `music-composition` skill — 执行提案(方案 A)

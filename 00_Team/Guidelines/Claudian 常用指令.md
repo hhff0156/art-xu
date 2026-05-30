@@ -33,10 +33,10 @@
 
 ## 通过晋升（lesson → 团队层）
 
-**等价说法**：
-- "把 [[lesson 标题]] 晋升到团队层"
-- "approve and promote [[lesson 标题]]"
-- "通过 [[lesson 标题]]"
+**等价说法**（`[[lesson 标题]]` 是占位符，使用时替换为真实 lesson 笔记名）：
+- "把 [[lesson 标题]] 晋升到团队层" <!-- placeholder: 模板示例,使用时替换 -->
+- "approve and promote [[lesson 标题]]" <!-- placeholder: 模板示例,使用时替换 -->
+- "通过 [[lesson 标题]]" <!-- placeholder: 模板示例,使用时替换 -->
 
 **Claudian 会做**：打开被引用的 lesson → 检查它确实有 `candidate-team` 标签 → 把 `scope` 改为 `team`、从 `tags` 移除 `candidate-team`、追加 `team-lesson`。
 
@@ -46,10 +46,10 @@
 
 ## 驳回评审（lesson 回到普通项目层）
 
-**等价说法**：
-- "驳回 [[lesson 标题]]"
-- "reject [[lesson 标题]]"
-- "拒绝晋升 [[lesson 标题]]"
+**等价说法**（`[[lesson 标题]]` 是占位符）：
+- "驳回 [[lesson 标题]]" <!-- placeholder: 模板示例,使用时替换 -->
+- "reject [[lesson 标题]]" <!-- placeholder: 模板示例,使用时替换 -->
+- "拒绝晋升 [[lesson 标题]]" <!-- placeholder: 模板示例,使用时替换 -->
 
 **Claudian 会做**：打开被引用的 lesson → 检查它确实有 `candidate-team` 标签 → 从 `tags` 移除 `candidate-team`（`scope` 保持 `project`，文件位置不变）。
 

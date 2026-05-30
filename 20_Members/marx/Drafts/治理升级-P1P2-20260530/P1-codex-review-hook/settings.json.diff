@@ -1,0 +1,106 @@
+# .claude/settings.json · 精确 diff
+
+> 现状：`.claude/settings.json` **不存在**（只有 `settings.local.json`，仅含 2 条 Bash allow）。
+> 本 diff 是**新建** `.claude/settings.json`（团队共享，会进 git）。
+
+## 完整新文件内容
+
+把下面整段保存到 `.claude/settings.json`：
+
+```json
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/governance_codex_review.py",
+            "timeout": 90000
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/governance_signature_verify.py",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+## 字段说明
+
+| 字段 | 值 | 说明 |
+|---|---|---|
+| `matcher` | `Edit\|Write\|NotebookEdit` | 治理 hook 只挂这三种写工具；Bash 重定向不被拦（CLAUDE.md 已禁 AI 用 Bash 写文件） |
+| `command` | `python .claude/hooks/governance_codex_review.py` | 用 `python` 不是 `python3`（CLAUDE.md §5.x 跨平台基线，mac 同学 alias） |
+| `timeout` | `90000` (90s) | apiyi 通道最坏 30s + 缓冲；codex CLI 通常 <5s |
+| 第二个 hook | 签名校验（P2 落地后启用） | P1 单独落地时可先注释掉这一块 |
+
+## 落地步骤
+
+```bash
+# 1. 在 vault 根
+cd /Users/marx13738460375/Documents/Obsidian\ Vault
+
+# 2. 新建 hooks 目录
+mkdir -p .claude/hooks
+
+# 3. Move 草稿到正式位置（你手动 review 后做这步）
+mv "20_Members/marx/Drafts/治理升级-P1P2-20260530/P1-codex-review-hook/governance_codex_review.py" \
+   .claude/hooks/governance_codex_review.py
+
+# 4. 新建 settings.json（把上面 JSON 整段复制进去）
+#    Mac：用 Obsidian 打开 .claude/settings.json 或 VS Code
+#    或 cat > .claude/settings.json <<EOF ... EOF（mac-only，仅本机操作）
+
+# 5. （可选）设置 apiyi key 通道
+mkdir -p ~/.openclaw/credentials
+chmod 700 ~/.openclaw/credentials
+cat > ~/.openclaw/credentials/apiyi.env <<EOF
+APIYI_KEY=sk-你的apiyi-key
+EOF
+chmod 600 ~/.openclaw/credentials/apiyi.env
+
+# 6. 测试 hook（先脱钩跑一次）
+echo '{"tool_name":"Edit","tool_input":{"file_path":"CLAUDE.md","old_string":"foo","new_string":"bar"}}' \
+  | python .claude/hooks/governance_codex_review.py
+
+# 7. 如果第 6 步通过 → 在 Claude Code 里实测：
+#    让 Claude 改 CLAUDE.md（小改），看 hook 是否触发
+```
+
+## 回滚
+
+- **完全禁用**：删 `.claude/settings.json`（保留 `settings.local.json` 不受影响）
+- **临时跳过**：跑 Claude Code 前 `export GOVERNANCE_REVIEW_BYPASS=1`
+- **只禁副审保签名**：删 settings.json 里第一个 hook 块
+
+## 与现有 .claude/ 内容的关系
+
+| 现有 | 受影响吗 |
+|---|---|
+| `.claude/mcp.json` | 不受影响（MCP 是另一通道） |
+| `.claude/skills/` | 不受影响（skills 是 Claude 主动 invoke，不挂 hook） |
+| `.claude/agents/`, `.claude/commands/` | 不受影响 |
+| `.claude/settings.local.json` | 不受影响（per-user 本地，不进 git） |
+| `.claude/scheduled_tasks.lock` | 不受影响 |
+
+## .gitignore 检查
+
+`.claude/settings.json` **应该进 git**（团队共享 hook）。`settings.local.json` 不进。检查仓库根 `.gitignore`：
+
+- ✅ 应有：`.claude/settings.local.json`
+- ❌ 不应有：`.claude/settings.json`（如有需删）
+- ❌ 不应有：`.claude/hooks/`（hooks 团队共享）
+
+如 `.gitignore` 现状不对 → 改 `.gitignore` 本身是治理类，需另起提案（不在本包范围）。

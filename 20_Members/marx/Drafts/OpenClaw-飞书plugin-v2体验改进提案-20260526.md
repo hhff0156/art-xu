@@ -18,6 +18,7 @@ related:
 aliases:
   - OpenClaw 飞书 plugin v2
   - 飞书 plugin UX 改进
+placeholder_links: true
 ---
 
 # OpenClaw 飞书 plugin v2 · 体验改进提案

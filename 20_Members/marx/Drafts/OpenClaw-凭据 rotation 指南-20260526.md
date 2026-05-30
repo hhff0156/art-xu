@@ -14,6 +14,7 @@ related:
 aliases:
   - 凭据 rotation
   - secrets rotation
+placeholder_links: true
 ---
 
 # OpenClaw 凭据 rotation 指南

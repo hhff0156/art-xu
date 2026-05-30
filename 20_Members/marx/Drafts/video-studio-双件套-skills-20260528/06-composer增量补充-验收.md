@@ -7,6 +7,7 @@ reporter: claudian (instance #2)
 related:
   - "[[05-验收报告]]"
   - "[[04-skill-C-video-studio-web/SKILL]]"
+placeholder_links: true
 ---
 
 # Composer 增量补充 · 验收记录

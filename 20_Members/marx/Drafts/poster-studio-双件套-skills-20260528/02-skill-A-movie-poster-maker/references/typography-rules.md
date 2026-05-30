@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 海报字体渲染六规则(GPT-image-2 适配版)
 
 > Ideogram 文档的原话改写,并在 vault 实战中验证 GPT-image-2 完全吃这套。

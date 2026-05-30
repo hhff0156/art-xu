@@ -3,7 +3,7 @@ tags: [银河遗纪, logo, 视觉资产, IP设计]
 created: 2026-05-27
 updated: 2026-05-30
 status: active
-version: v1.3
+version: v1.4
 ---
 
 # 银河遗纪 IP Logo 视觉资产库
@@ -253,6 +253,30 @@ version: v1.3
 
 ---
 
+### 4.4 源初氏族 · 基因飞升三子派（C1 扩展）× 赭金 `#C38A1F`
+
+> **定调（2026-05-30）**：三子派 = 源初氏族母徽的三种变形，全部留在赭金家族色，**靠形不靠色**（同一氏族）。canon 根：名词索引 §XI（净化-赵 / 突变-魏 / 复制-韩）。
+>
+> **共同约束**：保留母徽「双月牙巨角 + 小兽颅（双眼窝 + 短颌）」骨架，不另起图形、不换色系；三子并置即「同源而裂」的叙事张力（11 政体总表：内部分裂是源初氏族弱点）。
+
+**家族图（母徽 → 三子派）**
+
+![[20_Members/marx/attachments/mnm-gene-trizu-strip-20260530.png]]
+
+> 左起：**源初氏族母徽**（已定版，§四）｜ **净化派（赵）** ｜ **突变派（魏）** ｜ **复制派（韩）**。
+
+| 子派 | 支系 | 变形逻辑 | 彩色（赭金） | 白剪影 | 黑剪影 |
+|---|---|---|:---:|:---:|:---:|
+| **净化派** | 赵 | 对称·洁净·收束（提纯血脉；几乎即母徽本身，合「净化＝本源」语义） | ![[20_Members/marx/attachments/mnm-gene-purify-20260530-color.png]] | ![[20_Members/marx/attachments/mnm-gene-purify-20260530-white.png]] | ![[20_Members/marx/attachments/mnm-gene-purify-20260530-black.png]] |
+| **突变派** | 魏 | 一侧畸角失控分叉·颅面失衡（「突变论」视觉化） | ![[20_Members/marx/attachments/mnm-gene-mutate-20260530-color.png]] | ![[20_Members/marx/attachments/mnm-gene-mutate-20260530-white.png]] | ![[20_Members/marx/attachments/mnm-gene-mutate-20260530-black.png]] |
+| **复制派** | 韩 | 双颅错位叠印（克隆 / 复数同一，一眼读出「同一个被复制」） | ![[20_Members/marx/attachments/mnm-gene-clone-20260530-color.png]] | ![[20_Members/marx/attachments/mnm-gene-clone-20260530-white.png]] | ![[20_Members/marx/attachments/mnm-gene-clone-20260530-black.png]] |
+
+> ⚠️ **文件当前位置**：`20_Members/marx/attachments/`（由 PIL 本地派生）。如需归档至 `素材/logo-assets/`，请用 Obsidian Move file 迁移（wikilink 将自动更新）。
+>
+> 完整定调记录 → [[20_Members/marx/银河遗纪徽记-C1-基因三子派-定调预览]]
+
+---
+
 ## 五、探索历程
 
 > 记录从方向发散到最终定稿的完整路径，便于理解设计决策的来源。
@@ -314,7 +338,8 @@ version: v1.3
 - [x] **字标版**：将三大核心图标与 `MNEMOSYNE` 字标组合为横版 / 竖版锁定版 *(已完成，见 §3)*
 - [x] **全色系交叉测试**：每个图标测试全部三种颜色（暗红 / 深金 / 冷蓝）*(已完成，见 §2.4)*
 - [x] **六大派系图标**：铁躯神教 / 灵能圣殿 / 源初氏族 / 虚空行者 / 共生联合体 / 纯能神使各自的专属图标 *(批次② 已挑定版并归档，见 §四；单色 + 徽章 2026-05-30 定稿，见 §4.1 / §4.2)*
-- [ ] **纪元专属图标**：五个纪元各自的章印（目前 G8 偏刻环偏向全 IP 层） *(批次③待开)*
+- [x] **源初氏族 · 基因飞升三子派**：净化派（赵）/ 突变派（魏）/ 复制派（韩），赭金家族靠形变体，三子并置叙事张力 *(批次 C1 2026-05-30 定稿，见 §4.4)*
+- [ ] **纪元专属图标**：五个纪元各自的章印（目前 G8 偏刻环偏向全 IP 层） *(批次 C2 2026-05-30 过程稿已出，待 marx review)*
 - [ ] **动态版本**：适用于视频片头 / 游戏加载画面的简单动效方案 *(建议单独立项：CSS/SVG 动效 或 Seedance 视频片头)*
 
 ### 6.2 新增图标模板
@@ -423,3 +448,13 @@ version: v1.3
 | `mnm-faction-pure-platinum-mono-dark-20260530.png` | 派系单色 | 纯能神使 黑底白图标 |
 | `mnm-faction-pure-platinum-mono-light-20260530.png` | 派系单色 | 纯能神使 白底黑图标 |
 | `mnm-faction-pure-platinum-badge-20260530.png` | 派系徽章 | 纯能神使 铂白圆章（刻度环） |
+| `mnm-gene-trizu-strip-20260530.png` | 家族组合图 | 源初母徽 + 三子派横向排列（`20_Members/marx/attachments/`） |
+| `mnm-gene-purify-20260530-color.png` | 三子派定稿 | 净化派（赵）赭金 `#C38A1F` |
+| `mnm-gene-purify-20260530-white.png` | 三子派定稿 | 净化派 白剪影 |
+| `mnm-gene-purify-20260530-black.png` | 三子派定稿 | 净化派 黑剪影 |
+| `mnm-gene-mutate-20260530-color.png` | 三子派定稿 | 突变派（魏）赭金 `#C38A1F` |
+| `mnm-gene-mutate-20260530-white.png` | 三子派定稿 | 突变派 白剪影 |
+| `mnm-gene-mutate-20260530-black.png` | 三子派定稿 | 突变派 黑剪影 |
+| `mnm-gene-clone-20260530-color.png` | 三子派定稿 | 复制派（韩）赭金 `#C38A1F` |
+| `mnm-gene-clone-20260530-white.png` | 三子派定稿 | 复制派 白剪影 |
+| `mnm-gene-clone-20260530-black.png` | 三子派定稿 | 复制派 黑剪影 |

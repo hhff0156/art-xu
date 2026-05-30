@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:09:47.785Z
+placeholder_links: true
 ---
 # [[人物_Garry_Tan]] ([[公司_YCombinator]] President & CEO) — Use frontier models as judges on your skill files
 

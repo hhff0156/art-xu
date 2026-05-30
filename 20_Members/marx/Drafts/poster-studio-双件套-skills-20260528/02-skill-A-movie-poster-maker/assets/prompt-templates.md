@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 现成 Prompt 模板(18 套)
 
 > 每条是一个 `(类型, 导演锚)` tuple 的"可直接出图"英文 prompt 模板。占位符 `{title}` / `{logline}` / `{key_object}` / `{aspect}` / `{size}` 替换后即用。

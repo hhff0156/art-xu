@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 7 段式 Prompt 骨架(电影海报版)
 
 > 工业标准。Ideogram 3.0 的文档原话,优设 / Lettercrafted / getimg.ai 内部全部收敛在此。GPT-image-2 也吃这套。

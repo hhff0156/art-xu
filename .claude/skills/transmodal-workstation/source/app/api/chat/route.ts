@@ -133,7 +133,8 @@ export async function POST(req: Request) {
   const sessionId = body.sessionId;
   const model = body.model;
   const effort = body.effort;
-  const yolo = body.yolo !== false; // default true
+  // default true: skill targets trusted local single-user; users can toggle off in SettingsBar
+  const yolo = body.yolo !== false;
 
   const args = [
     "-p",

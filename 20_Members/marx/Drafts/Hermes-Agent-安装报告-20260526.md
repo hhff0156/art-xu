@@ -14,6 +14,7 @@ related:
   - "[[20_Members/marx/Drafts/OpenClaw 部署 checklist-20260525]]"
   - "[[20_Members/marx/Drafts/三工具协作-20260525.excalidraw]]"
 status: 全链路打通可用 · feishu 已解锁到 marx 本人
+placeholder_links: true
 ---
 
 # Hermes Agent 安装报告（含 OpenClaw 模型升级 + 飞书安全收紧）

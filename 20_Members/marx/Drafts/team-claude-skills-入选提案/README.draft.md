@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # Team-shared Claude Code Skills
 
 > 本目录的 skill 是**团队共享**的 —— 跟随 vault git 走，所有团队成员 clone vault 后 Claude Code 自动加载。

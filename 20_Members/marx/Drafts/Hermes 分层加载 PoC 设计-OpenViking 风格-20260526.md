@@ -13,6 +13,7 @@ related:
   - "[[20_Members/marx/Drafts/Hermes #17350 修复方案与本机诊断 patch-20260526]]"
 status: 草稿 · PoC 设计阶段
 target_token_saving: 80%
+placeholder_links: true
 ---
 
 # Hermes 分层加载 PoC 设计（OpenViking 风格）

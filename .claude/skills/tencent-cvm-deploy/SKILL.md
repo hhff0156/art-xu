@@ -4,6 +4,16 @@ description: 腾讯云 CVM 部署实战(Node+PostgreSQL+Vite+HTTPS+异步队列)
 owner: an
 version: 0.1
 cross-tool: true
+platform: macOS + Linux (shell client)
+risk: H
+writes_paths: []
+writes_external:
+  - 远程腾讯云 CVM 主机(SSH 部署 / nginx 配置 / pg-boss 服务)
+  - 涉及计费云资源(CVM/COS/带宽)
+needs_user_confirmation: true   # 远程部署前必须人工确认每一步
+can_touch_canon: false
+rollback: "按腾讯云控制台手动 stop/destroy 资源 + revert nginx 配置"
+audit_status: dev-incomplete    # owner 自己标"开发中",禁止生产使用
 ---
 
 # 腾讯云 CVM 部署 Skill（Node + Postgres + Vite 类项目通用）

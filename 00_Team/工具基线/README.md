@@ -1,7 +1,8 @@
 ---
 type: team-baseline-index
 created: 2026-05-27
-owner: ff4551987
+owner: marx
+previous_owner: ff4551987（已退场 2026-05-30）
 status: draft
 ---
 

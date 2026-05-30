@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/blog
 generated_at: 2026-05-23T03:07:06.997Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] Engineering, [[3-资源 Resources/AI Digest wiki/产品/产品_Claude_Code]] auto mode: a safer way to skip permissions
 

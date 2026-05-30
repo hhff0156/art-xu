@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-24T23:06:58.008Z
+placeholder_links: true
 ---
 # [[人物_Thariq]] (Anthropic, Claude Code) on the "please save me money" prompt
 

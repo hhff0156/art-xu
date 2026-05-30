@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:40:50.038Z
+placeholder_links: true
 ---
 # [[公司_Y_Combinator]] CEO [[人物_Garry_Tan]]
 

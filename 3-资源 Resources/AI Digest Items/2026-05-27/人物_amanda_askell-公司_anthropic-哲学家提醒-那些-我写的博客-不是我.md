@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:23:36.413Z
+placeholder_links: true
 ---
 # [[人物_Amanda_Askell]] — [[公司_Anthropic]] 哲学家提醒:那些"我写的博客"不是我
 

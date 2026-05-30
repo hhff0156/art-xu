@@ -20,6 +20,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/人物/人物_Dan_Shipper]] on why [[3-资源 Resources/AI Digest wiki/公司/公司_Anthropic]] paid $300M for [[3-资源 Resources/AI Digest wiki/公司/公司_Stainless]] ([原推文](https://x.com/danshipper/status/2057122805657821240))
 

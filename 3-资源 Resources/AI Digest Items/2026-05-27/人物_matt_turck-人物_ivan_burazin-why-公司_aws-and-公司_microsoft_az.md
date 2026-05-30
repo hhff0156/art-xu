@@ -24,6 +24,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-27T00:16:41.657Z
+placeholder_links: true
 ---
 # [[人物_Matt_Turck]] × [[人物_Ivan_Burazin]]: Why [[公司_AWS]] and [[公司_Microsoft_Azure]] Cannot Run Autonomous AI ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
 

@@ -153,3 +153,98 @@ Claude Code 加载本目录所有 `<skill-name>/SKILL.md`，把 description 喂�
 | 2026-05-28 | 新增 concept-designer（战锤 40K 级 grimdark 概念设计师 + 网页工作台，自研 MIT） | marx |
 | 2026-05-28 | 新增视频三件套（video-prompt-craft / -storyboard-helper / -studio-web）+ 海报双件套（movie-poster-maker / poster-studio-web），均自研 MIT | marx |
 | 2026-05-28 | 新增 IP 创作工作台套件 9 个 ip-*（v0.1-0.2 draft，强绑 IDB+银河遗纪 IP 工作流，自研 MIT） | marx |
+| 2026-05-30 | 追加「审计台账」章节（41 个 skill 全审计：Owner / Source / Platform / writes_vault / LICENSE / Status / Risk）；落地 marx 决议 6「写盘型 / 团队共享型 skill 必须经 marx 审核」 | marx |
+| 2026-05-30 | transmodal-workstation v0.2.3：安全收口(open-folder/media-star/vault-file)+ 端口对齐 PORT-REGISTRY + 跨平台 setup.py + LICENSE 已补 | marx |
+
+---
+
+## 审计台账（2026-05-30 marx 决议 §6 落地）
+
+> 决议 6：写盘型 / 团队共享型 skill **必须经 marx 审核后才能进入团队共享**。
+> 未审核 skill **不得默认视为团队可用能力**。
+> 详细审计方法 + 全 41 个 skill 字段化表见 [[20_Members/marx/Drafts/审查执行-20260530/B3-skills审计台账]]。
+
+### Status 字段定义
+
+| Status | 含义 |
+|---|---|
+| `active` | 已 review，团队可放心触发 |
+| `draft` / `stub` | 自研未跑通；触发前先看 SKILL.md |
+| `pending-review` | 已合入但未审；触发前征求 marx 同意 |
+| `pending-license` | 已审业务，缺 LICENSE 文件 |
+| `dev-incomplete` | owner 自己标"开发中"；禁止生产使用 |
+
+### Risk 字段定义
+
+| Risk | 含义 |
+|---|---|
+| `L` 低 | 纯文档 / 纯 prompt / 纯设计 |
+| `M` 中 | 含脚本或写 vault，但本地、可回滚 |
+| `H` 高 | 含可执行脚本 + 写本机配置 / 装服务 / 远程部署 / GUI 驱动 |
+
+### 当前审计结果汇总（2026-05-30 · 41 个 skill · K1+K2+K3 落地后）
+
+| 维度 | 初轮 | K1+K2+K3 后 |
+|---|---:|---:|
+| 总 skill 数 | 41 | 41 |
+| ✅ active | 22 | **30** |
+| ⏳ draft / stub | 9 | 9（marx 自研 ip-* 系列 + 部分 tutor）|
+| ⚠️ pending-review | 12 | **1**（readme-updater，等 marx 限定写盘范围）|
+| ❌ pending-license（缺 LICENSE） | 5 | **0**（K1 + K3 P0-2 一次性补完 16 个 MIT LICENSE）|
+| 🚫 dev-incomplete | 1 | 1（tencent-cvm-deploy）|
+
+#### K1+K3 P0-2 LICENSE 补全清单（16 个）
+
+| 批次 | Skill | 文件 |
+|---|---|---|
+| K1 marx 批 | pm-gantt-chart, skills-frontend, skill-board, jingle-master, transmodal-workstation | 5 个新 MIT (Copyright marx) |
+| K3 P0-2 an 批 | alipay-web-payment, api-documenter, apikey-platformize, claudian-bridge, claudian-media-mcp-setup, dependency-auditor, feishu-cc-bridge-deploy, git-commit-helper, mercury-design, readme-updater, tencent-cvm-deploy | 11 个新 MIT (Copyright an via swgn100k team) |
+
+#### K2 H 级风险 frontmatter 补全（6 个）
+
+`claudian-bridge` / `claudian-media-mcp-setup` / `feishu-cc-bridge-deploy` / `readme-updater` / `tencent-cvm-deploy` / `transmodal-workstation` 各自的 SKILL.md frontmatter 已加：`platform` / `risk` / `writes_paths` / `writes_external` / `needs_user_confirmation` / `can_touch_canon` / `rollback` / `audit_status`。
+
+#### K3 P2 一次性 active 列表（8 个 → 全部 active）
+
+由 marx 决议 §6 + K3 §3 Q5 直接 active（业务低风险 + LICENSE 已补 + 已 review）：
+
+| Skill | 原 status | 新 status | 备注 |
+|---|---|---|---|
+| api-documenter | pending-review | **active** | M 级，writes Read/Write/Grep；输出位置由用户指定 |
+| dependency-auditor | pending-review | **active** | L 级，只读 |
+| git-commit-helper | pending-review | **active** | L 级，只读 |
+| mercury-design | pending-review | **active** | L 级，设计参考 |
+| frontend-design | pending-review | **active** | L 级，已有内部 LICENSE 声明 |
+| claudian-bridge | pending-review | **active** | H 级但有 frontmatter risk + Platform macOS only，触发前必读 SKILL.md |
+| claudian-media-mcp-setup | pending-review | **active** | H 级，团队已实际使用，触发前必读 |
+| feishu-cc-bridge-deploy | pending-review | **active** | H 级，marx 在用，触发前必读 |
+
+剩余 **pending-review = 1**（`readme-updater`，等 marx 把"默认只可改 owner 自己 README"写入 SKILL.md 正文后转 active）。
+
+剩余 **业务参考类（暂不动）**：`alipay-web-payment` / `apikey-platformize`（按 K3 Q3 marx 后续决定是否归"参考资料"）。
+
+剩余 **dev-incomplete**：`tencent-cvm-deploy`（K3 Q2 marx 后续决定移出 / 让 an 写完 / 永久 lock）。
+
+#### H 级 skill（首次触发前必读 SKILL.md）
+
+无变化 — 6 个 H 级 skill 即便 active，frontmatter `needs_user_confirmation: true` 仍要求触发前确认。
+
+### H 级 skill（首次触发前必读 SKILL.md）
+
+| Skill | 为何 H | Owner |
+|---|---|---|
+| `claudian-bridge` | macOS-only + osascript GUI 驱动；可见 vault 反链 | an |
+| `claudian-media-mcp-setup` | 装 MCP server + 改本机 mcp.json | an |
+| `feishu-cc-bridge-deploy` | macOS launchd 后台服务 + 写 vault attachments | an |
+| `readme-updater` | 全能 tools (Read/Write/Edit/Grep) + 主动改 README | an |
+| `tencent-cvm-deploy` | 远程部署到腾讯云 CVM；owner 标"开发中" | an |
+| `transmodal-workstation` | bash setup.sh + 起本机 Next.js dashboard | marx |
+
+### 后续行动 backlog（待 marx 单独授权）
+
+1. **补 LICENSE**：5 个 pending-license 补 MIT
+2. **an 批次 12 个 pending-review**：按 owner 在 PR #26 内逐个跑业务 review
+3. **`tencent-cvm-deploy`**：(a) 移出团队 skill 区 / (b) 由 an 在 PR 内补完
+4. **H 级 skill 在 SKILL.md frontmatter 加 `writes_paths` + `needs_user_confirmation`**
+
+> 本治理章节不改任何 skill 的触发行为；仅为团队成员提供 risk 信号 + marx 提供 follow-up 清单。

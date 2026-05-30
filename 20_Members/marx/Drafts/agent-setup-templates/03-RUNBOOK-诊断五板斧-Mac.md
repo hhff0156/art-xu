@@ -9,6 +9,7 @@ tags:
 created: 2026-05-26
 source: marx 版 RUNBOOK-诊断五板斧-Mac v0.1(团队级模板化)
 适用: 任何 mac 上跑的 agent 框架(openclaw / hermes / claude code 等)
+placeholder_links: true
 ---
 
 # RUNBOOK · Mac 上 agent 诊断五板斧

@@ -8,6 +8,7 @@ related:
   - "[[概念_AI_Infra垂直化]]"
   - "[[概念_IP护城河]]"
   - "[[2026-05-28 AI Builders Digest]]"
+placeholder_links: true
 ---
 
 # AI Infra 垂直化 → 团队自检 → IP 护城河

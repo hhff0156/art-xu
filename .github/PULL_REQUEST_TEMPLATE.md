@@ -33,7 +33,9 @@ CODEOWNERS 会根据你改的路径自动 @ 对应 reviewer,不用手动指定�
 
 ## 自检
 
-- [ ] 不在 marx 明确禁动的目录(`.obsidian/`、`.claude/`、`.claudian/`、附件、`.canvas`、`.base`)
+- [ ] 不在 marx 明确禁动的目录(`.obsidian/`、`.claudian/`、附件、`.canvas`、`.base`)
+      ⚠ `.claude/skills/` 例外:团队共享 skill 资产,改动按治理流程走 review(见 `.claude/skills/README.md` §改这个目录的规则)
+      ⚠ `.claude/` 其他子目录(`mcp.json`/`settings.local.json` 等)仍属本机配置,不进 git
 - [ ] frontmatter 完整(team lesson 必填:status / 阶段 / submitter / submit_date / severity)
 - [ ] 与 [[CLAUDE]] §1 工作规范一致(双链优先、命名规范)
 - [ ] 没有破坏现有 wikilink 关系
@@ -45,12 +47,12 @@ CODEOWNERS 会根据你改的路径自动 @ 对应 reviewer,不用手动指定�
 
 ---
 
-<!-- 给 reviewer 看的快速路由参考(GitHub 自动 @,但你心里可以有数)
+<!-- 给 reviewer 看的快速路由参考(GitHub 自动 @,但你心里可以有数 · 2026-05-30 更新)
 | 改的路径 | 自动 @ 谁 |
 |---|---|
-| 1-项目 Projects/IDB/、银河遗纪/、2-领域 Areas/IDB-IP/(非 _canon、_admin) | @dingan323424-dev @xingyuwu717 |
-| 2-领域 Areas/IDB-IP/_canon/、_admin/ | @nbswgn100k-boop |
-| CLAUDE.md、首页.md、.gitignore、.github/、_templates/ | @nbswgn100k-boop |
+| 1-项目 Projects/{IDB,Mnemosyne-银河遗纪}/、2-领域 Areas/{IDB-IP,Mnemosyne银河遗纪-IP}/(非 canon/超canon/_canon-*/_admin/方法论银行/task/lessons) | @dingan323424-dev |
+| 任意 IP 下 canon/、超canon/、_canon-*/、_admin/、方法论银行/、task/lessons/ | @nbswgn100k-boop |
+| CLAUDE.md、AGENTS.md、首页.md、.gitignore、.gitattributes、.github/、_templates/、.claude/skills/、scripts/ | @nbswgn100k-boop |
 | 团队 lessons/、平台层-* | @nbswgn100k-boop |
 | 其他 | @nbswgn100k-boop |
 -->

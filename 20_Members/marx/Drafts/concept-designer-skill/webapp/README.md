@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # concept-designer 网页版 — webapp/
 
 > 本机 localhost 跑的 concept designer 工作台,UI 复刻 chat 里的 6 段管线但视觉化。

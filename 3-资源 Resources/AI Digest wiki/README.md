@@ -5,6 +5,7 @@ last_updated: 2026-05-24
 maintainer: ["@marx"]
 total_entities: 186
 total_references: 2113
+placeholder_links: true
 ---
 
 # 📚 AI Digest Wiki

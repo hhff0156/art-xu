@@ -6,6 +6,7 @@ status: 候选（待人工 review 后 Move 到 纪元-大繁荣纪/_canon-大繁
 建议目标路径: 2-领域 Areas/Mnemosyne银河遗纪-IP/纪元-大繁荣纪/_canon-大繁荣纪特定/[候选]善意防御AI-v0.1.md
 原始来源: ~/Desktop/银河遗纪/《银河遗纪》IP全案设定 1.docx（G1 终稿，第六层冲突）
 相关 vault canon: [[银河遗纪-超世界观-v1.1]] §IV 对抗结构、[[跨纪元-纪元因果链-v1.0]] K-003/K-004
+placeholder_links: true
 ---
 
 # [候选] 善意防御 AI（Benevolent Anti-Entropy AI）

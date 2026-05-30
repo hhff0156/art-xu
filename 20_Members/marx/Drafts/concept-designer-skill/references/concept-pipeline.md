@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 6 段概念设计管线 — 从一句话到 hero shot
 
 > 这是 `concept-designer` skill 的**操作流程**。任何 40k 级 concept art 作业**必须**走这条管线,不允许 single-shot。

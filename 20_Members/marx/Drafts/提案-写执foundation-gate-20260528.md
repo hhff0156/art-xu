@@ -15,6 +15,7 @@ related:
   - "[[平台-档-2026-3GATE 三 PROJECT LAW gate 标准]]"
   - "[[写作执行大师]]"
   - "[[审稿系统-Hermes]]"
+placeholder_links: true
 ---
 
 # 提案 · 写执 foundation gate([6]→[7] 写小说前先卡方向分)

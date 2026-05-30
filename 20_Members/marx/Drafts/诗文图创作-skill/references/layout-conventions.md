@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 版式细则 · 配置全表 · 字体指南
 
 > 本文件按需读取(lazy load):要写 `cfg.json`、调版式、选字体时再看。

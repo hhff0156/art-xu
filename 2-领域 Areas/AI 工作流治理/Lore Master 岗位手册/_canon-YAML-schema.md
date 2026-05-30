@@ -6,6 +6,7 @@
 状态: v1.1 · §10 全部闭合(F1 + A2-Q1/Q2/Q3 三审)· §3 §5 schema 归属仍暂留 _canon 本体 · Q1 边界 v0.5 冻结待首份实例 · 详见 `[[followup-Q1边界v1.1-待首份canon实例]]` (已删除)
 最后更新: 2026-05-21
 ACCESS LEVEL: PLATFORM
+placeholder_links: true
 ---
 
 ## 0. 这份文档是什么

@@ -15,6 +15,7 @@ tags:
   - skill
   - 台账
   - 跨平台脚本基线
+placeholder_links: true
 ---
 
 # 鼓 3 · skill 台账收口 + README 索引漂移修正

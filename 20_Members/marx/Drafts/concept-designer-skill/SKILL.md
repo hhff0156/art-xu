@@ -4,6 +4,7 @@ description: 战锤 40K 级 grimdark / gothic sci-fi 概念设计师。用户说
 owner: marx
 version: 0.1.0
 license: MIT
+placeholder_links: true
 ---
 
 # Concept Designer — 战锤 40K 级 grimdark 概念设计师

@@ -13,6 +13,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:54:32.927Z
+placeholder_links: true
 ---
 # [[人物_Garry_Tan]] on making agents self-improve via skill files and LLM-as-judge ([原推](https://x.com/garrytan/status/2059148823403082154))
 

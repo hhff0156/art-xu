@@ -9,6 +9,7 @@ last_updated: 2026-05-24
 reference_count: 2
 tags: [ai-digest, 概念, minimal-content, 商业]
 aliases: [资本支出, Capital Expenditure, CapEx]
+placeholder_links: true
 ---
 
 # Capex

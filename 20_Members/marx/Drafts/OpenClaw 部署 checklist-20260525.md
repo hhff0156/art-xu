@@ -11,6 +11,7 @@ updated: 2026-05-25
 aliases:
   - OpenClaw 部署清单
   - OpenClaw 本机部署
+placeholder_links: true
 ---
 
 # OpenClaw 部署 checklist · 本机 Docker + Tailscale

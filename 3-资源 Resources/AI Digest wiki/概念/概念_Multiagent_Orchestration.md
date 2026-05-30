@@ -9,6 +9,7 @@ last_updated: 2026-05-24
 reference_count: 3
 tags: [ai-digest, 概念, minimal-content, anthropic]
 aliases: [多 agent 协作, 多智能体编排]
+placeholder_links: true
 ---
 
 # Multiagent Orchestration

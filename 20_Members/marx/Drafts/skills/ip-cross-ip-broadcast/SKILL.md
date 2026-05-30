@@ -9,6 +9,7 @@ upstream:
   - "[[跨IP修改广播协议-10人轻量版]]"
   - "[[轻重提案二轨规范]]"
   - "[[广播日志]]"
+placeholder_links: true
 ---
 
 # ip-cross-ip-broadcast · 跨 IP 修改广播(v0.2 stub)

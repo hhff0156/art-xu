@@ -6,6 +6,7 @@ owner: marx
 created: 2026-05-28
 status: PoC · 非治理 · 落 marx 自由区
 tags: [poc, 审稿系统, gate2, 机械层, 确定性回归]
+placeholder_links: true
 ---
 
 # 机械层 QC · gate2 前置确定性扫描(PoC v0.1)

@@ -3,6 +3,7 @@ tags: [product, mnemosyne, skill-manager, draft]
 created: 2026-05-26
 status: in-progress
 topic: Obsidian+Claudian+OpenClaw 产品化方案
+placeholder_links: true
 ---
 
 # Mnemosyne Stack 产品化讨论草稿

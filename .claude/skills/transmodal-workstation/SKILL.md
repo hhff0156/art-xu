@@ -2,9 +2,20 @@
 name: transmodal-workstation
 description: 给团队成员搭一个本机网页版工作台,在浏览器里跟 Claudian 一样跟 Claude 聊,自动用本人 Claude Code 凭据,自动接 vault tools + vault-media MCP(出图/出视频)。触发关键词:"搭一个我自己的工作台 / 装个本机 dashboard / transmodal workstation / 网页版 claudian / 浏览器里跑 claude code". 不适用:服务器/远程部署(本 skill 只为单机 localhost)。
 owner: marx
-version: 0.2.2
+version: 0.2.3
 cross-tool: false
-last-verified-against-source: "v0.2.2 (2026-05-29) · 同步 source/ 时必须更新"
+last-verified-against-source: "v0.2.3 (2026-05-30) · 同步 source/ 时必须更新"
+platform: macOS + Linux (bash setup)
+risk: H
+writes_paths: []
+writes_external:
+  - 本机 ~/work/transmodal-workstation/ (Next.js 项目源 + node_modules)
+  - 起 localhost:3000 服务,spawn 本地 claude CLI 进程
+  - 继承所有本机 Claude Code 凭据(MCP / tools / skills 全部可调)
+needs_user_confirmation: true
+can_touch_canon: false
+rollback: "kill node 进程 + mv ~/work/transmodal-workstation ~/work/transmodal-workstation.backup-<ts>(或人工 rm)"
+audit_status: active            # marx 自己,LICENSE 已补(commit ?)
 ---
 
 # Transmodal Workstation —— 本机网页版 Claudian
@@ -32,6 +43,8 @@ last-verified-against-source: "v0.2.2 (2026-05-29) · 同步 source/ 时必须�
 # 在 vault 根目录(因为 setup.sh 在 .claude/skills/transmodal-workstation/ 下)
 bash .claude/skills/transmodal-workstation/setup.sh
 ```
+
+（底层调用跨平台 `setup.py`(Python 3 标准库,0 依赖);Windows 用户请用 WSL。）
 
 脚本会做:
 1. 检测 `claude` CLI 存在
@@ -183,10 +196,11 @@ URL hash 当会话 ID。打开 `localhost:3000` 自动跳到 `#conv=default`;hea
 ## 升级 / 重新部署
 
 ```bash
-# 拉新版 vault → 重跑 setup
-rm -rf ~/work/transmodal-workstation       # ⚠️ 会清掉 localStorage 之外的本地状态
-bash .claude/skills/transmodal-workstation/setup.sh
+# 升级:--force 自动把旧目录备份到 ~/work/transmodal-workstation.backup-YYYYMMDD-HHMMSS
+bash .claude/skills/transmodal-workstation/setup.sh --force
 ```
+
+`.env.local` 不会被默默吞掉;备份目录里还在,新装完按提示把 `WORKSTATION_USER` 等值拷过去。
 
 `localStorage` 里的对话历史和 session_id 不会被 setup.sh 动(那在浏览器里,不在文件系统)。
 要清历史:浏览器顶栏点 **清空当前**(只清当前会话)。
@@ -200,6 +214,14 @@ bash .claude/skills/transmodal-workstation/setup.sh
 
 ## 更新日志
 
+- **v0.2.3（2026-05-30）** —— 安全收口 + 端口对齐 + 跨平台 setup（codex 副审落地）
+  - **安全收口 `/api/open-folder`**（`source/app/api/open-folder/route.ts`）：旧版用 `exec()` + 字符串拼接打开路径，输入里含 `$(...)` / 反引号 / 双引号即可在 shell 里执行任意命令。现改 `execFile('open', [abs])`（argv,不过 shell），且强制 resolve-then-containment-check 限定在 `<vault>/.claude/skills/` 内，且必须是已存在的目录，方法改 POST，杜绝注入面。
+  - **端口对齐 PORT-REGISTRY**（`source/lib/workstations.ts` / `source/lib/launchers.ts`）：`skills-board` 旧绑 3040、`song-master` 旧绑 3030,与单一数据源 `20_Members/marx/skills-board/PORT-REGISTRY.md` 不一致。现 `skills-board` 校正到 3030(用 `python serve.py` 启动)、`song-master` 与 `marx-dashboard`(3040)从 SEED / launchers 移除,等 PORT-REGISTRY 正式分配后再回归。
+  - **媒体 star 校验 + 写锁**（`source/app/api/media/star/route.ts`）：`WORKSTATION_USER` 用 `SAFE_USER` 正则(`^[A-Za-z0-9_-]{1,32}$`)挡 `..` / 斜杠 / 空格;`desc` / `model` 去掉 `\r\n\t|` 并 clamp 长度;`removeUrl × 2 + appendRow` 套进 per-file Promise lock,并发 star 不再交错破坏 markdown 表。
+  - **vault-file 重名不再静默选最短路径**（`source/app/api/vault-file/route.ts`）：旧版 `pick(arr) = 排序后第一个`,basename 撞名时悄悄返回错的文件。现 ambiguous → 409 `{ ok: false, error: "ambiguous", candidates: [...] }`,让调用方按完整路径再来。SVG / PDF 加 `X-Content-Type-Options: nosniff` + 严 CSP(`default-src 'none'; img-src 'self' data:; sandbox`),拦阻 SVG 内联脚本 / PDF 顶层文档化。
+  - **setup 安装器跨平台 + `--force` 改为备份不删除**：新增 `setup.py`(Python 3 stdlib,Linux/macOS 跨平台),`setup.sh` 退化为 1 行 wrapper(`exec python setup.py "$@"`)。`--force` 不再 `rm -rf` DEST,而是 `mv DEST DEST.backup-YYYYMMDD-HHMMSS`,旧 `.env.local` 仍在备份目录里、按提示拷回新装。Windows 路径直接给"请用 WSL"并 exit 1。
+  - **LICENSE 已补 MIT**(本仓库 `.claude/skills/transmodal-workstation/LICENSE`,Copyright 2026 marx),版本/许可证三处对齐(`package.json` 0.2.3 / SKILL.md frontmatter v0.2.3 / README 审计表 pending-license 去掉本 skill)。
+  - **老用户升级**：`bash .claude/skills/transmodal-workstation/setup.sh --force`(旧目录会自动备份)。
 - **v0.2.2（2026-05-29）** —— 前端 watchdog 媒体感知 + 重复图修复 + 本机改动回灌源
   - **前端 idle watchdog 也媒体感知**（`source/app/components/ChatView.tsx`）：前端静默 watchdog 旧版固定 240s（= 后端 180s + 60s 缓冲）。后端媒体窗口抬到 480s 后，240s 的前端反而先 abort、把还在出图/题诗（`edit_image`）的后端一起 SIGTERM 掉（症状：`⚠️ 连接静默超过 240s 无数据`）。现前端也按 `mcp__vault-media__*` 在途放宽到 540s（= 后端 480s + 60s），保住"健康连接下后端先报、前端只兜底"的不变量。中断提示同步改为显示实际生效窗口（240/540）。
   - **同一张图重复渲染两次修复**（`source/app/components/MessageBody.tsx`）：`parseSegments` 旧版在原始文本上抓 `![](url)`，连代码块里的也抓 —— 模型给的"可粘贴保存"代码片段被渲成第二张缩略图，还残留一个空代码块。现 `parseSegments` 代码块 / 行内代码感知，里面的媒体语法保持字面量、只渲染真正的内联图。

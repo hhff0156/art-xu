@@ -5,6 +5,7 @@ Platform: cross-platform
 version: 0.2-stub
 status: stub · 等 P1 跑通后再起完整草稿
 parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
+placeholder_links: true
 ---
 
 # ip-stage-planner · P1 阶段脚手架(v0.2 stub)

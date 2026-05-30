@@ -16,6 +16,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:40:50.038Z
+placeholder_links: true
 ---
 # [[人物_Peter_Steinberger]] ([[产品_OpenClaw]] + [[公司_OpenAI]])
 

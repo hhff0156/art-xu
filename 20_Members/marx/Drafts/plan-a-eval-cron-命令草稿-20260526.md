@@ -10,6 +10,7 @@ tags:
 related:
   - "[[20_Members/marx/Drafts/Plan-A-Hermes-Profile-Cron-提案-20260526]]"
   - "[[20_Members/marx/Drafts/Hermes-cron-OC-Hermes-watcher-提案-20260526]]"
+placeholder_links: true
 ---
 
 # 本地 Hermes cron 命令草稿 · `plan-a-eval`

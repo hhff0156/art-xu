@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T23:04:25.918Z
+placeholder_links: true
 ---
 # [[人物_Swyx]] on AI infra going vertical
 

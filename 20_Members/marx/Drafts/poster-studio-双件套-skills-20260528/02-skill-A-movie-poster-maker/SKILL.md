@@ -4,6 +4,7 @@ description: Generate cinematic movie / TV / story posters via vault-media MCP (
 owner: marx
 version: 0.1
 license: MIT
+placeholder_links: true
 ---
 
 # Movie Poster Maker —— 电影/剧/故事海报生成

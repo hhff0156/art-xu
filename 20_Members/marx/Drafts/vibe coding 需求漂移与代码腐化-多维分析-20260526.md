@@ -4,6 +4,7 @@ created: 2026-05-26
 tags: [draft, lesson, ai-coding, software-engineering, vibe-coding, tech-debt]
 scope: project
 aliases: [vibe coding 腐化分析, AI 编程漂移防范, 需求漂移代码混乱]
+placeholder_links: true
 ---
 
 # TL;DR

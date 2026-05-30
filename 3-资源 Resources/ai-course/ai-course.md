@@ -2,6 +2,7 @@
 tags: [resource, ai-course, courseware]
 created: 2026-05-25
 aliases: [AI 课程, courseware-all]
+placeholder_links: true
 ---
 
 # AI Course · 课程索引 (MOC)

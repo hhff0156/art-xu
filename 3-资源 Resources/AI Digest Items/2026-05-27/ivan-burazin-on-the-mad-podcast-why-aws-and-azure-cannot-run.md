@@ -17,6 +17,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-26T23:23:08.778Z
+placeholder_links: true
 ---
 # Ivan Burazin on the MAD Podcast — Why AWS and Azure Cannot Run Autonomous AI ([Watch on YouTube](https://www.youtube.com/watch?v=kMXJrzAa5fM))
 

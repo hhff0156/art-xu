@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-22T02:57:27.819Z
+placeholder_links: true
 ---
 # [[3-资源 Resources/AI Digest wiki/公司/公司_Box]] CEO [[3-资源 Resources/AI Digest wiki/人物/人物_Aaron_Levie]] on why Forward Deployed Engineers are not going away ([原推文](https://x.com/levie/status/2057315272156135501))
 

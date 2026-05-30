@@ -12,6 +12,7 @@ export interface ChatSettings {
 export const DEFAULT_SETTINGS: ChatSettings = {
   model: "opus",
   effort: "high",
+  // default true: skill targets trusted local single-user; users can toggle off in SettingsBar
   yolo: true,
 };
 

@@ -21,6 +21,7 @@ aliases:
   - Plan A · Hermes 接入 16STAGE 周边
   - 方案 A v0.1
 maintainer: ["@marx", "@claudian"]
+placeholder_links: true
 ---
 
 # Plan A · Hermes Profile + Cron 接入 16STAGE 周边

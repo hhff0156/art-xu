@@ -6,6 +6,7 @@ tags: [运营规划, OPC, 浙创中心, 宁波, AI电影, 社区建设]
 aliases: [浙创中心 OPC 社区方案, OPC 社区建设]
 status: final
 version: V1.1
+placeholder_links: true
 ---
 
 # 浙创中心 AI 电影工业 OPC 社区运营建设方案

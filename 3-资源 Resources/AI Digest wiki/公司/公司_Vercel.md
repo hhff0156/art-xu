@@ -8,6 +8,7 @@ created: 2026-05-24
 last_updated: 2026-05-24
 reference_count: 12
 tags: [ai-digest, 公司, stub]
+placeholder_links: true
 ---
 
 # Vercel

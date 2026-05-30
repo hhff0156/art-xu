@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T00:16:41.657Z
+placeholder_links: true
 ---
 # [[人物_Garry_Tan]] (President & CEO of [[公司_Y_Combinator]]) on running [[概念_Evals]] inside [[概念_Skill_File]]s
 

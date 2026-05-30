@@ -5,6 +5,7 @@ tags:
   - ai-digest
   - failure
 generated_at: 2026-05-28T23:03:51.3NZ
+placeholder_links: true
 ---
 
 # ❌ Digest 失败 — 2026-05-29 07:00:05

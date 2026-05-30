@@ -4,6 +4,7 @@ created: 2026-05-29
 tags: [团队知会, 治理, workflow, git, CLAUDE]
 related-commit: ee4a809
 status: 已 push（直接进 main，绕过 PR — 见操作留痕）
+placeholder_links: true
 ---
 
 # 团队知会 · CLAUDE.md 新增「治理改动的语义 commit 预授权」

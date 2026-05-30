@@ -38,7 +38,7 @@ Claudian 设置 → **MCP 服务器** → 点 `+`，按下表填：
 | Context-saving mode | 关（这样直接说话就能用，不必 @ 提及）|
 
 > 如果界面里没有"请求头 / Header"输入框，改为编辑**本库**的 `.claude/mcp.json`。
-> 完整模板与字段说明见 [[00_Team/工具基线/mcp.example.json]] 和 [[00_Team/工具基线/MCP-配置同步指南]]。
+> 完整模板与字段说明见 `00_Team/工具基线/mcp.example.json` 和 [[00_Team/工具基线/MCP-配置同步指南]]。
 > 速查（mac/Linux/git-bash；Windows 看指南内分平台版本）：
 >
 > ```bash
@@ -77,6 +77,6 @@ Claudian 设置 → **MCP 服务器** → 点 `+`，按下表填：
 
 ## 相关
 - [[00_Team/工具基线/MCP-配置同步指南]] — token 申领 + 升级流程
-- [[00_Team/工具基线/mcp.example.json]] — 配置模板
+- `00_Team/工具基线/mcp.example.json` — 配置模板
 - [[Claudian 常用指令]]
 - [[ONBOARDING]]

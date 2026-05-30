@@ -6,6 +6,7 @@ version: 0.1-draft
 upstream:
   - "[[CLAUDE]] · Canon 路径的特殊保护一节"
 parent_proposal: "[[文案工作台-A骨架B语言-总体设计-草稿-20260527]]"
+placeholder_links: true
 ---
 
 # ip-canon-lint · canon 路径强保护 skill

@@ -12,6 +12,7 @@ sources:
   - "[[2026-05-28 AI Builders Digest]]"
 reference_count: 1
 tags: [ai-digest, 概念, full-content]
+placeholder_links: true
 ---
 
 # IP 护城河

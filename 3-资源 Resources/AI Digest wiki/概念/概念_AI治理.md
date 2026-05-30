@@ -12,6 +12,7 @@ sources:
   - https://www.anthropic.com/engineering/how-we-contain-claude
 reference_count: 4
 tags: [ai-digest, 概念, full-content]
+placeholder_links: true
 ---
 
 # AI 治理

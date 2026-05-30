@@ -15,6 +15,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:40:26.111Z
+placeholder_links: true
 ---
 # [[人物_Garry_Tan]] — turn skill files into self-improving systems with LLM-judge evals
 

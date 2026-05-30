@@ -257,7 +257,17 @@ export function MessageBody({ text }: { text: string }) {
                             href={href}
                             onClick={(e) => {
                               e.preventDefault();
-                              fetch(href).catch(() => {});
+                              // /api/open-folder is POST-only now; pull the
+                              // target path off the query string and send it
+                              // as JSON body. Old hrefs of the form
+                              // `/api/open-folder?path=<abs>` keep working.
+                              const u = new URL(href, window.location.origin);
+                              const p = u.searchParams.get("path") ?? "";
+                              fetch("/api/open-folder", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ path: p }),
+                              }).catch(() => {});
                             }}
                             style={{ cursor: "pointer" }}
                           >

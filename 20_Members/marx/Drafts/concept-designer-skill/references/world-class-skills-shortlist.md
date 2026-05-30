@@ -1,3 +1,7 @@
+---
+placeholder_links: true
+---
+
 # 全球 Top 5 Concept Designer Skills — 调研综述
 
 > 本文档由 research agent 于 2026-05-28 调研产出，覆盖 GitHub / Anthropic 官方 skills / Midjourney 社区 / ComfyUI / civitai / claude-art-skill 等渠道。

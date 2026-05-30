@@ -5,6 +5,7 @@ updated: 2026-05-25
 owner: 团队公共
 status: draft
 aliases: [Skills 标准, Claude Skills 规范, SKILL.md 模板, skills-standard]
+placeholder_links: true
 ---
 
 # Skills 标准

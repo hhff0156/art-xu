@@ -8,6 +8,7 @@ tags:
 created: 2026-05-26
 source: marx 版 hermes/skills/README + openclaw/skills/README(抽方法论部分,不含 marx 个人选择)
 适用: Hermes / OpenClaw / Claude Code,以及任何 agent skill 体系的取舍场景
+placeholder_links: true
 ---
 
 # Skills 选用方法论(团队级模板)

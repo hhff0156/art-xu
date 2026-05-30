@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-27T23:04:25.918Z
+placeholder_links: true
 ---
 # [[公司_Vercel]] CEO [[人物_Guillermo_Rauch]] on feedback and Next.js Night AMS
 

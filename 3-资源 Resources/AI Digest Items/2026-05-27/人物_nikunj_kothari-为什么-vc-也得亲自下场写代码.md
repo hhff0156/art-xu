@@ -14,6 +14,7 @@ tags:
   - ai-content-item
   - ai-source/x
 generated_at: 2026-05-26T23:06:18.818Z
+placeholder_links: true
 ---
 # [[人物_Nikunj_Kothari]] — 为什么 VC 也得亲自下场写代码
 

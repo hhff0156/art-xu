@@ -108,3 +108,33 @@
 }
 ```
 
+```yaml
+# ===== 2026-05-30 银河遗纪 学派思潮层(B) + 进阶批次(C) · 徽记批量 =====
+# Claudian 代 marx 自主推进（睡前授权）。pipeline: philosophy → 白剪影探索(generate_image,medium,1024²)
+#   → 13条反模式+Mnemosyne6条自检选定 → 本地 PIL 派生(white/black/色/印/strip)。
+# 共同 scaffold(商标安全): "minimalist heraldic emblem, single bold flat symbol, pure white
+#   silhouette on solid pure black, centered, high contrast, flat 2D vector, no gradient/
+#   shading/texture/text, 5mm readable, grimdark gothic sci-fi sigil, woodcut clarity" + 各徽母题。
+# 每枚完整母题/理念见对应定调 note。model: gpt-image-2 (via vault-media MCP)。
+batch:
+  philosophy_ref: 20_Members/marx/银河遗纪徽记-设计哲学与路线图-20260530.md
+  B1_熵归_descent:    {chosen: 6d27baceed30299e8dc9c0f9, alts: [93dace66fa333ed19f6fb893, 4ca0a9ebc6dcff882a9b84c3], final: mnm-school-entropy-descent-20260530}
+  B2_人本_standing:   {chosen: 224075c1fb7e681bb791910d, alts: [764c980bcc3f2cb067ecf13c, 5a1ae1082fd0a0fc7d6fd227], final: mnm-school-humanist-standing-20260530}
+  B3_诸子百家_统摄:  {chosen: 67f2999866b1d043a3fe3e35, alts: [f1218553be7bbfb33be92cbc], final: mnm-zhuzi-hundredschools-20260530}
+  B3_儒:   {chosen: e4138e9d85e2e230380b5e5a, final: mnm-zhuzi-ru-20260530}
+  B3_道:   {chosen: 02a08c603decd44b669db656, final: mnm-zhuzi-dao-20260530}
+  B3_墨:   {chosen: e848144d9f7161655b7e69f1, alts: [eebf1ddb8ae9b78a84c0d315], note: "矩+准绳，规避共济会误读", final: mnm-zhuzi-mo-20260530}
+  B3_法:   {chosen: cbd2fe1bb99778907fdbf287, final: mnm-zhuzi-fa-20260530}
+  B3_兵:   {chosen: ad9e4f69373b905e0e39d47c, final: mnm-zhuzi-bing-20260530}
+  B3_阴阳: {chosen: 5214f013236878d229cc35c4, final: mnm-zhuzi-yinyang-20260530}
+  C1_净化: {chosen: 6da0bbc687f7ff608a2d0abc, final: mnm-gene-purify-20260530}
+  C1_突变: {chosen: 3b6d836e5d4a4b9bb1768031, final: mnm-gene-mutate-20260530}
+  C1_复制: {chosen: 46fb1647da592fcf6c6fbae9, final: mnm-gene-clone-20260530}
+  C2_摇篮: {chosen: 6d74dfa77a3c7a6b6501e496, final: mnm-era-cradle-20260530}
+  C2_探索: {chosen: 722829bfff521a0a451c7dfb, final: mnm-era-explore-20260530}
+  C2_繁荣: {chosen: 940f1af003d41789453568ec, final: mnm-era-prosper-20260530}
+  C2_衰退: {chosen: 37bb9880fbea98ebd037f40c, final: mnm-era-decline-20260530}
+  C2_熵烬: {chosen: 11233580b784deccbd2dd5a1, final: mnm-era-ember-20260530}
+  url_prefix: https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/
+```
+

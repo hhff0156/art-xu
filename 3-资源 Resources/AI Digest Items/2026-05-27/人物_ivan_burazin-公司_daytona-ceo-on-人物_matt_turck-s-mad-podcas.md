@@ -21,6 +21,7 @@ tags:
   - ai-content-item
   - ai-source/podcast
 generated_at: 2026-05-27T00:40:50.038Z
+placeholder_links: true
 ---
 # [[人物_Ivan_Burazin]] ([[公司_Daytona]] CEO) on [[人物_Matt_Turck]]'s MAD Podcast — "Why AWS and Azure Cannot Run Autonomous AI" ([原视频](https://www.youtube.com/watch?v=kMXJrzAa5fM))
 
