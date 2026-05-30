@@ -11,7 +11,7 @@ related:
 
 # comfyui-mcp MVP — 本地 5+1 ComfyUI 集群接入 vault 的 MCP 服务
 
-> 把 5×5060Ti 8GB + 1×3090 24GB 包装成一个**标准 MCP 服务**（FastMCP / Streamable HTTP），让 Claudian 用与 `vault-media` 的 `generate_image` 一致的标准 MCP 方式调用。
+> 把 5×5060Ti 8GB + 1×3090 24GB 包装成一个**标准 MCP 服务**（FastMCP / Streamable HTTP），让 Claudian 用与 `vault-media` 同样的标准 MCP 方式调用；工具名统一带 `comfyui_` 前缀（`comfyui_generate_image` 等），与云端 `vault-media` 的 `generate_image` 区分、**不撞名**。
 
 ## 一、目录速览
 
@@ -102,7 +102,7 @@ comfyui-mcp-mvp/
 
 1. 用户在 Obsidian 说"用林子瑶 + 邮局场景出 4 张"
 2. Claudian 读 `角色/林子瑶.md` + `场景/邮局.md` → 提取 prompt / LoRA URL / ControlNet URL
-3. Claudian 调 `comfyui-mcp.generate_image(prompt=..., lora_urls=[...], controlnet=[...], count=4)`
+3. Claudian 调 `comfyui_generate_image(prompt=..., lora_urls=[...], controlnet=[...], count=4)`
 4. MCP 服务派任务 → worker 生成 → 上 COS → 返回 URL 数组
 5. Claudian 内联到当前笔记 + append `20_Members/marx/attachments/图片URL.md`
 
@@ -113,7 +113,7 @@ comfyui-mcp-mvp/
 - [ ] **W1**：5+1 装好 ComfyUI（参 `workers/install_comfyui.py` + `required_custom_nodes.txt`）
 - [ ] **W2**：核心机装好 MCP 服务（参 `docs/部署指南.md`）
 - [ ] **W3**：配 `config.yaml` 填 worker IP / COS 凭据 / Bearer token
-- [ ] **W4**：本地 curl 测一次 `tools/call generate_image`
+- [ ] **W4**：本地验证一次 `tools/call comfyui_generate_image`（真 MCP 需带 `Accept: text/event-stream` + 回传 `mcp-session-id`，见部署指南；或直接用 Claudian/studio 客户端跑）
 - [ ] **W5**：把 `client/mcp.json.snippet` 合并进 marx 的 `.claude/mcp.json`，Claudian 端到端跑通
 - [ ] **W6**：用 Mnemosyne 训第一个角色 LoRA PoC
 

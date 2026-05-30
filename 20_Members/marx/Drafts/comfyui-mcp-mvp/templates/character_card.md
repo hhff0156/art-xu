@@ -64,5 +64,5 @@ tags: [character, mnemosyne, main-cast]
 Claudian 会：
 1. 读本文件 → 抽 `trigger`、`sdxl_lora_url`、`sdxl_lora_strength`、`style_prompt`
 2. 读 `场景/邮局-黎明.md` → 抽 `base_prompt`、`controlnet_depth`
-3. 调 `comfyui-mcp.generate_image(...)` 拼好 prompt
+3. 调 `comfyui_generate_image(...)` 拼好 prompt
 4. 内联 4 张 URL 到当前笔记 + append 到 `20_Members/marx/attachments/图片URL.md`

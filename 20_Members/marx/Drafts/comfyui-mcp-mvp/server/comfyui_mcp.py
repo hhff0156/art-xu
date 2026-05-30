@@ -33,9 +33,9 @@ token a tiny ASGI guard is simpler and — crucially — does not buffer/​brea
 SSE stream the way a Starlette BaseHTTPMiddleware would.
 
 Tools exposed (logic identical to the prior build; only the transport changed):
-  generate_image  — SDXL / FLUX inference with LoRA + ControlNet + IP-Adapter
-  train_lora      — kick off LoRA training on core machine (long-running; MVP stub)
-  queue_status    — show worker pool state
+  comfyui_generate_image  — SDXL / FLUX inference with LoRA + ControlNet + IP-Adapter
+  comfyui_train_lora      — kick off LoRA training on core machine (long-running; MVP stub)
+  comfyui_queue_status    — show worker pool state
 
 VALIDATION TODO (cannot be exercised off the core machine — no fastmcp / ComfyUI
 / config.yaml here; verify on deploy):
@@ -101,7 +101,7 @@ mcp = FastMCP(name="comfyui-mcp")
 
 
 @mcp.tool
-async def generate_image(
+async def comfyui_generate_image(
     prompt: Annotated[str, Field(description="Positive prompt. Include LoRA trigger words.")],
     negative_prompt: str = "",
     width: int = 1024,
@@ -140,7 +140,7 @@ async def generate_image(
 
 
 @mcp.tool
-async def train_lora(
+async def comfyui_train_lora(
     name: Annotated[str, Field(description="LoRA name; also used as filename and trigger.")],
     trigger_word: str,
     reference_image_urls: Annotated[list[str], Field(description="10–30 training images, COS URLs.")],
@@ -150,7 +150,7 @@ async def train_lora(
     learning_rate: float = 1e-4,
 ) -> dict:
     """Kick off a LoRA training job on the 3090 core machine. Long-running
-    (30 min – 2 h). Returns a job_id; poll queue_status for progress."""
+    (30 min – 2 h). Returns a job_id; poll comfyui_queue_status for progress."""
     return await handle_train_lora({
         "name": name,
         "trigger_word": trigger_word,
@@ -163,7 +163,7 @@ async def train_lora(
 
 
 @mcp.tool
-async def queue_status() -> dict:
+async def comfyui_queue_status() -> dict:
     """Return current worker pool status: who is busy, who is idle, queued jobs."""
     return await handle_queue_status()
 
