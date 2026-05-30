@@ -7,10 +7,11 @@ import { CharacterPanel, type CharacterCard } from "./CharacterPanel";
 import { MediaCard } from "./MediaCard";
 import { MediaLightbox, type MediaItem } from "./MediaLightbox";
 import { Composer } from "./Composer";
+import { CanvasTab } from "./CanvasTab";
 
 // "compose" 不是 vault-media MCP 的工具,但它在 UI 上和 4 个生成工具并列做 tab。
 // 用一个 union 区分:活跃 tab 要么是 GenTool 要么是 "compose"。
-type StudioTab = GenTool | "compose";
+type StudioTab = GenTool | "compose" | "canvas";
 
 const TITLE = process.env.NEXT_PUBLIC_TITLE ?? "Video Studio";
 
@@ -66,7 +67,7 @@ const COMPOSE_LABEL = "合成拼接";
 export function Studio() {
   const [tab, setTab] = useState<StudioTab>("text_to_video");
   // 兼容内部仍叫 tool 的代码:只有当 tab 是 GenTool 时才传给 GenerateForm
-  const tool: GenTool = tab === "compose" ? "text_to_video" : tab;
+  const tool: GenTool = tab === "compose" || tab === "canvas" ? "text_to_video" : tab;
   const setTool = (t: GenTool) => setTab(t);
   const [characters, setCharacters] = useState<CharacterCard[]>([]);
   const [activeTasks, setActiveTasks] = useState<Record<string, TaskRecord>>({});
@@ -397,6 +398,21 @@ export function Studio() {
                 ffmpeg
               </span>
             </button>
+            <button
+              key="canvas"
+              className="tab-btn"
+              data-active={tab === "canvas"}
+              onClick={() => setTab("canvas")}
+              title="节点工作流画布:把生图/生视频/拼接连成一张可运行的图"
+            >
+              🎬 画布
+              <span
+                className="ml-1.5 text-[10px] font-mono"
+                style={{ color: "var(--ink-soft)" }}
+              >
+                React Flow
+              </span>
+            </button>
           </div>
           <div className="text-xs" style={{ color: "var(--ink-soft)" }}>
             {sortedActive.filter((t) => t.status === "queued" || t.status === "running").length > 0 && (
@@ -425,6 +441,8 @@ export function Studio() {
             }))}
             onOpen={(item) => setLightbox(item)}
           />
+        ) : tab === "canvas" ? (
+          <CanvasTab characters={characters} />
         ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">
           {/* Left: form + active tasks */}
