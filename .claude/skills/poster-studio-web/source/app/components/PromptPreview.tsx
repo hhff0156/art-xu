@@ -43,6 +43,7 @@ export function PromptPreview({ brief, debounceMs = 400 }: PreviewProps) {
 
   useEffect(() => {
     if (!brief) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loading/error reset before debounced fetch
     setLoading(true);
     setError(null);
     const handle = setTimeout(async () => {

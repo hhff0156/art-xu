@@ -146,6 +146,7 @@ export function Studio() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount-time data load (idiomatic)
     reloadCharacters();
     reloadGallery();
   }, [reloadCharacters, reloadGallery]);

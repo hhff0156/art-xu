@@ -185,6 +185,7 @@ export function GenerateForm({
 
   // Reset some state on tool switch (keeps prompt)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional one-shot reset on tool switch
     setRefError(null);
   }, [tool]);
 

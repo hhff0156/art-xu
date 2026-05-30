@@ -33,6 +33,7 @@ export function GalleryDrawer({ refreshKey, onUseAsMotionSource, onOpen }: Galle
   const [storyFilter, setStoryFilter] = useState<string>("all");
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loading flag before fetch (idiomatic)
     setLoading(true);
     fetch("/api/gallery?limit=200")
       .then((r) => r.json())

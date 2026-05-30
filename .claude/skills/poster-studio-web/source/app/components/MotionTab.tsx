@@ -43,6 +43,7 @@ export function MotionTab({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync controlled state from prop
     if (initialSourceUrl) setSourceUrl(initialSourceUrl);
   }, [initialSourceUrl]);
 
