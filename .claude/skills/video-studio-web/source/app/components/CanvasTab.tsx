@@ -63,7 +63,9 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const rf = useReactFlow();
 
+  // eslint-disable-next-line react-hooks/refs -- latest-ref pattern; nodesRef.current is read only in callbacks (saveWf / upstream walk / etc.), never during render
   const nodesRef = useRef(nodes); nodesRef.current = nodes;
+  // eslint-disable-next-line react-hooks/refs -- latest-ref pattern; edgesRef.current is read only in callbacks, never during render
   const edgesRef = useRef(edges); edgesRef.current = edges;
 
   const flash = useCallback((m: string) => { setToast(m); window.setTimeout(() => setToast((p) => (p === m ? null : p)), 1900); }, []);
@@ -227,6 +229,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
   const reloadSaved = useCallback(async () => {
     try { const r = await fetch("/api/canvas"); const j = await r.json(); setSaved(j.workflows ?? []); } catch { /* ignore */ }
   }, []);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- mount-time load of saved workflows (idiomatic)
   useEffect(() => { reloadSaved(); }, [reloadSaved]);
 
   const saveWf = useCallback(async () => {
