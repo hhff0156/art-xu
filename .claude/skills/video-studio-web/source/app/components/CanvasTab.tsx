@@ -31,36 +31,8 @@ import type { CharacterCard } from "./CharacterPanel";
 
 const nodeTypes = { studio: StudioNode };
 
-/** Browser-side fetch + canvas compress → base64 (mirrors GenerateForm.urlToCompressedBase64). */
-async function urlToCompressedBase64(url: string): Promise<string> {
-  const resp = await fetch(url, { mode: "cors" });
-  if (!resp.ok) throw new Error(`fetch image ${resp.status}`);
-  const blob = await resp.blob();
-  const objUrl = URL.createObjectURL(blob);
-  try {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    await new Promise<void>((res, rej) => {
-      img.onload = () => res();
-      img.onerror = () => rej(new Error("image decode failed"));
-      img.src = objUrl;
-    });
-    const maxSide = 640;
-    let { width, height } = img;
-    if (width > maxSide || height > maxSide) {
-      if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
-      else { width = Math.round((width * maxSide) / height); height = maxSide; }
-    }
-    const canvas = document.createElement("canvas");
-    canvas.width = width; canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("canvas ctx unavailable");
-    ctx.drawImage(img, 0, 0, width, height);
-    return (canvas.toDataURL("image/jpeg", 0.62).split(",", 2)[1] ?? "");
-  } finally {
-    URL.revokeObjectURL(objUrl);
-  }
-}
+// image→video compression now happens SERVER-side (/api/generate via image_url);
+// see lib/media-bridge.ts. (Browser can't canvas-compress a COS image — CORS.)
 
 let idCounter = 1;
 const newId = () => `cn${idCounter++}`;
@@ -136,11 +108,12 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
       } else if (v === "veo") {
         payload = { tool: "veo_text_to_video", prompt, params: node.data.params };
       } else {
-        // i2v: use upstream image if connected, else fall back to text_to_video
+        // i2v: chain off an upstream image if connected. Pass image_url so the
+        // SERVER fetches+compresses it (browser fetch of a COS image is blocked by
+        // CORS); else fall back to text_to_video.
         const imgUrl = upstreamImageUrl(id);
         if (imgUrl) {
-          const b64 = await urlToCompressedBase64(imgUrl);
-          payload = { tool: "image_to_video", prompt, params: node.data.params, image_base64: b64, poster: imgUrl };
+          payload = { tool: "image_to_video", prompt, params: node.data.params, image_url: imgUrl, poster: imgUrl };
         } else {
           payload = { tool: "text_to_video", prompt, params: node.data.params };
         }

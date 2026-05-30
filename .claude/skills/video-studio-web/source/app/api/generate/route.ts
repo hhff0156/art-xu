@@ -24,6 +24,8 @@ import { NextResponse } from "next/server";
 import { callMcpTool, extractMediaUrl } from "@/lib/vault-media";
 import { createTask, updateTask, TaskKind } from "@/lib/tasks";
 import { appendGallery, registerMedia } from "@/lib/vault";
+import { checkBudget, recordSpend } from "@/lib/budget";
+import { urlToCompressedBase64 } from "@/lib/media-bridge";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 600;
@@ -33,6 +35,7 @@ interface GenBody {
   prompt: string;
   params?: Record<string, unknown>;
   image_base64?: string;
+  image_url?: string;        // alternative to image_base64: server fetches+compresses it
   poster?: string;
   characters?: string[];
   register?: boolean;        // whether to write to 视频URL.md / 图片URL.md
@@ -72,11 +75,17 @@ export async function POST(req: Request) {
   if (!body.prompt && body.tool !== "edit_image" && body.tool !== "image_to_video") {
     return NextResponse.json({ error: "prompt required" }, { status: 400 });
   }
-  if ((body.tool === "image_to_video" || body.tool === "edit_image") && !body.image_base64) {
+  if ((body.tool === "image_to_video" || body.tool === "edit_image") && !body.image_base64 && !body.image_url) {
     return NextResponse.json(
-      { error: `${body.tool} requires image_base64` },
+      { error: `${body.tool} requires image_base64 or image_url` },
       { status: 400 },
     );
+  }
+
+  // ── Daily budget guardrail (CLAUDE.md: $100/day default; env STUDIO_DAILY_BUDGET_USD)
+  const budget = checkBudget(body.tool, body.params);
+  if (!budget.ok) {
+    return NextResponse.json({ error: `预算超限：${budget.reason}`, budget }, { status: 402 });
   }
 
   const kind: TaskKind = VIDEO_TOOLS.has(body.tool) ? "video" : "image";
@@ -99,6 +108,10 @@ export async function POST(req: Request) {
   (async () => {
     updateTask(task.id, { status: "running" });
     try {
+      // Resolve an image URL → compressed base64 server-side (no browser CORS)
+      if (body.image_url && !args.image_base64) {
+        args.image_base64 = await urlToCompressedBase64(body.image_url);
+      }
       const raw = await callMcpTool(body.tool, args, task.abortController?.signal);
       const url = extractMediaUrl(raw);
       if (!url) {
@@ -117,6 +130,7 @@ export async function POST(req: Request) {
         url,
         rawResult: raw,
       });
+      recordSpend(body.tool, budget.estUsd, "ui");
 
       // Persist to gallery.jsonl
       try {
