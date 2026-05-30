@@ -1,24 +1,49 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-skills-board · 看板生成器
-- 扫 .claude/skills/*/SKILL.md -> 全量 skill 清单(name + 一句话用途 + 源码里出现的端口)
-- 读 PORT-REGISTRY.md 表 -> 权威 端口->skill 分配
-- socket 探测每个权威端口当前是否被占用(live)
-- 检测三类串台:
-    [DUP]   两个权威条目占同一端口
-    [DRIFT] 某 skill 源码引用的端口 != 它在分配表里的端口(队友 clone 跑 npm run dev 会撞)
-    [BUSY]  权威端口当前被占(只是状态,不一定是错)
-- 生成 skills-board.html(可直接 file:// 打开)
+skills-board · 看板生成器 + 漂移检测器
+==================================================
 
-纯标准库,跨平台(CLAUDE.md §5.x)。用法:
-    python build_board.py            # 在本目录或任意目录跑,自动定位 vault 根
+两种模式:
+    python build_board.py            # 渲染 skills-board.html(原子写入)
+    python build_board.py --check    # 漂移检测,exit 非零时打印问题清单
+
+读两份数据源:
+    1. .claude/skills/*/SKILL.md 的 YAML frontmatter
+       (name / version / owner / license / risk / writes_paths /
+        needs_user_confirmation / writes_external 等字段)
+    2. 20_Members/marx/skills-board/PORT-REGISTRY.md 的「## 当前分配」表
+
+漂移检测分四类(任一命中 exit 1):
+    [DUP]         同一端口被分配表里多个 skill 占
+    [DRIFT]       某 skill 源码里出现的端口 != 分配表里的端口
+    [PLACEHOLDER] 某 SKILL.md frontmatter version 是占位符(`<x.y>` / 空 / 含 < >)
+    [UNKNOWN]     PORT-REGISTRY 登记了 skill,但 .claude/skills/<name>/ 不存在
+
+非检查模式:渲染 HTML 看板,含
+    - 端口分配权威表 + 实时占用红绿点
+    - 全量 skill 卡片(skill 名 / port / SKILL.md 路径 / version /
+      license / setup_type / risk_markers / 一句话描述)
+    - 顶部告警区(DUP / DRIFT / BUSY)
+
+纯标准库,跨平台(CLAUDE.md §5.x)。
 """
-import os, re, sys, glob, html, socket, datetime
+from __future__ import annotations
+
+import argparse
+import datetime
+import glob
+import html
+import os
+import re
+import socket
+import sys
 from pathlib import Path
+from typing import Optional
 
 HERE = Path(__file__).resolve().parent
-# 从本文件向上找 vault 根(含 .claude/skills)
+
+
 def find_vault_root(start: Path) -> Path:
     p = start
     for _ in range(8):
@@ -27,69 +52,304 @@ def find_vault_root(start: Path) -> Path:
         if p.parent == p:
             break
         p = p.parent
-    # 兜底:本仓库已知结构 marx/skills-board -> 上三级
     return start.parents[2] if len(start.parents) >= 3 else start
+
 
 VAULT = find_vault_root(HERE)
 SKILLS_DIR = VAULT / ".claude" / "skills"
 REGISTRY_MD = HERE / "PORT-REGISTRY.md"
 OUT_HTML = HERE / "skills-board.html"
 
-PORT_RE = re.compile(r'(?:localhost:|127\.0\.0\.1:|PORT[ =]|-p |--port[ =])(\d{4})')
+# 提取 4 位数字端口的正则(扫源码用,排 node_modules)
+PORT_RE = re.compile(r"(?:localhost:|127\.0\.0\.1:|PORT[ =]|-p |--port[ =])(\d{4})")
 
-# ---- 1. 扫 skills ----
+# Frontmatter 占位符模式(version 是 `<x.y>` / 空 / `<...>` 都判 placeholder)
+_PLACEHOLDER_RE = re.compile(r"^\s*<[^>]+>\s*$")
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# 1. Frontmatter 解析(stdlib only,不依赖 pyyaml)
+# ──────────────────────────────────────────────────────────────────────────
+
+
+def _strip_quotes(s: str) -> str:
+    s = s.strip()
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in ("'", '"'):
+        return s[1:-1]
+    return s
+
+
+def parse_frontmatter(text: str) -> dict:
+    """极简 YAML frontmatter 解析:`---\\n...\\n---` 之间的 `key: value`。
+
+    支持:scalar string、空字符串、`[a, b]` 行内列表、`true/false`。
+    不支持嵌套对象 / 多行字符串(本仓库 frontmatter 不需要)。
+    """
+    if not text.startswith("---"):
+        return {}
+    # 找闭合
+    end = text.find("\n---", 3)
+    if end < 0:
+        return {}
+    body = text[3:end].lstrip("\n")
+    out: dict = {}
+    for raw_line in body.splitlines():
+        line = raw_line.rstrip()
+        if not line or line.lstrip().startswith("#"):
+            continue
+        if ":" not in line:
+            continue
+        # 顶层 key(忽略缩进过深的子项)
+        if line.startswith(" ") or line.startswith("\t"):
+            continue
+        key, _, val = line.partition(":")
+        key = key.strip()
+        val = val.strip()
+        if not key:
+            continue
+        # list?
+        if val.startswith("[") and val.endswith("]"):
+            inner = val[1:-1].strip()
+            if not inner:
+                out[key] = []
+            else:
+                out[key] = [_strip_quotes(x.strip()) for x in inner.split(",") if x.strip()]
+            continue
+        if val.lower() == "true":
+            out[key] = True
+            continue
+        if val.lower() == "false":
+            out[key] = False
+            continue
+        out[key] = _strip_quotes(val)
+    return out
+
+
+def is_placeholder_version(v: object) -> bool:
+    """只把显式占位符判 placeholder。完全缺失(None / 空串)单独视为 'missing',
+    不在本函数 True 范围里——missing 由 detect_drifts 单独处理(目前不报警,
+    避免把"description-only 的小 skill 没写 version" 误判成漂移)。"""
+    if v is None:
+        return False
+    if isinstance(v, str):
+        s = v.strip()
+        if not s:
+            return False
+        if _PLACEHOLDER_RE.match(s):
+            return True
+        # 形如 `<x.y>` 或 `<version>` 已覆盖;额外兜底:含有 `<` `>` 视作占位
+        if "<" in s or ">" in s:
+            return True
+    return False
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# 2. 扫 skills
+# ──────────────────────────────────────────────────────────────────────────
+
+
 def first_sentence(desc: str) -> str:
-    desc = desc.strip().strip('"')
-    # 取第一句(到 。/.  或 触发关键词 之前)
+    desc = desc.strip().strip('"').strip("'")
     for sep in ["。", "Use when", "Use this", "触发", ". "]:
         i = desc.find(sep)
         if 0 < i < 160:
             return desc[:i].strip(" .。")
     return desc[:120].strip()
 
-def scan_skills():
-    out = []
+
+def detect_setup_type(skill_dir: Path) -> str:
+    """python / bash / node / none —— 根据这个 skill 怎么"装"判断。"""
+    if (skill_dir / "setup.py").is_file():
+        return "python"
+    # node = source/package.json 有 dev 脚本
+    pkg = skill_dir / "source" / "package.json"
+    if pkg.is_file():
+        try:
+            raw = pkg.read_text(encoding="utf-8", errors="replace")
+            if '"dev"' in raw:
+                return "node"
+        except Exception:
+            pass
+    if (skill_dir / "setup.sh").is_file():
+        return "bash"
+    return "none"
+
+
+def detect_license(skill_dir: Path) -> str:
+    lic = skill_dir / "LICENSE"
+    if not lic.is_file():
+        return "none"
+    try:
+        head = lic.read_text(encoding="utf-8", errors="replace").splitlines()[:3]
+    except Exception:
+        return "other"
+    head_join = " ".join(head)
+    if "MIT License" in head_join or "MIT license" in head_join:
+        return "MIT"
+    return "other"
+
+
+def detect_risk_markers(skill_dir: Path, fm: dict) -> list[str]:
+    """从 frontmatter + 源码内容启发式抽 risk 标签。"""
+    marks: list[str] = []
+    writes_paths = fm.get("writes_paths")
+    if writes_paths and writes_paths not in ("", "none", "None"):
+        if isinstance(writes_paths, list) and writes_paths:
+            marks.append("writes_vault")
+        elif isinstance(writes_paths, str) and writes_paths.strip():
+            marks.append("writes_vault")
+    writes_external = fm.get("writes_external")
+    if writes_external and writes_external not in ("", "none", "None"):
+        marks.append("writes_external")
+    # 文本扫描(SKILL.md + 主要脚本)
+    sample_files = [skill_dir / "SKILL.md"]
+    for p in (
+        skill_dir / "server.py",
+        skill_dir / "setup.py",
+        skill_dir / "setup.sh",
+        skill_dir / "scripts" / "server.py",
+    ):
+        if p.is_file():
+            sample_files.append(p)
+    has_subprocess = False
+    has_media_mcp = False
+    has_external_url = False
+    for f in sample_files:
+        if not f.is_file():
+            continue
+        try:
+            t = f.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        if "subprocess" in t or "spawn(" in t or "execFile" in t:
+            has_subprocess = True
+        if "vault-media" in t or "mcp__vault-media" in t:
+            has_media_mcp = True
+        # 外部 URL(非 localhost、非 127、非 mcp.example、非 docs)
+        for m in re.finditer(r"https?://([^\s\"'`<>)]+)", t):
+            host = m.group(1)
+            if host.startswith("localhost") or host.startswith("127."):
+                continue
+            if host.startswith("trbucket-"):
+                continue
+            if host.endswith(".example") or host.endswith(".example.com"):
+                continue
+            # github/docs 链接频繁,忽略
+            if "github.com" in host or "anthropic" in host or "wikipedia" in host:
+                continue
+            has_external_url = True
+            break
+    if has_subprocess:
+        marks.append("opens_process")
+    if has_media_mcp:
+        marks.append("media_mcp")
+    if has_external_url:
+        marks.append("external_url")
+    if fm.get("needs_user_confirmation") in (True, "true", "True"):
+        marks.append("needs_confirm")
+    return marks
+
+
+def scan_skill_ports(skill_dir: Path) -> set[str]:
+    ports: set[str] = set()
+    for f in skill_dir.rglob("*"):
+        if "node_modules" in f.parts or ".next" in f.parts:
+            continue
+        if not f.is_file():
+            continue
+        if f.suffix.lower() not in (".md", ".sh", ".py", ".json", ".ts", ".tsx", ".js", ".mjs", ".command", ".txt"):
+            continue
+        try:
+            txt = f.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        for m in PORT_RE.finditer(txt):
+            ports.add(m.group(1))
+    return ports
+
+
+def scan_skills() -> list[dict]:
+    out: list[dict] = []
+    if not SKILLS_DIR.is_dir():
+        return out
     for sk in sorted(SKILLS_DIR.glob("*/")):
         name = sk.name
+        if name.startswith(".") or name.startswith("_"):
+            continue
         smd = sk / "SKILL.md"
+        fm: dict = {}
         desc = ""
-        if smd.exists():
-            txt = smd.read_text(encoding="utf-8", errors="replace")
-            m = re.search(r'^description:\s*(.+)$', txt, re.M)
-            if m:
-                desc = m.group(1)
-        # 该 skill 源码里出现的端口(排 node_modules)
-        ports = set()
-        for f in sk.rglob("*"):
-            if "node_modules" in f.parts or not f.is_file():
-                continue
-            if f.suffix.lower() in (".md", ".sh", ".py", ".json", ".ts", ".tsx", ".js", ".mjs", ".command", ".txt"):
-                try:
-                    for mm in PORT_RE.finditer(f.read_text(encoding="utf-8", errors="replace")):
-                        ports.add(mm.group(1))
-                except Exception:
-                    pass
-        out.append({"name": name, "desc": first_sentence(desc), "ports": sorted(ports)})
+        if smd.is_file():
+            try:
+                txt = smd.read_text(encoding="utf-8", errors="replace")
+            except Exception:
+                txt = ""
+            fm = parse_frontmatter(txt)
+            desc = str(fm.get("description") or "")
+        out.append({
+            "name": name,
+            "dir": sk,
+            "smd_path": smd if smd.is_file() else None,
+            "fm": fm,
+            "desc": first_sentence(desc),
+            "version": str(fm.get("version") or ""),
+            "license": detect_license(sk),
+            "setup_type": detect_setup_type(sk),
+            "risk_markers": detect_risk_markers(sk, fm),
+            "ports": sorted(scan_skill_ports(sk)),
+        })
     return out
 
-# ---- 2. 解析端口分配表 ----
-def parse_registry():
-    rows = []
-    if not REGISTRY_MD.exists():
-        return rows
-    txt = REGISTRY_MD.read_text(encoding="utf-8", errors="replace")
-    # 只取「## 当前分配」下、表头为 port|skill|... 的那张表
-    seg = txt.split("## 当前分配", 1)
-    body = seg[1] if len(seg) > 1 else txt
-    body = body.split("## ", 1)[0]
-    for line in body.splitlines():
-        m = re.match(r'\s*\|\s*(\d{4})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|', line)
-        if m:
-            rows.append({"port": m.group(1), "skill": m.group(2).strip(),
-                         "stack": m.group(3).strip(), "role": m.group(4).strip()})
-    return rows
 
-# ---- 3. 探测端口 ----
+# ──────────────────────────────────────────────────────────────────────────
+# 3. PORT-REGISTRY parser
+# ──────────────────────────────────────────────────────────────────────────
+
+
+def load_registry() -> dict[int, dict]:
+    """解析 PORT-REGISTRY.md 「## 当前分配」表为 {port:int -> row dict}。"""
+    out: dict[int, dict] = {}
+    if not REGISTRY_MD.is_file():
+        return out
+    txt = REGISTRY_MD.read_text(encoding="utf-8", errors="replace")
+    if "## 当前分配" not in txt:
+        return out
+    body = txt.split("## 当前分配", 1)[1]
+    body = body.split("\n## ", 1)[0]
+    for line in body.splitlines():
+        line = line.rstrip()
+        if not line.lstrip().startswith("|"):
+            continue
+        # 跳过表头/分隔
+        if "----" in line:
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not cells or not cells[0].isdigit():
+            continue
+        if len(cells) < 4:
+            continue
+        port = int(cells[0])
+        skill = cells[1]
+        stack = cells[2] if len(cells) > 2 else ""
+        role = cells[3] if len(cells) > 3 else ""
+        start_cmd = cells[4] if len(cells) > 4 else ""
+        note = cells[5] if len(cells) > 5 else ""
+        out[port] = {
+            "port": port,
+            "skill": skill,
+            "stack": stack,
+            "role": role,
+            "start_cmd": start_cmd,
+            "note": note,
+        }
+    return out
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# 4. live socket probe
+# ──────────────────────────────────────────────────────────────────────────
+
+
 def is_listening(port: int) -> bool:
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.settimeout(0.3)
@@ -98,79 +358,87 @@ def is_listening(port: int) -> bool:
     finally:
         s.close()
 
-# ---- 4. 组装 + 串台检测 ----
-def build():
-    skills = scan_skills()
-    reg = parse_registry()
-    by_skill = {s["name"]: s for s in skills}
 
-    # DUP: 权威表里端口重号
-    seen = {}
-    dups = []
-    for r in reg:
-        seen.setdefault(r["port"], []).append(r["skill"])
-    for p, names in seen.items():
+# ──────────────────────────────────────────────────────────────────────────
+# 5. 漂移检测
+# ──────────────────────────────────────────────────────────────────────────
+
+
+KNOWN_PORT_STRS = {"3000", "3001", "3010", "3020", "3030", "7878", "8731", "8740"}
+
+
+def detect_drifts(skills: list[dict], registry: dict[int, dict]) -> dict:
+    issues = {"DUP": [], "DRIFT": [], "PLACEHOLDER": [], "UNKNOWN": []}
+    # DUP: 当前 registry 是 dict 已经 dedup;但若历史上同 port 有过重号会被覆盖。
+    # 这里再扫一遍原文行检测语义 DUP。
+    seen_ports: dict[int, list[str]] = {}
+    if REGISTRY_MD.is_file():
+        txt = REGISTRY_MD.read_text(encoding="utf-8", errors="replace")
+        body = txt.split("## 当前分配", 1)[1] if "## 当前分配" in txt else ""
+        body = body.split("\n## ", 1)[0]
+        for line in body.splitlines():
+            if not line.lstrip().startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if not cells or not cells[0].isdigit():
+                continue
+            p = int(cells[0])
+            seen_ports.setdefault(p, []).append(cells[1] if len(cells) > 1 else "?")
+    for p, names in seen_ports.items():
         if len(names) > 1:
-            dups.append((p, names))
+            issues["DUP"].append({"port": p, "skills": names})
 
-    # DRIFT: skill 源码端口 != 分配端口
-    reg_by_skill = {r["skill"]: r["port"] for r in reg}
-    drifts = []
-    for r in reg:
-        sk = by_skill.get(r["skill"])
-        if not sk:
+    # DRIFT: skill 源码端口 vs 登记端口(只看已知互相隔离的 4 位数端口集)
+    reg_by_skill = {row["skill"]: row["port"] for row in registry.values()}
+    # transmodal-workstation 是 hub,workstations.ts 里合法列出其他工作台 URL,
+    # 不算 DRIFT — 整个 skill 一律豁免源码端口比对。
+    HUB_SKILLS = {"transmodal-workstation"}
+    for sk in skills:
+        assigned = reg_by_skill.get(sk["name"])
+        if assigned is None:
             continue
-        src_ports = [p for p in sk["ports"] if p in {"3000", "3001", "3010", "3020", "3030", "7878", "8731", "8740"}]
-        # 漂移:源码出现了别的已分配端口、或出现 3000 但分配的不是 3000
-        bad = [p for p in src_ports if p != r["port"]]
+        if sk["name"] in HUB_SKILLS:
+            continue
+        # 只看在 KNOWN_PORT_STRS 里、且不等于自己的
+        bad = [p for p in sk["ports"] if p in KNOWN_PORT_STRS and int(p) != assigned]
+        # skills-frontend 在源码里同时引用 8731 + 8740(顺延范围),不算 DRIFT
+        if sk["name"] == "skills-frontend":
+            bad = [p for p in bad if p not in ("8740",)]
         if bad:
-            drifts.append({"skill": r["skill"], "assigned": r["port"], "src": sorted(set(bad))})
+            issues["DRIFT"].append({
+                "skill": sk["name"],
+                "assigned": assigned,
+                "src_ports": sorted(set(bad)),
+            })
 
-    # live 探测
-    for r in reg:
-        r["live"] = is_listening(int(r["port"]))
+    # PLACEHOLDER: SKILL.md frontmatter version 占位符
+    for sk in skills:
+        if sk["smd_path"] is None:
+            continue
+        v = sk["fm"].get("version")
+        if is_placeholder_version(v):
+            issues["PLACEHOLDER"].append({
+                "skill": sk["name"],
+                "version": sk["fm"].get("version", ""),
+            })
 
-    return skills, reg, dups, drifts
+    # UNKNOWN: registry 里登记的 skill 在 SKILLS_DIR 下没目录
+    have_skill_names = {sk["name"] for sk in skills}
+    for row in registry.values():
+        if row["skill"] not in have_skill_names:
+            issues["UNKNOWN"].append({"port": row["port"], "skill": row["skill"]})
 
-# ---- 5. 渲染 ----
-def render(skills, reg, dups, drifts):
+    return issues
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# 6. HTML render
+# ──────────────────────────────────────────────────────────────────────────
+
+
+def render(skills: list[dict], registry: dict[int, dict], issues: dict) -> str:
     e = html.escape
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    alerts = []
-    for p, names in dups:
-        alerts.append(("DUP", f"端口 {p} 被分配表里多个 skill 占用:{', '.join(names)} — 必须改表"))
-    for d in drifts:
-        alerts.append(("DRIFT", f"{d['skill']} 分配端口 {d['assigned']},但源码里还引用了 {', '.join(d['src'])} — 队友 clone 跑会撞,需同步源码"))
-    for r in reg:
-        if r["live"]:
-            alerts.append(("BUSY", f"端口 {r['port']} ({r['skill']}) 当前正在被占用 — 正常,说明它在跑"))
-
-    # 分类
-    def cat(name):
-        n = name.lower()
-        if name in {r["skill"] for r in reg}:
-            return "本机 web 工作台"
-        if n.startswith("ip-"):
-            return "IP 创作流程"
-        if any(k in n for k in ["poster", "video", "movie", "concept", "media", "image", "storyboard", "prompt-craft"]):
-            return "媒体生成"
-        if any(k in n for k in ["obsidian", "revealjs", "html", "canvas", "mermaid", "excalidraw", "documenter", "readme"]):
-            return "文档/可视化"
-        if any(k in n for k in ["deploy", "cvm", "alipay", "apikey", "mcp-setup", "bridge", "feishu"]):
-            return "部署/集成"
-        if any(k in n for k in ["tutor", "scholar"]):
-            return "学习"
-        if any(k in n for k in ["music", "lyric"]):
-            return "音乐/词"
-        if any(k in n for k in ["follow-builders", "claude-api", "skill-board", "dependency", "pm-gantt", "mercury", "frontend-design"]):
-            return "工具/工程"
-        return "其他"
-
-    cats = {}
-    for s in skills:
-        cats.setdefault(cat(s["name"]), []).append(s)
-    order = ["本机 web 工作台", "媒体生成", "IP 创作流程", "文档/可视化", "音乐/词",
-             "部署/集成", "学习", "工具/工程", "其他"]
 
     css = """
     :root{--bg:#faf6ef;--card:#fff;--ink:#2d2a26;--mut:#8b8378;--line:#e7ddcd;
@@ -184,74 +452,188 @@ def render(skills, reg, dups, drifts):
     .al .tag{font-weight:700;margin-right:8px;font-size:11px;letter-spacing:.5px}
     .DUP{background:#fef2f2;border-color:#fecaca;color:var(--dup)}
     .DRIFT{background:#fff7ed;border-color:#fed7aa;color:var(--warn)}
+    .PLACEHOLDER{background:#fff7ed;border-color:#fed7aa;color:var(--warn)}
+    .UNKNOWN{background:#fef2f2;border-color:#fecaca;color:var(--dup)}
     .BUSY{background:#f5f3ff;border-color:#ddd6fe;color:var(--busy)}
     .none{color:var(--ok);font-size:13px;padding:8px 12px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:8px}
     table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:8px}
-    th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+    th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
     th{color:var(--mut);font-weight:600;font-size:12px}
     .port{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--accent)}
     .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
     .on{background:var(--ok)}.off{background:#cbd5c0}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
-    .card b{font-size:13px}.card .d{color:var(--mut);font-size:12px;margin-top:4px}
-    .pchip{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;background:#fdebd9;
-           color:var(--accent);padding:1px 6px;border-radius:5px;margin-left:6px}
-    .count{color:var(--mut);font-weight:400;font-size:13px}
+    .mono{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--mut)}
+    .pill{display:inline-block;font-size:10.5px;background:#fdebd9;color:var(--accent);
+          padding:1px 6px;border-radius:5px;margin-right:4px}
+    .pill.risk{background:#fee2e2;color:#991b1b}
+    .pill.ok{background:#dcfce7;color:#166534}
+    .pill.neutral{background:#e5e7eb;color:#374151}
+    .desc{color:var(--mut);font-size:12px}
     """
 
-    H = ['<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">',
-         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-         f'<title>Skills 看板 · 端口隔离</title><style>{css}</style></head><body>',
-         '<h1>🗂️ Skills 看板 · localhost 端口隔离</h1>',
-         f'<div class="sub">单一数据源:PORT-REGISTRY.md · 共 {len(skills)} 个 skill · 生成于 {now}（live 状态是生成那一刻的快照）</div>']
+    H: list[str] = [
+        '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        f"<title>Skills 看板 · 端口隔离</title><style>{css}</style></head><body>",
+        "<h1>🗂️ Skills 看板</h1>",
+        f'<div class="sub">单一数据源:各 skill SKILL.md frontmatter + PORT-REGISTRY.md · '
+        f'共 {len(skills)} 个 skill · 生成于 {now}(live 状态是生成那一刻的快照)</div>',
+    ]
 
-    # 告警区
+    # ── 告警区 ──
     H.append('<h2>⚠️ 串台检测</h2><div class="alerts">')
-    real = [a for a in alerts if a[0] in ("DUP", "DRIFT")]
-    if not real:
-        H.append('<div class="none">✓ 无重号、无源码端口漂移。各本机 web 工作台端口互不冲突。</div>')
-    for tag, msg in alerts:
-        H.append(f'<div class="al {tag}"><span class="tag">{tag}</span>{e(msg)}</div>')
-    H.append('</div>')
+    any_alert = False
+    for tag in ("DUP", "DRIFT", "PLACEHOLDER", "UNKNOWN"):
+        for it in issues.get(tag, []):
+            any_alert = True
+            if tag == "DUP":
+                msg = f"端口 {it['port']} 被分配表里多个 skill 占用:{', '.join(it['skills'])} — 必须改表"
+            elif tag == "DRIFT":
+                msg = f"{it['skill']} 分配端口 {it['assigned']},但源码里还引用了 {', '.join(it['src_ports'])} — 队友 clone 跑会撞"
+            elif tag == "PLACEHOLDER":
+                msg = f"{it['skill']} SKILL.md frontmatter version 是占位符:{it['version']!r}"
+            else:
+                msg = f"PORT-REGISTRY 登记了端口 {it['port']} → {it['skill']},但 .claude/skills/{it['skill']}/ 不存在"
+            H.append(f'<div class="al {tag}"><span class="tag">{tag}</span>{e(msg)}</div>')
+    # BUSY 是 status 不是 error
+    busy_alerts = []
+    for row in registry.values():
+        if is_listening(row["port"]):
+            busy_alerts.append(row)
+    for row in busy_alerts:
+        msg = "端口 {} ({}) 当前占用中 — 正常,说明在跑".format(row["port"], row["skill"])
+        H.append(
+            f'<div class="al BUSY"><span class="tag">BUSY</span>{e(msg)}</div>'
+        )
+    if not any_alert and not busy_alerts:
+        H.append('<div class="none">✓ 无 DUP / DRIFT / PLACEHOLDER / UNKNOWN。各本机 web 工作台端口互不冲突。</div>')
+    H.append("</div>")
 
-    # 端口分配表
-    H.append('<h2>🔌 本机端口分配（权威）</h2><table>')
-    H.append('<tr><th>端口</th><th>实时</th><th>skill</th><th>栈</th><th>用途</th></tr>')
-    for r in reg:
-        dot = '<span class="dot on"></span>占用中' if r["live"] else '<span class="dot off"></span>空闲'
-        H.append(f'<tr><td class="port">:{e(r["port"])}</td><td>{dot}</td>'
-                 f'<td>{e(r["skill"])}</td><td>{e(r["stack"])}</td><td>{e(r["role"])}</td></tr>')
-    H.append('</table>')
+    # ── 端口分配表 ──
+    H.append("<h2>🔌 本机端口分配(PORT-REGISTRY 权威)</h2><table>")
+    H.append("<tr><th>端口</th><th>实时</th><th>skill</th><th>栈</th><th>用途</th><th>启动</th></tr>")
+    for port in sorted(registry.keys()):
+        row = registry[port]
+        live = is_listening(port)
+        dot = '<span class="dot on"></span>占用中' if live else '<span class="dot off"></span>空闲'
+        H.append(
+            f'<tr><td class="port">:{port}</td><td>{dot}</td>'
+            f'<td>{e(row["skill"])}</td><td>{e(row["stack"])}</td>'
+            f'<td>{e(row["role"])}</td><td class="mono">{e(row["start_cmd"])}</td></tr>'
+        )
+    H.append("</table>")
 
-    # 全量 skill 清单
-    H.append(f'<h2>📚 全量 skill 清单 <span class="count">({len(skills)})</span></h2>')
-    for c in order:
-        items = cats.get(c)
-        if not items:
-            continue
-        H.append(f'<h2 style="border:none;color:var(--accent);font-size:14px;margin:18px 0 8px">{e(c)} <span class="count">({len(items)})</span></h2>')
-        H.append('<div class="grid">')
-        for s in items:
-            chips = "".join(f'<span class="pchip">:{e(p)}</span>' for p in s["ports"])
-            H.append(f'<div class="card"><b>{e(s["name"])}</b>{chips}<div class="d">{e(s["desc"]) or "—"}</div></div>')
-        H.append('</div>')
+    # ── 全量 skill 表 ──
+    H.append(f'<h2>📚 全量 skill 清单({len(skills)})</h2><table>')
+    H.append(
+        "<tr><th>skill</th><th>port</th><th>SKILL.md</th><th>version</th>"
+        "<th>license</th><th>setup</th><th>risk</th><th>描述</th></tr>"
+    )
+    port_by_skill = {row["skill"]: row["port"] for row in registry.values()}
+    for sk in skills:
+        port = port_by_skill.get(sk["name"], "")
+        port_cell = f'<span class="port">:{port}</span>' if port else '<span class="mono">—</span>'
+        smd_rel = ""
+        if sk["smd_path"]:
+            try:
+                smd_rel = str(sk["smd_path"].relative_to(VAULT))
+            except Exception:
+                smd_rel = str(sk["smd_path"])
+        smd_cell = (
+            f'<a class="mono" href="{e(smd_rel)}">{e(smd_rel)}</a>'
+            if smd_rel
+            else '<span class="mono">—</span>'
+        )
+        lic = sk["license"]
+        lic_cls = "ok" if lic == "MIT" else ("neutral" if lic == "other" else "risk")
+        ver_cls = "neutral"
+        ver_text = sk["version"] or "—"
+        if is_placeholder_version(sk["version"]):
+            ver_cls = "risk"
+        risks_html = "".join(
+            f'<span class="pill risk">{e(m)}</span>' for m in sk["risk_markers"]
+        ) or '<span class="mono">—</span>'
+        H.append(
+            f"<tr><td><b>{e(sk['name'])}</b></td>"
+            f"<td>{port_cell}</td>"
+            f"<td>{smd_cell}</td>"
+            f'<td><span class="pill {ver_cls}">{e(ver_text)}</span></td>'
+            f'<td><span class="pill {lic_cls}">{e(lic)}</span></td>'
+            f'<td><span class="pill neutral">{e(sk["setup_type"])}</span></td>'
+            f"<td>{risks_html}</td>"
+            f'<td class="desc">{e(sk["desc"]) or "—"}</td></tr>'
+        )
+    H.append("</table>")
 
-    H.append('</body></html>')
+    H.append("</body></html>")
     return "".join(H)
 
-def main():
+
+# ──────────────────────────────────────────────────────────────────────────
+# 7. 入口
+# ──────────────────────────────────────────────────────────────────────────
+
+
+def atomic_write(target: Path, content: str) -> None:
+    tmp = target.with_suffix(target.suffix + ".tmp")
+    tmp.write_text(content, encoding="utf-8")
+    os.replace(tmp, target)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="skills-board 看板生成器 + 漂移检测器(纯 Python 3 stdlib)"
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="只跑漂移检测,有问题 exit 1 + 打印清单;无问题 exit 0",
+    )
+    args = parser.parse_args()
+
     if not SKILLS_DIR.is_dir():
         print(f"找不到 {SKILLS_DIR}", file=sys.stderr)
-        sys.exit(1)
-    skills, reg, dups, drifts = build()
-    OUT_HTML.write_text(render(skills, reg, dups, drifts), encoding="utf-8")
+        return 2
+
+    skills = scan_skills()
+    registry = load_registry()
+    issues = detect_drifts(skills, registry)
+
+    n_problems = sum(len(v) for k, v in issues.items())
+
+    if args.check:
+        if n_problems == 0:
+            print("OK: no port drift")
+            return 0
+        # 输出清单
+        for it in issues["DUP"]:
+            print(f"[DUP]   port {it['port']} 被多个 skill 登记:{', '.join(it['skills'])}")
+        for it in issues["DRIFT"]:
+            print(
+                f"[DRIFT] {it['skill']} assigned={it['assigned']} 源码端口={','.join(it['src_ports'])}"
+            )
+        for it in issues["PLACEHOLDER"]:
+            print(f"[PLACEHOLDER] {it['skill']} SKILL.md version={it['version']!r}")
+        for it in issues["UNKNOWN"]:
+            print(
+                f"[UNKNOWN] PORT-REGISTRY 登记 {it['skill']}(port {it['port']}),"
+                f"但 .claude/skills/{it['skill']}/ 不存在"
+            )
+        return 1
+
+    # 渲染
+    html_text = render(skills, registry, issues)
+    atomic_write(OUT_HTML, html_text)
     print(f"看板已生成: {OUT_HTML}")
-    print(f"  skill 总数: {len(skills)}  端口条目: {len(reg)}")
-    if dups:  print(f"  [DUP] 重号: {dups}")
-    if drifts: print(f"  [DRIFT] 源码端口漂移: {drifts}")
-    busy = [r['port'] for r in reg if r['live']]
+    print(f"  skill 总数: {len(skills)}  端口条目: {len(registry)}")
+    if n_problems:
+        for tag in ("DUP", "DRIFT", "PLACEHOLDER", "UNKNOWN"):
+            if issues[tag]:
+                print(f"  [{tag}] {len(issues[tag])} 条")
+    busy = [p for p in registry if is_listening(p)]
     print(f"  当前占用端口: {busy or '无'}")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

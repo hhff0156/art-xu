@@ -31,7 +31,7 @@ tags: [skill-registry, port-registry]
 | 3000 | transmodal-workstation | Next.js | 网页版 Claudian 聊天工作台 | `npm run dev` | 锚点端口,不动 |
 | 3010 | poster-studio-web | Next.js | 海报工作台 | `启动海报工作台.command` / `npm run dev` | 源码 package.json 已固定 -p 3010 |
 | 3020 | video-studio-web | Next.js | 视频生成工作台 | `npm run dev` | 源码 package.json 已固定 -p 3020 |
-| 3030 | skills-board | Python(可选) | 本看板自身的可选 live server | `python serve.py` | 看板 HTML 也可直接 file:// 打开,无需起服务;2026-05-29 从 8740 迁来,与工作台家族同段、好记 |
+| 3030 | skill-board | Python(可选) | 本看板自身的可选 live server | `python serve.py` | skill 名是 `skill-board`(`.claude/skills/skill-board/`);看板脚本本体在 `20_Members/marx/skills-board/`,看板 HTML 也可直接 file:// 打开,无需起服务;2026-05-29 从 8740 迁来,与工作台家族同段、好记 |
 | 7878 | concept-designer | Python | 概念设计 webapp | `scripts/server.py`(`PORT=` 可覆盖) | 已隔离 |
 | 8731 | skills-frontend | Python | 文案工作台 / IP 创作 dry-run 面板 | `WORKSTATION_USER=<你> python .claude/skills/skills-frontend/server.py` | 团队 skill(user/IP 自适应);8731 被占自动顺延到 8740(skills-board 迁走后 8740 已空) |
 

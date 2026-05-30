@@ -24,8 +24,12 @@ tags: [skill-registry, port-registry, 看板]
 python build_board.py
 # 然后直接双击 / file:// 打开 skills-board.html
 
+# 漂移检测(端口重号 / 源码端口飘 / SKILL.md version 占位)
+python build_board.py --check
+# 干净时 exit 0 + "OK: no port drift",有问题 exit 1 + 打印清单
+
 # 或实时版
-python serve.py        # → http://localhost:3030
+python serve.py        # → http://127.0.0.1:3030  (只绑 loopback,无 auth)
 ```
 
 ## 看板能看到什么
@@ -44,7 +48,7 @@ python serve.py        # → http://localhost:3030
 | 3000 | transmodal-workstation(锚点) |
 | 3010 | poster-studio-web |
 | 3020 | video-studio-web |
-| 3030 | skills-board(本看板可选 server) |
+| 3030 | skill-board(本看板可选 server,脚本在 `20_Members/marx/skills-board/`) |
 | 7878 | concept-designer |
 | 8731 | skills-frontend(文案 dry-run) |
 
