@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780123080055-djbizl0x9",
+  "providerId": "claude",
+  "title": "GitHub API Key泄露排查助手",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780123080055,
+  "updatedAt": 1780133184685,
+  "lastResponseAt": 1780132950473,
+  "sessionId": "f8cdd708-72ed-424f-bcf0-b98b7b515d2a",
+  "providerState": {
+    "providerSessionId": "f8cdd708-72ed-424f-bcf0-b98b7b515d2a"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1070,
+    "cacheReadInputTokens": 105475,
+    "contextWindow": 1000000,
+    "contextTokens": 106546,
+    "percentage": 11,
+    "contextWindowIsAuthoritative": true
+  }
+}

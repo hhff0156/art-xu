@@ -1,0 +1,13 @@
+{
+  "_README": "把下面的 'comfyui-mcp' 块合并进你的 .claude/mcp.json 的 mcpServers 字段。Bearer token 跟 server/config.yaml 的 auth.token 完全一致。LAN 阶段用内网 IP；后续切 Tailscale 100.x.x.x 或域名 comfy.swgn100k.com 时只改 URL。",
+
+  "mcpServers": {
+    "comfyui-mcp": {
+      "type": "http",
+      "url": "http://192.168.1.50:9000/mcp",
+      "headers": {
+        "Authorization": "Bearer vmcp_REPLACE_ME_SAME_AS_SERVER_CONFIG"
+      }
+    }
+  }
+}

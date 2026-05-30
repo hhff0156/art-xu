@@ -2538,3 +2538,112 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-30 12:47:52 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/governance-cleanup-20260530` → `refs/heads/governance-cleanup-20260530` (new branch, last 20 commits)
+
+**Commits:**
+
+- `e8db115` docs(audit): Z 终局复盘 · 2026-05-30 Codex 全 vault 审查执行收官 — marx
+- `25c5b2f` fix(links): xingdonghao 主题曲大师 README final dangling cleanup — marx
+- `4320d91` fix(links): clear final 6 long-tail dangling (99.94% → 100%) — marx
+- `6a12159` chore(transmodal-workstation): align ports version license and safer setup — marx
+- `05d812a` fix(transmodal-workstation): harden local routes and media persistence — marx
+- `97a4fa8` chore(links): extend placeholder_links to Inbox / AI工作流治理 / nested marx (24 files) — marx
+- `62894ce` fix(links): clear 12 strict-zone dangling (AGENTS / marx README / Mnemosyne 历史对标 / IDB 化妆镜) — marx
+- `f2a74ff` docs(audit): add PR execution handoff + PR body for marx push — marx
+- `c435902` chore(skills): K3 P2 promote 8 skills to active in audit ledger — marx
+- `d027d26` chore(skills): add MIT LICENSE to 11 an-batch skills (Copyright an) — marx
+- `a4ef031` docs(skills-audit): draft K3 audit report for an batch 12 skills — marx
+- `ce3a7c6` chore(skills): add risk/writes_paths/needs_user_confirmation frontmatter to 6 H-skills — marx
+- `b5f8588` chore(skills): add MIT LICENSE to 5 marx-batch skills (pending-license → active) — marx
+- `5bc640a` fix(links): clear 14 source-side false-positive dangling (lesson 标题 / 文件名 / mcp.example.json) — marx
+- `1597b8f` docs(stubs): add 4 high-frequency dangling-target stubs (决议 5 §3 落地) — marx
+- `10933d3` fix(check-links): v1.3.1 stop skipping attachments/ in target index — marx
+- `9e07830` chore(idb): archive 跑鞋 _v*_backup directories to 4-归档 Archives/ — marx
+- `5a91cd5` chore(links): inject placeholder_links:true into AI Digest / ai-course / marx Drafts (508 files) — marx
+- `3c77e90` feat(scripts): add inject-placeholder-links cross-platform helper — marx
+- `7bb9c69` chore(members): archive ff4551987 profile (out of org as of 2026-05-30) — marx
+
+---
+
+## 2026-05-30 13:17:53 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `21e73bd` chore(skills): align versions licenses and board metadata — marx
+- `f1a89f1` fix(workstations): align ports and harden setup docs — marx
+- `4ad1697` chore(skills-board): make port registry checks authoritative — marx
+
+**Changes:**
+
+```
+ .claude/skills/README.md                           |   1 +
+ .claude/skills/concept-designer/README.md          |   4 +-
+ .claude/skills/concept-designer/SKILL.md           |  16 +-
+ .claude/skills/concept-designer/scripts/start.sh   |  35 +-
+ .claude/skills/poster-studio-web/SKILL.md          |  18 +-
+ .claude/skills/poster-studio-web/setup.py          | 278 ++++++++
+ .claude/skills/poster-studio-web/setup.sh          | 184 +-----
+ .../source/app/api/generate/route.ts               |   4 +-
+ .../source/app/api/promote/route.ts                |   2 +-
+ .../skills/poster-studio-web/source/lib/config.ts  |  17 +-
+ .../skills/poster-studio-web/source/lib/vault.ts   | 124 ++--
+ .../skills/poster-studio-web/source/package.json   |   2 +-
+ .claude/skills/skill-board/SKILL.md                | 130 ++--
+ .claude/skills/skills-frontend/README.md           |   1 +
+ .claude/skills/skills-frontend/SKILL.md            |  14 +-
+ .claude/skills/skills-frontend/server.py           |  10 +-
+ .claude/skills/video-studio-web/SKILL.md           |  30 +-
+ .claude/skills/video-studio-web/setup.py           |  17 +-
+ .claude/skills/video-studio-web/setup.sh           | 165 +----
+ .../source/app/api/characters/route.ts             |   4 +-
+ .../source/app/api/compose/route.ts                |   2 +-
+ .../source/app/api/generate/route.ts               |   4 +-
+ .../skills/video-studio-web/source/lib/config.ts   |  17 +-
+ .../skills/video-studio-web/source/lib/vault.ts    |  95 ++-
+ .../skills/video-studio-web/source/package.json    |   2 +-
+ 20_Members/marx/skills-board/PORT-REGISTRY.md      |   2 +-
+ 20_Members/marx/skills-board/README.md             |   8 +-
+ 20_Members/marx/skills-board/build_board.py        | 722 ++++++++++++++++-----
+ 20_Members/marx/skills-board/serve.py              |  61 +-
+ 20_Members/marx/skills-board/skills-board.html     |  19 +-
+ 30 files changed, 1246 insertions(+), 742 deletions(-)
+```
+
+---
+
+## 2026-05-30 13:21:19 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/chore/workstations-skills-board-hardening-20260530` → `refs/heads/chore/workstations-skills-board-hardening-20260530` (new branch, last 20 commits)
+
+**Commits:**
+
+- `406d008` chore(workstations): migrate eslint to flat-config-only — marx
+- `a81de86` fix(poster-studio-web): correct Studio.tsx kind reference — marx
+- `21e73bd` chore(skills): align versions licenses and board metadata — marx
+- `f1a89f1` fix(workstations): align ports and harden setup docs — marx
+- `4ad1697` chore(skills-board): make port registry checks authoritative — marx
+- `fd7daee` Governance cleanup batch · 2026-05-30 (Codex audit execution) (#45) — nbswgn100k-boop
+- `3509907` fix(transmodal-workstation): open-folder 注释 VAULT_PATH → VAULT_ROOT — marx
+- `1050777` feat(transmodal-workstation): 双向 merge v0.2 — 多工作台启动器 ↔ star 媒体功能 — marx
+- `1a48e2b` feat(银河遗纪): 六派系图标补单色+徽章定稿(18图) — marx
+- `c5c55ff` feat(transmodal-workstation): 代码块加 Claude 式一键复制按钮 — marx
+- `af45d9e` chore(skill进化): 4 提案标记已通过 + 起草落地确认 — marx
+- `d5a7e60` docs(gitignore): 注释「8 人团队」改为「全员」避免人数过时 — marx
+- `e5814c2` Merge pull request #44 from swgn100k/chore/vault-slim-governance-20260529 — nbswgn100k-boop
+- `db6ae09` docs(纪实): codex/GPT 副审接入完工纪实(2026-05-29) — marx
+- `36b85ed` docs(governance): CLAUDE.md 补「治理改动 push 优先走 PR」 — marx
+- `ecb0a84` chore(vault): 清理 6 个 0 引用孤儿媒体并补 .gitignore 止血 — marx
+- `3ef65e8` docs(agents): AGENTS.md 重置为 codex/GPT 只读副审指令 — marx
+- `d7be68f` docs(协作分工): 加 codex/GPT 工作指令 SSOT 源文件 — marx
+- `63c538d` docs(协作分工): 新增多 agent 协作分工文档并强化第三方 AI 只读边界 — marx
+- `3d677f9` vault backup: 2026-05-29 21:31:37 — marx
+
+---

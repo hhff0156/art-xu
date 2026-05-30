@@ -138,3 +138,40 @@ batch:
   url_prefix: https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/
 ```
 
+```yaml
+{
+  "batch_id": "2026-05-30-mnm-D-layer-unaffiliated-four",
+  "user_intent": "银河遗纪 §VIII 无派系/无力飞升四政体徽：星环军团/星尘流民/巨构遗民/末潮义军 — 缺口最硬、与已有六派系同级",
+  "philosophy_movement": "Doom-Embedded Vernacular Heraldry",
+  "philosophy_ref": "20_Members/marx/银河遗纪-无派系四政体徽-定调.md",
+  "skill": "concept-designer",
+  "skill_invocation": "user-explicit then philosophy-first per skill SKILL.md §核心原则",
+  "aesthetic_pack": "mnemosyne-doom-embedded-vernacular (new sub-palette, derived from mnemosyne-entropy-ember)",
+  "trademark_replacements": [
+    "Warhammer 40k -> grimdark gothic science fiction",
+    "chapter symbol -> chapter-badge / legion-banner / insurgent-banner / faded-dynasty / last-resistance heraldry design language"
+  ],
+  "model": "gpt-image-2 (via vault-media MCP)",
+  "size": "1024x1024",
+  "color_subpalette": {
+    "verdigris_#3E6B5A":        "星环军团 (戍铜青/风化铜绿巨墙·永镇)",
+    "dust_taupe_#8C7B66":       "星尘流民 (流砂褐灰/小行星尘·拾荒大杂烩)",
+    "faded_maroon_#5A3A38":     "巨构遗民 (暗酱绛/晚清褪色官袍·腐朽封建)",
+    "guttering_ember_#9A5A2E":  "末潮义军 (残烬橘/末世最后一缕暖光·往生余晖)"
+  },
+  "iterations": [
+    {id: "bf5ece544a7537780e54bcd4", stage: "silhouette",     subject: "星环军团·破环(主)",      color: "white",                   quality: "medium", final: "mnm-nf-starring-broken-white-20260530"},
+    {id: "56a44977bccdf5e84f1cbc5e", stage: "color-final",    subject: "星环军团·破环(主)",      color: "verdigris_#3E6B5A",       quality: "high",   final: "mnm-nf-starring-broken-verdigris-20260530"},
+    {id: "187b1ab91a02cfd5c441b65d", stage: "silhouette-alt", subject: "星环军团·完整环(候选)",  color: "white",                   quality: "medium", note: "鼎盛期变体过程稿"},
+    {id: "fd87fa55c294d4e0539fcd68", stage: "silhouette",     subject: "星尘流民·拾合星(主)",    color: "white",                   quality: "medium", final: "mnm-nf-stardust-scrapstar-white-20260530"},
+    {id: "7c84fb3e086682298cc576c4", stage: "color-final",    subject: "星尘流民·拾合星(主)",    color: "dust_taupe_#8C7B66",      quality: "high",   final: "mnm-nf-stardust-scrapstar-taupe-20260530"},
+    {id: "5c63a7d4ec0affa97bf25244", stage: "silhouette",     subject: "巨构遗民·寄居拱(主)",    color: "white",                   quality: "medium", final: "mnm-nf-megastruct-arch-white-20260530"},
+    {id: "58e74a735a4e2aa6cbd292d8", stage: "color-final",    subject: "巨构遗民·寄居拱(主)",    color: "faded_maroon_#5A3A38",    quality: "high",   final: "mnm-nf-megastruct-arch-maroon-20260530"},
+    {id: "413a288e7d780f9a29b04add", stage: "silhouette-alt", subject: "巨构遗民·裂方印(候选)",  color: "white",                   quality: "medium", note: "⚠️ 模型加烛/塔+光芒内饰，偏离纯裂方印；过程稿，5mm 备选位作废"},
+    {id: "f3d0c3809a237b650c9df933", stage: "silhouette",     subject: "末潮义军·潮中莲(主)",    color: "white",                   quality: "medium", final: "mnm-nf-finaltide-lotus-white-20260530"},
+    {id: "3d0421a3c94615caba77da5f", stage: "color-final",    subject: "末潮义军·潮中莲(主)",    color: "guttering_ember_#9A5A2E", quality: "high",   final: "mnm-nf-finaltide-lotus-ember-20260530"}
+  ],
+  "url_prefix": "https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/"
+}
+```
+

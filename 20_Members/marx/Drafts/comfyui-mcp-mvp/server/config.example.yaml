@@ -1,0 +1,60 @@
+# comfyui-mcp config — copy to config.yaml and fill in.
+# Path: keep at server/config.yaml (next to comfyui_mcp.py) OR pass via
+#       COMFYUI_MCP_CONFIG=/abs/path/config.yaml env var.
+# chmod 600 — contains COS secrets.
+
+auth:
+  # Shared Bearer token. Generate with: python -c "import secrets; print('vmcp_' + secrets.token_urlsafe(24))"
+  # Goes into Claudian's .claude/mcp.json as Authorization: Bearer <this>.
+  token: "vmcp_REPLACE_ME_WITH_secrets.token_urlsafe"
+
+cos:
+  # Reuse the existing vault-media bucket. Get these from your team COS admin
+  # (do NOT commit to git).
+  region: "ap-shanghai"
+  bucket: "trbucket-XXXXXXX"
+  secret_id: "AKIDXXXXXXXXXXXXXXXXXXXXX"
+  secret_key: "XXXXXXXXXXXXXXXXXXXXXXXXX"
+  # Path prefix inside bucket (matches vault-media convention)
+  prefix: "obsidian-media"
+  # URL template — must match what vault-media uses so links are uniform.
+  url_template: "https://{key}"  # actually: https://{bucket}.cos.{region}.myqcloud.com/{key}
+                                  # but you can override per-CDN
+
+# LoRA local cache directory (on the core machine, for download dedup)
+lora_cache_dir: "./lora_cache"
+
+# Worker pool — list every machine in your 5+1 cluster.
+# `ip` is the LAN IP. Make sure ComfyUI runs on that machine with --listen 0.0.0.0
+# and the comfyui-mcp-agent sidecar (workers/install_comfyui.py) is up on :8189.
+workers:
+  - name: "W1"
+    ip: "192.168.1.51"
+    port: 8188
+    role: "sdxl"           # sdxl pool
+    max_concurrent: 1
+  - name: "W2"
+    ip: "192.168.1.52"
+    port: 8188
+    role: "sdxl"
+    max_concurrent: 1
+  - name: "W3"
+    ip: "192.168.1.53"
+    port: 8188
+    role: "sdxl-cn"        # specialized for heavy ControlNet stacks
+    max_concurrent: 1
+  - name: "W4"
+    ip: "192.168.1.54"
+    port: 8188
+    role: "sdxl-ip"        # specialized for IP-Adapter / PuLID
+    max_concurrent: 1
+  - name: "W5"
+    ip: "192.168.1.55"
+    port: 8188
+    role: "flux-q4"        # FLUX GGUF Q4 + dpm batch
+    max_concurrent: 1
+  - name: "CORE"
+    ip: "192.168.1.50"
+    port: 8188
+    role: "core"           # 3090 24GB — FLUX fp16 + LoRA training
+    max_concurrent: 2

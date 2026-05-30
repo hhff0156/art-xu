@@ -1,0 +1,14 @@
+# ComfyUI custom nodes installed by install_comfyui.py
+# Keep this list curated — every new node = one more thing that can break.
+
+ComfyUI-Manager        https://github.com/ltdrdata/ComfyUI-Manager
+ComfyUI_IPAdapter_plus https://github.com/cubiq/ComfyUI_IPAdapter_plus     # IP-Adapter (角色风格迁移)
+comfyui_controlnet_aux https://github.com/Fannovel16/comfyui_controlnet_aux # ControlNet 预处理器（Depth/Canny/Pose/Lineart）
+ComfyUI-GGUF           https://github.com/city96/ComfyUI-GGUF              # FLUX GGUF Q4 量化加载器
+PuLID_ComfyUI          https://github.com/cubiq/PuLID_ComfyUI              # 角色脸锁定（8GB 跑得动）
+ComfyUI-KJNodes        https://github.com/kijai/ComfyUI-KJNodes            # 杂项实用节点
+
+# 选装（按需打开）
+# ComfyUI-AnimateDiff-Evolved  https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved  # 短动画（仅 SDXL）
+# ComfyUI-InstantID            https://github.com/cubiq/ComfyUI_InstantID                   # 替代 PuLID
+# ComfyUI-Easy-Use             https://github.com/yolain/ComfyUI-Easy-Use                   # 工作流简化

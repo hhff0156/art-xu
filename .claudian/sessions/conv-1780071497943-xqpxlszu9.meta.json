@@ -4,21 +4,21 @@
   "title": "审查银河遗纪视觉标志设计缺口",
   "titleGenerationStatus": "success",
   "createdAt": 1780071497943,
-  "updatedAt": 1780071737910,
-  "lastResponseAt": 1780071737910,
+  "updatedAt": 1780112410428,
+  "lastResponseAt": 1780109963834,
   "sessionId": "35dbe401-cdf4-4db0-84f0-a1ac01493a95",
   "providerState": {
     "providerSessionId": "35dbe401-cdf4-4db0-84f0-a1ac01493a95"
   },
   "currentNote": "20_Members/marx/拉普拉斯-③刻度蛇-定调预览.md",
   "usage": {
-    "model": "opus",
-    "inputTokens": 2,
-    "cacheCreationInputTokens": 8747,
-    "cacheReadInputTokens": 85425,
-    "contextWindow": 1000000,
-    "contextTokens": 94174,
-    "percentage": 9,
+    "model": "sonnet",
+    "inputTokens": 3,
+    "cacheCreationInputTokens": 4821,
+    "cacheReadInputTokens": 55582,
+    "contextWindow": 200000,
+    "contextTokens": 60406,
+    "percentage": 30,
     "contextWindowIsAuthoritative": true
   }
 }

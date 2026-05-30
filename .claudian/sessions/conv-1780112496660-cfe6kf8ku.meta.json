@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780112496660-cfe6kf8ku",
+  "providerId": "claude",
+  "title": "Evaluate AI governance effectiveness of vault w...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780112496661,
+  "updatedAt": 1780115535786,
+  "lastResponseAt": 1780115365868,
+  "sessionId": "cbdf3073-d940-45d8-b7ad-479c817e6219",
+  "providerState": {
+    "providerSessionId": "cbdf3073-d940-45d8-b7ad-479c817e6219"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 809,
+    "cacheReadInputTokens": 174935,
+    "contextWindow": 1000000,
+    "contextTokens": 175750,
+    "percentage": 18,
+    "contextWindowIsAuthoritative": true
+  }
+}

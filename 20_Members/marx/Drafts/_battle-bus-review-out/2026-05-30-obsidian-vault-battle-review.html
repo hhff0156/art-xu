@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault Battle-Bus 审查 · 2026-05-30</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header class="topbar topbar-merged">
+  <div class="brand">📚 Vault Battle-Bus 审查 · 2026-05-30</div>
+</header>
+<main class="content content-merged">
+<h1 class="doc-title">Vault Battle-Bus 审查 · 2026-05-30</h1>
+<nav class="toc" aria-label="目录"><div class="toc-head">📑 目录</div><ol class="toc-list"><li><a href="#sec-2026-05-30-obsidian-vault-battle-bus">2026-05-30-obsidian-vault-battle-bus</a></li></ol></nav>
+<section class="doc-section" id="sec-2026-05-30-obsidian-vault-battle-bus"><header class="section-head"><div class="section-index">01 / 01</div><h2 class="section-title">2026-05-30-obsidian-vault-battle-bus</h2><p class="section-source">📄 <code>20_Members/marx/Drafts/2026-05-30-obsidian-vault-battle-bus.md</code></p></header><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>type</th><td>battle-bus</td></tr><tr><th>tags</th><td><span class="tag">治理</span> <span class="tag">vault审查</span> <span class="tag">battle-bus</span> <span class="tag">待审</span></td></tr><tr><th>status</th><td>草稿待 marx 审核 · Round 1 完成等回合</td></tr><tr><th>scope</th><td>vault-wide</td></tr><tr><th>created</th><td>2026-05-30</td></tr><tr><th>updated</th><td>2026-05-30</td></tr><tr><th>aliases</th><td><span class="tag">Vault Battle-Bus 2026-05-30</span> <span class="tag">Obsidian Vault 审查 Round 1</span></td></tr><tr><th>placeholder_links</th><td>true</td></tr></table></details><h1 id="Obsidian-Vault-Battle-Bus-审查-2026-05-30">Obsidian Vault · Battle-Bus 审查 · 2026-05-30</h1>
+<blockquote><p>角色：本回合主审 = <strong>Claudian</strong>（功能层主力 + 汇聚路由），按 <span class="wl wl-broken" title="AI 协作分工">AI 协作分工</span> 的回路出意见。<strong>不执行任何整改</strong>——所有结论仅作为草案，等 marx 拍板，再由 Claude 系（Claudian / Claude Code）落地。</p></blockquote>
+<h2 id="0-元信息-请先看清边界">0. 元信息（请先看清边界）</h2>
+<table class="md-table">
+<thead><tr>
+<th>项</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>目的</strong></td>
+<td>给整个 vault 做一次系统体检 + 高低优议题辩论，<strong>不动手</strong></td>
+</tr>
+<tr>
+<td><strong>审查范围</strong></td>
+<td><code>/Users/marx13738460375/Documents/Obsidian Vault</code>（含 PARA 四区 + 治理文档 + <code>.claudian</code> sessions）</td>
+</tr>
+<tr>
+<td><strong>不在范围内</strong></td>
+<td><code>canon/</code> / <code>超canon/</code> / <code>_canon-*</code> / 任意 IP 下 <code>task/lessons/</code> / <code>方法论银行/</code>（CLAUDE.md 红区，连建议 diff 都不给）</td>
+</tr>
+<tr>
+<td><strong>本回合产出</strong></td>
+<td>8 条 finding × {Pro 立即整治 / Con 保持现状 / Judge 中庸} + 给 marx 的开放问题</td>
+</tr>
+<tr>
+<td><strong>本回合不产出</strong></td>
+<td>任何对治理类、共享配置的实际 Edit/Write；任何 <code>git add</code>/<code>commit</code>/<code>push</code></td>
+</tr>
+<tr>
+<td><strong>下一回合触发</strong></td>
+<td>marx 在「Round 2 区域」写下意见 / 决策 / 反驳后，Claudian 再开一回合</td>
+</tr>
+<tr>
+<td><strong>配套 HTML</strong></td>
+<td><code>20_Members/marx/Drafts/2026-05-30-obsidian-vault-battle-review.html</code>（只读 review 页，不代表授权）</td>
+</tr>
+</tbody></table>
+<div class="callout callout-warning"><div class="callout-title"><span class="callout-icon"></span>battle text ≠ 授权</div><div class="callout-body"><p>即使本文件出现「建议改成 X」「diff 是 Y」，也只是辩论桌上的提案。任何对治理类 / 共享配置 / canon 的实际改动，仍走 <span class="wl wl-broken" title="CLAUDE.md">CLAUDE.md</span> §「治理三权分离」：marx 拍板 → 对应 Claude 系入口执行。</p></div></div>
+<hr>
+<h2 id="1-整体观察-数字先行">1. 整体观察（数字先行）</h2>
+<table class="md-table">
+<thead><tr>
+<th>维度</th>
+<th>现状</th>
+<th>备注</th>
+</tr></thead><tbody>
+<tr>
+<td>Vault 体积</td>
+<td><code>20_Members/marx</code> 134 M · <code>3-资源 Resources</code> 85 M · <code>2-领域 Areas</code> 34 M · <code>1-项目 Projects</code> 2.1 M · <code>4-归档 Archives</code> 2.0 M</td>
+<td>体积重心在个人区 + 资源区</td>
+</tr>
+<tr>
+<td><code>.git</code></td>
+<td>234 M</td>
+<td>历史媒体堆积（CLAUDE.md 媒体止血在 .gitignore 行 121-128 已生效，但历史 ~222 M 未 filter-repo）</td>
+</tr>
+<tr>
+<td>媒体文件计数</td>
+<td>293 个 <code>.png/.jpg/.mp4/.webp</code></td>
+<td>未来不再增长（gitignore 拦截），存量在历史</td>
+</tr>
+<tr>
+<td>Git 工作区</td>
+<td>12 modified + 9 untracked</td>
+<td>含治理类草稿（治理升级 P1P2）、<code>.claudian/sessions/</code> 8 个新会话、多个 Drafts</td>
+</tr>
+<tr>
+<td>最近 commit 节奏</td>
+<td>高频 feat/chore，最近 24h 内 5+ workstation 相关</td>
+<td>「工作台 / 工作站」线在快速迭代</td>
+</tr>
+<tr>
+<td>治理类草稿挂起</td>
+<td><code>治理升级-P1P2-20260530/</code> 已有 P3 暂缓决策（2026-06-30 复盘）但 7 个文件 modified 未 commit</td>
+<td>流程长尾</td>
+</tr>
+<tr>
+<td><code>20_Members/marx/</code> 根直接散列 <code>.md</code></td>
+<td>10+ 个（银河遗纪 / 拉普拉斯 / 主题曲大师 / 工具栈 README / 讨论纪要）</td>
+<td>PARA 子目录没起到归类作用</td>
+</tr>
+</tbody></table>
+<p>总评（Claudian 视角）：<strong>vault 工程化程度高（CLAUDE.md / AGENTS.md / SOUL.md 三层治理 + skill 化 + COS 媒体外迁 + skills-board 看板），但「散稿堆积 + git 脏」与「治理草稿挂太久」两块抵消了一部分整洁度。</strong> 详见下方议题。</p>
+<hr>
+<h2 id="2-议题清单-Round-1-主体">2. 议题清单（Round 1 主体）</h2>
+<blockquote><p>每条格式：<strong>Finding（事实） → Pro（立即整治派论点） → Con（保持现状派论点） → Judge（中庸建议）→ marx 决策点</strong>。Pro 与 Con 不代表 Claudian 立场，是为了把视角拉满。</p></blockquote>
+<h3 id="议题-1-claudian-sessions-元数据-无限增长-无归档策略">议题 1 · <code>.claudian/sessions/</code> 元数据「无限增长 + 无归档策略」</h3>
+<p><strong>Finding</strong></p>
+<ul><li><code>.gitignore</code> 行 19-20 明确「sessions 是团队共享会话索引，<strong>不 ignore</strong>」</li><li>本次 git status 一口气出来 8 个 untracked + 4 个 modified <code>*.meta.json</code></li><li>历史 commit 没看到对 sessions/ 的清理 / 归档操作，目录只增不减</li><li>这些文件每个虽小（&lt; 几 KB），但「全员共享 vault」语义下，一个成员开会话另一个 pull → noise commit 持续叠加</li></ul>
+<p><strong>Pro（立即整治派）</strong></p>
+<ul><li>这是治理缺口：sessions 元数据从设计上就是 per-machine、per-conversation 的，把它当「团队共享」是误判</li><li>治理 = 加规则：sessions 应该 ignore 掉，或仅归档活跃 N 天的（脚本 + cron）</li><li>现在每次 pull 都看到一堆别人会话索引，噪音掩盖真信号</li></ul>
+<p><strong>Con（保持现状派）</strong></p>
+<ul><li>共享 sessions 是有意为之：让 Claudian-bridge / 跨设备查会话历史成为可能</li><li>元数据小，git 压缩友好，本身不撑大库</li><li>改 .gitignore = 治理类 = 需要重新走 PR，成本不一定回本</li></ul>
+<p><strong>Judge（中庸提案）</strong></p>
+<ul><li>不动 .gitignore；但加一份「<strong>sessions 卫生政策</strong>」放 <code>20_Members/marx/Drafts/</code>：</li><li>每月 1 日 archive 60 天以上的 meta.json 到 <code>.claudian/sessions/_archive/YYYY-MM/</code></li><li>跨平台 Python 脚本，归档而非删除</li><li>由 marx 本机 cron 跑（或 skills-board 加一栏「待整理」）</li></ul>
+<p><strong>marx 决策点</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> A：sessions/ 改成 ignore（治理类，需 PR；最干净）</li><li class="task"><input type="checkbox" disabled> B：保持共享，加归档脚本（中庸；不动治理）</li><li class="task"><input type="checkbox" disabled> C：完全保持现状（最低成本，未来再说）</li></ul>
+<hr>
+<h3 id="议题-2-治理升级-P1P2-草稿-挂起-11-天-状态待定">议题 2 · 治理升级 P1P2 草稿「挂起 11 天，状态待定」</h3>
+<p><strong>Finding</strong></p>
+<ul><li><code>Drafts/治理升级-P1P2-20260530/</code> 现有完整设计 + 决策收口（2026-05-30 已定 5 条决策）</li><li>但 7 个文件还在 modified 状态没 commit，新增 P3 暂缓清单（2026-06-30 复盘）</li><li>README §「marx review 的重点」4 条问题里至少 2 条已在「决策收口」表里有答案，文档内部一致性已开始漂移</li><li>落地操作清单存在，但无 ETA / owner</li></ul>
+<p><strong>Pro（立即整治派）</strong></p>
+<ul><li>治理草案越拖越偏，今天的决策一周后未必记得</li><li>P1/P2 一个月 audit log 才能判 P3，时钟应该立刻起跑；先把 P1/P2 落到 <code>~/.openclaw/scripts/</code> + <code>.claude/settings.json</code></li><li>README 文档与「决策收口」表的内部漂移本身就是质量信号——要么固化要么放弃</li></ul>
+<p><strong>Con（保持现状派）</strong></p>
+<ul><li>治理改动按 CLAUDE.md「优先走 PR」，marx 还在权衡摩擦感（每次改 CLAUDE.md 都签名 vs canon-only），别催</li><li>codex CLI 现在还没装，没装就跑 P1 等于跑空壳</li><li>一个月窗口本来就是给 P1/P2 慢慢试，不急</li></ul>
+<p><strong>Judge（中庸提案）</strong></p>
+<ul><li><strong>不催落地，催「冻结」</strong>：把 README §「决策收口」之上的 4 条 marx review 问题，明确划掉 1、3、4（已在决策表里），只留议题 2（副审拦截阈值）</li><li>在 README 顶部加一个 status box：「Frozen-design ✅ 2026-05-30 / Pending-install 🟡 codex CLI / Pending-audit 🟡 一个月后 2026-06-30」</li><li>这部分仍是治理类（在草稿区改自由，但实际是要进 <code>.claude/</code>），Claudian 只起草不执行</li></ul>
+<p><strong>marx 决策点</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> A：本周内让 Claude Code 把 P1/P2 装上，开始记 audit log</li><li class="task"><input type="checkbox" disabled> B：先冻结文档，等 codex CLI 装完一起跑</li><li class="task"><input type="checkbox" disabled> C：暂搁置，先做 vault 的其他清理（议题 3-8）</li></ul>
+<hr>
+<h3 id="议题-3-20_Members-marx-根直接散列-10-个-IP-平台文件">议题 3 · <code>20_Members/marx/</code> 根直接散列 10+ 个 IP / 平台文件</h3>
+<p><strong>Finding</strong></p>
+<ul><li>根目录直接存 <code>银河遗纪-*.md</code>（6 个）、<code>拉普拉斯-*.md</code>、<code>主题曲大师 README.md</code>、<code>工具栈 README.md</code>、<code>AI 协作分工.md</code>、<code>首页.md</code>、<code>README.md</code>、<code>push-log.md</code>、<code>概念_Evals.md</code> 等</li><li>这些文件主题跨度大：IP 资产（银河遗纪/拉普拉斯）、平台导航（工具栈/协作分工）、个人元（push-log）</li><li><code>Drafts/</code> 下又有 <code>银河遗纪-Logo库-§4b-...增补草稿-20260530.md</code>、<code>银河遗纪-名词索引-§VIII-...增补草稿-20260530.md</code>——IP 资产横跨 Drafts 与根目录</li><li>与 PARA 设计冲突：IP 资产严格上应该走 <code>2-领域 Areas/Mnemosyne银河遗纪-IP/</code> 而非个人区</li></ul>
+<p><strong>Pro（立即整治派）</strong></p>
+<ul><li>这是 PARA 体系破窗：个人区根目录变成「另一个 Inbox」，反向链接四散难追溯</li><li>银河遗纪 IP 资产应该是团队级，留在个人区会被未来其他成员误以为是「marx 私货」</li><li>散稿不归位 = 后人不知道哪份是 SSOT</li></ul>
+<p><strong>Con（保持现状派）</strong></p>
+<ul><li>这些是 marx 「直觉笔记 / 创作草图」，正在被孵化中，没必要立刻搬走</li><li>搬 IP 资产到 <code>2-领域 Areas/{IP}-IP/</code> 涉及目录结构判定（是 canon 还是 sub-unit？），AI 不该替 marx 拍</li><li>反向链接修复成本高，搬一次没把握就乱</li></ul>
+<p><strong>Judge（中庸提案）</strong></p>
+<ul><li><strong>不搬，只「索引」</strong>：在 <code>20_Members/marx/README.md</code> 加一个段「孵化中的 IP 资产」，列出当前 10+ 个文件 + 一句话「这些将来要进 <code>2-领域 Areas/{对应 IP}/</code>，未定阶段先停在这里」</li><li>给一个软 deadline（如 90 天）—— 到期 marx 决定每条「上架」还是「归档 Drafts」</li><li><code>push-log.md</code> / <code>首页.md</code> / <code>README.md</code> 这类元文件保留在根没问题</li></ul>
+<p><strong>marx 决策点</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> A：本周抽时间整理「上架」一批到 <code>2-领域 Areas/Mnemosyne银河遗纪-IP/</code></li><li class="task"><input type="checkbox" disabled> B：加索引段，软 deadline 90 天</li><li class="task"><input type="checkbox" disabled> C：什么都不做，这就是工作流的自然态</li></ul>
+<hr>
+<h3 id="议题-4-build_vault_skeleton-sh-违反-CLAUDE-md-5-x-跨平台基线">议题 4 · <code>build_vault_skeleton.sh</code> 违反 CLAUDE.md §5.x 跨平台基线</h3>
+<p><strong>Finding</strong></p>
+<ul><li>仓库根有 <code>build_vault_skeleton.sh</code>（4.6 KB，已进 git）</li><li>CLAUDE.md §5.x 明确：「团队共享路径发现 mac-only 片段，起草 Python/Node 等价实现走治理类 review」</li><li>此脚本是 vault 骨架初始化，未来其他成员（Windows）跑会失败</li><li>CLAUDE.md §5.x 末尾「待整改」清单只列了「媒体 SOP bash/heredoc/<code>/tmp</code> 硬编码」，<strong>没把这个 .sh 列进去</strong></li></ul>
+<p><strong>Pro（立即整治派）</strong></p>
+<ul><li>这是治理类自洽性问题：自己规则禁的东西自己仓库里留着</li><li>即使是「一次性初始化脚本」，存在 = 默认会被新人执行 = 暴雷点</li><li>起草等价 Python 版本不难（Python pathlib 几十行）</li></ul>
+<p><strong>Con（保持现状派）</strong></p>
+<ul><li>实际只跑过一次（vault 初始化），后人不会再跑</li><li>改它需要先 <code>git rm</code> 旧 <code>.sh</code> 再加 <code>.py</code> —— 治理类，要 PR</li><li>优先级低：能干活就行</li></ul>
+<p><strong>Judge（中庸提案）</strong></p>
+<ul><li>在 CLAUDE.md §5.x「待整改」清单<strong>补一行</strong>「<code>build_vault_skeleton.sh</code> → Python 等价（次低优）」，明确记录在案 = 已知问题</li><li>不实际整改；保持 <code>.sh</code> 不动，避免现在搬运</li><li>这个<strong>补行</strong>本身是治理类——Claudian 只起草 diff，marx 拍板</li></ul>
+<p><strong>marx 决策点</strong>（这是治理类，AI 只能给「建议 diff / 风险 / 回滚」）</p>
+<ul><li>建议 diff（CLAUDE.md 末尾「待整改」清单）：</li></ul>
+<p>``<code>diff &gt; 待整改：① ✅ 2026-05-27 媒体工作流 </code>sips<code> 压图已换 Python(Pillow) 跨平台实现；② 媒体 SOP（已抽离至 [[平台层-MCP操作SOP]]）剩余 bash/heredoc/</code>/tmp<code> 硬编码路径待整改，需单独提案。 +&gt; 待整改 ③：根目录 </code>build_vault_skeleton.sh<code> 违反 §5.x 团队共享脚本基线，需起草 Python 等价并 </code>git rm<code> 旧 .sh；优先级次低（实际无人再跑），但需录案。 </code>``</p>
+<ul><li>风险：补一行不改任何行为，零回滚风险（撤回即 <code>git revert</code> 该 commit）</li><li>回滚方案：删本行</li><li>决策：[ ] 通过 / [ ] 改写 / [ ] 不补（保持沉默）</li></ul>
+<hr>
+<h3 id="议题-5-历史媒体-222-M-在-git-里未清理">议题 5 · 历史媒体 ~222 M 在 <code>.git</code> 里未清理</h3>
+<p><strong>Finding</strong></p>
+<ul><li>CLAUDE.md <code>.gitignore</code> 注释（行 119）自己承认：「历史里已堆积的 ~222M 媒体需另走 filter-repo 清理（治理操作，本次未做）」</li><li>现 <code>.git</code> 总 234 M，估算瘦身潜力 ~ 95%</li><li>团队成员 clone vault 要拉 234 M，慢</li><li>没有「<strong>何时清</strong>」的时间锚</li></ul>
+<p><strong>Pro（立即整治派）</strong></p>
+<ul><li>团队人数增长（现 22 人），每个人都吃这 234 M</li><li>filter-repo 早做早干净，越晚做包袱越大</li><li>工具成熟（<code>git-filter-repo</code>），跨平台、Python 3 实现，符合 §5.x</li></ul>
+<p><strong>Con（保持现状派）</strong></p>
+<ul><li><code>filter-repo</code> 会改写历史 = 所有人本地分支要重建 = 跨团队广播 + 协调窗口</li><li>22 人协调 = 高摩擦事件，要在「绝对清闲窗口」做</li><li>现在 workstation 线 + 治理升级 P1P2 + IP 创作都活跃，没窗口</li><li>已 .gitignore 止血，新增不增长，「凑合」是合理选择</li></ul>
+<p><strong>Judge（中庸提案）</strong></p>
+<ul><li>不做 filter-repo；但给一个<strong>触发条件</strong>写进 <code>20_Members/marx/Drafts/</code> 备忘：</li><li>触发 1：新成员 clone 抱怨 &gt; 5 分钟 → 做</li><li>触发 2：<code>.git</code> 突破 500 M → 做</li><li>触发 3：年度技术债 sprint 排进去（如 2026 年底）</li><li>在条件出现前不动</li></ul>
+<p><strong>marx 决策点</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> A：找空窗（如 2026-06 端午前后？）做 filter-repo</li><li class="task"><input type="checkbox" disabled> B：定触发条件备忘，等条件出现</li><li class="task"><input type="checkbox" disabled> C：永远不做，让 .git 自然增长（赌新成员速度）</li></ul>
+<hr>
+<h3 id="议题-6-Drafts-体积大-内部命名不一致">议题 6 · <code>Drafts/</code> 体积大 + 内部命名不一致</h3>
+<p><strong>Finding</strong></p>
+<ul><li><code>20_Members/marx/Drafts/</code> 下 70+ 文件 / 子目录，跨越：治理草稿、IP 增补、技术提案、对话纪要、Codex 报告、PoC 设计...</li><li>命名规律不统一：</li><li>日期前缀：<code>2026-05-28 讨论纪要-...</code></li><li>后缀日期：<code>...-20260526.md</code></li><li>无日期：<code>Hermes Step B 中文检索增强 PoC-20260526.md</code>（中混后缀日期）</li><li>子目录：<code>治理升级-P1P2-20260530/</code>、<code>comfyui-mcp-mvp/</code>、<code>agent-setup-templates/</code></li><li>跟 PARA 设计：Drafts 应该是「孵化中」的，但很多明显已经完成（如 <code>OpenClaw 完工纪实-20260526.md</code> 是纪实文档，应该归档）</li></ul>
+<p><strong>Pro（立即整治派）</strong></p>
+<ul><li>Drafts 是 marx 个人区，整理纯靠自律</li><li>70+ 散稿 = 检索困难 = AI 加载 Drafts 上下文也变慢</li><li>完工的归档 / 仍在跑的留下，清出来一目了然</li></ul>
+<p><strong>Con（保持现状派）</strong></p>
+<ul><li>Drafts 内东西完全是 marx 私域，整理价值仅对 marx 自己</li><li>「孵化 vs 完工」边界模糊，搬错比不搬更糟</li><li>命名风格不一致是历史负债，统一改名会破坏反向链接</li></ul>
+<p><strong>Judge（中庸提案）</strong></p>
+<ul><li><strong>不动文件</strong>，只生成一份 <code>20_Members/marx/Drafts/_INDEX-2026-05-30.md</code> 索引：</li><li>按主题分组列出当前 70+ 文件</li><li>每项加标签：🟢 仍在跑 / 🟡 等决策 / ⚪ 完工待归档 / ⚫ 已死</li><li>由 Claudian 一次性生成，marx 标记后再决定哪些搬到 <code>archives/</code> 或 <code>4-归档 Archives/</code></li><li>这是个人区，不涉及治理</li></ul>
+<p><strong>marx 决策点</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> A：让 Claudian 下回合直接生成索引草稿（不动文件本身）</li><li class="task"><input type="checkbox" disabled> B：marx 自己周末整理，不要索引</li><li class="task"><input type="checkbox" disabled> C：不管，Drafts 就是垃圾抽屉，能跑就行</li></ul>
+<hr>
+<h3 id="议题-7-首页-md-vs-README-md-vs-20_Members-marx-README-md-三入口模糊">议题 7 · <code>首页.md</code> vs <code>README.md</code> vs <code>20_Members/marx/README.md</code> 三入口模糊</h3>
+<p><strong>Finding</strong></p>
+<ul><li>vault 根有 <code>首页.md</code>（6.6 KB）和（CLAUDE.md 是规则）但没有顶级 <code>README.md</code></li><li><code>20_Members/marx/README.md</code> 存在</li><li>「首页」是 Obsidian 习惯（默认开打第一个笔记）；README 是 git/工程习惯</li><li>团队成员 clone vault 后会先看哪个？是「git 仓库」还是「Obsidian vault」入口？</li></ul>
+<p><strong>Pro（立即整治派）</strong></p>
+<ul><li>22 人团队，入口模糊 = 新人体验差</li><li>应该明确：根目录 README.md（git 入口）→ 链到 <code>首页.md</code>（Obsidian 入口）</li><li>或合并，二选一</li></ul>
+<p><strong>Con（保持现状派）</strong></p>
+<ul><li>已经跑 1 年没人迷路过，问题可能不存在</li><li>新增根 README.md = 团队共享文件 = 治理类 = 又一个 PR</li><li>「首页」中文 + obsidian 第一笔记的语义已足够</li></ul>
+<p><strong>Judge（中庸提案）</strong></p>
+<ul><li>不新增根 README.md</li><li>在 <code>首页.md</code> 顶部 callout 加一句「git clone 进来的同学：本仓库是 Obsidian Vault，详见 <span class="wl wl-broken" title="CLAUDE.md">CLAUDE.md</span>、<span class="wl wl-broken" title="AGENTS.md">AGENTS.md</span>」</li><li>改 <code>首页.md</code> 不属于治理类（marx 自己的笔记），但内容涉及团队导航——属于「边界擦边」，Claudian 起草，marx 决定</li></ul>
+<p><strong>marx 决策点</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> A：新建根 README.md（治理类，PR 走起）</li><li class="task"><input type="checkbox" disabled> B：在 <code>首页.md</code> 加导航 callout（marx 决定即可，非治理）</li><li class="task"><input type="checkbox" disabled> C：什么都不动</li></ul>
+<hr>
+<h3 id="议题-8-vault治理-与-AI-工作流治理-双子领域-可能重叠">议题 8 · <code>vault治理</code> 与 <code>AI 工作流治理</code> 双子领域，可能重叠</h3>
+<p><strong>Finding</strong></p>
+<ul><li><code>2-领域 Areas/</code> 下并列 <code>vault治理</code> 和 <code>AI 工作流治理</code> 两个 Area</li><li>二者主题高度交叠：vault 治理 = AI 写盘边界 = AI 工作流治理</li><li>CLAUDE.md §「治理类改动的执行边界」其实横跨两者</li><li>未审两个目录的具体内容（Round 1 只看名字）—— Round 2 可下钻</li></ul>
+<p><strong>Pro（立即整治派）</strong></p>
+<ul><li>双重领域 = 资料分两摊 = 检索 / 维护成本</li><li>合并到一个 Area 更清晰</li></ul>
+<p><strong>Con（保持现状派）</strong></p>
+<ul><li>「AI 工作流治理」可能广，包含 skill / agent / cron 治理，不只是 vault</li><li>「vault 治理」聚焦 .obsidian / .claude / .gitignore / canon 保护</li><li>双轨各自清晰，合并反而模糊</li></ul>
+<p><strong>Judge（中庸提案）</strong></p>
+<ul><li>Round 1 只标记「需要 Round 2 深审」，不下结论</li><li>Round 2 让 Claudian 抽两个目录的实际文件清单 + 主题归类，再判断「合并 / 拆分 / 保留」</li></ul>
+<p><strong>marx 决策点</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> A：Round 2 时下钻深审</li><li class="task"><input type="checkbox" disabled> B：不深审，承认双轨设计</li><li class="task"><input type="checkbox" disabled> C：跳过这个议题</li></ul>
+<hr>
+<h2 id="3-Claudian-自评-坦白">3. Claudian 自评（坦白）</h2>
+<table class="md-table">
+<thead><tr>
+<th>我可能漏的</th>
+<th>怎么补</th>
+</tr></thead><tbody>
+<tr>
+<td>没读 <code>2-领域 Areas/vault治理/</code>、<code>2-领域 Areas/AI 工作流治理/</code> 内具体文件</td>
+<td>议题 8 推到 Round 2</td>
+</tr>
+<tr>
+<td>没读各 IP 下 <code>素材/</code>、<code>_admin/</code>、IP 内部结构</td>
+<td>红区（canon/超canon/方法论银行）原则不动；非红区可 Round 2 抽检</td>
+</tr>
+<tr>
+<td>没读 <code>_templates/</code>、<code>.github/</code>（CI 工作流）</td>
+<td>Round 2 补</td>
+</tr>
+<tr>
+<td>没估「最近 1 周 Claudian 自己写的笔记质量」</td>
+<td>元任务，估了也容易自夸</td>
+</tr>
+<tr>
+<td><code>.claudian/sessions/</code> 我只数了 modified+untracked，没看 sessions/ 总数 / 增长趋势</td>
+<td>Round 2 补</td>
+</tr>
+<tr>
+<td>议题 4 我给了精确 diff 但严格上「治理类只起草不执行」——边界 OK，但要请 marx 注意「拍板 = 我打勾」≠「Claudian 自动执行」</td>
+<td>已显式提醒</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="4-Round-1-总结给-marx">4. Round 1 总结给 marx</h2>
+<table class="md-table">
+<thead><tr>
+<th>议题</th>
+<th>紧迫度</th>
+<th>治理类？</th>
+<th>Claudian 推荐</th>
+</tr></thead><tbody>
+<tr>
+<td>1. <code>.claudian/sessions/</code> 卫生</td>
+<td>中</td>
+<td>是（动 gitignore）</td>
+<td>B 加归档脚本</td>
+</tr>
+<tr>
+<td>2. 治理升级 P1P2 挂起</td>
+<td>高</td>
+<td>是（动 .claude/）</td>
+<td>B 冻结文档先</td>
+</tr>
+<tr>
+<td>3. marx 根散稿</td>
+<td>中</td>
+<td>否（个人区）</td>
+<td>B 加索引 + 90 天软 deadline</td>
+</tr>
+<tr>
+<td>4. <code>build_vault_skeleton.sh</code> 违 §5.x</td>
+<td>低</td>
+<td>是（改 CLAUDE.md）</td>
+<td>补「待整改 ③」</td>
+</tr>
+<tr>
+<td>5. <code>.git</code> 222M 历史媒体</td>
+<td>中长</td>
+<td>是（改写历史）</td>
+<td>B 定触发条件</td>
+</tr>
+<tr>
+<td>6. Drafts 散乱</td>
+<td>中</td>
+<td>否（个人区）</td>
+<td>A 让 Claudian 生成索引</td>
+</tr>
+<tr>
+<td>7. 首页 vs README</td>
+<td>低</td>
+<td>半治理</td>
+<td>B 在首页加导航</td>
+</tr>
+<tr>
+<td>8. 双子治理领域</td>
+<td>待定</td>
+<td>否（结构判定）</td>
+<td>推 Round 2</td>
+</tr>
+</tbody></table>
+<p><strong>Claudian 一句话立场</strong>：vault 整体健康，但 <strong>治理草稿挂太久（议题 2）</strong> 和 <strong>个人区散稿 + Drafts 散乱（议题 3+6）</strong> 是当下最值得动的两块。其余建议「定锚 / 备忘 / 推下回合」即可，不必本周全办。</p>
+<hr>
+<h2 id="5-Round-2-待办-等-marx-反馈后我做">5. Round 2 待办（等 marx 反馈后我做）</h2>
+<blockquote><p>这一段 marx 别填，只是 Claudian 给自己留的下回合任务。</p></blockquote>
+<ul><li>对议题 8 下钻：读两个治理 Area 的目录</li><li>对议题 6 下钻：生成 Drafts INDEX 草稿</li><li>抽检 <code>_templates/</code> 与 <code>.github/</code></li><li>把 marx 在「决策点」打勾的项整理成「下一步执行清单」（交 Claude Code 或 Claudian 落地）</li></ul>
+<hr>
+<h2 id="6-marx-回合区域-请在这里写">6. marx 回合区域（请在这里写）</h2>
+<div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>决策格式</div><div class="callout-body"><p>直接在上面议题 1-8 的「marx 决策点」勾选；或在本节写自由文字反馈/反驳/追问。Claudian 收到 → 开 Round 2。</p></div></div>
+<pre><code>[ 请 marx 在此填写 ]
+
+</code></pre>
+<hr>
+<h2 id="更新日志">更新日志</h2>
+<table class="md-table">
+<thead><tr>
+<th>日期</th>
+<th>改动</th>
+<th>by</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-05-30</td>
+<td>Round 1 草稿初始化 · 8 议题 + 跨观察</td>
+<td>Claudian</td>
+</tr>
+</tbody></table><p class="back-to-top"><a href="#top">↑ 回顶</a></p></section>
+</main>
+<footer>
+  <p>源:Obsidian Vault · 自动生成 · 仅供阅读 / 打印 / 分享</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  }
+</script>
+</body>
+</html>

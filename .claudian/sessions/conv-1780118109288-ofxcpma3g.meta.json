@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780118109288-ofxcpma3g",
+  "providerId": "claude",
+  "title": "查询Codex+GPT应用方案Git推送状态",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780118109289,
+  "updatedAt": 1780118697134,
+  "lastResponseAt": 1780118465683,
+  "sessionId": "73b00b36-1c44-4bd6-9f1f-25894dcff5a0",
+  "providerState": {
+    "providerSessionId": "73b00b36-1c44-4bd6-9f1f-25894dcff5a0"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1285,
+    "cacheReadInputTokens": 56547,
+    "contextWindow": 1000000,
+    "contextTokens": 57833,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

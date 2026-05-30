@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780112034967-5snpo8dx2",
+  "providerId": "claude",
+  "title": "Automate Vault daily layered review and weekly ...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780112034967,
+  "updatedAt": 1780113292402,
+  "lastResponseAt": 1780113116734,
+  "sessionId": "1878df77-3f18-467a-a185-7fb63e2ef3f4",
+  "providerState": {
+    "providerSessionId": "1878df77-3f18-467a-a185-7fb63e2ef3f4"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 6,
+    "cacheCreationInputTokens": 2496,
+    "cacheReadInputTokens": 74679,
+    "contextWindow": 1000000,
+    "contextTokens": 77181,
+    "percentage": 8,
+    "contextWindowIsAuthoritative": true
+  }
+}

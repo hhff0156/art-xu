@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780111042255-w1zuutu3r",
+  "providerId": "claude",
+  "title": "落盘 vault 全局审查优化方案草稿",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780111042255,
+  "updatedAt": 1780118704020,
+  "lastResponseAt": 1780117602393,
+  "sessionId": "616ac961-1990-46e7-9d0d-d768695ad7f8",
+  "providerState": {
+    "providerSessionId": "616ac961-1990-46e7-9d0d-d768695ad7f8"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1486,
+    "cacheReadInputTokens": 492189,
+    "contextWindow": 1000000,
+    "contextTokens": 493676,
+    "percentage": 49,
+    "contextWindowIsAuthoritative": true
+  }
+}

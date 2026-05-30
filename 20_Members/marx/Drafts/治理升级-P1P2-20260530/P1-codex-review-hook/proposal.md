@@ -45,28 +45,30 @@ placeholder_links: true
 - `1-项目 Projects/**` 不含上面治理段的部分
 - 一般 IP 内容（`2-领域 Areas/<IP>-IP/**` 不含 canon / task/lessons / 方法论银行）
 
-## 副审通道选型（按可用性级联）
+## 副审通道选型（2026-05-30 marx 决策收口 · 仅 codex）
+
+**只默认走 codex CLI**。apiyi 通道与各类工作台共享同一额度（vault-media / score-mcp / Hermes 等），若审计 hook 也走 apiyi，会把工作台调用堵在审计排队后面，影响出图/出视频/打分等正向产能。
 
 ```
-1. codex CLI（如 PATH 有 `codex` 二进制）
-   命令：codex exec --read-only --json --max-output-tokens 800 < stdin
-   优点：复用现成 Codex 配置（~/.codex/config.toml 已是 read-only）
-   缺点：marx 本机当前没装，要 `npm i -g @openai/codex` 或 brew
+1. codex CLI（PATH 必有 `codex` 二进制）          ← 默认通道
+   命令：codex exec --read-only --json
+   依赖：marx 本机已装（npm i -g @openai/codex 或 brew）
+   预算：codex 走 OpenAI 直接订阅 / Codex.app 内置，**与 apiyi 完全隔离**
+   缺点：codex 临时挂时审计 hook 失能 → 软失败处理（见 #3）
 
-2. apiyi GPT-5.5 直调（如 ~/.openclaw/credentials/apiyi.env 含 APIYI_KEY=）
+2. apiyi GPT-5.5（仅 escape hatch，GOVERNANCE_REVIEW_CHANNEL=apiyi 显式启用）
+   何时用：codex 长时间挂 + canon 紧急改动
+   注意：会占用工作台 apiyi 额度，用完赶紧切回 codex
    命令：urllib.request POST https://api.apiyi.com/v1/chat/completions
-   优点：跨平台、零安装、复用现有 apiyi 账号
-   缺点：每次治理写盘多一次 HTTP 调用（~3-5s），key 落本机（0600）
 
-3. score-mcp review_governance 端点（v2，未来）
+3. score-mcp review_governance 端点（v2，未来 P3 合并时实现）
    命令：POST https://mcp.swgn100k.com/review_governance
-   优点：服务器集中管 key、可加缓存、配合 P3 quorum
-   缺点：要改 score-mcp 服务端代码，本期不做
+   届时再决定是否取代 codex CLI 作默认。
 
 4. 全挂 → 软失败
    非高危路径（CLAUDE.md / SOUL.md / settings.json）：打 warning，放行
    高危路径（canon / 超canon / _canon-* / 方法论银行）：硬阻断（exit 2）
-   exit-2 msg：「副审通道全挂，canon 类改动拒绝放行；修 hook 或 GOVERNANCE_REVIEW_BYPASS=1 跳过（不推荐）」
+   exit-2 msg：「副审通道全挂；修 codex 或 GOVERNANCE_REVIEW_BYPASS=1 跳过（不推荐）」
 ```
 
 ## Hook 输出协议（Claude Code 标准）

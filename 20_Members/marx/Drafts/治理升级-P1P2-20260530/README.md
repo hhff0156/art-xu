@@ -18,6 +18,34 @@ placeholder_links: true
 
 > Claudian 起草于 2026-05-30。**全部是草案**，落到 `.claude/`、`CLAUDE.md`、`~/.openclaw/` 需 marx 亲自 review + Move + 测试。
 
+## ⚠️ 2026-05-30 marx 决策收口（覆盖下文一切早期表述）
+
+| # | 决策 | 落到代码的状态 |
+|---|---|---|
+| ① | **签名只对 canon 一档强制**（CLAUDE.md / SOUL.md / .claude/ / .obsidian/ / 团队共享配置等普通治理**不验签**，继续 honor-system + P1 副审） | `governance_signature_verify.py` 的 `GOVERNANCE_PATTERNS` 已砍到 4 条 canon；sign CLI 加了 `--weak` 但 hook 不验弱档 |
+| ② | **副审阈值保持**（verdict=block 才硬拦） | 不动 |
+| ③ | **审计私有即可**（`20_Members/marx/.governance-reviews/`，未来 marx 落盘优化后再 git push） | 不动 |
+| ④ | **审计 hook 默认只走 codex CLI**，apiyi 通道**不可级联**（工作台对 apiyi 的调用与审计 token 严格隔离） | `governance_codex_review.py` 默认 `order=["codex"]`；apiyi 代码保留但需 `GOVERNANCE_REVIEW_CHANNEL=apiyi` 显式打开 |
+| ⑤ | **P3 双服务器 quorum 暂缓 1 个月**：先跑 P1/P2 一个月，看 audit log 有无真实事故，再决定要不要做 P3（档 1 软 quorum / 档 2 双机 / 档 3 BFT） | 无代码改动 |
+
+### P3 一个月后复盘清单（2026-06-30 翻这里）
+
+到时按这几条决定 P3 走不走：
+
+- [ ] P1/P2 audit log（`~/.openclaw/governance.log`）一个月跑下来，有没有真撞过 AI 想绕过治理写盘的事故？
+- [ ] `score-mcp` 在 gate 2 实际跑过几次？三模型有没有撞过明显不一致 / 服务器挂 / apiyi 抽风？
+- [ ] IP 创作有没有进入 gate 2 binding 决策阶段（成稿出版 / 投资人看）？若没有 → 继续推迟 P3
+- [ ] codex CLI 审计的命中率 / 假阳性率 / 延迟 体感如何？决定 P3 是否复用 codex 通道
+
+若三个里有 ≥ 2 个"是" → 起 P3 档 2 草稿；否则继续推迟另一个月。
+
+**衍生结论**：
+- **codex CLI 从"可选"变"必装"**（落地清单 ② 已升级）
+- P2 摩擦大幅下降：日常改 CLAUDE.md/SOUL.md 不再要签名，只 canon 触发（每月 1-2 次）
+- README 下文"包结构"中 P2 双层签名描述已陈旧——以本节为准
+- "P2 验收"中"试在 token 过期后再改 → 被拦"的测试对象改为 canon 路径
+
+
 ## 背景
 
 发起人 2026-05-30 让 Claudian 评估「obsidian+claudian+openclaw+Hermes / Codex+gpt 副审」这套 AI 治理方案是否完美。Claudian 提了三块缺口：

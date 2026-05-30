@@ -1,5 +1,6 @@
-# CLAUDE.md · 精确 diff
+# CLAUDE.md · 精确 diff（决策收口后 · 2026-05-30）
 
+> 已按 marx 决策瘦身：**只讲 canon 必须签名**，不再提"普通治理弱档"。
 > 在「治理类改动的执行边界」节后、「图片 / 视频生成工作流」节前**插入新节**。
 > 不改任何已有内容；纯追加。
 
@@ -18,68 +19,52 @@
 
 ```markdown
 
-### 治理改动的实名签名（机制层强制 · 2026-05-30 启用）
+### canon 实名签名（机制层强制 · 2026-05-30 启用）
 
-**为什么**：CLAUDE.md 多处依赖 honor-system（用户回"确认"才执行），多 agent 时代（飞书桥 / claudian-bridge / loop / 外部 LLM）容易被模仿绕过。引入**机制层验签** = 不再只靠 AI 听话。
+**为什么只对 canon**：CLAUDE.md / SOUL.md / `.claude/` 等普通治理高频改（marx 每月数十次），若都要签名 = 肌肉记忆，反而失去防伪意义；继续 honor-system + P1 codex 副审 hook 兜底。**canon 是另一回事**：污染指数级影响下游剧本 / 分镜 / 世界观，必须实名拦。
 
-**双层签名**（机制 = `~/.openclaw/scripts/sign_governance.py` + `.claude/hooks/governance_signature_verify.py`）：
+**机制**（CLI 与 hook 由 marx 维护，源在 `20_Members/marx/Drafts/治理升级-P1P2-20260530/`）：
 
-| 档位 | 适用路径 | 强度 |
-|---|---|---|
-| **弱档（一次性 token）** | `CLAUDE.md` / `AGENTS.md` / `*/SOUL.md` / `.claude/**` / `.obsidian/**` / `.claudian/**` / `_templates/**` / `00_Team/**` / `*/task/lessons/**` / `.gitignore` / `.gitattributes` | token 文件存在 + op + target + TTL 都匹配 |
-| **强档（HMAC-SHA256）** | `*/canon/**` / `*/超canon/**` / `*/_canon-*/**` / `*/方法论银行/**`（污染代价极高） | 弱档全部条件 + HMAC 签名匹配本机 `~/.openclaw/governance.secret` |
+| 触发路径 | 行为 |
+|---|---|
+| `**/canon/**` / `**/超canon/**` / `**/_canon-*/**` / `**/方法论银行/**` | `.claude/hooks/governance_signature_verify.py` 验 `~/.openclaw/governance.token`；无 token / 过期 / 签名不匹配 → 拦 |
+| 其他治理路径（CLAUDE.md / SOUL.md / `.claude/` / `.obsidian/` / 团队共享配置 / `_templates/` / `task/lessons/` / `00_Team/`） | 不验签，走 P1 codex 副审 hook + honor-system |
 
 **操作流**：
 
 ```bash
-# marx 想让 AI 改 CLAUDE.md
-python ~/.openclaw/scripts/sign_governance.py --op edit --target CLAUDE.md
-# → 生成 ~/.openclaw/governance.token（默认 5 min TTL）
-# → 立即让 AI 执行 Edit CLAUDE.md
-# → hook 验签通过 → 删 token
-
 # 想让 AI 改 canon
-python ~/.openclaw/scripts/sign_governance.py --op edit --target "2-领域 Areas/IDB-IP/canon/x.md" --strong
-# → 首次跑会生成 ~/.openclaw/governance.secret，需离线备份
-# → 后续验签用同一 secret 算 HMAC
+python ~/.openclaw/scripts/sign_governance.py --op edit \
+    --target "2-领域 Areas/IDB-IP/canon/x.md"
+# → 生成 ~/.openclaw/governance.token（HMAC-SHA256 强档，TTL 180s）
+# → 首次跑会生成 ~/.openclaw/governance.secret，必须离线备份
+# → 立即让 AI 执行 Edit；hook 验签通过 → 删 token
 
-# 看当前 token 状态
+# 查 / 撤
 python ~/.openclaw/scripts/sign_governance.py --status
-
-# 撤销当前未消耗 token
 python ~/.openclaw/scripts/sign_governance.py --revoke
 ```
 
-**hook 行为**（`PreToolUse` 在 `Edit | Write | NotebookEdit`）：
-
-- 非治理路径 → 直接放行
-- 治理路径无 token → 拦截（exit 2），提示 sign 命令
-- token op / target / TTL / nonce 不匹配 → 拦截
-- 高危路径但非强档 → 拦截，要求 `--strong` 重签
-- 验签通过 → 删 token、记 audit、放行
-
-**audit log**：`~/.openclaw/governance.log`（含 sign / verify / bypass / revoke 全事件，本机不进 git）。
+**audit log**：`~/.openclaw/governance.log`（sign / verify / bypass / revoke 全事件，本机不进 git）。
 
 **紧急 bypass**：`GOVERNANCE_SIGNATURE_BYPASS=1`（会留 audit，事后可查）。
 
-**honor-system 关系**：签名是**额外一道防伪**，不替代 §"治理类改动的执行边界" 里的复述确认 / 起草-决策-执行三权分离 / push 前 `GOVERNANCE_PUSH_OK=1`。三者叠加：复述确认（防 AI 自作主张）+ 签名（防多 agent 伪造）+ pre-push（防误推）。
+**与现有治理边界的关系**：签名仅是**额外一道 canon 防伪**，不替代「§治理类改动的执行边界」里的复述确认 / 起草-决策-执行三权分离 / push 前 `GOVERNANCE_PUSH_OK=1`。三者叠加。
 
 **回滚**：删除本节 + 删 `.claude/hooks/governance_signature_verify.py` + 从 `.claude/settings.json` 移除对应 hook 块即恢复纯 honor-system。
 
 ```
 
-## diff 示意（同等内容）
-
-如果你用 `patch` / VS Code diff view：
+## diff 示意
 
 ```diff
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
-@@ -XX,5 +XX,55 @@ ### 治理改动 push 优先走 PR
+@@ -XX,5 +XX,40 @@ ### 治理改动 push 优先走 PR
 
  治理类改动（`CLAUDE.md` / `AGENTS.md` / 各成员 `SOUL.md` / canon / 团队共享配置）即便能用 `GOVERNANCE_PUSH_OK=1` 直接 push main，也**优先开 PR 走评审**，不缺省 bypass 仓库「改动须经 PR」的分支保护。直接 push 仅限发起人明确决定 / 紧急场景，事后补 PR 说明。
 
-+### 治理改动的实名签名（机制层强制 · 2026-05-30 启用）
++### canon 实名签名（机制层强制 · 2026-05-30 启用）
 +
 +【完整新节内容见上方"插入位置"块】
 +
@@ -90,30 +75,31 @@ python ~/.openclaw/scripts/sign_governance.py --revoke
 
 ## 落地步骤（marx 手动）
 
-1. **本 diff 是治理类改动，按 CLAUDE.md §"治理类改动的执行边界"必须由 marx 本人执行**，AI（Claudian / Codex / 其他）一律不得直接 Edit CLAUDE.md。
+1. 本 diff 是治理类改动，按 CLAUDE.md §"治理类改动的执行边界"由 marx 本人执行。但**它本身不涉及 canon**（改的是 CLAUDE.md 自己），所以 P2 hook 落地后改 CLAUDE.md **不需要签名**——P1 副审 hook 仍会触发。
 2. 流程：
-   - 你 review 本 diff 同意
-   - 你跑 `python ~/.openclaw/scripts/sign_governance.py --op edit --target CLAUDE.md` 生成 token
-   - 你**自己**打开 CLAUDE.md（Obsidian / VS Code）粘贴新节
-   - 或：你授权 AI 执行此次 Edit（"按这个 diff 改 CLAUDE.md，已签名"），AI 走 hook 验签流程
-3. commit 用 `git-commit-helper`：
+   - review 本 diff 同意
+   - 你自己打开 CLAUDE.md（Obsidian / VS Code）粘贴新节
+   - 或授权 AI 执行（"按这个 diff 改 CLAUDE.md"），AI 走 P1 副审 hook
+3. commit：
    ```
-   feat(governance): add signature requirement for governance changes
+   docs(governance): document canon-signature requirement in CLAUDE.md
 
-   引入 ~/.openclaw/scripts/sign_governance.py + governance_signature_verify.py hook,
-   把 "AI 听用户说确认" 升级为 "AI 验本人当场签名"。canon 走强档 HMAC,
-   普通治理走弱档一次性 token。配套 .claude/hooks/ + .claude/settings.json。
+   按 2026-05-30 决策收口：只对 canon / 超canon / _canon-* / 方法论银行
+   强制实名签名,其余治理仍 honor-system + P1 codex 副审兜底。配套实现
+   见 .claude/hooks/governance_signature_verify.py + ~/.openclaw/scripts/。
 
    Co-Authored-By: Claudian <claudian@vault>
    ```
 
-## 与 P1 README 的关系
+## 团队广播（可选）
 
-- P1 + P2 是同一执行包，本 diff 只动 CLAUDE.md
-- 配套 `.claude/settings.json` 由 P1/settings.json.diff 给出（同时含两个 hook 块）
-- 不要单独 commit CLAUDE.md 改动而不 commit hook 实现——会让规则虚悬
+由于本机制只影响**改 canon** 的成员（团队 22 人里只有少数 IP 负责人会动 canon），广播范围比"全员都要签"小得多。**建议发布顺序**：
+
+1. 先 P1 + P2 hook 落地、本地跑两周稳定
+2. 再起 `20_Members/marx/Drafts/团队广播-canon签名机制-202606XX.md`，**仅通知 canon 维护者**（不广播全员，避免不必要的焦虑）
+3. 内容：装 sign CLI 的一行命令 + 不装就先 `GOVERNANCE_SIGNATURE_BYPASS=1`（过渡期）
 
 ## 风险与坦白
 
-- 加这一节后，**marx 你自己**每次改 CLAUDE.md / SOUL.md 都得先签名。你能接受这个摩擦吗？如不能，建议本节只对 canon 强制，普通治理仍 honor-system。
-- 团队其他成员（22 人）目前没有 `~/.openclaw/` 基础设施——本节生效后，他们若想改自己的 SOUL.md 也要先装 sign CLI。**强烈建议先和团队广播**（草稿可参考 `团队广播-治理类改动执行边界-20260526.md` 那个格式），让大家有心理准备。
+- 加这一节后，**marx 你自己**每次改 canon 都得先签名。但因为 canon 改动本就低频（每月 1-2 次）、且每次都是慎重决策（不是顺手改），多 5s 签名成本可忽略。
+- 团队其他 canon 维护者目前没有 `~/.openclaw/` 基础设施——本节生效后他们要么装 sign CLI、要么用 `GOVERNANCE_SIGNATURE_BYPASS=1` 过渡。**这是良性摩擦**：让"我要改 canon"成为一个有意识的动作，而非顺手 Edit。

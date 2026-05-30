@@ -4,8 +4,8 @@
   "title": "生成徽记图标：学派思潮与纪元章印",
   "titleGenerationStatus": "success",
   "createdAt": 1780071913248,
-  "updatedAt": 1780075208790,
-  "lastResponseAt": 1780075208790,
+  "updatedAt": 1780111946903,
+  "lastResponseAt": 1780110029730,
   "sessionId": "d91cd168-9ac7-4ab4-816c-29c140134a82",
   "providerState": {
     "providerSessionId": "d91cd168-9ac7-4ab4-816c-29c140134a82",
@@ -233,12 +233,13 @@
   },
   "currentNote": "20_Members/marx/拉普拉斯-③刻度蛇-定调预览.md",
   "usage": {
-    "model": "opus",
-    "inputTokens": 2,
-    "cacheCreationInputTokens": 2271,
-    "cacheReadInputTokens": 43903,
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 557,
+    "cacheReadInputTokens": 59342,
     "contextWindow": 200000,
-    "contextTokens": 46176,
-    "percentage": 23
+    "contextTokens": 59900,
+    "percentage": 30,
+    "contextWindowIsAuthoritative": true
   }
 }
