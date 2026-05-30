@@ -2,7 +2,7 @@
 name: video-studio-web
 description: 给团队成员搭一个本机网页版视频生成工作台。一键 setup 到 ~/work/video-studio,在浏览器里跑 Seedance 2.0(文/图生视频)+ Veo 3.1(8s 强音轨)+ GPT-image-2(出图/参考图),自动连本人 vault 的 vault-media MCP,生成结果落 COS + 入画廊 + 可一键内联到笔记。视觉:Mercury warm minimal。触发关键词:"搭一个视频生成工作台 / video studio / 网页版生视频 / 浏览器里跑 Seedance / 视频生成 GUI / 本机视频生成站点". 不适用:服务器/远程部署(只为单机 localhost);不教如何装 vault-media MCP(看 claudian-media-mcp-setup)。
 owner: marx
-version: 0.1.1
+version: 0.1.2
 license: MIT
 cross-tool: false
 ---
@@ -182,5 +182,6 @@ python .claude/skills/video-studio-web/setup.py --force
 
 ## 更新日志
 
+- v0.1.2 (2026-05-30) — ESLint: 迁移到 flat-config-only,移除 FlatCompat 循环 JSON bug 源。
 - v0.1.1 (2026-05-30) — `setup.sh` 退为 thin wrapper(`exec python setup.py`);`setup.py --force` 改为备份(`~/work/video-studio.backup-<ts>`)而非 `rm -rf`;文档命令统一 `python`(去 `python3` 硬编码,符合 §5.x);`.next` 清缓存说明加 destructive 注释。
 - v0.1 (2026-05-28) — 首版起草。
