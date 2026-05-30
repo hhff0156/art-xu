@@ -35,7 +35,6 @@ const RAW_STUDIO_USER = process.env.STUDIO_USER ?? "";
 export const SAFE_USER = /^[A-Za-z0-9_-]{1,32}$/;
 const STUDIO_USER = SAFE_USER.test(RAW_STUDIO_USER) ? RAW_STUDIO_USER : "";
 if (RAW_STUDIO_USER && !STUDIO_USER) {
-  // eslint-disable-next-line no-console
   console.error(
     `[poster-studio config] STUDIO_USER="${RAW_STUDIO_USER}" failed SAFE_USER ` +
       "regex; treating as unset to prevent path escape.",

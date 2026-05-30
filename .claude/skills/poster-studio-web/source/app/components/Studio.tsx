@@ -123,18 +123,6 @@ export function Studio() {
   // ---- poll tasks
   const pollingRef = useRef<Set<string>>(new Set());
 
-  useEffect(() => {
-    const pendingIds = tasks
-      .filter((t) => t.status === "queued" || t.status === "running")
-      .map((t) => t.id);
-    for (const id of pendingIds) {
-      if (pollingRef.current.has(id)) continue;
-      pollingRef.current.add(id);
-      void pollTask(id);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tasks]);
-
   async function pollTask(id: string) {
     while (true) {
       try {
@@ -169,6 +157,18 @@ export function Studio() {
     }
     pollingRef.current.delete(id);
   }
+
+  useEffect(() => {
+    const pendingIds = tasks
+      .filter((t) => t.status === "queued" || t.status === "running")
+      .map((t) => t.id);
+    for (const id of pendingIds) {
+      if (pollingRef.current.has(id)) continue;
+      pollingRef.current.add(id);
+      void pollTask(id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tasks]);
 
   function updateTask(id: string, patch: Partial<TaskState>) {
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, ...patch } : t)));
@@ -319,7 +319,7 @@ export function Studio() {
     }
   }
 
-  function useGalleryAsMotion(url: string) {
+  function sendToMotion(url: string) {
     setMotionSourceUrl(url);
     setTab("motion");
     setToast("已切到运动海报 tab,源图已填入");
@@ -356,7 +356,7 @@ export function Studio() {
       <div className="flex-1 flex">
         <GalleryDrawer
           refreshKey={galleryKey}
-          onUseAsMotionSource={useGalleryAsMotion}
+          onUseAsMotionSource={sendToMotion}
           onOpen={openGalleryEntry}
         />
 
@@ -460,7 +460,7 @@ export function Studio() {
                     pinned={t.pinned}
                     onUseAsMotionSource={
                       t.status === "done" && taskKind(t) === "image"
-                        ? () => useGalleryAsMotion(t.url!)
+                        ? () => sendToMotion(t.url!)
                         : undefined
                     }
                     onRetry={

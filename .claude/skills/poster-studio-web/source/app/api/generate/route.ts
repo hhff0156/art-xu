@@ -32,13 +32,10 @@ import { createTask, updateTask } from "@/lib/tasks";
 import { appendGallery } from "@/lib/vault";
 import {
   buildPrompt,
-  ASPECT_SPECS,
   PosterAspect,
   BuildBriefInput,
   motionPresetById,
   MOTION_PRESETS,
-  Genre,
-  Director,
 } from "@/lib/poster-prompt";
 import sharp from "sharp";
 

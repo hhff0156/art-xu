@@ -305,7 +305,7 @@ export function Studio() {
     }
   }, []);
 
-  const useAsReference = useCallback((url: string) => {
+  const applyAsReference = useCallback((url: string) => {
     setPrefillImageUrl(url);
     setTool("image_to_video");
     // scroll to top so user sees the form
@@ -462,7 +462,7 @@ export function Studio() {
                       onOpen={(item) => setLightbox(item)}
                       onCopy={t.url ? () => copyInline({ kind: t.kind, url: t.url!, poster: t.poster }, t.id) : undefined}
                       copied={copiedId === t.id}
-                      onUseAsRef={t.kind === "image" && t.url ? () => useAsReference(t.url!) : undefined}
+                      onUseAsRef={t.kind === "image" && t.url ? () => applyAsReference(t.url!) : undefined}
                     />
                   ))}
                 </div>
@@ -510,7 +510,7 @@ export function Studio() {
                       onOpen={(item) => setLightbox(item)}
                       onCopy={() => copyInline({ kind: g.kind, url: g.url, poster: g.poster }, g.id)}
                       copied={copiedId === g.id}
-                      onUseAsRef={g.kind === "image" ? () => useAsReference(g.url) : undefined}
+                      onUseAsRef={g.kind === "image" ? () => applyAsReference(g.url) : undefined}
                     />
                   ))}
                 </div>

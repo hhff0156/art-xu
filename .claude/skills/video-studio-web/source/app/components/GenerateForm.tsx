@@ -221,7 +221,7 @@ export function GenerateForm({
       const data = dataUrl.split(",", 2)[1] ?? "";
       URL.revokeObjectURL(tempUrl);
       setRefImage({ data, dataUrl });
-    } catch (e) {
+    } catch {
       // fallback: raw read without compression (rare)
       try {
         const { data, dataUrl } = await fileToBase64(file);
