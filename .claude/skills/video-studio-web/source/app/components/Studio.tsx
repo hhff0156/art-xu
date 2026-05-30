@@ -162,7 +162,22 @@ export function Studio() {
       for (const id of ids) {
         try {
           const res = await fetch(`/api/tasks/${id}`);
-          if (!res.ok) continue;
+          if (!res.ok) {
+            // Task record gone (server restart / in-memory task-store trim): surface it
+            // instead of polling a 404 forever. Flipping the task out of queued/running
+            // makes the effect's id filter drop it, stopping the perpetual spinner.
+            if (res.status === 404) {
+              setActiveTasks((prev) => {
+                const old = prev[id];
+                if (!old || (old.status !== "queued" && old.status !== "running")) return prev;
+                return {
+                  ...prev,
+                  [id]: { ...old, status: "error", error: "任务记录丢失(HTTP 404)——服务可能已重启;若已生成可在画廊查看" },
+                };
+              });
+            }
+            continue;
+          }
           const j = await res.json();
           if (cancelled) return;
           setActiveTasks((prev) => {
