@@ -185,6 +185,7 @@ export function GenerateForm({
 
   // Reset some state on tool switch (keeps prompt)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional one-shot reset on tool switch
     setRefError(null);
   }, [tool]);
 
@@ -221,7 +222,7 @@ export function GenerateForm({
       const data = dataUrl.split(",", 2)[1] ?? "";
       URL.revokeObjectURL(tempUrl);
       setRefImage({ data, dataUrl });
-    } catch (e) {
+    } catch {
       // fallback: raw read without compression (rare)
       try {
         const { data, dataUrl } = await fileToBase64(file);

@@ -159,8 +159,20 @@ export async function registerMedia(args: {
   await withLock(p, () => {
     // Insert row before "## 预览" so the table stays grouped
     const existing = fs.readFileSync(p, "utf-8");
-    const marker = "\n## 预览\n";
-    const idx = existing.indexOf(marker);
+    // Robust marker match — the vault file may carry both "## 预览" (older
+    // video-studio template) and "## 预览区" (current canonical, per CLAUDE.md
+    // §媒体工作流). Match either and anchor to the EARLIEST occurrence so rows
+    // land at the top of the registry, not at a stray marker further down.
+    const candidates = ["\n## 预览区\n", "\n## 预览\n"];
+    let idx = -1;
+    let marker = candidates[0];
+    for (const cand of candidates) {
+      const where = existing.indexOf(cand);
+      if (where !== -1 && (idx === -1 || where < idx)) {
+        idx = where;
+        marker = cand;
+      }
+    }
     let preview: string;
     if (args.kind === "image") {
       preview = `\n### ${date} · ${desc}\n\n![](${url})\n`;
@@ -171,7 +183,7 @@ export async function registerMedia(args: {
     }
     let next: string;
     if (idx === -1) {
-      next = existing + row + marker + preview;
+      next = existing + row + candidates[0] + preview;
     } else {
       const head = existing.slice(0, idx);
       const tail = existing.slice(idx + marker.length);

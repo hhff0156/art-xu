@@ -7,10 +7,11 @@ import { CharacterPanel, type CharacterCard } from "./CharacterPanel";
 import { MediaCard } from "./MediaCard";
 import { MediaLightbox, type MediaItem } from "./MediaLightbox";
 import { Composer } from "./Composer";
+import { CanvasTab } from "./CanvasTab";
 
 // "compose" 不是 vault-media MCP 的工具,但它在 UI 上和 4 个生成工具并列做 tab。
 // 用一个 union 区分:活跃 tab 要么是 GenTool 要么是 "compose"。
-type StudioTab = GenTool | "compose";
+type StudioTab = GenTool | "compose" | "canvas";
 
 const TITLE = process.env.NEXT_PUBLIC_TITLE ?? "Video Studio";
 
@@ -66,7 +67,7 @@ const COMPOSE_LABEL = "合成拼接";
 export function Studio() {
   const [tab, setTab] = useState<StudioTab>("text_to_video");
   // 兼容内部仍叫 tool 的代码:只有当 tab 是 GenTool 时才传给 GenerateForm
-  const tool: GenTool = tab === "compose" ? "text_to_video" : tab;
+  const tool: GenTool = tab === "compose" || tab === "canvas" ? "text_to_video" : tab;
   const setTool = (t: GenTool) => setTab(t);
   const [characters, setCharacters] = useState<CharacterCard[]>([]);
   const [activeTasks, setActiveTasks] = useState<Record<string, TaskRecord>>({});
@@ -75,6 +76,8 @@ export function Studio() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [galleryFilter, setGalleryFilter] = useState<"all" | "image" | "video">("all");
   const [prefillImageUrl, setPrefillImageUrl] = useState<string | null>(null);
+  // 「清空当前」时 bump 一下,强制 GenerateForm / Composer 重新挂载、丢掉它们自己的内部 state
+  const [formKey, setFormKey] = useState(0);
 
   const [health, setHealth] = useState<{
     loading: boolean;
@@ -143,6 +146,7 @@ export function Studio() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount-time data load (idiomatic)
     reloadCharacters();
     reloadGallery();
   }, [reloadCharacters, reloadGallery]);
@@ -160,7 +164,22 @@ export function Studio() {
       for (const id of ids) {
         try {
           const res = await fetch(`/api/tasks/${id}`);
-          if (!res.ok) continue;
+          if (!res.ok) {
+            // Task record gone (server restart / in-memory task-store trim): surface it
+            // instead of polling a 404 forever. Flipping the task out of queued/running
+            // makes the effect's id filter drop it, stopping the perpetual spinner.
+            if (res.status === 404) {
+              setActiveTasks((prev) => {
+                const old = prev[id];
+                if (!old || (old.status !== "queued" && old.status !== "running")) return prev;
+                return {
+                  ...prev,
+                  [id]: { ...old, status: "error", error: "任务记录丢失(HTTP 404)——服务可能已重启;若已生成可在画廊查看" },
+                };
+              });
+            }
+            continue;
+          }
           const j = await res.json();
           if (cancelled) return;
           setActiveTasks((prev) => {
@@ -288,11 +307,28 @@ export function Studio() {
     }
   }, []);
 
-  const useAsReference = useCallback((url: string) => {
+  const applyAsReference = useCallback((url: string) => {
     setPrefillImageUrl(url);
     setTool("image_to_video");
     // scroll to top so user sees the form
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  // 会话控制(和 transmodal-workstation ChatView 一致)
+  // + 新会话:开新 tab,React 组件重新挂载 = 自然全新表单
+  const newConvTab = useCallback(() => {
+    window.open(location.pathname + location.search, "_blank", "noopener");
+  }, []);
+  // 清空当前:reset 本 tab 局部 state(画廊/角色卡是服务端持久化,不动)
+  const clearCurrent = useCallback(() => {
+    if (!confirm("清空本 tab 的表单和「本次会话生成」临时任务?(画廊和角色卡不受影响)")) return;
+    setActiveTasks({});
+    setPrefillImageUrl(null);
+    setLightbox(null);
+    setCopiedId(null);
+    setTab("text_to_video");
+    setGalleryFilter("all");
+    setFormKey((k) => k + 1); // 让 GenerateForm / Composer 重挂载,清掉它们的 prompt/选项
   }, []);
 
   // ── Tick elapsed_s for running tasks (purely visual, no server roundtrip)
@@ -324,7 +360,7 @@ export function Studio() {
 
   return (
     <div className="min-h-screen">
-      <TopBar title={TITLE} health={health} />
+      <TopBar title={TITLE} health={health} onNewConv={newConvTab} onClearCurrent={clearCurrent} />
 
       <main className="max-w-[1280px] mx-auto px-6 py-6 flex flex-col gap-6">
         {/* Tab switcher */}
@@ -363,6 +399,21 @@ export function Studio() {
                 ffmpeg
               </span>
             </button>
+            <button
+              key="canvas"
+              className="tab-btn"
+              data-active={tab === "canvas"}
+              onClick={() => setTab("canvas")}
+              title="节点工作流画布:把生图/生视频/拼接连成一张可运行的图"
+            >
+              🎬 画布
+              <span
+                className="ml-1.5 text-[10px] font-mono"
+                style={{ color: "var(--ink-soft)" }}
+              >
+                React Flow
+              </span>
+            </button>
           </div>
           <div className="text-xs" style={{ color: "var(--ink-soft)" }}>
             {sortedActive.filter((t) => t.status === "queued" || t.status === "running").length > 0 && (
@@ -377,6 +428,7 @@ export function Studio() {
         {tab === "compose" ? (
           // 合成 tab —— 单独全宽布局,不带角色卡侧栏(用不上)
           <Composer
+            key={`compose-${formKey}`}
             gallery={gallery.map((g) => ({
               id: g.id,
               kind: g.kind,
@@ -390,11 +442,14 @@ export function Studio() {
             }))}
             onOpen={(item) => setLightbox(item)}
           />
+        ) : tab === "canvas" ? (
+          <CanvasTab characters={characters} />
         ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">
           {/* Left: form + active tasks */}
           <div className="flex flex-col gap-5">
             <GenerateForm
+              key={`gen-${formKey}`}
               tool={tool}
               characters={characters}
               onSubmit={handleSubmit}
@@ -426,7 +481,7 @@ export function Studio() {
                       onOpen={(item) => setLightbox(item)}
                       onCopy={t.url ? () => copyInline({ kind: t.kind, url: t.url!, poster: t.poster }, t.id) : undefined}
                       copied={copiedId === t.id}
-                      onUseAsRef={t.kind === "image" && t.url ? () => useAsReference(t.url!) : undefined}
+                      onUseAsRef={t.kind === "image" && t.url ? () => applyAsReference(t.url!) : undefined}
                     />
                   ))}
                 </div>
@@ -474,7 +529,7 @@ export function Studio() {
                       onOpen={(item) => setLightbox(item)}
                       onCopy={() => copyInline({ kind: g.kind, url: g.url, poster: g.poster }, g.id)}
                       copied={copiedId === g.id}
-                      onUseAsRef={g.kind === "image" ? () => useAsReference(g.url) : undefined}
+                      onUseAsRef={g.kind === "image" ? () => applyAsReference(g.url) : undefined}
                     />
                   ))}
                 </div>

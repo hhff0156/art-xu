@@ -9,7 +9,17 @@ interface HealthState {
   vaultRoot?: string;
 }
 
-export function TopBar({ title, health }: { title: string; health: HealthState }) {
+export function TopBar({
+  title,
+  health,
+  onNewConv,
+  onClearCurrent,
+}: {
+  title: string;
+  health: HealthState;
+  onNewConv?: () => void;
+  onClearCurrent?: () => void;
+}) {
   return (
     <header
       className="sticky top-0 z-30 w-full border-b backdrop-blur"
@@ -33,6 +43,29 @@ export function TopBar({ title, health }: { title: string; health: HealthState }
           </span>
         </div>
         <div className="flex items-center gap-3 text-xs" style={{ color: "var(--ink-soft)" }}>
+          {/* 会话控制(和超模台 ChatView 一致):新会话 = 新 tab 干净表单;清空当前 = 重置本 tab 表单 */}
+          {onNewConv && (
+            <button
+              onClick={onNewConv}
+              className="text-xs px-2 py-1 rounded hover:underline"
+              style={{ color: "var(--ink-soft)" }}
+              title="开新 tab,独立的表单上下文(本 tab 不动)"
+              type="button"
+            >
+              + 新会话
+            </button>
+          )}
+          {onClearCurrent && (
+            <button
+              onClick={onClearCurrent}
+              className="text-xs px-2 py-1 rounded hover:underline"
+              style={{ color: "var(--ink-soft)" }}
+              title="重置本 tab 的表单和本次会话的临时任务(画廊不受影响)"
+              type="button"
+            >
+              🗑 清空当前
+            </button>
+          )}
           {health.loading ? (
             <span className="flex items-center gap-1.5">
               <span className="pulse-dot" />
