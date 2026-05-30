@@ -11,7 +11,7 @@ related:
 
 # comfyui-mcp MVP — 本地 5+1 ComfyUI 集群接入 vault 的 MCP 服务
 
-> 把 5×5060Ti 8GB + 1×3090 24GB 包装成一个 MCP 服务，让 Claudian 调用方式跟 `vault-media` 的 `generate_image` 一模一样。
+> 把 5×5060Ti 8GB + 1×3090 24GB 包装成一个**标准 MCP 服务**（FastMCP / Streamable HTTP），让 Claudian 用与 `vault-media` 的 `generate_image` 一致的标准 MCP 方式调用。
 
 ## 一、目录速览
 
@@ -19,7 +19,7 @@ related:
 comfyui-mcp-mvp/
 ├── README.md                       (本文)
 ├── server/                         (跑在 3090 核心机)
-│   ├── comfyui_mcp.py              ← FastAPI MCP HTTP 服务主入口
+│   ├── comfyui_mcp.py              ← FastMCP（MCP Streamable HTTP）服务主入口
 │   ├── worker_pool.py              ← 5+1 worker 负载均衡
 │   ├── comfyui_client.py           ← 调 ComfyUI 原生 API
 │   ├── cos_uploader.py             ← 上传到现有 trbucket COS
@@ -106,7 +106,7 @@ comfyui-mcp-mvp/
 4. MCP 服务派任务 → worker 生成 → 上 COS → 返回 URL 数组
 5. Claudian 内联到当前笔记 + append `20_Members/marx/attachments/图片URL.md`
 
-**MCP 服务对 vault 是无状态的**，所有上下文由 Claudian 拼好后传入——和 vault-media 完全同构。
+**MCP 服务对 vault 是无状态的**，所有上下文由 Claudian 拼好后传入。传输层是标准 MCP Streamable HTTP（FastMCP 实现，含 `mcp-session-id` + SSE 分帧），因此 studio 的 `vault-media.ts` 客户端与 Claudian 自带的 MCP http client 都能直接调用——与 vault-media 走同一套 MCP 客户端路径。
 
 ## 四、最小可用清单
 

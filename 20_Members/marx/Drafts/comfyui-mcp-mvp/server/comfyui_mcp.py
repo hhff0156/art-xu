@@ -1,8 +1,8 @@
-"""comfyui-mcp · FastAPI HTTP MCP server.
+"""comfyui-mcp · FastMCP (MCP Streamable HTTP) server.
 
 Architecture
 ------------
-Claudian (Mac) → HTTP POST /mcp (JSON-RPC 2.0, Bearer auth)
+Claudian (Mac) → HTTP /mcp (MCP Streamable HTTP, Bearer auth)
               → this server (on 3090 core machine)
               → dispatches to ComfyUI workers (5+1)
               → uploads results to Tencent COS
@@ -13,30 +13,53 @@ context (prompt, LoRA URLs, ControlNet image URLs, ...) in each call.
 
 Protocol
 --------
-Implements MCP 2024-11-05 over HTTP (JSON-RPC 2.0).
-Endpoints:
-  POST /mcp           — main JSON-RPC endpoint
-  GET  /health        — liveness probe
-  GET  /workers       — debug view of worker pool
+Real MCP over **Streamable HTTP**, served by FastMCP. FastMCP handles the
+initialize handshake, the `mcp-session-id` header, and SSE framing — so this is
+wire-compatible with BOTH the studios' `lib/vault-media.ts` MCP client AND Claude
+Code's own built-in `type: http` MCP client. (The previous build was a bare
+FastAPI JSON-RPC service that neither client could complete a handshake against;
+this rewrite makes the "调用方式跟 vault-media 一样 / 同构" claim actually true.)
 
-Tools exposed
--------------
+Endpoints (one Starlette app, exported as module-level `app` for run.py/uvicorn):
+  /mcp                — MCP Streamable HTTP (FastMCP)
+  GET /health         — liveness probe (unauthenticated, for LAN probes)
+  GET /workers        — debug view of worker pool (unauthenticated)
+
+Auth
+----
+Static Bearer token (config.auth.token), enforced by a pure-ASGI middleware on
+the /mcp path. FastMCP's own auth providers are OAuth-oriented; for a LAN static
+token a tiny ASGI guard is simpler and — crucially — does not buffer/​break the
+SSE stream the way a Starlette BaseHTTPMiddleware would.
+
+Tools exposed (logic identical to the prior build; only the transport changed):
   generate_image  — SDXL / FLUX inference with LoRA + ControlNet + IP-Adapter
-  train_lora      — kick off LoRA training on core machine (long-running)
+  train_lora      — kick off LoRA training on core machine (long-running; MVP stub)
   queue_status    — show worker pool state
+
+VALIDATION TODO (cannot be exercised off the core machine — no fastmcp / ComfyUI
+/ config.yaml here; verify on deploy):
+  - `pip install -r requirements.txt` (pulls fastmcp).
+  - Confirm the installed fastmcp exposes `mcp.http_app(path=...)`, `@mcp.tool`,
+    and `@mcp.custom_route(...)` (pinned fastmcp>=2.3,<3). If the API differs in
+    your version, adjust the three call sites below — the handler bodies need no
+    change.
+  - `python run.py` still launches `comfyui_mcp:app`.
+  - Smoke test per docs/部署指南.md (now sends `Accept: text/event-stream` and
+    reads back `mcp-session-id`).
 """
 from __future__ import annotations
 
-import json
 import logging
 import os
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Annotated
 
 import yaml
-from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import JSONResponse
+from pydantic import Field
+from fastmcp import FastMCP
+from starlette.responses import JSONResponse
 
 from comfyui_client import ComfyUIClient
 from cos_uploader import CosUploader
@@ -72,178 +95,93 @@ worker_pool = WorkerPool(
 )
 cos = CosUploader(**COS_CFG)
 
-app = FastAPI(title="comfyui-mcp", version="0.1.0")
+mcp = FastMCP(name="comfyui-mcp")
 
-# ---------- tool schemas ----------
-
-TOOLS = [
-    {
-        "name": "generate_image",
-        "description": (
-            "Generate images via local ComfyUI cluster (5×SDXL workers + 1×3090 core for FLUX). "
-            "Supports SDXL/FLUX with LoRA stacks, ControlNet (depth/canny/pose/lineart), "
-            "and IP-Adapter. Returns Tencent COS URLs of the generated images."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "prompt": {"type": "string", "description": "Positive prompt. Include LoRA trigger words."},
-                "negative_prompt": {"type": "string", "default": ""},
-                "width": {"type": "integer", "default": 1024},
-                "height": {"type": "integer", "default": 1024},
-                "lora_urls": {
-                    "type": "array",
-                    "items": {"type": "string"},
-                    "description": "COS URLs of LoRA safetensors files to load (in order).",
-                    "default": [],
-                },
-                "lora_strengths": {
-                    "type": "array",
-                    "items": {"type": "number"},
-                    "description": "Strength for each LoRA (default 1.0 each).",
-                    "default": [],
-                },
-                "controlnet": {
-                    "type": "array",
-                    "description": "ControlNet inputs.",
-                    "items": {
-                        "type": "object",
-                        "properties": {
-                            "type": {"type": "string", "enum": ["depth", "canny", "pose", "lineart", "tile"]},
-                            "image_url": {"type": "string"},
-                            "strength": {"type": "number", "default": 0.8},
-                        },
-                        "required": ["type", "image_url"],
-                    },
-                    "default": [],
-                },
-                "ip_adapter_image_url": {
-                    "type": "string",
-                    "description": "Optional reference image URL for IP-Adapter (style/character transfer).",
-                },
-                "model": {
-                    "type": "string",
-                    "enum": ["sdxl", "flux-q4", "flux-fp16"],
-                    "default": "sdxl",
-                    "description": "Pick base model. flux-fp16 forces routing to the 3090 core.",
-                },
-                "count": {"type": "integer", "default": 4, "description": "Batch size."},
-                "seed": {"type": "integer", "default": -1, "description": "-1 = random."},
-                "steps": {"type": "integer", "default": 25},
-                "cfg": {"type": "number", "default": 7.0},
-            },
-            "required": ["prompt"],
-        },
-    },
-    {
-        "name": "train_lora",
-        "description": (
-            "Kick off a LoRA training job on the 3090 core machine. "
-            "Long-running (30 min – 2 h). Returns a job_id; poll queue_status for progress."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "name": {"type": "string", "description": "LoRA name; also used as filename and trigger."},
-                "trigger_word": {"type": "string"},
-                "reference_image_urls": {
-                    "type": "array",
-                    "items": {"type": "string"},
-                    "description": "10–30 training images, COS URLs.",
-                },
-                "base_model": {"type": "string", "enum": ["sdxl", "flux"], "default": "sdxl"},
-                "rank": {"type": "integer", "default": 16},
-                "steps": {"type": "integer", "default": 1500},
-                "learning_rate": {"type": "number", "default": 1e-4},
-            },
-            "required": ["name", "trigger_word", "reference_image_urls"],
-        },
-    },
-    {
-        "name": "queue_status",
-        "description": "Return current worker pool status: who is busy, who is idle, queued jobs.",
-        "inputSchema": {"type": "object", "properties": {}},
-    },
-]
-
-# ---------- MCP protocol handlers ----------
+# ---------- MCP tools (thin signatures → preserved handlers) ----------
 
 
-def _ok(req_id: Any, result: dict) -> JSONResponse:
-    return JSONResponse({"jsonrpc": "2.0", "id": req_id, "result": result})
+@mcp.tool
+async def generate_image(
+    prompt: Annotated[str, Field(description="Positive prompt. Include LoRA trigger words.")],
+    negative_prompt: str = "",
+    width: int = 1024,
+    height: int = 1024,
+    lora_urls: Annotated[list[str] | None, Field(description="COS URLs of LoRA safetensors to load, in order.")] = None,
+    lora_strengths: Annotated[list[float] | None, Field(description="Strength per LoRA (default 1.0 each).")] = None,
+    controlnet: Annotated[
+        list[dict] | None,
+        Field(description="ControlNet inputs: [{type: depth|canny|pose|lineart|tile, image_url, strength?}]."),
+    ] = None,
+    ip_adapter_image_url: Annotated[str | None, Field(description="Optional IP-Adapter reference image URL.")] = None,
+    model: Annotated[str, Field(description="Base model: sdxl | flux-q4 | flux-fp16 (flux-fp16 routes to the 3090 core).")] = "sdxl",
+    count: int = 4,
+    seed: int = -1,
+    steps: int = 25,
+    cfg: float = 7.0,
+) -> dict:
+    """Generate images via the local ComfyUI cluster (5×SDXL workers + 1×3090 core
+    for FLUX). Supports SDXL/FLUX with LoRA stacks, ControlNet (depth/canny/pose/
+    lineart), and IP-Adapter. Returns Tencent COS URLs of the generated images."""
+    return await handle_generate_image({
+        "prompt": prompt,
+        "negative_prompt": negative_prompt,
+        "width": width,
+        "height": height,
+        "lora_urls": lora_urls,
+        "lora_strengths": lora_strengths,
+        "controlnet": controlnet,
+        "ip_adapter_image_url": ip_adapter_image_url,
+        "model": model,
+        "count": count,
+        "seed": seed,
+        "steps": steps,
+        "cfg": cfg,
+    })
 
 
-def _err(req_id: Any, code: int, msg: str) -> JSONResponse:
-    return JSONResponse({"jsonrpc": "2.0", "id": req_id, "error": {"code": code, "message": msg}})
+@mcp.tool
+async def train_lora(
+    name: Annotated[str, Field(description="LoRA name; also used as filename and trigger.")],
+    trigger_word: str,
+    reference_image_urls: Annotated[list[str], Field(description="10–30 training images, COS URLs.")],
+    base_model: str = "sdxl",
+    rank: int = 16,
+    steps: int = 1500,
+    learning_rate: float = 1e-4,
+) -> dict:
+    """Kick off a LoRA training job on the 3090 core machine. Long-running
+    (30 min – 2 h). Returns a job_id; poll queue_status for progress."""
+    return await handle_train_lora({
+        "name": name,
+        "trigger_word": trigger_word,
+        "reference_image_urls": reference_image_urls,
+        "base_model": base_model,
+        "rank": rank,
+        "steps": steps,
+        "learning_rate": learning_rate,
+    })
 
 
-@app.post("/mcp")
-async def mcp_endpoint(request: Request, authorization: str = Header(default="")):
-    if authorization != f"Bearer {AUTH_TOKEN}":
-        raise HTTPException(401, "Unauthorized")
-
-    try:
-        body = await request.json()
-    except Exception as e:
-        raise HTTPException(400, f"Invalid JSON: {e}")
-
-    method = body.get("method")
-    req_id = body.get("id")
-    params = body.get("params", {}) or {}
-
-    log.info("MCP request: method=%s id=%s", method, req_id)
-
-    if method == "initialize":
-        return _ok(req_id, {
-            "protocolVersion": "2024-11-05",
-            "capabilities": {"tools": {}},
-            "serverInfo": {"name": "comfyui-mcp", "version": "0.1.0"},
-        })
-
-    if method == "notifications/initialized":
-        return JSONResponse({"jsonrpc": "2.0"}, status_code=204)
-
-    if method == "tools/list":
-        return _ok(req_id, {"tools": TOOLS})
-
-    if method == "tools/call":
-        tool_name = params.get("name")
-        args = params.get("arguments", {}) or {}
-        try:
-            if tool_name == "generate_image":
-                result = await handle_generate_image(args)
-            elif tool_name == "train_lora":
-                result = await handle_train_lora(args)
-            elif tool_name == "queue_status":
-                result = await handle_queue_status()
-            else:
-                return _err(req_id, -32601, f"Unknown tool: {tool_name}")
-        except Exception as e:
-            log.exception("Tool %s failed", tool_name)
-            return _ok(req_id, {
-                "content": [{"type": "text", "text": f"ERROR: {type(e).__name__}: {e}"}],
-                "isError": True,
-            })
-
-        return _ok(req_id, {
-            "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False, indent=2)}],
-            "isError": False,
-        })
-
-    return _err(req_id, -32601, f"Unknown method: {method}")
+@mcp.tool
+async def queue_status() -> dict:
+    """Return current worker pool status: who is busy, who is idle, queued jobs."""
+    return await handle_queue_status()
 
 
-@app.get("/health")
-async def health():
-    return {"status": "ok", "workers": len(worker_pool.workers)}
+# ---------- debug / liveness routes (unauthenticated; LAN probes) ----------
 
 
-@app.get("/workers")
-async def workers_debug():
-    return worker_pool.status()
+@mcp.custom_route("/health", methods=["GET"])
+async def health(request):
+    return JSONResponse({"status": "ok", "workers": len(worker_pool.workers)})
 
 
-# ---------- tool implementations ----------
+@mcp.custom_route("/workers", methods=["GET"])
+async def workers_debug(request):
+    return JSONResponse(worker_pool.status())
+
+
+# ---------- tool implementations (verbatim from the prior build) ----------
 
 
 async def handle_generate_image(args: dict) -> dict:
@@ -362,6 +300,37 @@ async def handle_queue_status() -> dict:
     return worker_pool.status()
 
 
+# ---------- ASGI app (Bearer-guarded MCP at /mcp; exported for uvicorn) ----------
+
+
+class _BearerGuard:
+    """Pure-ASGI middleware: require `Authorization: Bearer <token>` on /mcp.
+
+    Pure-ASGI (not Starlette BaseHTTPMiddleware) so it never buffers the MCP SSE
+    stream. Non-/mcp paths (and non-http scopes like lifespan) pass straight
+    through, leaving /health and /workers open for LAN probes.
+    """
+
+    def __init__(self, app, token: str):
+        self.app = app
+        self.token = token
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") == "http" and scope.get("path", "").rstrip("/") == "/mcp":
+            headers = dict(scope.get("headers") or [])
+            auth = headers.get(b"authorization", b"").decode()
+            if auth != f"Bearer {self.token}":
+                await JSONResponse({"error": "Unauthorized"}, status_code=401)(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
+
+
+# FastMCP builds the Streamable-HTTP Starlette app (with its session-manager
+# lifespan). Wrap it with the Bearer guard; run.py imports `comfyui_mcp:app`.
+app = _BearerGuard(mcp.http_app(path="/mcp"), AUTH_TOKEN)
+
+
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run("comfyui_mcp:app", host="0.0.0.0", port=9000, log_level="info")
