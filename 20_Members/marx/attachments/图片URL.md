@@ -49,8 +49,28 @@ created: 2026-05-27
 | 2026-05-30 | 银河遗纪 C层 · **繁荣印**（星河长城环+日轮·永镇星河；深金；本地 `mnm-era-prosper-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/940f1af003d41789453568ec.png |
 | 2026-05-30 | 银河遗纪 C层 · **衰退印**（一统之环碎裂；锈红；本地 `mnm-era-decline-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/37bb9880fbea98ebd037f40c.png |
 | 2026-05-30 | 银河遗纪 C层 · **熵烬印**（星河旋臂断绝成孤岛；熵光冷紫；本地 `mnm-era-ember-20260530-*`） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/11233580b784deccbd2dd5a1.png |
+| 2026-05-30 | 太空环形空间站 · 巨构远景关键帧（缓推视频源图）· 1536×1024 | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/e707dc0c021b2131ac6bc287.png |
+| 2026-05-27 17:42 | a tiny orange tabby kitten napping on a wooden desk, afternoon sunlight through  | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/4e10b0677d588a85fe6dfebe.png |
+| 2026-05-27 | 端到端 sanity test from web app | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d29310a72847d0a160181409.png |
+| 2026-05-27 | Mnemosyne 熵烬纪 sanity test — 断翼凤守卫 in 楚汉哥特废墟 | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/585865e1fd20110e3f32bf24.png |
+| 2026-05-28 |  | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/2a9cc6966d21be7c86ee290b.png |
+| 2026-05-28 |  | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/32042919f0f9cdfe9a76dc6b.png |
+| 2026-05-30 | 银河遗纪 D层 · 星环军团 · 破环 主徽白剪影（厚环城墙 + 雉堞 + 关门 + 右上裂缝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/bf5ece544a7537780e54bcd4.png |
+| 2026-05-30 | 银河遗纪 D层 · 星环军团 · 破环 主徽专属色 戍铜青 #3E6B5A（✅定稿） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/56a44977bccdf5e84f1cbc5e.png |
+| 2026-05-30 | 银河遗纪 D层 · 星环军团 · 完整环 候选过程稿（鼎盛期变体，无裂缝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/187b1ab91a02cfd5c441b65d.png |
+| 2026-05-30 | 银河遗纪 D层 · 星尘流民 · 拾合星 主徽白剪影（错配五块碎块拼焊星 + 铆钉） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/fd87fa55c294d4e0539fcd68.png |
+| 2026-05-30 | 银河遗纪 D层 · 星尘流民 · 拾合星 主徽专属色 流砂褐灰 #8C7B66（✅定稿） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/7c84fb3e086682298cc576c4.png |
+| 2026-05-30 | 银河遗纪 D层 · 巨构遗民 · 寄居拱 主徽白剪影（巨拱 + 拱腔基底裂角小印） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5c63a7d4ec0affa97bf25244.png |
+| 2026-05-30 | 银河遗纪 D层 · 巨构遗民 · 寄居拱 主徽专属色 暗酱绛 #5A3A38（✅定稿） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/58e74a735a4e2aa6cbd292d8.png |
+| 2026-05-30 | 银河遗纪 D层 · 巨构遗民 · 裂方印 候选过程稿（⚠️ 模型加烛/塔+光芒内饰，偏离纯裂方印；保留作探索记录） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/413a288e7d780f9a29b04add.png |
+| 2026-05-30 | 银河遗纪 D层 · 末潮义军 · 潮中莲 主徽白剪影（卷浪 + 莲，底瓣碎裂入浪） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/f3d0c3809a237b650c9df933.png |
+| 2026-05-30 | 银河遗纪 D层 · 末潮义军 · 潮中莲 主徽专属色 残烬橘 #9A5A2E（✅定稿） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/3d0421a3c94615caba77da5f.png |
 
 ## 预览区
+
+### 2026-05-30 · 太空环形空间站 · 巨构远景关键帧
+
+![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/e707dc0c021b2131ac6bc287.png)
 
 ### 2026-05-30 · 银河遗纪 学派思潮层(B) + 进阶批次(C) ✅定调
 
@@ -132,9 +152,6 @@ created: 2026-05-27
 **大橡树 · 黄金时分**
 
 ![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5b67bbd344ac679f9c895208.png)
-| 2026-05-27 17:42 | a tiny orange tabby kitten napping on a wooden desk, afternoon sunlight through  | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/4e10b0677d588a85fe6dfebe.png |
-
-## 预览
 
 ### 2026-05-27 17:42 · a tiny orange tabby kitten napping on a wooden desk, afternoon sunlight through 
 
@@ -143,27 +160,10 @@ created: 2026-05-27
 ### 2026-05-27 18:00 · 筹码 · 现代心理-赌徒 · 毕赣+PTA · 2:3-one-sheet · poster-studio e2e 测试
 
 ![](https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5886caa09fe5598bc9f50c52.png)
-| 2026-05-27 | 端到端 sanity test from web app | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/d29310a72847d0a160181409.png |
-| 2026-05-27 | Mnemosyne 熵烬纪 sanity test — 断翼凤守卫 in 楚汉哥特废墟 | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/585865e1fd20110e3f32bf24.png |
-| 2026-05-28 |  | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/2a9cc6966d21be7c86ee290b.png |
-| 2026-05-28 |  | gpt-image-2 (via vault-media MCP) | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/32042919f0f9cdfe9a76dc6b.png |
 
 ### 2026-05-30 · 银河遗纪 D层 · 无派系四政体徽（4 主徽 + 2 过程稿候选 = 10 张）
 
 > 哲学层定稿见 [[20_Members/marx/银河遗纪-无派系四政体徽-定调]]（Movement: **Doom-Embedded Vernacular Heraldry**）。子色谱：戍铜青/流砂褐灰/暗酱绛/残烬橘。
-
-| 日期 | 描述 | 模型 | COS URL |
-|------|------|------|---------|
-| 2026-05-30 | 银河遗纪 D层 · 星环军团 · 破环 主徽白剪影（厚环城墙 + 雉堞 + 关门 + 右上裂缝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/bf5ece544a7537780e54bcd4.png |
-| 2026-05-30 | 银河遗纪 D层 · 星环军团 · 破环 主徽专属色 戍铜青 #3E6B5A（✅定稿） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/56a44977bccdf5e84f1cbc5e.png |
-| 2026-05-30 | 银河遗纪 D层 · 星环军团 · 完整环 候选过程稿（鼎盛期变体，无裂缝） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/187b1ab91a02cfd5c441b65d.png |
-| 2026-05-30 | 银河遗纪 D层 · 星尘流民 · 拾合星 主徽白剪影（错配五块碎块拼焊星 + 铆钉） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/fd87fa55c294d4e0539fcd68.png |
-| 2026-05-30 | 银河遗纪 D层 · 星尘流民 · 拾合星 主徽专属色 流砂褐灰 #8C7B66（✅定稿） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/7c84fb3e086682298cc576c4.png |
-| 2026-05-30 | 银河遗纪 D层 · 巨构遗民 · 寄居拱 主徽白剪影（巨拱 + 拱腔基底裂角小印） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/5c63a7d4ec0affa97bf25244.png |
-| 2026-05-30 | 银河遗纪 D层 · 巨构遗民 · 寄居拱 主徽专属色 暗酱绛 #5A3A38（✅定稿） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/58e74a735a4e2aa6cbd292d8.png |
-| 2026-05-30 | 银河遗纪 D层 · 巨构遗民 · 裂方印 候选过程稿（⚠️ 模型加烛/塔+光芒内饰，偏离纯裂方印；保留作探索记录） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/413a288e7d780f9a29b04add.png |
-| 2026-05-30 | 银河遗纪 D层 · 末潮义军 · 潮中莲 主徽白剪影（卷浪 + 莲，底瓣碎裂入浪） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/f3d0c3809a237b650c9df933.png |
-| 2026-05-30 | 银河遗纪 D层 · 末潮义军 · 潮中莲 主徽专属色 残烬橘 #9A5A2E（✅定稿） | GPT-image-2 | https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/3d0421a3c94615caba77da5f.png |
 
 #### 预览（四主徽专属色版）
 
