@@ -19,6 +19,9 @@ import { appendGallery } from "@/lib/vault";
 import { checkBudget, recordSpend, readBudget } from "@/lib/budget";
 import { urlToCompressedBase64 } from "@/lib/media-bridge";
 import { topoOrder, VARIANT_META, type NodeVariant } from "@/lib/canvas";
+import { composeClips } from "@/lib/compose";
+import path from "node:path";
+import os from "node:os";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 600;
@@ -74,6 +77,24 @@ export async function POST(req: Request) {
   for (const id of order) {
     const n = byId.get(id);
     if (!n) continue;
+
+    // Concat node → local ffmpeg (free). Collect upstream video URLs.
+    if (n.variant === "concat") {
+      const urls: string[] = [];
+      for (const s of upstream(id)) { const r = results[s]; if (r && r.kind === "video") urls.push(r.url); }
+      if (urls.length < 1) continue;
+      try {
+        const outId = `${id}-${Date.now()}`;
+        const cr = await composeClips({ urls, outId, publicDir: path.join(process.cwd(), "public", "composed"), tmpDir: path.join(os.tmpdir(), "video-studio-compose", outId) });
+        results[id] = { nodeId: id, tool: "compose", kind: "video", url: cr.publicUrl, costUsd: 0, model: "ffmpeg concat" };
+        ran.push({ nodeId: id, tool: "compose", kind: "video", url: cr.publicUrl, costUsd: 0 });
+      } catch (e) {
+        stoppedReason = `node ${id}: 拼接失败 ${(e as Error).message}`;
+        break;
+      }
+      continue;
+    }
+
     const meta = VARIANT_META[n.variant];
     if (!meta || !meta.generatable) continue;
 

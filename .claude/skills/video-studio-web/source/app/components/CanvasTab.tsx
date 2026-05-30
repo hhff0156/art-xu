@@ -58,6 +58,8 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(seedEdges());
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [wfName, setWfName] = useState("我的视频工作流");
+  const [saved, setSaved] = useState<Array<{ name: string; updated: string }>>([]);
   const wrapRef = useRef<HTMLDivElement>(null);
   const rf = useReactFlow();
 
@@ -86,11 +88,32 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     return undefined;
   }, []);
 
+  // Concat node → /api/compose (local ffmpeg, free). Collects upstream video URLs.
+  const runConcat = useCallback(async (id: string) => {
+    const ins = edgesRef.current.filter((e) => e.target === id).map((e) => e.source);
+    const urls: string[] = [];
+    for (const sid of ins) {
+      const s = nodesRef.current.find((n) => n.id === sid);
+      if (s && s.data.resultKind === "video" && s.data.resultUrl) urls.push(s.data.resultUrl);
+    }
+    if (urls.length < 1) { flash("拼接：先把已生成的视频节点连进来"); return; }
+    patchNode(id, { status: "running", error: undefined, resultUrl: undefined });
+    try {
+      const res = await fetch("/api/compose", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ urls }) });
+      const j = await res.json();
+      if (j.error) { patchNode(id, { status: "error", error: j.error }); return; }
+      patchNode(id, { taskId: j.id, resultKind: "video" });
+    } catch (e) {
+      patchNode(id, { status: "error", error: (e as Error).message });
+    }
+  }, [patchNode, flash]);
+
   const runNode = useCallback(async (id: string) => {
     const node = nodesRef.current.find((n) => n.id === id);
     if (!node) return;
     const v = node.data.variant;
-    if (!VARIANT_META[v].generatable) { flash("该节点不需要生成"); return; }
+    if (v === "concat") { await runConcat(id); return; }
+    if (!VARIANT_META[v].generatable) { flash("该节点无需生成（提示词/角色直接连给下游）"); return; }
     patchNode(id, { status: "running", error: undefined, resultUrl: undefined });
     try {
       // Prompt flows along edges: prepend text from any directly-connected upstream 提示词 node.
@@ -125,7 +148,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     } catch (e) {
       patchNode(id, { status: "error", error: (e as Error).message });
     }
-  }, [patchNode, upstreamImageUrl, flash]);
+  }, [patchNode, upstreamImageUrl, flash, runConcat]);
 
   // Poll running tasks (mirrors Studio's 2s polling)
   useEffect(() => {
@@ -163,7 +186,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     flash("开始运行工作流…");
     for (const id of topoOrder(nodesRef.current, edgesRef.current)) {
       const n = nodesRef.current.find((x) => x.id === id);
-      if (n && VARIANT_META[n.data.variant].generatable) {
+      if (n && (VARIANT_META[n.data.variant].generatable || n.data.variant === "concat")) {
         await runNode(id);
         await waitForNode(id);
       }
@@ -200,6 +223,40 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     flash("已导出 .canvas（拖进 Obsidian 即可打开）");
   }, [flash]);
 
+  // ── P3 persistence: save (workflow.json + .canvas mirror) / open / list
+  const reloadSaved = useCallback(async () => {
+    try { const r = await fetch("/api/canvas"); const j = await r.json(); setSaved(j.workflows ?? []); } catch { /* ignore */ }
+  }, []);
+  useEffect(() => { reloadSaved(); }, [reloadSaved]);
+
+  const saveWf = useCallback(async () => {
+    try {
+      const r = await fetch("/api/canvas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: wfName, nodes: nodesRef.current, edges: edgesRef.current }) });
+      const j = await r.json();
+      if (j.error) { flash("保存失败：" + j.error); return; }
+      flash(`已保存「${j.name}」+ Obsidian .canvas 镜像`);
+      reloadSaved();
+    } catch (e) { flash("保存失败：" + (e as Error).message); }
+  }, [wfName, flash, reloadSaved]);
+
+  const loadWf = useCallback(async (name: string) => {
+    if (!name) return;
+    try {
+      const r = await fetch(`/api/canvas?name=${encodeURIComponent(name)}`);
+      const j = await r.json();
+      if (j.error || !Array.isArray(j.nodes)) { flash("打开失败"); return; }
+      let maxN = 0;
+      for (const n of j.nodes) { const mm = /^cn(\d+)$/.exec(n.id || ""); if (mm) maxN = Math.max(maxN, Number(mm[1])); }
+      idCounter = Math.max(idCounter, maxN + 1); // avoid id collisions with new nodes
+      setNodes(j.nodes as Node<StudioNodeData>[]);
+      setEdges((j.edges ?? []) as Edge[]);
+      setWfName(j.name ?? name);
+      setSelectedId(null);
+      flash(`已打开「${j.name ?? name}」`);
+      window.setTimeout(() => rf.fitView({ padding: 0.2, duration: 300 }), 60);
+    } catch (e) { flash("打开失败：" + (e as Error).message); }
+  }, [flash, setNodes, setEdges, rf]);
+
   const selected = nodes.find((n) => n.id === selectedId) || null;
 
   const actions = useMemo(() => ({ runNode }), [runNode]);
@@ -219,6 +276,12 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
           ))}
         </div>
         <div style={{ flex: 1 }} />
+        <input className="field-input" value={wfName} onChange={(e) => setWfName(e.target.value)} title="工作流名" style={{ width: 148, padding: "5px 8px", fontSize: 12 }} />
+        <button className="btn" onClick={saveWf}>💾 保存</button>
+        <select className="field-select" value="" onChange={(e) => { loadWf(e.target.value); }} style={{ width: 96, padding: "5px 8px", fontSize: 12 }} title="打开已存工作流">
+          <option value="">打开…</option>
+          {saved.map((w) => <option key={w.name} value={w.name}>{w.name}</option>)}
+        </select>
         <button className="btn btn-primary" onClick={runAll}>▶ 运行全部</button>
         <button className="btn" onClick={exportCanvas}>🧩 导出 .canvas</button>
         <button className="btn" onClick={() => rf.fitView({ padding: 0.2, duration: 300 })}>⤢ 适应</button>
@@ -254,6 +317,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
               characters={characters}
               onPrompt={(p) => patchNode(selected.id, { prompt: p })}
               onParam={(k, v) => patchNode(selected.id, { params: { ...selected.data.params, [k]: v } })}
+              onData={(patch) => patchNode(selected.id, patch)}
               onRun={() => runNode(selected.id)}
               onDelete={deleteSelected}
             />
@@ -270,11 +334,12 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
   );
 }
 
-function Inspector({ node, characters, onPrompt, onParam, onRun, onDelete }: {
+function Inspector({ node, characters, onPrompt, onParam, onData, onRun, onDelete }: {
   node: Node<StudioNodeData>;
   characters: CharacterCard[];
   onPrompt: (p: string) => void;
   onParam: (k: string, v: unknown) => void;
+  onData: (patch: Partial<StudioNodeData>) => void;
   onRun: () => void;
   onDelete: () => void;
 }) {
@@ -311,12 +376,36 @@ function Inspector({ node, characters, onPrompt, onParam, onRun, onDelete }: {
           <Field label="方向"><Select value={d.params.landscape ? "landscape" : "portrait"} opts={["landscape", "portrait"]} onChange={(v) => onParam("landscape", v === "landscape")} /></Field>
         </>
       )}
-      {d.variant === "char" && characters.length > 0 && (
-        <div className="text-[11px]" style={{ color: "var(--ink-soft)" }}>提示：角色卡接线（P4）将自动把参考图喂给下游视频节点。当前 {characters.length} 张角色卡可用。</div>
+      {d.variant === "char" && (
+        <div>
+          <label className="field-label">角色卡（参考图喂下游视频）</label>
+          {characters.length === 0 ? (
+            <div className="text-[11px]" style={{ color: "var(--ink-soft)" }}>还没有角色卡 — 去「角色卡」面板建一个（带参考图）。</div>
+          ) : (
+            <select
+              className="field-select"
+              value={d.characterId ? String(d.characterId) : ""}
+              onChange={(e) => {
+                const c = characters.find((x) => x.id === e.target.value);
+                onData({ characterId: c?.id, characterUrl: c?.reference_image_url, prompt: c?.description || d.prompt });
+              }}
+              style={{ fontSize: 12, padding: "6px 8px" }}
+            >
+              <option value="">— 选择 —</option>
+              {characters.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}{c.reference_image_url ? "" : "（无参考图）"}</option>
+              ))}
+            </select>
+          )}
+        </div>
       )}
 
       <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 7, paddingTop: 6 }}>
-        {m.generatable && <button className="btn" onClick={onRun}>✦ {d.status === "done" ? "重跑此节点" : "生成此节点"}</button>}
+        {(m.generatable || d.variant === "concat") && (
+          <button className="btn" onClick={onRun}>
+            {d.variant === "concat" ? "✂ 合成此节点" : `✦ ${d.status === "done" ? "重跑此节点" : "生成此节点"}`}
+          </button>
+        )}
         <button className="btn btn-danger" onClick={onDelete}>🗑 删除节点</button>
       </div>
     </>
