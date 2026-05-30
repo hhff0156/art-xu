@@ -84,7 +84,7 @@ export function saveWorkflow(name: string, nodes: unknown[], edges: unknown[]): 
   if (mdir) {
     try {
       fs.mkdirSync(mdir, { recursive: true });
-      const cv = toObsidianCanvas(nodes as CanvasExportNode[], edges as Array<{ source: string; target: string }>);
+      const cv = toObsidianCanvas(nodes as CanvasExportNode[], edges as Array<{ source: string; target: string }>, { name: sn, generatedAt: wf.updated });
       const cp = path.join(mdir, sn + ".canvas");
       atomicWrite(cp, JSON.stringify(cv, null, 2));
       canvasPath = cp;

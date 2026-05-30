@@ -189,7 +189,7 @@ export function Composer({
           <div>winget install ffmpeg</div>
         </div>
         <p className="text-xs mb-4" style={{ color: "var(--ink-soft)" }}>
-          装完直接点下面"重试" — Node 进程会重新检测 PATH 和常见路径。
+          装完直接点下面“重试” — Node 进程会重新检测 PATH 和常见路径。
         </p>
         <button
           className="btn"
@@ -468,7 +468,7 @@ export function Composer({
                         setTask(null);
                       }}
                     >
-                      勾选"重编码"再试
+                      勾选“重编码”再试
                     </button>
                   )}
                 </>

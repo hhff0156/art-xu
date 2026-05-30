@@ -23,7 +23,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { promisify } from "node:util";
 import { pipeline } from "node:stream/promises";
 
 const FFMPEG_BIN = process.env.FFMPEG_PATH || "ffmpeg";

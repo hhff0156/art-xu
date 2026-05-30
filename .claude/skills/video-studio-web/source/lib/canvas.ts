@@ -89,17 +89,31 @@ export interface CanvasExportNode {
   id: string; position: { x: number; y: number }; data: StudioNodeData;
 }
 
-/** Map the live graph to an Obsidian JSON Canvas v1.0 document (dual-storage mirror). */
-export function toObsidianCanvas(nodes: CanvasExportNode[], edges: EdgeLite[]) {
+/** Map the live graph to an Obsidian JSON Canvas v1.0 document (dual-storage mirror, one-way view). */
+export function toObsidianCanvas(
+  nodes: CanvasExportNode[],
+  edges: EdgeLite[],
+  meta?: { name?: string; generatedAt?: string },
+) {
+  // #5 provenance：在 Obsidian 里打开镜像的人需要知道这是单向派生视图，手改会被覆盖。
+  const provenance = {
+    id: "__provenance__",
+    type: "text" as const,
+    x: -40, y: -240, width: 380, height: 170, color: "6",
+    text: `# 🎬 视频工作流（自动镜像）\n源：${meta?.name ?? "(未命名)"}.json\n生成：${meta?.generatedAt ?? "?"}\n\n⚠️ 单向镜像 · 请勿在此手改\n改 video-studio 画布后「保存」会重生本文件、覆盖手改。`,
+  };
   return {
-    nodes: nodes.map((n) => {
-      const m = VARIANT_META[n.data.variant];
-      const base = { id: n.id, x: Math.round(n.position.x), y: Math.round(n.position.y), width: 260, color: CANVAS_COLOR[n.data.variant] };
-      if (n.data.resultUrl) {
-        return { ...base, type: "link", url: n.data.resultUrl, height: 200 };
-      }
-      return { ...base, type: "text", height: 150, text: `## ${m.icon} ${m.label}\n模型：${m.model}\n${n.data.prompt ?? ""}` };
-    }),
+    nodes: [
+      provenance,
+      ...nodes.map((n) => {
+        const m = VARIANT_META[n.data.variant];
+        const base = { id: n.id, x: Math.round(n.position.x), y: Math.round(n.position.y), width: 260, color: CANVAS_COLOR[n.data.variant] };
+        if (n.data.resultUrl) {
+          return { ...base, type: "link", url: n.data.resultUrl, height: 200 };
+        }
+        return { ...base, type: "text", height: 150, text: `## ${m.icon} ${m.label}\n模型：${m.model}\n${n.data.prompt ?? ""}` };
+      }),
+    ],
     edges: edges.map((e, i) => ({ id: `e${i}`, fromNode: e.source, fromSide: "right", toNode: e.target, toSide: "left" })),
   };
 }
