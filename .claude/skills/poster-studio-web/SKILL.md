@@ -2,7 +2,7 @@
 name: poster-studio-web
 description: Deploy a local web app (Next.js, http://localhost:3010) for generating cinematic movie / TV / story posters via vault-media MCP. Form-based UI for logline + genre × director picker + typography + aspect ratio → calls GPT-image-2 → renders preview → "pin to vault" writes URL into 图片URL.md. Supports one-brief-four-deliverables (2:3 / 16:9 / 1:1 / 9:16) and motion posters via Seedance image_to_video with 5 named presets. Use this skill WHEN the user wants a GUI for poster generation (not a chat conversation), wants to share a tool with non-prompt-engineer teammates (美术 / 制片 / 编剧), or says "搭一个海报工具 / 网页版海报 / poster studio / 浏览器里出海报 / 海报 GUI / poster maker web app / 装个海报站 / 用网页生成海报". 不适用:服务器/远程部署(本 skill 只为单机 localhost);视频内容生成(用 video-studio);通用聊天(用 transmodal-workstation)。Platform:macOS / Linux(Windows 同学走手动步骤,setup.sh 是 bash)。
 owner: marx
-version: 0.1.1
+version: 0.1.2
 license: MIT
 cross-tool: false
 ---
@@ -215,3 +215,4 @@ bash .claude/skills/poster-studio-web/setup.sh --force
 |---|---|---|
 | 2026-05-28 | v0.1 首版起草(完整 source/ + setup.sh) | marx(AI 起草) |
 | 2026-05-30 | v0.1.1 跨平台 setup.py(`setup.sh` 退为 thin wrapper) + `--force` 改备份不删除 + 端口/文档跨平台基线对齐(CLAUDE.md §5.x) | marx |
+| 2026-05-30 | v0.1.2 TS: Studio.tsx t.kind → taskKind(t) (poster only); ESLint: 迁移到 flat-config-only,移除 FlatCompat 循环 JSON bug 源 | marx |

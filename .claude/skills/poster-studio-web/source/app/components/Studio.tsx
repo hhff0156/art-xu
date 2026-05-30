@@ -266,7 +266,7 @@ export function Studio() {
 
   async function copyInline(t: TaskState) {
     if (!t.url) return;
-    const text = t.kind === "video" ? `<video controls poster="${t.poster ?? ""}" src="${t.url}" width="640"></video>` : `![](${t.url})`;
+    const text = taskKind(t) === "video" ? `<video controls poster="${t.poster ?? ""}" src="${t.url}" width="640"></video>` : `![](${t.url})`;
     try {
       await navigator.clipboard.writeText(text);
       updateTask(t.id, { copied: true });
