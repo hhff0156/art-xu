@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "p0.1",
+  "workflowId": "wf-seed-p0",
+  "title": "默认文案流水线 (SEED)",
+  "modelProfile": {
+    "id": "mock",
+    "label": "P0 Mock (no LLM)"
+  },
+  "nodes": [
+    {
+      "id": "brief-1",
+      "type": "brief",
+      "title": "项目 Brief",
+      "promptTemplate": "为本项目撰写一份清晰的创意 Brief, 说明目标、背景与约束。",
+      "params": {
+        "tone": "专业",
+        "goal": "明确项目目标"
+      },
+      "inputs": {
+        "upstreamNodeIds": [],
+        "refs": []
+      },
+      "output": {
+        "text": "【项目 Brief｜mock 占位输出】\n节点: 项目 Brief\n— 提示词(已填充上游) —\n为本项目撰写一份清晰的创意 Brief, 说明目标、背景与约束。\n— 参数 —\ngoal=明确项目目标, tone=专业\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "94b6c6f0308b4",
+        "producedFromCacheKey": "dfa004d7ed613",
+        "producedAt": "2029-02-08T23:57:10Z"
+      },
+      "review": null,
+      "cacheKey": "dfa004d7ed613",
+      "status": "done"
+    },
+    {
+      "id": "audience-2",
+      "type": "audience",
+      "title": "受众",
+      "promptTemplate": "基于 Brief, 刻画目标受众画像。\n{{upstream}}",
+      "params": {
+        "segment": "核心用户",
+        "depth": "中"
+      },
+      "inputs": {
+        "upstreamNodeIds": [
+          "brief-1"
+        ],
+        "refs": []
+      },
+      "output": {
+        "text": "【受众｜mock 占位输出】\n节点: 受众\n— 提示词(已填充上游) —\n基于 Brief, 刻画目标受众画像。\n〔项目 Brief:项目 Brief〕【项目 Brief｜mock 占位输出】\n— 参数 —\ndepth=中, segment=核心用户\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "d2b02934dfdaf",
+        "producedFromCacheKey": "29bb48916c213",
+        "producedAt": "2028-04-14T03:19:30Z"
+      },
+      "review": null,
+      "cacheKey": "29bb48916c213",
+      "status": "done"
+    },
+    {
+      "id": "selling-3",
+      "type": "selling",
+      "title": "卖点",
+      "promptTemplate": "基于 Brief, 提炼 3 条核心卖点。\n{{upstream}}",
+      "params": {
+        "count": 3,
+        "style": "利益点优先"
+      },
+      "inputs": {
+        "upstreamNodeIds": [
+          "brief-1"
+        ],
+        "refs": []
+      },
+      "output": {
+        "text": "【卖点｜mock 占位输出】\n节点: 卖点\n— 提示词(已填充上游) —\n基于 Brief, 提炼 3 条核心卖点。\n〔项目 Brief:项目 Brief〕【项目 Brief｜mock 占位输出】\n— 参数 —\ncount=3, style=利益点优先\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "db14a523f86cc",
+        "producedFromCacheKey": "deda14b75a43c",
+        "producedAt": "2028-01-17T09:08:52Z"
+      },
+      "review": null,
+      "cacheKey": "deda14b75a43c",
+      "status": "done"
+    },
+    {
+      "id": "claim-4",
+      "type": "claim",
+      "title": "主张",
+      "promptTemplate": "综合受众与卖点, 形成一条核心主张 (claim)。\n{{upstream}}",
+      "params": {
+        "angle": "价值主张"
+      },
+      "inputs": {
+        "upstreamNodeIds": [
+          "audience-2",
+          "selling-3"
+        ],
+        "refs": []
+      },
+      "output": {
+        "text": "【主张｜mock 占位输出】\n节点: 主张\n— 提示词(已填充上游) —\n综合受众与卖点, 形成一条核心主张 (claim)。\n〔受众:受众〕【受众｜mock 占位输出】 / 〔卖点:卖点〕【卖点｜mock 占位输出】\n— 参数 —\nangle=价值主张\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "617d2b1a31924",
+        "producedFromCacheKey": "1c6fad81be7df8",
+        "producedAt": "2026-10-01T08:55:03Z"
+      },
+      "review": null,
+      "cacheKey": "1c6fad81be7df8",
+      "status": "done"
+    },
+    {
+      "id": "headline-5",
+      "type": "headline",
+      "title": "标题",
+      "promptTemplate": "基于主张, 写 5 条候选标题。\n{{upstream}}",
+      "params": {
+        "count": 5,
+        "maxLen": 18
+      },
+      "inputs": {
+        "upstreamNodeIds": [
+          "claim-4"
+        ],
+        "refs": []
+      },
+      "output": {
+        "text": "【标题｜mock 占位输出】\n节点: 标题\n— 提示词(已填充上游) —\n基于主张, 写 5 条候选标题。\n〔主张:主张〕【主张｜mock 占位输出】\n— 参数 —\ncount=5, maxLen=18\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "5f7175ade3251",
+        "producedFromCacheKey": "5a0321774415f",
+        "producedAt": "2028-12-15T21:48:49Z"
+      },
+      "review": null,
+      "cacheKey": "5a0321774415f",
+      "status": "done"
+    },
+    {
+      "id": "body-6",
+      "type": "body",
+      "title": "正文",
+      "promptTemplate": "基于主张, 写一段正文文案。\n{{upstream}}",
+      "params": {
+        "words": 120,
+        "tone": "亲和"
+      },
+      "inputs": {
+        "upstreamNodeIds": [
+          "claim-4"
+        ],
+        "refs": []
+      },
+      "output": {
+        "text": "【正文｜mock 占位输出】\n节点: 正文\n— 提示词(已填充上游) —\n基于主张, 写一段正文文案。\n〔主张:主张〕【主张｜mock 占位输出】\n— 参数 —\ntone=亲和, words=120\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "cb90925fc4478",
+        "producedFromCacheKey": "f65a1e912ccce",
+        "producedAt": "2028-08-13T02:13:32Z"
+      },
+      "review": null,
+      "cacheKey": "f65a1e912ccce",
+      "status": "done"
+    },
+    {
+      "id": "variants-7",
+      "type": "variants",
+      "title": "变体",
+      "promptTemplate": "基于标题与正文, 产出多组投放变体。\n{{upstream}}",
+      "params": {
+        "count": 3
+      },
+      "inputs": {
+        "upstreamNodeIds": [
+          "body-6",
+          "headline-5"
+        ],
+        "refs": []
+      },
+      "output": {
+        "text": "【变体｜mock 占位输出】\n节点: 变体\n— 提示词(已填充上游) —\n基于标题与正文, 产出多组投放变体。\n〔正文:正文〕【正文｜mock 占位输出】 / 〔标题:标题〕【标题｜mock 占位输出】\n— 参数 —\ncount=3\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "2bf7f9663872",
+        "producedFromCacheKey": "61a392807aa38",
+        "producedAt": "2029-02-06T10:04:26Z"
+      },
+      "review": null,
+      "cacheKey": "61a392807aa38",
+      "status": "done"
+    },
+    {
+      "id": "review-8",
+      "type": "review",
+      "title": "人工审核",
+      "promptTemplate": "汇总上游变体, 供人工审核裁决。\n{{upstream}}",
+      "params": {
+        "rubric": "清晰/合规/吸引力"
+      },
+      "inputs": {
+        "upstreamNodeIds": [
+          "variants-7"
+        ],
+        "refs": []
+      },
+      "output": {
+        "text": "【人工审核｜mock 占位输出】\n节点: 人工审核\n— 提示词(已填充上游) —\n汇总上游变体, 供人工审核裁决。\n〔变体:变体〕【变体｜mock 占位输出】\n— 参数 —\nrubric=清晰/合规/吸引力\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "3d6640822278b",
+        "producedFromCacheKey": "448b644d85b2a",
+        "producedAt": "2027-05-03T12:26:03Z"
+      },
+      "review": {
+        "status": "approved",
+        "approvedBy": "manual",
+        "notes": "占位审核通过"
+      },
+      "cacheKey": "448b644d85b2a",
+      "status": "approved"
+    },
+    {
+      "id": "release-9",
+      "type": "release",
+      "title": "发布包",
+      "promptTemplate": "从已通过审核 (approved 且非 stale) 的上游打包发布。\n{{upstream}}",
+      "params": {
+        "channel": "全渠道"
+      },
+      "inputs": {
+        "upstreamNodeIds": [
+          "review-8"
+        ],
+        "refs": []
+      },
+      "output": {
+        "text": "【发布包｜mock 打包】\n节点: 发布包\n参数: channel=全渠道\n\n## 来自审核「人工审核」(approved, by manual)\n【人工审核｜mock 占位输出】\n节点: 人工审核\n— 提示词(已填充上游) —\n汇总上游变体, 供人工审核裁决。\n〔变体:变体〕【变体｜mock 占位输出】\n— 参数 —\nrubric=清晰/合规/吸引力\n— 引用 —\n无\n— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。",
+        "fingerprint": "1a4dfde109a483",
+        "producedFromCacheKey": "16cf430557a143",
+        "producedAt": "2028-01-22T04:54:18Z"
+      },
+      "review": null,
+      "cacheKey": "16cf430557a143",
+      "status": "done"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "brief-1",
+      "target": "audience-2"
+    },
+    {
+      "id": "e2",
+      "source": "brief-1",
+      "target": "selling-3"
+    },
+    {
+      "id": "e3",
+      "source": "audience-2",
+      "target": "claim-4"
+    },
+    {
+      "id": "e4",
+      "source": "selling-3",
+      "target": "claim-4"
+    },
+    {
+      "id": "e5",
+      "source": "claim-4",
+      "target": "headline-5"
+    },
+    {
+      "id": "e6",
+      "source": "claim-4",
+      "target": "body-6"
+    },
+    {
+      "id": "e7",
+      "source": "headline-5",
+      "target": "variants-7"
+    },
+    {
+      "id": "e8",
+      "source": "body-6",
+      "target": "variants-7"
+    },
+    {
+      "id": "e9",
+      "source": "variants-7",
+      "target": "review-8"
+    },
+    {
+      "id": "ea",
+      "source": "review-8",
+      "target": "release-9"
+    }
+  ]
+}

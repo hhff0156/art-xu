@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>文案工作台 · P0 原型 (Copywriting Workbench, canvas-ified)</title>
+<style>
+  :root{
+    --bg:#1d1b18; --panel:#26231f; --panel2:#2e2a25; --line:#3a352e;
+    --ink:#efe9df; --ink-dim:#b9b0a1; --ink-faint:#8a8074;
+    --accent:#c98a3a; --accent2:#7fa05f; --warn:#d9883f; --err:#cf5b52;
+    --node:#2b2722; --node-sel:#3a342b; --port:#8a7f6a;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:13px; overflow:hidden;
+  }
+  /* ---- toolbar ---- */
+  #toolbar{
+    height:46px; display:flex; align-items:center; gap:8px; padding:0 12px;
+    background:var(--panel); border-bottom:1px solid var(--line); user-select:none;
+  }
+  #toolbar .brand{font-weight:700; letter-spacing:.5px; color:var(--ink); margin-right:10px;}
+  #toolbar .brand small{color:var(--ink-faint); font-weight:400; margin-left:6px;}
+  .tbtn{
+    background:var(--panel2); color:var(--ink); border:1px solid var(--line);
+    border-radius:6px; padding:6px 10px; cursor:pointer; font-size:12px;
+  }
+  .tbtn:hover{background:#363129;}
+  .tbtn.primary{background:var(--accent); color:#1d1b18; border-color:var(--accent); font-weight:600;}
+  .tbtn.primary:hover{filter:brightness(1.08);}
+  .tbtn.danger{border-color:#5a3b38; color:#e6a59f;}
+  .spacer{flex:1;}
+  /* ---- layout ---- */
+  #app{display:flex; height:calc(100% - 46px);}
+  #left{width:168px; background:var(--panel); border-right:1px solid var(--line); padding:10px; overflow:auto;}
+  #center{flex:1; position:relative; overflow:hidden; background:
+     radial-gradient(circle at 1px 1px, #322d27 1px, transparent 0) 0 0/22px 22px, var(--bg);}
+  #right{width:336px; background:var(--panel); border-left:1px solid var(--line); overflow:auto;}
+  .lbl{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:1px; margin:4px 2px 8px;}
+  .nodebtn{
+    display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+    background:var(--panel2); color:var(--ink); border:1px solid var(--line);
+    border-radius:7px; padding:8px 9px; margin-bottom:6px; cursor:pointer; font-size:12.5px;
+  }
+  .nodebtn:hover{background:#363129; border-color:#4a443a;}
+  .nodebtn .ic{font-size:15px; width:18px; text-align:center;}
+  .nodebtn .ty{color:var(--ink-faint); font-size:10.5px;}
+  /* ---- canvas ---- */
+  #canvas{position:absolute; inset:0; transform-origin:0 0;}
+  #wires{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;}
+  .wire{fill:none; stroke:var(--port); stroke-width:2; pointer-events:stroke; cursor:pointer;}
+  .wire.tmp{stroke:var(--accent); stroke-dasharray:5 4;}
+  .node{
+    position:absolute; width:188px; background:var(--node); border:1px solid var(--line);
+    border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.35); cursor:grab; user-select:none;
+  }
+  .node.sel{border-color:var(--accent); box-shadow:0 0 0 2px rgba(201,138,58,.35),0 6px 18px rgba(0,0,0,.45);}
+  .node .hd{display:flex; align-items:center; gap:6px; padding:7px 9px 4px;}
+  .node .hd .ic{font-size:15px;}
+  .node .hd .ty{color:var(--ink-faint); font-size:10.5px; letter-spacing:.5px;}
+  .node .ttl{padding:0 9px 6px; font-weight:600; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .node .ft{display:flex; align-items:center; gap:6px; padding:5px 9px 8px;}
+  .badge{font-size:10px; padding:2px 6px; border-radius:5px; font-weight:600;}
+  .badge.empty{background:#3a352e; color:#a89f90;}
+  .badge.ready{background:#374a55; color:#bfe0ef;}
+  .badge.running{background:#5a4a2a; color:#f0d9a0;}
+  .badge.done{background:#324a32; color:#c4eac4;}
+  .badge.needs-review{background:#5a4a2a; color:#f3d79a;}
+  .badge.approved{background:#2f5236; color:#bdf0c6;}
+  .badge.stale{background:#5a3b38; color:#f0bdb8;}
+  .badge.error{background:#5a3b38; color:#f0bdb8;}
+  .stale-mk{color:var(--warn); font-size:11px; margin-left:auto; font-weight:600;}
+  .port{
+    position:absolute; width:13px; height:13px; border-radius:50%; background:var(--port);
+    border:2px solid var(--node); top:50%; transform:translateY(-50%); cursor:crosshair; z-index:2;
+  }
+  .port.in{left:-7px;}
+  .port.out{right:-7px;}
+  .port:hover{background:var(--accent);}
+  /* ---- inspector ---- */
+  #right .sec{padding:11px 13px; border-bottom:1px solid var(--line);}
+  #right h3{margin:0 0 2px; font-size:13px;}
+  #right .hint{color:var(--ink-faint); font-size:11px; margin:0 0 8px;}
+  #right label{display:block; font-size:11px; color:var(--ink-dim); margin:8px 0 3px;}
+  #right input[type=text], #right textarea, #right select{
+    width:100%; background:var(--panel2); color:var(--ink); border:1px solid var(--line);
+    border-radius:6px; padding:6px 7px; font-size:12px; font-family:inherit;
+  }
+  #right textarea{resize:vertical; min-height:62px; line-height:1.45;}
+  .kv-row{display:flex; gap:5px; margin-bottom:4px;}
+  .kv-row input{flex:1;}
+  .mini{background:var(--panel2); border:1px solid var(--line); color:var(--ink); border-radius:5px; cursor:pointer; padding:4px 8px; font-size:11px;}
+  .mini:hover{background:#363129;}
+  .mini.x{color:#e6a59f;}
+  .ro{background:#211e1a; border:1px solid var(--line); border-radius:6px; padding:7px 8px; font-size:11.5px; white-space:pre-wrap; word-break:break-word; color:var(--ink-dim); max-height:170px; overflow:auto; line-height:1.5;}
+  .ref-row{background:var(--panel2); border:1px solid var(--line); border-radius:6px; padding:6px; margin-bottom:5px;}
+  .ref-row .top{display:flex; gap:5px; margin-bottom:4px;}
+  .ref-row select{width:auto; flex:0 0 92px;}
+  .row-btns{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+  .pill{display:inline-block; font-size:10px; padding:2px 7px; border-radius:99px; background:#33342c; color:#c9c0b1; margin-left:6px;}
+  .pill.stale{background:#5a3b38; color:#f0bdb8;}
+  /* ---- bottom log ---- */
+  #log{
+    position:absolute; left:168px; right:336px; bottom:0; height:140px;
+    background:rgba(28,26,23,.96); border-top:1px solid var(--line); display:flex; flex-direction:column; z-index:5;
+  }
+  #log .lh{display:flex; align-items:center; padding:5px 10px; border-bottom:1px solid var(--line); font-size:11px; color:var(--ink-faint); letter-spacing:1px; text-transform:uppercase;}
+  #log .lh .x{margin-left:auto; cursor:pointer; color:var(--ink-dim);}
+  #log .body{flex:1; overflow:auto; padding:5px 10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;}
+  .logline{padding:1px 0; color:var(--ink-dim);}
+  .logline .t{color:#6f675b;}
+  .logline .ev{display:inline-block; min-width:64px; font-weight:600;}
+  .ev.run{color:#8fbf6f;} .ev.stale{color:var(--warn);} .ev.export{color:#8fb3d9;}
+  .ev.approve{color:#7fd09a;} .ev.reject{color:#e08b84;} .ev.edge{color:#c9a06a;} .ev.info{color:#9a9082;}
+  .empty-hint{position:absolute; top:14px; left:14px; color:var(--ink-faint); font-size:12px; pointer-events:none; max-width:60%;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:#3a352e;border-radius:6px;}
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <div class="brand">文案工作台 <small>P0 · DAG 流水线 · 仅 Mock 无 LLM</small></div>
+  <button class="tbtn primary" id="btnRunAll">模拟运行全部</button>
+  <button class="tbtn" id="btnExpWf">导出 workflow.json</button>
+  <button class="tbtn" id="btnExpLayout">导出 layout.json</button>
+  <button class="tbtn" id="btnExpCanvas">导出 .canvas</button>
+  <div class="spacer"></div>
+  <button class="tbtn danger" id="btnReset">重置 (SEED)</button>
+</div>
+
+<div id="app">
+  <div id="left">
+    <div class="lbl">节点库</div>
+    <div id="palette"></div>
+  </div>
+
+  <div id="center">
+    <div class="empty-hint" id="emptyHint"></div>
+    <div id="canvas">
+      <svg id="wires"></svg>
+      <div id="nodes"></div>
+    </div>
+    <div id="log">
+      <div class="lh">日志面板 <span class="x" id="logClear">清空</span></div>
+      <div class="body" id="logBody"></div>
+    </div>
+  </div>
+
+  <div id="right">
+    <div id="inspector"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================================
+   文案工作台 P0 — 单文件原型 (原生 HTML/CSS/JS, 零依赖, file:// 可开)
+   核心不变量:
+     - workflow.json 是唯一真理源 (SSOT), 不含任何坐标/视图.
+     - edges 是拓扑唯一真理源; node.inputs.upstreamNodeIds 由 edges 派生重算
+       (避免双真理源 battle — upstreamNodeIds 永不手填).
+     - layout.json 只存坐标/视图; export.canvas 是单向可视留痕 (绝无回写 workflow).
+   ========================================================================= */
+
+const SCHEMA_VERSION = "p0.1";
+const MODEL_PROFILE = { id:"mock", label:"P0 Mock (no LLM)" };
+
+/* ---------- 内联非加密哈希 cyrb53 (变更检测 / cacheKey / fingerprint 用) ---------- */
+function cyrb53(str, seed){
+  seed = seed || 0;
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for(let i=0,ch; i<str.length; i++){
+    ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1>>>16), 2246822507);
+  h1 ^= Math.imul(h2 ^ (h2>>>13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2>>>16), 2246822507);
+  h2 ^= Math.imul(h1 ^ (h1>>>13), 3266489909);
+  const out = 4294967296 * (2097151 & h2) + (h1>>>0);
+  return out.toString(16);
+}
+function hash(str){ return cyrb53(String(str)); }
+
+/* ---------- 稳定序列化 (params 键排序, 保证 cacheKey 稳定) ---------- */
+function stableStringify(v){
+  if(v===null || typeof v!=="object") return JSON.stringify(v);
+  if(Array.isArray(v)) return "[" + v.map(stableStringify).join(",") + "]";
+  const keys = Object.keys(v).sort();
+  return "{" + keys.map(k => JSON.stringify(k)+":"+stableStringify(v[k])).join(",") + "}";
+}
+
+/* ---------- 节点类型定义 (9 类), 每类自带默认 promptTemplate + params ---------- */
+const TYPE_DEFS = {
+  brief:    { label:"项目 Brief", icon:"📋", color:"1", root:true,
+              promptTemplate:"为本项目撰写一份清晰的创意 Brief, 说明目标、背景与约束。",
+              params:{ tone:"专业", goal:"明确项目目标" } },
+  audience: { label:"受众",       icon:"👥", color:"2",
+              promptTemplate:"基于 Brief, 刻画目标受众画像。\n{{upstream}}",
+              params:{ segment:"核心用户", depth:"中" } },
+  selling:  { label:"卖点",       icon:"💡", color:"2",
+              promptTemplate:"基于 Brief, 提炼 3 条核心卖点。\n{{upstream}}",
+              params:{ count:3, style:"利益点优先" } },
+  claim:    { label:"主张",       icon:"🎯", color:"3",
+              promptTemplate:"综合受众与卖点, 形成一条核心主张 (claim)。\n{{upstream}}",
+              params:{ angle:"价值主张" } },
+  headline: { label:"标题",       icon:"✏️", color:"4",
+              promptTemplate:"基于主张, 写 5 条候选标题。\n{{upstream}}",
+              params:{ count:5, maxLen:18 } },
+  body:     { label:"正文",       icon:"📝", color:"4",
+              promptTemplate:"基于主张, 写一段正文文案。\n{{upstream}}",
+              params:{ words:120, tone:"亲和" } },
+  variants: { label:"变体",       icon:"🔀", color:"5",
+              promptTemplate:"基于标题与正文, 产出多组投放变体。\n{{upstream}}",
+              params:{ count:3 } },
+  review:   { label:"人工审核",   icon:"🔍", color:"6", review:true,
+              promptTemplate:"汇总上游变体, 供人工审核裁决。\n{{upstream}}",
+              params:{ rubric:"清晰/合规/吸引力" } },
+  release:  { label:"发布包",     icon:"📦", color:"6", terminal:true,
+              promptTemplate:"从已通过审核 (approved 且非 stale) 的上游打包发布。\n{{upstream}}",
+              params:{ channel:"全渠道" } }
+};
+const TYPE_ORDER = ["brief","audience","selling","claim","headline","body","variants","review","release"];
+
+/* ---------- 全局状态 ---------- */
+let state = null;            // SSOT: { workflowId, title, nodes:[], edges:[] }
+let layout = null;           // { positions:{id:{x,y}}, view:{zoom,pan} }
+let selectedId = null;
+let nodeSeq = 0;
+let edgeSeq = 0;
+
+/* producedAt 由 cacheKey 派生 (非墙钟), 保证同内容重跑/导出逐字节一致, 不引入 RNG. */
+function deterministicProducedAt(cacheKey){
+  const n = parseInt(cacheKey.slice(0,11),16) % 100000000;
+  const base = Date.UTC(2026,0,1,0,0,0);                       // 2026-01-01T00:00:00Z
+  return new Date(base + n*1000).toISOString().replace(/\.\d{3}Z$/,"Z");
+}
+
+/* =========================================================================
+   派生与重算 (edges -> upstreamNodeIds; fingerprint; cacheKey; stale)
+   ========================================================================= */
+function nodeById(id){ return state.nodes.find(n => n.id===id); }
+
+function recomputeUpstream(){
+  // upstreamNodeIds 完全派生自 edges (唯一真理源); 不存第二份真理.
+  for(const n of state.nodes){
+    n.inputs.upstreamNodeIds = state.edges
+      .filter(e => e.target===n.id)
+      .map(e => e.source)
+      .filter((v,i,a)=>a.indexOf(v)===i)
+      .sort();
+  }
+}
+function fp(node){
+  // fingerprint(node)=hash(output.text); 无输出则无指纹.
+  if(node && node.output && typeof node.output.text==="string") return hash(node.output.text);
+  return null;
+}
+function computeCacheKey(node){
+  // cacheKey 必须正好这样组合 (SPEC):
+  const upstreamFps = node.inputs.upstreamNodeIds
+    .slice().sort()
+    .map(id => { const u = nodeById(id); const f = u ? fp(u) : null; return f ? f : "EMPTY"; })
+    .join(",");
+  const joined = [
+    SCHEMA_VERSION,
+    MODEL_PROFILE.id,
+    node.promptTemplate,
+    stableStringify(node.params),
+    upstreamFps
+  ].join("|");
+  return hash(joined);
+}
+function recomputeAll(){
+  recomputeUpstream();
+  for(const n of state.nodes){ n.cacheKey = computeCacheKey(n); }
+  for(const n of state.nodes){ deriveStatus(n); }
+}
+function isStale(n, seen){
+  // 多级传递: 节点 stale 当 (自身 cacheKey 漂移) 或 (任一上游 stale).
+  // cacheKey 只纳入【直接上游】的 output 指纹 (SPEC 五分量, 一层), 故沿链传递靠这里递归 OR 上游 stale,
+  // 而非依赖 cacheKey 自动级联 (中间节点未重跑时其 output.text 指纹不变, 不会自动级联).
+  if(!n || !n.output) return false;
+  if(n.cacheKey !== n.output.producedFromCacheKey) return true;
+  seen = seen || {};
+  if(seen[n.id]) return false;                         // DAG 防重复/防环
+  seen[n.id] = true;
+  return n.inputs.upstreamNodeIds.some(id => isStale(nodeById(id), seen));
+}
+function deriveStatus(n){
+  const def = TYPE_DEFS[n.type];
+  const upstreamReady = n.inputs.upstreamNodeIds.length>0
+    ? n.inputs.upstreamNodeIds.every(id => { const u=nodeById(id); return u && u.output; })
+    : true;
+
+  if(n.output){
+    if(isStale(n)){
+      // 转 stale: 审核节点必须重置 review.status=pending 且 approvedBy=null (过期内容无效).
+      if(def.review && n.review && (n.review.status==="approved" || n.review.approvedBy)){
+        n.review.status = "pending";
+        n.review.approvedBy = null;
+      }
+      n.status = "stale";
+      return;
+    }
+    if(def.review){
+      // 审核节点: approved 仅人工置位; 否则 needs-review.
+      n.status = (n.review && n.review.status==="approved" && n.review.approvedBy==="manual")
+        ? "approved" : "needs-review";
+    } else {
+      n.status = "done";
+    }
+    return;
+  }
+  // 无输出: root 视为 ready (可直接跑); 有上游且齐备 -> ready; 否则 empty.
+  if(def.root) { n.status = "ready"; return; }
+  n.status = (n.inputs.upstreamNodeIds.length>0 && upstreamReady) ? "ready" : "empty";
+}
+
+/* =========================================================================
+   环检测 (加边前) — 防自环 + 防成环
+   ========================================================================= */
+function wouldCreateCycle(source, target){
+  if(source===target) return true;                  // 自环
+  const adj = {};
+  for(const e of state.edges){ (adj[e.source]=adj[e.source]||[]).push(e.target); }
+  const stack=[target], seen={};
+  while(stack.length){
+    const cur=stack.pop();
+    if(cur===source) return true;                   // target 可达 source => 成环
+    if(seen[cur]) continue;
+    seen[cur]=true;
+    for(const nx of (adj[cur]||[])) stack.push(nx);
+  }
+  return false;
+}
+
+/* =========================================================================
+   确定性 Mock 运行 (纯函数; 无 LLM / 无网络 / 无 RNG 进文本)
+   ========================================================================= */
+function fillTemplate(node){
+  const ups = node.inputs.upstreamNodeIds
+    .map(id => nodeById(id))
+    .filter(u => u && u.output)
+    .map(u => "〔" + TYPE_DEFS[u.type].label + ":" + u.title + "〕" + u.output.text.split("\n")[0])
+    .join(" / ");
+  return node.promptTemplate.replace(/\{\{upstream\}\}/g, ups || "(暂无上游输出)");
+}
+function paramsDigest(params){
+  const keys = Object.keys(params).sort();
+  if(!keys.length) return "无";
+  return keys.map(k => k + "=" + params[k]).join(", ");
+}
+function refsDigest(refs){
+  if(!refs || !refs.length) return "无";
+  return refs.map(r => "[" + r.kind + "]" + r.value + (r.note ? "(" + r.note + ")" : "")).join("; ");
+}
+function mockGenerate(node){
+  const def = TYPE_DEFS[node.type];
+  const filled = fillTemplate(node);
+  // 纯函数: 文本 = 类型标签 + 填充后模板 + params摘要 + refs摘要 的确定性组合.
+  return "【" + def.label + "｜mock 占位输出】\n"
+    + "节点: " + node.title + "\n"
+    + "— 提示词(已填充上游) —\n" + filled + "\n"
+    + "— 参数 —\n" + paramsDigest(node.params) + "\n"
+    + "— 引用 —\n" + refsDigest(node.inputs.refs) + "\n"
+    + "— 说明 —\n本文本由确定性纯函数生成, 无 LLM、无网络、无随机数, 同输入恒得同输出 (指纹稳定)。";
+}
+function runNode(id){
+  const n = nodeById(id);
+  if(!n) return;
+  const def = TYPE_DEFS[n.type];
+  n.status = "running";                              // 同步瞬时
+  const text = mockGenerate(n);
+  const ck = computeCacheKey(n);                     // 当前 cacheKey
+  n.output = {
+    text:text,
+    fingerprint: hash(text),
+    producedFromCacheKey: ck,
+    producedAt: deterministicProducedAt(ck)
+  };
+  if(def.review){                                    // 审核节点跑完 -> needs-review (绝不 approved)
+    if(!n.review) n.review = { status:"pending", approvedBy:null, notes:"" };
+    n.review.status = "pending";
+    n.review.approvedBy = null;
+  }
+  recomputeAll();                                    // 重算全图: 下游 cacheKey 变 -> 自动 stale
+  log("run", "模拟生成 · " + def.label + "「" + n.title + "」-> " + n.status);
+}
+
+/* =========================================================================
+   release 打包: 只能从 status==approved 且非 stale 的上游审核节点取材
+   ========================================================================= */
+function runRelease(id){
+  const n = nodeById(id);
+  if(!n) return;
+  const approvedUps = n.inputs.upstreamNodeIds
+    .map(uid => nodeById(uid))
+    .filter(u => u && TYPE_DEFS[u.type].review && u.status==="approved" && !isStale(u));
+  if(!approvedUps.length){
+    log("reject", "发布包「" + n.title + "」打包失败: 无 approved 且非 stale 的上游审核节点");
+    return;
+  }
+  n.status = "running";
+  const ck = computeCacheKey(n);
+  const body = approvedUps.map(u =>
+    "## 来自审核「" + u.title + "」(approved, by " + u.review.approvedBy + ")\n" + u.output.text
+  ).join("\n\n");
+  const text = "【发布包｜mock 打包】\n节点: " + n.title + "\n参数: " + paramsDigest(n.params) + "\n\n" + body;
+  n.output = {
+    text:text,
+    fingerprint: hash(text),
+    producedFromCacheKey: ck,
+    producedAt: deterministicProducedAt(ck)
+  };
+  recomputeAll();
+  log("run", "发布打包 ·「" + n.title + "」<- " + approvedUps.length + " 个 approved 上游");
+}
+
+/* =========================================================================
+   日志 (展示用墙钟时间, 不进入任何指纹/导出内容)
+   ========================================================================= */
+let logs = [];
+function log(ev, msg){
+  const t = new Date().toLocaleTimeString("zh-CN",{hour12:false});
+  logs.push({ ev:ev, msg:msg, t:t });
+  renderLog();
+}
+function renderLog(){
+  const body = document.getElementById("logBody");
+  body.innerHTML = logs.map(l =>
+    '<div class="logline"><span class="t">[' + l.t + ']</span> <span class="ev ' + l.ev + '">' + l.ev.toUpperCase() + '</span> ' + escapeHtml(l.msg) + '</div>'
+  ).join("");
+  body.scrollTop = body.scrollHeight;
+}
+
+/* =========================================================================
+   节点 / 边 增删
+   ========================================================================= */
+function genNodeId(type){ return type + "-" + (++nodeSeq).toString(36); }
+function genEdgeId(){ return "e" + (++edgeSeq).toString(36); }
+
+function makeNode(type, title){
+  const def = TYPE_DEFS[type];
+  return {
+    id: genNodeId(type),
+    type: type,
+    title: title || def.label,
+    promptTemplate: def.promptTemplate,
+    params: JSON.parse(JSON.stringify(def.params)),
+    inputs: { upstreamNodeIds:[], refs:[] },
+    output: null,
+    review: def.review ? { status:"pending", approvedBy:null, notes:"" } : null,
+    cacheKey: "",
+    status: "empty"
+  };
+}
+function addNode(type){
+  const n = makeNode(type);
+  state.nodes.push(n);
+  layout.positions[n.id] = { x: 60 + (state.nodes.length%5)*42, y: 70 + (state.nodes.length%6)*34 };
+  recomputeAll();
+  selectedId = n.id;
+  render();
+  log("info", "新增节点 · " + TYPE_DEFS[type].label + "「" + n.title + "」");
+}
+function addEdge(source, target){
+  if(state.edges.some(e => e.source===source && e.target===target)){
+    log("reject", "建边拒绝: 已存在 " + source + " -> " + target); return false;
+  }
+  if(wouldCreateCycle(source, target)){
+    log("reject", "建边拒绝(" + (source===target?"自环":"会形成环") + "): " + source + " -> " + target); return false;
+  }
+  state.edges.push({ id:genEdgeId(), source:source, target:target });
+  recomputeAll();
+  log("edge", "建边 " + source + " -> " + target);
+  return true;
+}
+function deleteNode(id){
+  state.nodes = state.nodes.filter(n => n.id!==id);
+  state.edges = state.edges.filter(e => e.source!==id && e.target!==id);
+  delete layout.positions[id];
+  if(selectedId===id) selectedId = null;
+  recomputeAll(); render();
+  log("info", "删除节点 " + id);
+}
+function deleteEdge(id){
+  state.edges = state.edges.filter(e => e.id!==id);
+  recomputeAll(); render();
+  log("edge", "删除边 " + id);
+}
+
+/* =========================================================================
+   渲染: palette + 节点卡 + SVG 连线 + Inspector
+   ========================================================================= */
+const STATUS_LABEL = {
+  empty:"空", ready:"就绪", running:"运行中", done:"完成",
+  "needs-review":"待审核", approved:"已通过", stale:"已过期", error:"错误"
+};
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+function render(){
+  renderPalette();
+  renderNodes();
+  renderWires();
+  renderInspector();
+  const eh = document.getElementById("emptyHint");
+  eh.style.display = state.nodes.length ? "none" : "block";
+  eh.textContent = "画布为空 — 从左侧节点库添加节点, 或点「重置 (SEED)」载入默认流水线。";
+}
+function renderPalette(){
+  const p = document.getElementById("palette");
+  p.innerHTML = TYPE_ORDER.map(function(t){
+    const d = TYPE_DEFS[t];
+    return '<button class="nodebtn" data-type="' + t + '"><span class="ic">' + d.icon + '</span><span><div>' + d.label + '</div><div class="ty">' + t + '</div></span></button>';
+  }).join("");
+  p.querySelectorAll(".nodebtn").forEach(function(b){ b.onclick = function(){ addNode(b.dataset.type); }; });
+}
+function renderNodes(){
+  const wrap = document.getElementById("nodes");
+  wrap.innerHTML = "";
+  for(const n of state.nodes){
+    const pos = layout.positions[n.id] || {x:40,y:40};
+    const def = TYPE_DEFS[n.type];
+    const stale = isStale(n);
+    const el = document.createElement("div");
+    el.className = "node" + (n.id===selectedId ? " sel":"");
+    el.style.left = pos.x+"px"; el.style.top = pos.y+"px";
+    el.dataset.id = n.id;
+    el.innerHTML =
+      '<div class="hd"><span class="ic">' + def.icon + '</span><span class="ty">' + escapeHtml(def.label) + ' · ' + n.type + '</span></div>' +
+      '<div class="ttl">' + escapeHtml(n.title) + '</div>' +
+      '<div class="ft"><span class="badge ' + n.status + '">' + STATUS_LABEL[n.status] + '</span>' +
+      (stale ? '<span class="stale-mk" title="cacheKey≠producedFromCacheKey">⚠ stale</span>' : '') +
+      '</div>' +
+      (def.root ? '' : '<div class="port in" data-port="in"></div>') +
+      (def.terminal ? '' : '<div class="port out" data-port="out"></div>');
+    wrap.appendChild(el);
+  }
+  bindNodeInteractions();
+}
+function nodeRect(id){
+  const pos = layout.positions[id]; if(!pos) return null;
+  const el = document.querySelector('.node[data-id="' + id + '"]');
+  const h = el ? el.offsetHeight : 96;
+  return { x:pos.x, y:pos.y, w:188, h:h };
+}
+function renderWires(){
+  const svg = document.getElementById("wires");
+  let paths = "";
+  for(const e of state.edges){
+    const a = nodeRect(e.source), b = nodeRect(e.target);
+    if(!a || !b) continue;
+    const x1 = a.x + a.w, y1 = a.y + a.h/2;
+    const x2 = b.x,       y2 = b.y + b.h/2;
+    const dx = Math.max(40, Math.abs(x2-x1)*0.5);
+    paths += '<path class="wire" data-edge="' + e.id + '" d="M ' + x1 + ' ' + y1 + ' C ' + (x1+dx) + ' ' + y1 + ', ' + (x2-dx) + ' ' + y2 + ', ' + x2 + ' ' + y2 + '"><title>双击删除边</title></path>';
+  }
+  svg.innerHTML = paths;
+  svg.querySelectorAll(".wire").forEach(function(p){
+    p.addEventListener("dblclick", function(){ deleteEdge(p.dataset.edge); });
+  });
+}
+
+/* ---------- 拖拽 + 端口连线 ---------- */
+let drag = null;       // {id, dx, dy}
+let linking = null;    // {source, x1, y1}
+function bindNodeInteractions(){
+  document.querySelectorAll(".node").forEach(function(el){
+    const id = el.dataset.id;
+    el.addEventListener("pointerdown", function(ev){
+      if(ev.target.classList.contains("port")) return;   // 端口走连线
+      selectedId = id; render();
+      const pos = layout.positions[id];
+      drag = { id:id, dx: ev.clientX - pos.x, dy: ev.clientY - pos.y };
+      const node = document.querySelector('.node[data-id="' + id + '"]');
+      if(node){ node.setPointerCapture(ev.pointerId); node.style.cursor = "grabbing"; }
+    });
+    el.addEventListener("pointermove", function(ev){
+      if(drag && drag.id===id){
+        layout.positions[id] = { x: ev.clientX - drag.dx, y: ev.clientY - drag.dy };
+        el.style.left = layout.positions[id].x+"px";
+        el.style.top  = layout.positions[id].y+"px";
+        renderWires();
+      }
+    });
+    el.addEventListener("pointerup", function(){
+      if(drag && drag.id===id){ drag=null; el.style.cursor="grab"; }
+    });
+    el.querySelectorAll(".port").forEach(function(p){
+      p.addEventListener("pointerdown", function(ev){
+        ev.stopPropagation();
+        if(p.dataset.port==="out"){
+          const r = nodeRect(id);
+          linking = { source:id, x1:r.x+r.w, y1:r.y+r.h/2 };
+        }
+      });
+    });
+  });
+}
+const center = document.getElementById("center");
+center.addEventListener("pointermove", function(ev){
+  if(linking){
+    const rect = center.getBoundingClientRect();
+    drawTmpWire(linking.x1, linking.y1, ev.clientX - rect.left, ev.clientY - rect.top);
+  }
+});
+center.addEventListener("pointerup", function(ev){
+  if(linking){
+    const tgt = ev.target.closest ? ev.target.closest(".node") : null;
+    if(tgt){
+      const tnode = nodeById(tgt.dataset.id);
+      const onInPort = ev.target.classList.contains("port") && ev.target.dataset.port==="in";
+      // 命中输入口, 或落在一个有输入口(非 root)的节点体上 => 建边
+      if(tnode && !TYPE_DEFS[tnode.type].root && (onInPort || tgt.dataset.id!==linking.source)){
+        addEdge(linking.source, tgt.dataset.id);
+      }
+    }
+    linking=null; clearTmpWire(); render();
+  }
+});
+function drawTmpWire(x1,y1,x2,y2){
+  clearTmpWire();
+  const svg = document.getElementById("wires");
+  const dx = Math.max(40, Math.abs(x2-x1)*0.5);
+  const p = document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("class","wire tmp");
+  p.setAttribute("id","tmpWire");
+  p.setAttribute("d", "M " + x1 + " " + y1 + " C " + (x1+dx) + " " + y1 + ", " + (x2-dx) + " " + y2 + ", " + x2 + " " + y2);
+  svg.appendChild(p);
+}
+function clearTmpWire(){ const t=document.getElementById("tmpWire"); if(t) t.remove(); }
+
+/* =========================================================================
+   Inspector
+   ========================================================================= */
+function renderInspector(){
+  const root = document.getElementById("inspector");
+  const n = selectedId ? nodeById(selectedId) : null;
+  if(!n){
+    root.innerHTML = '<div class="sec"><h3>Inspector</h3>' +
+      '<p class="hint">未选中节点。点击画布中的节点进行编辑。</p>' +
+      '<p class="hint">edges 是拓扑唯一真理源; 上游列表 (upstreamNodeIds) 由边派生, 不可手填 — 避免双真理源冲突。</p>' +
+      '<p class="hint">连线: 从节点右侧输出口按下, 拖到目标节点左侧输入口松开。双击连线删除。</p></div>';
+    return;
+  }
+  const def = TYPE_DEFS[n.type];
+  const stale = isStale(n);
+  const upNames = n.inputs.upstreamNodeIds.map(function(id){ const u=nodeById(id); return u ? (TYPE_DEFS[u.type].icon + u.title) : id; }).join(", ") || "无";
+
+  let html =
+  '<div class="sec">' +
+    '<h3>' + def.icon + ' ' + escapeHtml(def.label) + ' <span class="pill">' + n.type + '</span> ' + (stale?'<span class="pill stale">stale ⚠</span>':'') + '</h3>' +
+    '<p class="hint">id: ' + n.id + ' · status: <b>' + STATUS_LABEL[n.status] + '</b> (' + n.status + ')</p>' +
+    '<label>标题</label>' +
+    '<input type="text" id="in_title" value="' + escapeHtml(n.title) + '" />' +
+    '<label>promptTemplate (可含 {{upstream}})</label>' +
+    '<textarea id="in_tpl">' + escapeHtml(n.promptTemplate) + '</textarea>' +
+    '<label>上游 (upstreamNodeIds · 派生自 edges, 只读)</label>' +
+    '<div class="ro">' + escapeHtml(upNames) + '</div>' +
+  '</div>' +
+
+  '<div class="sec">' +
+    '<h3>参数 params</h3>' +
+    '<div id="paramsBox"></div>' +
+    '<div class="row-btns"><button class="mini" id="addParam">+ 添加参数</button></div>' +
+  '</div>' +
+
+  '<div class="sec">' +
+    '<h3>外部引用 refs <span class="hint" style="display:inline">(非边的引用)</span></h3>' +
+    '<div id="refsBox"></div>' +
+    '<div class="row-btns">' +
+      '<button class="mini" id="addRefNote">+ vault-note</button>' +
+      '<button class="mini" id="addRefText">+ text</button>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="sec">' +
+    '<h3>输出 output (只读) ' + (stale?'<span class="pill stale">已过期 stale</span>':'') + '</h3>' +
+    '<div class="ro">' + (n.output ? escapeHtml(n.output.text) : "(无输出)") + '</div>' +
+    '<p class="hint">' + (n.output
+        ? ("fingerprint: " + n.output.fingerprint + " · producedFromCacheKey: " + n.output.producedFromCacheKey + "<br>cacheKey(现): " + n.cacheKey + " · producedAt: " + n.output.producedAt)
+        : ("cacheKey(现): " + n.cacheKey)) + '</p>' +
+  '</div>';
+
+  if(def.review){
+    html +=
+    '<div class="sec">' +
+      '<h3>人工审核</h3>' +
+      '<p class="hint">review.status: <b>' + (n.review?n.review.status:"pending") + '</b> · approvedBy: ' + (n.review&&n.review.approvedBy?n.review.approvedBy:"—") + '</p>' +
+      '<label>审核备注 notes</label>' +
+      '<textarea id="in_notes">' + escapeHtml(n.review?n.review.notes:"") + '</textarea>' +
+      '<div class="row-btns">' +
+        '<button class="mini" id="btnApprove"' + ((!n.output||stale)?" disabled style=\"opacity:.4;cursor:not-allowed\"":"") + '>标记为 approved</button>' +
+        '<button class="mini" id="btnChanges">请求修改</button>' +
+      '</div>' +
+      '<p class="hint">approved 仅人工置位 (approvedBy=manual)。内容转 stale 会自动撤销 approved。</p>' +
+    '</div>';
+  }
+
+  html +=
+  '<div class="sec">' +
+    '<div class="row-btns">' +
+      (def.terminal
+        ? '<button class="tbtn primary" id="btnRun">打包发布 (release)</button>'
+        : '<button class="tbtn primary" id="btnRun">模拟生成</button>') +
+      '<button class="mini x" id="btnDel">删除节点</button>' +
+    '</div>' +
+    (def.terminal?'<p class="hint">仅从 approved 且非 stale 的上游审核节点打包。</p>':'') +
+  '</div>';
+
+  root.innerHTML = html;
+  wireInspector(n, def);
+}
+function wireInspector(n, def){
+  const $ = function(id){ return document.getElementById(id); };
+
+  $("in_title").addEventListener("input", function(e){
+    n.title = e.target.value; recomputeAll();
+    const t=document.querySelector('.node[data-id="' + n.id + '"] .ttl'); if(t) t.textContent=n.title;
+  });
+  $("in_tpl").addEventListener("input", function(e){ n.promptTemplate = e.target.value; recomputeAll(); refreshBadges(); });
+
+  // params
+  const pbox = $("paramsBox");
+  (function renderParams(){
+    pbox.innerHTML = Object.keys(n.params).map(function(k){
+      return '<div class="kv-row">' +
+        '<input type="text" value="' + escapeHtml(k) + '" data-old="' + escapeHtml(k) + '" placeholder="键"/>' +
+        '<input type="text" value="' + escapeHtml(String(n.params[k])) + '" data-pv="' + escapeHtml(k) + '" placeholder="值"/>' +
+        '<button class="mini x" data-prm="' + escapeHtml(k) + '">×</button>' +
+      '</div>';
+    }).join("");
+    pbox.querySelectorAll("[data-pv]").forEach(function(inp){ inp.addEventListener("input", function(e){
+      const key=e.target.getAttribute("data-pv");
+      let v=e.target.value; if(/^-?\d+(\.\d+)?$/.test(v)) v=Number(v);
+      n.params[key]=v; recomputeAll(); refreshBadges();
+    }); });
+    pbox.querySelectorAll("[data-old]").forEach(function(inp){ inp.addEventListener("change", function(e){
+      const oldK=e.target.getAttribute("data-old"), newK=e.target.value;
+      if(newK && newK!==oldK){ const val=n.params[oldK]; delete n.params[oldK]; n.params[newK]=val; recomputeAll(); renderInspector(); }
+    }); });
+    pbox.querySelectorAll("[data-prm]").forEach(function(b){ b.addEventListener("click", function(){
+      delete n.params[b.getAttribute("data-prm")]; recomputeAll(); renderInspector();
+    }); });
+  })();
+  $("addParam").addEventListener("click", function(){
+    let k="key"+(Object.keys(n.params).length+1); while(k in n.params) k+="_";
+    n.params[k]=""; recomputeAll(); renderInspector();
+  });
+
+  // refs
+  const rbox = $("refsBox");
+  (function renderRefs(){
+    rbox.innerHTML = n.inputs.refs.map(function(r,i){
+      return '<div class="ref-row">' +
+        '<div class="top">' +
+          '<select data-rkind="' + i + '">' +
+            '<option value="vault-note"' + (r.kind==="vault-note"?" selected":"") + '>vault-note</option>' +
+            '<option value="text"' + (r.kind==="text"?" selected":"") + '>text</option>' +
+          '</select>' +
+          '<input type="text" data-rval="' + i + '" value="' + escapeHtml(r.value) + '" placeholder="value"/>' +
+          '<button class="mini x" data-rdel="' + i + '">×</button>' +
+        '</div>' +
+        '<input type="text" data-rnote="' + i + '" value="' + escapeHtml(r.note||"") + '" placeholder="note (可选)"/>' +
+      '</div>';
+    }).join("") || '<p class="hint">无引用</p>';
+    rbox.querySelectorAll("[data-rkind]").forEach(function(s){ s.addEventListener("change",function(e){ n.inputs.refs[+e.target.getAttribute("data-rkind")].kind=e.target.value; recomputeAll(); }); });
+    rbox.querySelectorAll("[data-rval]").forEach(function(s){ s.addEventListener("input",function(e){ n.inputs.refs[+e.target.getAttribute("data-rval")].value=e.target.value; recomputeAll(); }); });
+    rbox.querySelectorAll("[data-rnote]").forEach(function(s){ s.addEventListener("input",function(e){ n.inputs.refs[+e.target.getAttribute("data-rnote")].note=e.target.value; recomputeAll(); }); });
+    rbox.querySelectorAll("[data-rdel]").forEach(function(b){ b.addEventListener("click",function(){ n.inputs.refs.splice(+b.getAttribute("data-rdel"),1); recomputeAll(); renderInspector(); }); });
+  })();
+  $("addRefNote").addEventListener("click", function(){ n.inputs.refs.push({kind:"vault-note",value:"",note:""}); recomputeAll(); renderInspector(); });
+  $("addRefText").addEventListener("click", function(){ n.inputs.refs.push({kind:"text",value:"",note:""}); recomputeAll(); renderInspector(); });
+
+  // review
+  if(def.review){
+    $("in_notes").addEventListener("input", function(e){ if(!n.review)n.review={status:"pending",approvedBy:null,notes:""}; n.review.notes=e.target.value; });
+    const ap=$("btnApprove");
+    if(ap) ap.addEventListener("click", function(){
+      if(!n.output || isStale(n)){ log("reject","approve 拒绝: 无输出或内容已 stale"); return; }
+      n.review.status="approved"; n.review.approvedBy="manual";   // approved 仅人工
+      recomputeAll(); render();
+      log("approve", "审核「" + n.title + "」标记为 approved (manual)");
+    });
+    $("btnChanges").addEventListener("click", function(){
+      if(!n.review)n.review={status:"pending",approvedBy:null,notes:""};
+      n.review.status="changes-requested"; n.review.approvedBy=null;
+      recomputeAll(); render();
+      log("info", "审核「" + n.title + "」请求修改 (changes-requested)");
+    });
+  }
+
+  // run
+  $("btnRun").addEventListener("click", function(){
+    if(def.terminal) runRelease(n.id); else runNode(n.id);
+    render();
+  });
+  $("btnDel").addEventListener("click", function(){ if(confirm("删除该节点及相关边?")) deleteNode(n.id); });
+}
+function refreshBadges(){
+  for(const n of state.nodes){
+    const el=document.querySelector('.node[data-id="' + n.id + '"]'); if(!el)continue;
+    const b=el.querySelector(".badge"); if(b){ b.className="badge "+n.status; b.textContent=STATUS_LABEL[n.status]; }
+    let mk=el.querySelector(".stale-mk");
+    if(isStale(n) && !mk){ const s=document.createElement("span"); s.className="stale-mk"; s.textContent="⚠ stale"; el.querySelector(".ft").appendChild(s); }
+    if(!isStale(n) && mk){ mk.remove(); }
+  }
+}
+
+/* =========================================================================
+   拓扑排序 (运行全部用)
+   ========================================================================= */
+function topoOrder(){
+  const indeg={}, adj={};
+  state.nodes.forEach(function(n){ indeg[n.id]=0; adj[n.id]=[]; });
+  state.edges.forEach(function(e){ if(adj[e.source]){ adj[e.source].push(e.target); indeg[e.target]=(indeg[e.target]||0)+1; } });
+  const q=state.nodes.filter(function(n){ return indeg[n.id]===0; }).map(function(n){ return n.id; });
+  const order=[];
+  while(q.length){
+    const id=q.shift(); order.push(id);
+    for(const t of adj[id]){ if(--indeg[t]===0) q.push(t); }
+  }
+  return order.length===state.nodes.length ? order : state.nodes.map(function(n){ return n.id; });
+}
+function runAll(){
+  const order=topoOrder();
+  for(const id of order){
+    const n=nodeById(id); if(!n)continue;
+    if(TYPE_DEFS[n.type].terminal){
+      const hasApproved=n.inputs.upstreamNodeIds.some(function(uid){ const u=nodeById(uid); return u&&TYPE_DEFS[u.type].review&&u.status==="approved"&&!isStale(u); });
+      if(hasApproved) runRelease(id); else log("info","运行全部: 跳过发布包「" + n.title + "」(无 approved 上游)");
+    } else {
+      runNode(id);   // 审核节点跑出 needs-review, approved 仍需人工
+    }
+  }
+  recomputeAll(); render();
+  log("info", "运行全部完成 (拓扑序 " + order.length + " 节点)");
+}
+
+/* =========================================================================
+   导出: workflow.json (SSOT) / layout.json / export.canvas
+   ========================================================================= */
+function buildWorkflowJSON(){
+  recomputeAll();
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    workflowId: state.workflowId,
+    title: state.title,
+    modelProfile: { id: MODEL_PROFILE.id, label: MODEL_PROFILE.label },
+    nodes: state.nodes.map(function(n){ return {
+      id:n.id, type:n.type, title:n.title,
+      promptTemplate:n.promptTemplate,
+      params:n.params,
+      inputs:{ upstreamNodeIds:n.inputs.upstreamNodeIds.slice(), refs:n.inputs.refs.map(function(r){ return {kind:r.kind,value:r.value,note:r.note||""}; }) },
+      output:n.output ? { text:n.output.text, fingerprint:n.output.fingerprint, producedFromCacheKey:n.output.producedFromCacheKey, producedAt:n.output.producedAt } : null,
+      review:n.review ? { status:n.review.status, approvedBy:n.review.approvedBy, notes:n.review.notes } : null,
+      cacheKey:n.cacheKey,
+      status:n.status
+    }; }),
+    edges: state.edges.map(function(e){ return { id:e.id, source:e.source, target:e.target }; })
+  };
+}
+function buildLayoutJSON(){
+  const positions={};
+  for(const n of state.nodes){ const p=layout.positions[n.id]||{x:0,y:0}; positions[n.id]={x:p.x,y:p.y}; }
+  return { schemaVersion:SCHEMA_VERSION, workflowId:state.workflowId, positions:positions, view:{ zoom:layout.view.zoom, pan:{x:layout.view.pan.x,y:layout.view.pan.y} } };
+}
+function buildCanvasJSON(){
+  // Obsidian JSON Canvas v1.0, 单向可视留痕 (无任何回写 workflow 路径)
+  const nodes = state.nodes.map(function(n){
+    const def=TYPE_DEFS[n.type];
+    const p=layout.positions[n.id]||{x:0,y:0};
+    const out = n.output ? n.output.text.slice(0,120) : "(无输出)";
+    return {
+      id:n.id, type:"text",
+      x:p.x, y:p.y, width:260, height:120,
+      color:def.color,
+      text:"## " + def.icon + " " + def.label + " — " + n.title + "\nstatus: " + n.status + "\n" + out
+    };
+  });
+  const edges = state.edges.map(function(e){ return { id:e.id, fromNode:e.source, fromSide:"right", toNode:e.target, toSide:"left" }; });
+  return { nodes:nodes, edges:edges };
+}
+function download(filename, obj){
+  const data = JSON.stringify(obj, null, 2);
+  const blob = new Blob([data], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },500);
+  log("export", "导出 " + filename);
+}
+
+/* =========================================================================
+   SEED 默认流水线
+   brief->audience, brief->selling; audience+selling->claim;
+   claim->headline; claim->body; headline+body->variants;
+   variants->review; review->release
+   ========================================================================= */
+function seed(){
+  nodeSeq=0; edgeSeq=0; logs=[]; selectedId=null;
+  state = { workflowId:"wf-seed-p0", title:"默认文案流水线 (SEED)", nodes:[], edges:[] };
+  layout = { positions:{}, view:{ zoom:1, pan:{x:0,y:0} } };
+
+  const defs=[
+    ["brief","项目 Brief", 40,  220],
+    ["audience","受众",     290, 100],
+    ["selling","卖点",      290, 340],
+    ["claim","主张",        540, 220],
+    ["headline","标题",     790, 100],
+    ["body","正文",         790, 340],
+    ["variants","变体",     1040,220],
+    ["review","人工审核",   1290,220],
+    ["release","发布包",    1540,220]
+  ];
+  const ids={};
+  for(const d of defs){
+    const n=makeNode(d[0], d[1]);
+    state.nodes.push(n); layout.positions[n.id]={x:d[2],y:d[3]}; ids[d[0]]=n.id;
+  }
+  const E=[
+    ["brief","audience"],["brief","selling"],
+    ["audience","claim"],["selling","claim"],
+    ["claim","headline"],["claim","body"],
+    ["headline","variants"],["body","variants"],
+    ["variants","review"],["review","release"]
+  ];
+  for(const e of E) state.edges.push({ id:genEdgeId(), source:ids[e[0]], target:ids[e[1]] });
+
+  recomputeAll();
+  render();
+  log("info","载入 SEED 默认流水线 (brief->...->review->release, 9 节点 / 10 边)");
+}
+
+/* =========================================================================
+   工具条事件
+   ========================================================================= */
+document.getElementById("btnRunAll").onclick = function(){ runAll(); };
+document.getElementById("btnExpWf").onclick = function(){ download("workflow.json", buildWorkflowJSON()); };
+document.getElementById("btnExpLayout").onclick = function(){ download("layout.json", buildLayoutJSON()); };
+document.getElementById("btnExpCanvas").onclick = function(){ download("export.canvas", buildCanvasJSON()); };
+document.getElementById("btnReset").onclick = function(){ if(confirm("重置为 SEED 默认流水线? 当前画布将被清空。")) seed(); };
+document.getElementById("logClear").onclick = function(){ logs=[]; renderLog(); };
+
+/* 启动 */
+seed();
+</script>
+</body>
+</html>

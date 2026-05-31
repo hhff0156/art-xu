@@ -1,0 +1,31 @@
+{
+  "date": "2026-05-31",
+  "capUsd": 100,
+  "spentUsd": 1.08,
+  "calls": [
+    {
+      "ts": "2026-05-31T08:55:12.861Z",
+      "tool": "generate_image",
+      "usd": 0.04,
+      "source": "ui"
+    },
+    {
+      "ts": "2026-05-31T08:58:38.355Z",
+      "tool": "image_to_video",
+      "usd": 0.5,
+      "source": "ui"
+    },
+    {
+      "ts": "2026-05-31T09:23:39.704Z",
+      "tool": "generate_image",
+      "usd": 0.04,
+      "source": "ui"
+    },
+    {
+      "ts": "2026-05-31T09:27:49.073Z",
+      "tool": "image_to_video",
+      "usd": 0.5,
+      "source": "ui"
+    }
+  ]
+}

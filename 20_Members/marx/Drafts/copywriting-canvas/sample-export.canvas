@@ -1,0 +1,166 @@
+{
+  "nodes": [
+    {
+      "id": "brief-1",
+      "type": "text",
+      "x": 40,
+      "y": 220,
+      "width": 260,
+      "height": 120,
+      "color": "1",
+      "text": "## 📋 项目 Brief — 项目 Brief\nstatus: done\n【项目 Brief｜mock 占位输出】\n节点: 项目 Brief\n— 提示词(已填充上游) —\n为本项目撰写一份清晰的创意 Brief, 说明目标、背景与约束。\n— 参数 —\ngoal=明确项目目标, tone=专业\n— 引用 —\n无\n—"
+    },
+    {
+      "id": "audience-2",
+      "type": "text",
+      "x": 290,
+      "y": 100,
+      "width": 260,
+      "height": 120,
+      "color": "2",
+      "text": "## 👥 受众 — 受众\nstatus: done\n【受众｜mock 占位输出】\n节点: 受众\n— 提示词(已填充上游) —\n基于 Brief, 刻画目标受众画像。\n〔项目 Brief:项目 Brief〕【项目 Brief｜mock 占位输出】\n— 参数 —\ndepth=中, segment"
+    },
+    {
+      "id": "selling-3",
+      "type": "text",
+      "x": 290,
+      "y": 340,
+      "width": 260,
+      "height": 120,
+      "color": "2",
+      "text": "## 💡 卖点 — 卖点\nstatus: done\n【卖点｜mock 占位输出】\n节点: 卖点\n— 提示词(已填充上游) —\n基于 Brief, 提炼 3 条核心卖点。\n〔项目 Brief:项目 Brief〕【项目 Brief｜mock 占位输出】\n— 参数 —\ncount=3, style"
+    },
+    {
+      "id": "claim-4",
+      "type": "text",
+      "x": 540,
+      "y": 220,
+      "width": 260,
+      "height": 120,
+      "color": "3",
+      "text": "## 🎯 主张 — 主张\nstatus: done\n【主张｜mock 占位输出】\n节点: 主张\n— 提示词(已填充上游) —\n综合受众与卖点, 形成一条核心主张 (claim)。\n〔受众:受众〕【受众｜mock 占位输出】 / 〔卖点:卖点〕【卖点｜mock 占位输出】\n— 参数 —\nang"
+    },
+    {
+      "id": "headline-5",
+      "type": "text",
+      "x": 790,
+      "y": 100,
+      "width": 260,
+      "height": 120,
+      "color": "4",
+      "text": "## ✏️ 标题 — 标题\nstatus: done\n【标题｜mock 占位输出】\n节点: 标题\n— 提示词(已填充上游) —\n基于主张, 写 5 条候选标题。\n〔主张:主张〕【主张｜mock 占位输出】\n— 参数 —\ncount=5, maxLen=18\n— 引用 —\n无\n— 说明 —\n本文"
+    },
+    {
+      "id": "body-6",
+      "type": "text",
+      "x": 790,
+      "y": 340,
+      "width": 260,
+      "height": 120,
+      "color": "4",
+      "text": "## 📝 正文 — 正文\nstatus: done\n【正文｜mock 占位输出】\n节点: 正文\n— 提示词(已填充上游) —\n基于主张, 写一段正文文案。\n〔主张:主张〕【主张｜mock 占位输出】\n— 参数 —\ntone=亲和, words=120\n— 引用 —\n无\n— 说明 —\n本文本由"
+    },
+    {
+      "id": "variants-7",
+      "type": "text",
+      "x": 1040,
+      "y": 220,
+      "width": 260,
+      "height": 120,
+      "color": "5",
+      "text": "## 🔀 变体 — 变体\nstatus: done\n【变体｜mock 占位输出】\n节点: 变体\n— 提示词(已填充上游) —\n基于标题与正文, 产出多组投放变体。\n〔正文:正文〕【正文｜mock 占位输出】 / 〔标题:标题〕【标题｜mock 占位输出】\n— 参数 —\ncount=3\n— 引"
+    },
+    {
+      "id": "review-8",
+      "type": "text",
+      "x": 1290,
+      "y": 220,
+      "width": 260,
+      "height": 120,
+      "color": "6",
+      "text": "## 🔍 人工审核 — 人工审核\nstatus: approved\n【人工审核｜mock 占位输出】\n节点: 人工审核\n— 提示词(已填充上游) —\n汇总上游变体, 供人工审核裁决。\n〔变体:变体〕【变体｜mock 占位输出】\n— 参数 —\nrubric=清晰/合规/吸引力\n— 引用 —\n无\n— 说明 —\n"
+    },
+    {
+      "id": "release-9",
+      "type": "text",
+      "x": 1540,
+      "y": 220,
+      "width": 260,
+      "height": 120,
+      "color": "6",
+      "text": "## 📦 发布包 — 发布包\nstatus: done\n【发布包｜mock 打包】\n节点: 发布包\n参数: channel=全渠道\n\n## 来自审核「人工审核」(approved, by manual)\n【人工审核｜mock 占位输出】\n节点: 人工审核\n— 提示词(已填充上游) —\n汇总上游变"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "brief-1",
+      "fromSide": "right",
+      "toNode": "audience-2",
+      "toSide": "left"
+    },
+    {
+      "id": "e2",
+      "fromNode": "brief-1",
+      "fromSide": "right",
+      "toNode": "selling-3",
+      "toSide": "left"
+    },
+    {
+      "id": "e3",
+      "fromNode": "audience-2",
+      "fromSide": "right",
+      "toNode": "claim-4",
+      "toSide": "left"
+    },
+    {
+      "id": "e4",
+      "fromNode": "selling-3",
+      "fromSide": "right",
+      "toNode": "claim-4",
+      "toSide": "left"
+    },
+    {
+      "id": "e5",
+      "fromNode": "claim-4",
+      "fromSide": "right",
+      "toNode": "headline-5",
+      "toSide": "left"
+    },
+    {
+      "id": "e6",
+      "fromNode": "claim-4",
+      "fromSide": "right",
+      "toNode": "body-6",
+      "toSide": "left"
+    },
+    {
+      "id": "e7",
+      "fromNode": "headline-5",
+      "fromSide": "right",
+      "toNode": "variants-7",
+      "toSide": "left"
+    },
+    {
+      "id": "e8",
+      "fromNode": "body-6",
+      "fromSide": "right",
+      "toNode": "variants-7",
+      "toSide": "left"
+    },
+    {
+      "id": "e9",
+      "fromNode": "variants-7",
+      "fromSide": "right",
+      "toNode": "review-8",
+      "toSide": "left"
+    },
+    {
+      "id": "ea",
+      "fromNode": "review-8",
+      "fromSide": "right",
+      "toNode": "release-9",
+      "toSide": "left"
+    }
+  ]
+}

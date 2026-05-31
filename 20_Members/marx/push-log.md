@@ -2647,3 +2647,101 @@ aliases: [Push 日志, git push log]
 - `3d677f9` vault backup: 2026-05-29 21:31:37 — marx
 
 ---
+
+## 2026-05-31 14:04:55 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `HEAD` → `refs/heads/governance/claude-workflows-rule` (new branch, last 20 commits)
+
+**Commits:**
+
+- `63694cd` docs(handoff): 整夜工作交接 + 分支解缠指引 — marx
+- `d0a4b23` vault backup: 2026-05-31 13:59:15 — marx
+- `e07b776` docs(vault-delta-audit): 走查报告 + v0.3 落修记录 — marx
+- `cdfa9b6` feat(vault-delta-audit): v0.3 rename 反链兜底 + 走查修复 — marx
+- `be554d6` feat(video-studio): unified canvas core + manual pin (batch-2/3) — marx
+- `4ad322a` feat(video-studio): harden media-bridge + canvas mirror provenance — marx
+- `82ef49c` docs(governance): 草案状态对齐——patch 已应用(6770a1a)，仅剩 push 开 PR — marx
+- `5fb4867` docs(governance): 起草 .claude/workflows/ 治理规则 PR 草案 — marx
+- `6770a1a` docs(governance): 明确 .claude/workflows/ 写权限等级等同 .claude/skills/ — marx
+- `137b77f` chore(video-studio): suppress 3 lint advisories in CanvasTab (canvas now committed) — marx
+- `5b6c7aa` feat(video-studio): canvas persistence (P3) + character & concat nodes (P4) — marx
+- `fcb53b5` feat(video-studio): headless canvas Agent API + daily budget cap — marx
+- `064d2d8` chore(studios): suppress 5 accepted set-state-in-effect advisories — marx
+- `ac309f5` feat(video-studio): add node-canvas tab with live MCP generation — marx
+- `b21777d` comfyui-mcp: prefix tool names with comfyui_ to avoid generate_image collision — marx
+- `e05441e` chore(attachments): consolidate 图片URL.md to one 登记表 + one 预览区 — marx
+- `eced825` docs(onboarding): fix 生图生视频 §3 to CLAUDE.md COS-URL flow — marx
+- `295d689` chore(studios): clear ESLint dead-code / naming / escaping findings — marx
+- `1939c53` fix(video-studio): robust registry marker match (## 预览区 + ## 预览) — marx
+- `80c4a0e` comfyui-mcp: rewrite server to FastMCP (real MCP Streamable HTTP) — marx
+
+---
+
+## 2026-05-31 16:54:57 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/governance/workflows-rule-clean` → `refs/heads/governance/workflows-rule-clean` (new branch, last 20 commits)
+
+**Commits:**
+
+- `e66f08d` docs(governance): 草案状态对齐——patch 已应用(6770a1a)，仅剩 push 开 PR — marx
+- `c545bda` docs(governance): 起草 .claude/workflows/ 治理规则 PR 草案 — marx
+- `72fae8b` docs(governance): 明确 .claude/workflows/ 写权限等级等同 .claude/skills/ — marx
+- `137b77f` chore(video-studio): suppress 3 lint advisories in CanvasTab (canvas now committed) — marx
+- `5b6c7aa` feat(video-studio): canvas persistence (P3) + character & concat nodes (P4) — marx
+- `fcb53b5` feat(video-studio): headless canvas Agent API + daily budget cap — marx
+- `064d2d8` chore(studios): suppress 5 accepted set-state-in-effect advisories — marx
+- `ac309f5` feat(video-studio): add node-canvas tab with live MCP generation — marx
+- `b21777d` comfyui-mcp: prefix tool names with comfyui_ to avoid generate_image collision — marx
+- `e05441e` chore(attachments): consolidate 图片URL.md to one 登记表 + one 预览区 — marx
+- `eced825` docs(onboarding): fix 生图生视频 §3 to CLAUDE.md COS-URL flow — marx
+- `295d689` chore(studios): clear ESLint dead-code / naming / escaping findings — marx
+- `1939c53` fix(video-studio): robust registry marker match (## 预览区 + ## 预览) — marx
+- `80c4a0e` comfyui-mcp: rewrite server to FastMCP (real MCP Streamable HTTP) — marx
+- `8c6317a` fix(video-studio): surface lost task on 404 poll instead of perpetual spinner — marx
+- `f324f77` chore(claudian): 升级 Claudian 插件 2.0.16 → 2.0.18 — marx
+- `3fe1510` vault backup: 2026-05-30 18:06:51 — marx
+- `788fbd0` feat(transmodal): 主题曲大师 chat 壳 via /s/jingle-master + 多会话支持 — marx
+- `079df12` feat(poster-studio-web): TopBar 加 + 新会话 / 清空当前 — marx
+- `b377a13` feat(video-studio-web): TopBar 加 + 新会话 / 清空当前 — marx
+
+---
+
+## 2026-05-31 16:59:21 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/governance/claude-workflows-rule` → `refs/heads/governance/claude-workflows-rule`
+
+**Commits:**
+
+- `f3bbc8b` docs(copywriting-canvas): schema §4/§9 对齐 producedAt 确定性派生（非墙钟） — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/Drafts/copywriting-canvas/schema.md | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+```
+
+---
+
+## 2026-05-31 18:01:38 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/feat/video-studio-canvas-play` → `refs/heads/feat/video-studio-unified-core`
+
+**Commits:**
+
+- `6431a9d` feat(video-studio): play overlay + lightbox for canvas video nodes — marx
+
+**Changes:**
+
+```
+ .../source/app/components/CanvasTab.tsx              |  9 ++++++++-
+ .../source/app/components/canvas/StudioNode.tsx      | 20 +++++++++++++++++---
+ .../source/app/components/canvas/context.ts          |  4 ++++
+ 3 files changed, 29 insertions(+), 4 deletions(-)
+```
+
+---

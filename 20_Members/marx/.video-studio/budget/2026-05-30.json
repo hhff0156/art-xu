@@ -1,0 +1,19 @@
+{
+  "date": "2026-05-30",
+  "capUsd": 100,
+  "spentUsd": 0.34,
+  "calls": [
+    {
+      "ts": "2026-05-30T13:44:39.378Z",
+      "tool": "generate_image",
+      "usd": 0.04,
+      "source": "agent-verify"
+    },
+    {
+      "ts": "2026-05-30T13:47:19.779Z",
+      "tool": "image_to_video",
+      "usd": 0.3,
+      "source": "agent-verify"
+    }
+  ]
+}

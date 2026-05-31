@@ -1,0 +1,45 @@
+{
+  "name": "赛博雨夜分镜",
+  "nodes": [
+    {
+      "id": "seed-p",
+      "type": "studio",
+      "position": {
+        "x": 0,
+        "y": 90
+      },
+      "data": {
+        "variant": "prompt",
+        "prompt": "赛博朋克雨夜，霓虹倒映积水路面",
+        "params": {},
+        "status": "idle"
+      }
+    },
+    {
+      "id": "seed-i",
+      "type": "studio",
+      "position": {
+        "x": 300,
+        "y": 40
+      },
+      "data": {
+        "variant": "t2i",
+        "prompt": "",
+        "params": {
+          "size": "1536x1024"
+        },
+        "status": "done",
+        "resultUrl": "https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/9a070056ec0b0de4f5fd1d3f.png",
+        "resultKind": "image"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "se1",
+      "source": "seed-p",
+      "target": "seed-i"
+    }
+  ],
+  "updated": "2026-05-30T14:03:01.606Z"
+}

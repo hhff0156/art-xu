@@ -1,0 +1,10 @@
+{
+	"nodes":[
+		{"id":"5c0f299473cb0d75","x":151,"y":526,"width":250,"height":60,"type":"text","text":""},
+		{"id":"seed-p","type":"text","text":"## ✎ 提示词\n模型：文本\n赛博朋克雨夜，霓虹倒映积水路面","x":0,"y":90,"width":260,"height":150,"color":"2"},
+		{"id":"seed-i","type":"link","url":"https://trbucket-1419823200.cos.ap-shanghai.myqcloud.com/obsidian-media/img/9a070056ec0b0de4f5fd1d3f.png","x":300,"y":40,"width":260,"height":200,"color":"3"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"seed-p","fromSide":"right","toNode":"seed-i","toSide":"left"}
+	]
+}

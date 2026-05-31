@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中文长篇小说AI工具-演示稿源-20260530</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+<style>
+/* ============================================================
+ * obsidian-md-to-revealjs · 中文演示稿主题
+ *
+ * 参考: PARA 结构解读-reveal.html 的精装样式 (米色调 + 4 色 accent +
+ *      衬线标题 + 无衬线正文)
+ *
+ * 命名空间: 全部样式都在 .reveal 选择器下,不会影响其它非 reveal 页面。
+ * 可直接复制 :root 变量并改色,得到自己的主题。
+ * ========================================================== */
+
+:root {
+  /* Neutral palette */
+  --bg: #FAF7F2;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #8A8A8A;
+  --line: #D8D2C6;
+  --line-soft: #E8E3D8;
+  --paper: #FFFFFF;
+
+  /* 4-color accent palette (semantic-neutral, 仅作"调色板序号 1-4")
+   * 1 红 / 2 绿 / 3 金 / 4 灰 — 区分度高,中文演示友好。 */
+  --c-1: #C73E1D; --c-1-bg: #FBE8E2;
+  --c-2: #1B5E5E; --c-2-bg: #DCEBE8;
+  --c-3: #B8860B; --c-3-bg: #F8EDD0;
+  --c-4: #5A5A5A; --c-4-bg: #E5E2DC;
+
+  /* Aliases (与参考 PARA 风格一致,方便迁移已有调色) */
+  --c-project:  var(--c-1); --c-project-bg:  var(--c-1-bg);
+  --c-area:     var(--c-2); --c-area-bg:     var(--c-2-bg);
+  --c-resource: var(--c-3); --c-resource-bg: var(--c-3-bg);
+  --c-archive:  var(--c-4); --c-archive-bg:  var(--c-4-bg);
+}
+
+/* ===== Reveal viewport background ===== */
+
+body.reveal-viewport,
+.reveal-viewport {
+  background: var(--bg) !important;
+}
+
+/* ===== Reveal base ===== */
+
+.reveal {
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0 0 18px 0;
+  border: none;
+}
+.reveal h1 { font-size: 60px; font-weight: 700; }
+.reveal h1 .accent { color: var(--c-1); font-style: italic; }
+.reveal h2 { font-size: 42px; font-weight: 700; }
+.reveal h3 { font-size: 26px; font-weight: 700; color: var(--ink); }
+.reveal h4 { font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+
+.reveal p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.reveal ul, .reveal ol {
+  font-size: 19px;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  margin: 0 0 12px 0;
+  display: block;
+}
+.reveal li { margin: 4px 0; }
+.reveal li.task { list-style: none; margin-left: -1.4em; }
+.reveal li.task input { margin-right: 6px; transform: translateY(1px); }
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); font-style: italic; }
+
+.reveal a {
+  color: var(--c-2);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--c-2);
+}
+.reveal a:hover { color: var(--c-1); border-bottom-color: var(--c-1); }
+
+/* ===== Decorative bits ===== */
+
+.reveal .eyebrow {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reveal .section-chip {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reveal .page-badge {
+  position: absolute;
+  top: 24px;
+  right: 50px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.reveal .divider {
+  width: 80px;
+  height: 3px;
+  background: var(--c-1);
+  margin: 18px 0;
+}
+
+.reveal .subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 920px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.reveal .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+}
+
+/* ===== Slide layouts ===== */
+
+.reveal section.deck-cover,
+.reveal section.source-cover,
+.reveal section.summary-slide,
+.reveal section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal section.deck-cover h1 { font-size: 64px; }
+
+.reveal section.source-cover .src-path {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+.reveal section.center-slide { align-items: center; text-align: center; }
+.reveal section.center-slide .subtitle { max-width: 900px; text-align: center; }
+
+/* ===== Tables ===== */
+
+.reveal table.md-table,
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  margin: 10px 0;
+  box-shadow: none;
+}
+
+.reveal table.md-table th,
+.reveal table th {
+  background: #F4F0E8;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.reveal table.md-table td,
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--ink);
+  border-left: none;
+  border-right: none;
+}
+
+.reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Code blocks ===== */
+
+.reveal code {
+  font-family: "SF Mono", Consolas, monospace;
+  background: #F4F0E8;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.reveal pre {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow: auto;
+  max-height: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reveal pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* ===== Blockquote ===== */
+
+.reveal blockquote {
+  margin: 12px 0;
+  padding: 10px 18px;
+  background: #F4F0E8;
+  border-left: 3px solid var(--ink-mute);
+  color: var(--ink-soft);
+  font-style: normal;
+  width: auto;
+  box-shadow: none;
+  font-size: 18px;
+}
+.reveal blockquote p:first-child { margin-top: 0; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+/* ===== Callout (Obsidian > [!type] title) ===== */
+
+.reveal .callout {
+  margin: 14px 0;
+  border-left: 4px solid var(--c-4);
+  background: var(--c-4-bg);
+  padding: 14px 20px;
+  border-radius: 0 4px 4px 0;
+}
+.reveal .callout-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.reveal .callout-icon::before { content: "📌"; }
+.reveal .callout-body > p:first-child { margin-top: 0; }
+.reveal .callout-body > *:last-child { margin-bottom: 0; }
+.reveal .callout-body p,
+.reveal .callout-body li { font-size: 17px; line-height: 1.6; }
+
+.reveal .callout-note,
+.reveal .callout-info,
+.reveal .callout-tip,
+.reveal .callout-hint,
+.reveal .callout-example,
+.reveal .callout-abstract,
+.reveal .callout-summary,
+.reveal .callout-todo        { background: var(--c-2-bg); border-color: var(--c-2); }
+.reveal .callout-warning,
+.reveal .callout-caution     { background: var(--c-3-bg); border-color: var(--c-3); }
+.reveal .callout-important,
+.reveal .callout-danger      { background: var(--c-1-bg); border-color: var(--c-1); }
+.reveal .callout-quote,
+.reveal .callout-cite {
+  background: var(--paper);
+  border-color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.reveal .callout-note     .callout-icon::before,
+.reveal .callout-info     .callout-icon::before { content: "ℹ️"; }
+.reveal .callout-tip      .callout-icon::before,
+.reveal .callout-hint     .callout-icon::before { content: "💡"; }
+.reveal .callout-warning  .callout-icon::before,
+.reveal .callout-caution  .callout-icon::before { content: "⚠️"; }
+.reveal .callout-important .callout-icon::before,
+.reveal .callout-danger    .callout-icon::before { content: "❗"; }
+.reveal .callout-quote    .callout-icon::before,
+.reveal .callout-cite     .callout-icon::before { content: "❝"; }
+.reveal .callout-example  .callout-icon::before { content: "📘"; }
+.reveal .callout-abstract .callout-icon::before,
+.reveal .callout-summary  .callout-icon::before { content: "📄"; }
+.reveal .callout-todo     .callout-icon::before { content: "☑️"; }
+
+/* ===== Wikilink chip ===== */
+
+.reveal .wl {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--c-2-bg);
+  color: var(--c-2);
+  font-size: 0.92em;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.reveal .wl:hover { border-color: var(--c-2); }
+.reveal .wl.wl-broken {
+  background: var(--c-1-bg);
+  color: var(--c-1);
+  cursor: help;
+  border-style: dashed;
+}
+
+.reveal .embed {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--c-3-bg);
+  color: var(--c-3);
+  font-size: 0.92em;
+}
+
+/* ===== Frontmatter (compact on source-cover) ===== */
+
+.reveal details.frontmatter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter summary {
+  cursor: pointer;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+.reveal details.frontmatter table.fm-table {
+  margin: 8px 0 0;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+.reveal details.frontmatter table.fm-table th,
+.reveal details.frontmatter table.fm-table td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 8px;
+}
+.reveal details.frontmatter table.fm-table th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  width: 130px;
+}
+
+/* ===== Tag chip ===== */
+
+.reveal .tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 2px 2px 2px 0;
+  border-radius: 10px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ===== Reveal controls / progress / slide number ===== */
+
+.reveal .progress {
+  color: var(--c-1);
+  height: 3px;
+}
+.reveal .controls { color: var(--ink-mute); }
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink-mute);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ===== Scrollable slide (for long content) ===== */
+
+.reveal section[data-state="scrollable"],
+.reveal section.scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
+.reveal section[data-state="scrollable"]::-webkit-scrollbar,
+.reveal section.scrollable::-webkit-scrollbar { width: 6px; }
+.reveal section[data-state="scrollable"]::-webkit-scrollbar-thumb,
+.reveal section.scrollable::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 3px;
+}
+
+/* ===== Hr ===== */
+
+.reveal hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* ===== Mermaid ===== */
+
+.reveal pre.mermaid {
+  background: var(--paper);
+  text-align: center;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  padding: 16px;
+  white-space: normal;
+  overflow: visible;
+  max-height: none;
+}
+.reveal pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== Print to PDF ===== */
+@media print {
+  .reveal section { padding: 36px 48px; }
+  .reveal pre, .reveal table, .reveal .callout { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<section class="source-cover" id="sec-中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">COVER</div><h2>中文长篇小说AI工具-演示稿源-20260530</h2><div class="src-path">📄 20_Members/marx/中文长篇小说AI工具-演示稿源-20260530.md</div><details class="frontmatter"><summary>📋 元信息 (frontmatter)</summary><table class="fm-table"><tr><th>tags</th><td><span class="tag">AI写作</span> <span class="tag">演示稿</span> <span class="tag">slide</span></td></tr><tr><th>created</th><td>2026-05-30</td></tr><tr><th>aliases</th><td><span class="tag">中文长篇小说AI工具演示稿</span></td></tr></table></details><p>中文长篇小说 AI 工具横评 + vault 融合方案 · 团队演示版</p><blockquote><p>deep-research 25 源 / 108 claims / 19 通过对抗验证。结论先行:你不缺工具,缺的是把"凭感觉"的环节量化成可断言规则。键盘 ← → 翻页。</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">01 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="核心结论">核心结论</h2><div class="callout callout-important"><div class="callout-title"><span class="callout-icon"></span>一句话</div><div class="callout-body"><p>中文长篇小说的最优解不是任何"专用平台",而是「<strong>强中文底座 + 自建 canon/实体注入 + 多模型评委会</strong>」——<strong>这正是你已经在跑的架构</strong>。</p></div></div><p>专用平台真正值得借鉴的,只有 <strong>4 件可量化机制</strong>:</p><ol><li>文风学习 → 量化"风格卡"</li><li>实体库 + 出现追踪 → wikilink + 离线扫描器</li><li>长篇记忆 → 状态快照按需注入</li><li>多模型评委会 + 降 AI 味 → 困惑度门思路</li></ol><p>你在 <strong>数据自控 / canon 保护 / 多模型不聚合评审</strong> 上,已优于所有外部工具。</p></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">02 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="两种范式对比">两种范式对比</h2><pre class="mermaid">flowchart TB
+    subgraph EXT[&quot;外部专用平台范式&quot;]
+        direction TB
+        E1[&quot;闭源平台 Sudowrite / NovelAI&quot;]
+        E2[&quot;平台自带模型 英文优先&quot;]
+        E3[&quot;Story Bible / Lorebook 锁平台内&quot;]
+        E4[&quot;稿件存平台 训练承诺仅在 FAQ&quot;]
+        E1 --&gt; E2 --&gt; E3 --&gt; E4
+    end
+    subgraph OWN[&quot;你的自建范式&quot;]
+        direction TB
+        O1[&quot;强中文底座 可换 DeepSeek/Claude/Kimi&quot;]
+        O2[&quot;canon + frontmatter + wikilink 实体库&quot;]
+        O3[&quot;Hermes 三模型并行评委会&quot;]
+        O4[&quot;稿件留 git · canon 物理写保护&quot;]
+        O1 --&gt; O2 --&gt; O3 --&gt; O4
+    end
+    EXT -. 对比 .-&gt; OWN
+    style EXT fill:#fff5f5,stroke:#e53e3e
+    style OWN fill:#f1f8f2,stroke:#2e7d32
+    classDef ext fill:#fde8e8,stroke:#e53e3e,color:#000;
+    classDef own fill:#e6f4ea,stroke:#2e7d32,color:#000;
+    class E1,E2,E3,E4 ext;
+    class O1,O2,O3,O4 own;</pre></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">03 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="横向评分表-压缩版">横向评分表(压缩版)</h2><table class="md-table">
+<thead><tr>
+<th>工具</th>
+<th>中文文笔</th>
+<th>长篇一致性</th>
+<th>数据自控</th>
+</tr></thead><tbody>
+<tr>
+<td>Sudowrite</td>
+<td>❓ 未知偏低(英文优先)</td>
+<td>中(会 drift)</td>
+<td>低(闭源)</td>
+</tr>
+<tr>
+<td>NovelCrafter</td>
+<td>取决于后端(BYOK)</td>
+<td>中-高(Codex 追踪)</td>
+<td>中-高(可导出)</td>
+</tr>
+<tr>
+<td>NovelAI</td>
+<td>低</td>
+<td><strong>低(短板)</strong></td>
+<td>低-中</td>
+</tr>
+<tr>
+<td>Claude / Opus</td>
+<td>中(有翻译腔)</td>
+<td><strong>高(200K-1M)</strong></td>
+<td>高</td>
+</tr>
+<tr>
+<td>DeepSeek / 豆包</td>
+<td><strong>高(创意)</strong> 但堆砌</td>
+<td>中</td>
+<td>高</td>
+</tr>
+<tr>
+<td><strong>你的自建体系</strong></td>
+<td>取决于底座+风格大师</td>
+<td><strong>高</strong></td>
+<td><strong>最高</strong></td>
+</tr>
+</tbody></table><blockquote><p>⚠️ prose 名次来自 2025-04 旧版 n=1 主观测,<strong>不可照搬</strong>,以你 Hermes rubric 实测为准。</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">04 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="4-个杀手锏-vault-落点">4 个杀手锏 → vault 落点</h2><pre class="mermaid">flowchart LR
+    subgraph K[&quot;外部杀手锏&quot;]
+        direction TB
+        K1[&quot;① 文风学习 Muse&quot;]
+        K2[&quot;② 实体库+追踪 Codex&quot;]
+        K3[&quot;③ 长篇记忆 Claude-Book&quot;]
+        K4[&quot;④ 评委会+降AI味&quot;]
+    end
+    subgraph V[&quot;你的 vault 落点&quot;]
+        direction TB
+        V1[&quot;作家风格大师 + 风格卡&quot;]
+        V2[&quot;frontmatter aliases + 反链 + 扫描器&quot;]
+        V3[&quot;state/current.md + git&quot;]
+        V4[&quot;Hermes + AI味 eval&quot;]
+    end
+    K1 ==&gt; V1
+    K2 ==&gt; V2
+    K3 ==&gt; V3
+    K4 ==&gt; V4
+    style K fill:#eef3fe,stroke:#1a73e8
+    style V fill:#f1f8f2,stroke:#2e7d32
+    classDef k fill:#e8f0fe,stroke:#1a73e8,color:#000;
+    classDef v fill:#e6f4ea,stroke:#2e7d32,color:#000;
+    class K1,K2,K3,K4 k;
+    class V1,V2,V3,V4 v;</pre></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">05 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="杀手锏一-文风学习-风格卡量化">杀手锏一 · 文风学习 → 风格卡量化</h2><pre class="mermaid">flowchart TD
+    A[&quot;中文母语范本 2-3 篇&quot;] --&gt; B[&quot;book-analyzer 式抽取&quot;]
+    B --&gt; C1[&quot;平均句长+分布&quot;]
+    B --&gt; C2[&quot;对白标签频率&quot;]
+    B --&gt; C3[&quot;必用/禁用词&quot;]
+    B --&gt; C4[&quot;禁用元素+节奏&quot;]
+    C1 &amp; C2 &amp; C3 &amp; C4 --&gt; D[&quot;YAML 风格卡&quot;]
+    D --&gt; E[&quot;ip-expert-writer 注入&quot;]
+    E --&gt; F[&quot;初稿&quot;]
+    F --&gt; G{&quot;style-linter 断言&quot;}
+    G --&gt;|&quot;偏离&quot;| E
+    G --&gt;|&quot;通过&quot;| H[&quot;P3 / Hermes&quot;]
+    classDef gate fill:#fde8e8,stroke:#e53e3e,color:#000;
+    class G gate;</pre><blockquote><p><strong>融合</strong>:把"作家风格大师"从散文描述升级为量化风格卡 + 确定性 linter。中文要点:范本必须中文母语,才压得住翻译腔。</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">06 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="杀手锏二-实体库-wikilink-扫描器">杀手锏二 · 实体库 → wikilink + 扫描器</h2><pre class="mermaid">flowchart TD
+    subgraph CANON[&quot;canon 实体库 · 只读&quot;]
+        N1[&quot;人物笔记 frontmatter aliases&quot;]
+    end
+    N1 --&gt;|&quot;wikilink 双链&quot;| BL[&quot;反向链接面板 = Codex mentions&quot;]
+    SCAN[&quot;entity_scan.py 跨平台 stdlib&quot;] --&gt;|&quot;扫正文 aliases&quot;| RPT[&quot;出现清单 + 一致性告警&quot;]
+    N1 -. 别名表 .-&gt; SCAN
+    RPT --&gt; LINT[&quot;并入 ip-canon-lint&quot;]
+    BL --&gt; AUTHOR[&quot;人工核查&quot;]
+    LINT --&gt; AUTHOR
+    style CANON fill:#faf2fe,stroke:#8e24aa
+    classDef canon fill:#f3e8fd,stroke:#8e24aa,color:#000;
+    classDef tool fill:#e8f0fe,stroke:#1a73e8,color:#000;
+    class N1 canon;
+    class SCAN,RPT,LINT tool;</pre><blockquote><p><strong>融合</strong>:脚本已写好且实测(别名冲突/孔儿条目/跨文件计数全对)。你的 wikilink 比 Codex 更可审计,且 canon 有写保护。</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">07 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="杀手锏三-长篇记忆-状态快照">杀手锏三 · 长篇记忆 → 状态快照</h2><pre class="mermaid">flowchart TD
+    START[&quot;写第 N 章&quot;] --&gt; Q{&quot;记忆策略&quot;}
+    Q --&gt;|&quot;A 状态快照&quot;| A1[&quot;读 state/current.md 连续性快照&quot;]
+    A1 --&gt; A2[&quot;+ 命中实体 canon 按需注入&quot;]
+    A2 --&gt; A3[&quot;省 context · canon 只读&quot;]
+    Q --&gt;|&quot;B 大窗口&quot;| B1[&quot;塞前 N-1 章全文&quot;]
+    B1 --&gt; B2[&quot;简单但 token 贵&quot;]
+    A3 --&gt; GEN[&quot;生成第 N 章&quot;]
+    B2 --&gt; GEN
+    GEN --&gt; UP[&quot;更新快照 + git commit&quot;]
+    classDef gate fill:#fde8e8,stroke:#e53e3e,color:#000;
+    classDef a fill:#e6f4ea,stroke:#2e7d32,color:#000;
+    classDef b fill:#fff3cd,stroke:#f0ad4e,color:#000;
+    class Q gate;
+    class A1,A2,A3 a;
+    class B1,B2 b;</pre><blockquote><p><strong>融合</strong>:git 已是天然版本化 state(每章一 commit)。⚠️ 你有大窗口模型,A vs B 哪条划算需先自测再定。</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">08 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="杀手锏四-多模型评委会-AI-味门">杀手锏四 · 多模型评委会 → AI 味门</h2><pre class="mermaid">flowchart LR
+    P2[&quot;P2 写作执行&quot;] --&gt; P3[&quot;P3 责编&quot;]
+    P3 --&gt; AISLOP{&quot;AI味检测门 · 新增&quot;}
+    AISLOP --&gt;|&quot;堆砌/翻译腔&quot;| P3
+    AISLOP --&gt;|&quot;通过&quot;| HERMES[&quot;Hermes gate2&quot;]
+    subgraph HM[&quot;三模型并行 · 不聚合&quot;]
+        direction TB
+        H1[&quot;Opus 4.8&quot;]
+        H2[&quot;GPT-5.5&quot;]
+        H3[&quot;Gemini 3.1&quot;]
+    end
+    HERMES --&gt; H1 &amp; H2 &amp; H3
+    H1 &amp; H2 &amp; H3 --&gt; VER[&quot;人工看三份分签字&quot;]
+    style HM fill:#f1f8f2,stroke:#2e7d32
+    classDef gate fill:#fde8e8,stroke:#e53e3e,color:#000;
+    classDef new fill:#e8f0fe,stroke:#1a73e8,color:#000;
+    class AISLOP new;
+    class HERMES gate;</pre><blockquote><p><strong>融合</strong>:Hermes 已是并行三评委(比 Claude-Book 串行更强)。只补一个可量化"AI 味门":规则表抓翻译腔 + 堆砌。</p></blockquote></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">09 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="底座模型怎么选-中文长篇">底座模型怎么选(中文长篇)</h2><pre class="mermaid">flowchart LR
+    S1[&quot;出初稿 压翻译腔&lt;br/&gt;DeepSeek/豆包/Kimi&quot;] --&gt; S2[&quot;审查+控场&lt;br/&gt;Claude/Opus&quot;]
+    S2 --&gt; S3[&quot;评分&lt;br/&gt;Hermes 三模型&quot;]
+    S3 --&gt; S4[&quot;润色&lt;br/&gt;秘塔写作猫 可选&quot;]
+    classDef s fill:#e6f4ea,stroke:#2e7d32,color:#000;
+    class S1,S2,S3,S4 s;</pre><ul><li><strong>出初稿</strong>:DeepSeek / 豆包 / Kimi —— 中文母语创意(防炫技堆砌)</li><li><strong>控场</strong>:Claude / Opus —— 长文逻辑、连续性(避译制片腔)</li><li><strong>评分</strong>:Hermes 三模型并行不聚合</li><li>核心共识:<strong>没有全能王,各维度各有所长</strong></li></ul></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">10 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="务必避开的-5-个误区">务必避开的 5 个误区</h2><blockquote><p>网上软文常见,经 3 票对抗验证 <strong>不成立</strong>,别写进选型结论:</p></blockquote><table class="md-table">
+<thead><tr>
+<th>误区</th>
+<th>验证</th>
+</tr></thead><tbody>
+<tr>
+<td>Muse 是自训练专有 LLM(非套壳)</td>
+<td>❌ 0-3</td>
+</tr>
+<tr>
+<td>Muse 用专有小说语料微调</td>
+<td>❌ 1-2</td>
+</tr>
+<tr>
+<td>Codex 是 SSOT、强约束注入</td>
+<td>❌ 0-3</td>
+</tr>
+<tr>
+<td>NovelAI 客户端加密员工读不到</td>
+<td>❌ 1-2</td>
+</tr>
+<tr>
+<td>NovelAI 最高档仅 8192 tokens</td>
+<td>❌ 1-2</td>
+</tr>
+</tbody></table></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">11 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="借鉴-vs-已更优">借鉴 vs 已更优</h2><pre class="mermaid">flowchart TB
+    subgraph BORROW[&quot;值得借鉴 · 做&quot;]
+        direction TB
+        B1[&quot;文风量化 → 作家风格大师&quot;]
+        B2[&quot;实体追踪 → 扫描器&quot;]
+        B3[&quot;状态快照 → state/current.md&quot;]
+        B4[&quot;AI味门 → Hermes 子项&quot;]
+    end
+    subgraph ALREADY[&quot;你已更优 · 无需引入&quot;]
+        direction TB
+        A1[&quot;数据自控 / canon 写保护&quot;]
+        A2[&quot;多模型并行不聚合&quot;]
+        A3[&quot;git = 天然版本化 state&quot;]
+        A4[&quot;稿件原生 markdown 无需导出&quot;]
+    end
+    style BORROW fill:#eef3fe,stroke:#1a73e8
+    style ALREADY fill:#f1f8f2,stroke:#2e7d32
+    classDef borrow fill:#e8f0fe,stroke:#1a73e8,color:#000;
+    classDef already fill:#e6f4ea,stroke:#2e7d32,color:#000;
+    class B1,B2,B3,B4 borrow;
+    class A1,A2,A3,A4 already;</pre></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">12 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="融合后目标架构">融合后目标架构</h2><pre class="mermaid">flowchart TB
+    subgraph ASSETS[&quot;数据资产层 · 留 vault/git&quot;]
+        direction TB
+        AS1[&quot;canon · 只读&quot;]
+        AS2[&quot;style-card.yaml&quot;]
+        AS3[&quot;state/current.md&quot;]
+        AS4[&quot;实体 frontmatter aliases&quot;]
+    end
+    subgraph PIPE[&quot;创作流水线&quot;]
+        direction TB
+        P1[&quot;P1 审稿&quot;]
+        P2[&quot;P2 写作执行&quot;]
+        P3[&quot;P3 责编 + AI味门&quot;]
+        HM[&quot;Hermes gate2&quot;]
+    end
+    subgraph TOOLS[&quot;底座/工具 · 可热插拔&quot;]
+        direction TB
+        T1[&quot;出初稿 DeepSeek/豆包&quot;]
+        T2[&quot;控场 Claude/Opus&quot;]
+        SCAN[&quot;entity_scan + canon-lint&quot;]
+    end
+    AS1 --&gt; P2
+    AS2 --&gt; P2
+    AS3 --&gt; P2
+    AS4 --&gt; SCAN
+    T1 --&gt; P2
+    T2 --&gt; P2
+    P1 --&gt; P2 --&gt; P3 --&gt; HM
+    P3 --&gt; SCAN
+    HM --&gt;|&quot;更新快照&quot;| AS3
+    style ASSETS fill:#faf2fe,stroke:#8e24aa
+    style PIPE fill:#f1f8f2,stroke:#2e7d32
+    style TOOLS fill:#eef3fe,stroke:#1a73e8
+    classDef a fill:#f3e8fd,stroke:#8e24aa,color:#000;
+    classDef p fill:#e6f4ea,stroke:#2e7d32,color:#000;
+    classDef t fill:#e8f0fe,stroke:#1a73e8,color:#000;
+    class AS1,AS2,AS3,AS4 a;
+    class P1,P2,P3,HM p;
+    class T1,T2,SCAN t;</pre></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">13 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="下一步-4-件待自测">下一步:4 件待自测</h2><p>外部证据到此为止,剩下要用<strong>你 2026 的模型 + 自己的稿</strong>才能定:</p><ol><li><strong>底座中文实测</strong>:同段 prose,Opus 4.8 / GPT-5.5 / Gemini 3.1 / DeepSeek / Kimi 谁翻译腔最轻、谁最爱炫技?</li><li><strong>风格卡中文字段</strong>:除句长/对白标签,要不要加 虚词密度 / 对仗率 / 网文爽点节拍?</li><li><strong>反链 vs 扫描器临界点</strong>:几十万字、数百实体时,原生反链够不够?</li><li><strong>快照 vs 大窗口</strong>:中文长篇一致性上,差距与成本各多少?</li></ol></section>
+<section class="content-slide scrollable" data-source-slug="中文长篇小说ai工具-演示稿源-20260530"><div class="page-badge">14 / 14 · 中文长篇小说ai工具-演示稿源-20260530</div><div class="section-chip">— 中文长篇小说AI工具-演示稿源-20260530 —</div><h2 id="已落地产出-已起草到-Drafts">已落地产出(已起草到 Drafts)</h2><blockquote><p>🚫 守治理规则:未碰 skills / canon / Hermes rubric,未 git commit。落地由你 review 后 Move / PR。</p></blockquote><ul><li>母报告 + 图示方案(9 图)→ <code>20_Members/marx/</code></li><li>杀手锏一:<code>Drafts/[提案]作家风格大师-量化升级</code></li><li>杀手锏二:<code>Drafts/[提案]实体出现扫描器</code> + <code>Drafts/entity_scan.py</code>(已实测)</li><li>杀手锏三:<code>Drafts/[提案]故事state连续性快照模板</code></li><li>杀手锏四:<code>Drafts/[提案]AI味检测门与eval</code></li></ul><p><strong>该你了</strong>:先看本稿 → 跑 4 件自测 → 想落地哪个招呼一声。</p></section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  Reveal.initialize({"hash": true, "slideNumber": "c/t", "controls": true, "progress": true, "center": false, "transition": "slide", "transitionSpeed": "default", "width": 1280, "height": 800, "margin": 0.04, "minScale": 0.2, "maxScale": 2.0, "keyboard": true, "overview": true, "touch": true});
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+    });
+    // [marx 手动补丁 2026-05-31] 规避 skill 竞态 bug:原实现用异步 mermaid.run 批量渲染 +
+    // :not([data-processed]) 守卫,但 run 是异步、ready 与初始 slidechanged 并发触发会把同一
+    // 节点渲染两次,第二次读到半成品/SVG → "Syntax error"(9 张图中 4 张中招)。
+    // 改为:仅在 ready 时、串行 await、逐图 mermaid.render(唯一 id),每图只渲一次。
+    let mmDone = false;
+    const renderAllMermaid = async () => {
+      if (mmDone) return; mmDone = true;
+      const nodes = Array.from(document.querySelectorAll('pre.mermaid'));
+      let i = 0;
+      for (const el of nodes) {
+        if (el.getAttribute('data-processed')) continue;
+        const src = el.textContent;
+        try {
+          const { svg } = await mermaid.render('mmd-' + (i++), src);
+          el.innerHTML = svg;
+          el.setAttribute('data-processed', 'true');
+        } catch (e) { console.warn('mermaid render error:', e); }
+      }
+    };
+    Reveal.on('ready', renderAllMermaid);
+  }
+</script>
+</body>
+</html>
