@@ -3022,3 +3022,33 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-06-01 04:59:05 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `9afbaec` vault backup: 2026-06-01 03:10:01 — marx
+
+**Changes:**
+
+```
+ .battle/battle.md                                  |  170 ++-
+ .../conv-1780221402806-whiodgv6q.meta.json         |    2 +-
+ .../conv-1780223040226-b8g0aw1xt.meta.json         |    2 +-
+ .../conv-1780236450903-osz0idcgn.meta.json         |   23 +
+ .../conv-1780236872411-541v369zk.meta.json         | 1227 ++++++++++++++++++++
+ .../conv-1780236983765-2zzitaufd.meta.json         |   23 +
+ .../marx/Drafts/P0-purge-candidates-20260531.txt   |  159 +++
+ .../marx/Drafts/P0-仓库瘦身执行runbook-20260531.md |   65 ++
+ 20_Members/marx/Drafts/Vault自动审查/.state.json   |    4 +
+ .../marx/Drafts/battle裁决-落地提案-20260531.md    |  104 ++
+ 20_Members/marx/Drafts/build_vault_skeleton.py     |  152 +++
+ .../Drafts/chat-passthrough/chat_passthrough.py    |  116 ++
+ 20_Members/marx/push-log.md                        |  210 ++++
+ 13 files changed, 2248 insertions(+), 9 deletions(-)
+```
+
+---
