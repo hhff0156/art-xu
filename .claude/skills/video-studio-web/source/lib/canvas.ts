@@ -55,8 +55,12 @@ export function defaultParams(v: NodeVariant): Record<string, unknown> {
 interface NodeLite { id: string; data: { variant: NodeVariant } }
 interface EdgeLite { source: string; target: string }
 
-/** Kahn topological sort. Returns node ids in dependency order; on a cycle, appends leftovers. */
-export function topoOrder(nodes: NodeLite[], edges: EdgeLite[]): string[] {
+/**
+ * Kahn topological sort + cycle report (replaces the old silent leftover-append).
+ *   order  = runnable nodes in dependency order
+ *   cyclic = ids that never reached indegree 0 (stuck in a cycle) — surfaced, not run silently
+ */
+export function planRun(nodes: NodeLite[], edges: EdgeLite[]): { order: string[]; cyclic: string[] } {
   const indeg = new Map<string, number>();
   const adj = new Map<string, string[]>();
   for (const n of nodes) { indeg.set(n.id, 0); adj.set(n.id, []); }
@@ -67,17 +71,114 @@ export function topoOrder(nodes: NodeLite[], edges: EdgeLite[]): string[] {
   }
   const q: string[] = [];
   indeg.forEach((d, id) => { if (d === 0) q.push(id); });
-  const out: string[] = [];
+  const order: string[] = [];
   while (q.length) {
     const id = q.shift()!;
-    out.push(id);
+    order.push(id);
     for (const t of adj.get(id) ?? []) {
       indeg.set(t, (indeg.get(t) ?? 1) - 1);
       if ((indeg.get(t) ?? 0) === 0) q.push(t);
     }
   }
-  if (out.length < nodes.length) for (const n of nodes) if (!out.includes(n.id)) out.push(n.id);
-  return out;
+  const cyclic = order.length < nodes.length
+    ? nodes.filter((n) => !order.includes(n.id)).map((n) => n.id)
+    : [];
+  return { order, cyclic };
+}
+
+/** Back-compat shim: dependency order with cyclic nodes appended. Prefer planRun for cycle detection. */
+export function topoOrder(nodes: NodeLite[], edges: EdgeLite[]): string[] {
+  const { order, cyclic } = planRun(nodes, edges);
+  return [...order, ...cyclic];
+}
+
+// ── #1b 连接合法性（UI isValidConnection + 服务端建图共用，禁非法边）
+type FlowKind = "text" | "image" | "video";
+const OUT_KIND: Record<NodeVariant, FlowKind> = {
+  prompt: "text", t2i: "image", i2v: "video", veo: "video", char: "image", concat: "video",
+};
+const ACCEPTS: Record<NodeVariant, FlowKind[]> = {
+  prompt: [], char: [], t2i: ["text"], i2v: ["text", "image"], veo: ["text"], concat: ["video"],
+};
+/** 边 src→dst 是否类型合法（prompt→t2i/i2v/veo；图→i2v；视频→concat）。 */
+export function canConnect(src: NodeVariant, dst: NodeVariant): boolean {
+  return ACCEPTS[dst]?.includes(OUT_KIND[src]) ?? false;
+}
+
+// ── #2 共享上游解析 + 工具决策（UI 与 /api/canvas/run 共用，消除两处重复与漂移）
+export interface WorkflowNode {
+  id: string;
+  variant: NodeVariant;
+  prompt?: string;
+  params?: Record<string, unknown>;
+  characterUrl?: string; // char 节点的参考图（让 Agent API 与 UI 行为一致）
+}
+export interface NodeResult { url: string; kind: "image" | "video" }
+
+export interface ResolvedInputs {
+  prompt: string;        // 上游提示词节点 + 本节点 prompt
+  imageUrl?: string;     // 第一个「已就绪」的上游图（t2i 产物 / char 参考）
+  pendingImage: boolean; // 连了图源节点但还没出图（用于区分「该 t2v」与「图没好」）
+  videoUrls: string[];   // 已就绪的上游视频产物（concat 用）
+}
+
+/** 走一个节点的入边，收集它运行所需的输入。纯函数，UI/server 共用。 */
+export function resolveInputs(
+  targetId: string,
+  nodes: WorkflowNode[],
+  edges: EdgeLite[],
+  results: Record<string, NodeResult | undefined>,
+): ResolvedInputs {
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const ins = edges.filter((e) => e.target === targetId).map((e) => e.source);
+  const promptParts: string[] = [];
+  let imageUrl: string | undefined;
+  let pendingImage = false;
+  const videoUrls: string[] = [];
+  for (const sid of ins) {
+    const s = byId.get(sid);
+    const r = results[sid];
+    if (s?.variant === "prompt") {
+      const t = (s.prompt || "").trim();
+      if (t) promptParts.push(t);
+    }
+    if (r?.kind === "image") { imageUrl ??= r.url; }
+    else if (r?.kind === "video") { videoUrls.push(r.url); }
+    else if (s?.variant === "char") { if (s.characterUrl) imageUrl ??= s.characterUrl; else pendingImage = true; }
+    else if (s?.variant === "t2i") { pendingImage = true; } // 连了图节点但还没出图
+  }
+  const self = byId.get(targetId);
+  const prompt = [...promptParts, (self?.prompt || "").trim()].filter(Boolean).join("\n");
+  return { prompt, imageUrl, pendingImage, videoUrls };
+}
+
+export type GenTool = "generate_image" | "text_to_video" | "image_to_video" | "veo_text_to_video";
+export type ToolDecision =
+  | { ok: true; tool: GenTool; imageUrl?: string }
+  | { ok: false; error: string };
+
+/**
+ * #1a 决定生成工具 —— 禁止静默 i2v→t2v 降级。
+ *   i2v + 上游图已就绪      → image_to_video
+ *   i2v + 连了图但没就绪    → 报错（先跑上游图），不偷偷降级
+ *   i2v + 完全没连图        → text_to_video（本节点本就是「图/文生视频」）
+ */
+export function decideTool(variant: NodeVariant, inputs: ResolvedInputs): ToolDecision {
+  switch (variant) {
+    case "t2i":
+      if (!inputs.prompt) return { ok: false, error: "文生图缺少提示词" };
+      return { ok: true, tool: "generate_image" };
+    case "veo":
+      if (!inputs.prompt) return { ok: false, error: "Veo 缺少提示词" };
+      return { ok: true, tool: "veo_text_to_video" };
+    case "i2v":
+      if (inputs.imageUrl) return { ok: true, tool: "image_to_video", imageUrl: inputs.imageUrl };
+      if (inputs.pendingImage) return { ok: false, error: "上游图节点还没出图——先跑它再跑本节点（不静默降级为文生视频）" };
+      if (!inputs.prompt) return { ok: false, error: "文/图生视频缺少提示词，且无上游图" };
+      return { ok: true, tool: "text_to_video" };
+    default:
+      return { ok: false, error: `节点类型 ${variant} 不可直接生成` };
+  }
 }
 
 // Obsidian JSON Canvas color index (1 red,2 orange,3 yellow,4 green,5 cyan,6 purple)
