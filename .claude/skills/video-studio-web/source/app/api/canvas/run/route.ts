@@ -15,10 +15,10 @@
  */
 import { NextResponse } from "next/server";
 import { callMcpTool, extractMediaUrl } from "@/lib/vault-media";
-import { appendGallery } from "@/lib/vault";
+import { appendGallery, registerMedia } from "@/lib/vault";
 import { checkBudget, recordSpend, readBudget } from "@/lib/budget";
 import { urlToCompressedBase64 } from "@/lib/media-bridge";
-import { topoOrder, VARIANT_META, type NodeVariant } from "@/lib/canvas";
+import { planRun, resolveInputs, decideTool, VARIANT_META, type NodeVariant, type WorkflowNode, type NodeResult } from "@/lib/canvas";
 import { composeClips } from "@/lib/compose";
 import path from "node:path";
 import os from "node:os";
@@ -26,7 +26,7 @@ import os from "node:os";
 export const dynamic = "force-dynamic";
 export const maxDuration = 600;
 
-interface WfNode { id: string; variant: NodeVariant; prompt?: string; params?: Record<string, unknown>; resultUrl?: string; }
+interface WfNode { id: string; variant: NodeVariant; prompt?: string; params?: Record<string, unknown>; resultUrl?: string; characterUrl?: string; }
 interface WfEdge { source: string; target: string; }
 
 const TOOL_TO_MODEL: Record<string, string> = {
@@ -37,7 +37,7 @@ const TOOL_TO_MODEL: Record<string, string> = {
 };
 
 export async function POST(req: Request) {
-  let body: { workflow?: { nodes: WfNode[]; edges: WfEdge[] }; nodes?: WfNode[]; edges?: WfEdge[]; source?: string };
+  let body: { workflow?: { nodes: WfNode[]; edges: WfEdge[] }; nodes?: WfNode[]; edges?: WfEdge[]; source?: string; register?: boolean };
   try {
     body = await req.json();
   } catch {
@@ -46,6 +46,7 @@ export async function POST(req: Request) {
   const nodes = body.workflow?.nodes ?? body.nodes ?? [];
   const edges = body.workflow?.edges ?? body.edges ?? [];
   const source = body.source ?? "agent";
+  const register = body.register === true; // #4 默认 false：agent 跑整张图不该给每个中间产物写永久表行
   if (!Array.isArray(nodes) || nodes.length === 0) {
     return NextResponse.json({ error: "workflow.nodes required" }, { status: 400 });
   }
@@ -59,33 +60,23 @@ export async function POST(req: Request) {
     }
   }
 
-  const order = topoOrder(nodes.map((n) => ({ id: n.id, data: { variant: n.variant } })), edges);
+  const wfNodes: WorkflowNode[] = nodes.map((n) => ({ id: n.id, variant: n.variant, prompt: n.prompt, params: n.params, characterUrl: n.characterUrl }));
+  const { order, cyclic } = planRun(nodes.map((n) => ({ id: n.id, data: { variant: n.variant } })), edges);
   const ran: Array<{ nodeId: string; tool: string; kind: string; url: string; costUsd: number }> = [];
   let stoppedReason: string | undefined;
-
-  const upstream = (id: string) => edges.filter((e) => e.target === id).map((e) => e.source);
-  const upstreamPrompt = (id: string) =>
-    upstream(id).map((s) => byId.get(s)).filter((s): s is WfNode => !!s && s.variant === "prompt").map((s) => (s.prompt || "").trim()).filter(Boolean);
-  const upstreamImage = (id: string) => {
-    for (const s of upstream(id)) {
-      const r = results[s];
-      if (r && r.kind === "image") return r.url;
-    }
-    return undefined;
-  };
+  if (cyclic.length) stoppedReason = `工作流有环，未运行环内节点：${cyclic.join(", ")}`;
 
   for (const id of order) {
     const n = byId.get(id);
     if (!n) continue;
+    const inputs = resolveInputs(id, wfNodes, edges, results as Record<string, NodeResult | undefined>);
 
-    // Concat node → local ffmpeg (free). Collect upstream video URLs.
+    // Concat node → local ffmpeg (free). Upstream video URLs via shared resolveInputs.
     if (n.variant === "concat") {
-      const urls: string[] = [];
-      for (const s of upstream(id)) { const r = results[s]; if (r && r.kind === "video") urls.push(r.url); }
-      if (urls.length < 1) continue;
+      if (inputs.videoUrls.length < 1) continue;
       try {
         const outId = `${id}-${Date.now()}`;
-        const cr = await composeClips({ urls, outId, publicDir: path.join(process.cwd(), "public", "composed"), tmpDir: path.join(os.tmpdir(), "video-studio-compose", outId) });
+        const cr = await composeClips({ urls: inputs.videoUrls, outId, publicDir: path.join(process.cwd(), "public", "composed"), tmpDir: path.join(os.tmpdir(), "video-studio-compose", outId) });
         results[id] = { nodeId: id, tool: "compose", kind: "video", url: cr.publicUrl, costUsd: 0, model: "ffmpeg concat" };
         ran.push({ nodeId: id, tool: "compose", kind: "video", url: cr.publicUrl, costUsd: 0 });
       } catch (e) {
@@ -98,29 +89,18 @@ export async function POST(req: Request) {
     const meta = VARIANT_META[n.variant];
     if (!meta || !meta.generatable) continue;
 
-    const prompt = [...upstreamPrompt(id), (n.prompt || "").trim()].filter(Boolean).join("\n");
+    // Shared core: decide tool (NO silent i2v→t2v downgrade — same semantics as UI).
+    const decision = decideTool(n.variant, inputs);
+    if (!decision.ok) { stoppedReason = `node ${id}: ${decision.error}`; break; }
+    const tool = decision.tool;
     const params = n.params ?? {};
-
-    let tool: string;
-    const args: Record<string, unknown> = { ...params };
-    if (n.variant === "t2i") {
-      tool = "generate_image";
-      args.prompt = prompt;
-    } else if (n.variant === "veo") {
-      tool = "veo_text_to_video";
-      args.prompt = prompt;
-    } else {
-      // i2v: chain off an upstream image if present, else text_to_video
-      const img = upstreamImage(id);
-      tool = img ? "image_to_video" : "text_to_video";
-      args.prompt = prompt;
-      if (img) {
-        try {
-          args.image_base64 = await urlToCompressedBase64(img);
-        } catch (e) {
-          stoppedReason = `node ${id}: 取上游图失败 ${(e as Error).message}`;
-          break;
-        }
+    const args: Record<string, unknown> = { ...params, prompt: inputs.prompt };
+    if (tool === "image_to_video" && decision.imageUrl) {
+      try {
+        args.image_base64 = await urlToCompressedBase64(decision.imageUrl);
+      } catch (e) {
+        stoppedReason = `node ${id}: 取上游图失败 ${(e as Error).message}`;
+        break;
       }
     }
 
@@ -139,16 +119,22 @@ export async function POST(req: Request) {
       }
       recordSpend(tool, bud.estUsd, source);
       const kind: "image" | "video" = tool === "generate_image" ? "image" : "video";
-      results[id] = { nodeId: id, tool, kind, url, costUsd: bud.estUsd, model: TOOL_TO_MODEL[tool] ?? tool };
+      const model = TOOL_TO_MODEL[tool] ?? tool;
+      results[id] = { nodeId: id, tool, kind, url, costUsd: bud.estUsd, model };
       ran.push({ nodeId: id, tool, kind, url, costUsd: bud.estUsd });
       try {
-        await appendGallery({ id: `${id}-${Date.now()}`, kind, model: TOOL_TO_MODEL[tool] ?? tool, tool, url, prompt, params, elapsed_s: 0, ts: new Date().toISOString() });
+        await appendGallery({ id: `${id}-${Date.now()}`, kind, model, tool, url, prompt: inputs.prompt, params, elapsed_s: 0, ts: new Date().toISOString() });
       } catch { /* gallery best-effort */ }
+      // #4 仅当显式 register:true 才写永久 URL 表（默认 false）
+      if (register) {
+        try { await registerMedia({ kind, url, description: inputs.prompt, model }); }
+        catch { /* register best-effort */ }
+      }
     } catch (e) {
       stoppedReason = `node ${id}: ${(e as Error).message}`;
       break;
     }
   }
 
-  return NextResponse.json({ ok: !stoppedReason, ran, results: Object.values(results), stoppedReason, budget: readBudget() });
+  return NextResponse.json({ ok: !stoppedReason, ran, results: Object.values(results), stoppedReason, cyclic, budget: readBudget() });
 }

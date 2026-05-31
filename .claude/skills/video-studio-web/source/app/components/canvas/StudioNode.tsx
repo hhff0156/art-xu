@@ -8,7 +8,7 @@ import { CanvasActionsContext } from "./context";
 export function StudioNode({ id, data, selected }: NodeProps) {
   const d = data as unknown as StudioNodeData;
   const m = VARIANT_META[d.variant];
-  const { runNode } = useContext(CanvasActionsContext);
+  const { runNode, openMedia } = useContext(CanvasActionsContext);
 
   return (
     <div className="rf-node" data-selected={selected ? "true" : "false"} style={{ ["--na" as string]: m.accent }}>
@@ -36,13 +36,27 @@ export function StudioNode({ id, data, selected }: NodeProps) {
         ) : d.status === "running" ? (
           <div className="rf-running"><span className="rf-spinner" />生成中 · {m.model}…</div>
         ) : d.status === "done" && d.resultUrl ? (
-          <div className="rf-preview">
+          <div
+            className="rf-preview rf-result nodrag nopan nowheel"
+            onClick={(e) => {
+              e.stopPropagation();
+              openMedia({
+                kind: d.resultKind === "video" ? "video" : "image",
+                url: d.resultUrl!,
+                poster: d.poster,
+                alt: m.label,
+                meta: { prompt: d.prompt, model: m.model, params: d.params },
+              });
+            }}
+            title={d.resultKind === "video" ? "点击播放视频" : "点击查看大图"}
+          >
             {d.resultKind === "video" ? (
-              <video src={d.resultUrl} muted loop playsInline className="rf-media" />
+              <video src={d.resultUrl} poster={d.poster} muted loop playsInline className="rf-media" />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={d.resultUrl} alt="" className="rf-media" />
             )}
+            {d.resultKind === "video" && <span className="rf-play" aria-hidden="true">▶</span>}
             <span className="rf-meta">{m.model}</span>
           </div>
         ) : d.status === "error" ? (

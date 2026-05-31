@@ -22,12 +22,18 @@ import { CanvasActionsContext } from "./canvas/context";
 import {
   VARIANT_META,
   defaultParams,
-  topoOrder,
+  planRun,
   toObsidianCanvas,
+  canConnect,
+  resolveInputs,
+  decideTool,
   type NodeVariant,
   type StudioNodeData,
+  type WorkflowNode,
+  type NodeResult,
 } from "@/lib/canvas";
 import type { CharacterCard } from "./CharacterPanel";
+import { MediaLightbox, type MediaItem } from "./MediaLightbox";
 
 const nodeTypes = { studio: StudioNode };
 
@@ -60,6 +66,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
   const [toast, setToast] = useState<string | null>(null);
   const [wfName, setWfName] = useState("我的视频工作流");
   const [saved, setSaved] = useState<Array<{ name: string; updated: string }>>([]);
+  const [lightbox, setLightbox] = useState<MediaItem | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const rf = useReactFlow();
 
@@ -78,26 +85,30 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     setEdges((es) => addEdge({ ...c, animated: true }, es));
   }, [setEdges]);
 
-  /** First upstream node that carries an image (a t2i result or a char reference). */
-  const upstreamImageUrl = useCallback((id: string): string | undefined => {
-    const ins = edgesRef.current.filter((e) => e.target === id).map((e) => e.source);
-    for (const sid of ins) {
-      const s = nodesRef.current.find((n) => n.id === sid);
-      if (!s) continue;
-      if (s.data.resultKind === "image" && s.data.resultUrl) return s.data.resultUrl;
-      if (s.data.variant === "char" && s.data.characterUrl) return s.data.characterUrl;
-    }
-    return undefined;
+  const isValidConnection = useCallback((c: Connection | Edge): boolean => {
+    const s = nodesRef.current.find((n) => n.id === c.source);
+    const t = nodesRef.current.find((n) => n.id === c.target);
+    return !!s && !!t && canConnect(s.data.variant, t.data.variant);
   }, []);
 
-  // Concat node → /api/compose (local ffmpeg, free). Collects upstream video URLs.
-  const runConcat = useCallback(async (id: string) => {
-    const ins = edgesRef.current.filter((e) => e.target === id).map((e) => e.source);
-    const urls: string[] = [];
-    for (const sid of ins) {
-      const s = nodesRef.current.find((n) => n.id === sid);
-      if (s && s.data.resultKind === "video" && s.data.resultUrl) urls.push(s.data.resultUrl);
+  /** Normalize the live React Flow graph into the shared-core view (WorkflowNode[] + results map). */
+  const buildWfView = useCallback((): { wfNodes: WorkflowNode[]; results: Record<string, NodeResult> } => {
+    const wfNodes: WorkflowNode[] = nodesRef.current.map((n) => ({
+      id: n.id, variant: n.data.variant, prompt: n.data.prompt, params: n.data.params, characterUrl: n.data.characterUrl,
+    }));
+    const results: Record<string, NodeResult> = {};
+    for (const n of nodesRef.current) {
+      if (n.data.resultUrl && (n.data.resultKind === "image" || n.data.resultKind === "video")) {
+        results[n.id] = { url: n.data.resultUrl, kind: n.data.resultKind };
+      }
     }
+    return { wfNodes, results };
+  }, []);
+
+  // Concat node → /api/compose (local ffmpeg, free). Upstream video URLs via shared resolveInputs.
+  const runConcat = useCallback(async (id: string) => {
+    const { wfNodes, results } = buildWfView();
+    const urls = resolveInputs(id, wfNodes, edgesRef.current, results).videoUrls;
     if (urls.length < 1) { flash("拼接：先把已生成的视频节点连进来"); return; }
     patchNode(id, { status: "running", error: undefined, resultUrl: undefined });
     try {
@@ -108,7 +119,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     } catch (e) {
       patchNode(id, { status: "error", error: (e as Error).message });
     }
-  }, [patchNode, flash]);
+  }, [patchNode, flash, buildWfView]);
 
   const runNode = useCallback(async (id: string) => {
     const node = nodesRef.current.find((n) => n.id === id);
@@ -116,33 +127,19 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     const v = node.data.variant;
     if (v === "concat") { await runConcat(id); return; }
     if (!VARIANT_META[v].generatable) { flash("该节点无需生成（提示词/角色直接连给下游）"); return; }
+    // Shared core: resolve upstream → decide tool (NO silent i2v→t2v downgrade).
+    const { wfNodes, results } = buildWfView();
+    const inputs = resolveInputs(id, wfNodes, edgesRef.current, results);
+    const decision = decideTool(v, inputs);
+    if (!decision.ok) { patchNode(id, { status: "error", error: decision.error }); flash(decision.error); return; }
+
     patchNode(id, { status: "running", error: undefined, resultUrl: undefined });
     try {
-      // Prompt flows along edges: prepend text from any directly-connected upstream 提示词 node.
-      const upPrompts = edgesRef.current
-        .filter((e) => e.target === id)
-        .map((e) => nodesRef.current.find((n) => n.id === e.source))
-        .filter((s): s is Node<StudioNodeData> => !!s && s.data.variant === "prompt")
-        .map((s) => String(s.data.prompt || "").trim())
-        .filter(Boolean);
-      const prompt = [...upPrompts, String(node.data.prompt || "").trim()].filter(Boolean).join("\n");
-
-      let payload: Record<string, unknown>;
-      if (v === "t2i") {
-        payload = { tool: "generate_image", prompt, params: node.data.params };
-      } else if (v === "veo") {
-        payload = { tool: "veo_text_to_video", prompt, params: node.data.params };
-      } else {
-        // i2v: chain off an upstream image if connected. Pass image_url so the
-        // SERVER fetches+compresses it (browser fetch of a COS image is blocked by
-        // CORS); else fall back to text_to_video.
-        const imgUrl = upstreamImageUrl(id);
-        if (imgUrl) {
-          payload = { tool: "image_to_video", prompt, params: node.data.params, image_url: imgUrl, poster: imgUrl };
-        } else {
-          payload = { tool: "text_to_video", prompt, params: node.data.params };
-        }
-      }
+      // image_url lets the SERVER fetch+compress the COS image (browser fetch is CORS-blocked).
+      const payload: Record<string, unknown> =
+        decision.tool === "image_to_video"
+          ? { tool: "image_to_video", prompt: inputs.prompt, params: node.data.params, image_url: decision.imageUrl, poster: decision.imageUrl }
+          : { tool: decision.tool, prompt: inputs.prompt, params: node.data.params };
       const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const j = await res.json();
       if (j.error) { patchNode(id, { status: "error", error: j.error }); return; }
@@ -150,7 +147,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     } catch (e) {
       patchNode(id, { status: "error", error: (e as Error).message });
     }
-  }, [patchNode, upstreamImageUrl, flash, runConcat]);
+  }, [patchNode, buildWfView, flash, runConcat]);
 
   // Poll running tasks (mirrors Studio's 2s polling)
   useEffect(() => {
@@ -185,15 +182,17 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
   }), []);
 
   const runAll = useCallback(async () => {
-    flash("开始运行工作流…");
-    for (const id of topoOrder(nodesRef.current, edgesRef.current)) {
+    const { order, cyclic } = planRun(nodesRef.current, edgesRef.current);
+    if (cyclic.length) flash(`⚠ 工作流有环（${cyclic.length} 个节点），环内节点已跳过`);
+    else flash("开始运行工作流…");
+    for (const id of order) {
       const n = nodesRef.current.find((x) => x.id === id);
       if (n && (VARIANT_META[n.data.variant].generatable || n.data.variant === "concat")) {
         await runNode(id);
         await waitForNode(id);
       }
     }
-    flash("工作流运行结束 ✓");
+    flash(cyclic.length ? `运行结束 ✓（${cyclic.length} 个环内节点未跑）` : "工作流运行结束 ✓");
   }, [runNode, waitForNode, flash]);
 
   const addNode = useCallback((v: NodeVariant) => {
@@ -214,8 +213,23 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     setSelectedId(null);
   }, [selectedId, setNodes, setEdges]);
 
+  // #4 手动收录单节点产物到 图片URL.md / 视频URL.md（默认不自动登记，符合 CLAUDE.md 媒体规则#3）
+  const pinNode = useCallback(async (id: string) => {
+    const n = nodesRef.current.find((x) => x.id === id);
+    if (!n?.data.resultUrl || !n.data.resultKind) { flash("该节点还没有产物可收录"); return; }
+    try {
+      const res = await fetch("/api/canvas/register", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: n.data.resultUrl, kind: n.data.resultKind, description: n.data.prompt || "", model: VARIANT_META[n.data.variant].model, poster: n.data.poster }),
+      });
+      const j = await res.json();
+      if (j.error) { flash("收录失败：" + j.error); return; }
+      flash("已收录到 " + (n.data.resultKind === "video" ? "视频URL.md" : "图片URL.md"));
+    } catch (e) { flash("收录失败：" + (e as Error).message); }
+  }, [flash]);
+
   const exportCanvas = useCallback(() => {
-    const cv = toObsidianCanvas(nodesRef.current, edgesRef.current);
+    const cv = toObsidianCanvas(nodesRef.current, edgesRef.current, { name: wfName, generatedAt: new Date().toISOString() });
     const blob = new Blob([JSON.stringify(cv, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -223,7 +237,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
     a.click();
     URL.revokeObjectURL(a.href);
     flash("已导出 .canvas（拖进 Obsidian 即可打开）");
-  }, [flash]);
+  }, [flash, wfName]);
 
   // ── P3 persistence: save (workflow.json + .canvas mirror) / open / list
   const reloadSaved = useCallback(async () => {
@@ -262,7 +276,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
 
   const selected = nodes.find((n) => n.id === selectedId) || null;
 
-  const actions = useMemo(() => ({ runNode }), [runNode]);
+  const actions = useMemo(() => ({ runNode, openMedia: setLightbox }), [runNode]);
 
   return (
     <CanvasActionsContext.Provider value={actions}>
@@ -298,6 +312,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}
+          isValidConnection={isValidConnection}
           onNodeClick={(_, n) => setSelectedId(n.id)}
           onPaneClick={() => setSelectedId(null)}
           fitView
@@ -322,6 +337,7 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
               onParam={(k, v) => patchNode(selected.id, { params: { ...selected.data.params, [k]: v } })}
               onData={(patch) => patchNode(selected.id, patch)}
               onRun={() => runNode(selected.id)}
+              onPin={() => pinNode(selected.id)}
               onDelete={deleteSelected}
             />
           )}
@@ -333,17 +349,20 @@ function CanvasInner({ characters }: { characters: CharacterCard[] }) {
       <p className="text-[11px] mt-2" style={{ color: "var(--ink-soft)" }}>
         拖空白处平移 · 滚轮缩放 · 拖节点移动 · 从右侧 ○ 拖到左侧 ○ 连线 · 「运行全部」按依赖顺序真调 vault-media MCP（图节点产物自动喂给下游视频节点）
       </p>
+
+      {lightbox && <MediaLightbox item={lightbox} onClose={() => setLightbox(null)} />}
     </CanvasActionsContext.Provider>
   );
 }
 
-function Inspector({ node, characters, onPrompt, onParam, onData, onRun, onDelete }: {
+function Inspector({ node, characters, onPrompt, onParam, onData, onRun, onPin, onDelete }: {
   node: Node<StudioNodeData>;
   characters: CharacterCard[];
   onPrompt: (p: string) => void;
   onParam: (k: string, v: unknown) => void;
   onData: (patch: Partial<StudioNodeData>) => void;
   onRun: () => void;
+  onPin: () => void;
   onDelete: () => void;
 }) {
   const d = node.data;
@@ -409,6 +428,9 @@ function Inspector({ node, characters, onPrompt, onParam, onData, onRun, onDelet
             {d.variant === "concat" ? "✂ 合成此节点" : `✦ ${d.status === "done" ? "重跑此节点" : "生成此节点"}`}
           </button>
         )}
+        {d.status === "done" && d.resultUrl && (
+          <button className="btn" onClick={onPin}>📌 收录到 vault（URL 表）</button>
+        )}
         <button className="btn btn-danger" onClick={onDelete}>🗑 删除节点</button>
       </div>
     </>
@@ -452,6 +474,9 @@ const CANVAS_CSS = `
 .rf-preview{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/10;background:var(--surface-sunken);}
 .rf-media{width:100%;height:100%;object-fit:cover;display:block;}
 .rf-meta{position:absolute;left:0;right:0;bottom:0;font-family:var(--font-mono);font-size:8.5px;color:#fff;padding:3px 6px;background:linear-gradient(transparent,rgba(0,0,0,.5));}
+.rf-result{cursor:pointer;}
+.rf-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:14px;padding-left:2px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:background .15s,transform .15s;}
+.rf-result:hover .rf-play{background:var(--accent);transform:translate(-50%,-50%) scale(1.08);}
 .rf-error{font-size:11px;color:var(--err);background:#fbeeee;border:1px solid #eccaca;border-radius:8px;padding:8px;line-height:1.4;}
 .rf-gen{width:100%;font-size:12px;padding:7px;}
 .rf-chips{display:flex;flex-wrap:wrap;gap:4px;}
