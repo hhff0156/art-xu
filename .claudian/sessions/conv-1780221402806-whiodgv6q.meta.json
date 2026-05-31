@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780221402806-whiodgv6q",
+  "providerId": "claude",
+  "title": "Continue developing reveal.js presentation project",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780221402806,
+  "updatedAt": 1780223826691,
+  "lastResponseAt": 1780223826691,
+  "sessionId": "cc453075-d3a6-45ea-8c72-e1c948162870",
+  "providerState": {
+    "providerSessionId": "cc453075-d3a6-45ea-8c72-e1c948162870"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 88,
+    "cacheReadInputTokens": 220531,
+    "contextWindow": 1000000,
+    "contextTokens": 220621,
+    "percentage": 22,
+    "contextWindowIsAuthoritative": true
+  }
+}

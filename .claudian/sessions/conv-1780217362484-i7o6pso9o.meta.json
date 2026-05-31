@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780217362484-i7o6pso9o",
+  "providerId": "claude",
+  "title": "打开视频工作台画布页面",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780217362485,
+  "updatedAt": 1780222892261,
+  "lastResponseAt": 1780222730432,
+  "sessionId": "60cfe80b-a952-4541-8fca-bda67200567f",
+  "providerState": {
+    "providerSessionId": "60cfe80b-a952-4541-8fca-bda67200567f"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 945,
+    "cacheReadInputTokens": 337207,
+    "contextWindow": 1000000,
+    "contextTokens": 338154,
+    "percentage": 34,
+    "contextWindowIsAuthoritative": true
+  }
+}

@@ -2745,3 +2745,70 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-05-31 18:13:46 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/governance/claude-workflows-rule` — DELETE
+
+---
+
+## 2026-05-31 18:17:04 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/docs/video-studio-canvas` → `refs/heads/docs/video-studio-canvas` (new branch, last 20 commits)
+
+**Commits:**
+
+- `2374580` docs(video-studio): document canvas tab + video-node play button — marx
+- `f73f77a` feat(video-studio): unified canvas core + 手动 pin 路由 (#58) — nbswgn100k-boop
+- `bdf13af` Merge pull request #56 from swgn100k/feat/video-canvas-tab — nbswgn100k-boop
+- `d27ca0f` chore(video-studio): sync PR branch to current source before merge — marx
+- `b1e0cf1` feat(video-studio): canvas persistence (P3) + character & concat nodes (P4) — marx
+- `9e3c0df` feat(video-studio): headless canvas Agent API + daily budget cap — marx
+- `76d6b5e` feat(video-studio): add node-canvas tab with live MCP generation — marx
+- `6bd7e5e` Merge pull request #54 from swgn100k/chore/workstations-skills-board-hardening-20260530 — nbswgn100k-boop
+- `406d008` chore(workstations): migrate eslint to flat-config-only — marx
+- `a81de86` fix(poster-studio-web): correct Studio.tsx kind reference — marx
+- `21e73bd` chore(skills): align versions licenses and board metadata — marx
+- `f1a89f1` fix(workstations): align ports and harden setup docs — marx
+- `4ad1697` chore(skills-board): make port registry checks authoritative — marx
+- `fd7daee` Governance cleanup batch · 2026-05-30 (Codex audit execution) (#45) — nbswgn100k-boop
+- `3509907` fix(transmodal-workstation): open-folder 注释 VAULT_PATH → VAULT_ROOT — marx
+- `1050777` feat(transmodal-workstation): 双向 merge v0.2 — 多工作台启动器 ↔ star 媒体功能 — marx
+- `1a48e2b` feat(银河遗纪): 六派系图标补单色+徽章定稿(18图) — marx
+- `c5c55ff` feat(transmodal-workstation): 代码块加 Claude 式一键复制按钮 — marx
+- `af45d9e` chore(skill进化): 4 提案标记已通过 + 起草落地确认 — marx
+- `d5a7e60` docs(gitignore): 注释「8 人团队」改为「全员」避免人数过时 — marx
+
+---
+
+## 2026-05-31 18:43:01 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/marx/wip-20260531` → `refs/heads/marx/wip-20260531` (new branch, last 20 commits)
+
+**Commits:**
+
+- `1e1a966` docs(vault-delta-audit): 标记 v0.3 Backlink 相 = 实跑验证通过 — marx
+- `76d6943` chore(rename-verify): 移除 throwaway 夹具——v0.3 Backlink 相已实跑验证通过 — marx
+- `58f61be` test(rename-verify): 临时夹具——验证 vault-delta-audit v0.3 Backlink 相 — marx
+- `6cdd0aa` chore(drafts): 收尾前 wip 落定（自由区草稿 + 会话元数据） — marx
+- `29f882d` vault backup: 2026-05-31 17:30:15 — marx
+- `f3bbc8b` docs(copywriting-canvas): schema §4/§9 对齐 producedAt 确定性派生（非墙钟） — marx
+- `63694cd` docs(handoff): 整夜工作交接 + 分支解缠指引 — marx
+- `d0a4b23` vault backup: 2026-05-31 13:59:15 — marx
+- `e07b776` docs(vault-delta-audit): 走查报告 + v0.3 落修记录 — marx
+- `cdfa9b6` feat(vault-delta-audit): v0.3 rename 反链兜底 + 走查修复 — marx
+- `be554d6` feat(video-studio): unified canvas core + manual pin (batch-2/3) — marx
+- `4ad322a` feat(video-studio): harden media-bridge + canvas mirror provenance — marx
+- `82ef49c` docs(governance): 草案状态对齐——patch 已应用(6770a1a)，仅剩 push 开 PR — marx
+- `5fb4867` docs(governance): 起草 .claude/workflows/ 治理规则 PR 草案 — marx
+- `6770a1a` docs(governance): 明确 .claude/workflows/ 写权限等级等同 .claude/skills/ — marx
+- `137b77f` chore(video-studio): suppress 3 lint advisories in CanvasTab (canvas now committed) — marx
+- `5b6c7aa` feat(video-studio): canvas persistence (P3) + character & concat nodes (P4) — marx
+- `fcb53b5` feat(video-studio): headless canvas Agent API + daily budget cap — marx
+- `064d2d8` chore(studios): suppress 5 accepted set-state-in-effect advisories — marx
+- `ac309f5` feat(video-studio): add node-canvas tab with live MCP generation — marx
+
+---
