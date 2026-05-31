@@ -2812,3 +2812,213 @@ aliases: [Push 日志, git push log]
 - `ac309f5` feat(video-studio): add node-canvas tab with live MCP generation — marx
 
 ---
+
+## 2026-06-01 00:46:12 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `6d57562` docs(工作技能沉淀): 交付清单 §6 改记按 marx 指示推送 — marx
+- `d91b5ae` docs(工作技能沉淀): 交付清单补记 git/push 实际结果 — marx
+- `0ab1c02` docs(工作技能沉淀): 媒体生成域落地 + 改名 手艺填报→工作技能沉淀 — marx
+- `7f5da2e` docs(手艺填报): 全员手艺填报 campaign 脚手架(SOP+模板+看板+话术) — marx
+- `387b278` Merge remote-tracking branch 'origin/main' — marx
+- `66ac0c1` vault backup: 2026-05-31 21:42:58 — marx
+- `b2b2e96` chore(drafts): 归位 governance 缠绕分支全部自由区工作到 main（收尾） — marx
+- `9647919` docs(canvas): 文案画布 P0 实现保真走查（补语义 message） — marx
+- `719f09d` docs(vault-delta-audit): 走查报告 + v0.3 落修记录 — marx
+- `18a5a15` feat(vault-delta-audit): v0.3 rename 反链兜底 + 走查修复 — marx
+- `6046f68` merge: reconcile origin/main into main (-s ours) — marx
+- `137b77f` chore(video-studio): suppress 3 lint advisories in CanvasTab (canvas now committed) — marx
+- `5b6c7aa` feat(video-studio): canvas persistence (P3) + character & concat nodes (P4) — marx
+- `fcb53b5` feat(video-studio): headless canvas Agent API + daily budget cap — marx
+- `064d2d8` chore(studios): suppress 5 accepted set-state-in-effect advisories — marx
+- `ac309f5` feat(video-studio): add node-canvas tab with live MCP generation — marx
+- `b21777d` comfyui-mcp: prefix tool names with comfyui_ to avoid generate_image collision — marx
+- `e05441e` chore(attachments): consolidate 图片URL.md to one 登记表 + one 预览区 — marx
+- `eced825` docs(onboarding): fix 生图生视频 §3 to CLAUDE.md COS-URL flow — marx
+- `295d689` chore(studios): clear ESLint dead-code / naming / escaping findings — marx
+- `1939c53` fix(video-studio): robust registry marker match (## 预览区 + ## 预览) — marx
+- `80c4a0e` comfyui-mcp: rewrite server to FastMCP (real MCP Streamable HTTP) — marx
+- `8c6317a` fix(video-studio): surface lost task on 404 poll instead of perpetual spinner — marx
+- `f324f77` chore(claudian): 升级 Claudian 插件 2.0.16 → 2.0.18 — marx
+- `3fe1510` vault backup: 2026-05-30 18:06:51 — marx
+- `788fbd0` feat(transmodal): 主题曲大师 chat 壳 via /s/jingle-master + 多会话支持 — marx
+- `079df12` feat(poster-studio-web): TopBar 加 + 新会话 / 清空当前 — marx
+- `b377a13` feat(video-studio-web): TopBar 加 + 新会话 / 清空当前 — marx
+- `e3595bf` feat(skills-frontend): 加 + 新会话按钮 + 引入 conv 维度 — marx
+
+**Changes:**
+
+```
+ .battle/battle.md                                  |   53 +
+ .../source/app/api/generate/route.ts               |    3 -
+ .../source/app/components/GalleryDrawer.tsx        |    1 +
+ .../source/app/components/MotionTab.tsx            |    1 +
+ .../source/app/components/PromptPreview.tsx        |    1 +
+ .../source/app/components/Studio.tsx               |   50 +-
+ .../source/app/components/TopBar.tsx               |   35 +-
+ .../skills/poster-studio-web/source/lib/config.ts  |    1 -
+ .claude/skills/skills-frontend/index.html          |   59 +-
+ .../source/app/components/ChatView.tsx             |    7 +-
+ .../source/lib/workstations.ts                     |    8 +-
+ .../skills/video-studio-web/source/lib/canvas.ts   |   34 +-
+ .../video-studio-web/source/lib/media-bridge.ts    |   23 +-
+ .../video-studio-web/source/lib/workflow-store.ts  |    2 +-
+ .../claudian-settings.json.bak-20260530-165934     |   88 +
+ .../conv-1780071123069-asjxxx3y6.meta.json         |    2 +-
+ .../conv-1780071497943-xqpxlszu9.meta.json         |   18 +-
+ .../conv-1780071876492-a8lcw85mt.meta.json         |  297 +-
+ .../conv-1780071913248-6tnedoz3k.meta.json         |   17 +-
+ .../conv-1780111028283-a34g0r6it.meta.json         |   13 +
+ .../conv-1780111042255-w1zuutu3r.meta.json         |   23 +
+ .../conv-1780112034967-5snpo8dx2.meta.json         |   23 +
+ .../conv-1780112496660-cfe6kf8ku.meta.json         |   23 +
+ .../conv-1780115614888-brq5ve2j0.meta.json         | 3118 ++++++++
+ .../conv-1780118109288-ofxcpma3g.meta.json         |   23 +
+ .../conv-1780123080055-djbizl0x9.meta.json         |   23 +
+ .../conv-1780123530852-3kec9ss33.meta.json         |  499 ++
+ .../conv-1780133162741-alwmgrafl.meta.json         |   23 +
+ .../conv-1780144444790-wnthjupo2.meta.json         |  312 +
+ .../conv-1780217362484-i7o6pso9o.meta.json         |   23 +
+ .../conv-1780221402806-whiodgv6q.meta.json         |   23 +
+ .../conv-1780223040226-b8g0aw1xt.meta.json         | 2196 ++++++
+ .obsidian/plugins/claudian/main.js                 | 7455 +++++++++++---------
+ .obsidian/plugins/claudian/manifest.json           |    2 +-
+ .obsidian/plugins/claudian/styles.css              |   32 +
+ 00_Team/Onboarding/生图生视频-Claudian接入.md      |    6 +-
+ .../marx/.video-studio/budget/2026-05-30.json      |   19 +
+ .../marx/.video-studio/budget/2026-05-31.json      |   31 +
+ 20_Members/marx/.video-studio/gallery.jsonl        |    8 +
+ .../marx/.video-studio/workflows/赛博雨夜分镜.json |   45 +
+ 20_Members/marx/Claudian-apiyi-兜底切换备忘.md     |   93 +
+ .../Drafts/2026-05-30-obsidian-vault-battle-bus.md |  369 +
+ .../AI-Film-Ops-post16-sidecar-v0-20260530.md      |  218 +
+ ...lm-Ops-post16-sidecar-v0.2-实现细则-20260530.md |  247 +
+ .../CLAUDE-md-workflows治理规则-PR草案-20260530.md |   86 +
+ .../Claude-Dynamic-Workflows-辩论-20260530.md      |  136 +
+ ...aude-GPT-worktree与AI电影全流程辩论-20260530.md |  334 +
+ 20_Members/marx/Drafts/Vault自动审查/.state.json   |   14 +
+ ...obsidian-md-to-revealjs-mermaid竞态-20260531.md |  109 +
+ .../marx/Drafts/[提案]AI味检测门与eval-20260530.md |  111 +
+ ...entity_scan是否并入ip-canon-lint-决策-20260531.md |   65 +
+ .../Drafts/[提案]作家风格大师-量化升级-20260530.md |  115 +
+ .../marx/Drafts/[提案]实体出现扫描器-20260530.md   |   96 +
+ .../[提案]故事state连续性快照模板-20260530.md      |  102 +
+ .../2026-05-30-obsidian-vault-battle-review.html   |  325 +
+ .../marx/Drafts/_battle-bus-review-out/style.css   |  511 ++
+ 20_Members/marx/Drafts/_测试流程说明-20260531.md   |   54 +
+ .../marx/Drafts/ai_slop_gate-test/neg-干净.md      |    1 +
+ .../marx/Drafts/ai_slop_gate-test/pos-堆砌.md      |    1 +
+ .../marx/Drafts/ai_slop_gate-test/pos-翻译腔.md    |    1 +
+ .../杀手锏四-AI味门实测findings-20260531.md        |   74 +
+ 20_Members/marx/Drafts/ai_slop_gate.py             |  206 +
+ 20_Members/marx/Drafts/comfyui-mcp-mvp/README.md   |  148 +
+ .../Drafts/comfyui-mcp-mvp/client/mcp.json.snippet |   13 +
+ .../Drafts/comfyui-mcp-mvp/docs/角色卡填写指南.md  |  165 +
+ .../marx/Drafts/comfyui-mcp-mvp/docs/部署指南.md   |  278 +
+ .../comfyui-mcp-mvp/server/comfyui_client.py       |   89 +
+ .../Drafts/comfyui-mcp-mvp/server/comfyui_mcp.py   |  336 +
+ .../comfyui-mcp-mvp/server/config.example.yaml     |   60 +
+ .../Drafts/comfyui-mcp-mvp/server/cos_uploader.py  |   75 +
+ .../Drafts/comfyui-mcp-mvp/server/requirements.txt |    6 +
+ .../marx/Drafts/comfyui-mcp-mvp/server/run.py      |   36 +
+ .../Drafts/comfyui-mcp-mvp/server/worker_pool.py   |  186 +
+ .../comfyui-mcp-mvp/server/workflow_builder.py     |  358 +
+ .../comfyui-mcp-mvp/templates/character_card.md    |   68 +
+ .../comfyui-mcp-mvp/templates/lora_metadata.md     |   66 +
+ .../Drafts/comfyui-mcp-mvp/templates/scene_card.md |   73 +
+ .../comfyui-mcp-mvp/workers/install_comfyui.py     |  286 +
+ .../workers/required_custom_nodes.txt              |   14 +
+ .../workers/start_worker_service.md                |  111 +
+ .../marx/Drafts/copywriting-canvas/README.md       |  181 +
+ .../marx/Drafts/copywriting-canvas/p0-test-plan.md |  248 +
+ .../marx/Drafts/copywriting-canvas/prototype.html  |  953 +++
+ .../Drafts/copywriting-canvas/sample-export.canvas |  166 +
+ .../Drafts/copywriting-canvas/sample-layout.json   |   49 +
+ .../Drafts/copywriting-canvas/sample-workflow.json |  288 +
+ .../marx/Drafts/copywriting-canvas/schema.md       |  398 ++
+ .../Q3实测findings-充电宝-20260531.md              |   69 +
+ .../充电宝-entities/AirPods Max 男.md              |    4 +
+ .../entity_scan-test/充电宝-entities/充电宝.md     |    4 +
+ .../entity_scan-test/充电宝-entities/林雯.md       |    5 +
+ .../充电宝-entities/浅粉色西装姑娘.md              |    4 +
+ .../entity_scan-test/充电宝-entities/父母.md       |    4 +
+ .../entity_scan-test/充电宝-entities/男友.md       |    4 +
+ .../entity_scan-test/充电宝-entities/老周.md       |    4 +
+ .../entity_scan-test/充电宝-entities/老板.md       |    4 +
+ .../entity_scan-test/充电宝-entities/老钱风男.md   |    4 +
+ .../entity_scan-test/充电宝-entities/闺蜜.md       |    4 +
+ .../entity_scan-test/充电宝-prose/充电宝小说.md    |  789 +++
+ .../Drafts/entity_scan-test/充电宝-出现报告.md     |   81 +
+ .../跑鞋-canon试点/_README试点说明.md              |   52 +
+ .../Drafts/entity_scan-test/跑鞋-canon试点/医生.md |    9 +
+ .../Drafts/entity_scan-test/跑鞋-canon试点/导师.md |    9 +
+ .../Drafts/entity_scan-test/跑鞋-canon试点/师妹.md |   13 +
+ .../Drafts/entity_scan-test/跑鞋-canon试点/林晓.md |   14 +
+ .../Drafts/entity_scan-test/跑鞋-canon试点/父亲.md |   12 +
+ .../Drafts/entity_scan-test/跑鞋-canon试点/跑鞋.md |    9 +
+ .../Drafts/entity_scan-test/跑鞋-prose/跑鞋小说.md |  634 ++
+ .../marx/Drafts/entity_scan-test/跑鞋-出现报告.md  |   55 +
+ 20_Members/marx/Drafts/entity_scan.py              |  340 +
+ 20_Members/marx/Drafts/run_tests.py                |  321 +
+ .../Drafts/style_linter-test/style-card-跑鞋.txt   |    8 +
+ .../杀手锏一-style_linter实测findings-20260531.md  |   60 +
+ .../marx/Drafts/style_linter-test/翻译腔样例.md    |    1 +
+ 20_Members/marx/Drafts/style_linter.py             |  243 +
+ .../marx/Drafts/vault-delta-audit-报告-20260530.md |   60 +
+ .../Drafts/vault-delta-audit-试点设计-20260530.md  |  106 +
+ .../marx/Drafts/vault-delta-audit-走查-20260530.md |   58 +
+ .../vault数据外泄威胁模型与成员离场SOP-20260530.md |  132 +
+ .../全员工作技能沉淀汇总-SOP-草稿-20260531.md      |  144 +
+ .../Drafts/多机vault协作SOP-20260530/README.md     |  285 +
+ .../canon-guard-pre-commit.py                      |   83 +
+ .../marx/Drafts/媒体体系-修复提案-20260530.md      |   74 +
+ .../媒体生产落盘制度/云端出图模型脾气手册-模板.md  |   77 +
+ .../Drafts/媒体生产落盘制度/媒体工作日志-模板.md   |   51 +
+ .../媒体生产落盘制度/本地出图产线-Runbook-模板.md  |   76 +
+ .../媒体技巧卡片-图片-模板.md                      |   71 +
+ .../媒体技巧卡片-视频-模板.md                      |   71 +
+ .../Drafts/工作技能沉淀-交付与推行清单-20260531.md |   59 +
+ .../Drafts/工作技能沉淀-发起话术-草稿-20260531.md  |   45 +
+ .../Drafts/工作技能沉淀-汇总看板-草稿-20260531.md  |  101 +
+ .../工作技能沉淀卡-模板-草稿-20260531.md.template  |   66 +
+ .../提案-CLAUDE瘦身与lessons路径修正-20260531.md   |  171 +
+ .../marx/Drafts/提案-lessons落点决策树-20260531.md |  154 +
+ 20_Members/marx/Drafts/整夜工作交接-20260531.md    |   84 +
+ .../marx/Drafts/本地AI集群-启动前归档-20260530.md  |  521 ++
+ 20_Members/marx/Drafts/概念设计画布-第2轮走查.md   |  122 +
+ .../Drafts/概念设计画布-辩论与评审-20260530.md     |  190 +
+ .../P1-codex-review-hook/proposal.md               |   28 +-
+ .../P2-governance-signature/CLAUDE.md.diff         |   88 +-
+ .../P2-governance-signature/proposal.md            |  206 +-
+ .../marx/Drafts/治理升级-P1P2-20260530/README.md   |   28 +
+ .../Drafts/治理升级-P1P2-20260530/落地操作清单.md  |  126 +-
+ 20_Members/marx/Drafts/画布原型走查-20260531.md    |   58 +
+ 20_Members/marx/Drafts/视频画布-产品化proposal.md  |  227 +
+ .../Drafts/视频画布-统一核与加固-patch-20260530.md |  967 +++
+ ...�纪-Logo库-§4b-无派系四政体徽-增补草稿-20260530.md |  122 +
+ ...��-名词索引-§VIII-无派系徽备注-增补草稿-20260530.md |   69 +
+ .../marx/attachments/concept-designer-log.md       |   37 +
+ 20_Members/marx/attachments/图片URL.md             |   45 +-
+ 20_Members/marx/attachments/视频URL.md             |    5 +
+ 20_Members/marx/claudian-apiyi-fallback/README.md  |   92 +
+ .../claude-apiyi-fallback.py                       |  206 +
+ .../marx/prototypes/concept-canvas-prototype.html  |  635 ++
+ .../marx/prototypes/vault-delta-audit.workflow.js  |  289 +
+ .../marx/prototypes/video-canvas-prototype.html    |  581 ++
+ 20_Members/marx/push-log.md                        |  274 +
+ 20_Members/marx/scripts/run_video_workflow.py      |   87 +
+ 20_Members/marx/video-canvas-agent-api.md          |   81 +
+ 20_Members/marx/video-canvas/赛博雨夜分镜.canvas   |   10 +
+ ...长篇小说AI工具-团队演示稿-20260530.reveal.js.html |  779 ++
+ .../marx/中文长篇小说AI工具-图示方案-20260530.md   |  305 +
+ .../marx/中文长篇小说AI工具-演示稿源-20260530.md   |  309 +
+ ...�文长篇小说AI工具横评与vault融合方案-20260530.md |  238 +
+ 20_Members/marx/银河遗纪-无派系四政体徽-定调.md    |  306 +
+ 165 files changed, 30493 insertions(+), 3805 deletions(-)
+```
+
+---

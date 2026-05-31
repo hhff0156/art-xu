@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780236983765-2zzitaufd",
+  "providerId": "claude",
+  "title": "离职员工文案经验沉淀至Vault方案设计",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780236983765,
+  "updatedAt": 1780240540516,
+  "lastResponseAt": 1780240531456,
+  "sessionId": "cf53254e-7359-4069-8670-78c93a55e1db",
+  "providerState": {
+    "providerSessionId": "cf53254e-7359-4069-8670-78c93a55e1db"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 131,
+    "cacheCreationInputTokens": 1466,
+    "cacheReadInputTokens": 246027,
+    "contextWindow": 1000000,
+    "contextTokens": 247624,
+    "percentage": 25,
+    "contextWindowIsAuthoritative": true
+  }
+}

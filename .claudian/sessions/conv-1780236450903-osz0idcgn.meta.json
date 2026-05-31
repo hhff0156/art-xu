@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780236450903-osz0idcgn",
+  "providerId": "claude",
+  "title": "打开九层模型笔记",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780236450903,
+  "updatedAt": 1780236637533,
+  "lastResponseAt": 1780236543009,
+  "sessionId": "a817f7d8-dd35-4678-9f99-ff3509391101",
+  "providerState": {
+    "providerSessionId": "a817f7d8-dd35-4678-9f99-ff3509391101"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 963,
+    "cacheReadInputTokens": 57949,
+    "contextWindow": 1000000,
+    "contextTokens": 58914,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}
