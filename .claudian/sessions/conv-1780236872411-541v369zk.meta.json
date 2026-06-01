@@ -4,8 +4,8 @@
   "title": "Preserve departing team video generation knowledge",
   "titleGenerationStatus": "success",
   "createdAt": 1780236872411,
-  "updatedAt": 1780246022917,
-  "lastResponseAt": 1780246022917,
+  "updatedAt": 1780274715006,
+  "lastResponseAt": 1780274715006,
   "sessionId": "927a7fd1-9a3b-4f2f-9d07-7571855bfafe",
   "providerState": {
     "providerSessionId": "927a7fd1-9a3b-4f2f-9d07-7571855bfafe",
@@ -1216,12 +1216,12 @@
   },
   "usage": {
     "model": "claude-opus-4-8[1m]",
-    "inputTokens": 2,
-    "cacheCreationInputTokens": 962,
-    "cacheReadInputTokens": 434987,
+    "inputTokens": 131,
+    "cacheCreationInputTokens": 4766,
+    "cacheReadInputTokens": 470699,
     "contextWindow": 1000000,
-    "contextTokens": 435951,
-    "percentage": 44,
+    "contextTokens": 475596,
+    "percentage": 48,
     "contextWindowIsAuthoritative": true
   }
 }

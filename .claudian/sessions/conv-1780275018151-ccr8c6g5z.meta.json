@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780275018151-ccr8c6g5z",
+  "providerId": "claude",
+  "title": "Debug视频生成工作流报错问题",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780275018151,
+  "updatedAt": 1780275598726,
+  "lastResponseAt": 1780275598726,
+  "sessionId": "41ffc606-faf4-44cf-8c0f-15e64ba0f025",
+  "providerState": {
+    "providerSessionId": "41ffc606-faf4-44cf-8c0f-15e64ba0f025"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 843,
+    "cacheReadInputTokens": 108272,
+    "contextWindow": 1000000,
+    "contextTokens": 109117,
+    "percentage": 11,
+    "contextWindowIsAuthoritative": true
+  }
+}

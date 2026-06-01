@@ -1,0 +1,22 @@
+{
+  "id": "conv-1780274503127-1o3dt0uir",
+  "providerId": "claude",
+  "title": "Debug AI digest飞书推送失败",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780274503127,
+  "updatedAt": 1780274519762,
+  "lastResponseAt": 1780274519762,
+  "sessionId": "fb384484-3660-4c22-a0b9-dc9a39a6c959",
+  "providerState": {
+    "providerSessionId": "fb384484-3660-4c22-a0b9-dc9a39a6c959"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 14810,
+    "cacheCreationInputTokens": 10798,
+    "cacheReadInputTokens": 20094,
+    "contextWindow": 1000000,
+    "contextTokens": 45702,
+    "percentage": 5
+  }
+}

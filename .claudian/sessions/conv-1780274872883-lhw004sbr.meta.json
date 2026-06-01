@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780274872883-lhw004sbr",
+  "providerId": "claude",
+  "title": "排查 Canvas 提示词无生成按钮问题",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780274872883,
+  "updatedAt": 1780275326566,
+  "lastResponseAt": 1780275326566,
+  "sessionId": "744e1d3c-c8a6-47c8-9c21-519c6ebf5c0d",
+  "providerState": {
+    "providerSessionId": "744e1d3c-c8a6-47c8-9c21-519c6ebf5c0d"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 484,
+    "cacheReadInputTokens": 94903,
+    "contextWindow": 1000000,
+    "contextTokens": 95389,
+    "percentage": 10,
+    "contextWindowIsAuthoritative": true
+  }
+}

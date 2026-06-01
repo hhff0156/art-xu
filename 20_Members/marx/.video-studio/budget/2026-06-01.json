@@ -1,0 +1,13 @@
+{
+  "date": "2026-06-01",
+  "capUsd": 100,
+  "spentUsd": 0.04,
+  "calls": [
+    {
+      "ts": "2026-06-01T00:49:19.533Z",
+      "tool": "generate_image",
+      "usd": 0.04,
+      "source": "ui"
+    }
+  ]
+}

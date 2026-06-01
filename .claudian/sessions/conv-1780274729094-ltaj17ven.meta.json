@@ -1,0 +1,22 @@
+{
+  "id": "conv-1780274729094-ltaj17ven",
+  "providerId": "claude",
+  "title": "打开 Obsidian 画布文件",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780274729094,
+  "updatedAt": 1780274791563,
+  "lastResponseAt": 1780274791563,
+  "sessionId": "d1f8a342-424b-40c3-95c6-697814e4d3e1",
+  "providerState": {
+    "providerSessionId": "d1f8a342-424b-40c3-95c6-697814e4d3e1"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 14810,
+    "cacheCreationInputTokens": 10783,
+    "cacheReadInputTokens": 20094,
+    "contextWindow": 1000000,
+    "contextTokens": 45687,
+    "percentage": 5
+  }
+}
