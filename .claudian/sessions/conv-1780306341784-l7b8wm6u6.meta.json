@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780306341784-l7b8wm6u6",
+  "providerId": "claude",
+  "title": "Add Lark doc link to Volcano Engine app",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780306341784,
+  "updatedAt": 1780309328793,
+  "lastResponseAt": 1780309328793,
+  "sessionId": "11e94b0a-5192-4092-a973-20dbf5fae40c",
+  "providerState": {
+    "providerSessionId": "11e94b0a-5192-4092-a973-20dbf5fae40c"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 317,
+    "cacheReadInputTokens": 165967,
+    "contextWindow": 1000000,
+    "contextTokens": 166286,
+    "percentage": 17,
+    "contextWindowIsAuthoritative": true
+  }
+}

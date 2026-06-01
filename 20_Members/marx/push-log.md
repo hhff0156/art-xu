@@ -3148,3 +3148,35 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-06-01 17:43:45 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `6b0ad89` vault backup: 2026-06-01 16:38:33 — marx
+
+**Changes:**
+
+```
+ .../conv-1780274872883-lhw004sbr.meta.json         |   2 +-
+ .../conv-1780275018151-ccr8c6g5z.meta.json         |  12 +-
+ .../conv-1780275154758-v2zsxcb7q.meta.json         |  12 +-
+ .../conv-1780285133817-gw16vd4nz.meta.json         | 387 ++++++++++++++++
+ .../conv-1780287050441-s93ks6buj.meta.json         | 507 +++++++++++++++++++++
+ .../conv-1780288456825-ot1v5nveb.meta.json         |  23 +
+ .../conv-1780294721752-x1k86n3so.meta.json         |  23 +
+ .../conv-1780296892729-uep351rdr.meta.json         |  23 +
+ .../Drafts/工作技能沉淀-发起话术-草稿-20260531.md  |  24 +-
+ .../火山API调用整体优化-整改方案-20260601.md       | 247 ++++++++++
+ 20_Members/marx/Drafts/火山API防护/quota.db        | Bin 0 -> 12288 bytes
+ 20_Members/marx/Drafts/火山API防护/quota.py        | 330 ++++++++++++++
+ 20_Members/marx/push-log.md                        |  78 ++++
+ 20_Members/marx/skills-board/PORT-REGISTRY.md      |   1 +
+ 20_Members/marx/工作技能沉淀-工作台/README.md      |  58 +++
+ 15 files changed, 1703 insertions(+), 24 deletions(-)
+```
+
+---

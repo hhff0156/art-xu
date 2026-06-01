@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780311181254-imuh3helo",
+  "providerId": "claude",
+  "title": "添加工作技能沉淀工作台审阅按钮",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780311181255,
+  "updatedAt": 1780312672183,
+  "lastResponseAt": 1780312672183,
+  "sessionId": "3c260cf9-3fb3-49f7-ac2a-bd40b14bd989",
+  "providerState": {
+    "providerSessionId": "3c260cf9-3fb3-49f7-ac2a-bd40b14bd989"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 1028,
+    "cacheReadInputTokens": 110544,
+    "contextWindow": 1000000,
+    "contextTokens": 111574,
+    "percentage": 11,
+    "contextWindowIsAuthoritative": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780305503490-vfrs598cg",
+  "providerId": "claude",
+  "title": "生成审阅团队技能沉淀的前端页面",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780305503490,
+  "updatedAt": 1780308118869,
+  "lastResponseAt": 1780308118869,
+  "sessionId": "8908d3a5-0671-475c-8d2c-cab8623f7919",
+  "providerState": {
+    "providerSessionId": "8908d3a5-0671-475c-8d2c-cab8623f7919"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 1299,
+    "cacheReadInputTokens": 166714,
+    "contextWindow": 1000000,
+    "contextTokens": 168015,
+    "percentage": 17,
+    "contextWindowIsAuthoritative": true
+  }
+}

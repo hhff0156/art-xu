@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780311482358-roizm2jvw",
+  "providerId": "claude",
+  "title": "查询Claude账号订阅剩余天数并设置提醒",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780311482358,
+  "updatedAt": 1780311878721,
+  "lastResponseAt": 1780311878721,
+  "sessionId": "1b330fe3-7aff-4725-9999-cfaf3b0aad59",
+  "providerState": {
+    "providerSessionId": "1b330fe3-7aff-4725-9999-cfaf3b0aad59"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 518,
+    "cacheReadInputTokens": 65411,
+    "contextWindow": 1000000,
+    "contextTokens": 65931,
+    "percentage": 7,
+    "contextWindowIsAuthoritative": true
+  }
+}

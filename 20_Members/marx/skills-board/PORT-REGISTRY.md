@@ -3,7 +3,7 @@ type: registry
 title: 本机 skill localhost 端口分配表
 status: active
 created: 2026-05-28
-updated: 2026-05-29
+updated: 2026-06-01
 tags: [skill-registry, port-registry]
 ---
 
@@ -35,6 +35,7 @@ tags: [skill-registry, port-registry]
 | 7878 | concept-designer | Python | 概念设计 webapp | `scripts/server.py`(`PORT=` 可覆盖) | 已隔离 |
 | 8731 | skills-frontend | Python | 文案工作台 / IP 创作 dry-run 面板 | `WORKSTATION_USER=<你> python .claude/skills/skills-frontend/server.py` | 团队 skill(user/IP 自适应);8731 被占自动顺延到 8740(skills-board 迁走后 8740 已空) |
 | 8765 | 工作技能沉淀-工作台 | Python | 工作技能沉淀 campaign 操作台(实时扫卡/按人进度/维度盲区/评审队列/催办) | `python3 server.py`(在 `20_Members/marx/工作技能沉淀-工作台/`;`PORT=` 可覆盖) | marx 自由区个人工具,非团队 skill;只读 vault 不写盘;2026-06-01 领位 |
+| 8766 | 提报审阅台 | Python | 审阅成员经 PR 提报的工作技能沉淀/lessons(只读拉 PR 分支渲染全文 + Approve/评论/Request changes/Merge 入库) | `python3 server.py`(在 `20_Members/marx/提报审阅台/`;`PORT=` 可覆盖) | marx 自由区个人工具,非团队 skill;git fetch+show 只读 PR 分支,不切 HEAD/不动工作树;2026-06-01 领位 |
 
 ## 非本机 app 的端口引用(不在隔离范围,仅备注)
 
