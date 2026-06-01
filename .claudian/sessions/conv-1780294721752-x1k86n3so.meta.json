@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780294721752-x1k86n3so",
+  "providerId": "claude",
+  "title": "查询IP地址115.238.159.62的地理位置",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780294721753,
+  "updatedAt": 1780299807883,
+  "lastResponseAt": 1780299807883,
+  "sessionId": "88aea1aa-f8fc-46c4-8de5-5f2b6fc65335",
+  "providerState": {
+    "providerSessionId": "88aea1aa-f8fc-46c4-8de5-5f2b6fc65335"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 6218,
+    "cacheReadInputTokens": 157648,
+    "contextWindow": 1000000,
+    "contextTokens": 163868,
+    "percentage": 16,
+    "contextWindowIsAuthoritative": true
+  }
+}

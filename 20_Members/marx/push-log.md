@@ -3070,3 +3070,81 @@ aliases: [Push 日志, git push log]
 ```
 
 ---
+
+## 2026-06-01 11:43:40 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `8711a4c` vault backup: 2026-06-01 09:50:07 — marx
+
+**Changes:**
+
+```
+ .../conv-1780236872411-541v369zk.meta.json         |  14 +--
+ .../conv-1780274503127-1o3dt0uir.meta.json         |  22 ++++
+ .../conv-1780274729094-ltaj17ven.meta.json         |  22 ++++
+ .../conv-1780274761488-zudwo7ev0.meta.json         |  22 ++++
+ .../conv-1780274872883-lhw004sbr.meta.json         |  23 ++++
+ .../conv-1780275018151-ccr8c6g5z.meta.json         |  23 ++++
+ .../conv-1780275154758-v2zsxcb7q.meta.json         |  23 ++++
+ .../marx/.video-studio/budget/2026-06-01.json      |  13 ++
+ 20_Members/marx/.video-studio/gallery.jsonl        |   1 +
+ 20_Members/marx/push-log.md                        |  18 +++
+ .../AI Digest/2026-06-01 AI Builders Digest.md     | 133 +++++++++++++++++++++
+ ...ude_managed_agents-新增-dreaming-outcomes-与多.md |  44 +++++++
+ ...��物_oriol_vinyals-谈世界模型-rl-的下一个领域.md |  53 ++++++++
+ ...levie-ai-在创造岗位-而不只是省成本-ai-products.md |  31 +++++
+ ...er-380-亿-token-与-56-小时的最长任务-ai-agents.md |  39 ++++++
+ ...最好的产品-以及-ai-gateway-花费上限-ai-products.md |  32 +++++
+ ...inberger-让-agent-跑得更久是一种技能-ai-agents.md |  34 ++++++
+ ...ng-边玩边学-与两家实验室的内容气质-ai-products.md |  35 ++++++
+ ...�_cursor-的-auto-review-让新手更易上手-ai-agents.md |  31 +++++
+ ...tiaux-gpt-5-5-版本策略与五百万用户-ai-products.md |  34 ++++++
+ ...��型_claude_opus_4-8-不再使用破折号-ai-products.md |  31 +++++
+ Inbox/AI Digest/_Dashboard.md                      |  13 +-
+ 22 files changed, 678 insertions(+), 13 deletions(-)
+```
+
+---
+
+## 2026-06-01 12:11:17 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `65e4180` feat(工作技能沉淀-工作台): 加文案/视觉/图片/视频四岗填报页 — marx
+
+**Changes:**
+
+```
+ 20_Members/marx/工作技能沉淀-工作台/server.py | 1056 +++++++++++++++++++++++++
+ 1 file changed, 1056 insertions(+)
+```
+
+---
+
+## 2026-06-01 13:39:13 CST
+
+- **remote**: `origin` (https://github.com/swgn100k/company-brain.git)
+- **ref**: `refs/heads/main` → `refs/heads/main`
+
+**Commits:**
+
+- `d2cf369` docs(工作技能沉淀): 推行清单v0.2 + 全员填报MVP路径 — marx
+- `7f0ee1c` docs(成本): 新增火山引擎5月消费异常排查笔记 — marx
+
+**Changes:**
+
+```
+ .../Drafts/工作技能沉淀-交付与推行清单-20260531.md |   3 +-
+ .../Drafts/工作技能沉淀-交付与推行清单-20260601.md |  93 ++++++++++++++
+ 20_Members/marx/火山引擎消费排查-2026-05.md        | 142 +++++++++++++++++++++
+ 3 files changed, 237 insertions(+), 1 deletion(-)
+```
+
+---

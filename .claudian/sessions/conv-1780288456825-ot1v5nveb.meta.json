@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780288456825-ot1v5nveb",
+  "providerId": "claude",
+  "title": "统计团队Seedance-2-0五月用量与时段分布",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780288456825,
+  "updatedAt": 1780294521713,
+  "lastResponseAt": 1780292101975,
+  "sessionId": "a1d4ff74-79a6-43e5-90e0-ff4d6023c136",
+  "providerState": {
+    "providerSessionId": "a1d4ff74-79a6-43e5-90e0-ff4d6023c136"
+  },
+  "usage": {
+    "model": "claude-opus-4-8[1m]",
+    "inputTokens": 2,
+    "cacheCreationInputTokens": 5453,
+    "cacheReadInputTokens": 194933,
+    "contextWindow": 1000000,
+    "contextTokens": 200388,
+    "percentage": 20,
+    "contextWindowIsAuthoritative": true
+  }
+}

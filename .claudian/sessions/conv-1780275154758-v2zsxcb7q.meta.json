@@ -4,8 +4,8 @@
   "title": "Open 创始人手册 HTML 演示版",
   "titleGenerationStatus": "success",
   "createdAt": 1780275154759,
-  "updatedAt": 1780275567622,
-  "lastResponseAt": 1780275567622,
+  "updatedAt": 1780284544856,
+  "lastResponseAt": 1780284086073,
   "sessionId": "7fa15930-3033-4dc2-936c-7ef4e3f9b0d3",
   "providerState": {
     "providerSessionId": "7fa15930-3033-4dc2-936c-7ef4e3f9b0d3"
@@ -13,11 +13,11 @@
   "usage": {
     "model": "claude-opus-4-8[1m]",
     "inputTokens": 2,
-    "cacheCreationInputTokens": 612,
-    "cacheReadInputTokens": 101780,
+    "cacheCreationInputTokens": 1497,
+    "cacheReadInputTokens": 162455,
     "contextWindow": 1000000,
-    "contextTokens": 102394,
-    "percentage": 10,
+    "contextTokens": 163954,
+    "percentage": 16,
     "contextWindowIsAuthoritative": true
   }
 }
